@@ -1,0 +1,114 @@
+{
+  "va": 7623352,
+  "name": "sub_007452B8",
+  "bytes": {
+    "seconds": 0.24753540000529028,
+    "returncode": 0,
+    "response": {
+      "id": "e5943680-0221-418e-89f7-2cce187b5be0",
+      "ok": true,
+      "result": {
+        "address": "007452b8",
+        "length": 22,
+        "hex": "53b9030000008bc2c70000409c4683c0044975f45bc3",
+        "hexdump": "007452b8  53 b9 03 00 00 00 8b c2  c7 00 00 40 9c 46 83 c0  |S..........@.F..|\n007452c8  04 49 75 f4 5b c3                                 |.Iu.[.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.2262155999924289,
+    "returncode": 0,
+    "response": {
+      "id": "9e40218f-0b26-452f-b801-ad9ccb2701ce",
+      "ok": true,
+      "result": {
+        "name": "FUN_007452b8",
+        "address": "007452b8",
+        "signature": "void FUN_007452b8(undefined4 param_1,undefined4 *param_2);",
+        "c_code": "\r\nvoid FUN_007452b8(undefined4 param_1,undefined4 *param_2)\r\n\r\n{\r\n  int iVar1;\r\n  \r\n  iVar1 = 3;\r\n  do {\r\n    *param_2 = 0x469c4000;\r\n    param_2 = param_2 + 1;\r\n    iVar1 = iVar1 + -1;\r\n  } while (iVar1 != 0);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2420451000070898,
+    "returncode": 0,
+    "response": {
+      "id": "6bf7cac1-2561-400f-a0ec-ea8b17c3a799",
+      "ok": true,
+      "result": {
+        "name": "FUN_007452b8",
+        "address": "007452b8",
+        "blocks": [
+          {
+            "start": "007452b8",
+            "end": "007452bf",
+            "size": 8,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "007452c0",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00746ad8",
+              "00746ad8"
+            ]
+          },
+          {
+            "start": "007452c0",
+            "end": "007452cb",
+            "size": 12,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007452c0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007452cc",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007452c0",
+              "007452b8"
+            ]
+          },
+          {
+            "start": "007452cc",
+            "end": "007452cd",
+            "size": 2,
+            "instructions": 2,
+            "successors": [],
+            "predecessors": [
+              "007452c0"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 3
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.23017899999103975,
+    "returncode": 0,
+    "response": {
+      "id": "6c3e61c3-517e-4ef2-9924-834ab09218e7",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "007452ca",
+            "to_address": "007452c0",
+            "to_function": "FUN_007452b8",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

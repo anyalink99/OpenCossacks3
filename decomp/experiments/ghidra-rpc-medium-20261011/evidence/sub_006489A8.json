@@ -1,0 +1,629 @@
+{
+  "va": 6588840,
+  "name": "sub_006489A8",
+  "bytes": {
+    "seconds": 0.1894163000106346,
+    "returncode": 0,
+    "response": {
+      "id": "37098d6a-d417-48a1-90e8-0ac0360c6038",
+      "ok": true,
+      "result": {
+        "address": "006489a8",
+        "length": 451,
+        "hex": "558bec83c4ec53e890cf0b00e88fd30b0084c00f84a3010000e87ecf0b00e86dd30b008b80a8000000e8fe5814008bd8e867cf0b00e856d30b008b80d00000008b400c895804e851cf0b00e840d30b008b80a8000000e8d158140050e83bcf0b00e82ad30b008b80d00000008b400c8b40085ae8d4512000e81fcf0b00e80ed30b008bd8e813cf0b00e802d30b008b80d00000008b400c8b4008895810e8face0b00e8e9d20b008b80cc000000e8c69318008bd885db7e2ce8dfce0b00e8ced20b008b80cc0000008bd34ae8b4cf18008b50048955ec8b50088955f08b500c8955f4eb15e8b3ce0b00e8a2d20b008b40448d55ece88782240033c08945f0e899ce0b00e888d20b008b80d00000008b40048d4df88d55ece8b0081900e87bce0b00e86ad20b008b80d00000008b400c8b55f88950108b55fc895014ff75086a00ff75108d45ece89596e5ffe84cce0b00e83bd20b008b80d00000008b40048d4df88d55ece863081900e82ece0b00e81dd20b008b80d00000008b400c8b55f88950188b55fc89501ce80fce0b00e8fed10b008b80d00000008b400ce8a852210084c07418e8f3cd0b00e8e2d10b008b80d00000008b400ce8b46a21005b8be55dc20c00",
+        "hexdump": "006489a8  55 8b ec 83 c4 ec 53 e8  90 cf 0b 00 e8 8f d3 0b  |U.....S.........|\n006489b8  00 84 c0 0f 84 a3 01 00  00 e8 7e cf 0b 00 e8 6d  |..........~....m|\n006489c8  d3 0b 00 8b 80 a8 00 00  00 e8 fe 58 14 00 8b d8  |...........X....|\n006489d8  e8 67 cf 0b 00 e8 56 d3  0b 00 8b 80 d0 00 00 00  |.g....V.........|\n006489e8  8b 40 0c 89 58 04 e8 51  cf 0b 00 e8 40 d3 0b 00  |.@..X..Q....@...|\n006489f8  8b 80 a8 00 00 00 e8 d1  58 14 00 50 e8 3b cf 0b  |........X..P.;..|\n00648a08  00 e8 2a d3 0b 00 8b 80  d0 00 00 00 8b 40 0c 8b  |..*..........@..|\n00648a18  40 08 5a e8 d4 51 20 00  e8 1f cf 0b 00 e8 0e d3  |@.Z..Q .........|\n00648a28  0b 00 8b d8 e8 13 cf 0b  00 e8 02 d3 0b 00 8b 80  |................|\n00648a38  d0 00 00 00 8b 40 0c 8b  40 08 89 58 10 e8 fa ce  |.....@..@..X....|\n00648a48  0b 00 e8 e9 d2 0b 00 8b  80 cc 00 00 00 e8 c6 93  |................|\n00648a58  18 00 8b d8 85 db 7e 2c  e8 df ce 0b 00 e8 ce d2  |......~,........|\n00648a68  0b 00 8b 80 cc 00 00 00  8b d3 4a e8 b4 cf 18 00  |..........J.....|\n00648a78  8b 50 04 89 55 ec 8b 50  08 89 55 f0 8b 50 0c 89  |.P..U..P..U..P..|\n00648a88  55 f4 eb 15 e8 b3 ce 0b  00 e8 a2 d2 0b 00 8b 40  |U..............@|\n00648a98  44 8d 55 ec e8 87 82 24  00 33 c0 89 45 f0 e8 99  |D.U....$.3..E...|\n00648aa8  ce 0b 00 e8 88 d2 0b 00  8b 80 d0 00 00 00 8b 40  |...............@|\n00648ab8  04 8d 4d f8 8d 55 ec e8  b0 08 19 00 e8 7b ce 0b  |..M..U.......{..|\n00648ac8  00 e8 6a d2 0b 00 8b 80  d0 00 00 00 8b 40 0c 8b  |..j..........@..|\n00648ad8  55 f8 89 50 10 8b 55 fc  89 50 14 ff 75 08 6a 00  |U..P..U..P..u.j.|\n00648ae8  ff 75 10 8d 45 ec e8 95  96 e5 ff e8 4c ce 0b 00  |.u..E.......L...|\n00648af8  e8 3b d2 0b 00 8b 80 d0  00 00 00 8b 40 04 8d 4d  |.;..........@..M|\n00648b08  f8 8d 55 ec e8 63 08 19  00 e8 2e ce 0b 00 e8 1d  |..U..c..........|\n00648b18  d2 0b 00 8b 80 d0 00 00  00 8b 40 0c 8b 55 f8 89  |..........@..U..|\n00648b28  50 18 8b 55 fc 89 50 1c  e8 0f ce 0b 00 e8 fe d1  |P..U..P.........|\n00648b38  0b 00 8b 80 d0 00 00 00  8b 40 0c e8 a8 52 21 00  |.........@...R!.|\n00648b48  84 c0 74 18 e8 f3 cd 0b  00 e8 e2 d1 0b 00 8b 80  |..t.............|\n00648b58  d0 00 00 00 8b 40 0c e8  b4 6a 21 00 5b 8b e5 5d  |.....@...j!.[..]|\n00648b68  c2 0c 00                                          |...|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.219088500001817,
+    "returncode": 0,
+    "response": {
+      "id": "31215828-d1e2-4b82-88e3-c1eabc63d579",
+      "ok": true,
+      "result": {
+        "name": "GameObjectMyAddPath",
+        "address": "006489a8",
+        "signature": "void __stdcall GameObjectMyAddPath(float endx,float endy,float endz);",
+        "c_code": "\r\n/* DWS-native: procedure GameObjectMyAddPath(endx: Float; endy: Float; endz: Float) */\r\n\r\nvoid __stdcall GameObjectMyAddPath(float endx,float endy,float endz)\r\n\r\n{\r\n  bool bVar1;\r\n  char cVar2;\r\n  DMScriptRoot *pDVar3;\r\n  undefined *puVar4;\r\n  undefined4 uVar5;\r\n  undefined *puVar6;\r\n  int iVar7;\r\n  undefined4 local_18;\r\n  undefined4 local_14;\r\n  undefined4 local_10;\r\n  undefined4 local_c;\r\n  undefined4 local_8;\r\n  \r\n  pDVar3 = GetDMScriptRoot();\r\n  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar3);\r\n  if (bVar1) {\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    uVar5 = FUN_0078e2d4(*(undefined4 *)(puVar4 + 0xa8));\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0xd0) + 0xc) + 4) = uVar5;\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    uVar5 = FUN_0078e2d4(*(undefined4 *)(puVar4 + 0xa8));\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    FUN_0084dbf4(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0xd0) + 0xc) + 8),uVar5);\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar6 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    *(undefined **)(*(int *)(*(int *)(*(int *)(puVar6 + 0xd0) + 0xc) + 8) + 0x10) = puVar4;\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    iVar7 = FUN_007d1e20(*(undefined4 *)(puVar4 + 0xcc));\r\n    if (iVar7 < 1) {\r\n      pDVar3 = GetDMScriptRoot();\r\n      puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n      _TTransform_CopyPositionTo(*(undefined4 *)(puVar4 + 0x44),&local_18);\r\n    }\r\n    else {\r\n      pDVar3 = GetDMScriptRoot();\r\n      puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n      iVar7 = FUN_007d5a2c(*(undefined4 *)(puVar4 + 0xcc),iVar7 + -1);\r\n      local_18 = *(undefined4 *)(iVar7 + 4);\r\n      local_10 = *(undefined4 *)(iVar7 + 0xc);\r\n    }\r\n    local_14 = 0;\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    FUN_007d9374(*(undefined4 *)(*(int *)(puVar4 + 0xd0) + 4),&local_18,&local_c);\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    iVar7 = *(int *)(*(int *)(puVar4 + 0xd0) + 0xc);\r\n    *(undefined4 *)(iVar7 + 0x10) = local_c;\r\n    *(undefined4 *)(iVar7 + 0x14) = local_8;\r\n    _Vector_Init3Reversed_Alt(&local_18);\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    FUN_007d9374(*(undefined4 *)(*(int *)(puVar4 + 0xd0) + 4),&local_18,&local_c);\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    iVar7 = *(int *)(*(int *)(puVar4 + 0xd0) + 0xc);\r\n    *(undefined4 *)(iVar7 + 0x18) = local_c;\r\n    *(undefined4 *)(iVar7 + 0x1c) = local_8;\r\n    pDVar3 = GetDMScriptRoot();\r\n    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n    cVar2 = FUN_0085ddf0(*(undefined4 *)(*(int *)(puVar4 + 0xd0) + 0xc));\r\n    if (cVar2 != '\\0') {\r\n      pDVar3 = GetDMScriptRoot();\r\n      puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);\r\n      FUN_0085f618(*(undefined4 *)(*(int *)(puVar4 + 0xd0) + 0xc));\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.184825100004673,
+    "returncode": 0,
+    "response": {
+      "id": "e49aac55-4ad0-4881-bc2f-cd69cc01bcbb",
+      "ok": true,
+      "result": {
+        "name": "GameObjectMyAddPath",
+        "address": "006489a8",
+        "blocks": [
+          {
+            "start": "006489a8",
+            "end": "006489c0",
+            "size": 25,
+            "instructions": 8,
+            "successors": [
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d48",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00648b64",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "006489c1",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": []
+          },
+          {
+            "start": "006489c1",
+            "end": "00648a5f",
+            "size": 159,
+            "instructions": 38,
+            "successors": [
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0078e2d4",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0078e2d4",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0084dbf4",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007d1e20",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00648a8c",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00648a60",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "006489a8"
+            ]
+          },
+          {
+            "start": "00648a60",
+            "end": "00648a8b",
+            "size": 44,
+            "instructions": 13,
+            "successors": [
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007d5a2c",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00648aa1",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "006489c1"
+            ]
+          },
+          {
+            "start": "00648a8c",
+            "end": "00648aa0",
+            "size": 21,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00890d28",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00648aa1",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "006489c1"
+            ]
+          },
+          {
+            "start": "00648aa1",
+            "end": "00648b4b",
+            "size": 171,
+            "instructions": 44,
+            "successors": [
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007d9374",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "004a2188",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007d9374",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0085ddf0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00648b64",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00648b4c",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00648a60",
+              "00648a8c"
+            ]
+          },
+          {
+            "start": "00648b4c",
+            "end": "00648b63",
+            "size": 24,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00705d38",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0085f618",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00648b64",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00648aa1"
+            ]
+          },
+          {
+            "start": "00648b64",
+            "end": "00648b6a",
+            "size": 7,
+            "instructions": 4,
+            "successors": [],
+            "predecessors": [
+              "006489a8",
+              "00648aa1",
+              "00648b4c"
+            ]
+          }
+        ],
+        "num_blocks": 7,
+        "edges": 52
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.18931709999742452,
+    "returncode": 0,
+    "response": {
+      "id": "2f4f44b5-e5d4-4c37-b728-b5ffbaf4c3bc",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "006489af",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489b4",
+            "to_address": "00705d48",
+            "to_function": "IsCurrentExecutionTargetGameObject",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489bb",
+            "to_address": "00648b64",
+            "to_function": "GameObjectMyAddPath",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "006489c1",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489c6",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489d1",
+            "to_address": "0078e2d4",
+            "to_function": "FUN_0078e2d4",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489d8",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489dd",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489ee",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489f3",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006489fe",
+            "to_address": "0078e2d4",
+            "to_function": "FUN_0078e2d4",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a04",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a09",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a1b",
+            "to_address": "0084dbf4",
+            "to_function": "FUN_0084dbf4",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a20",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a25",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a2c",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a31",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a45",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a4a",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a55",
+            "to_address": "007d1e20",
+            "to_function": "FUN_007d1e20",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a5e",
+            "to_address": "00648a8c",
+            "to_function": "GameObjectMyAddPath",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00648a60",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a65",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a73",
+            "to_address": "007d5a2c",
+            "to_function": "FUN_007d5a2c",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a8a",
+            "to_address": "00648aa1",
+            "to_function": "GameObjectMyAddPath",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00648a8c",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a91",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648a9c",
+            "to_address": "00890d28",
+            "to_function": "_TTransform_CopyPositionTo",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648aa6",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648aab",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648abf",
+            "to_address": "007d9374",
+            "to_function": "FUN_007d9374",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648ac4",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648ac9",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648aee",
+            "to_address": "004a2188",
+            "to_function": "_Vector_Init3Reversed_Alt",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648af3",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648af8",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b0c",
+            "to_address": "007d9374",
+            "to_function": "FUN_007d9374",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b11",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b16",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b30",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b35",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b43",
+            "to_address": "0085ddf0",
+            "to_function": "FUN_0085ddf0",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b4a",
+            "to_address": "00648b64",
+            "to_function": "GameObjectMyAddPath",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00648b4c",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b51",
+            "to_address": "00705d38",
+            "to_function": "GetCurrentExecutionTarget",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00648b5f",
+            "to_address": "0085f618",
+            "to_function": "FUN_0085f618",
+            "type": "UNCONDITIONAL_CALL"
+          }
+        ],
+        "count": 47
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

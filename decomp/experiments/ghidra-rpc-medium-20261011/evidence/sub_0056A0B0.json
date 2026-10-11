@@ -1,0 +1,73 @@
+{
+  "va": 5677232,
+  "name": "sub_0056A0B0",
+  "bytes": {
+    "seconds": 0.18547440000111237,
+    "returncode": 0,
+    "response": {
+      "id": "2fcef78c-a82f-4b74-9789-c74f6079e427",
+      "ok": true,
+      "result": {
+        "address": "0056a0b0",
+        "length": 181,
+        "hex": "8b8aac0000008988ac0000008b8ab00000008988b00000008b8ab40000008988b40000008b8ab80000008988b80000008a8ad00000008888d00000008b8abc0000008988bc0000008b8ac80000008988c80000008b8acc0000008988cc0000008b8af80000008988f80000008b8ac00000008988c00000008b8ac40000008988c40000008a8a280100008888280100008b8a2c01000089882c0100008b8a300100008988300100008b9234010000899034010000c3",
+        "hexdump": "0056a0b0  8b 8a ac 00 00 00 89 88  ac 00 00 00 8b 8a b0 00  |................|\n0056a0c0  00 00 89 88 b0 00 00 00  8b 8a b4 00 00 00 89 88  |................|\n0056a0d0  b4 00 00 00 8b 8a b8 00  00 00 89 88 b8 00 00 00  |................|\n0056a0e0  8a 8a d0 00 00 00 88 88  d0 00 00 00 8b 8a bc 00  |................|\n0056a0f0  00 00 89 88 bc 00 00 00  8b 8a c8 00 00 00 89 88  |................|\n0056a100  c8 00 00 00 8b 8a cc 00  00 00 89 88 cc 00 00 00  |................|\n0056a110  8b 8a f8 00 00 00 89 88  f8 00 00 00 8b 8a c0 00  |................|\n0056a120  00 00 89 88 c0 00 00 00  8b 8a c4 00 00 00 89 88  |................|\n0056a130  c4 00 00 00 8a 8a 28 01  00 00 88 88 28 01 00 00  |......(.....(...|\n0056a140  8b 8a 2c 01 00 00 89 88  2c 01 00 00 8b 8a 30 01  |..,.....,.....0.|\n0056a150  00 00 89 88 30 01 00 00  8b 92 34 01 00 00 89 90  |....0.....4.....|\n0056a160  34 01 00 00 c3                                    |4....|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.203868099997635,
+    "returncode": 0,
+    "response": {
+      "id": "e125000a-220e-4d40-9f92-9e9814f47fe1",
+      "ok": true,
+      "result": {
+        "name": "FUN_0056a0b0",
+        "address": "0056a0b0",
+        "signature": "void FUN_0056a0b0(int param_1,int param_2);",
+        "c_code": "\r\nvoid FUN_0056a0b0(int param_1,int param_2)\r\n\r\n{\r\n  *(undefined4 *)(param_1 + 0xac) = *(undefined4 *)(param_2 + 0xac);\r\n  *(undefined4 *)(param_1 + 0xb0) = *(undefined4 *)(param_2 + 0xb0);\r\n  *(undefined4 *)(param_1 + 0xb4) = *(undefined4 *)(param_2 + 0xb4);\r\n  *(undefined4 *)(param_1 + 0xb8) = *(undefined4 *)(param_2 + 0xb8);\r\n  *(undefined1 *)(param_1 + 0xd0) = *(undefined1 *)(param_2 + 0xd0);\r\n  *(undefined4 *)(param_1 + 0xbc) = *(undefined4 *)(param_2 + 0xbc);\r\n  *(undefined4 *)(param_1 + 200) = *(undefined4 *)(param_2 + 200);\r\n  *(undefined4 *)(param_1 + 0xcc) = *(undefined4 *)(param_2 + 0xcc);\r\n  *(undefined4 *)(param_1 + 0xf8) = *(undefined4 *)(param_2 + 0xf8);\r\n  *(undefined4 *)(param_1 + 0xc0) = *(undefined4 *)(param_2 + 0xc0);\r\n  *(undefined4 *)(param_1 + 0xc4) = *(undefined4 *)(param_2 + 0xc4);\r\n  *(undefined1 *)(param_1 + 0x128) = *(undefined1 *)(param_2 + 0x128);\r\n  *(undefined4 *)(param_1 + 300) = *(undefined4 *)(param_2 + 300);\r\n  *(undefined4 *)(param_1 + 0x130) = *(undefined4 *)(param_2 + 0x130);\r\n  *(undefined4 *)(param_1 + 0x134) = *(undefined4 *)(param_2 + 0x134);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.18438160000368953,
+    "returncode": 0,
+    "response": {
+      "id": "7ce1bd30-5f39-46f6-9585-00c6c55cd970",
+      "ok": true,
+      "result": {
+        "name": "FUN_0056a0b0",
+        "address": "0056a0b0",
+        "blocks": [
+          {
+            "start": "0056a0b0",
+            "end": "0056a164",
+            "size": 181,
+            "instructions": 31,
+            "successors": [],
+            "predecessors": [
+              "007c7955",
+              "007c7b57",
+              "007cc02d"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 0
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.17860339999606367,
+    "returncode": 0,
+    "response": {
+      "id": "c58fc865-5972-42b9-b252-693c08597303",
+      "ok": true,
+      "result": {
+        "xrefs": [],
+        "count": 0
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

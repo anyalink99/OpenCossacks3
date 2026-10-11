@@ -1,0 +1,10 @@
+{
+  "round": "round2",
+  "status": "compile_failed",
+  "accepted": null,
+  "candidates": 34,
+  "submissions_sha256": "2b00f8df5924339e4125a26fe5060b7b90fea1414eea2082076088fbc6e44c75",
+  "reason": "Accidental pointer-step edit applied to integer Row in sub_004DAB28.",
+  "repair": "round2-fixed changes only that edit back to Inc(Row).",
+  "compile_verify_seconds": null
+}

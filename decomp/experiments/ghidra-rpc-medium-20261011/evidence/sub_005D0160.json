@@ -1,0 +1,1124 @@
+{
+  "va": 6095200,
+  "name": "sub_005D0160",
+  "bytes": {
+    "seconds": 0.1822054000076605,
+    "returncode": 0,
+    "response": {
+      "id": "05b17af7-bc28-4d91-9326-b0c1945f33e7",
+      "ok": true,
+      "result": {
+        "address": "005d0160",
+        "length": 444,
+        "hex": "80b858020000010f856e010000f68059020000040f95c284d27463f6805902000008745af68059020000010f95c284d27414f6805902000002740b8b8098000000e975010000f68059020000010f95c184d2740b8b8090000000e95c010000f6805902000002740b8b8094000000e9480100008b808c000000e93d010000f68059020000040f95c184d2744ef68059020000010f95c284d27411f680590200000274088b4078e910010000f68059020000010f95c184d274088b4070e9fa000000f680590200000274088b4074e9e90000008b406ce9e1000000f68059020000087457f68059020000010f95c284d27414f6805902000002740b8b8088000000e9b6000000f68059020000010f95c184d2740b8b8080000000e99d000000f6805902000002740b8b8084000000e9890000008b407ce981000000f68059020000010f95c284d2740ef680590200000274058b4068eb65f68059020000010f95c184d274058b4060eb52f680590200000274058b4064eb448b405cc3f68059020000010f95c284d2740ef680590200000274058b4058eb24f68059020000010f95c184d274058b4050eb11f680590200000274058b4054eb038b404cc3",
+        "hexdump": "005d0160  80 b8 58 02 00 00 01 0f  85 6e 01 00 00 f6 80 59  |..X......n.....Y|\n005d0170  02 00 00 04 0f 95 c2 84  d2 74 63 f6 80 59 02 00  |.........tc..Y..|\n005d0180  00 08 74 5a f6 80 59 02  00 00 01 0f 95 c2 84 d2  |..tZ..Y.........|\n005d0190  74 14 f6 80 59 02 00 00  02 74 0b 8b 80 98 00 00  |t...Y....t......|\n005d01a0  00 e9 75 01 00 00 f6 80  59 02 00 00 01 0f 95 c1  |..u.....Y.......|\n005d01b0  84 d2 74 0b 8b 80 90 00  00 00 e9 5c 01 00 00 f6  |..t........\\....|\n005d01c0  80 59 02 00 00 02 74 0b  8b 80 94 00 00 00 e9 48  |.Y....t........H|\n005d01d0  01 00 00 8b 80 8c 00 00  00 e9 3d 01 00 00 f6 80  |..........=.....|\n005d01e0  59 02 00 00 04 0f 95 c1  84 d2 74 4e f6 80 59 02  |Y.........tN..Y.|\n005d01f0  00 00 01 0f 95 c2 84 d2  74 11 f6 80 59 02 00 00  |........t...Y...|\n005d0200  02 74 08 8b 40 78 e9 10  01 00 00 f6 80 59 02 00  |.t..@x.......Y..|\n005d0210  00 01 0f 95 c1 84 d2 74  08 8b 40 70 e9 fa 00 00  |.......t..@p....|\n005d0220  00 f6 80 59 02 00 00 02  74 08 8b 40 74 e9 e9 00  |...Y....t..@t...|\n005d0230  00 00 8b 40 6c e9 e1 00  00 00 f6 80 59 02 00 00  |...@l.......Y...|\n005d0240  08 74 57 f6 80 59 02 00  00 01 0f 95 c2 84 d2 74  |.tW..Y.........t|\n005d0250  14 f6 80 59 02 00 00 02  74 0b 8b 80 88 00 00 00  |...Y....t.......|\n005d0260  e9 b6 00 00 00 f6 80 59  02 00 00 01 0f 95 c1 84  |.......Y........|\n005d0270  d2 74 0b 8b 80 80 00 00  00 e9 9d 00 00 00 f6 80  |.t..............|\n005d0280  59 02 00 00 02 74 0b 8b  80 84 00 00 00 e9 89 00  |Y....t..........|\n005d0290  00 00 8b 40 7c e9 81 00  00 00 f6 80 59 02 00 00  |...@|.......Y...|\n005d02a0  01 0f 95 c2 84 d2 74 0e  f6 80 59 02 00 00 02 74  |......t...Y....t|\n005d02b0  05 8b 40 68 eb 65 f6 80  59 02 00 00 01 0f 95 c1  |..@h.e..Y.......|\n005d02c0  84 d2 74 05 8b 40 60 eb  52 f6 80 59 02 00 00 02  |..t..@`.R..Y....|\n005d02d0  74 05 8b 40 64 eb 44 8b  40 5c c3 f6 80 59 02 00  |t..@d.D.@\\...Y..|\n005d02e0  00 01 0f 95 c2 84 d2 74  0e f6 80 59 02 00 00 02  |.......t...Y....|\n005d02f0  74 05 8b 40 58 eb 24 f6  80 59 02 00 00 01 0f 95  |t..@X.$..Y......|\n005d0300  c1 84 d2 74 05 8b 40 50  eb 11 f6 80 59 02 00 00  |...t..@P....Y...|\n005d0310  02 74 05 8b 40 54 eb 03  8b 40 4c c3              |.t..@T...@L.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.21428270000615157,
+    "returncode": 0,
+    "response": {
+      "id": "64747931-c515-4124-9113-6aaf6ecd425e",
+      "ok": true,
+      "result": {
+        "name": "FUN_005d0160",
+        "address": "005d0160",
+        "signature": "undefined4 FUN_005d0160(int param_1);",
+        "c_code": "\r\nundefined4 FUN_005d0160(int param_1)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  bool bVar2;\r\n  \r\n  if (*(char *)(param_1 + 600) == '\\x01') {\r\n    bVar2 = (*(byte *)(param_1 + 0x259) & 4) == 0;\r\n    if ((bVar2) || ((*(byte *)(param_1 + 0x259) & 8) == 0)) {\r\n      if (bVar2) {\r\n        if ((*(byte *)(param_1 + 0x259) & 8) == 0) {\r\n          bVar2 = (*(byte *)(param_1 + 0x259) & 1) == 0;\r\n          if ((bVar2) || ((*(byte *)(param_1 + 0x259) & 2) == 0)) {\r\n            if (bVar2) {\r\n              if ((*(byte *)(param_1 + 0x259) & 2) == 0) {\r\n                return *(undefined4 *)(param_1 + 0x5c);\r\n              }\r\n              uVar1 = *(undefined4 *)(param_1 + 100);\r\n            }\r\n            else {\r\n              uVar1 = *(undefined4 *)(param_1 + 0x60);\r\n            }\r\n          }\r\n          else {\r\n            uVar1 = *(undefined4 *)(param_1 + 0x68);\r\n          }\r\n        }\r\n        else {\r\n          bVar2 = (*(byte *)(param_1 + 0x259) & 1) == 0;\r\n          if ((bVar2) || ((*(byte *)(param_1 + 0x259) & 2) == 0)) {\r\n            if (bVar2) {\r\n              if ((*(byte *)(param_1 + 0x259) & 2) == 0) {\r\n                uVar1 = *(undefined4 *)(param_1 + 0x7c);\r\n              }\r\n              else {\r\n                uVar1 = *(undefined4 *)(param_1 + 0x84);\r\n              }\r\n            }\r\n            else {\r\n              uVar1 = *(undefined4 *)(param_1 + 0x80);\r\n            }\r\n          }\r\n          else {\r\n            uVar1 = *(undefined4 *)(param_1 + 0x88);\r\n          }\r\n        }\r\n      }\r\n      else {\r\n        bVar2 = (*(byte *)(param_1 + 0x259) & 1) == 0;\r\n        if ((bVar2) || ((*(byte *)(param_1 + 0x259) & 2) == 0)) {\r\n          if (bVar2) {\r\n            if ((*(byte *)(param_1 + 0x259) & 2) == 0) {\r\n              uVar1 = *(undefined4 *)(param_1 + 0x6c);\r\n            }\r\n            else {\r\n              uVar1 = *(undefined4 *)(param_1 + 0x74);\r\n            }\r\n          }\r\n          else {\r\n            uVar1 = *(undefined4 *)(param_1 + 0x70);\r\n          }\r\n        }\r\n        else {\r\n          uVar1 = *(undefined4 *)(param_1 + 0x78);\r\n        }\r\n      }\r\n    }\r\n    else {\r\n      bVar2 = (*(byte *)(param_1 + 0x259) & 1) == 0;\r\n      if ((bVar2) || ((*(byte *)(param_1 + 0x259) & 2) == 0)) {\r\n        if (bVar2) {\r\n          if ((*(byte *)(param_1 + 0x259) & 2) == 0) {\r\n            uVar1 = *(undefined4 *)(param_1 + 0x8c);\r\n          }\r\n          else {\r\n            uVar1 = *(undefined4 *)(param_1 + 0x94);\r\n          }\r\n        }\r\n        else {\r\n          uVar1 = *(undefined4 *)(param_1 + 0x90);\r\n        }\r\n      }\r\n      else {\r\n        uVar1 = *(undefined4 *)(param_1 + 0x98);\r\n      }\r\n    }\r\n  }\r\n  else {\r\n    bVar2 = (*(byte *)(param_1 + 0x259) & 1) == 0;\r\n    if ((bVar2) || ((*(byte *)(param_1 + 0x259) & 2) == 0)) {\r\n      if (bVar2) {\r\n        if ((*(byte *)(param_1 + 0x259) & 2) == 0) {\r\n          uVar1 = *(undefined4 *)(param_1 + 0x4c);\r\n        }\r\n        else {\r\n          uVar1 = *(undefined4 *)(param_1 + 0x54);\r\n        }\r\n      }\r\n      else {\r\n        uVar1 = *(undefined4 *)(param_1 + 0x50);\r\n      }\r\n    }\r\n    else {\r\n      uVar1 = *(undefined4 *)(param_1 + 0x58);\r\n    }\r\n  }\r\n  return uVar1;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21380159999534953,
+    "returncode": 0,
+    "response": {
+      "id": "51c4bc33-264d-40a9-8db9-a04296eda71b",
+      "ok": true,
+      "result": {
+        "name": "FUN_005d0160",
+        "address": "005d0160",
+        "blocks": [
+          {
+            "start": "005d0160",
+            "end": "005d016c",
+            "size": 13,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d02db",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d016d",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d0d04"
+            ]
+          },
+          {
+            "start": "005d016d",
+            "end": "005d017a",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d01de",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d017b",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d0160"
+            ]
+          },
+          {
+            "start": "005d017b",
+            "end": "005d0183",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d01de",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0184",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d016d"
+            ]
+          },
+          {
+            "start": "005d0184",
+            "end": "005d0191",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d01a6",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0192",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d017b"
+            ]
+          },
+          {
+            "start": "005d0192",
+            "end": "005d019a",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d01a6",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d019b",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d0184"
+            ]
+          },
+          {
+            "start": "005d019b",
+            "end": "005d01a5",
+            "size": 11,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d0192"
+            ]
+          },
+          {
+            "start": "005d01a6",
+            "end": "005d01b3",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d01bf",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d01b4",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d0184",
+              "005d0192"
+            ]
+          },
+          {
+            "start": "005d01b4",
+            "end": "005d01be",
+            "size": 11,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d01a6"
+            ]
+          },
+          {
+            "start": "005d01bf",
+            "end": "005d01c7",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d01d3",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d01c8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d01a6"
+            ]
+          },
+          {
+            "start": "005d01c8",
+            "end": "005d01d2",
+            "size": 11,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d01bf"
+            ]
+          },
+          {
+            "start": "005d01d3",
+            "end": "005d01dd",
+            "size": 11,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d01bf"
+            ]
+          },
+          {
+            "start": "005d01de",
+            "end": "005d01eb",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d023a",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d01ec",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d016d",
+              "005d017b"
+            ]
+          },
+          {
+            "start": "005d01ec",
+            "end": "005d01f9",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d020b",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d01fa",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d01de"
+            ]
+          },
+          {
+            "start": "005d01fa",
+            "end": "005d0202",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d020b",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0203",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d01ec"
+            ]
+          },
+          {
+            "start": "005d0203",
+            "end": "005d020a",
+            "size": 8,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d01fa"
+            ]
+          },
+          {
+            "start": "005d020b",
+            "end": "005d0218",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d0221",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0219",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d01ec",
+              "005d01fa"
+            ]
+          },
+          {
+            "start": "005d0219",
+            "end": "005d0220",
+            "size": 8,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d020b"
+            ]
+          },
+          {
+            "start": "005d0221",
+            "end": "005d0229",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d0232",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d022a",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d020b"
+            ]
+          },
+          {
+            "start": "005d022a",
+            "end": "005d0231",
+            "size": 8,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d0221"
+            ]
+          },
+          {
+            "start": "005d0232",
+            "end": "005d0239",
+            "size": 8,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d0221"
+            ]
+          },
+          {
+            "start": "005d023a",
+            "end": "005d0242",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d029a",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0243",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d01de"
+            ]
+          },
+          {
+            "start": "005d0243",
+            "end": "005d0250",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d0265",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0251",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d023a"
+            ]
+          },
+          {
+            "start": "005d0251",
+            "end": "005d0259",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d0265",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d025a",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d0243"
+            ]
+          },
+          {
+            "start": "005d025a",
+            "end": "005d0264",
+            "size": 11,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d0251"
+            ]
+          },
+          {
+            "start": "005d0265",
+            "end": "005d0272",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d027e",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0273",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d0243",
+              "005d0251"
+            ]
+          },
+          {
+            "start": "005d0273",
+            "end": "005d027d",
+            "size": 11,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d0265"
+            ]
+          },
+          {
+            "start": "005d027e",
+            "end": "005d0286",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d0292",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0287",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d0265"
+            ]
+          },
+          {
+            "start": "005d0287",
+            "end": "005d0291",
+            "size": 11,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d027e"
+            ]
+          },
+          {
+            "start": "005d0292",
+            "end": "005d0299",
+            "size": 8,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d027e"
+            ]
+          },
+          {
+            "start": "005d029a",
+            "end": "005d02a7",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d02b6",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d02a8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d023a"
+            ]
+          },
+          {
+            "start": "005d02a8",
+            "end": "005d02b0",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d02b6",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d02b1",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d029a"
+            ]
+          },
+          {
+            "start": "005d02b1",
+            "end": "005d02b5",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d02a8"
+            ]
+          },
+          {
+            "start": "005d02b6",
+            "end": "005d02c3",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d02c9",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d02c4",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d029a",
+              "005d02a8"
+            ]
+          },
+          {
+            "start": "005d02c4",
+            "end": "005d02c8",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d02b6"
+            ]
+          },
+          {
+            "start": "005d02c9",
+            "end": "005d02d1",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d02d7",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d02d2",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d02b6"
+            ]
+          },
+          {
+            "start": "005d02d2",
+            "end": "005d02d6",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d02c9"
+            ]
+          },
+          {
+            "start": "005d02d7",
+            "end": "005d02da",
+            "size": 4,
+            "instructions": 2,
+            "successors": [],
+            "predecessors": [
+              "005d02c9"
+            ]
+          },
+          {
+            "start": "005d02db",
+            "end": "005d02e8",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d02f7",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d02e9",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d0160"
+            ]
+          },
+          {
+            "start": "005d02e9",
+            "end": "005d02f1",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d02f7",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d02f2",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d02db"
+            ]
+          },
+          {
+            "start": "005d02f2",
+            "end": "005d02f6",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d02e9"
+            ]
+          },
+          {
+            "start": "005d02f7",
+            "end": "005d0304",
+            "size": 14,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "005d030a",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0305",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d02db",
+              "005d02e9"
+            ]
+          },
+          {
+            "start": "005d0305",
+            "end": "005d0309",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d02f7"
+            ]
+          },
+          {
+            "start": "005d030a",
+            "end": "005d0312",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d0318",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005d0313",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d02f7"
+            ]
+          },
+          {
+            "start": "005d0313",
+            "end": "005d0317",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "005d030a"
+            ]
+          },
+          {
+            "start": "005d0318",
+            "end": "005d031a",
+            "size": 3,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "005d031b",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005d030a"
+            ]
+          },
+          {
+            "start": "005d031b",
+            "end": "005d031b",
+            "size": 1,
+            "instructions": 1,
+            "successors": [],
+            "predecessors": [
+              "005d019b",
+              "005d01b4",
+              "005d01c8",
+              "005d01d3",
+              "005d0203",
+              "005d0219",
+              "005d022a",
+              "005d0232",
+              "005d025a",
+              "005d0273",
+              "005d0287",
+              "005d0292",
+              "005d02b1",
+              "005d02c4",
+              "005d02d2",
+              "005d02f2",
+              "005d0305",
+              "005d0313",
+              "005d0318"
+            ]
+          }
+        ],
+        "num_blocks": 46,
+        "edges": 69
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.1905531000084011,
+    "returncode": 0,
+    "response": {
+      "id": "f63f1427-6351-4d6e-8d77-e12e238d246f",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "005d0167",
+            "to_address": "005d02db",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0179",
+            "to_address": "005d01de",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0182",
+            "to_address": "005d01de",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0190",
+            "to_address": "005d01a6",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0199",
+            "to_address": "005d01a6",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d01a1",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d01b2",
+            "to_address": "005d01bf",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d01ba",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d01c6",
+            "to_address": "005d01d3",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d01ce",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d01d9",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d01ea",
+            "to_address": "005d023a",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d01f8",
+            "to_address": "005d020b",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0201",
+            "to_address": "005d020b",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0206",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0217",
+            "to_address": "005d0221",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d021c",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0228",
+            "to_address": "005d0232",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d022d",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0235",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0241",
+            "to_address": "005d029a",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d024f",
+            "to_address": "005d0265",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0258",
+            "to_address": "005d0265",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0260",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0271",
+            "to_address": "005d027e",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0279",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0285",
+            "to_address": "005d0292",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d028d",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0295",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02a6",
+            "to_address": "005d02b6",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02af",
+            "to_address": "005d02b6",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02b4",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02c2",
+            "to_address": "005d02c9",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02c7",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02d0",
+            "to_address": "005d02d7",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02d5",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02e7",
+            "to_address": "005d02f7",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02f0",
+            "to_address": "005d02f7",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d02f5",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0303",
+            "to_address": "005d030a",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0308",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0311",
+            "to_address": "005d0318",
+            "to_function": "FUN_005d0160",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005d0316",
+            "to_address": "005d031b",
+            "to_function": "FUN_005d0160",
+            "type": "UNCONDITIONAL_JUMP"
+          }
+        ],
+        "count": 43
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

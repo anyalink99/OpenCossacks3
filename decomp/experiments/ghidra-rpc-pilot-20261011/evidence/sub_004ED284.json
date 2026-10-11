@@ -1,0 +1,84 @@
+{
+  "va": 5165700,
+  "name": "sub_004ED284",
+  "bytes": {
+    "seconds": 0.2088752999989083,
+    "returncode": 0,
+    "response": {
+      "id": "2c0ca4d2-1357-4f59-8759-9af9021d1f88",
+      "ok": true,
+      "result": {
+        "address": "004ed284",
+        "length": 8,
+        "hex": "807820010f97c0c3",
+        "hexdump": "004ed284  80 78 20 01 0f 97 c0 c3                           |.x .....|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.23104679999232758,
+    "returncode": 0,
+    "response": {
+      "id": "880f7b3c-cd0f-44c7-a41c-a54c41703f68",
+      "ok": true,
+      "result": {
+        "name": "FUN_004ed284",
+        "address": "004ed284",
+        "signature": "bool FUN_004ed284(int param_1);",
+        "c_code": "\r\nbool FUN_004ed284(int param_1)\r\n\r\n{\r\n  return 1 < *(byte *)(param_1 + 0x20);\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2322208999976283,
+    "returncode": 0,
+    "response": {
+      "id": "88a3c12d-2220-4f4c-a94a-13d83d6d8a00",
+      "ok": true,
+      "result": {
+        "name": "FUN_004ed284",
+        "address": "004ed284",
+        "blocks": [
+          {
+            "start": "004ed284",
+            "end": "004ed28b",
+            "size": 8,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "004d0375",
+              "004d0656",
+              "0077c9f5",
+              "00788df1",
+              "00788e8d",
+              "00788f29",
+              "00788fc5",
+              "00789061",
+              "007890fd",
+              "00789199",
+              "00771b4c",
+              "00788d55",
+              "00813711",
+              "004eb910"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 0
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.2307787999889115,
+    "returncode": 0,
+    "response": {
+      "id": "f6a88f12-bd9f-491f-bda1-4ece00b50afe",
+      "ok": true,
+      "result": {
+        "xrefs": [],
+        "count": 0
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

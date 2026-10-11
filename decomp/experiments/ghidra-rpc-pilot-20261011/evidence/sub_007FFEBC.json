@@ -1,0 +1,113 @@
+{
+  "va": 8388284,
+  "name": "sub_007FFEBC",
+  "bytes": {
+    "seconds": 0.20593499999085907,
+    "returncode": 0,
+    "response": {
+      "id": "b3bfe613-b9f1-4e88-81b7-83212c01b6b7",
+      "ok": true,
+      "result": {
+        "address": "007ffebc",
+        "length": 9,
+        "hex": "33c085d27402b001c3",
+        "hexdump": "007ffebc  33 c0 85 d2 74 02 b0 01  c3                       |3...t....|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.2121387999941362,
+    "returncode": 0,
+    "response": {
+      "id": "210999e6-6656-4a80-9fe3-5766af69bd83",
+      "ok": true,
+      "result": {
+        "name": "FUN_007ffebc",
+        "address": "007ffebc",
+        "signature": "bool FUN_007ffebc(undefined4 param_1,int param_2);",
+        "c_code": "\r\nbool FUN_007ffebc(undefined4 param_1,int param_2)\r\n\r\n{\r\n  return param_2 != 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.22008780000032857,
+    "returncode": 0,
+    "response": {
+      "id": "215be500-ff1e-46e4-b277-4e4a0699abdb",
+      "ok": true,
+      "result": {
+        "name": "FUN_007ffebc",
+        "address": "007ffebc",
+        "blocks": [
+          {
+            "start": "007ffebc",
+            "end": "007ffec1",
+            "size": 6,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "007ffec4",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007ffec2",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0076006b"
+            ]
+          },
+          {
+            "start": "007ffec2",
+            "end": "007ffec3",
+            "size": 2,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "007ffec4",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007ffebc"
+            ]
+          },
+          {
+            "start": "007ffec4",
+            "end": "007ffec4",
+            "size": 1,
+            "instructions": 1,
+            "successors": [],
+            "predecessors": [
+              "007ffebc",
+              "007ffec2"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 3
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.23457939999934752,
+    "returncode": 0,
+    "response": {
+      "id": "ef92eeab-43f4-4f06-920d-935786f016c7",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "007ffec0",
+            "to_address": "007ffec4",
+            "to_function": "FUN_007ffebc",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

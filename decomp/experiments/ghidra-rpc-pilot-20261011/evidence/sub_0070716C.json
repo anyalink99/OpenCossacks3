@@ -1,0 +1,111 @@
+{
+  "va": 7369068,
+  "name": "sub_0070716C",
+  "bytes": {
+    "seconds": 0.2980141000007279,
+    "returncode": 0,
+    "response": {
+      "id": "ff52ce3b-2732-47f6-9a0a-187192b5850e",
+      "ok": true,
+      "result": {
+        "address": "0070716c",
+        "length": 10,
+        "hex": "3bca750333c0c38bc2c3",
+        "hexdump": "0070716c  3b ca 75 03 33 c0 c3 8b  c2 c3                    |;.u.3.....|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.2773824999894714,
+    "returncode": 0,
+    "response": {
+      "id": "190e3521-8710-49ab-b02b-42737c4ae58f",
+      "ok": true,
+      "result": {
+        "name": "FUN_0070716c",
+        "address": "0070716c",
+        "signature": "int FUN_0070716c(undefined4 param_1,int param_2,int param_3);",
+        "c_code": "\r\nint FUN_0070716c(undefined4 param_1,int param_2,int param_3)\r\n\r\n{\r\n  if (param_3 == param_2) {\r\n    return 0;\r\n  }\r\n  return param_2;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.31603610000456683,
+    "returncode": 0,
+    "response": {
+      "id": "cc188e05-7075-49e2-a6a1-29c531068729",
+      "ok": true,
+      "result": {
+        "name": "FUN_0070716c",
+        "address": "0070716c",
+        "blocks": [
+          {
+            "start": "0070716c",
+            "end": "0070716f",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00707173",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00707170",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007072e7",
+              "0070732b",
+              "0070739e",
+              "0070b105",
+              "0070b143"
+            ]
+          },
+          {
+            "start": "00707170",
+            "end": "00707172",
+            "size": 3,
+            "instructions": 2,
+            "successors": [],
+            "predecessors": [
+              "0070716c"
+            ]
+          },
+          {
+            "start": "00707173",
+            "end": "00707175",
+            "size": 3,
+            "instructions": 2,
+            "successors": [],
+            "predecessors": [
+              "0070716c"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 2
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.24587260000407696,
+    "returncode": 0,
+    "response": {
+      "id": "53eda28c-b18a-4c0c-aed4-9084cfb6fcf6",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "0070716e",
+            "to_address": "00707173",
+            "to_function": "FUN_0070716c",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

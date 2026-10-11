@@ -1,0 +1,192 @@
+{
+  "va": 7045000,
+  "name": "sub_006B7F88",
+  "bytes": {
+    "seconds": 0.1810020999982953,
+    "returncode": 0,
+    "response": {
+      "id": "af3ad6b6-8574-430b-b516-4704860ea83c",
+      "ok": true,
+      "result": {
+        "address": "006b7f88",
+        "length": 133,
+        "hex": "558bec83c4e453568b751ce8acd904008b404c8b405c8b58048b4368e8d3ebd4ff8bc833d28bc6e8ec7be5ff84c0744b8b43548b50148955fc8b5518895014ff75086a00ff750c8d45f0e86da1deffff75106a00ff75148d45e4e85da1deff8d45e4508d4df08bd68b4354e8645019008b53548b4dfc894a14eb0233c05e5b8be55dc21800",
+        "hexdump": "006b7f88  55 8b ec 83 c4 e4 53 56  8b 75 1c e8 ac d9 04 00  |U.....SV.u......|\n006b7f98  8b 40 4c 8b 40 5c 8b 58  04 8b 43 68 e8 d3 eb d4  |.@L.@\\.X..Ch....|\n006b7fa8  ff 8b c8 33 d2 8b c6 e8  ec 7b e5 ff 84 c0 74 4b  |...3.....{....tK|\n006b7fb8  8b 43 54 8b 50 14 89 55  fc 8b 55 18 89 50 14 ff  |.CT.P..U..U..P..|\n006b7fc8  75 08 6a 00 ff 75 0c 8d  45 f0 e8 6d a1 de ff ff  |u.j..u..E..m....|\n006b7fd8  75 10 6a 00 ff 75 14 8d  45 e4 e8 5d a1 de ff 8d  |u.j..u..E..]....|\n006b7fe8  45 e4 50 8d 4d f0 8b d6  8b 43 54 e8 64 50 19 00  |E.P.M....CT.dP..|\n006b7ff8  8b 53 54 8b 4d fc 89 4a  14 eb 02 33 c0 5e 5b 8b  |.ST.M..J...3.^[.|\n006b8008  e5 5d c2 18 00                                    |.]...|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.20712099999946076,
+    "returncode": 0,
+    "response": {
+      "id": "6a7a2f1e-29e5-4ca3-af78-06590f8a88f8",
+      "ok": true,
+      "result": {
+        "name": "TraceLineQuadTree",
+        "address": "006b7f88",
+        "signature": "bool __stdcall TraceLineQuadTree(float stx,float stz,float endx,float endz,int prior,int quadtree);",
+        "c_code": "\r\n/* DWS-native: function TraceLineQuadTree(stx, stz, endx, endz: Float; prior, quadtree: Integer):\r\n   Boolean */\r\n\r\nbool __stdcall TraceLineQuadTree(float stx,float stz,float endx,float endz,int prior,int quadtree)\r\n\r\n{\r\n  int iVar1;\r\n  char cVar2;\r\n  undefined1 uVar3;\r\n  DMScriptRoot *pDVar4;\r\n  int iVar5;\r\n  undefined1 local_20 [12];\r\n  undefined1 local_14 [12];\r\n  undefined4 local_8;\r\n  \r\n  pDVar4 = GetDMScriptRoot();\r\n  iVar1 = *(int *)(pDVar4->submanager->path_pool_holder + 4);\r\n  iVar5 = _Collection_HighIndex(*(TCollection_Internal **)(iVar1 + 0x68));\r\n  cVar2 = FUN_0050fba0(quadtree,0,iVar5);\r\n  if (cVar2 == '\\0') {\r\n    uVar3 = 0;\r\n  }\r\n  else {\r\n    local_8 = *(undefined4 *)(*(int *)(iVar1 + 0x54) + 0x14);\r\n    *(int *)(*(int *)(iVar1 + 0x54) + 0x14) = prior;\r\n    _Vector_Init3Reversed(local_14);\r\n    _Vector_Init3Reversed(local_20);\r\n    uVar3 = FUN_0084d05c(*(undefined4 *)(iVar1 + 0x54),quadtree,local_14,local_20);\r\n    *(undefined4 *)(*(int *)(iVar1 + 0x54) + 0x14) = local_8;\r\n  }\r\n  return (bool)uVar3;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.22411760000977665,
+    "returncode": 0,
+    "response": {
+      "id": "4bfbacb8-ddff-4b6b-aaad-2179a1cdfafa",
+      "ok": true,
+      "result": {
+        "name": "TraceLineQuadTree",
+        "address": "006b7f88",
+        "blocks": [
+          {
+            "start": "006b7f88",
+            "end": "006b7fb7",
+            "size": 48,
+            "instructions": 18,
+            "successors": [
+              {
+                "address": "00705944",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00406b7c",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0050fba0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "006b8003",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "006b7fb8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": []
+          },
+          {
+            "start": "006b7fb8",
+            "end": "006b8002",
+            "size": 75,
+            "instructions": 25,
+            "successors": [
+              {
+                "address": "004a2144",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "004a2144",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0084d05c",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "006b8005",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "006b7f88"
+            ]
+          },
+          {
+            "start": "006b8003",
+            "end": "006b8004",
+            "size": 2,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "006b8005",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "006b7f88"
+            ]
+          },
+          {
+            "start": "006b8005",
+            "end": "006b800c",
+            "size": 8,
+            "instructions": 5,
+            "successors": [],
+            "predecessors": [
+              "006b7fb8",
+              "006b8003"
+            ]
+          }
+        ],
+        "num_blocks": 4,
+        "edges": 10
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.23515520000364631,
+    "returncode": 0,
+    "response": {
+      "id": "d007ea96-47b1-4644-b18d-35189754aeb6",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "006b7f93",
+            "to_address": "00705944",
+            "to_function": "GetDMScriptRoot",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006b7fa4",
+            "to_address": "00406b7c",
+            "to_function": "_Collection_HighIndex",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006b7faf",
+            "to_address": "0050fba0",
+            "to_function": "FUN_0050fba0",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006b7fb6",
+            "to_address": "006b8003",
+            "to_function": "TraceLineQuadTree",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "006b7fd2",
+            "to_address": "004a2144",
+            "to_function": "_Vector_Init3Reversed",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006b7fe2",
+            "to_address": "004a2144",
+            "to_function": "_Vector_Init3Reversed",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006b7ff3",
+            "to_address": "0084d05c",
+            "to_function": "FUN_0084d05c",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "006b8001",
+            "to_address": "006b8005",
+            "to_function": "TraceLineQuadTree",
+            "type": "UNCONDITIONAL_JUMP"
+          }
+        ],
+        "count": 8
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

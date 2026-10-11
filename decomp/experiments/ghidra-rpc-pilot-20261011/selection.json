@@ -1,0 +1,1662 @@
+{
+  "schema": 1,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8c5440fb5f3bc9ffb90de75d8412d11aa4cf3438e27116c6a4882479b92d2848",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "count": 40,
+  "selection_rule": "10 leaves,20 branches,5 loops,5 calls; shortest first, one normalized instruction shape per stratum; 8..100 bytes; not present in baseline; no FPU/SEH/image-data/indirect flow",
+  "scope": "Purposive small-function pilot; not random or representative of the whole game",
+  "census_sha256": "44beb2efc222ecd0ca4317d1fd3c860c939217ef254ff97e447de871372c6134",
+  "functions": [
+    {
+      "va": 4980956,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "666041a4314eb076653e49ae678a9ae392f7dd357d26651792cd35b1ea041df0",
+      "shape": "cmp dword ptr [eax + #], #;setg al;ret ",
+      "name": "sub_004C00DC",
+      "asm": [
+        {
+          "address": 4980956,
+          "bytes": "83782c00",
+          "text": "cmp dword ptr [eax + 0x2c], 0"
+        },
+        {
+          "address": 4980960,
+          "bytes": "0f9fc0",
+          "text": "setg al"
+        },
+        {
+          "address": 4980963,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5021160,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "7b8c3a3833d4eaf462b255e2f17ef65a576dde1bb5145f3d3575e042c87cf64e",
+      "shape": "test byte ptr [eax + #], #;setne al;ret ",
+      "name": "sub_004C9DE8",
+      "asm": [
+        {
+          "address": 5021160,
+          "bytes": "f6403c10",
+          "text": "test byte ptr [eax + 0x3c], 0x10"
+        },
+        {
+          "address": 5021164,
+          "bytes": "0f95c0",
+          "text": "setne al"
+        },
+        {
+          "address": 5021167,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5024920,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "72c09128cf946419bfb33343e06480934d47f4751fde11ea5fd2d1cc27ad32d1",
+      "shape": "cmp dword ptr [eax + #], #;setne al;ret ",
+      "name": "sub_004CAC98",
+      "asm": [
+        {
+          "address": 5024920,
+          "bytes": "83786800",
+          "text": "cmp dword ptr [eax + 0x68], 0"
+        },
+        {
+          "address": 5024924,
+          "bytes": "0f95c0",
+          "text": "setne al"
+        },
+        {
+          "address": 5024927,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5158264,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [
+        "indexed_memory"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "b1786ee848650bc73944ab061842040788bfd1710cd65353ed00f3d403ac1ab7",
+      "shape": "and edx, #;mov eax, dword ptr [eax + edx*# + #];ret ",
+      "name": "sub_004EB578",
+      "asm": [
+        {
+          "address": 5158264,
+          "bytes": "83e27f",
+          "text": "and edx, 0x7f"
+        },
+        {
+          "address": 5158267,
+          "bytes": "8b449030",
+          "text": "mov eax, dword ptr [eax + edx*4 + 0x30]"
+        },
+        {
+          "address": 5158271,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5165700,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "423ed5f730a95462f506b4f63b4cf56a0515158a045ff82ca28040ed9b6faaef",
+      "shape": "cmp byte ptr [eax + #], #;seta al;ret ",
+      "name": "sub_004ED284",
+      "asm": [
+        {
+          "address": 5165700,
+          "bytes": "80782001",
+          "text": "cmp byte ptr [eax + 0x20], 1"
+        },
+        {
+          "address": 5165704,
+          "bytes": "0f97c0",
+          "text": "seta al"
+        },
+        {
+          "address": 5165707,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5354136,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "f098b5f9b7a632ac4b703730beea038d0278bed6712c3f117b2f4e7600369e08",
+      "shape": "mov byte ptr [eax], #;mov byte ptr [eax + #], #;ret ",
+      "name": "sub_0051B298",
+      "asm": [
+        {
+          "address": 5354136,
+          "bytes": "c60000",
+          "text": "mov byte ptr [eax], 0"
+        },
+        {
+          "address": 5354139,
+          "bytes": "c6400100",
+          "text": "mov byte ptr [eax + 1], 0"
+        },
+        {
+          "address": 5354143,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5595180,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [
+        "indexed_memory"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "4c0fe76137dee5deac27a5e7751c5ef02c005c55d3f50febac7060226b56c7fd",
+      "shape": "mov eax, dword ptr [eax + #];mov ax, word ptr [eax + edx*#];ret ",
+      "name": "sub_0055602C",
+      "asm": [
+        {
+          "address": 5595180,
+          "bytes": "8b4020",
+          "text": "mov eax, dword ptr [eax + 0x20]"
+        },
+        {
+          "address": 5595183,
+          "bytes": "668b0450",
+          "text": "mov ax, word ptr [eax + edx*2]"
+        },
+        {
+          "address": 5595187,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 6265736,
+      "declared_bytes": 8,
+      "instruction_count": 5,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "482c3900b530212226351fc25abfc2c670eb232cad4aee8479e96d076a231173",
+      "shape": "and al, dl;cmp al, #;sbb eax, eax;inc eax;ret ",
+      "name": "sub_005F9B88",
+      "asm": [
+        {
+          "address": 6265736,
+          "bytes": "22c2",
+          "text": "and al, dl"
+        },
+        {
+          "address": 6265738,
+          "bytes": "3c01",
+          "text": "cmp al, 1"
+        },
+        {
+          "address": 6265740,
+          "bytes": "1bc0",
+          "text": "sbb eax, eax"
+        },
+        {
+          "address": 6265742,
+          "bytes": "40",
+          "text": "inc eax"
+        },
+        {
+          "address": 6265743,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 7261188,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "0f5966df41f60aa4abdb82be2818dc81420c9afe654979f2cc22001f6a4c1d51",
+      "shape": "movzx eax, byte ptr [eax + #];shr eax, #;ret ",
+      "name": "sub_006ECC04",
+      "asm": [
+        {
+          "address": 7261188,
+          "bytes": "0fb64006",
+          "text": "movzx eax, byte ptr [eax + 6]"
+        },
+        {
+          "address": 7261192,
+          "bytes": "c1e804",
+          "text": "shr eax, 4"
+        },
+        {
+          "address": 7261195,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 7435704,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "leaves",
+      "native_sha256": "c4a105423fdaa459d9d7ee827600290050daae5d751f78e2a9edf848f4a86a8b",
+      "shape": "cmp byte ptr [eax + #], #;sete al;ret ",
+      "name": "sub_007175B8",
+      "asm": [
+        {
+          "address": 7435704,
+          "bytes": "80787401",
+          "text": "cmp byte ptr [eax + 0x74], 1"
+        },
+        {
+          "address": 7435708,
+          "bytes": "0f94c0",
+          "text": "sete al"
+        },
+        {
+          "address": 7435711,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 7922840,
+      "declared_bytes": 8,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "7d1fe2bf3a6e0d060cac4bbc4d32bccf78472a52b170041b3b5754c0fbf8a472",
+      "shape": "test edx, edx;jle #;mov dword ptr [eax + #], edx;ret ",
+      "name": "sub_0078E498",
+      "asm": [
+        {
+          "address": 7922840,
+          "bytes": "85d2",
+          "text": "test edx, edx"
+        },
+        {
+          "address": 7922842,
+          "bytes": "7e03",
+          "text": "jle 0x78e49f"
+        },
+        {
+          "address": 7922844,
+          "bytes": "895034",
+          "text": "mov dword ptr [eax + 0x34], edx"
+        },
+        {
+          "address": 7922847,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 8522636,
+      "declared_bytes": 8,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "0d09596785c501626aa7ed68c39e557029ef8143fd7298034a8efcef8a0c4037",
+      "shape": "test edx, edx;jl #;mov dword ptr [eax + #], edx;ret ",
+      "name": "sub_00820B8C",
+      "asm": [
+        {
+          "address": 8522636,
+          "bytes": "85d2",
+          "text": "test edx, edx"
+        },
+        {
+          "address": 8522638,
+          "bytes": "7c03",
+          "text": "jl 0x820b93"
+        },
+        {
+          "address": 8522640,
+          "bytes": "895030",
+          "text": "mov dword ptr [eax + 0x30], edx"
+        },
+        {
+          "address": 8522643,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5027524,
+      "declared_bytes": 9,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "8034cc6910057c05d90c9c81c698f05b56543349f5e3c8cf494a17b63a81e50d",
+      "shape": "cmp dl, byte ptr [eax + #];je #;mov byte ptr [eax + #], dl;ret ",
+      "name": "sub_004CB6C4",
+      "asm": [
+        {
+          "address": 5027524,
+          "bytes": "3a506c",
+          "text": "cmp dl, byte ptr [eax + 0x6c]"
+        },
+        {
+          "address": 5027527,
+          "bytes": "7403",
+          "text": "je 0x4cb6cc"
+        },
+        {
+          "address": 5027529,
+          "bytes": "88506c",
+          "text": "mov byte ptr [eax + 0x6c], dl"
+        },
+        {
+          "address": 5027532,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5212640,
+      "declared_bytes": 9,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "b3978f46bf9db3b2cbaed325c591c001ec7c27fa228a7d771083a36975e04924",
+      "shape": "cmp edx, dword ptr [eax + #];je #;mov dword ptr [eax + #], edx;ret ",
+      "name": "sub_004F89E0",
+      "asm": [
+        {
+          "address": 5212640,
+          "bytes": "3b500c",
+          "text": "cmp edx, dword ptr [eax + 0xc]"
+        },
+        {
+          "address": 5212643,
+          "bytes": "7403",
+          "text": "je 0x4f89e8"
+        },
+        {
+          "address": 5212645,
+          "bytes": "89500c",
+          "text": "mov dword ptr [eax + 0xc], edx"
+        },
+        {
+          "address": 5212648,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 8388284,
+      "declared_bytes": 9,
+      "instruction_count": 5,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "74aa84e51c6d01a52adc0fcf5f96243f6d949e61dd9f9b487d717dbbb904f55b",
+      "shape": "xor eax, eax;test edx, edx;je #;mov al, #;ret ",
+      "name": "sub_007FFEBC",
+      "asm": [
+        {
+          "address": 8388284,
+          "bytes": "33c0",
+          "text": "xor eax, eax"
+        },
+        {
+          "address": 8388286,
+          "bytes": "85d2",
+          "text": "test edx, edx"
+        },
+        {
+          "address": 8388288,
+          "bytes": "7402",
+          "text": "je 0x7ffec4"
+        },
+        {
+          "address": 8388290,
+          "bytes": "b001",
+          "text": "mov al, 1"
+        },
+        {
+          "address": 8388292,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 9293128,
+      "declared_bytes": 9,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "520f68b0d2c7071e2ba5baee86ae71e3bd70616f78e228277985d29269ebab92",
+      "shape": "cmp ax, #;jbe #;mov al, #;ret ",
+      "name": "sub_008DCD48",
+      "asm": [
+        {
+          "address": 9293128,
+          "bytes": "663dff00",
+          "text": "cmp ax, 0xff"
+        },
+        {
+          "address": 9293132,
+          "bytes": "7602",
+          "text": "jbe 0x8dcd50"
+        },
+        {
+          "address": 9293134,
+          "bytes": "b02a",
+          "text": "mov al, 0x2a"
+        },
+        {
+          "address": 9293136,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5045984,
+      "declared_bytes": 10,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "882a4a0a547577e010014239a94cca4863fc3cb3703747976e15775e696faa48",
+      "shape": "cmp dword ptr [eax + #], #;jl #;dec dword ptr [eax + #];ret ",
+      "name": "sub_004CFEE0",
+      "asm": [
+        {
+          "address": 5045984,
+          "bytes": "83783401",
+          "text": "cmp dword ptr [eax + 0x34], 1"
+        },
+        {
+          "address": 5045988,
+          "bytes": "7c03",
+          "text": "jl 0x4cfee9"
+        },
+        {
+          "address": 5045990,
+          "bytes": "ff4834",
+          "text": "dec dword ptr [eax + 0x34]"
+        },
+        {
+          "address": 5045993,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5307420,
+      "declared_bytes": 10,
+      "instruction_count": 6,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "9498c6f574b57246a2e70b802b1d6c63f041f9022442aa97d279ed7239c37c8d",
+      "shape": "test al, al;je #;mov al, #;ret ;xor eax, eax;ret ",
+      "name": "sub_0050FC1C",
+      "asm": [
+        {
+          "address": 5307420,
+          "bytes": "84c0",
+          "text": "test al, al"
+        },
+        {
+          "address": 5307422,
+          "bytes": "7403",
+          "text": "je 0x50fc23"
+        },
+        {
+          "address": 5307424,
+          "bytes": "b001",
+          "text": "mov al, 1"
+        },
+        {
+          "address": 5307426,
+          "bytes": "c3",
+          "text": "ret "
+        },
+        {
+          "address": 5307427,
+          "bytes": "33c0",
+          "text": "xor eax, eax"
+        },
+        {
+          "address": 5307429,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5307432,
+      "declared_bytes": 10,
+      "instruction_count": 6,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "ffb45af148018a51a0bd4c3b843feaa731750b51c5ce444905d4d936a819dc22",
+      "shape": "test al, al;jne #;mov al, #;ret ;xor eax, eax;ret ",
+      "name": "sub_0050FC28",
+      "asm": [
+        {
+          "address": 5307432,
+          "bytes": "84c0",
+          "text": "test al, al"
+        },
+        {
+          "address": 5307434,
+          "bytes": "7503",
+          "text": "jne 0x50fc2f"
+        },
+        {
+          "address": 5307436,
+          "bytes": "b001",
+          "text": "mov al, 1"
+        },
+        {
+          "address": 5307438,
+          "bytes": "c3",
+          "text": "ret "
+        },
+        {
+          "address": 5307439,
+          "bytes": "33c0",
+          "text": "xor eax, eax"
+        },
+        {
+          "address": 5307441,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 7369068,
+      "declared_bytes": 10,
+      "instruction_count": 6,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "b0ea37d07d27935a74e4300dbc3f543e1ebcff57fadda9099279e79405c6cb40",
+      "shape": "cmp ecx, edx;jne #;xor eax, eax;ret ;mov eax, edx;ret ",
+      "name": "sub_0070716C",
+      "asm": [
+        {
+          "address": 7369068,
+          "bytes": "3bca",
+          "text": "cmp ecx, edx"
+        },
+        {
+          "address": 7369070,
+          "bytes": "7503",
+          "text": "jne 0x707173"
+        },
+        {
+          "address": 7369072,
+          "bytes": "33c0",
+          "text": "xor eax, eax"
+        },
+        {
+          "address": 7369074,
+          "bytes": "c3",
+          "text": "ret "
+        },
+        {
+          "address": 7369075,
+          "bytes": "8bc2",
+          "text": "mov eax, edx"
+        },
+        {
+          "address": 7369077,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 8675516,
+      "declared_bytes": 10,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "906049af8747b6f75ec2be0700ab16cbe62ddb7ed5d78aa1be1343ddfacb7746",
+      "shape": "cmp dword ptr [eax + #], #;jne #;mov dword ptr [eax + #], edx;ret ",
+      "name": "sub_008460BC",
+      "asm": [
+        {
+          "address": 8675516,
+          "bytes": "83780400",
+          "text": "cmp dword ptr [eax + 4], 0"
+        },
+        {
+          "address": 8675520,
+          "bytes": "7503",
+          "text": "jne 0x8460c5"
+        },
+        {
+          "address": 8675522,
+          "bytes": "895060",
+          "text": "mov dword ptr [eax + 0x60], edx"
+        },
+        {
+          "address": 8675525,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 9071756,
+      "declared_bytes": 10,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "dea4aae59e1239f5106ae84758be80169a76fcdf7b125b0ee4c50c5c56d6d3d2",
+      "shape": "cmp dword ptr [eax + #], #;jle #;dec dword ptr [eax + #];ret ",
+      "name": "sub_008A6C8C",
+      "asm": [
+        {
+          "address": 9071756,
+          "bytes": "83781400",
+          "text": "cmp dword ptr [eax + 0x14], 0"
+        },
+        {
+          "address": 9071760,
+          "bytes": "7e03",
+          "text": "jle 0x8a6c95"
+        },
+        {
+          "address": 9071762,
+          "bytes": "ff4814",
+          "text": "dec dword ptr [eax + 0x14]"
+        },
+        {
+          "address": 9071765,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5979656,
+      "declared_bytes": 11,
+      "instruction_count": 5,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "2f9ee8862c8821b261f5da467818b5ac715daef1fe34ac6719afa2aba11fa722",
+      "shape": "mov eax, dword ptr [eax + #];test eax, eax;je #;mov dword ptr [eax + #], edx;ret ",
+      "name": "sub_005B3E08",
+      "asm": [
+        {
+          "address": 5979656,
+          "bytes": "8b4008",
+          "text": "mov eax, dword ptr [eax + 8]"
+        },
+        {
+          "address": 5979659,
+          "bytes": "85c0",
+          "text": "test eax, eax"
+        },
+        {
+          "address": 5979661,
+          "bytes": "7403",
+          "text": "je 0x5b3e12"
+        },
+        {
+          "address": 5979663,
+          "bytes": "895006",
+          "text": "mov dword ptr [eax + 6], edx"
+        },
+        {
+          "address": 5979666,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 7369080,
+      "declared_bytes": 11,
+      "instruction_count": 7,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "9ddf07ddfdb955a75234c40da1d82134dc29db5351dfceaaeb69df58a88b5c7c",
+      "shape": "cmp ecx, edx;jne #;mov eax, ecx;dec eax;ret ;mov eax, ecx;ret ",
+      "name": "sub_00707178",
+      "asm": [
+        {
+          "address": 7369080,
+          "bytes": "3bca",
+          "text": "cmp ecx, edx"
+        },
+        {
+          "address": 7369082,
+          "bytes": "7504",
+          "text": "jne 0x707180"
+        },
+        {
+          "address": 7369084,
+          "bytes": "8bc1",
+          "text": "mov eax, ecx"
+        },
+        {
+          "address": 7369086,
+          "bytes": "48",
+          "text": "dec eax"
+        },
+        {
+          "address": 7369087,
+          "bytes": "c3",
+          "text": "ret "
+        },
+        {
+          "address": 7369088,
+          "bytes": "8bc1",
+          "text": "mov eax, ecx"
+        },
+        {
+          "address": 7369090,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 8222152,
+      "declared_bytes": 11,
+      "instruction_count": 5,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "379caad97138b63f6dbf1934ac31d291ab76b9ae8052d9290b324beb009f8726",
+      "shape": "mov ecx, dword ptr [eax + #];test ecx, ecx;je #;mov dword ptr [ecx + #], edx;ret ",
+      "name": "sub_007D75C8",
+      "asm": [
+        {
+          "address": 8222152,
+          "bytes": "8b4858",
+          "text": "mov ecx, dword ptr [eax + 0x58]"
+        },
+        {
+          "address": 8222155,
+          "bytes": "85c9",
+          "text": "test ecx, ecx"
+        },
+        {
+          "address": 8222157,
+          "bytes": "7403",
+          "text": "je 0x7d75d2"
+        },
+        {
+          "address": 8222159,
+          "bytes": "895158",
+          "text": "mov dword ptr [ecx + 0x58], edx"
+        },
+        {
+          "address": 8222162,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 8222164,
+      "declared_bytes": 11,
+      "instruction_count": 5,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "90835ee413339552890b188ef937fa3bc2a3ce098b73806f0b8e324da8748acd",
+      "shape": "mov ecx, dword ptr [eax + #];test ecx, ecx;je #;mov byte ptr [ecx + #], dl;ret ",
+      "name": "sub_007D75D4",
+      "asm": [
+        {
+          "address": 8222164,
+          "bytes": "8b4858",
+          "text": "mov ecx, dword ptr [eax + 0x58]"
+        },
+        {
+          "address": 8222167,
+          "bytes": "85c9",
+          "text": "test ecx, ecx"
+        },
+        {
+          "address": 8222169,
+          "bytes": "7403",
+          "text": "je 0x7d75de"
+        },
+        {
+          "address": 8222171,
+          "bytes": "88515c",
+          "text": "mov byte ptr [ecx + 0x5c], dl"
+        },
+        {
+          "address": 8222174,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 9075256,
+      "declared_bytes": 11,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "6b2e48db8d38d7dd61ced260b30a9b830cde62157405b6e85ea04b1226f26dcb",
+      "shape": "cmp dx, word ptr [eax + #];je #;mov word ptr [eax + #], dx;ret ",
+      "name": "sub_008A7A38",
+      "asm": [
+        {
+          "address": 9075256,
+          "bytes": "663b5014",
+          "text": "cmp dx, word ptr [eax + 0x14]"
+        },
+        {
+          "address": 9075260,
+          "bytes": "7404",
+          "text": "je 0x8a7a42"
+        },
+        {
+          "address": 9075262,
+          "bytes": "66895014",
+          "text": "mov word ptr [eax + 0x14], dx"
+        },
+        {
+          "address": 9075266,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 4915552,
+      "declared_bytes": 12,
+      "instruction_count": 7,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "0a659fd72f5ba9d6221113840818a47e7f89b6572e0ae02257a2266ddec72936",
+      "shape": "add al, #;sub al, #;jae #;mov al, #;ret ;xor eax, eax;ret ",
+      "name": "sub_004B0160",
+      "asm": [
+        {
+          "address": 4915552,
+          "bytes": "04d0",
+          "text": "add al, 0xd0"
+        },
+        {
+          "address": 4915554,
+          "bytes": "2c0a",
+          "text": "sub al, 0xa"
+        },
+        {
+          "address": 4915556,
+          "bytes": "7303",
+          "text": "jae 0x4b0169"
+        },
+        {
+          "address": 4915558,
+          "bytes": "b001",
+          "text": "mov al, 1"
+        },
+        {
+          "address": 4915560,
+          "bytes": "c3",
+          "text": "ret "
+        },
+        {
+          "address": 4915561,
+          "bytes": "33c0",
+          "text": "xor eax, eax"
+        },
+        {
+          "address": 4915563,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5354124,
+      "declared_bytes": 12,
+      "instruction_count": 6,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "25092257a75fc7051ca67f20a273f0f6b695571ed7039361ec422fff8f2dfce9",
+      "shape": "test eax, eax;jl #;cmp eax, #;jle #;xor eax, eax;ret ",
+      "name": "sub_0051B28C",
+      "asm": [
+        {
+          "address": 5354124,
+          "bytes": "85c0",
+          "text": "test eax, eax"
+        },
+        {
+          "address": 5354126,
+          "bytes": "7c05",
+          "text": "jl 0x51b295"
+        },
+        {
+          "address": 5354128,
+          "bytes": "83f807",
+          "text": "cmp eax, 7"
+        },
+        {
+          "address": 5354131,
+          "bytes": "7e02",
+          "text": "jle 0x51b297"
+        },
+        {
+          "address": 5354133,
+          "bytes": "33c0",
+          "text": "xor eax, eax"
+        },
+        {
+          "address": 5354135,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 8852156,
+      "declared_bytes": 12,
+      "instruction_count": 6,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "native_sha256": "39f2038f352ad5e175d59155adc9e68b91dc2f3c75b7651fa1cc4dda017b404c",
+      "shape": "cmp dword ptr [eax + #], #;je #;mov al, #;ret ;xor eax, eax;ret ",
+      "name": "sub_008712BC",
+      "asm": [
+        {
+          "address": 8852156,
+          "bytes": "83784000",
+          "text": "cmp dword ptr [eax + 0x40], 0"
+        },
+        {
+          "address": 8852160,
+          "bytes": "7403",
+          "text": "je 0x8712c5"
+        },
+        {
+          "address": 8852162,
+          "bytes": "b001",
+          "text": "mov al, 1"
+        },
+        {
+          "address": 8852164,
+          "bytes": "c3",
+          "text": "ret "
+        },
+        {
+          "address": 8852165,
+          "bytes": "33c0",
+          "text": "xor eax, eax"
+        },
+        {
+          "address": 8852167,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 9019928,
+      "declared_bytes": 18,
+      "instruction_count": 8,
+      "features": [
+        "back_edges",
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "loops",
+      "native_sha256": "d660e3b0b038ae2294133c26f0c928803498946078bce3675e137d727f9c8a02",
+      "shape": "mov edx, #;cmp eax, edx;jle #;add edx, edx;cmp eax, edx;jg #;mov eax, edx;ret ",
+      "name": "sub_0089A218",
+      "asm": [
+        {
+          "address": 9019928,
+          "bytes": "ba01000000",
+          "text": "mov edx, 1"
+        },
+        {
+          "address": 9019933,
+          "bytes": "3bc2",
+          "text": "cmp eax, edx"
+        },
+        {
+          "address": 9019935,
+          "bytes": "7e06",
+          "text": "jle 0x89a227"
+        },
+        {
+          "address": 9019937,
+          "bytes": "03d2",
+          "text": "add edx, edx"
+        },
+        {
+          "address": 9019939,
+          "bytes": "3bc2",
+          "text": "cmp eax, edx"
+        },
+        {
+          "address": 9019941,
+          "bytes": "7ffa",
+          "text": "jg 0x89a221"
+        },
+        {
+          "address": 9019943,
+          "bytes": "8bc2",
+          "text": "mov eax, edx"
+        },
+        {
+          "address": 9019945,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5551156,
+      "declared_bytes": 20,
+      "instruction_count": 9,
+      "features": [
+        "back_edges",
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "loops",
+      "native_sha256": "6d1dad97c9a2e279862a3778e43f2aed819f8443afd55932e8608040f7321263",
+      "shape": "mov eax, dword ptr [eax + #];test eax, eax;je #;cmp dx, word ptr [eax];je #;mov eax, dword ptr [eax + #];test eax, eax;jne #;ret ",
+      "name": "sub_0054B434",
+      "asm": [
+        {
+          "address": 5551156,
+          "bytes": "8b4004",
+          "text": "mov eax, dword ptr [eax + 4]"
+        },
+        {
+          "address": 5551159,
+          "bytes": "85c0",
+          "text": "test eax, eax"
+        },
+        {
+          "address": 5551161,
+          "bytes": "740c",
+          "text": "je 0x54b447"
+        },
+        {
+          "address": 5551163,
+          "bytes": "663b10",
+          "text": "cmp dx, word ptr [eax]"
+        },
+        {
+          "address": 5551166,
+          "bytes": "7407",
+          "text": "je 0x54b447"
+        },
+        {
+          "address": 5551168,
+          "bytes": "8b4010",
+          "text": "mov eax, dword ptr [eax + 0x10]"
+        },
+        {
+          "address": 5551171,
+          "bytes": "85c0",
+          "text": "test eax, eax"
+        },
+        {
+          "address": 5551173,
+          "bytes": "75f4",
+          "text": "jne 0x54b43b"
+        },
+        {
+          "address": 5551175,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 8976604,
+      "declared_bytes": 20,
+      "instruction_count": 6,
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "indexed_memory"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "loops",
+      "native_sha256": "bf53ab0304b95117bb056e287de4fa1fb3e28ad2390b91a27485a0245d0feb1c",
+      "shape": "xor edx, edx;mov dword ptr [eax + edx*# + #], #;inc edx;cmp edx, #;jne #;ret ",
+      "name": "sub_0088F8DC",
+      "asm": [
+        {
+          "address": 8976604,
+          "bytes": "33d2",
+          "text": "xor edx, edx"
+        },
+        {
+          "address": 8976606,
+          "bytes": "c7849090000000ffffffff",
+          "text": "mov dword ptr [eax + edx*4 + 0x90], 0xffffffff"
+        },
+        {
+          "address": 8976617,
+          "bytes": "42",
+          "text": "inc edx"
+        },
+        {
+          "address": 8976618,
+          "bytes": "83fa08",
+          "text": "cmp edx, 8"
+        },
+        {
+          "address": 8976621,
+          "bytes": "75ef",
+          "text": "jne 0x88f8de"
+        },
+        {
+          "address": 8976623,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 7623352,
+      "declared_bytes": 22,
+      "instruction_count": 9,
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "loops",
+      "native_sha256": "a2aefbaecfb5d6e99325152a948f686ad32e68e2b6ba2297cddf09b1ed29456a",
+      "shape": "push ebx;mov ecx, #;mov eax, edx;mov dword ptr [eax], #;add eax, #;dec ecx;jne #;pop ebx;ret ",
+      "name": "sub_007452B8",
+      "asm": [
+        {
+          "address": 7623352,
+          "bytes": "53",
+          "text": "push ebx"
+        },
+        {
+          "address": 7623353,
+          "bytes": "b903000000",
+          "text": "mov ecx, 3"
+        },
+        {
+          "address": 7623358,
+          "bytes": "8bc2",
+          "text": "mov eax, edx"
+        },
+        {
+          "address": 7623360,
+          "bytes": "c70000409c46",
+          "text": "mov dword ptr [eax], 0x469c4000"
+        },
+        {
+          "address": 7623366,
+          "bytes": "83c004",
+          "text": "add eax, 4"
+        },
+        {
+          "address": 7623369,
+          "bytes": "49",
+          "text": "dec ecx"
+        },
+        {
+          "address": 7623370,
+          "bytes": "75f4",
+          "text": "jne 0x7452c0"
+        },
+        {
+          "address": 7623372,
+          "bytes": "5b",
+          "text": "pop ebx"
+        },
+        {
+          "address": 7623373,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 9255240,
+      "declared_bytes": 22,
+      "instruction_count": 11,
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "loops",
+      "native_sha256": "616ad5ff5a99a5b8539ef08fe44a88de1fb01062fe9a3e0172f9b379cc40208d",
+      "shape": "push ebx;test ecx, ecx;jle #;mov bx, word ptr [edx];mov word ptr [eax], bx;add edx, #;add eax, #;dec ecx;jne #;pop ebx;ret ",
+      "name": "sub_008D3948",
+      "asm": [
+        {
+          "address": 9255240,
+          "bytes": "53",
+          "text": "push ebx"
+        },
+        {
+          "address": 9255241,
+          "bytes": "85c9",
+          "text": "test ecx, ecx"
+        },
+        {
+          "address": 9255243,
+          "bytes": "7e0f",
+          "text": "jle 0x8d395c"
+        },
+        {
+          "address": 9255245,
+          "bytes": "668b1a",
+          "text": "mov bx, word ptr [edx]"
+        },
+        {
+          "address": 9255248,
+          "bytes": "668918",
+          "text": "mov word ptr [eax], bx"
+        },
+        {
+          "address": 9255251,
+          "bytes": "83c202",
+          "text": "add edx, 2"
+        },
+        {
+          "address": 9255254,
+          "bytes": "83c002",
+          "text": "add eax, 2"
+        },
+        {
+          "address": 9255257,
+          "bytes": "49",
+          "text": "dec ecx"
+        },
+        {
+          "address": 9255258,
+          "bytes": "75f1",
+          "text": "jne 0x8d394d"
+        },
+        {
+          "address": 9255260,
+          "bytes": "5b",
+          "text": "pop ebx"
+        },
+        {
+          "address": 9255261,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 4982860,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [
+        "direct_calls",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        4914444
+      ],
+      "unresolved_direct_targets": [],
+      "group": "calls",
+      "native_sha256": "e2addd20c53b9e82fbe2fe8eade9408e74158b36ea34ad97614582a902d5e208",
+      "shape": "push #;call #;ret ",
+      "name": "sub_004C084C",
+      "asm": [
+        {
+          "address": 4982860,
+          "bytes": "6a01",
+          "text": "push 1"
+        },
+        {
+          "address": 4982862,
+          "bytes": "e8b9f4feff",
+          "text": "call 0x4afd0c"
+        },
+        {
+          "address": 4982867,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5068068,
+      "declared_bytes": 8,
+      "instruction_count": 4,
+      "features": [
+        "direct_calls",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        5058336
+      ],
+      "unresolved_direct_targets": [],
+      "group": "calls",
+      "native_sha256": "34ebeb86df8d90f096e16c4a0ed19b1a0fca33d36f028f8fa21ecab816868e2a",
+      "shape": "push edx;call #;pop ecx;ret ",
+      "name": "sub_004D5524",
+      "asm": [
+        {
+          "address": 5068068,
+          "bytes": "52",
+          "text": "push edx"
+        },
+        {
+          "address": 5068069,
+          "bytes": "e8f6d9ffff",
+          "text": "call 0x4d2f20"
+        },
+        {
+          "address": 5068074,
+          "bytes": "59",
+          "text": "pop ecx"
+        },
+        {
+          "address": 5068075,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5334420,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [
+        "direct_calls"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        5332096
+      ],
+      "unresolved_direct_targets": [],
+      "group": "calls",
+      "native_sha256": "bc2340779849412e55d8a1d8be1df126155c22930c13a0a5fbfeeccf6c2179f1",
+      "shape": "xor ecx, ecx;call #;ret ",
+      "name": "sub_00516594",
+      "asm": [
+        {
+          "address": 5334420,
+          "bytes": "33c9",
+          "text": "xor ecx, ecx"
+        },
+        {
+          "address": 5334422,
+          "bytes": "e8e5f6ffff",
+          "text": "call 0x515c80"
+        },
+        {
+          "address": 5334427,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5745016,
+      "declared_bytes": 8,
+      "instruction_count": 4,
+      "features": [
+        "direct_calls",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        4230516
+      ],
+      "unresolved_direct_targets": [],
+      "group": "calls",
+      "native_sha256": "bbd363a628df45841f363f58cfd9136324c40cbff9e6dc36d0f7d7ea683e92a4",
+      "shape": "push edx;push eax;call #;ret ",
+      "name": "sub_0057A978",
+      "asm": [
+        {
+          "address": 5745016,
+          "bytes": "52",
+          "text": "push edx"
+        },
+        {
+          "address": 5745017,
+          "bytes": "50",
+          "text": "push eax"
+        },
+        {
+          "address": 5745018,
+          "bytes": "e8f5e3e8ff",
+          "text": "call 0x408d74"
+        },
+        {
+          "address": 5745023,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    },
+    {
+      "va": 5952088,
+      "declared_bytes": 8,
+      "instruction_count": 3,
+      "features": [
+        "direct_calls"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        5951580
+      ],
+      "unresolved_direct_targets": [],
+      "group": "calls",
+      "native_sha256": "29da13c933683bd5806d57b7784baffd32c5b7a91e6c72a49b9ace7ae4108460",
+      "shape": "mov dl, #;call #;ret ",
+      "name": "sub_005AD258",
+      "asm": [
+        {
+          "address": 5952088,
+          "bytes": "b201",
+          "text": "mov dl, 1"
+        },
+        {
+          "address": 5952090,
+          "bytes": "e8fdfdffff",
+          "text": "call 0x5ad05c"
+        },
+        {
+          "address": 5952095,
+          "bytes": "c3",
+          "text": "ret "
+        }
+      ]
+    }
+  ]
+}

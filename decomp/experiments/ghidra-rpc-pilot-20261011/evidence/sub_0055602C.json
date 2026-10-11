@@ -1,0 +1,102 @@
+{
+  "va": 5595180,
+  "name": "sub_0055602C",
+  "bytes": {
+    "seconds": 0.22330199999851175,
+    "returncode": 0,
+    "response": {
+      "id": "cafe950e-f6ec-4007-abca-d7415b5e8194",
+      "ok": true,
+      "result": {
+        "address": "0055602c",
+        "length": 8,
+        "hex": "8b4020668b0450c3",
+        "hexdump": "0055602c  8b 40 20 66 8b 04 50 c3                           |.@ f..P.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.27669919999607373,
+    "returncode": 0,
+    "response": {
+      "id": "27140740-52ff-4bc1-baa2-e4eb0edde74c",
+      "ok": true,
+      "result": {
+        "name": "FUN_0055602c",
+        "address": "0055602c",
+        "signature": "undefined4 FUN_0055602c(int param_1,int param_2);",
+        "c_code": "\r\nundefined4 FUN_0055602c(int param_1,int param_2)\r\n\r\n{\r\n  return CONCAT22((short)((uint)*(int *)(param_1 + 0x20) >> 0x10),\r\n                  *(undefined2 *)(*(int *)(param_1 + 0x20) + param_2 * 2));\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.25302499999816064,
+    "returncode": 0,
+    "response": {
+      "id": "8e488ba6-382f-47de-80ac-dfb2544882a0",
+      "ok": true,
+      "result": {
+        "name": "FUN_0055602c",
+        "address": "0055602c",
+        "blocks": [
+          {
+            "start": "0055602c",
+            "end": "00556033",
+            "size": 8,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "00555fd8",
+              "005574aa",
+              "005574e3",
+              "005574e3",
+              "005574e3",
+              "005574e3",
+              "005574e3",
+              "005574e3",
+              "005575ca",
+              "005575ca",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "0055762e",
+              "00555e09",
+              "00555e2b",
+              "00555e4b",
+              "00555e4b",
+              "00555e85",
+              "00555e85",
+              "00555e85",
+              "00555efd",
+              "00556aae",
+              "00556b0d"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 0
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.23812850000103936,
+    "returncode": 0,
+    "response": {
+      "id": "3a6e1642-5351-4855-b37e-06b071cb3a4a",
+      "ok": true,
+      "result": {
+        "xrefs": [],
+        "count": 0
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

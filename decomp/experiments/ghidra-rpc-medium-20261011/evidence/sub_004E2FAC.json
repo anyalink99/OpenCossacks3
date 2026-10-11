@@ -1,0 +1,169 @@
+{
+  "va": 5124012,
+  "name": "sub_004E2FAC",
+  "bytes": {
+    "seconds": 0.18740740000794176,
+    "returncode": 0,
+    "response": {
+      "id": "ade19e2e-5bb5-4a04-bee9-84eaebac0a44",
+      "ok": true,
+      "result": {
+        "address": "004e2fac",
+        "length": 262,
+        "hex": "558bec83c4e0535657894df88955fc8b905c0100008b72088b401c8945ece9d10000008b55fc8b028345fc048b55f88b0a8b550c8b14918b4df88b49048b5d0c8b0c998b5df88b5b088b7d0c8b1cbbff450c33ff897df0895de0894de48955e88b55f03b55ec0f838800000033d233c98a500233db8a48018a18895df483c0038b1c968b7df4039c8e00040000039cbe000800008b7de8c1fb10881f8b9c96000c00008b7df4039c8e00100000039cbe001400008b7de4c1fb10881f8b94960014000003948e001800008b4df403948e001c00008b4de0c1fa108811ff45f0ff45e0ff45e4ff45e88b55f03b55ec0f8278ffffffff4d080f8926ffffff5f5e5b8be55dc20800",
+        "hexdump": "004e2fac  55 8b ec 83 c4 e0 53 56  57 89 4d f8 89 55 fc 8b  |U.....SVW.M..U..|\n004e2fbc  90 5c 01 00 00 8b 72 08  8b 40 1c 89 45 ec e9 d1  |.\\....r..@..E...|\n004e2fcc  00 00 00 8b 55 fc 8b 02  83 45 fc 04 8b 55 f8 8b  |....U....E...U..|\n004e2fdc  0a 8b 55 0c 8b 14 91 8b  4d f8 8b 49 04 8b 5d 0c  |..U.....M..I..].|\n004e2fec  8b 0c 99 8b 5d f8 8b 5b  08 8b 7d 0c 8b 1c bb ff  |....]..[..}.....|\n004e2ffc  45 0c 33 ff 89 7d f0 89  5d e0 89 4d e4 89 55 e8  |E.3..}..]..M..U.|\n004e300c  8b 55 f0 3b 55 ec 0f 83  88 00 00 00 33 d2 33 c9  |.U.;U.......3.3.|\n004e301c  8a 50 02 33 db 8a 48 01  8a 18 89 5d f4 83 c0 03  |.P.3..H....]....|\n004e302c  8b 1c 96 8b 7d f4 03 9c  8e 00 04 00 00 03 9c be  |....}...........|\n004e303c  00 08 00 00 8b 7d e8 c1  fb 10 88 1f 8b 9c 96 00  |.....}..........|\n004e304c  0c 00 00 8b 7d f4 03 9c  8e 00 10 00 00 03 9c be  |....}...........|\n004e305c  00 14 00 00 8b 7d e4 c1  fb 10 88 1f 8b 94 96 00  |.....}..........|\n004e306c  14 00 00 03 94 8e 00 18  00 00 8b 4d f4 03 94 8e  |...........M....|\n004e307c  00 1c 00 00 8b 4d e0 c1  fa 10 88 11 ff 45 f0 ff  |.....M.......E..|\n004e308c  45 e0 ff 45 e4 ff 45 e8  8b 55 f0 3b 55 ec 0f 82  |E..E..E..U.;U...|\n004e309c  78 ff ff ff ff 4d 08 0f  89 26 ff ff ff 5f 5e 5b  |x....M...&..._^[|\n004e30ac  8b e5 5d c2 08 00                                 |..]...|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.19475080000120215,
+    "returncode": 0,
+    "response": {
+      "id": "c270c983-c003-4ef8-becf-77ed3a82625d",
+      "ok": true,
+      "result": {
+        "name": "FUN_004e2fac",
+        "address": "004e2fac",
+        "signature": "void FUN_004e2fac(int param_1,undefined4 *param_2,int *param_3,int param_4,int param_5);",
+        "c_code": "\r\nvoid FUN_004e2fac(int param_1,undefined4 *param_2,int *param_3,int param_4,int param_5)\r\n\r\n{\r\n  int iVar1;\r\n  uint uVar2;\r\n  byte *pbVar3;\r\n  uint uVar4;\r\n  uint uVar5;\r\n  uint uVar6;\r\n  undefined1 *local_24;\r\n  undefined1 *local_20;\r\n  undefined1 *local_1c;\r\n  uint local_14;\r\n  undefined4 *local_8;\r\n  \r\n  iVar1 = *(int *)(*(int *)(param_1 + 0x15c) + 8);\r\n  uVar2 = *(uint *)(param_1 + 0x1c);\r\n  local_8 = param_2;\r\n  while( true ) {\r\n    param_4 = param_4 + -1;\r\n    if (param_4 < 0) break;\r\n    pbVar3 = (byte *)*local_8;\r\n    local_8 = local_8 + 1;\r\n    local_1c = *(undefined1 **)(*param_3 + param_5 * 4);\r\n    local_20 = *(undefined1 **)(param_3[1] + param_5 * 4);\r\n    local_24 = *(undefined1 **)(param_3[2] + param_5 * 4);\r\n    param_5 = param_5 + 1;\r\n    local_14 = 0;\r\n    if (uVar2 != 0) {\r\n      do {\r\n        uVar5 = (uint)pbVar3[2];\r\n        uVar4 = (uint)pbVar3[1];\r\n        uVar6 = (uint)*pbVar3;\r\n        pbVar3 = pbVar3 + 3;\r\n        *local_1c = (char)((uint)(*(int *)(iVar1 + uVar5 * 4) + *(int *)(iVar1 + 0x400 + uVar4 * 4)\r\n                                 + *(int *)(iVar1 + 0x800 + uVar6 * 4)) >> 0x10);\r\n        *local_20 = (char)((uint)(*(int *)(iVar1 + 0xc00 + uVar5 * 4) +\r\n                                  *(int *)(iVar1 + 0x1000 + uVar4 * 4) +\r\n                                 *(int *)(iVar1 + 0x1400 + uVar6 * 4)) >> 0x10);\r\n        *local_24 = (char)((uint)(*(int *)(iVar1 + 0x1400 + uVar5 * 4) +\r\n                                  *(int *)(iVar1 + 0x1800 + uVar4 * 4) +\r\n                                 *(int *)(iVar1 + 0x1c00 + uVar6 * 4)) >> 0x10);\r\n        local_14 = local_14 + 1;\r\n        local_24 = local_24 + 1;\r\n        local_20 = local_20 + 1;\r\n        local_1c = local_1c + 1;\r\n      } while (local_14 < uVar2);\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.20730829999956768,
+    "returncode": 0,
+    "response": {
+      "id": "c7a83a2f-5b0b-4e00-9272-b3b3c0c19a94",
+      "ok": true,
+      "result": {
+        "name": "FUN_004e2fac",
+        "address": "004e2fac",
+        "blocks": [
+          {
+            "start": "004e2fac",
+            "end": "004e2fce",
+            "size": 35,
+            "instructions": 13,
+            "successors": [
+              {
+                "address": "004e30a0",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": []
+          },
+          {
+            "start": "004e2fcf",
+            "end": "004e3017",
+            "size": 73,
+            "instructions": 24,
+            "successors": [
+              {
+                "address": "004e30a0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004e3018",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004e30a0"
+            ]
+          },
+          {
+            "start": "004e3018",
+            "end": "004e309f",
+            "size": 136,
+            "instructions": 36,
+            "successors": [
+              {
+                "address": "004e3018",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004e30a0",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004e3018",
+              "004e2fcf"
+            ]
+          },
+          {
+            "start": "004e30a0",
+            "end": "004e30a8",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004e2fcf",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004e30a9",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004e2fac",
+              "004e2fcf",
+              "004e3018"
+            ]
+          },
+          {
+            "start": "004e30a9",
+            "end": "004e30b1",
+            "size": 9,
+            "instructions": 6,
+            "successors": [],
+            "predecessors": [
+              "004e30a0"
+            ]
+          }
+        ],
+        "num_blocks": 5,
+        "edges": 7
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.1828529000049457,
+    "returncode": 0,
+    "response": {
+      "id": "87dd8da5-9f58-4cb6-adef-71b5a1aa7a3b",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "004e2fca",
+            "to_address": "004e30a0",
+            "to_function": "FUN_004e2fac",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004e3012",
+            "to_address": "004e30a0",
+            "to_function": "FUN_004e2fac",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004e309a",
+            "to_address": "004e3018",
+            "to_function": "FUN_004e2fac",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004e30a3",
+            "to_address": "004e2fcf",
+            "to_function": "FUN_004e2fac",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 4
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

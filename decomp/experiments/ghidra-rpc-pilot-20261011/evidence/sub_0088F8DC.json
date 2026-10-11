@@ -1,0 +1,115 @@
+{
+  "va": 8976604,
+  "name": "sub_0088F8DC",
+  "bytes": {
+    "seconds": 0.22631090000504628,
+    "returncode": 0,
+    "response": {
+      "id": "a469347c-e3ec-4462-a569-de4a65f1cb20",
+      "ok": true,
+      "result": {
+        "address": "0088f8dc",
+        "length": 20,
+        "hex": "33d2c7849090000000ffffffff4283fa0875efc3",
+        "hexdump": "0088f8dc  33 d2 c7 84 90 90 00 00  00 ff ff ff ff 42 83 fa  |3............B..|\n0088f8ec  08 75 ef c3                                       |.u..|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.20744149999518413,
+    "returncode": 0,
+    "response": {
+      "id": "431f3079-8f43-4297-83d1-9e4b71ff7bc4",
+      "ok": true,
+      "result": {
+        "name": "FUN_0088f8dc",
+        "address": "0088f8dc",
+        "signature": "void FUN_0088f8dc(int param_1);",
+        "c_code": "\r\nvoid FUN_0088f8dc(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  \r\n  iVar1 = 0;\r\n  do {\r\n    *(undefined4 *)(param_1 + 0x90 + iVar1 * 4) = 0xffffffff;\r\n    iVar1 = iVar1 + 1;\r\n  } while (iVar1 != 8);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.22561040001164656,
+    "returncode": 0,
+    "response": {
+      "id": "50b538cb-7ba7-47a7-99f5-b28eff806b38",
+      "ok": true,
+      "result": {
+        "name": "FUN_0088f8dc",
+        "address": "0088f8dc",
+        "blocks": [
+          {
+            "start": "0088f8dc",
+            "end": "0088f8dd",
+            "size": 2,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "0088f8de",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0088f9fc",
+              "0088fa20",
+              "0055f892"
+            ]
+          },
+          {
+            "start": "0088f8de",
+            "end": "0088f8ee",
+            "size": 17,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "0088f8de",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0088f8ef",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0088f8de",
+              "0088f8dc"
+            ]
+          },
+          {
+            "start": "0088f8ef",
+            "end": "0088f8ef",
+            "size": 1,
+            "instructions": 1,
+            "successors": [],
+            "predecessors": [
+              "0088f8de"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 3
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.21632490000047255,
+    "returncode": 0,
+    "response": {
+      "id": "864b4be2-daf3-4b52-a3cd-14fb67bd501e",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "0088f8ed",
+            "to_address": "0088f8de",
+            "to_function": "FUN_0088f8dc",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

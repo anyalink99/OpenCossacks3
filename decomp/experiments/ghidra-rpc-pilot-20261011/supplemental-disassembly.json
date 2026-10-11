@@ -1,0 +1,29 @@
+{
+  "0x004AFD0C": {
+    "seconds": 0.3013457000051858,
+    "returncode": 0,
+    "response": {
+      "id": "efdc1432-edc0-4dab-9c0f-77394b734dd4",
+      "ok": true,
+      "result": {
+        "address": "004afd0c",
+        "count": 5,
+        "listing": "004afd0c  ff 25 94 7c 90 00  JMP      dword ptr [0x00907c94]\n004afd14  ff 25 90 7c 90 00  JMP      dword ptr [0x00907c90]\n004afd1c  ff 25 8c 7c 90 00  JMP      dword ptr [0x00907c8c]\n004afd24  ff 25 88 7c 90 00  JMP      dword ptr [0x00907c88]\n004afd2c  ff 25 84 7c 90 00  JMP      dword ptr [0x00907c84]"
+      }
+    }
+  },
+  "0x007175B8": {
+    "seconds": 0.23049750000063796,
+    "returncode": 0,
+    "response": {
+      "id": "d1e4d8d0-7d39-4aeb-abd6-9408e4f7a481",
+      "ok": true,
+      "result": {
+        "address": "007175b8",
+        "count": 5,
+        "listing": "007175c0  8b 40 58           MOV      EAX,dword ptr [EAX + 0x58]\n007175c3  8b 40 34           MOV      EAX,dword ptr [EAX + 0x34]\n007175c6  8a 80 d2 00 00 00  MOV      AL,byte ptr [EAX + 0xd2]\n007175cc  c3                 RET\n007175d0  53                 PUSH     EBX",
+        "warning": "No instruction at 0x007175B8; disassembly started from the next available instruction at 007175c0."
+      }
+    }
+  }
+}

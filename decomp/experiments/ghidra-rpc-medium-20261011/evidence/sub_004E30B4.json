@@ -1,0 +1,169 @@
+{
+  "va": 5124276,
+  "name": "sub_004E30B4",
+  "bytes": {
+    "seconds": 0.19431199999235105,
+    "returncode": 0,
+    "response": {
+      "id": "32deee4a-09c4-48de-a979-6c23c6d0bbe5",
+      "ok": true,
+      "result": {
+        "address": "004e30b4",
+        "length": 140,
+        "hex": "558bec83c4e8535657894df88955fc8b905c0100008b72088b401c8945e8eb5e8b55fc8b028345fc048b55f88b0a8b550c8b0c91ff450c33d23b55e8734033db428a5802895df433db8a5801895df033db8a1883c003895dec8b5df48b7df08b1c9e039cbe000400008b7dec039cbe00080000c1fb108819413b55e872c0ff4d08799d5f5e5b8be55dc20800",
+        "hexdump": "004e30b4  55 8b ec 83 c4 e8 53 56  57 89 4d f8 89 55 fc 8b  |U.....SVW.M..U..|\n004e30c4  90 5c 01 00 00 8b 72 08  8b 40 1c 89 45 e8 eb 5e  |.\\....r..@..E..^|\n004e30d4  8b 55 fc 8b 02 83 45 fc  04 8b 55 f8 8b 0a 8b 55  |.U....E...U....U|\n004e30e4  0c 8b 0c 91 ff 45 0c 33  d2 3b 55 e8 73 40 33 db  |.....E.3.;U.s@3.|\n004e30f4  42 8a 58 02 89 5d f4 33  db 8a 58 01 89 5d f0 33  |B.X..].3..X..].3|\n004e3104  db 8a 18 83 c0 03 89 5d  ec 8b 5d f4 8b 7d f0 8b  |.......]..]..}..|\n004e3114  1c 9e 03 9c be 00 04 00  00 8b 7d ec 03 9c be 00  |..........}.....|\n004e3124  08 00 00 c1 fb 10 88 19  41 3b 55 e8 72 c0 ff 4d  |........A;U.r..M|\n004e3134  08 79 9d 5f 5e 5b 8b e5  5d c2 08 00              |.y._^[..]...|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.21435110000311397,
+    "returncode": 0,
+    "response": {
+      "id": "bab2b1c6-945c-48b0-9f72-e429ff057bc3",
+      "ok": true,
+      "result": {
+        "name": "FUN_004e30b4",
+        "address": "004e30b4",
+        "signature": "void FUN_004e30b4(int param_1,undefined4 *param_2,int *param_3,int param_4,int param_5);",
+        "c_code": "\r\nvoid FUN_004e30b4(int param_1,undefined4 *param_2,int *param_3,int param_4,int param_5)\r\n\r\n{\r\n  byte *pbVar1;\r\n  byte *pbVar2;\r\n  byte bVar3;\r\n  int iVar4;\r\n  uint uVar5;\r\n  byte *pbVar6;\r\n  undefined1 *puVar7;\r\n  uint uVar8;\r\n  undefined4 *local_8;\r\n  \r\n  iVar4 = *(int *)(*(int *)(param_1 + 0x15c) + 8);\r\n  uVar5 = *(uint *)(param_1 + 0x1c);\r\n  local_8 = param_2;\r\n  while( true ) {\r\n    param_4 = param_4 + -1;\r\n    if (param_4 < 0) break;\r\n    pbVar6 = (byte *)*local_8;\r\n    local_8 = local_8 + 1;\r\n    puVar7 = *(undefined1 **)(*param_3 + param_5 * 4);\r\n    param_5 = param_5 + 1;\r\n    uVar8 = 0;\r\n    if (uVar5 != 0) {\r\n      do {\r\n        uVar8 = uVar8 + 1;\r\n        pbVar1 = pbVar6 + 2;\r\n        pbVar2 = pbVar6 + 1;\r\n        bVar3 = *pbVar6;\r\n        pbVar6 = pbVar6 + 3;\r\n        *puVar7 = (char)((uint)(*(int *)(iVar4 + (uint)*pbVar1 * 4) +\r\n                                *(int *)(iVar4 + 0x400 + (uint)*pbVar2 * 4) +\r\n                               *(int *)(iVar4 + 0x800 + (uint)bVar3 * 4)) >> 0x10);\r\n        puVar7 = puVar7 + 1;\r\n      } while (uVar8 < uVar5);\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21463529999891762,
+    "returncode": 0,
+    "response": {
+      "id": "4b233a46-9431-4c08-bf68-ff8795ed6884",
+      "ok": true,
+      "result": {
+        "name": "FUN_004e30b4",
+        "address": "004e30b4",
+        "blocks": [
+          {
+            "start": "004e30b4",
+            "end": "004e30d3",
+            "size": 32,
+            "instructions": 13,
+            "successors": [
+              {
+                "address": "004e3132",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": []
+          },
+          {
+            "start": "004e30d4",
+            "end": "004e30f1",
+            "size": 30,
+            "instructions": 11,
+            "successors": [
+              {
+                "address": "004e3132",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004e30f2",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004e3132"
+            ]
+          },
+          {
+            "start": "004e30f2",
+            "end": "004e3131",
+            "size": 64,
+            "instructions": 22,
+            "successors": [
+              {
+                "address": "004e30f2",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004e3132",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004e30f2",
+              "004e30d4"
+            ]
+          },
+          {
+            "start": "004e3132",
+            "end": "004e3136",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004e30d4",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004e3137",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004e30b4",
+              "004e30d4",
+              "004e30f2"
+            ]
+          },
+          {
+            "start": "004e3137",
+            "end": "004e313f",
+            "size": 9,
+            "instructions": 6,
+            "successors": [],
+            "predecessors": [
+              "004e3132"
+            ]
+          }
+        ],
+        "num_blocks": 5,
+        "edges": 7
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.22730470000533387,
+    "returncode": 0,
+    "response": {
+      "id": "05d37061-d06e-4795-ac1a-1411b9c8820c",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "004e30d2",
+            "to_address": "004e3132",
+            "to_function": "FUN_004e30b4",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004e30f0",
+            "to_address": "004e3132",
+            "to_function": "FUN_004e30b4",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004e3130",
+            "to_address": "004e30f2",
+            "to_function": "FUN_004e30b4",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004e3135",
+            "to_address": "004e30d4",
+            "to_function": "FUN_004e30b4",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 4
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "address": "0x007175B8",
+    "create": {
+      "seconds": 0.3895344000047771,
+      "returncode": 0,
+      "response": {
+        "id": "4aa32529-05a4-47f7-80f3-22fe20fce950",
+        "ok": true,
+        "result": {
+          "name": "FUN_007175b8",
+          "address": "007175b8",
+          "size": 1,
+          "body": [
+            "007175b8-007175b8"
+          ]
+        }
+      }
+    },
+    "decompile": {
+      "seconds": 0.6459585000120569,
+      "returncode": 0,
+      "response": {
+        "id": "fa5f554d-9284-42ab-83ab-26836c6838c9",
+        "ok": true,
+        "result": {
+          "name": "FUN_007175b8",
+          "address": "007175b8",
+          "signature": "bool FUN_007175b8(int param_1);",
+          "c_code": "\r\nbool FUN_007175b8(int param_1)\r\n\r\n{\r\n  return *(char *)(param_1 + 0x74) == '\\x01';\r\n}\r\n\r\n"
+        }
+      }
+    }
+  },
+  {
+    "address": "0x004C084C",
+    "create": {
+      "seconds": 0.7674047999898903,
+      "returncode": 0,
+      "response": {
+        "id": "56264c33-14ef-4211-b937-3b0bacc91921",
+        "ok": true,
+        "result": {
+          "name": "FUN_004c084c",
+          "address": "004c084c",
+          "size": 8,
+          "body": [
+            "004c084c-004c0853"
+          ]
+        }
+      }
+    },
+    "decompile": {
+      "seconds": 0.21179590000247117,
+      "returncode": 0,
+      "response": {
+        "id": "5069103b-adcc-428c-8b59-d3ce61237d79",
+        "ok": true,
+        "result": {
+          "name": "FUN_004c084c",
+          "address": "004c084c",
+          "signature": "void FUN_004c084c(void);",
+          "c_code": "\r\nvoid FUN_004c084c(void)\r\n\r\n{\r\n  glGenLists();\r\n  return;\r\n}\r\n\r\n"
+        }
+      }
+    }
+  },
+  {
+    "address": "0x00516594",
+    "create": {
+      "seconds": 1.0114175000053365,
+      "returncode": 0,
+      "response": {
+        "id": "30b3e8c5-bbe3-4269-8ca0-896a57333e62",
+        "ok": true,
+        "result": {
+          "name": "FUN_00516594",
+          "address": "00516594",
+          "size": 8,
+          "body": [
+            "00516594-0051659b"
+          ]
+        }
+      }
+    },
+    "decompile": {
+      "seconds": 0.263617400007206,
+      "returncode": 0,
+      "response": {
+        "id": "06cbdd83-5e88-42d6-9c58-d754bbd47770",
+        "ok": true,
+        "result": {
+          "name": "FUN_00516594",
+          "address": "00516594",
+          "signature": "void FUN_00516594(undefined4 param_1,undefined4 param_2);",
+          "c_code": "\r\nvoid FUN_00516594(undefined4 param_1,undefined4 param_2)\r\n\r\n{\r\n  FUN_00515c80(param_1,param_2,0);\r\n  return;\r\n}\r\n\r\n"
+        }
+      }
+    }
+  }
+]

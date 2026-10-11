@@ -1,0 +1,132 @@
+{
+  "va": 9019928,
+  "name": "sub_0089A218",
+  "bytes": {
+    "seconds": 0.21825469999748748,
+    "returncode": 0,
+    "response": {
+      "id": "0fbf4834-9243-4eb0-931c-4043c2253f0a",
+      "ok": true,
+      "result": {
+        "address": "0089a218",
+        "length": 18,
+        "hex": "ba010000003bc27e0603d23bc27ffa8bc2c3",
+        "hexdump": "0089a218  ba 01 00 00 00 3b c2 7e  06 03 d2 3b c2 7f fa 8b  |.....;.~...;....|\n0089a228  c2 c3                                             |..|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.23899990000063553,
+    "returncode": 0,
+    "response": {
+      "id": "b003757b-a9a2-4542-924c-f3b8c24a7fd7",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089a218",
+        "address": "0089a218",
+        "signature": "int FUN_0089a218(int param_1);",
+        "c_code": "\r\nint FUN_0089a218(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  \r\n  iVar1 = 1;\r\n  if (1 < param_1) {\r\n    do {\r\n      iVar1 = iVar1 * 2;\r\n    } while (iVar1 < param_1);\r\n  }\r\n  return iVar1;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.22564830000919756,
+    "returncode": 0,
+    "response": {
+      "id": "9bb4ce3e-bc3e-43a9-b2ea-b33ade9fb2f6",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089a218",
+        "address": "0089a218",
+        "blocks": [
+          {
+            "start": "0089a218",
+            "end": "0089a220",
+            "size": 9,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0089a227",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089a221",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004c29c6",
+              "004c29c6",
+              "00581c6b",
+              "0055f2b0",
+              "0082f5fb",
+              "0082f609",
+              "0082f656",
+              "0082f656",
+              "0055fe61"
+            ]
+          },
+          {
+            "start": "0089a221",
+            "end": "0089a226",
+            "size": 6,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0089a221",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089a227",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089a221",
+              "0089a218"
+            ]
+          },
+          {
+            "start": "0089a227",
+            "end": "0089a229",
+            "size": 3,
+            "instructions": 2,
+            "successors": [],
+            "predecessors": [
+              "0089a218",
+              "0089a221"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 4
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.32224979999591596,
+    "returncode": 0,
+    "response": {
+      "id": "d061bc3e-71f4-4dd2-b7c1-18c124e41f25",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "0089a21f",
+            "to_address": "0089a227",
+            "to_function": "FUN_0089a218",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "0089a225",
+            "to_address": "0089a221",
+            "to_function": "FUN_0089a218",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 2
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

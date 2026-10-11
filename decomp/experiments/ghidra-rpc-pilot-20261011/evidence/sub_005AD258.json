@@ -1,0 +1,85 @@
+{
+  "va": 5952088,
+  "name": "sub_005AD258",
+  "bytes": {
+    "seconds": 0.20563190001121257,
+    "returncode": 0,
+    "response": {
+      "id": "a0f96aa0-f5d4-48a9-8851-0db53bc12e6d",
+      "ok": true,
+      "result": {
+        "address": "005ad258",
+        "length": 8,
+        "hex": "b201e8fdfdffffc3",
+        "hexdump": "005ad258  b2 01 e8 fd fd ff ff c3                           |........|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.2041482999920845,
+    "returncode": 0,
+    "response": {
+      "id": "ef00733d-da2b-47d3-b6f3-9326b76de4ab",
+      "ok": true,
+      "result": {
+        "name": "FUN_005ad258",
+        "address": "005ad258",
+        "signature": "void FUN_005ad258(undefined4 param_1);",
+        "c_code": "\r\nvoid FUN_005ad258(undefined4 param_1)\r\n\r\n{\r\n  FUN_005ad05c(param_1,1);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21078520000446588,
+    "returncode": 0,
+    "response": {
+      "id": "8589d739-59f9-433a-aeae-c0e281a90a38",
+      "ok": true,
+      "result": {
+        "name": "FUN_005ad258",
+        "address": "005ad258",
+        "blocks": [
+          {
+            "start": "005ad258",
+            "end": "005ad25f",
+            "size": 8,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "005ad05c",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "005b535e",
+              "005b5521",
+              "005b5db8"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 1
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.2052253000001656,
+    "returncode": 0,
+    "response": {
+      "id": "5b53607b-8418-4b6b-a305-7669e1c7b6ee",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "005ad25a",
+            "to_address": "005ad05c",
+            "to_function": "FUN_005ad05c",
+            "type": "UNCONDITIONAL_CALL"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

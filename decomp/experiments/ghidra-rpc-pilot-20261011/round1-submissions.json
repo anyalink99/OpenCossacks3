@@ -1,0 +1,232 @@
+[
+  {
+    "name": "sub_004C00DC",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_004C00DC(A: Pointer): Boolean;\n\nimplementation\n\nfunction sub_004C00DC(A: Pointer): Boolean;\n\nbegin\n  Result := PI(A)^[11] > 0;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004C9DE8",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_004C9DE8(A: Pointer): Boolean;\n\nimplementation\n\nfunction sub_004C9DE8(A: Pointer): Boolean;\n\nbegin\n  Result := (PB(A)^[60] and $10) <> 0;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004CAC98",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_004CAC98(A: Pointer): Boolean;\n\nimplementation\n\nfunction sub_004CAC98(A: Pointer): Boolean;\n\nbegin\n  Result := PI(A)^[26] <> 0;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004EB578",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_004EB578(A: Pointer; B: Cardinal): Cardinal;\n\nimplementation\n\nfunction sub_004EB578(A: Pointer; B: Cardinal): Cardinal;\n\nbegin\n  Result := PU(A)^[12 + (B and $7F)];\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004ED284",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_004ED284(A: Pointer): Boolean;\n\nimplementation\n\nfunction sub_004ED284(A: Pointer): Boolean;\n\nbegin\n  Result := PB(A)^[32] > 1;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0051B298",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_0051B298(A: Pointer);\n\nimplementation\n\nprocedure sub_0051B298(A: Pointer);\n\nbegin\n  PB(A)^[0] := 0; PB(A)^[1] := 0;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0055602C",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_0055602C(A: Pointer; B: Integer): Word;\n\nimplementation\n\nfunction sub_0055602C(A: Pointer; B: Integer): Word;\n\nbegin\n  Result := PW(PP(A)^[8])^[B];\nend;\nend.\n"
+  },
+  {
+    "name": "sub_005F9B88",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_005F9B88(A, B: Byte): Boolean;\n\nimplementation\n\nfunction sub_005F9B88(A, B: Byte): Boolean;\n\nbegin\n  Result := (A and B) <> 0;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_006ECC04",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_006ECC04(A: Pointer): Byte;\n\nimplementation\n\nfunction sub_006ECC04(A: Pointer): Byte;\n\nbegin\n  Result := PB(A)^[6] shr 4;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_007175B8",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_007175B8(A: Pointer): Boolean;\n\nimplementation\n\nfunction sub_007175B8(A: Pointer): Boolean;\n\nbegin\n  Result := PB(A)^[116] = 1;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0078E498",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_0078E498(A: Pointer; B: Integer);\n\nimplementation\n\nprocedure sub_0078E498(A: Pointer; B: Integer);\n\nbegin\n  if B > 0 then PI(A)^[13] := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_00820B8C",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_00820B8C(A: Pointer; B: Integer);\n\nimplementation\n\nprocedure sub_00820B8C(A: Pointer; B: Integer);\n\nbegin\n  if B >= 0 then PI(A)^[12] := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004CB6C4",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_004CB6C4(A: Pointer; B: Byte);\n\nimplementation\n\nprocedure sub_004CB6C4(A: Pointer; B: Byte);\n\nbegin\n  if B <> PB(A)^[108] then PB(A)^[108] := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004F89E0",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_004F89E0(A: Pointer; B: Integer);\n\nimplementation\n\nprocedure sub_004F89E0(A: Pointer; B: Integer);\n\nbegin\n  if B <> PI(A)^[3] then PI(A)^[3] := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_007FFEBC",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_007FFEBC(A: Pointer; B: Integer): Boolean;\n\nimplementation\n\nfunction sub_007FFEBC(A: Pointer; B: Integer): Boolean;\n\nbegin\n  Result := False; if B <> 0 then Result := True;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_008DCD48",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_008DCD48(A: Word): AnsiChar;\n\nimplementation\n\nfunction sub_008DCD48(A: Word): AnsiChar;\n\nbegin\n  if A > 255 then Result := '*' else Result := AnsiChar(A);\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004CFEE0",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_004CFEE0(A: Pointer);\n\nimplementation\n\nprocedure sub_004CFEE0(A: Pointer);\n\nbegin\n  if PI(A)^[13] >= 1 then Dec(PI(A)^[13]);\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0050FC1C",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_0050FC1C(A: Byte): Boolean;\n\nimplementation\n\nfunction sub_0050FC1C(A: Byte): Boolean;\n\nbegin\n  if A <> 0 then Result := True else Result := False;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0050FC28",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_0050FC28(A: Byte): Boolean;\n\nimplementation\n\nfunction sub_0050FC28(A: Byte): Boolean;\n\nbegin\n  if A = 0 then Result := True else Result := False;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0070716C",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_0070716C(A: Pointer; B, C: Integer): Integer;\n\nimplementation\n\nfunction sub_0070716C(A: Pointer; B, C: Integer): Integer;\n\nbegin\n  if C = B then Result := 0 else Result := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_008460BC",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_008460BC(A: Pointer; B: Integer);\n\nimplementation\n\nprocedure sub_008460BC(A: Pointer; B: Integer);\n\nbegin\n  if PI(A)^[1] = 0 then PI(A)^[24] := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_008A6C8C",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_008A6C8C(A: Pointer);\n\nimplementation\n\nprocedure sub_008A6C8C(A: Pointer);\n\nbegin\n  if PI(A)^[5] > 0 then Dec(PI(A)^[5]);\nend;\nend.\n"
+  },
+  {
+    "name": "sub_005B3E08",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_005B3E08(A: Pointer; B: Cardinal);\n\nimplementation\n\nprocedure sub_005B3E08(A: Pointer; B: Cardinal);\n\nbegin\n  A := PP(A)^[2]; if A <> nil then PField6(A)^.Value := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_00707178",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_00707178(A: Pointer; B, C: Integer): Integer;\n\nimplementation\n\nfunction sub_00707178(A: Pointer; B, C: Integer): Integer;\n\nbegin\n  if C = B then Result := C - 1 else Result := C;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_007D75C8",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_007D75C8(A: Pointer; B: Cardinal);\n\nimplementation\n\nprocedure sub_007D75C8(A: Pointer; B: Cardinal);\nvar C: Pointer;\nbegin\n  C := PP(A)^[22]; if C <> nil then PU(C)^[22] := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_007D75D4",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_007D75D4(A: Pointer; B: Byte);\n\nimplementation\n\nprocedure sub_007D75D4(A: Pointer; B: Byte);\nvar C: Pointer;\nbegin\n  C := PP(A)^[22]; if C <> nil then PB(C)^[92] := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_008A7A38",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_008A7A38(A: Pointer; B: Word);\n\nimplementation\n\nprocedure sub_008A7A38(A: Pointer; B: Word);\n\nbegin\n  if B <> PW(A)^[10] then PW(A)^[10] := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004B0160",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_004B0160(A: AnsiChar): Boolean;\n\nimplementation\n\nfunction sub_004B0160(A: AnsiChar): Boolean;\n\nbegin\n  if A in ['0'..'9'] then Result := True else Result := False;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0051B28C",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_0051B28C(A: Integer): Integer;\n\nimplementation\n\nfunction sub_0051B28C(A: Integer): Integer;\n\nbegin\n  Result := A; if (A < 0) or (A > 7) then Result := 0;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_008712BC",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_008712BC(A: Pointer): Boolean;\n\nimplementation\n\nfunction sub_008712BC(A: Pointer): Boolean;\n\nbegin\n  if PI(A)^[16] <> 0 then Result := True else Result := False;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0089A218",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_0089A218(A: Integer): Integer;\n\nimplementation\n\nfunction sub_0089A218(A: Integer): Integer;\nvar B: Integer;\nbegin\n  B := 1; while A > B do B := B + B; Result := B;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0054B434",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_0054B434(A: Pointer; B: Word): Pointer;\n\nimplementation\n\nfunction sub_0054B434(A: Pointer; B: Word): Pointer;\n\nbegin\n  A := PP(A)^[1]; while (A <> nil) and (PW(A)^[0] <> B) do A := PP(A)^[4]; Result := A;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0088F8DC",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_0088F8DC(A: Pointer);\n\nimplementation\n\nprocedure sub_0088F8DC(A: Pointer);\nvar I: Integer;\nbegin\n  I := 0; repeat PI(A)^[36 + I] := -1; Inc(I); until I = 8;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_007452B8",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_007452B8(A: Pointer; B: PCardinal);\n\nimplementation\n\nprocedure sub_007452B8(A: Pointer; B: PCardinal);\nvar I: Integer;\nbegin\n  for I := 2 downto 0 do begin B^ := $469C4000; Inc(B); end;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_008D3948",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_008D3948(A, B: PWord; C: Integer);\n\nimplementation\n\nprocedure sub_008D3948(A, B: PWord; C: Integer);\n\nbegin\n  while C > 0 do begin A^ := B^; Inc(B); Inc(A); Dec(C); end;\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004C084C",
+    "dependencies": [
+      {
+        "name": "dep_004AFD0C",
+        "va": 4914444,
+        "declaration": "procedure dep_004AFD0C(A, B, C, D: Cardinal);"
+      }
+    ],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_004C084C(A, B, C: Cardinal);\nprocedure dep_004AFD0C(A, B, C, D: Cardinal);\nimplementation\nprocedure dep_004AFD0C(A, B, C, D: Cardinal);\nbegin  end;\n\nprocedure sub_004C084C(A, B, C: Cardinal);\n\nbegin\n  dep_004AFD0C(A, B, C, 1);\nend;\nend.\n"
+  },
+  {
+    "name": "sub_004D5524",
+    "dependencies": [
+      {
+        "name": "dep_004D2F20",
+        "va": 5058336,
+        "declaration": "procedure dep_004D2F20(A: Pointer);"
+      }
+    ],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_004D5524(A: Pointer);\nprocedure dep_004D2F20(A: Pointer);\nimplementation\nprocedure dep_004D2F20(A: Pointer);\nbegin  end;\n\nprocedure sub_004D5524(A: Pointer);\n\nbegin\n  dep_004D2F20(A);\nend;\nend.\n"
+  },
+  {
+    "name": "sub_00516594",
+    "dependencies": [
+      {
+        "name": "dep_00515C80",
+        "va": 5332096,
+        "declaration": "procedure dep_00515C80(A, B, C: Cardinal);"
+      }
+    ],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_00516594(A, B: Cardinal);\nprocedure dep_00515C80(A, B, C: Cardinal);\nimplementation\nprocedure dep_00515C80(A, B, C: Cardinal);\nbegin  end;\n\nprocedure sub_00516594(A, B: Cardinal);\n\nbegin\n  dep_00515C80(A, B, 0);\nend;\nend.\n"
+  },
+  {
+    "name": "sub_0057A978",
+    "dependencies": [
+      {
+        "name": "dep_00408D74",
+        "va": 4230516,
+        "declaration": "procedure dep_00408D74(A, B: Integer); stdcall;"
+      }
+    ],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_0057A978(A, B: Integer);\nprocedure dep_00408D74(A, B: Integer); stdcall;\nimplementation\nprocedure dep_00408D74(A, B: Integer); stdcall;\nbegin  end;\n\nprocedure sub_0057A978(A, B: Integer);\n\nbegin\n  dep_00408D74(A, B);\nend;\nend.\n"
+  },
+  {
+    "name": "sub_005AD258",
+    "dependencies": [
+      {
+        "name": "dep_005AD05C",
+        "va": 5951580,
+        "declaration": "procedure dep_005AD05C(A: Pointer; B: Boolean);"
+      }
+    ],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_005AD258(A: Pointer);\nprocedure dep_005AD05C(A: Pointer; B: Boolean);\nimplementation\nprocedure dep_005AD05C(A: Pointer; B: Boolean);\nbegin  end;\n\nprocedure sub_005AD258(A: Pointer);\n\nbegin\n  dep_005AD05C(A, True);\nend;\nend.\n"
+  }
+]

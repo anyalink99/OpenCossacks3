@@ -1,0 +1,2382 @@
+{
+  "schema": 1,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8c5440fb5f3bc9ffb90de75d8412d11aa4cf3438e27116c6a4882479b92d2848",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "sample": 40,
+  "accepted": 36,
+  "native_bytes_selected": 425,
+  "native_bytes_accepted": 367,
+  "accepted_groups": {
+    "leaves": 9,
+    "branches": 20,
+    "loops": 3,
+    "calls": 4
+  },
+  "native_size_range": [
+    8,
+    22
+  ],
+  "literal_byte_matches": 32,
+  "matches_with_explicit_call_bindings": 4,
+  "first_round_accepted": 20,
+  "old_recognizer_accepted": 0,
+  "negative_controls_rejected": 3,
+  "rpc_initial_decompile_success": 37,
+  "rpc_initial_bytes_match": 40,
+  "seconds": {
+    "rpc_initial_160_calls": 41.27445479990274,
+    "compile_verify_rounds": {
+      "round1": 1.0586259999981849,
+      "round2": 0.5080812000087462,
+      "round3": 0.3338428999995813,
+      "accepted-validation": 0.7717398999957368,
+      "negative-validation": 0.2642642999999225
+    },
+    "old_recognizer_baseline": 10.137441600003513,
+    "selection_to_third_round_approx_from_file_timestamps": 400.84290194511414
+  },
+  "speedup_factor": null,
+  "token_usage": null,
+  "limitations": [
+    "Purposive shortest-function sample, 8..22 bytes; not representative of whole-game recovery.",
+    "Agent-authored and agent-refined candidates, not an unattended neural decompiler.",
+    "No same-model, equal-budget no-RPC control; coverage gain is not a measured causal speedup.",
+    "Exact complete machine bodies after only proven address rebinding; not original source names/types.",
+    "Called functions and import targets are preserved dependencies, not recovered stub implementations.",
+    "No game runtime test or installation into the baseline project was performed.",
+    "Ghidra reported a one-byte body at 007175B8; independent native/MAP boundaries prevented trusting it.",
+    "Baseline manifest and independent checker hashes were unchanged."
+  ],
+  "source_sha256": {
+    "Pilot.dpr": "2c47679093b52c4c5d0d0e8c122d0f4f329cb88fa3d59e6a21d175c0fe797293",
+    "PilotUnit01.pas": "e7a1c611d47b0f5c966d68a3a394eca975392e4c20fdfa87b6a0742d64eaf340",
+    "PilotUnit02.pas": "071b16d0bb626e2a914d6a44f68955cb4cf452cc36b204615cacaed4159ee788",
+    "PilotUnit03.pas": "4166d7d6cdf69ccbab73036c8a3e6d347697ada8df9e804c9af41271b8c3b687",
+    "PilotUnit04.pas": "3dec6c204ec8e6852764bb93d84d12ae6d11cb013ce01cd48957bc0c5cd2aef6",
+    "PilotUnit05.pas": "ea4a7251eb757161adb49c235bad843b8c1f662a1f8cdfd1bad62594b7a1c5ab",
+    "PilotUnit06.pas": "37b7e8f32d27afda7705a9dbfcc0acdaf78d03fa4189ceedbb7bac57c008a230",
+    "PilotUnit07.pas": "63b8a41a27726f30a45a7c621bbfbb560fc1b725472507800b20d284e3d4e234",
+    "PilotUnit08.pas": "dbc798a30482d818ec6576ae61003a199d9349770fc3d6e1a8b8363e291a6e7a",
+    "PilotUnit09.pas": "47418a2ad5f230a960bd6e4e7c5a4cc271bd23216a299670ddc7601fc434a1c3",
+    "PilotUnit10.pas": "a544dac4c73ffa1fc13d24ed3bb573e45a67c4a3977282c59c02f6506b0cde78",
+    "PilotUnit11.pas": "edac8bfa818ee0bd846902853573a8aa54f66ac6c7f920b78683d668a7dda9a3",
+    "PilotUnit12.pas": "7d92fea159d8cfd97440fd80b1d924ed77f0dcc5eafdccddac6ecebf0c8cf9a2",
+    "PilotUnit13.pas": "442226c11d2185478b63a0850f10c28f3616dc66cda3b54dc17cc53d3d9c1c2a",
+    "PilotUnit14.pas": "3315c150d8b906613d85ecafe145514a7c3c275384a44d34fa0ddcc405bdae70",
+    "PilotUnit15.pas": "81cfa66246dacc13914d527f366cd05e648e8b95a40d59f20a73dfec84f13434",
+    "PilotUnit16.pas": "a6d557c3b112eda9aa2e2eafb0ee8e78685fae666c9386bbe20c4fd8bbafeb80",
+    "PilotUnit17.pas": "f59924b8ee52669ca6386fd8301b444551b9f0235638d90b15f8c38f8817e720",
+    "PilotUnit18.pas": "03714e86ad65ea215ba0880dd635456acab9169fd1b58c42f8f092626565242a",
+    "PilotUnit19.pas": "53224a7b5313d8c730a48a2bb592d319ca9400309fa0097fc676e8f370ef7558",
+    "PilotUnit20.pas": "f11ea68dde72eddfbd9388ac165ea532e5406c28a7b956f339080911893c448f",
+    "PilotUnit21.pas": "cf65cb1c86c1392de9f435b45554644a52841bf8f271dc53af976dc94387f1d2",
+    "PilotUnit22.pas": "66b53327e44ef3eb770c34b40cc6698957636597511171ecaece5dc5134c3ed5",
+    "PilotUnit23.pas": "2254591f62caf987148bfca08a51024301aeced93ee863a696a7395734b47430",
+    "PilotUnit24.pas": "261aee5963b66f9dd017a90395d7c6b25d823a75c76a44ca7dcc2075e338d4c6",
+    "PilotUnit25.pas": "071ce0a6066311ad9c6a9bb54a0664500033fbe3a44cf7425ee8bc2d77c563d9",
+    "PilotUnit26.pas": "f8af9c334881b5f5791df48f074633e74331a7baee13a8177a51f5361c9c9ab5",
+    "PilotUnit27.pas": "42055b3c01331b78ae77f36a27d1bab724a63a2d85bc03c5cf6faf9feef9deae",
+    "PilotUnit28.pas": "cfd8a19ce17dbedc2bea2fbea85cd4a311de178766a4dd3ca2b5383ddc347fdd",
+    "PilotUnit29.pas": "78faf7e96b23808decfd5fa4a09f3d6032293c47954722e431bb3364fbb066df",
+    "PilotUnit30.pas": "08fb216d9b942d46374cea9f71798939680a7985ea6e370bbf7f510aca1ecb4c",
+    "PilotUnit31.pas": "a87d67382262a5b072a6f3b914570a6752670b37dfdf2cf660b17a32784eda1c",
+    "PilotUnit32.pas": "c7a73975a4c665cca927e07e08b9789b5f261f8001848f195d9f67bb080c3f05",
+    "PilotUnit33.pas": "4657d5a0e6b47499132f1b7e059d39c65c83d1273e370a02a559fd7b843238d2",
+    "PilotUnit34.pas": "8631abdea77ab1ea889edbddcc7ba973c6db8a5e96e73ff5b3d228e1136c03d8",
+    "PilotUnit35.pas": "59c34a558954814de28afc877cca71eaf47f6e21d5cc7296578a136f9db152b5",
+    "PilotUnit36.pas": "1ce8d5be26f80fbfda8e1bd0ab1996eb4c0268ef245e459d93ba08dcc393402e"
+  },
+  "validation_build_sha256": "ec02f726216ee7a4a603ae7e69e90afa71f0c90e0656e52b084505c0382248bc",
+  "validation_map_sha256": "ea08baca8b7c831756c1e9f122e673fb95f659944326244c70cf4e287df75304",
+  "rows": [
+    {
+      "name": "sub_004C00DC",
+      "va": 4980956,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_004C00DC",
+        "va": 4980956,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207704,
+        "compiled_size": 8,
+        "compiled_sha256": "666041a4314eb076653e49ae678a9ae392f7dd357d26651792cd35b1ea041df0",
+        "native_sha256": "666041a4314eb076653e49ae678a9ae392f7dd357d26651792cd35b1ea041df0",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_004C00DC",
+        "va": 4980956,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207704,
+        "compiled_size": 8,
+        "compiled_sha256": "666041a4314eb076653e49ae678a9ae392f7dd357d26651792cd35b1ea041df0",
+        "native_sha256": "666041a4314eb076653e49ae678a9ae392f7dd357d26651792cd35b1ea041df0",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004C9DE8",
+      "va": 5021160,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_004C9DE8",
+        "va": 5021160,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207768,
+        "compiled_size": 8,
+        "compiled_sha256": "7b8c3a3833d4eaf462b255e2f17ef65a576dde1bb5145f3d3575e042c87cf64e",
+        "native_sha256": "7b8c3a3833d4eaf462b255e2f17ef65a576dde1bb5145f3d3575e042c87cf64e",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_004C9DE8",
+        "va": 5021160,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207768,
+        "compiled_size": 8,
+        "compiled_sha256": "7b8c3a3833d4eaf462b255e2f17ef65a576dde1bb5145f3d3575e042c87cf64e",
+        "native_sha256": "7b8c3a3833d4eaf462b255e2f17ef65a576dde1bb5145f3d3575e042c87cf64e",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004CAC98",
+      "va": 5024920,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_004CAC98",
+        "va": 5024920,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207832,
+        "compiled_size": 8,
+        "compiled_sha256": "72c09128cf946419bfb33343e06480934d47f4751fde11ea5fd2d1cc27ad32d1",
+        "native_sha256": "72c09128cf946419bfb33343e06480934d47f4751fde11ea5fd2d1cc27ad32d1",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_004CAC98",
+        "va": 5024920,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207832,
+        "compiled_size": 8,
+        "compiled_sha256": "72c09128cf946419bfb33343e06480934d47f4751fde11ea5fd2d1cc27ad32d1",
+        "native_sha256": "72c09128cf946419bfb33343e06480934d47f4751fde11ea5fd2d1cc27ad32d1",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004EB578",
+      "va": 5158264,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_004EB578",
+        "va": 5158264,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207896,
+        "compiled_size": 8,
+        "compiled_sha256": "b1786ee848650bc73944ab061842040788bfd1710cd65353ed00f3d403ac1ab7",
+        "native_sha256": "b1786ee848650bc73944ab061842040788bfd1710cd65353ed00f3d403ac1ab7",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_004EB578",
+        "va": 5158264,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207704,
+        "compiled_size": 8,
+        "compiled_sha256": "b1786ee848650bc73944ab061842040788bfd1710cd65353ed00f3d403ac1ab7",
+        "native_sha256": "b1786ee848650bc73944ab061842040788bfd1710cd65353ed00f3d403ac1ab7",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004ED284",
+      "va": 5165700,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_004ED284",
+        "va": 5165700,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207960,
+        "compiled_size": 8,
+        "compiled_sha256": "423ed5f730a95462f506b4f63b4cf56a0515158a045ff82ca28040ed9b6faaef",
+        "native_sha256": "423ed5f730a95462f506b4f63b4cf56a0515158a045ff82ca28040ed9b6faaef",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_004ED284",
+        "va": 5165700,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207964,
+        "compiled_size": 8,
+        "compiled_sha256": "423ed5f730a95462f506b4f63b4cf56a0515158a045ff82ca28040ed9b6faaef",
+        "native_sha256": "423ed5f730a95462f506b4f63b4cf56a0515158a045ff82ca28040ed9b6faaef",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0051B298",
+      "va": 5354136,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_0051B298",
+        "va": 5354136,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4208024,
+        "compiled_size": 8,
+        "compiled_sha256": "f098b5f9b7a632ac4b703730beea038d0278bed6712c3f117b2f4e7600369e08",
+        "native_sha256": "f098b5f9b7a632ac4b703730beea038d0278bed6712c3f117b2f4e7600369e08",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_0051B298",
+        "va": 5354136,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4207768,
+        "compiled_size": 8,
+        "compiled_sha256": "f098b5f9b7a632ac4b703730beea038d0278bed6712c3f117b2f4e7600369e08",
+        "native_sha256": "f098b5f9b7a632ac4b703730beea038d0278bed6712c3f117b2f4e7600369e08",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0055602C",
+      "va": 5595180,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_0055602C",
+        "va": 5595180,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4208088,
+        "compiled_size": 8,
+        "compiled_sha256": "4c0fe76137dee5deac27a5e7751c5ef02c005c55d3f50febac7060226b56c7fd",
+        "native_sha256": "4c0fe76137dee5deac27a5e7751c5ef02c005c55d3f50febac7060226b56c7fd",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_0055602C",
+        "va": 5595180,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4208096,
+        "compiled_size": 8,
+        "compiled_sha256": "4c0fe76137dee5deac27a5e7751c5ef02c005c55d3f50febac7060226b56c7fd",
+        "native_sha256": "4c0fe76137dee5deac27a5e7751c5ef02c005c55d3f50febac7060226b56c7fd",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_005F9B88",
+      "va": 6265736,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": false,
+      "first_accepted_round": null,
+      "final_validation": null,
+      "last_attempt": {
+        "round": "round3",
+        "name": "sub_005F9B88",
+        "va": 6265736,
+        "group": "leaves",
+        "native_size": 8,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "compiled_diagnostic": {
+          "size": 6,
+          "hex": "22c20fbec0c3",
+          "asm": [
+            "and al, dl",
+            "movsx eax, al",
+            "ret "
+          ]
+        }
+      }
+    },
+    {
+      "name": "sub_006ECC04",
+      "va": 7261188,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_006ECC04",
+        "va": 7261188,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4208152,
+        "compiled_size": 8,
+        "compiled_sha256": "0f5966df41f60aa4abdb82be2818dc81420c9afe654979f2cc22001f6a4c1d51",
+        "native_sha256": "0f5966df41f60aa4abdb82be2818dc81420c9afe654979f2cc22001f6a4c1d51",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_006ECC04",
+        "va": 7261188,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4208224,
+        "compiled_size": 8,
+        "compiled_sha256": "0f5966df41f60aa4abdb82be2818dc81420c9afe654979f2cc22001f6a4c1d51",
+        "native_sha256": "0f5966df41f60aa4abdb82be2818dc81420c9afe654979f2cc22001f6a4c1d51",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_007175B8",
+      "va": 7435704,
+      "group": "leaves",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_007175B8",
+        "va": 7435704,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4208216,
+        "compiled_size": 8,
+        "compiled_sha256": "c4a105423fdaa459d9d7ee827600290050daae5d751f78e2a9edf848f4a86a8b",
+        "native_sha256": "c4a105423fdaa459d9d7ee827600290050daae5d751f78e2a9edf848f4a86a8b",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_007175B8",
+        "va": 7435704,
+        "group": "leaves",
+        "native_size": 8,
+        "compiled_va": 4208288,
+        "compiled_size": 8,
+        "compiled_sha256": "c4a105423fdaa459d9d7ee827600290050daae5d751f78e2a9edf848f4a86a8b",
+        "native_sha256": "c4a105423fdaa459d9d7ee827600290050daae5d751f78e2a9edf848f4a86a8b",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0078E498",
+      "va": 7922840,
+      "group": "branches",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_0078E498",
+        "va": 7922840,
+        "group": "branches",
+        "native_size": 8,
+        "compiled_va": 4208280,
+        "compiled_size": 8,
+        "compiled_sha256": "7d1fe2bf3a6e0d060cac4bbc4d32bccf78472a52b170041b3b5754c0fbf8a472",
+        "native_sha256": "7d1fe2bf3a6e0d060cac4bbc4d32bccf78472a52b170041b3b5754c0fbf8a472",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208287,
+            "native_target": 7922847,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_0078E498",
+        "va": 7922840,
+        "group": "branches",
+        "native_size": 8,
+        "compiled_va": 4208352,
+        "compiled_size": 8,
+        "compiled_sha256": "7d1fe2bf3a6e0d060cac4bbc4d32bccf78472a52b170041b3b5754c0fbf8a472",
+        "native_sha256": "7d1fe2bf3a6e0d060cac4bbc4d32bccf78472a52b170041b3b5754c0fbf8a472",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208359,
+            "native_target": 7922847,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_00820B8C",
+      "va": 8522636,
+      "group": "branches",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_00820B8C",
+        "va": 8522636,
+        "group": "branches",
+        "native_size": 8,
+        "compiled_va": 4208344,
+        "compiled_size": 8,
+        "compiled_sha256": "0d09596785c501626aa7ed68c39e557029ef8143fd7298034a8efcef8a0c4037",
+        "native_sha256": "0d09596785c501626aa7ed68c39e557029ef8143fd7298034a8efcef8a0c4037",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208351,
+            "native_target": 8522643,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_00820B8C",
+        "va": 8522636,
+        "group": "branches",
+        "native_size": 8,
+        "compiled_va": 4208416,
+        "compiled_size": 8,
+        "compiled_sha256": "0d09596785c501626aa7ed68c39e557029ef8143fd7298034a8efcef8a0c4037",
+        "native_sha256": "0d09596785c501626aa7ed68c39e557029ef8143fd7298034a8efcef8a0c4037",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208423,
+            "native_target": 8522643,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004CB6C4",
+      "va": 5027524,
+      "group": "branches",
+      "native_size": 9,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_004CB6C4",
+        "va": 5027524,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4208408,
+        "compiled_size": 9,
+        "compiled_sha256": "8034cc6910057c05d90c9c81c698f05b56543349f5e3c8cf494a17b63a81e50d",
+        "native_sha256": "8034cc6910057c05d90c9c81c698f05b56543349f5e3c8cf494a17b63a81e50d",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 4,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208416,
+            "native_target": 5027532,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_004CB6C4",
+        "va": 5027524,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4207900,
+        "compiled_size": 9,
+        "compiled_sha256": "8034cc6910057c05d90c9c81c698f05b56543349f5e3c8cf494a17b63a81e50d",
+        "native_sha256": "8034cc6910057c05d90c9c81c698f05b56543349f5e3c8cf494a17b63a81e50d",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 4,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207908,
+            "native_target": 5027532,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004F89E0",
+      "va": 5212640,
+      "group": "branches",
+      "native_size": 9,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_004F89E0",
+        "va": 5212640,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4208476,
+        "compiled_size": 9,
+        "compiled_sha256": "b3978f46bf9db3b2cbaed325c591c001ec7c27fa228a7d771083a36975e04924",
+        "native_sha256": "b3978f46bf9db3b2cbaed325c591c001ec7c27fa228a7d771083a36975e04924",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 4,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208484,
+            "native_target": 5212648,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_004F89E0",
+        "va": 5212640,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4207968,
+        "compiled_size": 9,
+        "compiled_sha256": "b3978f46bf9db3b2cbaed325c591c001ec7c27fa228a7d771083a36975e04924",
+        "native_sha256": "b3978f46bf9db3b2cbaed325c591c001ec7c27fa228a7d771083a36975e04924",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 4,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207976,
+            "native_target": 5212648,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_007FFEBC",
+      "va": 8388284,
+      "group": "branches",
+      "native_size": 9,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_007FFEBC",
+        "va": 8388284,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4208544,
+        "compiled_size": 9,
+        "compiled_sha256": "74aa84e51c6d01a52adc0fcf5f96243f6d949e61dd9f9b487d717dbbb904f55b",
+        "native_sha256": "74aa84e51c6d01a52adc0fcf5f96243f6d949e61dd9f9b487d717dbbb904f55b",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208552,
+            "native_target": 8388292,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "02",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_007FFEBC",
+        "va": 8388284,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4208616,
+        "compiled_size": 9,
+        "compiled_sha256": "74aa84e51c6d01a52adc0fcf5f96243f6d949e61dd9f9b487d717dbbb904f55b",
+        "native_sha256": "74aa84e51c6d01a52adc0fcf5f96243f6d949e61dd9f9b487d717dbbb904f55b",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208624,
+            "native_target": 8388292,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "02",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_008DCD48",
+      "va": 9293128,
+      "group": "branches",
+      "native_size": 9,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_008DCD48",
+        "va": 9293128,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4208612,
+        "compiled_size": 9,
+        "compiled_sha256": "520f68b0d2c7071e2ba5baee86ae71e3bd70616f78e228277985d29269ebab92",
+        "native_sha256": "520f68b0d2c7071e2ba5baee86ae71e3bd70616f78e228277985d29269ebab92",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208620,
+            "native_target": 9293136,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "02",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_008DCD48",
+        "va": 9293128,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4208684,
+        "compiled_size": 9,
+        "compiled_sha256": "520f68b0d2c7071e2ba5baee86ae71e3bd70616f78e228277985d29269ebab92",
+        "native_sha256": "520f68b0d2c7071e2ba5baee86ae71e3bd70616f78e228277985d29269ebab92",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208692,
+            "native_target": 9293136,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "02",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004CFEE0",
+      "va": 5045984,
+      "group": "branches",
+      "native_size": 10,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_004CFEE0",
+        "va": 5045984,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208680,
+        "compiled_size": 10,
+        "compiled_sha256": "882a4a0a547577e010014239a94cca4863fc3cb3703747976e15775e696faa48",
+        "native_sha256": "882a4a0a547577e010014239a94cca4863fc3cb3703747976e15775e696faa48",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208689,
+            "native_target": 5045993,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_004CFEE0",
+        "va": 5045984,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208036,
+        "compiled_size": 10,
+        "compiled_sha256": "882a4a0a547577e010014239a94cca4863fc3cb3703747976e15775e696faa48",
+        "native_sha256": "882a4a0a547577e010014239a94cca4863fc3cb3703747976e15775e696faa48",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208045,
+            "native_target": 5045993,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0050FC1C",
+      "va": 5307420,
+      "group": "branches",
+      "native_size": 10,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_0050FC1C",
+        "va": 5307420,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208748,
+        "compiled_size": 10,
+        "compiled_sha256": "9498c6f574b57246a2e70b802b1d6c63f041f9022442aa97d279ed7239c37c8d",
+        "native_sha256": "9498c6f574b57246a2e70b802b1d6c63f041f9022442aa97d279ed7239c37c8d",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208755,
+            "native_target": 5307427,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_0050FC1C",
+        "va": 5307420,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208820,
+        "compiled_size": 10,
+        "compiled_sha256": "9498c6f574b57246a2e70b802b1d6c63f041f9022442aa97d279ed7239c37c8d",
+        "native_sha256": "9498c6f574b57246a2e70b802b1d6c63f041f9022442aa97d279ed7239c37c8d",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208827,
+            "native_target": 5307427,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0050FC28",
+      "va": 5307432,
+      "group": "branches",
+      "native_size": 10,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_0050FC28",
+        "va": 5307432,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208816,
+        "compiled_size": 10,
+        "compiled_sha256": "ffb45af148018a51a0bd4c3b843feaa731750b51c5ce444905d4d936a819dc22",
+        "native_sha256": "ffb45af148018a51a0bd4c3b843feaa731750b51c5ce444905d4d936a819dc22",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208823,
+            "native_target": 5307439,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_0050FC28",
+        "va": 5307432,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208888,
+        "compiled_size": 10,
+        "compiled_sha256": "ffb45af148018a51a0bd4c3b843feaa731750b51c5ce444905d4d936a819dc22",
+        "native_sha256": "ffb45af148018a51a0bd4c3b843feaa731750b51c5ce444905d4d936a819dc22",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208895,
+            "native_target": 5307439,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0070716C",
+      "va": 7369068,
+      "group": "branches",
+      "native_size": 10,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_0070716C",
+        "va": 7369068,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208884,
+        "compiled_size": 10,
+        "compiled_sha256": "b0ea37d07d27935a74e4300dbc3f543e1ebcff57fadda9099279e79405c6cb40",
+        "native_sha256": "b0ea37d07d27935a74e4300dbc3f543e1ebcff57fadda9099279e79405c6cb40",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208891,
+            "native_target": 7369075,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_0070716C",
+        "va": 7369068,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208104,
+        "compiled_size": 10,
+        "compiled_sha256": "b0ea37d07d27935a74e4300dbc3f543e1ebcff57fadda9099279e79405c6cb40",
+        "native_sha256": "b0ea37d07d27935a74e4300dbc3f543e1ebcff57fadda9099279e79405c6cb40",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208111,
+            "native_target": 7369075,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_008460BC",
+      "va": 8675516,
+      "group": "branches",
+      "native_size": 10,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_008460BC",
+        "va": 8675516,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208952,
+        "compiled_size": 10,
+        "compiled_sha256": "906049af8747b6f75ec2be0700ab16cbe62ddb7ed5d78aa1be1343ddfacb7746",
+        "native_sha256": "906049af8747b6f75ec2be0700ab16cbe62ddb7ed5d78aa1be1343ddfacb7746",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208961,
+            "native_target": 8675525,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_008460BC",
+        "va": 8675516,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208172,
+        "compiled_size": 10,
+        "compiled_sha256": "906049af8747b6f75ec2be0700ab16cbe62ddb7ed5d78aa1be1343ddfacb7746",
+        "native_sha256": "906049af8747b6f75ec2be0700ab16cbe62ddb7ed5d78aa1be1343ddfacb7746",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208181,
+            "native_target": 8675525,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_008A6C8C",
+      "va": 9071756,
+      "group": "branches",
+      "native_size": 10,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_008A6C8C",
+        "va": 9071756,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4209020,
+        "compiled_size": 10,
+        "compiled_sha256": "dea4aae59e1239f5106ae84758be80169a76fcdf7b125b0ee4c50c5c56d6d3d2",
+        "native_sha256": "dea4aae59e1239f5106ae84758be80169a76fcdf7b125b0ee4c50c5c56d6d3d2",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209029,
+            "native_target": 9071765,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_008A6C8C",
+        "va": 9071756,
+        "group": "branches",
+        "native_size": 10,
+        "compiled_va": 4208240,
+        "compiled_size": 10,
+        "compiled_sha256": "dea4aae59e1239f5106ae84758be80169a76fcdf7b125b0ee4c50c5c56d6d3d2",
+        "native_sha256": "dea4aae59e1239f5106ae84758be80169a76fcdf7b125b0ee4c50c5c56d6d3d2",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208249,
+            "native_target": 9071765,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_005B3E08",
+      "va": 5979656,
+      "group": "branches",
+      "native_size": 11,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_005B3E08",
+        "va": 5979656,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4209088,
+        "compiled_size": 11,
+        "compiled_sha256": "2f9ee8862c8821b261f5da467818b5ac715daef1fe34ac6719afa2aba11fa722",
+        "native_sha256": "2f9ee8862c8821b261f5da467818b5ac715daef1fe34ac6719afa2aba11fa722",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 6,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209098,
+            "native_target": 5979666,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_005B3E08",
+        "va": 5979656,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4209160,
+        "compiled_size": 11,
+        "compiled_sha256": "2f9ee8862c8821b261f5da467818b5ac715daef1fe34ac6719afa2aba11fa722",
+        "native_sha256": "2f9ee8862c8821b261f5da467818b5ac715daef1fe34ac6719afa2aba11fa722",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 6,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209170,
+            "native_target": 5979666,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_00707178",
+      "va": 7369080,
+      "group": "branches",
+      "native_size": 11,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_00707178",
+        "va": 7369080,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4209156,
+        "compiled_size": 11,
+        "compiled_sha256": "9ddf07ddfdb955a75234c40da1d82134dc29db5351dfceaaeb69df58a88b5c7c",
+        "native_sha256": "9ddf07ddfdb955a75234c40da1d82134dc29db5351dfceaaeb69df58a88b5c7c",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209164,
+            "native_target": 7369088,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "04",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_00707178",
+        "va": 7369080,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4208308,
+        "compiled_size": 11,
+        "compiled_sha256": "9ddf07ddfdb955a75234c40da1d82134dc29db5351dfceaaeb69df58a88b5c7c",
+        "native_sha256": "9ddf07ddfdb955a75234c40da1d82134dc29db5351dfceaaeb69df58a88b5c7c",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208316,
+            "native_target": 7369088,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "04",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_007D75C8",
+      "va": 8222152,
+      "group": "branches",
+      "native_size": 11,
+      "accepted": true,
+      "first_accepted_round": "round3",
+      "final_validation": {
+        "name": "sub_007D75C8",
+        "va": 8222152,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4209224,
+        "compiled_size": 11,
+        "compiled_sha256": "379caad97138b63f6dbf1934ac31d291ab76b9ae8052d9290b324beb009f8726",
+        "native_sha256": "379caad97138b63f6dbf1934ac31d291ab76b9ae8052d9290b324beb009f8726",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 6,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209234,
+            "native_target": 8222162,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round3",
+        "name": "sub_007D75C8",
+        "va": 8222152,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4207768,
+        "compiled_size": 11,
+        "compiled_sha256": "379caad97138b63f6dbf1934ac31d291ab76b9ae8052d9290b324beb009f8726",
+        "native_sha256": "379caad97138b63f6dbf1934ac31d291ab76b9ae8052d9290b324beb009f8726",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 6,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207778,
+            "native_target": 8222162,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_007D75D4",
+      "va": 8222164,
+      "group": "branches",
+      "native_size": 11,
+      "accepted": true,
+      "first_accepted_round": "round3",
+      "final_validation": {
+        "name": "sub_007D75D4",
+        "va": 8222164,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4209292,
+        "compiled_size": 11,
+        "compiled_sha256": "90835ee413339552890b188ef937fa3bc2a3ce098b73806f0b8e324da8748acd",
+        "native_sha256": "90835ee413339552890b188ef937fa3bc2a3ce098b73806f0b8e324da8748acd",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 6,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209302,
+            "native_target": 8222174,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round3",
+        "name": "sub_007D75D4",
+        "va": 8222164,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4207836,
+        "compiled_size": 11,
+        "compiled_sha256": "90835ee413339552890b188ef937fa3bc2a3ce098b73806f0b8e324da8748acd",
+        "native_sha256": "90835ee413339552890b188ef937fa3bc2a3ce098b73806f0b8e324da8748acd",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 6,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207846,
+            "native_target": 8222174,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_008A7A38",
+      "va": 9075256,
+      "group": "branches",
+      "native_size": 11,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_008A7A38",
+        "va": 9075256,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4209360,
+        "compiled_size": 11,
+        "compiled_sha256": "6b2e48db8d38d7dd61ced260b30a9b830cde62157405b6e85ea04b1226f26dcb",
+        "native_sha256": "6b2e48db8d38d7dd61ced260b30a9b830cde62157405b6e85ea04b1226f26dcb",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209370,
+            "native_target": 9075266,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "04",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_008A7A38",
+        "va": 9075256,
+        "group": "branches",
+        "native_size": 11,
+        "compiled_va": 4208520,
+        "compiled_size": 11,
+        "compiled_sha256": "6b2e48db8d38d7dd61ced260b30a9b830cde62157405b6e85ea04b1226f26dcb",
+        "native_sha256": "6b2e48db8d38d7dd61ced260b30a9b830cde62157405b6e85ea04b1226f26dcb",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208530,
+            "native_target": 9075266,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "04",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004B0160",
+      "va": 4915552,
+      "group": "branches",
+      "native_size": 12,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_004B0160",
+        "va": 4915552,
+        "group": "branches",
+        "native_size": 12,
+        "compiled_va": 4209428,
+        "compiled_size": 12,
+        "compiled_sha256": "0a659fd72f5ba9d6221113840818a47e7f89b6572e0ae02257a2266ddec72936",
+        "native_sha256": "0a659fd72f5ba9d6221113840818a47e7f89b6572e0ae02257a2266ddec72936",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209437,
+            "native_target": 4915561,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_004B0160",
+        "va": 4915552,
+        "group": "branches",
+        "native_size": 12,
+        "compiled_va": 4209504,
+        "compiled_size": 12,
+        "compiled_sha256": "0a659fd72f5ba9d6221113840818a47e7f89b6572e0ae02257a2266ddec72936",
+        "native_sha256": "0a659fd72f5ba9d6221113840818a47e7f89b6572e0ae02257a2266ddec72936",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209513,
+            "native_target": 4915561,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0051B28C",
+      "va": 5354124,
+      "group": "branches",
+      "native_size": 12,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_0051B28C",
+        "va": 5354124,
+        "group": "branches",
+        "native_size": 12,
+        "compiled_va": 4209496,
+        "compiled_size": 12,
+        "compiled_sha256": "25092257a75fc7051ca67f20a273f0f6b695571ed7039361ec422fff8f2dfce9",
+        "native_sha256": "25092257a75fc7051ca67f20a273f0f6b695571ed7039361ec422fff8f2dfce9",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209505,
+            "native_target": 5354133,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "05",
+            "dependency": null
+          },
+          {
+            "offset": 8,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209507,
+            "native_target": 5354135,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "02",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_0051B28C",
+        "va": 5354124,
+        "group": "branches",
+        "native_size": 12,
+        "compiled_va": 4208588,
+        "compiled_size": 12,
+        "compiled_sha256": "25092257a75fc7051ca67f20a273f0f6b695571ed7039361ec422fff8f2dfce9",
+        "native_sha256": "25092257a75fc7051ca67f20a273f0f6b695571ed7039361ec422fff8f2dfce9",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208597,
+            "native_target": 5354133,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "05",
+            "dependency": null
+          },
+          {
+            "offset": 8,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208599,
+            "native_target": 5354135,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "02",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_008712BC",
+      "va": 8852156,
+      "group": "branches",
+      "native_size": 12,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_008712BC",
+        "va": 8852156,
+        "group": "branches",
+        "native_size": 12,
+        "compiled_va": 4209564,
+        "compiled_size": 12,
+        "compiled_sha256": "39f2038f352ad5e175d59155adc9e68b91dc2f3c75b7651fa1cc4dda017b404c",
+        "native_sha256": "39f2038f352ad5e175d59155adc9e68b91dc2f3c75b7651fa1cc4dda017b404c",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209573,
+            "native_target": 8852165,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_008712BC",
+        "va": 8852156,
+        "group": "branches",
+        "native_size": 12,
+        "compiled_va": 4209644,
+        "compiled_size": 12,
+        "compiled_sha256": "39f2038f352ad5e175d59155adc9e68b91dc2f3c75b7651fa1cc4dda017b404c",
+        "native_sha256": "39f2038f352ad5e175d59155adc9e68b91dc2f3c75b7651fa1cc4dda017b404c",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 5,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209653,
+            "native_target": 8852165,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0089A218",
+      "va": 9019928,
+      "group": "loops",
+      "native_size": 18,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_0089A218",
+        "va": 9019928,
+        "group": "loops",
+        "native_size": 18,
+        "compiled_va": 4209632,
+        "compiled_size": 18,
+        "compiled_sha256": "d660e3b0b038ae2294133c26f0c928803498946078bce3675e137d727f9c8a02",
+        "native_sha256": "d660e3b0b038ae2294133c26f0c928803498946078bce3675e137d727f9c8a02",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 8,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209647,
+            "native_target": 9019943,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "06",
+            "dependency": null
+          },
+          {
+            "offset": 14,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209641,
+            "native_target": 9019937,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "fa",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_0089A218",
+        "va": 9019928,
+        "group": "loops",
+        "native_size": 18,
+        "compiled_va": 4208656,
+        "compiled_size": 18,
+        "compiled_sha256": "d660e3b0b038ae2294133c26f0c928803498946078bce3675e137d727f9c8a02",
+        "native_sha256": "d660e3b0b038ae2294133c26f0c928803498946078bce3675e137d727f9c8a02",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 8,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208671,
+            "native_target": 9019943,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "06",
+            "dependency": null
+          },
+          {
+            "offset": 14,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208665,
+            "native_target": 9019937,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "fa",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0054B434",
+      "va": 5551156,
+      "group": "loops",
+      "native_size": 20,
+      "accepted": false,
+      "first_accepted_round": null,
+      "final_validation": null,
+      "last_attempt": {
+        "round": "round3",
+        "name": "sub_0054B434",
+        "va": 5551156,
+        "group": "loops",
+        "native_size": 20,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "compiled_diagnostic": {
+          "size": 22,
+          "hex": "8b400485c0740e8bc8663b1174078b411085c075f2c3",
+          "asm": [
+            "mov eax, dword ptr [eax + 4]",
+            "test eax, eax",
+            "je 0x403535",
+            "mov ecx, eax",
+            "cmp dx, word ptr [ecx]",
+            "je 0x403535",
+            "mov eax, dword ptr [ecx + 0x10]",
+            "test eax, eax",
+            "jne 0x403527",
+            "ret "
+          ]
+        }
+      }
+    },
+    {
+      "name": "sub_0088F8DC",
+      "va": 8976604,
+      "group": "loops",
+      "native_size": 20,
+      "accepted": true,
+      "first_accepted_round": "round2",
+      "final_validation": {
+        "name": "sub_0088F8DC",
+        "va": 8976604,
+        "group": "loops",
+        "native_size": 20,
+        "compiled_va": 4209708,
+        "compiled_size": 20,
+        "compiled_sha256": "bf53ab0304b95117bb056e287de4fa1fb3e28ad2390b91a27485a0245d0feb1c",
+        "native_sha256": "bf53ab0304b95117bb056e287de4fa1fb3e28ad2390b91a27485a0245d0feb1c",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 18,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209710,
+            "native_target": 8976606,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "ef",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round2",
+        "name": "sub_0088F8DC",
+        "va": 8976604,
+        "group": "loops",
+        "native_size": 20,
+        "compiled_va": 4208812,
+        "compiled_size": 20,
+        "compiled_sha256": "bf53ab0304b95117bb056e287de4fa1fb3e28ad2390b91a27485a0245d0feb1c",
+        "native_sha256": "bf53ab0304b95117bb056e287de4fa1fb3e28ad2390b91a27485a0245d0feb1c",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 18,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208814,
+            "native_target": 8976606,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "ef",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_007452B8",
+      "va": 7623352,
+      "group": "loops",
+      "native_size": 22,
+      "accepted": true,
+      "first_accepted_round": "round3",
+      "final_validation": {
+        "name": "sub_007452B8",
+        "va": 7623352,
+        "group": "loops",
+        "native_size": 22,
+        "compiled_va": 4209784,
+        "compiled_size": 22,
+        "compiled_sha256": "a2aefbaecfb5d6e99325152a948f686ad32e68e2b6ba2297cddf09b1ed29456a",
+        "native_sha256": "a2aefbaecfb5d6e99325152a948f686ad32e68e2b6ba2297cddf09b1ed29456a",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 19,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4209792,
+            "native_target": 7623360,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f4",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round3",
+        "name": "sub_007452B8",
+        "va": 7623352,
+        "group": "loops",
+        "native_size": 22,
+        "compiled_va": 4207984,
+        "compiled_size": 22,
+        "compiled_sha256": "a2aefbaecfb5d6e99325152a948f686ad32e68e2b6ba2297cddf09b1ed29456a",
+        "native_sha256": "a2aefbaecfb5d6e99325152a948f686ad32e68e2b6ba2297cddf09b1ed29456a",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 19,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207992,
+            "native_target": 7623360,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f4",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_008D3948",
+      "va": 9255240,
+      "group": "loops",
+      "native_size": 22,
+      "accepted": false,
+      "first_accepted_round": null,
+      "final_validation": null,
+      "last_attempt": {
+        "round": "round3",
+        "name": "sub_008D3948",
+        "va": 9255240,
+        "group": "loops",
+        "native_size": 22,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "compiled_diagnostic": {
+          "size": 25,
+          "hex": "5383f9017c11668b1a66891883c20283c0024985c975ef5bc3",
+          "asm": [
+            "push ebx",
+            "cmp ecx, 1",
+            "jl 0x4035d7",
+            "mov bx, word ptr [edx]",
+            "mov word ptr [eax], bx",
+            "add edx, 2",
+            "add eax, 2",
+            "dec ecx",
+            "test ecx, ecx",
+            "jne 0x4035c6",
+            "pop ebx",
+            "ret "
+          ]
+        }
+      }
+    },
+    {
+      "name": "sub_004C084C",
+      "va": 4982860,
+      "group": "calls",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_004C084C",
+        "va": 4982860,
+        "group": "calls",
+        "native_size": 8,
+        "compiled_va": 4209876,
+        "compiled_size": 8,
+        "compiled_sha256": "39c0771192bf36642d4dc2c20737bed5053248fe569370c4349f0aaf75406007",
+        "native_sha256": "e2addd20c53b9e82fbe2fe8eade9408e74158b36ea34ad97614582a902d5e208",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4209864,
+            "native_target": 4914444,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "b9f4feff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4209864": 4914444
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round3",
+        "name": "sub_004C084C",
+        "va": 4982860,
+        "group": "calls",
+        "native_size": 8,
+        "compiled_va": 4208228,
+        "compiled_size": 8,
+        "compiled_sha256": "39c0771192bf36642d4dc2c20737bed5053248fe569370c4349f0aaf75406007",
+        "native_sha256": "e2addd20c53b9e82fbe2fe8eade9408e74158b36ea34ad97614582a902d5e208",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208216,
+            "native_target": 4914444,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "b9f4feff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4208216": 4914444
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004D5524",
+      "va": 5068068,
+      "group": "calls",
+      "native_size": 8,
+      "accepted": false,
+      "first_accepted_round": null,
+      "final_validation": null,
+      "last_attempt": {
+        "round": "round3",
+        "name": "sub_004D5524",
+        "va": 5068068,
+        "group": "calls",
+        "native_size": 8,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "compiled_diagnostic": {
+          "size": 6,
+          "hex": "e8f7ffffffc3",
+          "asm": [
+            "call 0x403614",
+            "ret "
+          ]
+        }
+      }
+    },
+    {
+      "name": "sub_00516594",
+      "va": 5334420,
+      "group": "calls",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_00516594",
+        "va": 5334420,
+        "group": "calls",
+        "native_size": 8,
+        "compiled_va": 4209944,
+        "compiled_size": 8,
+        "compiled_sha256": "0a91096141b4e0901c31fda1403e42347055a0aece71cb7c5ca14be54781c3c0",
+        "native_sha256": "bc2340779849412e55d8a1d8be1df126155c22930c13a0a5fbfeeccf6c2179f1",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4209940,
+            "native_target": 5332096,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "e5f6ffff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4209940": 5332096
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_00516594",
+        "va": 5334420,
+        "group": "calls",
+        "native_size": 8,
+        "compiled_va": 4210240,
+        "compiled_size": 8,
+        "compiled_sha256": "0a91096141b4e0901c31fda1403e42347055a0aece71cb7c5ca14be54781c3c0",
+        "native_sha256": "bc2340779849412e55d8a1d8be1df126155c22930c13a0a5fbfeeccf6c2179f1",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4210236,
+            "native_target": 5332096,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "e5f6ffff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4210236": 5332096
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_0057A978",
+      "va": 5745016,
+      "group": "calls",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_0057A978",
+        "va": 5745016,
+        "group": "calls",
+        "native_size": 8,
+        "compiled_va": 4210016,
+        "compiled_size": 8,
+        "compiled_sha256": "5bc056eddd06eb4d5d63765683e15d946ca75ee6708909d9e8a4b59b4c5b3ac3",
+        "native_sha256": "bbd363a628df45841f363f58cfd9136324c40cbff9e6dc36d0f7d7ea683e92a4",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4210008,
+            "native_target": 4230516,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f5e3e8ff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4210008": 4230516
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_0057A978",
+        "va": 5745016,
+        "group": "calls",
+        "native_size": 8,
+        "compiled_va": 4210312,
+        "compiled_size": 8,
+        "compiled_sha256": "5bc056eddd06eb4d5d63765683e15d946ca75ee6708909d9e8a4b59b4c5b3ac3",
+        "native_sha256": "bbd363a628df45841f363f58cfd9136324c40cbff9e6dc36d0f7d7ea683e92a4",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4210304,
+            "native_target": 4230516,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f5e3e8ff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4210304": 4230516
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_005AD258",
+      "va": 5952088,
+      "group": "calls",
+      "native_size": 8,
+      "accepted": true,
+      "first_accepted_round": "round1",
+      "final_validation": {
+        "name": "sub_005AD258",
+        "va": 5952088,
+        "group": "calls",
+        "native_size": 8,
+        "compiled_va": 4210084,
+        "compiled_size": 8,
+        "compiled_sha256": "3ddec477c9bb198c993ebff011defa04b4c61df0cf5915848f6ed480f37ba5f6",
+        "native_sha256": "29da13c933683bd5806d57b7784baffd32c5b7a91e6c72a49b9ace7ae4108460",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4210080,
+            "native_target": 5951580,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "fdfdffff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4210080": 5951580
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "last_attempt": {
+        "round": "round1",
+        "name": "sub_005AD258",
+        "va": 5952088,
+        "group": "calls",
+        "native_size": 8,
+        "compiled_va": 4210380,
+        "compiled_size": 8,
+        "compiled_sha256": "3ddec477c9bb198c993ebff011defa04b4c61df0cf5915848f6ed480f37ba5f6",
+        "native_sha256": "29da13c933683bd5806d57b7784baffd32c5b7a91e6c72a49b9ace7ae4108460",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4210376,
+            "native_target": 5951580,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "fdfdffff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4210376": 5951580
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    }
+  ]
+}

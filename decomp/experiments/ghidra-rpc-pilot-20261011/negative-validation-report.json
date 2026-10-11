@@ -1,0 +1,70 @@
+{
+  "round": "negative-validation",
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8c5440fb5f3bc9ffb90de75d8412d11aa4cf3438e27116c6a4882479b92d2848",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "rows": [
+    {
+      "name": "sub_004C00DC",
+      "va": 4980956,
+      "group": "leaves",
+      "native_size": 8,
+      "status": "rejected",
+      "reason": "non_address_bytes_differ",
+      "detail": "non_address_bytes_differ",
+      "compiled_diagnostic": {
+        "size": 8,
+        "hex": "83782c000f9dc0c3",
+        "asm": [
+          "cmp dword ptr [eax + 0x2c], 0",
+          "setge al",
+          "ret "
+        ]
+      }
+    },
+    {
+      "name": "sub_0078E498",
+      "va": 7922840,
+      "group": "branches",
+      "native_size": 8,
+      "status": "rejected",
+      "reason": "non_address_bytes_differ",
+      "detail": "non_address_bytes_differ",
+      "compiled_diagnostic": {
+        "size": 8,
+        "hex": "85d27c03895034c3",
+        "asm": [
+          "test edx, edx",
+          "jl 0x40349f",
+          "mov dword ptr [eax + 0x34], edx",
+          "ret "
+        ]
+      }
+    },
+    {
+      "name": "sub_005AD258",
+      "va": 5952088,
+      "group": "calls",
+      "native_size": 8,
+      "status": "rejected",
+      "reason": "dependency_identity_not_declared_by_native_calls",
+      "detail": "dependency_identity_not_declared_by_native_calls",
+      "compiled_diagnostic": {
+        "size": 8,
+        "hex": "b201e8f5ffffffc3",
+        "asm": [
+          "mov dl, 1",
+          "call 0x4034d8",
+          "ret "
+        ]
+      }
+    }
+  ],
+  "compile_verify_seconds": 0.2642642999999225,
+  "accepted": 0
+}

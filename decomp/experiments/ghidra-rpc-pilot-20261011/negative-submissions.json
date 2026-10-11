@@ -1,0 +1,26 @@
+[
+  {
+    "name": "sub_004C00DC",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nfunction sub_004C00DC(A: Pointer): Boolean;\n\nimplementation\n\nfunction sub_004C00DC(A: Pointer): Boolean;\n\nbegin\n  Result := PI(A)^[11] >= 0;\nend;\nend.\n",
+    "deliberate_error": "Signed predicate > changed to >="
+  },
+  {
+    "name": "sub_0078E498",
+    "dependencies": [],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_0078E498(A: Pointer; B: Integer);\n\nimplementation\n\nprocedure sub_0078E498(A: Pointer; B: Integer);\n\nbegin\n  if B >= 0 then PI(A)^[13] := B;\nend;\nend.\n",
+    "deliberate_error": "Guard allows zero"
+  },
+  {
+    "name": "sub_005AD258",
+    "dependencies": [
+      {
+        "name": "dep_005AD05C",
+        "va": 5951584,
+        "declaration": "procedure dep_005AD05C(A: Pointer; B: Boolean);"
+      }
+    ],
+    "source": "unit PilotUnit;\ninterface\ntype\n  TBytes = array[0..4095] of Byte; PB = ^TBytes;\n  TWords = array[0..2047] of Word; PW = ^TWords;\n  TInts = array[0..1023] of Integer; PI = ^TInts;\n  TUInts = array[0..1023] of Cardinal; PU = ^TUInts;\n  TPtrs = array[0..1023] of Pointer; PP = ^TPtrs;\n  TField6 = packed record Pad: array[0..5] of Byte; Value: Cardinal; end;\n  PField6 = ^TField6;\nprocedure sub_005AD258(A: Pointer);\nprocedure dep_005AD05C(A: Pointer; B: Boolean);\nimplementation\nprocedure dep_005AD05C(A: Pointer; B: Boolean);\nbegin  end;\n\nprocedure sub_005AD258(A: Pointer);\n\nbegin\n  dep_005AD05C(A, True);\nend;\nend.\n",
+    "deliberate_error": "Call bound to a non-declared native target"
+  }
+]

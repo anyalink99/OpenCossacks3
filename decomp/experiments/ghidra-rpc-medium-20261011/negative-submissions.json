@@ -1,0 +1,33 @@
+[
+  {
+    "name": "sub_0056A0B0",
+    "source": "unit PilotUnit;\ninterface\ntype\n PData = ^TData;\n TData = packed record case Integer of\n  0: (I: array[0..4095] of Integer);\n  1: (U: array[0..4095] of Cardinal);\n  2: (B: array[0..16383] of Byte);\n  3: (W: array[0..8191] of Word);\n  4: (P: array[0..4095] of PData);\n  5: (Q: array[0..2047] of Int64);\n  6: (S: array[0..4095] of Single);\n  7: (D: array[0..2047] of Double);\n end;\n TPoint = packed record X,Y: SmallInt; Cost: Integer; end; PPoint=^TPoint;\n PInt64Value=^Int64;\n\nprocedure sub_0056A0B0(var A,B: TData);\n\nimplementation\nprocedure sub_0056A0B0(var A,B: TData);\n\nbegin\nA.I[$AC div 4] := B.I[$B0 div 4];\nA.I[$B0 div 4] := B.I[$B0 div 4];\nA.I[$B4 div 4] := B.I[$B4 div 4];\nA.I[$B8 div 4] := B.I[$B8 div 4];\nA.B[$D0] := B.B[$D0];\nA.I[$BC div 4] := B.I[$BC div 4];\nA.I[$C8 div 4] := B.I[$C8 div 4];\nA.I[$CC div 4] := B.I[$CC div 4];\nA.I[$F8 div 4] := B.I[$F8 div 4];\nA.I[$C0 div 4] := B.I[$C0 div 4];\nA.I[$C4 div 4] := B.I[$C4 div 4];\nA.B[$128] := B.B[$128];\nA.I[$12C div 4] := B.I[$12C div 4];\nA.I[$130 div 4] := B.I[$130 div 4];\nA.I[$134 div 4] := B.I[$134 div 4];\nend;\nend.\n",
+    "dependencies": [],
+    "note": "Negative control: wrong source field at same displacement encoding width."
+  },
+  {
+    "name": "sub_008A3388",
+    "source": "unit PilotUnit;\ninterface\ntype\n PData = ^TData;\n TData = packed record case Integer of\n  0: (I: array[0..4095] of Integer);\n  1: (U: array[0..4095] of Cardinal);\n  2: (B: array[0..16383] of Byte);\n  3: (W: array[0..8191] of Word);\n  4: (P: array[0..4095] of PData);\n  5: (Q: array[0..2047] of Int64);\n  6: (S: array[0..4095] of Single);\n  7: (D: array[0..2047] of Double);\n end;\n TPoint = packed record X,Y: SmallInt; Cost: Integer; end; PPoint=^TPoint;\n PInt64Value=^Int64;\n\nfunction sub_008A3388(Flags:Word):Byte;\n\nimplementation\nfunction sub_008A3388(Flags:Word):Byte;\nvar R:Byte;\nbegin\nR:=0; if Flags=8 then begin R:=10; Result:=R; Exit; end;\nif (Flags and $40)<>0 then begin\n if (Flags=$40) or (Flags=$8040) then R:=1\n else if ((Flags and 8)<>0) or ((Flags and $400)<>0) then R:=2\n else if (Flags and $10)<>0 then R:=3;\nend else begin\n if (Flags=$80) or (Flags=$8080) then R:=4\n else if ((Flags and 8)<>0) or ((Flags and $400)<>0) then R:=5\n else if (Flags and $10)<>0 then R:=6\n else if (Flags and $20)<>0 then R:=7\n else if (Flags and $100)<>0 then R:=8;\nend; Result:=R;\nend;\nend.\n",
+    "dependencies": [],
+    "note": "Negative control: wrong result constant in a conditional path."
+  },
+  {
+    "name": "sub_007080FC",
+    "source": "unit PilotUnit;\n{$W+}\ninterface\ntype\n PData = ^TData;\n TData = packed record case Integer of\n  0: (I: array[0..4095] of Integer);\n  1: (U: array[0..4095] of Cardinal);\n  2: (B: array[0..16383] of Byte);\n  3: (W: array[0..8191] of Word);\n  4: (P: array[0..4095] of PData);\n  5: (Q: array[0..2047] of Int64);\n  6: (S: array[0..4095] of Single);\n  7: (D: array[0..2047] of Double);\n end;\n TPoint = packed record X,Y: SmallInt; Cost: Integer; end; PPoint=^TPoint;\n PInt64Value=^Int64;\n\nfunction sub_007080FC(Collection:PData; First,Second:Pointer):Boolean;\nfunction dep_008959B0(A:PData):Integer;\nfunction dep_00895D5C(A:PData; I:Integer):PData;\nfunction dep_0040BE30(A,B:Pointer):Boolean;\nimplementation\nfunction dep_008959B0(A:PData):Integer;\nbegin Result:=0; end;\n\nfunction dep_00895D5C(A:PData; I:Integer):PData;\nbegin Result:=nil; end;\n\nfunction dep_0040BE30(A,B:Pointer):Boolean;\nbegin Result:=False; end;\nfunction sub_007080FC(Collection:PData; First,Second:Pointer):Boolean;\nvar I:Integer;\nbegin\nResult:=False;\nif Collection<>nil then\n for I:=0 to dep_008959B0(Collection)-1 do\n  if dep_0040BE30(First,dep_00895D5C(Collection,I)^.P[5]) and\n     dep_0040BE30(Second,dep_00895D5C(Collection,I)^.P[4]) then begin Result:=True; Break; end;\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "dep_008959B0",
+        "va": 9001396
+      },
+      {
+        "name": "dep_00895D5C",
+        "va": 9002332
+      },
+      {
+        "name": "dep_0040BE30",
+        "va": 4242992
+      }
+    ],
+    "note": "Negative control: undeclared native call target; same Pascal body."
+  }
+]

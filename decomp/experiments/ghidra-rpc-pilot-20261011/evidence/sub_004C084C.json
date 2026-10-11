@@ -1,0 +1,51 @@
+{
+  "va": 4982860,
+  "name": "sub_004C084C",
+  "bytes": {
+    "seconds": 0.2403169000026537,
+    "returncode": 0,
+    "response": {
+      "id": "3c6a0c15-3a70-4c7f-b5c6-d51cb3de976f",
+      "ok": true,
+      "result": {
+        "address": "004c084c",
+        "length": 8,
+        "hex": "6a01e8b9f4feffc3",
+        "hexdump": "004c084c  6a 01 e8 b9 f4 fe ff c3                           |j.......|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.46131030000105966,
+    "returncode": 1,
+    "response": {
+      "id": "3beed113-9b56-4bf6-9a54-cdc06998a6e2",
+      "ok": false,
+      "error": "ValueError",
+      "message": "Function '0x004C084C' not found."
+    }
+  },
+  "cfg": {
+    "seconds": 0.4290571000019554,
+    "returncode": 1,
+    "response": {
+      "id": "97d8c06d-f8b8-4948-8ad7-b2cdf8997096",
+      "ok": false,
+      "error": "ValueError",
+      "message": "Function '0x004C084C' not found."
+    }
+  },
+  "xrefs": {
+    "seconds": 0.42151830000511836,
+    "returncode": 0,
+    "response": {
+      "id": "ac60f036-058b-459f-9908-fff0d1a91bcb",
+      "ok": true,
+      "result": {
+        "xrefs": [],
+        "count": 0
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

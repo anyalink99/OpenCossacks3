@@ -1,0 +1,256 @@
+{
+  "va": 6167776,
+  "name": "sub_005E1CE0",
+  "bytes": {
+    "seconds": 0.18257940000330564,
+    "returncode": 0,
+    "response": {
+      "id": "e40ffb88-1c89-4825-b905-4637ab58ad46",
+      "ok": true,
+      "result": {
+        "address": "005e1ce0",
+        "length": 212,
+        "hex": "53568bf28bd885f60f84c30000008d430c8b560ce85b37e2ff8d43108b5610e85037e2ff8d43148b5614e84537e2ff8a46188843188a46198843198d431c8b561ce82e37e2ff8d43208b5620e82337e2ff8d43248b5624e81837e2ff8d43288b5628e80d37e2ff8b462c89432c8d43308b5630e8fc36e2ff8d43348b5634e8f136e2ff8d43388b5638e8e636e2ff8b56088b4308e88ffaffff8d433c8b563ce8d036e2ff8a46408843408a46418843418a46428843428a46438843438b4344e8d43a2b00b1018b56448b4344e8bf642b005e5bc3",
+        "hexdump": "005e1ce0  53 56 8b f2 8b d8 85 f6  0f 84 c3 00 00 00 8d 43  |SV.............C|\n005e1cf0  0c 8b 56 0c e8 5b 37 e2  ff 8d 43 10 8b 56 10 e8  |..V..[7...C..V..|\n005e1d00  50 37 e2 ff 8d 43 14 8b  56 14 e8 45 37 e2 ff 8a  |P7...C..V..E7...|\n005e1d10  46 18 88 43 18 8a 46 19  88 43 19 8d 43 1c 8b 56  |F..C..F..C..C..V|\n005e1d20  1c e8 2e 37 e2 ff 8d 43  20 8b 56 20 e8 23 37 e2  |...7...C .V .#7.|\n005e1d30  ff 8d 43 24 8b 56 24 e8  18 37 e2 ff 8d 43 28 8b  |..C$.V$..7...C(.|\n005e1d40  56 28 e8 0d 37 e2 ff 8b  46 2c 89 43 2c 8d 43 30  |V(..7...F,.C,.C0|\n005e1d50  8b 56 30 e8 fc 36 e2 ff  8d 43 34 8b 56 34 e8 f1  |.V0..6...C4.V4..|\n005e1d60  36 e2 ff 8d 43 38 8b 56  38 e8 e6 36 e2 ff 8b 56  |6...C8.V8..6...V|\n005e1d70  08 8b 43 08 e8 8f fa ff  ff 8d 43 3c 8b 56 3c e8  |..C.......C<.V<.|\n005e1d80  d0 36 e2 ff 8a 46 40 88  43 40 8a 46 41 88 43 41  |.6...F@.C@.FA.CA|\n005e1d90  8a 46 42 88 43 42 8a 46  43 88 43 43 8b 43 44 e8  |.FB.CB.FC.CC.CD.|\n005e1da0  d4 3a 2b 00 b1 01 8b 56  44 8b 43 44 e8 bf 64 2b  |.:+....VD.CD..d+|\n005e1db0  00 5e 5b c3                                       |.^[.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.19198829999368172,
+    "returncode": 0,
+    "response": {
+      "id": "98208eec-ca75-4ea5-9b35-4252c962d171",
+      "ok": true,
+      "result": {
+        "name": "FUN_005e1ce0",
+        "address": "005e1ce0",
+        "signature": "void FUN_005e1ce0(int param_1,int param_2);",
+        "c_code": "\r\nvoid FUN_005e1ce0(int param_1,int param_2)\r\n\r\n{\r\n  if (param_2 != 0) {\r\n    _System_LStrAsg((char **)(param_1 + 0xc),*(char **)(param_2 + 0xc));\r\n    _System_LStrAsg((char **)(param_1 + 0x10),*(char **)(param_2 + 0x10));\r\n    _System_LStrAsg((char **)(param_1 + 0x14),*(char **)(param_2 + 0x14));\r\n    *(undefined1 *)(param_1 + 0x18) = *(undefined1 *)(param_2 + 0x18);\r\n    *(undefined1 *)(param_1 + 0x19) = *(undefined1 *)(param_2 + 0x19);\r\n    _System_LStrAsg((char **)(param_1 + 0x1c),*(char **)(param_2 + 0x1c));\r\n    _System_LStrAsg((char **)(param_1 + 0x20),*(char **)(param_2 + 0x20));\r\n    _System_LStrAsg((char **)(param_1 + 0x24),*(char **)(param_2 + 0x24));\r\n    _System_LStrAsg((char **)(param_1 + 0x28),*(char **)(param_2 + 0x28));\r\n    *(undefined4 *)(param_1 + 0x2c) = *(undefined4 *)(param_2 + 0x2c);\r\n    _System_LStrAsg((char **)(param_1 + 0x30),*(char **)(param_2 + 0x30));\r\n    _System_LStrAsg((char **)(param_1 + 0x34),*(char **)(param_2 + 0x34));\r\n    _System_LStrAsg((char **)(param_1 + 0x38),*(char **)(param_2 + 0x38));\r\n    FUN_005e1808(*(undefined4 *)(param_1 + 8),*(undefined4 *)(param_2 + 8));\r\n    _System_LStrAsg((char **)(param_1 + 0x3c),*(char **)(param_2 + 0x3c));\r\n    *(undefined1 *)(param_1 + 0x40) = *(undefined1 *)(param_2 + 0x40);\r\n    *(undefined1 *)(param_1 + 0x41) = *(undefined1 *)(param_2 + 0x41);\r\n    *(undefined1 *)(param_1 + 0x42) = *(undefined1 *)(param_2 + 0x42);\r\n    *(undefined1 *)(param_1 + 0x43) = *(undefined1 *)(param_2 + 0x43);\r\n    FUN_00895878(*(undefined4 *)(param_1 + 0x44));\r\n    FUN_00898270(*(undefined4 *)(param_1 + 0x44),*(undefined4 *)(param_2 + 0x44),1);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.20202000001154374,
+    "returncode": 0,
+    "response": {
+      "id": "8daa556d-0de1-431d-ae28-61bf1de1e296",
+      "ok": true,
+      "result": {
+        "name": "FUN_005e1ce0",
+        "address": "005e1ce0",
+        "blocks": [
+          {
+            "start": "005e1ce0",
+            "end": "005e1ced",
+            "size": 14,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "005e1db1",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "005e1cee",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005e36ab",
+              "005e3a03",
+              "006e63e0",
+              "005e3a36"
+            ]
+          },
+          {
+            "start": "005e1cee",
+            "end": "005e1db0",
+            "size": 195,
+            "instructions": 56,
+            "successors": [
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005e1808",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00405454",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00895878",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00898270",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005e1db1",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "005e1ce0"
+            ]
+          },
+          {
+            "start": "005e1db1",
+            "end": "005e1db3",
+            "size": 3,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "005e1ce0",
+              "005e1cee"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 17
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.182757100003073,
+    "returncode": 0,
+    "response": {
+      "id": "47902757-b99d-4861-88dc-7b1b3963426d",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "005e1ce8",
+            "to_address": "005e1db1",
+            "to_function": "FUN_005e1ce0",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "005e1cf4",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1cff",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d0a",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d21",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d2c",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d37",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d42",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d53",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d5e",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d69",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d74",
+            "to_address": "005e1808",
+            "to_function": "FUN_005e1808",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d7f",
+            "to_address": "00405454",
+            "to_function": "_System_LStrAsg",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1d9f",
+            "to_address": "00895878",
+            "to_function": "FUN_00895878",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "005e1dac",
+            "to_address": "00898270",
+            "to_function": "FUN_00898270",
+            "type": "UNCONDITIONAL_CALL"
+          }
+        ],
+        "count": 15
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

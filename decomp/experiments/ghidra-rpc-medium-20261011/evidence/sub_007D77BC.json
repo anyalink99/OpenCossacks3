@@ -1,0 +1,284 @@
+{
+  "va": 8222652,
+  "name": "sub_007D77BC",
+  "bytes": {
+    "seconds": 0.21751319999748375,
+    "returncode": 0,
+    "response": {
+      "id": "3ee33dd6-4dd7-4fd9-bcd8-bd0fbc98c539",
+      "ok": true,
+      "result": {
+        "address": "007d77bc",
+        "length": 206,
+        "hex": "558bec83c4f85356578bf98bf28bd88bc68b4b1c99f7f98945fc8bc799f7f98945f8807b6500740f8b4508508bcf8bd68bc3e8a11e00008b430c8b04b08b04b88b550889501c837d080175308d047f8b53108b14b2c7448204ff7f00008b4df88b55fc8bc3e8eafeffff8b53208b4dfc8b148a8b4df888444a01eb49837d08017e138b43208b55fc8b04908b55f8c644500101eb308b43208b55fc8b04908b55f8807c500100741d8b4df88b55fc8bc3e89ffeffff8b53208b4dfc8b148a8b4df888444a015f5e5b59595dc20400",
+        "hexdump": "007d77bc  55 8b ec 83 c4 f8 53 56  57 8b f9 8b f2 8b d8 8b  |U.....SVW.......|\n007d77cc  c6 8b 4b 1c 99 f7 f9 89  45 fc 8b c7 99 f7 f9 89  |..K.....E.......|\n007d77dc  45 f8 80 7b 65 00 74 0f  8b 45 08 50 8b cf 8b d6  |E..{e.t..E.P....|\n007d77ec  8b c3 e8 a1 1e 00 00 8b  43 0c 8b 04 b0 8b 04 b8  |........C.......|\n007d77fc  8b 55 08 89 50 1c 83 7d  08 01 75 30 8d 04 7f 8b  |.U..P..}..u0....|\n007d780c  53 10 8b 14 b2 c7 44 82  04 ff 7f 00 00 8b 4d f8  |S.....D.......M.|\n007d781c  8b 55 fc 8b c3 e8 ea fe  ff ff 8b 53 20 8b 4d fc  |.U.........S .M.|\n007d782c  8b 14 8a 8b 4d f8 88 44  4a 01 eb 49 83 7d 08 01  |....M..DJ..I.}..|\n007d783c  7e 13 8b 43 20 8b 55 fc  8b 04 90 8b 55 f8 c6 44  |~..C .U.....U..D|\n007d784c  50 01 01 eb 30 8b 43 20  8b 55 fc 8b 04 90 8b 55  |P...0.C .U.....U|\n007d785c  f8 80 7c 50 01 00 74 1d  8b 4d f8 8b 55 fc 8b c3  |..|P..t..M..U...|\n007d786c  e8 9f fe ff ff 8b 53 20  8b 4d fc 8b 14 8a 8b 4d  |......S .M.....M|\n007d787c  f8 88 44 4a 01 5f 5e 5b  59 59 5d c2 04 00        |..DJ._^[YY]...|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.21690990000206511,
+    "returncode": 0,
+    "response": {
+      "id": "ec1d1092-59a0-4c9d-b9c4-bf94bdff6a2e",
+      "ok": true,
+      "result": {
+        "name": "FUN_007d77bc",
+        "address": "007d77bc",
+        "signature": "void FUN_007d77bc(int param_1,int param_2,int param_3,int param_4);",
+        "c_code": "\r\nvoid FUN_007d77bc(int param_1,int param_2,int param_3,int param_4)\r\n\r\n{\r\n  undefined1 uVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  \r\n  iVar2 = param_2 / *(int *)(param_1 + 0x1c);\r\n  iVar3 = param_3 / *(int *)(param_1 + 0x1c);\r\n  if (*(char *)(param_1 + 0x65) != '\\0') {\r\n    FUN_007d9694(param_1,param_2,param_3,param_4);\r\n  }\r\n  *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0xc) + param_2 * 4) + param_3 * 4) + 0x1c) = param_4\r\n  ;\r\n  if (param_4 == 1) {\r\n    *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x10) + param_2 * 4) + 4 + param_3 * 0xc) = 0x7fff;\r\n    uVar1 = FUN_007d7710(param_1,iVar2,iVar3);\r\n    *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x20) + iVar2 * 4) + 1 + iVar3 * 2) = uVar1;\r\n  }\r\n  else if (param_4 < 2) {\r\n    if (*(char *)(*(int *)(*(int *)(param_1 + 0x20) + iVar2 * 4) + 1 + iVar3 * 2) != '\\0') {\r\n      uVar1 = FUN_007d7710(param_1,iVar2,iVar3);\r\n      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x20) + iVar2 * 4) + 1 + iVar3 * 2) = uVar1;\r\n    }\r\n  }\r\n  else {\r\n    *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x20) + iVar2 * 4) + 1 + iVar3 * 2) = 1;\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.23815820000891108,
+    "returncode": 0,
+    "response": {
+      "id": "48c6ee26-a3f9-4219-8582-cfdc96b82443",
+      "ok": true,
+      "result": {
+        "name": "FUN_007d77bc",
+        "address": "007d77bc",
+        "blocks": [
+          {
+            "start": "007d77bc",
+            "end": "007d77e3",
+            "size": 40,
+            "instructions": 20,
+            "successors": [
+              {
+                "address": "007d77f3",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007d77e4",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0073d592",
+              "0073d64d",
+              "0073d749",
+              "0073d7ff",
+              "00689fd5",
+              "0068a074",
+              "007d7c05"
+            ]
+          },
+          {
+            "start": "007d77e4",
+            "end": "007d77f2",
+            "size": 15,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "007d9694",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007d77f3",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007d77bc"
+            ]
+          },
+          {
+            "start": "007d77f3",
+            "end": "007d7807",
+            "size": 21,
+            "instructions": 7,
+            "successors": [
+              {
+                "address": "007d7838",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007d7808",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007d77bc",
+              "007d77e4"
+            ]
+          },
+          {
+            "start": "007d7808",
+            "end": "007d7837",
+            "size": 48,
+            "instructions": 14,
+            "successors": [
+              {
+                "address": "007d7710",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007d7881",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "007d77f3"
+            ]
+          },
+          {
+            "start": "007d7838",
+            "end": "007d783d",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007d7851",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007d783e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007d77f3"
+            ]
+          },
+          {
+            "start": "007d783e",
+            "end": "007d7850",
+            "size": 19,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "007d7881",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "007d7838"
+            ]
+          },
+          {
+            "start": "007d7851",
+            "end": "007d7863",
+            "size": 19,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "007d7881",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007d7864",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007d7838"
+            ]
+          },
+          {
+            "start": "007d7864",
+            "end": "007d7880",
+            "size": 29,
+            "instructions": 9,
+            "successors": [
+              {
+                "address": "007d7710",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007d7881",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007d7851"
+            ]
+          },
+          {
+            "start": "007d7881",
+            "end": "007d7889",
+            "size": 9,
+            "instructions": 7,
+            "successors": [],
+            "predecessors": [
+              "007d7808",
+              "007d783e",
+              "007d7851",
+              "007d7864"
+            ]
+          }
+        ],
+        "num_blocks": 9,
+        "edges": 15
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.19547390000661835,
+    "returncode": 0,
+    "response": {
+      "id": "ebbeedb2-551d-463b-a2db-2e9117093e6d",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "007d77e2",
+            "to_address": "007d77f3",
+            "to_function": "FUN_007d77bc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007d77ee",
+            "to_address": "007d9694",
+            "to_function": "FUN_007d9694",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "007d7806",
+            "to_address": "007d7838",
+            "to_function": "FUN_007d77bc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007d7821",
+            "to_address": "007d7710",
+            "to_function": "FUN_007d7710",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "007d7836",
+            "to_address": "007d7881",
+            "to_function": "FUN_007d77bc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007d783c",
+            "to_address": "007d7851",
+            "to_function": "FUN_007d77bc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007d784f",
+            "to_address": "007d7881",
+            "to_function": "FUN_007d77bc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007d7862",
+            "to_address": "007d7881",
+            "to_function": "FUN_007d77bc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007d786c",
+            "to_address": "007d7710",
+            "to_function": "FUN_007d7710",
+            "type": "UNCONDITIONAL_CALL"
+          }
+        ],
+        "count": 9
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

@@ -1,0 +1,630 @@
+{
+  "va": 7547868,
+  "name": "sub_00732BDC",
+  "bytes": {
+    "seconds": 0.18420309999783058,
+    "returncode": 0,
+    "response": {
+      "id": "b006243c-7e43-48c8-8052-ac531ec6cc29",
+      "ok": true,
+      "result": {
+        "address": "00732bdc",
+        "length": 432,
+        "hex": "535657518bf28bf8b3018a87f100000084c00f849101000080bf30010000000f848401000080bf31010000000f84770100003c01750f80bff0000000010f94c3e9640100003c03752880bfe8000000037407b301e9500100008a471c04fe2c02721b80bff0000000010f94c3e9380100003c020f94c033d2e8f7b5190080be5c0100000074098bd68bc7e8b9040000c60424048bd4b9010000008b87f4000000e89f19e8ff8bce8b97f40000008bc7e8141500008bc6e805d807008b504c8b87f4000000e8e31ae8ff83bf3c010000007e53ffb740010000ffb7440100008d56648b87f4000000e8e419e8ffffb740010000ffb7440100008d56708b87f4000000e8ca19e8ffffb69c000000ffb740010000ffb7440100008b87f4000000e8e119e8ffeb2d8d56648b87f4000000e89119e8ff8d56708b87f4000000e88319e8ffffb69c0000008b87f4000000e85e19e8ff8b87f4000000e82f18e8ff8a56618b87f4000000e82d1be8ff8a96bd0000008b87f4000000e81c1be8ff8a96a30000008b87f4000000e80b1be8ff8a96a40000008b87f4000000e8fa1ae8ff8b87f4000000e8ef17e8ff8bc35a5f5e5bc3",
+        "hexdump": "00732bdc  53 56 57 51 8b f2 8b f8  b3 01 8a 87 f1 00 00 00  |SVWQ............|\n00732bec  84 c0 0f 84 91 01 00 00  80 bf 30 01 00 00 00 0f  |..........0.....|\n00732bfc  84 84 01 00 00 80 bf 31  01 00 00 00 0f 84 77 01  |.......1......w.|\n00732c0c  00 00 3c 01 75 0f 80 bf  f0 00 00 00 01 0f 94 c3  |..<.u...........|\n00732c1c  e9 64 01 00 00 3c 03 75  28 80 bf e8 00 00 00 03  |.d...<.u(.......|\n00732c2c  74 07 b3 01 e9 50 01 00  00 8a 47 1c 04 fe 2c 02  |t....P....G...,.|\n00732c3c  72 1b 80 bf f0 00 00 00  01 0f 94 c3 e9 38 01 00  |r............8..|\n00732c4c  00 3c 02 0f 94 c0 33 d2  e8 f7 b5 19 00 80 be 5c  |.<....3........\\|\n00732c5c  01 00 00 00 74 09 8b d6  8b c7 e8 b9 04 00 00 c6  |....t...........|\n00732c6c  04 24 04 8b d4 b9 01 00  00 00 8b 87 f4 00 00 00  |.$..............|\n00732c7c  e8 9f 19 e8 ff 8b ce 8b  97 f4 00 00 00 8b c7 e8  |................|\n00732c8c  14 15 00 00 8b c6 e8 05  d8 07 00 8b 50 4c 8b 87  |............PL..|\n00732c9c  f4 00 00 00 e8 e3 1a e8  ff 83 bf 3c 01 00 00 00  |...........<....|\n00732cac  7e 53 ff b7 40 01 00 00  ff b7 44 01 00 00 8d 56  |~S..@.....D....V|\n00732cbc  64 8b 87 f4 00 00 00 e8  e4 19 e8 ff ff b7 40 01  |d.............@.|\n00732ccc  00 00 ff b7 44 01 00 00  8d 56 70 8b 87 f4 00 00  |....D....Vp.....|\n00732cdc  00 e8 ca 19 e8 ff ff b6  9c 00 00 00 ff b7 40 01  |..............@.|\n00732cec  00 00 ff b7 44 01 00 00  8b 87 f4 00 00 00 e8 e1  |....D...........|\n00732cfc  19 e8 ff eb 2d 8d 56 64  8b 87 f4 00 00 00 e8 91  |....-.Vd........|\n00732d0c  19 e8 ff 8d 56 70 8b 87  f4 00 00 00 e8 83 19 e8  |....Vp..........|\n00732d1c  ff ff b6 9c 00 00 00 8b  87 f4 00 00 00 e8 5e 19  |..............^.|\n00732d2c  e8 ff 8b 87 f4 00 00 00  e8 2f 18 e8 ff 8a 56 61  |........./....Va|\n00732d3c  8b 87 f4 00 00 00 e8 2d  1b e8 ff 8a 96 bd 00 00  |.......-........|\n00732d4c  00 8b 87 f4 00 00 00 e8  1c 1b e8 ff 8a 96 a3 00  |................|\n00732d5c  00 00 8b 87 f4 00 00 00  e8 0b 1b e8 ff 8a 96 a4  |................|\n00732d6c  00 00 00 8b 87 f4 00 00  00 e8 fa 1a e8 ff 8b 87  |................|\n00732d7c  f4 00 00 00 e8 ef 17 e8  ff 8b c3 5a 5f 5e 5b c3  |...........Z_^[.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.2437355000001844,
+    "returncode": 0,
+    "response": {
+      "id": "d9c9e869-79f3-4fdb-8edc-c747ff51a72c",
+      "ok": true,
+      "result": {
+        "name": "FUN_00732bdc",
+        "address": "00732bdc",
+        "signature": "bool FUN_00732bdc(int param_1,int param_2,undefined4 param_3);",
+        "c_code": "\r\nbool FUN_00732bdc(int param_1,int param_2,undefined4 param_3)\r\n\r\n{\r\n  char cVar1;\r\n  int iVar2;\r\n  bool bVar3;\r\n  undefined4 local_10;\r\n  \r\n  bVar3 = true;\r\n  cVar1 = *(char *)(param_1 + 0xf1);\r\n  if (((cVar1 != '\\0') && (*(char *)(param_1 + 0x130) != '\\0')) &&\r\n     (*(char *)(param_1 + 0x131) != '\\0')) {\r\n    if (cVar1 == '\\x01') {\r\n      bVar3 = *(char *)(param_1 + 0xf0) == '\\x01';\r\n    }\r\n    else {\r\n      local_10 = param_3;\r\n      if (cVar1 == '\\x03') {\r\n        if (*(char *)(param_1 + 0xe8) != '\\x03') {\r\n          return true;\r\n        }\r\n        if (1 < (byte)(*(char *)(param_1 + 0x1c) - 2U)) {\r\n          return *(char *)(param_1 + 0xf0) == '\\x01';\r\n        }\r\n      }\r\n      else {\r\n        FUN_008ce250(cVar1 == '\\x02',0);\r\n      }\r\n      if (*(char *)(param_2 + 0x15c) != '\\0') {\r\n        FUN_00733124(param_1,param_2);\r\n      }\r\n      local_10 = CONCAT31(local_10._1_3_,4);\r\n      _Stream_WriteBytes(*(undefined4 *)(param_1 + 0xf4),&local_10,1);\r\n      FUN_007341a4(param_1,*(undefined4 *)(param_1 + 0xf4),param_2);\r\n      iVar2 = FUN_007b049c(param_2);\r\n      _Stream_WriteInt24(*(undefined4 *)(param_1 + 0xf4),*(undefined4 *)(iVar2 + 0x4c));\r\n      if (*(int *)(param_1 + 0x13c) < 1) {\r\n        FUN_005b46a0(*(undefined4 *)(param_1 + 0xf4),param_2 + 100);\r\n        FUN_005b46a0(*(undefined4 *)(param_1 + 0xf4),param_2 + 0x70);\r\n        _Stream_WriteFloat(*(undefined4 *)(param_1 + 0xf4));\r\n      }\r\n      else {\r\n        FUN_005b46ac(*(undefined4 *)(param_1 + 0xf4),param_2 + 100);\r\n        FUN_005b46ac(*(undefined4 *)(param_1 + 0xf4),param_2 + 0x70);\r\n        _Stream_WritePackedFloat(*(undefined4 *)(param_1 + 0xf4));\r\n      }\r\n      _Stream_BeginBitfieldWrite(*(undefined4 *)(param_1 + 0xf4));\r\n      _Stream_WriteBit(*(undefined4 *)(param_1 + 0xf4),*(undefined1 *)(param_2 + 0x61));\r\n      _Stream_WriteBit(*(undefined4 *)(param_1 + 0xf4),*(undefined1 *)(param_2 + 0xbd));\r\n      _Stream_WriteBit(*(undefined4 *)(param_1 + 0xf4),*(undefined1 *)(param_2 + 0xa3));\r\n      _Stream_WriteBit(*(undefined4 *)(param_1 + 0xf4),*(undefined1 *)(param_2 + 0xa4));\r\n      _Stream_EndBitfieldWrite(*(undefined4 *)(param_1 + 0xf4));\r\n    }\r\n  }\r\n  return bVar3;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.1985586999944644,
+    "returncode": 0,
+    "response": {
+      "id": "a50906d4-a6d4-4018-bf17-5e3a35da2791",
+      "ok": true,
+      "result": {
+        "name": "FUN_00732bdc",
+        "address": "00732bdc",
+        "blocks": [
+          {
+            "start": "00732bdc",
+            "end": "00732bf3",
+            "size": 24,
+            "instructions": 10,
+            "successors": [
+              {
+                "address": "00732d85",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732bf4",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007b7264"
+            ]
+          },
+          {
+            "start": "00732bf4",
+            "end": "00732c00",
+            "size": 13,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00732d85",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732c01",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732bdc"
+            ]
+          },
+          {
+            "start": "00732c01",
+            "end": "00732c0d",
+            "size": 13,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00732d85",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732c0e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732bf4"
+            ]
+          },
+          {
+            "start": "00732c0e",
+            "end": "00732c11",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00732c21",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732c12",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c01"
+            ]
+          },
+          {
+            "start": "00732c12",
+            "end": "00732c20",
+            "size": 15,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "00732d85",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "00732c0e"
+            ]
+          },
+          {
+            "start": "00732c21",
+            "end": "00732c24",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00732c4d",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732c25",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c0e"
+            ]
+          },
+          {
+            "start": "00732c25",
+            "end": "00732c2d",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00732c35",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732c2e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c21"
+            ]
+          },
+          {
+            "start": "00732c2e",
+            "end": "00732c34",
+            "size": 7,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00732d85",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "00732c25"
+            ]
+          },
+          {
+            "start": "00732c35",
+            "end": "00732c3d",
+            "size": 9,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "00732c59",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732c3e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c25"
+            ]
+          },
+          {
+            "start": "00732c3e",
+            "end": "00732c4c",
+            "size": 15,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "00732d85",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "00732c35"
+            ]
+          },
+          {
+            "start": "00732c4d",
+            "end": "00732c58",
+            "size": 12,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "008ce250",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00732c59",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c21"
+            ]
+          },
+          {
+            "start": "00732c59",
+            "end": "00732c61",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00732c6b",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732c62",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c35",
+              "00732c4d"
+            ]
+          },
+          {
+            "start": "00732c62",
+            "end": "00732c6a",
+            "size": 9,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "00733124",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00732c6b",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c59"
+            ]
+          },
+          {
+            "start": "00732c6b",
+            "end": "00732cad",
+            "size": 67,
+            "instructions": 16,
+            "successors": [
+              {
+                "address": "005b4620",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007341a4",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "007b049c",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b4788",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00732d01",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00732cae",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c59",
+              "00732c62"
+            ]
+          },
+          {
+            "start": "00732cae",
+            "end": "00732d00",
+            "size": 83,
+            "instructions": 16,
+            "successors": [
+              {
+                "address": "005b46ac",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b46ac",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b46e0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00732d2e",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "00732c6b"
+            ]
+          },
+          {
+            "start": "00732d01",
+            "end": "00732d2d",
+            "size": 45,
+            "instructions": 9,
+            "successors": [
+              {
+                "address": "005b46a0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b46a0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b468c",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00732d2e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732c6b"
+            ]
+          },
+          {
+            "start": "00732d2e",
+            "end": "00732d84",
+            "size": 87,
+            "instructions": 16,
+            "successors": [
+              {
+                "address": "005b4568",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b4874",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b4874",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b4874",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b4874",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "005b4574",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00732d85",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00732cae",
+              "00732d01"
+            ]
+          },
+          {
+            "start": "00732d85",
+            "end": "00732d8b",
+            "size": 7,
+            "instructions": 6,
+            "successors": [],
+            "predecessors": [
+              "00732bdc",
+              "00732bf4",
+              "00732c01",
+              "00732c12",
+              "00732c2e",
+              "00732c3e",
+              "00732d2e"
+            ]
+          }
+        ],
+        "num_blocks": 18,
+        "edges": 44
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.18540129999746569,
+    "returncode": 0,
+    "response": {
+      "id": "bd76a599-313f-45fe-8072-d946b28abb64",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "00732bee",
+            "to_address": "00732d85",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732bfb",
+            "to_address": "00732d85",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c08",
+            "to_address": "00732d85",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c10",
+            "to_address": "00732c21",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c1c",
+            "to_address": "00732d85",
+            "to_function": "FUN_00732bdc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c23",
+            "to_address": "00732c4d",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c2c",
+            "to_address": "00732c35",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c30",
+            "to_address": "00732d85",
+            "to_function": "FUN_00732bdc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c3c",
+            "to_address": "00732c59",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c48",
+            "to_address": "00732d85",
+            "to_function": "FUN_00732bdc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c54",
+            "to_address": "008ce250",
+            "to_function": "FUN_008ce250",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732c60",
+            "to_address": "00732c6b",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732c66",
+            "to_address": "00733124",
+            "to_function": "FUN_00733124",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732c7c",
+            "to_address": "005b4620",
+            "to_function": "_Stream_WriteBytes",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732c8b",
+            "to_address": "007341a4",
+            "to_function": "FUN_007341a4",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732c92",
+            "to_address": "007b049c",
+            "to_function": "FUN_007b049c",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732ca0",
+            "to_address": "005b4788",
+            "to_function": "_Stream_WriteInt24",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732cac",
+            "to_address": "00732d01",
+            "to_function": "FUN_00732bdc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732cc3",
+            "to_address": "005b46ac",
+            "to_function": "FUN_005b46ac",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732cdd",
+            "to_address": "005b46ac",
+            "to_function": "FUN_005b46ac",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732cfa",
+            "to_address": "005b46e0",
+            "to_function": "_Stream_WritePackedFloat",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732cff",
+            "to_address": "00732d2e",
+            "to_function": "FUN_00732bdc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00732d0a",
+            "to_address": "005b46a0",
+            "to_function": "FUN_005b46a0",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732d18",
+            "to_address": "005b46a0",
+            "to_function": "FUN_005b46a0",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732d29",
+            "to_address": "005b468c",
+            "to_function": "_Stream_WriteFloat",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732d34",
+            "to_address": "005b4568",
+            "to_function": "_Stream_BeginBitfieldWrite",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732d42",
+            "to_address": "005b4874",
+            "to_function": "_Stream_WriteBit",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732d53",
+            "to_address": "005b4874",
+            "to_function": "_Stream_WriteBit",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732d64",
+            "to_address": "005b4874",
+            "to_function": "_Stream_WriteBit",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732d75",
+            "to_address": "005b4874",
+            "to_function": "_Stream_WriteBit",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00732d80",
+            "to_address": "005b4574",
+            "to_function": "_Stream_EndBitfieldWrite",
+            "type": "UNCONDITIONAL_CALL"
+          }
+        ],
+        "count": 31
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

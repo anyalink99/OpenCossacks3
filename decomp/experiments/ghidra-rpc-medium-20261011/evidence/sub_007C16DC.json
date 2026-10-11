@@ -1,0 +1,793 @@
+{
+  "va": 8132316,
+  "name": "sub_007C16DC",
+  "bytes": {
+    "seconds": 0.1909575999889057,
+    "returncode": 0,
+    "response": {
+      "id": "bb9c7040-52b7-47ed-a69d-5265668c6ab8",
+      "ok": true,
+      "result": {
+        "address": "007c16dc",
+        "length": 216,
+        "hex": "5356578bc833db8a411d84c074043c027540837918010f8eb60000008b71144e85f60f8caa0000004633ff8b41048b00833cb80075138b41048b4004833cb8007407b301e989000000474e75dee9800000003c037532837918027e768b71144e85f67c6e4633ff8b41048b00833cb80075108b41048b4008833cb8007404b301eb50474e75e1eb4a3c0175448b71144e85f67c3e4633ff8b4114d1f8790383d0002bc79933c22bc23b41187d1d8b51048b1482833cba0075118b51048b448204833cb8007404b301eb08474e75c9eb023c048bc35f5e5bc3",
+        "hexdump": "007c16dc  53 56 57 8b c8 33 db 8a  41 1d 84 c0 74 04 3c 02  |SVW..3..A...t.<.|\n007c16ec  75 40 83 79 18 01 0f 8e  b6 00 00 00 8b 71 14 4e  |u@.y.........q.N|\n007c16fc  85 f6 0f 8c aa 00 00 00  46 33 ff 8b 41 04 8b 00  |........F3..A...|\n007c170c  83 3c b8 00 75 13 8b 41  04 8b 40 04 83 3c b8 00  |.<..u..A..@..<..|\n007c171c  74 07 b3 01 e9 89 00 00  00 47 4e 75 de e9 80 00  |t........GNu....|\n007c172c  00 00 3c 03 75 32 83 79  18 02 7e 76 8b 71 14 4e  |..<.u2.y..~v.q.N|\n007c173c  85 f6 7c 6e 46 33 ff 8b  41 04 8b 00 83 3c b8 00  |..|nF3..A....<..|\n007c174c  75 10 8b 41 04 8b 40 08  83 3c b8 00 74 04 b3 01  |u..A..@..<..t...|\n007c175c  eb 50 47 4e 75 e1 eb 4a  3c 01 75 44 8b 71 14 4e  |.PGNu..J<.uD.q.N|\n007c176c  85 f6 7c 3e 46 33 ff 8b  41 14 d1 f8 79 03 83 d0  |..|>F3..A...y...|\n007c177c  00 2b c7 99 33 c2 2b c2  3b 41 18 7d 1d 8b 51 04  |.+..3.+.;A.}..Q.|\n007c178c  8b 14 82 83 3c ba 00 75  11 8b 51 04 8b 44 82 04  |....<..u..Q..D..|\n007c179c  83 3c b8 00 74 04 b3 01  eb 08 47 4e 75 c9 eb 02  |.<..t.....GNu...|\n007c17ac  3c 04 8b c3 5f 5e 5b c3                           |<..._^[.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.19769749999977648,
+    "returncode": 0,
+    "response": {
+      "id": "40e25de1-fa91-4d8f-b6af-7a36e4f50d79",
+      "ok": true,
+      "result": {
+        "name": "FUN_007c16dc",
+        "address": "007c16dc",
+        "signature": "undefined4 FUN_007c16dc(int param_1);",
+        "c_code": "\r\nundefined4 FUN_007c16dc(int param_1)\r\n\r\n{\r\n  char cVar1;\r\n  int iVar2;\r\n  uint uVar3;\r\n  int iVar4;\r\n  int iVar5;\r\n  \r\n  cVar1 = *(char *)(param_1 + 0x1d);\r\n  if ((cVar1 == '\\0') || (cVar1 == '\\x02')) {\r\n    if ((1 < *(int *)(param_1 + 0x18)) && (iVar4 = *(int *)(param_1 + 0x14), -1 < iVar4 + -1)) {\r\n      iVar5 = 0;\r\n      do {\r\n        if ((*(int *)(**(int **)(param_1 + 4) + iVar5 * 4) == 0) &&\r\n           (*(int *)(*(int *)(*(int *)(param_1 + 4) + 4) + iVar5 * 4) != 0)) {\r\n          return 1;\r\n        }\r\n        iVar5 = iVar5 + 1;\r\n        iVar4 = iVar4 + -1;\r\n      } while (iVar4 != 0);\r\n    }\r\n  }\r\n  else if (cVar1 == '\\x03') {\r\n    if ((2 < *(int *)(param_1 + 0x18)) && (iVar4 = *(int *)(param_1 + 0x14), -1 < iVar4 + -1)) {\r\n      iVar5 = 0;\r\n      do {\r\n        if ((*(int *)(**(int **)(param_1 + 4) + iVar5 * 4) == 0) &&\r\n           (*(int *)(*(int *)(*(int *)(param_1 + 4) + 8) + iVar5 * 4) != 0)) {\r\n          return 1;\r\n        }\r\n        iVar5 = iVar5 + 1;\r\n        iVar4 = iVar4 + -1;\r\n      } while (iVar4 != 0);\r\n    }\r\n  }\r\n  else if ((cVar1 == '\\x01') && (iVar4 = *(int *)(param_1 + 0x14), -1 < iVar4 + -1)) {\r\n    iVar5 = 0;\r\n    do {\r\n      iVar2 = (int)*(uint *)(param_1 + 0x14) >> 1;\r\n      if (iVar2 < 0) {\r\n        iVar2 = iVar2 + (uint)((*(uint *)(param_1 + 0x14) & 1) != 0);\r\n      }\r\n      uVar3 = iVar2 - iVar5 >> 0x1f;\r\n      iVar2 = (iVar2 - iVar5 ^ uVar3) - uVar3;\r\n      if (((iVar2 < *(int *)(param_1 + 0x18)) &&\r\n          (*(int *)(*(int *)(*(int *)(param_1 + 4) + iVar2 * 4) + iVar5 * 4) == 0)) &&\r\n         (*(int *)(*(int *)(*(int *)(param_1 + 4) + 4 + iVar2 * 4) + iVar5 * 4) != 0)) {\r\n        return 1;\r\n      }\r\n      iVar5 = iVar5 + 1;\r\n      iVar4 = iVar4 + -1;\r\n    } while (iVar4 != 0);\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.1984530000045197,
+    "returncode": 0,
+    "response": {
+      "id": "bb3d4509-0783-4dab-85d9-f345f9e03e25",
+      "ok": true,
+      "result": {
+        "name": "FUN_007c16dc",
+        "address": "007c16dc",
+        "blocks": [
+          {
+            "start": "007c16dc",
+            "end": "007c16e9",
+            "size": 14,
+            "instructions": 8,
+            "successors": [
+              {
+                "address": "007c16ee",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c16ea",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00661ef8"
+            ]
+          },
+          {
+            "start": "007c16ea",
+            "end": "007c16ed",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c172e",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c16ee",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c16dc"
+            ]
+          },
+          {
+            "start": "007c16ee",
+            "end": "007c16f7",
+            "size": 10,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c16f8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c16dc",
+              "007c16ea"
+            ]
+          },
+          {
+            "start": "007c16f8",
+            "end": "007c1703",
+            "size": 12,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1704",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c16ee"
+            ]
+          },
+          {
+            "start": "007c1704",
+            "end": "007c1706",
+            "size": 3,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c1707",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c16f8"
+            ]
+          },
+          {
+            "start": "007c1707",
+            "end": "007c1711",
+            "size": 11,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c1725",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1712",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1725",
+              "007c1704"
+            ]
+          },
+          {
+            "start": "007c1712",
+            "end": "007c171d",
+            "size": 12,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c1725",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c171e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1707"
+            ]
+          },
+          {
+            "start": "007c171e",
+            "end": "007c1724",
+            "size": 7,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "007c1712"
+            ]
+          },
+          {
+            "start": "007c1725",
+            "end": "007c1728",
+            "size": 4,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "007c1707",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1729",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1707",
+              "007c1712"
+            ]
+          },
+          {
+            "start": "007c1729",
+            "end": "007c172d",
+            "size": 5,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "007c1725"
+            ]
+          },
+          {
+            "start": "007c172e",
+            "end": "007c1731",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c1764",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1732",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c16ea"
+            ]
+          },
+          {
+            "start": "007c1732",
+            "end": "007c1737",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1738",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c172e"
+            ]
+          },
+          {
+            "start": "007c1738",
+            "end": "007c173f",
+            "size": 8,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1740",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1732"
+            ]
+          },
+          {
+            "start": "007c1740",
+            "end": "007c1742",
+            "size": 3,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c1743",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1738"
+            ]
+          },
+          {
+            "start": "007c1743",
+            "end": "007c174d",
+            "size": 11,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c175e",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c174e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c175e",
+              "007c1740"
+            ]
+          },
+          {
+            "start": "007c174e",
+            "end": "007c1759",
+            "size": 12,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c175e",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c175a",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1743"
+            ]
+          },
+          {
+            "start": "007c175a",
+            "end": "007c175d",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "007c174e"
+            ]
+          },
+          {
+            "start": "007c175e",
+            "end": "007c1761",
+            "size": 4,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "007c1743",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1762",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1743",
+              "007c174e"
+            ]
+          },
+          {
+            "start": "007c1762",
+            "end": "007c1763",
+            "size": 2,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "007c175e"
+            ]
+          },
+          {
+            "start": "007c1764",
+            "end": "007c1767",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c17ac",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1768",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c172e"
+            ]
+          },
+          {
+            "start": "007c1768",
+            "end": "007c176f",
+            "size": 8,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1770",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1764"
+            ]
+          },
+          {
+            "start": "007c1770",
+            "end": "007c1772",
+            "size": 3,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c1773",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1768"
+            ]
+          },
+          {
+            "start": "007c1773",
+            "end": "007c1779",
+            "size": 7,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "007c177d",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c177a",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c17a6",
+              "007c1770"
+            ]
+          },
+          {
+            "start": "007c177a",
+            "end": "007c177c",
+            "size": 3,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "007c177d",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1773"
+            ]
+          },
+          {
+            "start": "007c177d",
+            "end": "007c1788",
+            "size": 12,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "007c17a6",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1789",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1773",
+              "007c177a"
+            ]
+          },
+          {
+            "start": "007c1789",
+            "end": "007c1794",
+            "size": 12,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c17a6",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c1795",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c177d"
+            ]
+          },
+          {
+            "start": "007c1795",
+            "end": "007c17a1",
+            "size": 13,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "007c17a6",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c17a2",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1789"
+            ]
+          },
+          {
+            "start": "007c17a2",
+            "end": "007c17a5",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "007c1795"
+            ]
+          },
+          {
+            "start": "007c17a6",
+            "end": "007c17a9",
+            "size": 4,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "007c1773",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007c17aa",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c177d",
+              "007c1789",
+              "007c1795"
+            ]
+          },
+          {
+            "start": "007c17aa",
+            "end": "007c17ab",
+            "size": 2,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "007c17a6"
+            ]
+          },
+          {
+            "start": "007c17ac",
+            "end": "007c17ad",
+            "size": 2,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "007c17ae",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c1764"
+            ]
+          },
+          {
+            "start": "007c17ae",
+            "end": "007c17b3",
+            "size": 6,
+            "instructions": 5,
+            "successors": [],
+            "predecessors": [
+              "007c16ee",
+              "007c16f8",
+              "007c171e",
+              "007c1729",
+              "007c1732",
+              "007c1738",
+              "007c175a",
+              "007c1762",
+              "007c1768",
+              "007c17a2",
+              "007c17aa",
+              "007c17ac"
+            ]
+          }
+        ],
+        "num_blocks": 32,
+        "edges": 51
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.18539630000304896,
+    "returncode": 0,
+    "response": {
+      "id": "05a14563-9d85-40e8-b209-67319cf4d037",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "007c16e8",
+            "to_address": "007c16ee",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c16ec",
+            "to_address": "007c172e",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c16f2",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c16fe",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1710",
+            "to_address": "007c1725",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c171c",
+            "to_address": "007c1725",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1720",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1727",
+            "to_address": "007c1707",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1729",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1730",
+            "to_address": "007c1764",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1736",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c173e",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c174c",
+            "to_address": "007c175e",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1758",
+            "to_address": "007c175e",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c175c",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1760",
+            "to_address": "007c1743",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1762",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1766",
+            "to_address": "007c17ac",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c176e",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1778",
+            "to_address": "007c177d",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1787",
+            "to_address": "007c17a6",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c1793",
+            "to_address": "007c17a6",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c17a0",
+            "to_address": "007c17a6",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c17a4",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c17a8",
+            "to_address": "007c1773",
+            "to_function": "FUN_007c16dc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "007c17aa",
+            "to_address": "007c17ae",
+            "to_function": "FUN_007c16dc",
+            "type": "UNCONDITIONAL_JUMP"
+          }
+        ],
+        "count": 26
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

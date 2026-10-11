@@ -1,0 +1,91 @@
+{
+  "va": 4980956,
+  "name": "sub_004C00DC",
+  "bytes": {
+    "seconds": 0.21741219999967143,
+    "returncode": 0,
+    "response": {
+      "id": "d0be07bd-b0f7-418d-8f52-7a552cd54ed2",
+      "ok": true,
+      "result": {
+        "address": "004c00dc",
+        "length": 8,
+        "hex": "83782c000f9fc0c3",
+        "hexdump": "004c00dc  83 78 2c 00 0f 9f c0 c3                           |.x,.....|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.694550000000163,
+    "returncode": 0,
+    "response": {
+      "id": "b94a319e-de22-4edd-b0ad-a3213ca10b11",
+      "ok": true,
+      "result": {
+        "name": "FUN_004c00dc",
+        "address": "004c00dc",
+        "signature": "bool FUN_004c00dc(int param_1);",
+        "c_code": "\r\nbool FUN_004c00dc(int param_1)\r\n\r\n{\r\n  return 0 < *(int *)(param_1 + 0x2c);\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.3453544999938458,
+    "returncode": 0,
+    "response": {
+      "id": "5272c3a8-df2c-4a8e-9caa-18762562eb80",
+      "ok": true,
+      "result": {
+        "name": "FUN_004c00dc",
+        "address": "004c00dc",
+        "blocks": [
+          {
+            "start": "004c00dc",
+            "end": "004c00e3",
+            "size": 8,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "004bfb54",
+              "004c0100",
+              "004d0cca",
+              "004bfbc0",
+              "004bfc2c",
+              "004bfc98",
+              "004bfd04",
+              "004bfd70",
+              "004bfddc",
+              "004bfe48",
+              "004bfeb4",
+              "004bff20",
+              "004bff8c",
+              "004bfff8",
+              "004c0070",
+              "004d24fe",
+              "004eb6e7",
+              "0055f608",
+              "0055f6f9",
+              "0055fd5f",
+              "0055fd93"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 0
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.22020619999966584,
+    "returncode": 0,
+    "response": {
+      "id": "4b0d62d9-99a4-4931-a7f5-79d56926ae0a",
+      "ok": true,
+      "result": {
+        "xrefs": [],
+        "count": 0
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

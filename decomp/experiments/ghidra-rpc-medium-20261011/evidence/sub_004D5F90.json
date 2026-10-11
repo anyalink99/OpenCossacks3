@@ -1,0 +1,499 @@
+{
+  "va": 5070736,
+  "name": "sub_004D5F90",
+  "bytes": {
+    "seconds": 0.21443449999787845,
+    "returncode": 0,
+    "response": {
+      "id": "ef15d42f-6912-4743-94b3-1f86bca6d23a",
+      "ok": true,
+      "result": {
+        "address": "004d5f90",
+        "length": 143,
+        "hex": "5383784c00750983b82c01000000740433c05bc383782803751283782403750c83782c02750683787803740433c05bc38b90d8000000837a08027524837a5c01751e83bab0000000017515837a0c027f0f837a6001750983bab400000001740433c05bc38b90d80000008b5a248b883c0100003bd9750d3b4a7875083b8acc000000740433c05bc3b8010000005bc3",
+        "hexdump": "004d5f90  53 83 78 4c 00 75 09 83  b8 2c 01 00 00 00 74 04  |S.xL.u...,....t.|\n004d5fa0  33 c0 5b c3 83 78 28 03  75 12 83 78 24 03 75 0c  |3.[..x(.u..x$.u.|\n004d5fb0  83 78 2c 02 75 06 83 78  78 03 74 04 33 c0 5b c3  |.x,.u..xx.t.3.[.|\n004d5fc0  8b 90 d8 00 00 00 83 7a  08 02 75 24 83 7a 5c 01  |.......z..u$.z\\.|\n004d5fd0  75 1e 83 ba b0 00 00 00  01 75 15 83 7a 0c 02 7f  |u........u..z...|\n004d5fe0  0f 83 7a 60 01 75 09 83  ba b4 00 00 00 01 74 04  |..z`.u........t.|\n004d5ff0  33 c0 5b c3 8b 90 d8 00  00 00 8b 5a 24 8b 88 3c  |3.[........Z$..<|\n004d6000  01 00 00 3b d9 75 0d 3b  4a 78 75 08 3b 8a cc 00  |...;.u.;Jxu.;...|\n004d6010  00 00 74 04 33 c0 5b c3  b8 01 00 00 00 5b c3     |..t.3.[......[.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.19473499999730848,
+    "returncode": 0,
+    "response": {
+      "id": "192f9974-0ed8-4733-b5e7-73ab998d11e1",
+      "ok": true,
+      "result": {
+        "name": "FUN_004d5f90",
+        "address": "004d5f90",
+        "signature": "undefined4 FUN_004d5f90(int param_1);",
+        "c_code": "\r\nundefined4 FUN_004d5f90(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  \r\n  if ((*(int *)(param_1 + 0x4c) != 0) || (*(int *)(param_1 + 300) != 0)) {\r\n    return 0;\r\n  }\r\n  if ((*(int *)(param_1 + 0x28) == 3) &&\r\n     (((*(int *)(param_1 + 0x24) == 3 && (*(int *)(param_1 + 0x2c) == 2)) &&\r\n      (*(int *)(param_1 + 0x78) == 3)))) {\r\n    iVar1 = *(int *)(param_1 + 0xd8);\r\n    if (((((*(int *)(iVar1 + 8) == 2) && (*(int *)(iVar1 + 0x5c) == 1)) &&\r\n         (*(int *)(iVar1 + 0xb0) == 1)) &&\r\n        ((*(int *)(iVar1 + 0xc) < 3 && (*(int *)(iVar1 + 0x60) == 1)))) &&\r\n       (*(int *)(iVar1 + 0xb4) == 1)) {\r\n      iVar1 = *(int *)(param_1 + 0xd8);\r\n      iVar2 = *(int *)(param_1 + 0x13c);\r\n      if (((*(int *)(iVar1 + 0x24) == iVar2) && (iVar2 == *(int *)(iVar1 + 0x78))) &&\r\n         (iVar2 == *(int *)(iVar1 + 0xcc))) {\r\n        return 1;\r\n      }\r\n      return 0;\r\n    }\r\n    return 0;\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.20023489999584854,
+    "returncode": 0,
+    "response": {
+      "id": "759ef810-2955-4f63-8cc8-b4b4c0036387",
+      "ok": true,
+      "result": {
+        "name": "FUN_004d5f90",
+        "address": "004d5f90",
+        "blocks": [
+          {
+            "start": "004d5f90",
+            "end": "004d5f96",
+            "size": 7,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "004d5fa0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5f97",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d62db",
+              "004d61e2"
+            ]
+          },
+          {
+            "start": "004d5f97",
+            "end": "004d5f9f",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5fa4",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fa0",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5f90"
+            ]
+          },
+          {
+            "start": "004d5fa0",
+            "end": "004d5fa3",
+            "size": 4,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "004d5f90",
+              "004d5f97"
+            ]
+          },
+          {
+            "start": "004d5fa4",
+            "end": "004d5fa9",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5fbc",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5faa",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5f97"
+            ]
+          },
+          {
+            "start": "004d5faa",
+            "end": "004d5faf",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5fbc",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fb0",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fa4"
+            ]
+          },
+          {
+            "start": "004d5fb0",
+            "end": "004d5fb5",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5fbc",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fb6",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5faa"
+            ]
+          },
+          {
+            "start": "004d5fb6",
+            "end": "004d5fbb",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5fc0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fbc",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fb0"
+            ]
+          },
+          {
+            "start": "004d5fbc",
+            "end": "004d5fbf",
+            "size": 4,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "004d5fa4",
+              "004d5faa",
+              "004d5fb0",
+              "004d5fb6"
+            ]
+          },
+          {
+            "start": "004d5fc0",
+            "end": "004d5fcb",
+            "size": 12,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "004d5ff0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fcc",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fb6"
+            ]
+          },
+          {
+            "start": "004d5fcc",
+            "end": "004d5fd1",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5ff0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fd2",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fc0"
+            ]
+          },
+          {
+            "start": "004d5fd2",
+            "end": "004d5fda",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5ff0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fdb",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fcc"
+            ]
+          },
+          {
+            "start": "004d5fdb",
+            "end": "004d5fe0",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5ff0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fe1",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fd2"
+            ]
+          },
+          {
+            "start": "004d5fe1",
+            "end": "004d5fe6",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5ff0",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5fe7",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fdb"
+            ]
+          },
+          {
+            "start": "004d5fe7",
+            "end": "004d5fef",
+            "size": 9,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d5ff4",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d5ff0",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fe1"
+            ]
+          },
+          {
+            "start": "004d5ff0",
+            "end": "004d5ff3",
+            "size": 4,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "004d5fc0",
+              "004d5fcc",
+              "004d5fd2",
+              "004d5fdb",
+              "004d5fe1",
+              "004d5fe7"
+            ]
+          },
+          {
+            "start": "004d5ff4",
+            "end": "004d6006",
+            "size": 19,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "004d6014",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d6007",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5fe7"
+            ]
+          },
+          {
+            "start": "004d6007",
+            "end": "004d600b",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d6014",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d600c",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d5ff4"
+            ]
+          },
+          {
+            "start": "004d600c",
+            "end": "004d6013",
+            "size": 8,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004d6018",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004d6014",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004d6007"
+            ]
+          },
+          {
+            "start": "004d6014",
+            "end": "004d6017",
+            "size": 4,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "004d5ff4",
+              "004d6007",
+              "004d600c"
+            ]
+          },
+          {
+            "start": "004d6018",
+            "end": "004d601e",
+            "size": 7,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "004d600c"
+            ]
+          }
+        ],
+        "num_blocks": 20,
+        "edges": 30
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.2007988999976078,
+    "returncode": 0,
+    "response": {
+      "id": "c4402eff-605b-47d9-b158-43e63c0e045a",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "004d5f95",
+            "to_address": "004d5fa0",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5f9e",
+            "to_address": "004d5fa4",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fa8",
+            "to_address": "004d5fbc",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fae",
+            "to_address": "004d5fbc",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fb4",
+            "to_address": "004d5fbc",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fba",
+            "to_address": "004d5fc0",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fca",
+            "to_address": "004d5ff0",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fd0",
+            "to_address": "004d5ff0",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fd9",
+            "to_address": "004d5ff0",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fdf",
+            "to_address": "004d5ff0",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fe5",
+            "to_address": "004d5ff0",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d5fee",
+            "to_address": "004d5ff4",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d6005",
+            "to_address": "004d6014",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d600a",
+            "to_address": "004d6014",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "004d6012",
+            "to_address": "004d6018",
+            "to_function": "FUN_004d5f90",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 15
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

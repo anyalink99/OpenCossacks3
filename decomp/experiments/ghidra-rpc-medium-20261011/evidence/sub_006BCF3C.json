@@ -1,0 +1,94 @@
+{
+  "va": 7065404,
+  "name": "sub_006BCF3C",
+  "bytes": {
+    "seconds": 0.18050840000796597,
+    "returncode": 0,
+    "response": {
+      "id": "f72e0c39-d5ed-4e91-b5a5-8fb48c052124",
+      "ok": true,
+      "result": {
+        "address": "006bcf3c",
+        "length": 102,
+        "hex": "558bec53568bf28bd88bc333d28b5d0c8943f88953fc8bc633d28b5d0c0343f81353fc33d28b5d0c8943f88953fc8bc133d28b4d0c0341f81351fc33d252508b450833d20304241354240483c4088b4d0c8941f88951fc8b450c8b40f883e0ff5e5b5dc20400",
+        "hexdump": "006bcf3c  55 8b ec 53 56 8b f2 8b  d8 8b c3 33 d2 8b 5d 0c  |U..SV......3..].|\n006bcf4c  89 43 f8 89 53 fc 8b c6  33 d2 8b 5d 0c 03 43 f8  |.C..S...3..]..C.|\n006bcf5c  13 53 fc 33 d2 8b 5d 0c  89 43 f8 89 53 fc 8b c1  |.S.3..]..C..S...|\n006bcf6c  33 d2 8b 4d 0c 03 41 f8  13 51 fc 33 d2 52 50 8b  |3..M..A..Q.3.RP.|\n006bcf7c  45 08 33 d2 03 04 24 13  54 24 04 83 c4 08 8b 4d  |E.3...$.T$.....M|\n006bcf8c  0c 89 41 f8 89 51 fc 8b  45 0c 8b 40 f8 83 e0 ff  |..A..Q..E..@....|\n006bcf9c  5e 5b 5d c2 04 00                                 |^[]...|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.4569536000053631,
+    "returncode": 0,
+    "response": {
+      "id": "11e48c76-837c-4a6e-abf3-a529954e1411",
+      "ok": true,
+      "result": {
+        "name": "FUN_006bcf3c",
+        "address": "006bcf3c",
+        "signature": "undefined4 FUN_006bcf3c(undefined4 param_1,int param_2,int param_3,uint param_4,int param_5);",
+        "c_code": "\r\nundefined4 FUN_006bcf3c(undefined4 param_1,int param_2,int param_3,uint param_4,int param_5)\r\n\r\n{\r\n  uint uVar1;\r\n  \r\n  *(undefined4 *)(param_5 + -8) = param_1;\r\n  *(undefined4 *)(param_5 + -4) = 0;\r\n  *(int *)(param_5 + -8) = param_2 + *(int *)(param_5 + -8);\r\n  *(undefined4 *)(param_5 + -4) = 0;\r\n  uVar1 = param_3 + *(int *)(param_5 + -8);\r\n  *(uint *)(param_5 + -8) = param_4 + uVar1;\r\n  *(uint *)(param_5 + -4) = (uint)CARRY4(param_4,uVar1);\r\n  return *(undefined4 *)(param_5 + -8);\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2460060000012163,
+    "returncode": 0,
+    "response": {
+      "id": "20dd3133-4be4-4158-831b-3c180adc110f",
+      "ok": true,
+      "result": {
+        "name": "FUN_006bcf3c",
+        "address": "006bcf3c",
+        "blocks": [
+          {
+            "start": "006bcf3c",
+            "end": "006bcfa1",
+            "size": 102,
+            "instructions": 43,
+            "successors": [],
+            "predecessors": [
+              "006bcfe1",
+              "006bcfe1",
+              "006bcfe1",
+              "006bcfe1",
+              "006bd09e",
+              "006bd09e",
+              "006bd09e",
+              "006bd09e",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d",
+              "006bd15d"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 0
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.22747919999528676,
+    "returncode": 0,
+    "response": {
+      "id": "3dbfc4fc-308a-439e-9b92-b11422b9ff4e",
+      "ok": true,
+      "result": {
+        "xrefs": [],
+        "count": 0
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

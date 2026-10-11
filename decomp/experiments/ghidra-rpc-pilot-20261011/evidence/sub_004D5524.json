@@ -1,0 +1,84 @@
+{
+  "va": 5068068,
+  "name": "sub_004D5524",
+  "bytes": {
+    "seconds": 0.21675870000035502,
+    "returncode": 0,
+    "response": {
+      "id": "d12aa7d3-d5a1-4db2-94a1-2a4b287bf366",
+      "ok": true,
+      "result": {
+        "address": "004d5524",
+        "length": 8,
+        "hex": "52e8f6d9ffff59c3",
+        "hexdump": "004d5524  52 e8 f6 d9 ff ff 59 c3                           |R.....Y.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.23693920001096558,
+    "returncode": 0,
+    "response": {
+      "id": "570939cc-41a8-487f-8284-074b3d3f56d8",
+      "ok": true,
+      "result": {
+        "name": "FUN_004d5524",
+        "address": "004d5524",
+        "signature": "void FUN_004d5524(void);",
+        "c_code": "\r\nvoid FUN_004d5524(void)\r\n\r\n{\r\n  FUN_004d2f20();\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2460955999995349,
+    "returncode": 0,
+    "response": {
+      "id": "847ab117-7448-4f40-85f7-879dedc0825c",
+      "ok": true,
+      "result": {
+        "name": "FUN_004d5524",
+        "address": "004d5524",
+        "blocks": [
+          {
+            "start": "004d5524",
+            "end": "004d552b",
+            "size": 8,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "004d2f20",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "004d5466",
+              "004d49ca"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 1
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.2198636999964947,
+    "returncode": 0,
+    "response": {
+      "id": "8c8ac413-7979-4148-ada9-5192309b96c3",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "004d5525",
+            "to_address": "004d2f20",
+            "to_function": "FUN_004d2f20",
+            "type": "UNCONDITIONAL_CALL"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

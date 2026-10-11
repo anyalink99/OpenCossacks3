@@ -1,0 +1,288 @@
+{
+  "va": 7373052,
+  "name": "sub_007080FC",
+  "bytes": {
+    "seconds": 0.18902399999205954,
+    "returncode": 0,
+    "response": {
+      "id": "3c17a474-6980-41f1-beab-d95d37654529",
+      "ok": true,
+      "result": {
+        "address": "007080fc",
+        "length": 110,
+        "hex": "558bec83c4f4535657894df88955fc8bf0c645f70085f6744b8bc6e894d818008bf84f85ff7c3d4733db8bd38bc6e82ddc18008b50148b45fce8f63cd0ff84c0741e8bd38bc6e815dc18008b50108b45f8e8de3cd0ff84c07406c645f701eb04434f75c68a45f75f5e5b8be55dc3",
+        "hexdump": "007080fc  55 8b ec 83 c4 f4 53 56  57 89 4d f8 89 55 fc 8b  |U.....SVW.M..U..|\n0070810c  f0 c6 45 f7 00 85 f6 74  4b 8b c6 e8 94 d8 18 00  |..E....tK.......|\n0070811c  8b f8 4f 85 ff 7c 3d 47  33 db 8b d3 8b c6 e8 2d  |..O..|=G3......-|\n0070812c  dc 18 00 8b 50 14 8b 45  fc e8 f6 3c d0 ff 84 c0  |....P..E...<....|\n0070813c  74 1e 8b d3 8b c6 e8 15  dc 18 00 8b 50 10 8b 45  |t...........P..E|\n0070814c  f8 e8 de 3c d0 ff 84 c0  74 06 c6 45 f7 01 eb 04  |...<....t..E....|\n0070815c  43 4f 75 c6 8a 45 f7 5f  5e 5b 8b e5 5d c3        |COu..E._^[..].|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.23769179999362677,
+    "returncode": 0,
+    "response": {
+      "id": "d53c5b2a-5ccf-4621-a209-d19f1a01f889",
+      "ok": true,
+      "result": {
+        "name": "FUN_007080fc",
+        "address": "007080fc",
+        "signature": "undefined1 FUN_007080fc(int param_1,char *param_2,char *param_3);",
+        "c_code": "\r\nundefined1 FUN_007080fc(int param_1,char *param_2,char *param_3)\r\n\r\n{\r\n  bool bVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  int iVar4;\r\n  \r\n  if ((param_1 != 0) && (iVar2 = _ParserCollection_Count(param_1), -1 < iVar2 + -1)) {\r\n    iVar4 = 0;\r\n    do {\r\n      iVar3 = _ParserCollection_GetItem(param_1,iVar4);\r\n      bVar1 = _System_LStrEqu(param_2,*(char **)(iVar3 + 0x14));\r\n      if (bVar1) {\r\n        iVar3 = _ParserCollection_GetItem(param_1,iVar4);\r\n        bVar1 = _System_LStrEqu(param_3,*(char **)(iVar3 + 0x10));\r\n        if (bVar1) {\r\n          return 1;\r\n        }\r\n      }\r\n      iVar4 = iVar4 + 1;\r\n      iVar2 = iVar2 + -1;\r\n    } while (iVar2 != 0);\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21226699999533594,
+    "returncode": 0,
+    "response": {
+      "id": "25f11a8b-b15b-429e-8e29-b8a4bbc87701",
+      "ok": true,
+      "result": {
+        "name": "FUN_007080fc",
+        "address": "007080fc",
+        "blocks": [
+          {
+            "start": "007080fc",
+            "end": "00708114",
+            "size": 25,
+            "instructions": 12,
+            "successors": [
+              {
+                "address": "00708160",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00708115",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007086ed"
+            ]
+          },
+          {
+            "start": "00708115",
+            "end": "00708122",
+            "size": 14,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "008959b0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00708160",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00708123",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007080fc"
+            ]
+          },
+          {
+            "start": "00708123",
+            "end": "00708125",
+            "size": 3,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00708126",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00708115"
+            ]
+          },
+          {
+            "start": "00708126",
+            "end": "0070813d",
+            "size": 24,
+            "instructions": 8,
+            "successors": [
+              {
+                "address": "00895d5c",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0040be30",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0070815c",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0070813e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0070815c",
+              "00708123"
+            ]
+          },
+          {
+            "start": "0070813e",
+            "end": "00708155",
+            "size": 24,
+            "instructions": 8,
+            "successors": [
+              {
+                "address": "00895d5c",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0040be30",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0070815c",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00708156",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00708126"
+            ]
+          },
+          {
+            "start": "00708156",
+            "end": "0070815b",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00708160",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "0070813e"
+            ]
+          },
+          {
+            "start": "0070815c",
+            "end": "0070815f",
+            "size": 4,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "00708126",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00708160",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00708126",
+              "0070813e"
+            ]
+          },
+          {
+            "start": "00708160",
+            "end": "00708169",
+            "size": 10,
+            "instructions": 7,
+            "successors": [],
+            "predecessors": [
+              "007080fc",
+              "00708115",
+              "00708156",
+              "0070815c"
+            ]
+          }
+        ],
+        "num_blocks": 8,
+        "edges": 17
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.2027617999992799,
+    "returncode": 0,
+    "response": {
+      "id": "49c4a747-af75-41c1-a1dc-41486a39e4db",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "00708113",
+            "to_address": "00708160",
+            "to_function": "FUN_007080fc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00708117",
+            "to_address": "008959b0",
+            "to_function": "_ParserCollection_Count",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00708121",
+            "to_address": "00708160",
+            "to_function": "FUN_007080fc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "0070812a",
+            "to_address": "00895d5c",
+            "to_function": "_ParserCollection_GetItem",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00708135",
+            "to_address": "0040be30",
+            "to_function": "_System_LStrEqu",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "0070813c",
+            "to_address": "0070815c",
+            "to_function": "FUN_007080fc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "00708142",
+            "to_address": "00895d5c",
+            "to_function": "_ParserCollection_GetItem",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "0070814d",
+            "to_address": "0040be30",
+            "to_function": "_System_LStrEqu",
+            "type": "UNCONDITIONAL_CALL"
+          },
+          {
+            "from_address": "00708154",
+            "to_address": "0070815c",
+            "to_function": "FUN_007080fc",
+            "type": "CONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "0070815a",
+            "to_address": "00708160",
+            "to_function": "FUN_007080fc",
+            "type": "UNCONDITIONAL_JUMP"
+          },
+          {
+            "from_address": "0070815e",
+            "to_address": "00708126",
+            "to_function": "FUN_007080fc",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 11
+      }
+    }
+  },
+  "bytes_match_reference": true
+}

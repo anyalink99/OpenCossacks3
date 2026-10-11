@@ -1,0 +1,113 @@
+{
+  "va": 8222164,
+  "name": "sub_007D75D4",
+  "bytes": {
+    "seconds": 0.25964019999082666,
+    "returncode": 0,
+    "response": {
+      "id": "1b1398c4-52c3-4515-8ee5-8c3d96927b7c",
+      "ok": true,
+      "result": {
+        "address": "007d75d4",
+        "length": 11,
+        "hex": "8b485885c9740388515cc3",
+        "hexdump": "007d75d4  8b 48 58 85 c9 74 03 88  51 5c c3                 |.HX..t..Q\\.|"
+      }
+    }
+  },
+  "decompile": {
+    "seconds": 0.22506939999584574,
+    "returncode": 0,
+    "response": {
+      "id": "9afac0d1-75a9-4398-a39d-65c66d43db8b",
+      "ok": true,
+      "result": {
+        "name": "FUN_007d75d4",
+        "address": "007d75d4",
+        "signature": "void FUN_007d75d4(int param_1,undefined1 param_2);",
+        "c_code": "\r\nvoid FUN_007d75d4(int param_1,undefined1 param_2)\r\n\r\n{\r\n  if (*(int *)(param_1 + 0x58) != 0) {\r\n    *(undefined1 *)(*(int *)(param_1 + 0x58) + 0x5c) = param_2;\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.22699609999835957,
+    "returncode": 0,
+    "response": {
+      "id": "062152ef-cffe-4c8b-b086-865ccca6db5c",
+      "ok": true,
+      "result": {
+        "name": "FUN_007d75d4",
+        "address": "007d75d4",
+        "blocks": [
+          {
+            "start": "007d75d4",
+            "end": "007d75da",
+            "size": 7,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "007d75de",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "007d75db",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0068b0e4"
+            ]
+          },
+          {
+            "start": "007d75db",
+            "end": "007d75dd",
+            "size": 3,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "007d75de",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007d75d4"
+            ]
+          },
+          {
+            "start": "007d75de",
+            "end": "007d75de",
+            "size": 1,
+            "instructions": 1,
+            "successors": [],
+            "predecessors": [
+              "007d75d4",
+              "007d75db"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 3
+      }
+    }
+  },
+  "xrefs": {
+    "seconds": 0.2244261000014376,
+    "returncode": 0,
+    "response": {
+      "id": "7bc22b6f-65cb-4819-b8d0-2411742cddd3",
+      "ok": true,
+      "result": {
+        "xrefs": [
+          {
+            "from_address": "007d75d9",
+            "to_address": "007d75de",
+            "to_function": "FUN_007d75d4",
+            "type": "CONDITIONAL_JUMP"
+          }
+        ],
+        "count": 1
+      }
+    }
+  },
+  "bytes_match_reference": true
+}
