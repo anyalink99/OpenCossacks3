@@ -1,0 +1,18 @@
+{
+  "design": "Two exploratory agent branches on the same ten frozen previously rejected bodies.",
+  "model_settings": "Inherited identical model and reasoning settings; no override.",
+  "control": "Prior Ghidra RPC artifacts and compiler feedback only; no new REA context.",
+  "treatment": "Prior artifacts plus real REA 6.4.0 MCP dossiers/value traces and compiler feedback.",
+  "refinement_budget_seconds": 480,
+  "max_refinement_passes": 2,
+  "max_candidates_per_pass": 10,
+  "compile_error_repairs": "Preserve failed build separately; repair does not count as a new conceptual pass.",
+  "treatment_budget_start": "After the initial REA evidence collection completes; setup/import measured separately.",
+  "root_control_blinding": "Root will not inspect control proposals before freezing its treatment submissions.",
+  "limits": [
+    "Single run per arm; no randomization or repeated seeds.",
+    "Root and child contexts are not perfectly interchangeable.",
+    "Token use is not instrumented.",
+    "No general or causal speedup factor follows from this small exploratory comparison."
+  ]
+}

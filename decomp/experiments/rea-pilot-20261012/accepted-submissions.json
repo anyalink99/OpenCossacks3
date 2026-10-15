@@ -1,0 +1,82 @@
+[
+  {
+    "name": "sub_006489A8",
+    "source": "unit PilotUnit;\ninterface\ntype\n TVector=array[0..2] of Cardinal;\n PData = ^TData;\n TData = packed record case Integer of\n  0: (I: array[0..4095] of Integer);\n  1: (U: array[0..4095] of Cardinal);\n  2: (B: array[0..16383] of Byte);\n  3: (W: array[0..8191] of Word);\n  4: (P: array[0..4095] of PData);\n  5: (Q: array[0..2047] of Int64);\n  6: (S: array[0..4095] of Single);\n  7: (D: array[0..2047] of Double);\n  8: (Pad4:Cardinal; Vec4:TVector);\n end;\n TPoint = packed record X,Y: SmallInt; Cost: Integer; end; PPoint=^TPoint;\n PInt64Value=^Int64;\nPVector=^TVector; TGridPoint=array[0..1] of Integer;\nprocedure sub_006489A8(EndX,EndY,EndZ:Single); stdcall;\nfunction dep_00705944:PData;\nfunction dep_00705D48(A:PData):Boolean;\nfunction dep_00705D38(A:PData):PData;\nfunction dep_0078E2D4(A:PData):Integer;\nprocedure dep_0084DBF4(A:PData; Value:Integer);\nfunction dep_007D1E20(A:PData):Integer;\nfunction dep_007D5A2C(A:PData; Index:Integer):PData;\nprocedure dep_00890D28(A:PData; var V:TVector);\nprocedure dep_007D9374(A:PData; var V:TVector; var Point:TGridPoint);\nprocedure dep_004A2188(var V:TVector; X,Y,Z:Single);\nfunction dep_0085DDF0(A:PData):Boolean;\nprocedure dep_0085F618(A:PData);\nimplementation\nfunction dep_00705944:PData;\nbegin Result:=nil; end;\n\nfunction dep_00705D48(A:PData):Boolean;\nbegin Result:=False; end;\n\nfunction dep_00705D38(A:PData):PData;\nbegin Result:=nil; end;\n\nfunction dep_0078E2D4(A:PData):Integer;\nbegin Result:=0; end;\n\nprocedure dep_0084DBF4(A:PData; Value:Integer);\nbegin  end;\n\nfunction dep_007D1E20(A:PData):Integer;\nbegin Result:=0; end;\n\nfunction dep_007D5A2C(A:PData; Index:Integer):PData;\nbegin Result:=nil; end;\n\nprocedure dep_00890D28(A:PData; var V:TVector);\nbegin  end;\n\nprocedure dep_007D9374(A:PData; var V:TVector; var Point:TGridPoint);\nbegin  end;\n\nprocedure dep_004A2188(var V:TVector; X,Y,Z:Single);\nbegin  end;\n\nfunction dep_0085DDF0(A:PData):Boolean;\nbegin Result:=False; end;\n\nprocedure dep_0085F618(A:PData);\nbegin  end;\nprocedure sub_006489A8(EndX,EndY,EndZ:Single); stdcall;\nvar Value,Count:Integer; Obj,Node:PData; V:TVector; Point:TGridPoint;\nbegin\nif dep_00705D48(dep_00705944()) then begin\n Value:=dep_0078E2D4(dep_00705D38(dep_00705944())^.P[$A8 div 4]);\n dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[3]^.I[1]:=Value;\n dep_0084DBF4(dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[3]^.P[2],\n  dep_0078E2D4(dep_00705D38(dep_00705944())^.P[$A8 div 4]));\n Obj:=dep_00705D38(dep_00705944());\n dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[3]^.P[2]^.P[4]:=Obj;\n Count:=dep_007D1E20(dep_00705D38(dep_00705944())^.P[$CC div 4]);\n if Count>0 then begin\n  Node:=dep_007D5A2C(dep_00705D38(dep_00705944())^.P[$CC div 4],Count-1);\n  V:=Node^.Vec4;\n end else dep_00890D28(dep_00705D38(dep_00705944())^.P[$44 div 4],V);\n V[1]:=0;\n dep_007D9374(dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[1],V,Point);\n Node:=dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[3]; Node^.I[4]:=Point[0]; Node^.I[5]:=Point[1];\n dep_004A2188(V,EndX,0,EndZ);\n dep_007D9374(dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[1],V,Point);\n Node:=dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[3]; Node^.I[6]:=Point[0]; Node^.I[7]:=Point[1];\n if dep_0085DDF0(dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[3]) then\n  dep_0085F618(dep_00705D38(dep_00705944())^.P[$D0 div 4]^.P[3]);\nend;\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "dep_00705944",
+        "va": 7362884
+      },
+      {
+        "name": "dep_00705D48",
+        "va": 7363912
+      },
+      {
+        "name": "dep_00705D38",
+        "va": 7363896
+      },
+      {
+        "name": "dep_0078E2D4",
+        "va": 7922388
+      },
+      {
+        "name": "dep_0084DBF4",
+        "va": 8707060
+      },
+      {
+        "name": "dep_007D1E20",
+        "va": 8199712
+      },
+      {
+        "name": "dep_007D5A2C",
+        "va": 8215084
+      },
+      {
+        "name": "dep_00890D28",
+        "va": 8981800
+      },
+      {
+        "name": "dep_007D9374",
+        "va": 8229748
+      },
+      {
+        "name": "dep_004A2188",
+        "va": 4858248
+      },
+      {
+        "name": "dep_0085DDF0",
+        "va": 8773104
+      },
+      {
+        "name": "dep_0085F618",
+        "va": 8779288
+      }
+    ],
+    "note": "REA treatment pass 2: Fallback from previous compiler feedback and REA raw bytes only: fixed-offset record copy, since REA has no function dossier."
+  },
+  {
+    "name": "sub_004E11A4",
+    "source": "unit PilotUnit;\ninterface\ntype\n PData = ^TData;\n TData = packed record case Integer of\n  0: (I: array[0..4095] of Integer);\n  1: (U: array[0..4095] of Cardinal);\n  2: (B: array[0..16383] of Byte);\n  3: (W: array[0..8191] of Word);\n  4: (P: array[0..4095] of PData);\n  5: (Q: array[0..2047] of Int64);\n  6: (S: array[0..4095] of Single);\n  7: (D: array[0..2047] of Double);\n end;\n TPoint = packed record X,Y: SmallInt; Cost: Integer; end; PPoint=^TPoint;\n PInt64Value=^Int64;\n\nfunction sub_004E11A4(A:PData; Unused,Selector:Integer):Integer;\nfunction dep_004E0D48(A:PData; Value:Integer):Integer;\nfunction dep_004E0D68(A:PData; Value:Integer):Integer;\nfunction dep_004E0D18(A:PData; Value:Integer):Integer;\nimplementation\nfunction dep_004E0D48(A:PData; Value:Integer):Integer;\nbegin Result:=0; end;\n\nfunction dep_004E0D68(A:PData; Value:Integer):Integer;\nbegin Result:=0; end;\n\nfunction dep_004E0D18(A:PData; Value:Integer):Integer;\nbegin Result:=0; end;\nfunction sub_004E11A4(A:PData; Unused,Selector:Integer):Integer;\n\nbegin\nResult:=dep_004E0D48(A,$EE); Result:=dep_004E0D68(A,$E);\nResult:=dep_004E0D18(A,$41); Result:=dep_004E0D18(A,$64); Result:=dep_004E0D18(A,$6F);\nResult:=dep_004E0D18(A,$62); Result:=dep_004E0D18(A,$65);\nResult:=dep_004E0D68(A,$64); Result:=dep_004E0D68(A,0); Result:=dep_004E0D68(A,0);\nSelector:=A^.I[$3C div 4]; case Selector of 3:Result:=dep_004E0D18(A,1); 5:Result:=dep_004E0D18(A,2);\nelse Result:=dep_004E0D18(A,0); end;\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "dep_004E0D48",
+        "va": 5115208
+      },
+      {
+        "name": "dep_004E0D68",
+        "va": 5115240
+      },
+      {
+        "name": "dep_004E0D18",
+        "va": 5115160
+      }
+    ],
+    "note": "No-REA control: source-level compiler hypothesis, frozen original evidence only."
+  },
+  {
+    "name": "sub_00568820",
+    "source": "unit PilotUnit;\ninterface\ntype\n PData = ^TData;\n TData = packed record case Integer of\n  0: (I: array[0..4095] of Integer);\n  1: (U: array[0..4095] of Cardinal);\n  2: (B: array[0..16383] of Byte);\n  3: (W: array[0..8191] of Word);\n  4: (P: array[0..4095] of PData);\n  5: (Q: array[0..2047] of Int64);\n  6: (S: array[0..4095] of Single);\n  7: (D: array[0..2047] of Double);\n end;\n TPoint = packed record X,Y: SmallInt; Cost: Integer; end; PPoint=^TPoint;\n PInt64Value=^Int64;\n\nprocedure sub_00568820(var A:TData);\n\nimplementation\nprocedure sub_00568820(var A:TData);\nvar Negative:Integer; D:PData;\nbegin\nif A.I[$12C div 4] <> -1 then begin\n A.I[$BC div 4] := -1;\n if A.B[$D0]=0 then A.I[$B4 div 4] := A.I[$134 div 4]\n else A.I[$B4 div 4] := A.I[$12C div 4];\n A.I[$AC div 4] := A.I[$130 div 4]; A.I[$B0 div 4] := A.I[$134 div 4];\n A.I[$12C div 4] := -1; D := A.P[$A0 div 4];\n if @A = D^.P[$98 div 4] then begin\n  D^.I[$124 div 4] := A.I[$BC div 4]; D^.I[$E4 div 4] := A.I[$AC div 4];\n  D^.I[$E8 div 4] := A.I[$B0 div 4]; D^.I[$F0 div 4] := A.I[$B4 div 4];\n end;\nend else begin\n Negative:=-1; A.I[$BC div 4] := Negative; with A.P[$A0 div 4]^ do\n if @A = P[$98 div 4] then I[$124 div 4] := Negative;\nend;\nend;\nend.\n",
+    "dependencies": [],
+    "note": "REA treatment pass 2: Separate else-path pointer temporary using with, without changing the literal constant."
+  }
+]

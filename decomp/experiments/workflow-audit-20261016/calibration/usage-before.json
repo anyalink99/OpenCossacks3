@@ -1,0 +1,57 @@
+{
+  "utc": "2026-10-15T23:09:37Z",
+  "model": "GPT-6.1 Sol",
+  "reasoning": "high",
+  "speed": "unknown",
+  "service_tier": "unknown",
+  "usage": {
+    "ordinaryUsageAllowed": true,
+    "rateLimits": {
+      "limitId": "codex",
+      "limitName": null,
+      "normalModelSlug": null,
+      "primary": {
+        "usedPercent": 4,
+        "windowDurationMins": 10080,
+        "resetsAt": 1792649594
+      },
+      "secondary": null,
+      "credits": {
+        "hasCredits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individualLimit": null,
+      "spendControlReached": false,
+      "planType": "pro",
+      "rateLimitReachedType": null
+    },
+    "rateLimitsByLimitId": {
+      "codex": {
+        "limitId": "codex",
+        "limitName": null,
+        "normalModelSlug": null,
+        "primary": {
+          "usedPercent": 4,
+          "windowDurationMins": 10080,
+          "resetsAt": 1792649594
+        },
+        "secondary": null,
+        "credits": {
+          "hasCredits": false,
+          "unlimited": false,
+          "balance": "0"
+        },
+        "individualLimit": null,
+        "spendControlReached": false,
+        "planType": "pro",
+        "rateLimitReachedType": null
+      }
+    },
+    "rateLimitResetCredits": {
+      "availableCount": 0,
+      "credits": []
+    },
+    "rateLimitUpsell": null
+  }
+}

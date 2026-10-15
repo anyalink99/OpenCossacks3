@@ -1,0 +1,93 @@
+{
+  "va": 7358264,
+  "name": "sub_00704738",
+  "reference_asm": [
+    {
+      "address": 7358264,
+      "bytes": "85d2",
+      "text": "test edx, edx"
+    },
+    {
+      "address": 7358266,
+      "bytes": "7c18",
+      "text": "jl 0x704754"
+    },
+    {
+      "address": 7358268,
+      "bytes": "8b887c020000",
+      "text": "mov ecx, dword ptr [eax + 0x27c]"
+    },
+    {
+      "address": 7358274,
+      "bytes": "3b5108",
+      "text": "cmp edx, dword ptr [ecx + 8]"
+    },
+    {
+      "address": 7358277,
+      "bytes": "7d0d",
+      "text": "jge 0x704754"
+    },
+    {
+      "address": 7358279,
+      "bytes": "8b8080020000",
+      "text": "mov eax, dword ptr [eax + 0x280]"
+    },
+    {
+      "address": 7358285,
+      "bytes": "8b4024",
+      "text": "mov eax, dword ptr [eax + 0x24]"
+    },
+    {
+      "address": 7358288,
+      "bytes": "8b0490",
+      "text": "mov eax, dword ptr [eax + edx*4]"
+    },
+    {
+      "address": 7358291,
+      "bytes": "c3",
+      "text": "ret "
+    },
+    {
+      "address": 7358292,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 7358294,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20264639999993506,
+      "returncode": 0,
+      "response": {
+        "id": "34c7bf64-94e2-402d-9672-30119d9b9727",
+        "ok": true,
+        "result": {
+          "address": "00704738",
+          "length": 31,
+          "hex": "85d27c188b887c0200003b51087d0d8b80800200008b40248b0490c333c0c3",
+          "hexdump": "00704738  85 d2 7c 18 8b 88 7c 02  00 00 3b 51 08 7d 0d 8b  |..|...|...;Q.}..|\n00704748  80 80 02 00 00 8b 40 24  8b 04 90 c3 33 c0 c3     |......@$....3..|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.21493869999994786,
+    "returncode": 0,
+    "response": {
+      "id": "66c41064-5798-49b9-92c1-bf41cc3bdce2",
+      "ok": true,
+      "result": {
+        "name": "FUN_00704738",
+        "address": "00704738",
+        "signature": "undefined4 FUN_00704738(int param_1,int param_2);",
+        "c_code": "\r\nundefined4 FUN_00704738(int param_1,int param_2)\r\n\r\n{\r\n  if ((-1 < param_2) && (param_2 < *(int *)(*(int *)(param_1 + 0x27c) + 8))) {\r\n    return *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x280) + 0x24) + param_2 * 4);\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.418181499999946
+}

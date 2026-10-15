@@ -1,0 +1,60 @@
+{
+  "status": {
+    "seconds": 2.2590400000000272,
+    "returncode": 0,
+    "response": {
+      "ok": true,
+      "result": {
+        "running": false,
+        "socket": "C:\\Users\\stasi\\AppData\\Local\\ghidra-rpc\\ghidra-rpc-3336c6eb.sock",
+        "mode": "headless",
+        "mode_source": "session",
+        "project": "C:\\re\\experiments\\ghidra-rpc-pilot-20261011\\cossacks.gpr",
+        "binaries": null
+      }
+    }
+  },
+  "start": {
+    "seconds": 12.903073199999994,
+    "returncode": 0,
+    "response": {
+      "ok": true,
+      "result": {
+        "status": "started",
+        "mode": "headless",
+        "socket": "C:\\Users\\stasi\\AppData\\Local\\ghidra-rpc\\ghidra-rpc-3336c6eb.sock"
+      }
+    }
+  },
+  "load": {
+    "seconds": 4.436113699999964,
+    "returncode": 0,
+    "response": {
+      "id": "42012cfc-1dc4-4cda-b426-8605ddf6e5ee",
+      "ok": true,
+      "result": {
+        "binary": "/cossacks.exe",
+        "short_name": "cossacks.exe",
+        "analysis_complete": true
+      }
+    }
+  },
+  "metadata": {
+    "seconds": 0.31271830000002865,
+    "returncode": 0,
+    "response": {
+      "id": "4e5be942-5871-4a37-b6bb-83389c60b7b4",
+      "ok": true,
+      "result": {
+        "name": "cossacks.exe",
+        "arch": "x86",
+        "bits": 32,
+        "endian": "little",
+        "format": "Portable Executable (PE)",
+        "compiler": "borlanddelphi",
+        "base_address": "00400000",
+        "num_functions": 21808
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "canonical_evidence_id": "ev_8627348df056146c0bd387b6aa2735493dd3473d39d04112b4e6b2403f9fc2da",
+  "canonical_record": "evidence-bundle.json.gz",
+  "view_is_not_canonical_evidence": true,
+  "operation": "trace_native_values",
+  "normalized_excerpt": {
+    "seed": "0x0082AD50",
+    "target_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "procedures": [
+      {
+        "address": "0x82ad50",
+        "depth": 0,
+        "evidence_id": "ev_b8f8d340c4184b9376e56fe2afa5046d110bfb1eac1b2f5921a95994df46af4f",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x4a7890",
+        "depth": 1,
+        "evidence_id": "ev_2a9819595086207d957ad766d6c50ce7e365f079f5d35044c42f847899878da0",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x4a2504",
+        "depth": 1,
+        "evidence_id": "ev_d9d381290375b540f50099e255dd0f128b3f8127d5e0e83cd6ffdb01cf9deebc",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x4a368c",
+        "depth": 1,
+        "evidence_id": "ev_9ac6e498bd2b59b804557a1ea6493f44972e573ead5a103b27b50a9662743ea5",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x4a2338",
+        "depth": 1,
+        "evidence_id": "ev_2ce80f68d576a347bbfd4fdcd6c382318b19785ee2643ea08d60f570e6ed326e",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      }
+    ],
+    "unknowns": [
+      {
+        "procedure": "0x4a7890",
+        "address": "0x4a78c1",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": "0x4a791a",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": "0x4a7966",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": "0x4a799d",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": "0x4a79d1",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x82ad50",
+        "address": null,
+        "reason": "Argument 2 for 0x4a368c was not recovered"
+      },
+      {
+        "procedure": "0x82ad50",
+        "address": null,
+        "reason": "Argument 3 for 0x4a368c was not recovered"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": null,
+        "reason": "Parameter bindings for 0x4a21b4 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": null,
+        "reason": "Parameter bindings for 0x4a4af4 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": null,
+        "reason": "Parameter bindings for 0x4a4af4 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": null,
+        "reason": "Parameter bindings for 0x4a4af4 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x4a7890",
+        "address": null,
+        "reason": "Parameter bindings for 0x4a4af4 are unavailable or omitted"
+      }
+    ],
+    "total_nodes": 799,
+    "total_edges": 1000,
+    "decompilations": 5,
+    "truncated": true,
+    "next_offset": null,
+    "limitations": [
+      "Static decompiler def-use graphs cover recovered block members; when membership is unavailable they exclude operations marked dead. Logical CALL argument positions bind to recovered HighParam ordinals and RETURN values bind to recovered CALL outputs; these are decompiler-derived dependencies, not original source or runtime observations. Missing parameters, variadic arguments and alias dependencies remain unknown.",
+      "LOAD and STORE are memory operations; object fields, persistent state and RNG semantics are not inferred from names or pseudocode.",
+      "Traversal caps depth, decompilations, call-site resolutions, nodes, edges and node payloads (8 MiB). Complete serialized output is bounded to 32 MiB. Pagination reruns analysis and returns edges whose source is on the node page; endpoints outside the page retain stable identities."
+    ]
+  }
+}

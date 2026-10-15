@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8c5440fb5f3bc9ffb90de75d8412d11aa4cf3438e27116c6a4882479b92d2848",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "count": 10,
+  "native_bytes": 2243,
+  "baseline_accepted": 0,
+  "arms": {
+    "control": {
+      "accepted": 2,
+      "accepted_bytes": 622,
+      "accepted_names": [
+        "sub_004E11A4",
+        "sub_006489A8"
+      ],
+      "accepted_by_round": {
+        "control-round1": 1,
+        "control-round2": 2
+      },
+      "compile_verify_seconds_successful_builds": 1.3595050999974774
+    },
+    "rea": {
+      "accepted": 2,
+      "accepted_bytes": 636,
+      "accepted_names": [
+        "sub_00568820",
+        "sub_006489A8"
+      ],
+      "accepted_by_round": {
+        "rea-round1": 0,
+        "rea-round2-fixed": 2
+      },
+      "compile_verify_seconds_successful_builds": 0.9615034000016749
+    }
+  },
+  "rows": [
+    {
+      "name": "sub_0085F558",
+      "native_bytes": 189,
+      "group": "branches",
+      "baseline": false,
+      "control": false,
+      "rea": false,
+      "rea_last_reason": "body_size_differs"
+    },
+    {
+      "name": "sub_00568820",
+      "native_bytes": 185,
+      "group": "branches",
+      "baseline": false,
+      "control": false,
+      "rea": true,
+      "rea_last_reason": null
+    },
+    {
+      "name": "sub_004E30B4",
+      "native_bytes": 140,
+      "group": "loops",
+      "baseline": false,
+      "control": false,
+      "rea": false,
+      "rea_last_reason": "body_size_differs"
+    },
+    {
+      "name": "sub_006A96BC",
+      "native_bytes": 134,
+      "group": "loops",
+      "baseline": false,
+      "control": false,
+      "rea": false,
+      "rea_last_reason": "body_size_differs"
+    },
+    {
+      "name": "sub_004D8730",
+      "native_bytes": 111,
+      "group": "loops",
+      "baseline": false,
+      "control": false,
+      "rea": false,
+      "rea_last_reason": "body_size_differs"
+    },
+    {
+      "name": "sub_004E11A4",
+      "native_bytes": 171,
+      "group": "calls",
+      "baseline": false,
+      "control": true,
+      "rea": false,
+      "rea_last_reason": "body_size_differs"
+    },
+    {
+      "name": "sub_007468C4",
+      "native_bytes": 206,
+      "group": "calls",
+      "baseline": false,
+      "control": false,
+      "rea": false,
+      "rea_last_reason": "body_size_differs"
+    },
+    {
+      "name": "sub_005E1CE0",
+      "native_bytes": 212,
+      "group": "calls",
+      "baseline": false,
+      "control": false,
+      "rea": false,
+      "rea_last_reason": "instruction_boundaries_differ"
+    },
+    {
+      "name": "sub_0082AD50",
+      "native_bytes": 444,
+      "group": "calls",
+      "baseline": false,
+      "control": false,
+      "rea": false,
+      "rea_last_reason": "non_address_bytes_differ"
+    },
+    {
+      "name": "sub_006489A8",
+      "native_bytes": 451,
+      "group": "calls",
+      "baseline": false,
+      "control": true,
+      "rea": true,
+      "rea_last_reason": null
+    }
+  ],
+  "union_accepted": 3,
+  "union_bytes": 807,
+  "shared_accepted": [
+    "sub_006489A8"
+  ],
+  "treatment_refinement_seconds": 369.38016929999867,
+  "cold_first_dossier_seconds": 235.07812529999865,
+  "timing_caveats": [
+    "Treatment timer starts after evidence collection and initial preview, excluding installation/import.",
+    "Analysis before first source artifact was not independently timestamped; artifact-to-finish span is a lower bound, not total work time.",
+    "Root learned control aggregate counts before completing treatment; control ideas and sources were not inspected until all treatment submissions were frozen.",
+    "One run per arm, different root/child histories, no randomization or token accounting: no causal speedup estimate."
+  ],
+  "mcp": {
+    "tool_calls": 34,
+    "by_operation": {
+      "open_binary": 1,
+      "binary_session": 1,
+      "analyze_function": 14,
+      "read_bytes": 10,
+      "trace_native_values": 5,
+      "resolve_containing_procedure": 1,
+      "export_evidence_bundle": 1,
+      "close_binary": 1
+    },
+    "tool_errors": 2,
+    "target_dossiers_available": 9,
+    "target_dossiers_requested": 10,
+    "bytes_matched": 10,
+    "traces_available": 4,
+    "traces_requested": 5,
+    "trace_unknowns": 97,
+    "all_traces_truncated": true,
+    "closed_cleanly": true
+  },
+  "canonical_bundle": {
+    "file": "evidence-bundle.json.gz",
+    "records": 41,
+    "uncompressed_bytes": 21395280,
+    "uncompressed_sha256": "1d69fc114cd86eb5c87d937b2a7635fbefd3d82c472e22f6d7c960590edf46d8",
+    "compressed_bytes": 822129,
+    "compressed_sha256": "3bf2fc7ce2ce9c1099d98163fc1ab4f9ef5cac926535c6afd9cbc796e5011bad",
+    "missing_referenced_ids": [
+      "ev_969b692e76ecbeefbf1959ab47cf886db74df8375d2390184433cf9e737bd40d",
+      "ev_a1eed3fc3b3d38b40916202146c36a863a6fd9bbaec5bb5efcd6091a207621d8",
+      "ev_adf63def3e50aa2170058ff209dd965370d21b6c33eee847f9ff48ead061a887",
+      "ev_b8f8d340c4184b9376e56fe2afa5046d110bfb1eac1b2f5921a95994df46af4f"
+    ],
+    "closed_under_evidence_id_references": false
+  },
+  "validation": {
+    "positive": 3,
+    "negative_rejected": 3,
+    "unchanged_proof_rules": true
+  },
+  "medium_sample_candidate_pool_after_both_arms": 16,
+  "claim": "Complete native body matches after proven address binding only; original types/prototypes and called dependencies are not established. Production recovered project is not changed.",
+  "conclusion": "REA provides useful packaged context, but this run does not demonstrate a recovery speedup over prior RPC context plus compiler feedback."
+}

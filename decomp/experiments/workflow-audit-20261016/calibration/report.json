@@ -1,0 +1,2230 @@
+{
+  "schema": 1,
+  "model": "GPT-6.1 Sol",
+  "reasoning": "high",
+  "speed": "unknown",
+  "service_tier": "unknown",
+  "selection_sha256": "8bbb13a000b25490a49ebfaa02593c708f5b1ae76b1f6e38f81fc6070e5e5e6f",
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8c5440fb5f3bc9ffb90de75d8412d11aa4cf3438e27116c6a4882479b92d2848",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "count": 24,
+  "selected_bytes": 2655,
+  "submitted_functions": 14,
+  "accepted_count": 12,
+  "accepted_bytes": 348,
+  "literal_exact_count": 2,
+  "address_resolved_exact_count": 10,
+  "blocked_count": 10,
+  "rejected_count": 2,
+  "mechanical_events": [
+    {
+      "round": "pass1",
+      "error": "Helper declarations not exported by unit interface; corrected once without changing candidate body semantics"
+    },
+    {
+      "round": "pass2",
+      "error": "Negative constant array index rejected at compile time; no valid binary; branch candidate recompiled separately unchanged"
+    },
+    {
+      "round": "pass2-frame-loop",
+      "error": "Same negative-index compiler constraint confirmed for loop candidate separately"
+    }
+  ],
+  "guardrails": {
+    "reference_checker_manifest_pins_unchanged": true,
+    "target_executed": false,
+    "recognizer_used": false,
+    "prior_solved_source_read": false,
+    "committed_or_pushed": false,
+    "sample_replacements": 0,
+    "source_escape_hatches": false,
+    "strict_checker_modified": false
+  },
+  "timing": {
+    "start_utc": "2026-10-15T23:09:37+00:00",
+    "artifact_report_utc": "2026-10-15T23:17:33.721495+00:00",
+    "wall_seconds_until_report": 476.721495,
+    "rpc_transport_evidence_seconds": 13.767235200000414,
+    "connection_rpc_seconds": 19.910945200000015,
+    "successful_batch_compile_and_verify_seconds": 0.6766056000001299,
+    "model_reasoning_seconds": "not measured separately; do not equate residual wall time to model compute",
+    "budget": "Approximately 20-minute maximum effort; stopped after all 24 diagnoses and at most 2 substantive passes; unused time not artificially filled",
+    "end_snapshot_utc": "2026-10-15 23:20:00 UTC",
+    "measurement_wall_seconds": 623.0
+  },
+  "functions": [
+    {
+      "va": 4635000,
+      "va_hex": "0x0046B978",
+      "name": "sub_0046B978",
+      "declared_bytes": 1,
+      "group": "simple",
+      "chunks": [
+        {
+          "start": 4635000,
+          "end": 4635001
+        }
+      ],
+      "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "owned_bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "features": [],
+      "evidence": "evidence/sub_0046B978.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Пустая процедура: единственная инструкция RET. В Ghidra объект функции отсутствует; native index и reference bytes задают тело.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_0046B978",
+          "va": 4635000,
+          "group": "simple",
+          "native_size": 1,
+          "compiled_va": 4207704,
+          "compiled_size": 1,
+          "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+          "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+          "status": "literal_exact",
+          "patches": [],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "literal_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_0046B978",
+        "va": 4635000,
+        "group": "simple",
+        "native_size": 1,
+        "compiled_va": 4207704,
+        "compiled_size": 1,
+        "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.806291500000043,
+        "rpc_transport_seconds": 0.8054620999999997,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 8230304,
+      "va_hex": "0x007D95A0",
+      "name": "sub_007D95A0",
+      "declared_bytes": 17,
+      "group": "simple",
+      "chunks": [
+        {
+          "start": 8230304,
+          "end": 8230321
+        }
+      ],
+      "native_sha256": "5f7f5c6aedac7721781f69e804cede0fe95128941e31ba40c695c51357a181b3",
+      "owned_bytes_sha256": "5f7f5c6aedac7721781f69e804cede0fe95128941e31ba40c695c51357a181b3",
+      "features": [
+        "stack"
+      ],
+      "evidence": "evidence/sub_007D95A0.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Возвращает signed Integer поля +8, делённый на zero-extended Word +14; инструкция CDQ и signed IDIV. Читаемая формула: Result := Self.Value div Self.Divisor.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "Strict bounded_body отвергает CDQ, затем потребовался бы IDIV. Checker не расширялся; исходная формула понятна, source pass не запускался.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 1.1655133999998952,
+        "rpc_transport_seconds": 1.1648501000000806,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 7922768,
+      "va_hex": "0x0078E450",
+      "name": "sub_0078E450",
+      "declared_bytes": 7,
+      "group": "simple",
+      "chunks": [
+        {
+          "start": 7922768,
+          "end": 7922775
+        }
+      ],
+      "native_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+      "owned_bytes_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+      "features": [],
+      "evidence": "evidence/sub_0078E450.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Записывает Byte из DL в поле +9 объекта по указателю Self+18h.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_0078E450",
+          "va": 7922768,
+          "group": "simple",
+          "native_size": 7,
+          "compiled_va": 4207764,
+          "compiled_size": 7,
+          "compiled_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+          "native_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+          "status": "literal_exact",
+          "patches": [],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "literal_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_0078E450",
+        "va": 7922768,
+        "group": "simple",
+        "native_size": 7,
+        "compiled_va": 4207764,
+        "compiled_size": 7,
+        "compiled_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+        "native_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.4303985000000239,
+        "rpc_transport_seconds": 0.4299379000000272,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 6198400,
+      "va_hex": "0x005E9480",
+      "name": "sub_005E9480",
+      "declared_bytes": 15,
+      "group": "simple",
+      "chunks": [
+        {
+          "start": 6198400,
+          "end": 6198415
+        }
+      ],
+      "native_sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527",
+      "owned_bytes_sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527",
+      "features": [
+        "stack"
+      ],
+      "evidence": "evidence/sub_005E9480.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Возвращает Boolean наличия бита 4 в байте родительского кадра по смещению -9; указатель кадра передаётся через стек. Кандидат cdecl использует явную адресную арифметику.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 2,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_005E9480",
+          "va": 6198400,
+          "group": "simple",
+          "native_size": 15,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 17,
+            "hex": "558bec8b450883e809f600040f95c05dc3",
+            "asm": [
+              "push ebp",
+              "mov ebp, esp",
+              "mov eax, dword ptr [ebp + 8]",
+              "sub eax, 9",
+              "test byte ptr [eax], 4",
+              "setne al",
+              "pop ebp",
+              "ret "
+            ]
+          }
+        },
+        {
+          "source_pass": 2,
+          "status": "compile_rejected",
+          "reason": "Constant expression violates subrange bounds",
+          "source": "proposed-source/sub_005E9480-pass2.pas",
+          "log": "compile/pass2/build/compiler.log"
+        }
+      ],
+      "proof_status": "rejected_after_two_source_passes",
+      "blocked_or_rejected_reason": "Первый source pass скомпилирован, но exact proof отвергнут: body_size_differs. Второй вариант прямой индексации negative offset не компилируется в Delphi 7.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.42559960000005503,
+        "rpc_transport_seconds": 0.4248917000001029,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 7358264,
+      "va_hex": "0x00704738",
+      "name": "sub_00704738",
+      "declared_bytes": 31,
+      "group": "branches",
+      "chunks": [
+        {
+          "start": 7358264,
+          "end": 7358295
+        }
+      ],
+      "native_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+      "owned_bytes_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+      "features": [
+        "conditional_branches",
+        "indexed_memory"
+      ],
+      "evidence": "evidence/sub_00704738.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Возвращает элемент по индексу при 0 <= Index < Count; иначе 0. Count и массив принадлежат двум вложенным объектам.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_00704738",
+          "va": 7358264,
+          "group": "branches",
+          "native_size": 31,
+          "compiled_va": 4207904,
+          "compiled_size": 31,
+          "compiled_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+          "native_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 3,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4207932,
+              "native_target": 7358292,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "18",
+              "dependency": null
+            },
+            {
+              "offset": 14,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4207932,
+              "native_target": 7358292,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "0d",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_00704738",
+        "va": 7358264,
+        "group": "branches",
+        "native_size": 31,
+        "compiled_va": 4207904,
+        "compiled_size": 31,
+        "compiled_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+        "native_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207932,
+            "native_target": 7358292,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "18",
+            "dependency": null
+          },
+          {
+            "offset": 14,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207932,
+            "native_target": 7358292,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "0d",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.418181499999946,
+        "rpc_transport_seconds": 0.4175850999998829,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 5489452,
+      "va_hex": "0x0053C32C",
+      "name": "sub_0053C32C",
+      "declared_bytes": 20,
+      "group": "branches",
+      "chunks": [
+        {
+          "start": 5489452,
+          "end": 5489472
+        }
+      ],
+      "native_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+      "owned_bytes_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+      "features": [
+        "conditional_branches",
+        "indexed_memory"
+      ],
+      "evidence": "evidence/sub_0053C32C.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "При допустимом индексе записывает Integer в поле +1Ch записи размером 24h; иначе ничего не делает.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_0053C32C",
+          "va": 5489452,
+          "group": "branches",
+          "native_size": 20,
+          "compiled_va": 4207992,
+          "compiled_size": 20,
+          "compiled_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+          "native_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 3,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208011,
+              "native_target": 5489471,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "0f",
+              "dependency": null
+            },
+            {
+              "offset": 8,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208011,
+              "native_target": 5489471,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "0a",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_0053C32C",
+        "va": 5489452,
+        "group": "branches",
+        "native_size": 20,
+        "compiled_va": 4207992,
+        "compiled_size": 20,
+        "compiled_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+        "native_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 3,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208011,
+            "native_target": 5489471,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "dependency": null
+          },
+          {
+            "offset": 8,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208011,
+            "native_target": 5489471,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.4545513000000483,
+        "rpc_transport_seconds": 0.45402469999999084,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 6218524,
+      "va_hex": "0x005EE31C",
+      "name": "sub_005EE31C",
+      "declared_bytes": 30,
+      "group": "branches",
+      "chunks": [
+        {
+          "start": 6218524,
+          "end": 6218554
+        }
+      ],
+      "native_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+      "owned_bytes_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+      "features": [
+        "conditional_branches",
+        "indexed_memory"
+      ],
+      "evidence": "evidence/sub_005EE31C.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Если таблица отсутствует или Index >= Count, возвращает DefaultValue; иначе Items[Index+1]. Отрицательный индекс явно не отсекается.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 2,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_005EE31C",
+          "va": 6218524,
+          "group": "branches",
+          "native_size": 30,
+          "status": "rejected",
+          "reason": "instruction_boundaries_differ",
+          "detail": "instruction_boundaries_differ",
+          "compiled_diagnostic": {
+            "size": 30,
+            "hex": "8b885002000085c9740d3b904c0200007d058b449104c38b8034020000c3",
+            "asm": [
+              "mov ecx, dword ptr [eax + 0x250]",
+              "test ecx, ecx",
+              "je 0x4035db",
+              "cmp edx, dword ptr [eax + 0x24c]",
+              "jge 0x4035db",
+              "mov eax, dword ptr [ecx + edx*4 + 4]",
+              "ret ",
+              "mov eax, dword ptr [eax + 0x234]",
+              "ret "
+            ]
+          }
+        },
+        {
+          "source_pass": 2,
+          "name": "sub_005EE31C",
+          "va": 6218524,
+          "group": "branches",
+          "native_size": 30,
+          "compiled_va": 4207704,
+          "compiled_size": 30,
+          "compiled_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+          "native_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 9,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4207722,
+              "native_target": 6218542,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "08",
+              "dependency": null
+            },
+            {
+              "offset": 17,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4207729,
+              "native_target": 6218549,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "07",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 2,
+        "name": "sub_005EE31C",
+        "va": 6218524,
+        "group": "branches",
+        "native_size": 30,
+        "compiled_va": 4207704,
+        "compiled_size": 30,
+        "compiled_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+        "native_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 9,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207722,
+            "native_target": 6218542,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "08",
+            "dependency": null
+          },
+          {
+            "offset": 17,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207729,
+            "native_target": 6218549,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "07",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.41784900000004654,
+        "rpc_transport_seconds": 0.41706360000000586,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 5030848,
+      "va_hex": "0x004CC3C0",
+      "name": "sub_004CC3C0",
+      "declared_bytes": 9,
+      "group": "branches",
+      "chunks": [
+        {
+          "start": 5030848,
+          "end": 5030857
+        }
+      ],
+      "native_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+      "owned_bytes_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+      "features": [
+        "conditional_branches"
+      ],
+      "evidence": "evidence/sub_004CC3C0.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Присваивает Byte полю +76h только при изменении значения.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_004CC3C0",
+          "va": 5030848,
+          "group": "branches",
+          "native_size": 9,
+          "compiled_va": 4208156,
+          "compiled_size": 9,
+          "compiled_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+          "native_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 4,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208164,
+              "native_target": 5030856,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "03",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_004CC3C0",
+        "va": 5030848,
+        "group": "branches",
+        "native_size": 9,
+        "compiled_va": 4208156,
+        "compiled_size": 9,
+        "compiled_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+        "native_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 4,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208164,
+            "native_target": 5030856,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "03",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.4101990000000342,
+        "rpc_transport_seconds": 0.4096337000000858,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 4254266,
+      "va_hex": "0x0040EA3A",
+      "name": "sub_0040EA3A",
+      "declared_bytes": 47,
+      "group": "loops",
+      "chunks": [
+        {
+          "start": 4254266,
+          "end": 4254313
+        }
+      ],
+      "native_sha256": "7f8c2197901fd4a77d946f7dc6cb7bca336cf66df076a041a29687a37eca626b",
+      "owned_bytes_sha256": "7f8c2197901fd4a77d946f7dc6cb7bca336cf66df076a041a29687a37eca626b",
+      "features": [
+        "back_edges",
+        "conditional_branches"
+      ],
+      "evidence": "evidence/sub_0040EA3A.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Внутренний decimal parser: входной курсор ESI, результат EDX, курсор продвигается; учитывает знак и прекращает чтение при недесятичном символе или накопленном значении >=500. Это нестандартный интерфейс, не обычная функция Integer по Delphi register ABI.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "Статический CFG поддержан, но Delphi procedure/function ABI не выражает одновременно вход ESI, выход EDX и изменённый ESI без assembly/adapters. Source pass не запускался.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.7117543000000524,
+        "rpc_transport_seconds": 0.7110725999999659,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 7769044,
+      "va_hex": "0x00768BD4",
+      "name": "sub_00768BD4",
+      "declared_bytes": 51,
+      "group": "loops",
+      "chunks": [
+        {
+          "start": 7769044,
+          "end": 7769095
+        }
+      ],
+      "native_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+      "owned_bytes_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "indexed_memory",
+        "stack"
+      ],
+      "evidence": "evidence/sub_00768BD4.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Ищет первый объект с Key в поле +A8h, обходя List вперёд; возвращает индекс или -1.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_00768BD4",
+          "va": 7769044,
+          "group": "loops",
+          "native_size": 51,
+          "compiled_va": 4208224,
+          "compiled_size": 51,
+          "compiled_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+          "native_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 16,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208269,
+              "native_target": 7769089,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "1c",
+              "dependency": null
+            },
+            {
+              "offset": 36,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208265,
+              "native_target": 7769085,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "04",
+              "dependency": null
+            },
+            {
+              "offset": 40,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208269,
+              "native_target": 7769089,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "04",
+              "dependency": null
+            },
+            {
+              "offset": 44,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208244,
+              "native_target": 7769064,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "e7",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_00768BD4",
+        "va": 7769044,
+        "group": "loops",
+        "native_size": 51,
+        "compiled_va": 4208224,
+        "compiled_size": 51,
+        "compiled_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+        "native_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 16,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208269,
+            "native_target": 7769089,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "1c",
+            "dependency": null
+          },
+          {
+            "offset": 36,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208265,
+            "native_target": 7769085,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "04",
+            "dependency": null
+          },
+          {
+            "offset": 40,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208269,
+            "native_target": 7769089,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "04",
+            "dependency": null
+          },
+          {
+            "offset": 44,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208244,
+            "native_target": 7769064,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "e7",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.6368194000000358,
+        "rpc_transport_seconds": 0.6359502999998767,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 5532500,
+      "va_hex": "0x00546B54",
+      "name": "sub_00546B54",
+      "declared_bytes": 46,
+      "group": "loops",
+      "chunks": [
+        {
+          "start": 5532500,
+          "end": 5532546
+        }
+      ],
+      "native_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+      "owned_bytes_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "indexed_memory",
+        "stack"
+      ],
+      "evidence": "evidence/sub_00546B54.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Ищет последний объект с Key в поле +4, обходя List назад; возвращает индекс или -1.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_00546B54",
+          "va": 5532500,
+          "group": "loops",
+          "native_size": 46,
+          "compiled_va": 4208332,
+          "compiled_size": 46,
+          "compiled_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+          "native_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 16,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208373,
+              "native_target": 5532541,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "18",
+              "dependency": null
+            },
+            {
+              "offset": 30,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208367,
+              "native_target": 5532535,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "04",
+              "dependency": null
+            },
+            {
+              "offset": 34,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208373,
+              "native_target": 5532541,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "06",
+              "dependency": null
+            },
+            {
+              "offset": 40,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208349,
+              "native_target": 5532517,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "e8",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_00546B54",
+        "va": 5532500,
+        "group": "loops",
+        "native_size": 46,
+        "compiled_va": 4208332,
+        "compiled_size": 46,
+        "compiled_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+        "native_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 16,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208373,
+            "native_target": 5532541,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "18",
+            "dependency": null
+          },
+          {
+            "offset": 30,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208367,
+            "native_target": 5532535,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "04",
+            "dependency": null
+          },
+          {
+            "offset": 34,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208373,
+            "native_target": 5532541,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "06",
+            "dependency": null
+          },
+          {
+            "offset": 40,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208349,
+            "native_target": 5532517,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "e8",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {},
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.6803394999999455,
+        "rpc_transport_seconds": 0.679678800000147,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 9154608,
+      "va_hex": "0x008BB030",
+      "name": "sub_008BB030",
+      "declared_bytes": 80,
+      "group": "loops",
+      "chunks": [
+        {
+          "start": 9154608,
+          "end": 9154688
+        }
+      ],
+      "native_sha256": "a2bb6fd1a57f7ad93cb07589abcaf61a237e905ffd29847581b2e67e4eb47066",
+      "owned_bytes_sha256": "a2bb6fd1a57f7ad93cb07589abcaf61a237e905ffd29847581b2e67e4eb47066",
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "stack"
+      ],
+      "evidence": "evidence/sub_008BB030.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Вложенный помощник кадра: считает начальные пробелы до лимита и дополнительную табуляцию, ставит байтовый флаг по -5. Начальная табуляция сразу возвращает 1.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 2,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_008BB030",
+          "va": 9154608,
+          "group": "loops",
+          "native_size": 80,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 89,
+            "hex": "558bec538b4d0833c08bd98bd383ea048b12803a097518b80100000083eb05c603015b5dc340428bd983eb05c60301803a20750f8bd983eb0c8b1b3b83040300007ce2803a09750e83e90c8b113b82040300007d01405b5dc3",
+            "asm": [
+              "push ebp",
+              "mov ebp, esp",
+              "push ebx",
+              "mov ecx, dword ptr [ebp + 8]",
+              "xor eax, eax",
+              "mov ebx, ecx",
+              "mov edx, ebx",
+              "sub edx, 4",
+              "mov edx, dword ptr [edx]",
+              "cmp byte ptr [edx], 9",
+              "jne 0x403763",
+              "mov eax, 1",
+              "sub ebx, 5",
+              "mov byte ptr [ebx], 1",
+              "pop ebx",
+              "pop ebp",
+              "ret ",
+              "inc eax",
+              "inc edx",
+              "mov ebx, ecx",
+              "sub ebx, 5",
+              "mov byte ptr [ebx], 1",
+              "cmp byte ptr [edx], 0x20",
+              "jne 0x403777",
+              "mov ebx, ecx",
+              "sub ebx, 0xc",
+              "mov ebx, dword ptr [ebx]",
+              "cmp eax, dword ptr [ebx + 0x304]",
+              "jl 0x403759",
+              "cmp byte ptr [edx], 9",
+              "jne 0x40378a",
+              "sub ecx, 0xc",
+              "mov edx, dword ptr [ecx]",
+              "cmp eax, dword ptr [edx + 0x304]",
+              "jge 0x40378a",
+              "inc eax",
+              "pop ebx",
+              "pop ebp",
+              "ret "
+            ]
+          }
+        },
+        {
+          "source_pass": 2,
+          "status": "compile_rejected",
+          "reason": "Constant expression violates subrange bounds",
+          "source": "proposed-source/sub_008BB030-pass2.pas",
+          "log": "compile/pass2-frame-loop/build/compiler.log"
+        }
+      ],
+      "proof_status": "rejected_after_two_source_passes",
+      "blocked_or_rejected_reason": "Первый source pass скомпилирован, но exact proof отвергнут: body_size_differs. Второй вариант прямой индексации negative offset не компилируется в Delphi 7.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.6497120000000223,
+        "rpc_transport_seconds": 0.6488137999999708,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 6833340,
+      "va_hex": "0x006844BC",
+      "name": "sub_006844BC",
+      "declared_bytes": 26,
+      "group": "directcalls",
+      "chunks": [
+        {
+          "start": 6833340,
+          "end": 6833366
+        }
+      ],
+      "native_sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a",
+      "owned_bytes_sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a",
+      "features": [
+        "direct_calls",
+        "stack"
+      ],
+      "evidence": "evidence/sub_006844BC.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Stdcall wrapper: получает script root, проходит поля +4Ch/+6Ch и передаёт Email процедуре по 005B5FF8. Имена из Ghidra: LanPublicServerForgotPassword; прототипы зависимостей только рабочие предположения.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_006844BC",
+          "va": 6833340,
+          "group": "directcalls",
+          "native_size": 26,
+          "compiled_va": 4208592,
+          "compiled_size": 26,
+          "compiled_sha256": "d0ae3f6e8af5fc38529c01ffe6436eb560ab1914ba62e3d1beca6b90ed09f58d",
+          "native_sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 4,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208584,
+              "native_target": 7362884,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "80140800",
+              "dependency": null
+            },
+            {
+              "offset": 18,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208588,
+              "native_target": 5988344,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "261bf3ff",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {
+            "4208584": 7362884,
+            "4208588": 5988344
+          },
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_006844BC",
+        "va": 6833340,
+        "group": "directcalls",
+        "native_size": 26,
+        "compiled_va": 4208592,
+        "compiled_size": 26,
+        "compiled_sha256": "d0ae3f6e8af5fc38529c01ffe6436eb560ab1914ba62e3d1beca6b90ed09f58d",
+        "native_sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 4,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208584,
+            "native_target": 7362884,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "80140800",
+            "dependency": null
+          },
+          {
+            "offset": 18,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208588,
+            "native_target": 5988344,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "261bf3ff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4208584": 7362884,
+          "4208588": 5988344
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.43605379999996785,
+        "rpc_transport_seconds": 0.4355127999998558,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 5658016,
+      "va_hex": "0x005655A0",
+      "name": "sub_005655A0",
+      "declared_bytes": 71,
+      "group": "directcalls",
+      "chunks": [
+        {
+          "start": 5658016,
+          "end": 5658087
+        }
+      ],
+      "native_sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040",
+      "owned_bytes_sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040",
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "direct_calls",
+        "indexed_memory",
+        "stack"
+      ],
+      "evidence": "evidence/sub_005655A0.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Перебирает элементы до Count, сравнивает поле Name через прямой вызов 0040BE30 и вызывает 00565560 на первом совпадении. Семантика сравнения и удаления зависит от внешних тел.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_005655A0",
+          "va": 5658016,
+          "group": "directcalls",
+          "native_size": 71,
+          "compiled_va": 4208876,
+          "compiled_size": 71,
+          "compiled_sha256": "dccf53a43083b8128abf847eee4e62ac20d5f2c88778a6b29b1bb7b8cac8beb1",
+          "native_sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 11,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208864,
+              "native_target": 5657932,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "9dffffff",
+              "dependency": null
+            },
+            {
+              "offset": 21,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208942,
+              "native_target": 5658082,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "2c",
+              "dependency": null
+            },
+            {
+              "offset": 43,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208868,
+              "native_target": 4242992,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "6168eaff",
+              "dependency": null
+            },
+            {
+              "offset": 50,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208938,
+              "native_target": 5658078,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "0b",
+              "dependency": null
+            },
+            {
+              "offset": 56,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208872,
+              "native_target": 5657952,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "84ffffff",
+              "dependency": null
+            },
+            {
+              "offset": 61,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208942,
+              "native_target": 5658082,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "04",
+              "dependency": null
+            },
+            {
+              "offset": 65,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208901,
+              "native_target": 5658041,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "d7",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {
+            "4208864": 5657932,
+            "4208868": 4242992,
+            "4208872": 5657952
+          },
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_005655A0",
+        "va": 5658016,
+        "group": "directcalls",
+        "native_size": 71,
+        "compiled_va": 4208876,
+        "compiled_size": 71,
+        "compiled_sha256": "dccf53a43083b8128abf847eee4e62ac20d5f2c88778a6b29b1bb7b8cac8beb1",
+        "native_sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 11,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208864,
+            "native_target": 5657932,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "9dffffff",
+            "dependency": null
+          },
+          {
+            "offset": 21,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208942,
+            "native_target": 5658082,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "2c",
+            "dependency": null
+          },
+          {
+            "offset": 43,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208868,
+            "native_target": 4242992,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "6168eaff",
+            "dependency": null
+          },
+          {
+            "offset": 50,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208938,
+            "native_target": 5658078,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "dependency": null
+          },
+          {
+            "offset": 56,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208872,
+            "native_target": 5657952,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "84ffffff",
+            "dependency": null
+          },
+          {
+            "offset": 61,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208942,
+            "native_target": 5658082,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "04",
+            "dependency": null
+          },
+          {
+            "offset": 65,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208901,
+            "native_target": 5658041,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "d7",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4208864": 5657932,
+          "4208868": 4242992,
+          "4208872": 5657952
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.4451272000000017,
+        "rpc_transport_seconds": 0.44399410000005446,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 6836844,
+      "va_hex": "0x0068526C",
+      "name": "sub_0068526C",
+      "declared_bytes": 43,
+      "group": "directcalls",
+      "chunks": [
+        {
+          "start": 6836844,
+          "end": 6836887
+        }
+      ],
+      "native_sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3",
+      "owned_bytes_sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3",
+      "features": [
+        "conditional_branches",
+        "direct_calls"
+      ],
+      "evidence": "evidence/sub_0068526C.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Получает менеджер, проверяет его через 005B72C0; если проверка истинна, повторно получает root и Count списка +7Ch через 005B36B4, иначе возвращает 0.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_0068526C",
+          "va": 6836844,
+          "group": "directcalls",
+          "native_size": 43,
+          "compiled_va": 4208688,
+          "compiled_size": 43,
+          "compiled_sha256": "14da1ea5bde3e89cccca164409966b6149e1b4d8f191697016499726eba36728",
+          "native_sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 1,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208676,
+              "native_target": 7362884,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "d3060800",
+              "dependency": null
+            },
+            {
+              "offset": 12,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208680,
+              "native_target": 5993152,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "4420f3ff",
+              "dependency": null
+            },
+            {
+              "offset": 19,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208728,
+              "native_target": 6836884,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "14",
+              "dependency": null
+            },
+            {
+              "offset": 21,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208676,
+              "native_target": 7362884,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "bf060800",
+              "dependency": null
+            },
+            {
+              "offset": 35,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208684,
+              "native_target": 5977780,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "21e4f2ff",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {
+            "4208676": 7362884,
+            "4208680": 5993152,
+            "4208684": 5977780
+          },
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_0068526C",
+        "va": 6836844,
+        "group": "directcalls",
+        "native_size": 43,
+        "compiled_va": 4208688,
+        "compiled_size": 43,
+        "compiled_sha256": "14da1ea5bde3e89cccca164409966b6149e1b4d8f191697016499726eba36728",
+        "native_sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 1,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208676,
+            "native_target": 7362884,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "d3060800",
+            "dependency": null
+          },
+          {
+            "offset": 12,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208680,
+            "native_target": 5993152,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "4420f3ff",
+            "dependency": null
+          },
+          {
+            "offset": 19,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4208728,
+            "native_target": 6836884,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "14",
+            "dependency": null
+          },
+          {
+            "offset": 21,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208676,
+            "native_target": 7362884,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "bf060800",
+            "dependency": null
+          },
+          {
+            "offset": 35,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208684,
+            "native_target": 5977780,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "21e4f2ff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4208676": 7362884,
+          "4208680": 5993152,
+          "4208684": 5977780
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.41464670000004844,
+        "rpc_transport_seconds": 0.4137902000001077,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 5980528,
+      "va_hex": "0x005B4170",
+      "name": "sub_005B4170",
+      "declared_bytes": 13,
+      "group": "directcalls",
+      "chunks": [
+        {
+          "start": 5980528,
+          "end": 5980541
+        }
+      ],
+      "native_sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09",
+      "owned_bytes_sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09",
+      "features": [
+        "direct_calls",
+        "stack"
+      ],
+      "evidence": "evidence/sub_005B4170.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Передаёт указатель на локальный Integer прямому вызову 005B3FB0 и возвращает записанный результат. Начальное значение локальной ячейки не задано, ECX сохраняется push ecx.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 1,
+      "attempts": [
+        {
+          "source_pass": 1,
+          "name": "sub_005B4170",
+          "va": 5980528,
+          "group": "directcalls",
+          "native_size": 13,
+          "compiled_va": 4208792,
+          "compiled_size": 13,
+          "compiled_sha256": "e0d0d76921d91be2ed038f77d440e8c510ae2c4600b408cbd67886ac38f57b5b",
+          "native_sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 4,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208788,
+              "native_target": 5980080,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "38feffff",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {
+            "4208788": 5980080
+          },
+          "claim": "Exact complete body; called dependencies are not recovered by this proof"
+        }
+      ],
+      "proof_status": "address_resolved_exact",
+      "blocked_or_rejected_reason": null,
+      "accepted_proof": {
+        "source_pass": 1,
+        "name": "sub_005B4170",
+        "va": 5980528,
+        "group": "directcalls",
+        "native_size": 13,
+        "compiled_va": 4208792,
+        "compiled_size": 13,
+        "compiled_sha256": "e0d0d76921d91be2ed038f77d440e8c510ae2c4600b408cbd67886ac38f57b5b",
+        "native_sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 4,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208788,
+            "native_target": 5980080,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "38feffff",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4208788": 5980080
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.43494190000001254,
+        "rpc_transport_seconds": 0.4344255000000885,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 4565156,
+      "va_hex": "0x0045A8A4",
+      "name": "sub_0045A8A4",
+      "declared_bytes": 38,
+      "group": "hard",
+      "chunks": [
+        {
+          "start": 4565156,
+          "end": 4565194
+        }
+      ],
+      "native_sha256": "e1dc9e1ce47896a84cbc8f7bcc3edc61cf638bddea49100170cfac4904401fc9",
+      "owned_bytes_sha256": "e1dc9e1ce47896a84cbc8f7bcc3edc61cf638bddea49100170cfac4904401fc9",
+      "features": [
+        "conditional_branches",
+        "indirect_calls",
+        "stack"
+      ],
+      "evidence": "evidence/sub_0045A8A4.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Setter Byte по +17Ch; при изменении и ненулевом поле +184h вызывает виртуальный метод VMT+98h.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "Indirect virtual call [EDX+98h] не поддерживается strict checker.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.4327635999999302,
+        "rpc_transport_seconds": 0.43222209999998995,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 5334044,
+      "va_hex": "0x0051641C",
+      "name": "sub_0051641C",
+      "declared_bytes": 366,
+      "group": "hard",
+      "chunks": [
+        {
+          "start": 5334044,
+          "end": 5334410
+        }
+      ],
+      "native_sha256": "9c95918b3825da36ce52fdba11f4ee0ea49dc06fff91773dbe54e74507774817",
+      "owned_bytes_sha256": "9c95918b3825da36ce52fdba11f4ee0ea49dc06fff91773dbe54e74507774817",
+      "features": [
+        "absolute_memory",
+        "back_edges",
+        "conditional_branches",
+        "direct_calls",
+        "indirect_calls",
+        "relocated_image_data",
+        "stack",
+        "x87"
+      ],
+      "evidence": "evidence/sub_0051641C.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Обновляет запись с проверками состояния, виртуальными callbacks, очередями и переносом элементов; преобразует Single в Double через FLD/FSTP. Декомпилятор теряет часть x87 аргументов; все вызовы и типы ещё не восстановлены.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "FPU FLD/FSTP, indirect virtual calls, absolute image byte и CDQ/IDIV выходят за контракт checker.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.44943430000000717,
+        "rpc_transport_seconds": 0.44762950000017554,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 4644180,
+      "va_hex": "0x0046DD54",
+      "name": "sub_0046DD54",
+      "declared_bytes": 37,
+      "group": "hard",
+      "chunks": [
+        {
+          "start": 4644180,
+          "end": 4644217
+        }
+      ],
+      "native_sha256": "163da699b3947847b8fbb669a7f5fa24ba5f0019ff1ba4b73bc2a8c459f1c4c5",
+      "owned_bytes_sha256": "163da699b3947847b8fbb669a7f5fa24ba5f0019ff1ba4b73bc2a8c459f1c4c5",
+      "features": [
+        "conditional_branches",
+        "indirect_calls",
+        "stack"
+      ],
+      "evidence": "evidence/sub_0046DD54.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Вызывает optional method/event в паре полей +270h/+274h, передавая Self, параметр и указатель на локальный результат. Контроль наличия использует Word +272h; точную модель event без контекста не утверждаем.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "Indirect event call [EBX+270h] не поддерживается strict checker; прототип требует отдельного анализа.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.42608240000004116,
+        "rpc_transport_seconds": 0.4253757000000178,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 4210584,
+      "va_hex": "0x00403F98",
+      "name": "sub_00403F98",
+      "declared_bytes": 31,
+      "group": "hard",
+      "chunks": [
+        {
+          "start": 4210584,
+          "end": 4210615
+        }
+      ],
+      "native_sha256": "bb2a6d83e2d770215d476d5fd55dab7fbfec3a090ea4d87f0fdb4bdade673a47",
+      "owned_bytes_sha256": "bb2a6d83e2d770215d476d5fd55dab7fbfec3a090ea4d87f0fdb4bdade673a47",
+      "features": [
+        "segmented_memory_or_seh",
+        "stack"
+      ],
+      "evidence": "evidence/sub_00403F98.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "REP STOSB/MOVSB заполняет 32-байтовое окно: leading zeros из DL, копирование длиной DH-DL, trailing zeros длиной 20h-DH. Сегмент ES — не свидетельство SEH; блокер здесь REP инструкции.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "REP STOSB и REP MOVSB отсутствуют в INTEGER_OPS checker; не заменялись assembly escape.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.4464947999999822,
+        "rpc_transport_seconds": 0.4454600000000255,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 8050136,
+      "va_hex": "0x007AD5D8",
+      "name": "sub_007AD5D8",
+      "declared_bytes": 518,
+      "group": "boundary_or_large",
+      "chunks": [
+        {
+          "start": 8050136,
+          "end": 8050654
+        }
+      ],
+      "native_sha256": "6c3ffc0bb55d52baf9f8b87cf6a98cad6f61f405bc035f560c14c96f8c85db48",
+      "owned_bytes_sha256": "6c3ffc0bb55d52baf9f8b87cf6a98cad6f61f405bc035f560c14c96f8c85db48",
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "direct_calls",
+        "stack",
+        "x87"
+      ],
+      "evidence": "evidence/sub_007AD5D8.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Геометрический помощник: обходит рёбра/вершины объекта и выбирает ближайшую точку/пересечение. Прямые векторные вызовы и x87 вычисления; decompile содержит неразрешённые ST0..ST7.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "518 байт, CDQ/IDIV и x87; проверки полного тела текущим checker невозможны.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.7038602999999739,
+        "rpc_transport_seconds": 0.7016825000000608,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 6381488,
+      "va_hex": "0x00615FB0",
+      "name": "sub_00615FB0",
+      "declared_bytes": 255,
+      "group": "boundary_or_large",
+      "chunks": [
+        {
+          "start": 6381488,
+          "end": 6381743
+        }
+      ],
+      "native_sha256": "9b3c760af52e657b984dc1a19b9176301b72874c5e1935873e1a1cad5dda0fce",
+      "owned_bytes_sha256": "9b3c760af52e657b984dc1a19b9176301b72874c5e1935873e1a1cad5dda0fce",
+      "features": [
+        "back_edges",
+        "direct_calls",
+        "external_tail_edges",
+        "image_immediate",
+        "relocated_image_data",
+        "segmented_memory_or_seh",
+        "stack",
+        "x87"
+      ],
+      "evidence": "evidence/sub_00615FB0.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Чтение/десериализация полей объекта из потока, строковых временных и Single. FS:[0] устанавливает обработчик исключений; есть cleanup/finally tails и unreachable owned bytes.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "FS SEH, cleanup tail и unreachable body bytes. Ни исходные границы, ни checker не подменялись.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.6875327999999854,
+        "rpc_transport_seconds": 0.6861635000000206,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 5610380,
+      "va_hex": "0x00559B8C",
+      "name": "sub_00559B8C",
+      "declared_bytes": 164,
+      "group": "boundary_or_large",
+      "chunks": [
+        {
+          "start": 5610380,
+          "end": 5610522
+        },
+        {
+          "start": 5610529,
+          "end": 5610551
+        }
+      ],
+      "native_sha256": null,
+      "owned_bytes_sha256": "bb08670fc5d9362fb3c7e5cbb0fd45274beb59439caab71fc9214588a2143978",
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "direct_calls",
+        "image_immediate",
+        "multi_span_or_nonentry_start",
+        "segmented_memory_or_seh",
+        "stack"
+      ],
+      "evidence": "evidence/sub_00559B8C.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Вложенная процедура обрабатывает очередь строк в родительском кадре, с вложенными FS exception handlers и cleanup. Native ownership состоит из нескольких chunk; diagnose only.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "Несколько owned chunks, FS SEH и cleanup. Не создан фиктивный contiguous body; hash каждого chunk сохранён отдельно.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.9024472999999489,
+        "rpc_transport_seconds": 0.9011242999998785,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    },
+    {
+      "va": 7576892,
+      "va_hex": "0x00739D3C",
+      "name": "sub_00739D3C",
+      "declared_bytes": 739,
+      "group": "boundary_or_large",
+      "chunks": [
+        {
+          "start": 7576892,
+          "end": 7577631
+        }
+      ],
+      "native_sha256": "11df646454ca78166084d030287d872e41073c135963f17e295521b3193b7c2e",
+      "owned_bytes_sha256": "11df646454ca78166084d030287d872e41073c135963f17e295521b3193b7c2e",
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "direct_calls",
+        "image_immediate",
+        "indexed_memory",
+        "indirect_calls",
+        "relocated_image_data",
+        "stack"
+      ],
+      "evidence": "evidence/sub_00739D3C.json",
+      "evidence_bytes_match": true,
+      "semantic_understanding": "Сериализация TerrainMap и модулей: маркеры TerrainMapBegin/End, MergeCamera, MergeModules, двойной цикл по ячейкам, множество прямых и виртуальных stream-write вызовов. Строки/relocated image addresses не поддержаны backend.",
+      "semantic_claim": "Static interpretation only; target not executed; no behavioral tests",
+      "source_pass_count": 0,
+      "attempts": [],
+      "proof_status": "blocked",
+      "blocked_or_rejected_reason": "739 байт, indirect virtual calls и image/string operands; contract checker отвергает их.",
+      "accepted_proof": null,
+      "dependencies_claim": "Dependency stubs supply explicit call bindings only; callees/prototypes are not proved recovered",
+      "timing": {
+        "evidence_collection_seconds": 0.8041884000000437,
+        "rpc_transport_seconds": 0.8008906000000025,
+        "individual_model_seconds": "unavailable; model reasoning is not separately instrumented"
+      }
+    }
+  ],
+  "usage": {
+    "before_percent": 4,
+    "after_percent": 4,
+    "settled_percent": 4,
+    "integer_percentage_point_delta": 0,
+    "settling_seconds": 11.0,
+    "interval_utc": [
+      "2026-10-15T23:09:37Z",
+      "2026-10-15 23:20:00 UTC"
+    ],
+    "measurement_wall_seconds": 623.0,
+    "interpretation": "Same displayed integer percentage is quantized observation; NOT zero real usage or free work. No reliable full-EXE extrapolation from this 24-body stratified first pass.",
+    "preliminary_pair_note": "Earlier pair had 47 s elapsed due audit/report work; retained as preliminary, replaced by final pair with bounded 10 s settling. An intermediate replacement patch failed before writing; final files contain successful final pair."
+  }
+}

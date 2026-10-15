@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-10-15T23:22:25.778866+00:00",
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8c5440fb5f3bc9ffb90de75d8412d11aa4cf3438e27116c6a4882479b92d2848",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "native_index": {
+    "bodies": 22368,
+    "declared_bytes": 2997258,
+    "unique_bytes": 2997258
+  },
+  "baseline": {
+    "pascal": {
+      "bodies": 796,
+      "unique_bodies": 796,
+      "declared_bytes": 17572,
+      "unique_bytes": 17572
+    },
+    "stock_dcu": {
+      "bodies": 94,
+      "unique_bodies": 94,
+      "declared_bytes": 4115,
+      "unique_bytes": 4115
+    }
+  },
+  "sections": [
+    {
+      "name": "CODE",
+      "raw_bytes": 5180928,
+      "executable": true,
+      "indexed_unique_bytes": 2987329,
+      "outside_index_bytes": 2193599
+    },
+    {
+      "name": "DATA",
+      "raw_bytes": 45056,
+      "executable": false,
+      "indexed_unique_bytes": 0,
+      "outside_index_bytes": 45056
+    },
+    {
+      "name": "BSS",
+      "raw_bytes": 0,
+      "executable": false,
+      "indexed_unique_bytes": 0,
+      "outside_index_bytes": 0
+    },
+    {
+      "name": ".idata",
+      "raw_bytes": 16896,
+      "executable": false,
+      "indexed_unique_bytes": 0,
+      "outside_index_bytes": 16896
+    },
+    {
+      "name": ".edata",
+      "raw_bytes": 512,
+      "executable": false,
+      "indexed_unique_bytes": 0,
+      "outside_index_bytes": 512
+    },
+    {
+      "name": ".tls",
+      "raw_bytes": 0,
+      "executable": false,
+      "indexed_unique_bytes": 0,
+      "outside_index_bytes": 0
+    },
+    {
+      "name": ".rdata",
+      "raw_bytes": 512,
+      "executable": false,
+      "indexed_unique_bytes": 0,
+      "outside_index_bytes": 512
+    },
+    {
+      "name": ".reloc",
+      "raw_bytes": 248320,
+      "executable": false,
+      "indexed_unique_bytes": 0,
+      "outside_index_bytes": 248320
+    },
+    {
+      "name": ".rsrc",
+      "raw_bytes": 128000,
+      "executable": false,
+      "indexed_unique_bytes": 0,
+      "outside_index_bytes": 128000
+    },
+    {
+      "name": ".bind",
+      "raw_bytes": 146800,
+      "executable": true,
+      "indexed_unique_bytes": 9929,
+      "outside_index_bytes": 136871
+    }
+  ],
+  "experiments": {
+    "ghidra-rpc-pilot-20261011": {
+      "bodies": 36,
+      "bytes": 367
+    },
+    "ghidra-rpc-medium-20261011": {
+      "bodies": 13,
+      "bytes": 2714
+    },
+    "rea-pilot-20261012": {
+      "bodies": 3,
+      "bytes": 807
+    },
+    "sol-calibration-20261016": {
+      "bodies": 12,
+      "bytes": 348
+    }
+  },
+  "experiment_union": {
+    "bodies": 64,
+    "overlap_baseline": 0,
+    "new_bodies": 64,
+    "new_bytes": 4236
+  },
+  "remaining_after_all_proofs": {
+    "bodies": 21414,
+    "declared_bytes": 2971335
+  },
+  "literal_duplicate_bodies": {
+    "groups": 187,
+    "members": 588,
+    "excess_members": 401,
+    "warning": "Identical bytes alone do not prove identical relocated targets, context or types; no source credit deducted."
+  },
+  "repeated_failed_jobs": {
+    "jobs": [
+      {
+        "file": "auto-3a3824ef02-1-report.json",
+        "seconds": 4.25,
+        "blocked": [
+          [
+            5354136,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5354700,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5378940,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5429188,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            6102760,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            7610452,
+            "incomplete_decode",
+            "constant_field_set"
+          ]
+        ]
+      },
+      {
+        "file": "auto-3caa985e20-1-report.json",
+        "seconds": 4.281,
+        "blocked": [
+          [
+            5354136,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5354700,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5378940,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5429188,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            6102760,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            7610452,
+            "incomplete_decode",
+            "constant_field_set"
+          ]
+        ]
+      },
+      {
+        "file": "auto-a78a679f78-1-report.json",
+        "seconds": 4.0,
+        "blocked": [
+          [
+            5354136,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5354700,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5378940,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            5429188,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            6102760,
+            "incomplete_decode",
+            "constant_field_set"
+          ],
+          [
+            7610452,
+            "incomplete_decode",
+            "constant_field_set"
+          ]
+        ]
+      }
+    ],
+    "same_candidates_reasons": true
+  },
+  "calibration_strata": {
+    "simple": {
+      "count": 673,
+      "bytes": 8760,
+      "sample": 4,
+      "sample_bytes": 40,
+      "accepted": 2,
+      "accepted_bytes": 8
+    },
+    "branches": {
+      "count": 479,
+      "bytes": 15052,
+      "sample": 4,
+      "sample_bytes": 90,
+      "accepted": 4,
+      "accepted_bytes": 90
+    },
+    "loops": {
+      "count": 110,
+      "bytes": 10811,
+      "sample": 4,
+      "sample_bytes": 224,
+      "accepted": 2,
+      "accepted_bytes": 97
+    },
+    "directcalls": {
+      "count": 8035,
+      "bytes": 418698,
+      "sample": 4,
+      "sample_bytes": 153,
+      "accepted": 4,
+      "accepted_bytes": 153
+    },
+    "hard": {
+      "count": 8800,
+      "bytes": 993940,
+      "sample": 4,
+      "sample_bytes": 472,
+      "accepted": 0,
+      "accepted_bytes": 0
+    },
+    "boundary_or_large": {
+      "count": 3023,
+      "bytes": 782851,
+      "sample": 4,
+      "sample_bytes": 1676,
+      "accepted": 0,
+      "accepted_bytes": 0
+    }
+  },
+  "calibration_excluded_tail": {
+    "count": 278,
+    "bytes": 735814
+  },
+  "baseline_build_report": {
+    "schema": 1,
+    "output": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\automation\\build\\cossacks.exe",
+    "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "size": 5768048,
+    "whole_file_byte_exact": true,
+    "source_edits_allowed": false,
+    "assembly_chunks_built": 83,
+    "coverage": {
+      "nasm_reassembled_instructions": 977652,
+      "nasm_reassembled_bytes": 2961355,
+      "opaque_indexed_instruction_bytes": 14216,
+      "executable_section_raw_bytes": 5327728,
+      "unindexed_executable_section_bytes": 2330470,
+      "other_pe_bytes": 440320,
+      "warning": "Unindexed executable bytes include both embedded data and unknown code; none are counted as recovered source. ASM coverage is not Pascal recovery.",
+      "pascal_recompiled_bodies": 796,
+      "pascal_recompiled_bytes": 17572,
+      "stock_dcu_linked_bodies": 94,
+      "stock_dcu_linked_bytes": 4115
+    },
+    "runtime_tested": false,
+    "claim": "Mixed assembly/binary reconstruction; NOT recovered standalone Delphi sources",
+    "tool": {
+      "version": "NASM version 3.01 compiled on Oct 10 2025",
+      "sha256": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c"
+    },
+    "snapshot_output": "build/cossacks.exe"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "canonical_evidence_id": "ev_ace900998e23b800a9910e2a8a4d47c19822d75352f23b063cc78e334b76b4e0",
+  "canonical_record": "evidence-bundle.json.gz",
+  "view_is_not_canonical_evidence": true,
+  "operation": "trace_native_values",
+  "normalized_excerpt": {
+    "seed": "0x004E11A4",
+    "target_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "procedures": [
+      {
+        "address": "0x4e11a4",
+        "depth": 0,
+        "evidence_id": "ev_adf63def3e50aa2170058ff209dd965370d21b6c33eee847f9ff48ead061a887",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x4e0d48",
+        "depth": 1,
+        "evidence_id": "ev_243dc0fae361d307acafde7529cb59714a9b609a91bfce91c2acf60ee81036b7",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x4e0d68",
+        "depth": 1,
+        "evidence_id": "ev_5bd79b627f6c9791552945f319e5dd48ab4a22760a0b2347f3fde96ba067d845",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x4e0d18",
+        "depth": 1,
+        "evidence_id": "ev_5d1f7e9e2d42488ead9ab2ec363f27fbd12e3308d6f93bfa4021ad095067e9b6",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      }
+    ],
+    "unknowns": [
+      {
+        "procedure": "0x4e0d48",
+        "address": "0x4e0d55",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x4e0d48",
+        "address": "0x4e0d5e",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x4e0d68",
+        "address": "0x4e0d7b",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x4e0d68",
+        "address": "0x4e0d8a",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x4e0d18",
+        "address": "0x4e0d2e",
+        "reason": "Call target unresolved"
+      },
+      {
+        "procedure": "0x4e0d18",
+        "address": "0x4e0d42",
+        "reason": "Call target unresolved"
+      }
+    ],
+    "total_nodes": 71,
+    "total_edges": 116,
+    "decompilations": 4,
+    "truncated": true,
+    "next_offset": null,
+    "limitations": [
+      "Static decompiler def-use graphs cover recovered block members; when membership is unavailable they exclude operations marked dead. Logical CALL argument positions bind to recovered HighParam ordinals and RETURN values bind to recovered CALL outputs; these are decompiler-derived dependencies, not original source or runtime observations. Missing parameters, variadic arguments and alias dependencies remain unknown.",
+      "LOAD and STORE are memory operations; object fields, persistent state and RNG semantics are not inferred from names or pseudocode.",
+      "Traversal caps depth, decompilations, call-site resolutions, nodes, edges and node payloads (8 MiB). Complete serialized output is bounded to 32 MiB. Pagination reruns analysis and returns edges whose source is on the node page; endpoints outside the page retain stable identities."
+    ]
+  }
+}

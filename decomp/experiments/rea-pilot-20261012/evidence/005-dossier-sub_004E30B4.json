@@ -1,0 +1,321 @@
+{
+  "canonical_evidence_id": "ev_7ea6d8e7e5f5cde56659d30bfb29450efeb890d9566426244afb7841704ff633",
+  "canonical_record": "evidence-bundle.json.gz",
+  "view_is_not_canonical_evidence": true,
+  "operation": "analyze_function",
+  "normalized_excerpt": {
+    "procedure": {
+      "address": "0x4e30b4",
+      "name": "FUN_004e30b4",
+      "classification": {
+        "external": false,
+        "thunk": false,
+        "thunk_target": null,
+        "provenance": "ghidra-function-manager"
+      },
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x4e30b4",
+            "end": "0x4e313f"
+          }
+        ],
+        "total_bytes": 140,
+        "span_bytes": 140,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "signature": "undefined FUN_004e30b4()",
+      "locals": [
+        {
+          "description": "undefined4 local_10 @ Stack[-0x10]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_14 @ Stack[-0x14]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_18 @ Stack[-0x18]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_1c @ Stack[-0x1c]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_8 @ Stack[-0x8]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_c @ Stack[-0xc]:4",
+          "provenance": "ghidra-function-database"
+        }
+      ]
+    },
+    "pseudocode": "\r\nvoid FUN_004e30b4(int param_1,undefined4 *param_2,int *param_3,int param_4,int param_5)\r\n\r\n{\r\n  byte *pbVar1;\r\n  byte *pbVar2;\r\n  byte bVar3;\r\n  int iVar4;\r\n  uint uVar5;\r\n  byte *pbVar6;\r\n  undefined1 *puVar7;\r\n  uint uVar8;\r\n  undefined4 *local_8;\r\n  \r\n  iVar4 = *(int *)(*(int *)(param_1 + 0x15c) + 8);\r\n  uVar5 = *(uint *)(param_1 + 0x1c);\r\n  local_8 = param_2;\r\n  while( true ) {\r\n    param_4 = param_4 + -1;\r\n    if (param_4 < 0) break;\r\n    pbVar6 = (byte *)*local_8;\r\n    local_8 = local_8 + 1;\r\n    puVar7 = *(undefined1 **)(*param_3 + param_5 * 4);\r\n    param_5 = param_5 + 1;\r\n    uVar8 = 0;\r\n    if (uVar5 != 0) {\r\n      do {\r\n        uVar8 = uVar8 + 1;\r\n        pbVar1 = pbVar6 + 2;\r\n        pbVar2 = pbVar6 + 1;\r\n        bVar3 = *pbVar6;\r\n        pbVar6 = pbVar6 + 3;\r\n        *puVar7 = (char)((uint)(*(int *)(iVar4 + (uint)*pbVar1 * 4) +\r\n                                *(int *)(iVar4 + 0x400 + (uint)*pbVar2 * 4) +\r\n                               *(int *)(iVar4 + 0x800 + (uint)bVar3 * 4)) >> 0x10);\r\n        puVar7 = puVar7 + 1;\r\n      } while (uVar8 < uVar5);\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n",
+    "assembly": [
+      "0x4e30b4: PUSH EBP",
+      "0x4e30b5: MOV EBP, ESP",
+      "0x4e30b7: ADD ESP, -0x18",
+      "0x4e30ba: PUSH EBX",
+      "0x4e30bb: PUSH ESI",
+      "0x4e30bc: PUSH EDI",
+      "0x4e30bd: MOV dword ptr [EBP + -0x8], ECX",
+      "0x4e30c0: MOV dword ptr [EBP + -0x4], EDX",
+      "0x4e30c3: MOV EDX, dword ptr [EAX + 0x15c]",
+      "0x4e30c9: MOV ESI, dword ptr [EDX + 0x8]",
+      "0x4e30cc: MOV EAX, dword ptr [EAX + 0x1c]",
+      "0x4e30cf: MOV dword ptr [EBP + -0x18], EAX",
+      "0x4e30d2: JMP 0x004e3132",
+      "0x4e30d4: MOV EDX, dword ptr [EBP + -0x4]",
+      "0x4e30d7: MOV EAX, dword ptr [EDX]",
+      "0x4e30d9: ADD dword ptr [EBP + -0x4], 0x4",
+      "0x4e30dd: MOV EDX, dword ptr [EBP + -0x8]",
+      "0x4e30e0: MOV ECX, dword ptr [EDX]",
+      "0x4e30e2: MOV EDX, dword ptr [EBP + 0xc]",
+      "0x4e30e5: MOV ECX, dword ptr [ECX + EDX*0x4]",
+      "0x4e30e8: INC dword ptr [EBP + 0xc]",
+      "0x4e30eb: XOR EDX, EDX",
+      "0x4e30ed: CMP EDX, dword ptr [EBP + -0x18]",
+      "0x4e30f0: JNC 0x004e3132",
+      "0x4e30f2: XOR EBX, EBX",
+      "0x4e30f4: INC EDX",
+      "0x4e30f5: MOV BL, byte ptr [EAX + 0x2]",
+      "0x4e30f8: MOV dword ptr [EBP + -0xc], EBX",
+      "0x4e30fb: XOR EBX, EBX",
+      "0x4e30fd: MOV BL, byte ptr [EAX + 0x1]",
+      "0x4e3100: MOV dword ptr [EBP + -0x10], EBX",
+      "0x4e3103: XOR EBX, EBX",
+      "0x4e3105: MOV BL, byte ptr [EAX]",
+      "0x4e3107: ADD EAX, 0x3",
+      "0x4e310a: MOV dword ptr [EBP + -0x14], EBX",
+      "0x4e310d: MOV EBX, dword ptr [EBP + -0xc]",
+      "0x4e3110: MOV EDI, dword ptr [EBP + -0x10]",
+      "0x4e3113: MOV EBX, dword ptr [ESI + EBX*0x4]",
+      "0x4e3116: ADD EBX, dword ptr [ESI + EDI*0x4 + 0x400]",
+      "0x4e311d: MOV EDI, dword ptr [EBP + -0x14]",
+      "0x4e3120: ADD EBX, dword ptr [ESI + EDI*0x4 + 0x800]",
+      "0x4e3127: SAR EBX, 0x10",
+      "0x4e312a: MOV byte ptr [ECX], BL",
+      "0x4e312c: INC ECX",
+      "0x4e312d: CMP EDX, dword ptr [EBP + -0x18]",
+      "0x4e3130: JC 0x004e30f2",
+      "0x4e3132: DEC dword ptr [EBP + 0x8]",
+      "0x4e3135: JNS 0x004e30d4",
+      "0x4e3137: POP EDI",
+      "0x4e3138: POP ESI",
+      "0x4e3139: POP EBX",
+      "0x4e313a: MOV ESP, EBP",
+      "0x4e313c: POP EBP",
+      "0x4e313d: RET 0x8"
+    ],
+    "callers": [],
+    "callees": [],
+    "native_api": {
+      "available": true,
+      "provenance": "ghidra-high-function",
+      "signature_source": "default",
+      "calling_convention": "__register",
+      "return_type": {
+        "ordinal": null,
+        "name": null,
+        "data_type": "void",
+        "size_bytes": 0,
+        "storage": "<VOID>",
+        "confidence": "low",
+        "evidence": [
+          {
+            "kind": "signature-source",
+            "source": "ghidra-function-manager",
+            "detail": "Function signature source is default."
+          },
+          {
+            "kind": "decompiler-type",
+            "source": "ghidra-high-function",
+            "detail": "HighFunction recovered data type void."
+          }
+        ],
+        "decompiler_artifacts": [
+          "recovered-signature",
+          "register-or-stack-storage"
+        ],
+        "role": "return"
+      },
+      "parameters": [
+        {
+          "ordinal": 0,
+          "name": "param_1",
+          "data_type": "int",
+          "size_bytes": 4,
+          "storage": "EAX:4",
+          "confidence": "low",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is default."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type int."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ],
+          "role": "parameter"
+        },
+        {
+          "ordinal": 1,
+          "name": "param_2",
+          "data_type": "undefined4 *",
+          "size_bytes": 4,
+          "storage": "EDX:4",
+          "confidence": "low",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is default."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type undefined4 *."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ],
+          "role": "parameter"
+        },
+        {
+          "ordinal": 2,
+          "name": "param_3",
+          "data_type": "int *",
+          "size_bytes": 4,
+          "storage": "ECX:4",
+          "confidence": "low",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is default."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type int *."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ],
+          "role": "parameter"
+        },
+        {
+          "ordinal": 3,
+          "name": "param_4",
+          "data_type": "int",
+          "size_bytes": 4,
+          "storage": "Stack[0x4]:4",
+          "confidence": "low",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is default."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type int."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ],
+          "role": "parameter"
+        },
+        {
+          "ordinal": 4,
+          "name": "param_5",
+          "data_type": "int",
+          "size_bytes": 4,
+          "storage": "Stack[0x8]:4",
+          "confidence": "low",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is default."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type int."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ],
+          "role": "parameter"
+        }
+      ],
+      "jump_tables": [],
+      "pseudocode": {
+        "classification": "decompiler-generated-non-source",
+        "compilable": false
+      },
+      "decompiler_artifacts": [
+        "recovered-signature",
+        "register-and-stack-variables",
+        "compiler-generated-control-flow",
+        "pointer-arithmetic",
+        "pseudocode"
+      ],
+      "limitations": [
+        "Types and calling conventions are Ghidra decompiler observations, not source declarations.",
+        "Register variables, compiler-generated blocks, and pointer arithmetic remain decompiler artifacts.",
+        "Pseudocode is neither original source nor guaranteed to compile."
+      ]
+    },
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  "value_flow_counts": {
+    "operations": 66,
+    "def_use": 74,
+    "parameters": 5,
+    "parameter_uses": 14
+  },
+  "value_flow_limits": {
+    "truncated": false,
+    "limitations": [
+      "High p-code is decompiler-derived, not original source or runtime behavior. is_dead preserves the Java AST flag; decoded block members can retain that flag, so block_membership separately reports actual syntax-tree membership.",
+      "Def-use links do not cross function boundaries and may omit memory aliasing, call side effects, or unresolved indirect flow.",
+      "Memory read/write effects include stack and temporary memory operations; they do not identify persistent state or business meaning.",
+      "Operation, input, and def-use limits can truncate large functions; inspect truncation, omitted lower bounds, and known omitted counts before drawing conclusions.",
+      "Known omitted-edge counts cover links omitted from retained operations; omitted operations may contain additional uncounted links."
+    ],
+    "omitted_operations_lower_bound": 0
+  }
+}

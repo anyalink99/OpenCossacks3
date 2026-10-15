@@ -1,0 +1,208 @@
+{
+  "va": 5658016,
+  "name": "sub_005655A0",
+  "reference_asm": [
+    {
+      "address": 5658016,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 5658017,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 5658018,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "address": 5658019,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 5658020,
+      "bytes": "8bea",
+      "text": "mov ebp, edx"
+    },
+    {
+      "address": 5658022,
+      "bytes": "8bf8",
+      "text": "mov edi, eax"
+    },
+    {
+      "address": 5658024,
+      "bytes": "8bc7",
+      "text": "mov eax, edi"
+    },
+    {
+      "address": 5658026,
+      "bytes": "e89dffffff",
+      "text": "call 0x56554c"
+    },
+    {
+      "address": 5658031,
+      "bytes": "8bf0",
+      "text": "mov esi, eax"
+    },
+    {
+      "address": 5658033,
+      "bytes": "4e",
+      "text": "dec esi"
+    },
+    {
+      "address": 5658034,
+      "bytes": "85f6",
+      "text": "test esi, esi"
+    },
+    {
+      "address": 5658036,
+      "bytes": "7c2c",
+      "text": "jl 0x5655e2"
+    },
+    {
+      "address": 5658038,
+      "bytes": "46",
+      "text": "inc esi"
+    },
+    {
+      "address": 5658039,
+      "bytes": "33db",
+      "text": "xor ebx, ebx"
+    },
+    {
+      "address": 5658041,
+      "bytes": "8b8758010000",
+      "text": "mov eax, dword ptr [edi + 0x158]"
+    },
+    {
+      "address": 5658047,
+      "bytes": "8b4008",
+      "text": "mov eax, dword ptr [eax + 8]"
+    },
+    {
+      "address": 5658050,
+      "bytes": "8b0498",
+      "text": "mov eax, dword ptr [eax + ebx*4]"
+    },
+    {
+      "address": 5658053,
+      "bytes": "8b4008",
+      "text": "mov eax, dword ptr [eax + 8]"
+    },
+    {
+      "address": 5658056,
+      "bytes": "8bd5",
+      "text": "mov edx, ebp"
+    },
+    {
+      "address": 5658058,
+      "bytes": "e86168eaff",
+      "text": "call 0x40be30"
+    },
+    {
+      "address": 5658063,
+      "bytes": "84c0",
+      "text": "test al, al"
+    },
+    {
+      "address": 5658065,
+      "bytes": "740b",
+      "text": "je 0x5655de"
+    },
+    {
+      "address": 5658067,
+      "bytes": "8bd3",
+      "text": "mov edx, ebx"
+    },
+    {
+      "address": 5658069,
+      "bytes": "8bc7",
+      "text": "mov eax, edi"
+    },
+    {
+      "address": 5658071,
+      "bytes": "e884ffffff",
+      "text": "call 0x565560"
+    },
+    {
+      "address": 5658076,
+      "bytes": "eb04",
+      "text": "jmp 0x5655e2"
+    },
+    {
+      "address": 5658078,
+      "bytes": "43",
+      "text": "inc ebx"
+    },
+    {
+      "address": 5658079,
+      "bytes": "4e",
+      "text": "dec esi"
+    },
+    {
+      "address": 5658080,
+      "bytes": "75d7",
+      "text": "jne 0x5655b9"
+    },
+    {
+      "address": 5658082,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "address": 5658083,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "address": 5658084,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 5658085,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "address": 5658086,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20647459999997864,
+      "returncode": 0,
+      "response": {
+        "id": "05ff9612-4884-4ba0-9cdf-502a86b34e9c",
+        "ok": true,
+        "result": {
+          "address": "005655a0",
+          "length": 71,
+          "hex": "535657558bea8bf88bc7e89dffffff8bf04e85f67c2c4633db8b87580100008b40088b04988b40088bd5e86168eaff84c0740b8bd38bc7e884ffffffeb04434e75d75d5f5e5bc3",
+          "hexdump": "005655a0  53 56 57 55 8b ea 8b f8  8b c7 e8 9d ff ff ff 8b  |SVWU............|\n005655b0  f0 4e 85 f6 7c 2c 46 33  db 8b 87 58 01 00 00 8b  |.N..|,F3...X....|\n005655c0  40 08 8b 04 98 8b 40 08  8b d5 e8 61 68 ea ff 84  |@.....@....ah...|\n005655d0  c0 74 0b 8b d3 8b c7 e8  84 ff ff ff eb 04 43 4e  |.t............CN|\n005655e0  75 d7 5d 5f 5e 5b c3                              |u.]_^[.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.23751950000007582,
+    "returncode": 0,
+    "response": {
+      "id": "725eb058-bced-4372-ba38-89e7c6185916",
+      "ok": true,
+      "result": {
+        "name": "FUN_005655a0",
+        "address": "005655a0",
+        "signature": "void FUN_005655a0(int param_1,char *param_2);",
+        "c_code": "\r\nvoid FUN_005655a0(int param_1,char *param_2)\r\n\r\n{\r\n  bool bVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  \r\n  iVar2 = FUN_0056554c(param_1);\r\n  if (-1 < iVar2 + -1) {\r\n    iVar3 = 0;\r\n    do {\r\n      bVar1 = _System_LStrEqu(*(char **)(*(int *)(*(int *)(*(int *)(param_1 + 0x158) + 8) +\r\n                                                 iVar3 * 4) + 8),param_2);\r\n      if (bVar1) {\r\n        FUN_00565560(param_1,iVar3);\r\n        return;\r\n      }\r\n      iVar3 = iVar3 + 1;\r\n      iVar2 = iVar2 + -1;\r\n    } while (iVar2 != 0);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.4451272000000017
+}

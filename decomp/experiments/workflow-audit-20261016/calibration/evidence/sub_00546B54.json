@@ -1,0 +1,249 @@
+{
+  "va": 5532500,
+  "name": "sub_00546B54",
+  "reference_asm": [
+    {
+      "address": 5532500,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 5532501,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 5532502,
+      "bytes": "83ceff",
+      "text": "or esi, 0xffffffff"
+    },
+    {
+      "address": 5532505,
+      "bytes": "8b4804",
+      "text": "mov ecx, dword ptr [eax + 4]"
+    },
+    {
+      "address": 5532508,
+      "bytes": "8b490c",
+      "text": "mov ecx, dword ptr [ecx + 0xc]"
+    },
+    {
+      "address": 5532511,
+      "bytes": "49",
+      "text": "dec ecx"
+    },
+    {
+      "address": 5532512,
+      "bytes": "83f900",
+      "text": "cmp ecx, 0"
+    },
+    {
+      "address": 5532515,
+      "bytes": "7c18",
+      "text": "jl 0x546b7d"
+    },
+    {
+      "address": 5532517,
+      "bytes": "8b5804",
+      "text": "mov ebx, dword ptr [eax + 4]"
+    },
+    {
+      "address": 5532520,
+      "bytes": "8b5b08",
+      "text": "mov ebx, dword ptr [ebx + 8]"
+    },
+    {
+      "address": 5532523,
+      "bytes": "8b1c8b",
+      "text": "mov ebx, dword ptr [ebx + ecx*4]"
+    },
+    {
+      "address": 5532526,
+      "bytes": "3b5304",
+      "text": "cmp edx, dword ptr [ebx + 4]"
+    },
+    {
+      "address": 5532529,
+      "bytes": "7504",
+      "text": "jne 0x546b77"
+    },
+    {
+      "address": 5532531,
+      "bytes": "8bf1",
+      "text": "mov esi, ecx"
+    },
+    {
+      "address": 5532533,
+      "bytes": "eb06",
+      "text": "jmp 0x546b7d"
+    },
+    {
+      "address": 5532535,
+      "bytes": "49",
+      "text": "dec ecx"
+    },
+    {
+      "address": 5532536,
+      "bytes": "83f9ff",
+      "text": "cmp ecx, -1"
+    },
+    {
+      "address": 5532539,
+      "bytes": "75e8",
+      "text": "jne 0x546b65"
+    },
+    {
+      "address": 5532541,
+      "bytes": "8bc6",
+      "text": "mov eax, esi"
+    },
+    {
+      "address": 5532543,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 5532544,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "address": 5532545,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20605199999999968,
+      "returncode": 0,
+      "response": {
+        "id": "458cd755-8ca2-4adb-bd27-5cd31dc9c5c6",
+        "ok": true,
+        "result": {
+          "address": "00546b54",
+          "length": 46,
+          "hex": "535683ceff8b48048b490c4983f9007c188b58048b5b088b1c8b3b530475048bf1eb064983f9ff75e88bc65e5bc3",
+          "hexdump": "00546b54  53 56 83 ce ff 8b 48 04  8b 49 0c 49 83 f9 00 7c  |SV....H..I.I...||\n00546b64  18 8b 58 04 8b 5b 08 8b  1c 8b 3b 53 04 75 04 8b  |..X..[....;S.u..|\n00546b74  f1 eb 06 49 83 f9 ff 75  e8 8b c6 5e 5b c3        |...I...u...^[.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.2525195000000622,
+    "returncode": 0,
+    "response": {
+      "id": "49764d96-3f6c-47ad-a092-a73553f92527",
+      "ok": true,
+      "result": {
+        "name": "FUN_00546b54",
+        "address": "00546b54",
+        "signature": "int FUN_00546b54(int param_1,int param_2);",
+        "c_code": "\r\nint FUN_00546b54(int param_1,int param_2)\r\n\r\n{\r\n  int iVar1;\r\n  \r\n  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0xc) + -1;\r\n  if (-1 < iVar1) {\r\n    do {\r\n      if (param_2 == *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 4) + 8) + iVar1 * 4) + 4)) {\r\n        return iVar1;\r\n      }\r\n      iVar1 = iVar1 + -1;\r\n    } while (iVar1 != -1);\r\n  }\r\n  return -1;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.22110730000008516,
+    "returncode": 0,
+    "response": {
+      "id": "f69f66ba-db71-4d93-a5a2-4db48093121e",
+      "ok": true,
+      "result": {
+        "name": "FUN_00546b54",
+        "address": "00546b54",
+        "blocks": [
+          {
+            "start": "00546b54",
+            "end": "00546b64",
+            "size": 17,
+            "instructions": 8,
+            "successors": [
+              {
+                "address": "00546b7d",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00546b65",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0080c1df"
+            ]
+          },
+          {
+            "start": "00546b65",
+            "end": "00546b72",
+            "size": 14,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "00546b77",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00546b73",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00546b77",
+              "00546b54"
+            ]
+          },
+          {
+            "start": "00546b73",
+            "end": "00546b76",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00546b7d",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "00546b65"
+            ]
+          },
+          {
+            "start": "00546b77",
+            "end": "00546b7c",
+            "size": 6,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "00546b65",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00546b7d",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00546b65"
+            ]
+          },
+          {
+            "start": "00546b7d",
+            "end": "00546b81",
+            "size": 5,
+            "instructions": 4,
+            "successors": [],
+            "predecessors": [
+              "00546b54",
+              "00546b73",
+              "00546b77"
+            ]
+          }
+        ],
+        "num_blocks": 5,
+        "edges": 7
+      }
+    }
+  },
+  "collection_seconds": 0.6803394999999455
+}

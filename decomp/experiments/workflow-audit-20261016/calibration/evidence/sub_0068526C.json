@@ -1,0 +1,108 @@
+{
+  "va": 6836844,
+  "name": "sub_0068526C",
+  "reference_asm": [
+    {
+      "address": 6836844,
+      "bytes": "e8d3060800",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 6836849,
+      "bytes": "8b404c",
+      "text": "mov eax, dword ptr [eax + 0x4c]"
+    },
+    {
+      "address": 6836852,
+      "bytes": "8b406c",
+      "text": "mov eax, dword ptr [eax + 0x6c]"
+    },
+    {
+      "address": 6836855,
+      "bytes": "e84420f3ff",
+      "text": "call 0x5b72c0"
+    },
+    {
+      "address": 6836860,
+      "bytes": "84c0",
+      "text": "test al, al"
+    },
+    {
+      "address": 6836862,
+      "bytes": "7414",
+      "text": "je 0x685294"
+    },
+    {
+      "address": 6836864,
+      "bytes": "e8bf060800",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 6836869,
+      "bytes": "8b404c",
+      "text": "mov eax, dword ptr [eax + 0x4c]"
+    },
+    {
+      "address": 6836872,
+      "bytes": "8b406c",
+      "text": "mov eax, dword ptr [eax + 0x6c]"
+    },
+    {
+      "address": 6836875,
+      "bytes": "8b407c",
+      "text": "mov eax, dword ptr [eax + 0x7c]"
+    },
+    {
+      "address": 6836878,
+      "bytes": "e821e4f2ff",
+      "text": "call 0x5b36b4"
+    },
+    {
+      "address": 6836883,
+      "bytes": "c3",
+      "text": "ret "
+    },
+    {
+      "address": 6836884,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 6836886,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20653500000003078,
+      "returncode": 0,
+      "response": {
+        "id": "928d9068-a31b-4139-a472-e7cc2a4f54a7",
+        "ok": true,
+        "result": {
+          "address": "0068526c",
+          "length": 43,
+          "hex": "e8d30608008b404c8b406ce84420f3ff84c07414e8bf0608008b404c8b406c8b407ce821e4f2ffc333c0c3",
+          "hexdump": "0068526c  e8 d3 06 08 00 8b 40 4c  8b 40 6c e8 44 20 f3 ff  |......@L.@l.D ..|\n0068527c  84 c0 74 14 e8 bf 06 08  00 8b 40 4c 8b 40 6c 8b  |..t.......@L.@l.|\n0068528c  40 7c e8 21 e4 f2 ff c3  33 c0 c3                 |@|.!....3..|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.2072552000000769,
+    "returncode": 0,
+    "response": {
+      "id": "50236b86-e917-4d95-a338-f721a6123ba6",
+      "ok": true,
+      "result": {
+        "name": "LanPublicServerGetSessionsCount",
+        "address": "0068526c",
+        "signature": "int __stdcall LanPublicServerGetSessionsCount(void);",
+        "c_code": "\r\n/* DWS-native: function LanPublicServerGetSessionsCount: Integer */\r\n\r\nint __stdcall LanPublicServerGetSessionsCount(void)\r\n\r\n{\r\n  char cVar1;\r\n  DMScriptRoot *pDVar2;\r\n  int iVar3;\r\n  \r\n  pDVar2 = GetDMScriptRoot();\r\n  cVar1 = FUN_005b72c0(pDVar2->submanager->record_manager);\r\n  if (cVar1 != '\\0') {\r\n    pDVar2 = GetDMScriptRoot();\r\n    iVar3 = FUN_005b36b4(*(undefined4 *)&pDVar2->submanager->record_manager->field_0x7c);\r\n    return iVar3;\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.41464670000004844
+}

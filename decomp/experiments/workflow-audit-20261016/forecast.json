@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "Sensitivity scenarios only; no empirically identified point estimate or full-project upper bound",
+  "remaining_indexed_bodies": 21414,
+  "batch_size": 24,
+  "measured_displayed_delta_pp": 0,
+  "actual_batch_cost_pp": null,
+  "full_project_cost_pp": null,
+  "model": "gpt-6.1-sol",
+  "reasoning": "high",
+  "speed": "unknown",
+  "formula": "N / 24 * q; equal average work per function is an unverified assumption",
+  "scenarios": [
+    {
+      "assumed_q_pp": 0.1,
+      "single_pass_pp": 89.22500000000001,
+      "single_pass_weekly_allowance_equivalents": 0.8922500000000001,
+      "three_pass_pp": 267.675
+    },
+    {
+      "assumed_q_pp": 0.3,
+      "single_pass_pp": 267.675,
+      "single_pass_weekly_allowance_equivalents": 2.67675,
+      "three_pass_pp": 803.025
+    },
+    {
+      "assumed_q_pp": 0.8,
+      "single_pass_pp": 713.8000000000001,
+      "single_pass_weekly_allowance_equivalents": 7.138000000000001,
+      "three_pass_pp": 2141.4
+    }
+  ],
+  "unknown_terms": [
+    "stratum-specific real usage",
+    "retries needed for accepted hard bodies",
+    "backend engineering",
+    "shared types/ABI",
+    "integration and behavior",
+    "unindexed code"
+  ],
+  "endpoint_caveat": "Same integer value only conditionally suggests <1pp if fresh and rounded in fixed 1pp bins; accounting lag and rounding unspecified.",
+  "attribution_caveat": "Account-level interval includes brief Astra parent status/wait orchestration; no concurrent substantive audit. Sol child token telemetry is separate, quota cost is not."
+}

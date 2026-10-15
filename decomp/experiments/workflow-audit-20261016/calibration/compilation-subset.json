@@ -1,0 +1,1922 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-10-15T23:10:48Z",
+  "seed": 20261016,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8c5440fb5f3bc9ffb90de75d8412d11aa4cf3438e27116c6a4882479b92d2848",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "model": "GPT-6.1 Sol",
+  "reasoning": "high",
+  "speed": "unknown",
+  "service_tier": "unknown",
+  "selection_rule": "Exclude baseline and union of all prior selections; cap declared owned size <=1200. Precedence: difficult boundaries/nonclosed CFG or >500; hard data/indirect/FPU/SEH; direct calls; loops; branches; simple. Four random VAs per stratum from VA-sorted pools using random.Random(20261016), sequential groups as listed. No replacements.",
+  "groups": [
+    "simple",
+    "branches",
+    "loops",
+    "directcalls",
+    "hard",
+    "boundary_or_large"
+  ],
+  "baseline_count": 890,
+  "prior_unique_count": 80,
+  "prior_files": [
+    {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\experiments\\ghidra-rpc-pilot-20261011\\selection.json",
+      "sha256": "0c356b7570fea9c796a18e73073c8d08109fd2a722677883bc2764bf5b8c40e0",
+      "count": 40
+    },
+    {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\experiments\\ghidra-rpc-medium-20261011\\selection.json",
+      "sha256": "a3796003d2f354fd8da62face08ddf893b3c6b2557c392edc9ca6963f738cf3b",
+      "count": 40
+    },
+    {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\experiments\\rea-pilot-20261012\\selection.json",
+      "sha256": "88ec3654b6100134e8c729973df1198deaaaec1b4e87409eccccbc521d27f56a",
+      "count": 10
+    },
+    {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\ghidra-rpc-pilot-20261011\\selection.json",
+      "sha256": "0c356b7570fea9c796a18e73073c8d08109fd2a722677883bc2764bf5b8c40e0",
+      "count": 40
+    },
+    {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\ghidra-rpc-medium-20261011\\selection.json",
+      "sha256": "a3796003d2f354fd8da62face08ddf893b3c6b2557c392edc9ca6963f738cf3b",
+      "count": 40
+    },
+    {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\rea-pilot-20261012\\selection.json",
+      "sha256": "88ec3654b6100134e8c729973df1198deaaaec1b4e87409eccccbc521d27f56a",
+      "count": 10
+    }
+  ],
+  "census_sha256": "44beb2efc222ecd0ca4317d1fd3c860c939217ef254ff97e447de871372c6134",
+  "pools": {
+    "simple": {
+      "count": 673,
+      "bytes": 8760
+    },
+    "branches": {
+      "count": 479,
+      "bytes": 15052
+    },
+    "loops": {
+      "count": 110,
+      "bytes": 10811
+    },
+    "directcalls": {
+      "count": 8035,
+      "bytes": 418698
+    },
+    "hard": {
+      "count": 8800,
+      "bytes": 993940
+    },
+    "boundary_or_large": {
+      "count": 3023,
+      "bytes": 782851
+    }
+  },
+  "excluded_tail": {
+    "count": 278,
+    "bytes": 735814,
+    "functions": [
+      {
+        "va": 4256824,
+        "declared_bytes": 1837,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4417372,
+        "declared_bytes": 1482,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4457716,
+        "declared_bytes": 1392,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4486504,
+        "declared_bytes": 1426,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4700800,
+        "declared_bytes": 1642,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4725812,
+        "declared_bytes": 2308,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4728156,
+        "declared_bytes": 2340,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4740544,
+        "declared_bytes": 1222,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4823744,
+        "declared_bytes": 1296,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4825612,
+        "declared_bytes": 1428,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4831800,
+        "declared_bytes": 2292,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4837796,
+        "declared_bytes": 1746,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4841256,
+        "declared_bytes": 4749,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4846292,
+        "declared_bytes": 3246,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4900504,
+        "declared_bytes": 1243,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4903144,
+        "declared_bytes": 2545,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4906628,
+        "declared_bytes": 2310,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4916176,
+        "declared_bytes": 16780,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 4958904,
+        "declared_bytes": 4201,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5167472,
+        "declared_bytes": 1893,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5207484,
+        "declared_bytes": 1206,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5227816,
+        "declared_bytes": 1414,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5229232,
+        "declared_bytes": 2147,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5231380,
+        "declared_bytes": 3657,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5235048,
+        "declared_bytes": 4479,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5240448,
+        "declared_bytes": 1528,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5241976,
+        "declared_bytes": 2306,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5244284,
+        "declared_bytes": 1497,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5245784,
+        "declared_bytes": 2248,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5248032,
+        "declared_bytes": 3780,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5251820,
+        "declared_bytes": 4579,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5256408,
+        "declared_bytes": 3623,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5260040,
+        "declared_bytes": 4423,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5274644,
+        "declared_bytes": 1665,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5278076,
+        "declared_bytes": 1518,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5288080,
+        "declared_bytes": 1435,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5294012,
+        "declared_bytes": 1293,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5305636,
+        "declared_bytes": 1620,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5338200,
+        "declared_bytes": 1914,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5379288,
+        "declared_bytes": 1885,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5438380,
+        "declared_bytes": 1258,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5459760,
+        "declared_bytes": 1419,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5464828,
+        "declared_bytes": 1916,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5467212,
+        "declared_bytes": 1325,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5477144,
+        "declared_bytes": 1960,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5481188,
+        "declared_bytes": 2065,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5493688,
+        "declared_bytes": 1267,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5503024,
+        "declared_bytes": 2160,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5513920,
+        "declared_bytes": 1553,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5525832,
+        "declared_bytes": 1454,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5540376,
+        "declared_bytes": 2536,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5545888,
+        "declared_bytes": 1383,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5552244,
+        "declared_bytes": 3072,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5556124,
+        "declared_bytes": 8031,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5564472,
+        "declared_bytes": 1648,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5567252,
+        "declared_bytes": 1764,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5578124,
+        "declared_bytes": 1522,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5600100,
+        "declared_bytes": 1445,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5623920,
+        "declared_bytes": 1423,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5633456,
+        "declared_bytes": 2116,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5648164,
+        "declared_bytes": 3821,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5653884,
+        "declared_bytes": 1723,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5661088,
+        "declared_bytes": 3285,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5680936,
+        "declared_bytes": 3893,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5694164,
+        "declared_bytes": 1496,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5771756,
+        "declared_bytes": 1407,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5777684,
+        "declared_bytes": 2056,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5782908,
+        "declared_bytes": 1561,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5786644,
+        "declared_bytes": 2785,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5790452,
+        "declared_bytes": 6922,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5797400,
+        "declared_bytes": 3025,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5865784,
+        "declared_bytes": 1355,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5874476,
+        "declared_bytes": 3565,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5886768,
+        "declared_bytes": 2557,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5892820,
+        "declared_bytes": 2402,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5896840,
+        "declared_bytes": 3402,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5900264,
+        "declared_bytes": 3100,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 5996376,
+        "declared_bytes": 7920,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6020124,
+        "declared_bytes": 1371,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6098204,
+        "declared_bytes": 1230,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6103604,
+        "declared_bytes": 1438,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6107744,
+        "declared_bytes": 1706,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6112772,
+        "declared_bytes": 4298,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6126248,
+        "declared_bytes": 2133,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6130192,
+        "declared_bytes": 1250,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6138664,
+        "declared_bytes": 1771,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6238936,
+        "declared_bytes": 1430,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6273224,
+        "declared_bytes": 2559,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6295872,
+        "declared_bytes": 1539,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6324792,
+        "declared_bytes": 5291,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6470188,
+        "declared_bytes": 4208,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6501528,
+        "declared_bytes": 11778,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6650140,
+        "declared_bytes": 5959,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6708424,
+        "declared_bytes": 10821,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6808608,
+        "declared_bytes": 6561,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6843580,
+        "declared_bytes": 2236,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6862808,
+        "declared_bytes": 5262,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6924044,
+        "declared_bytes": 10872,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6985540,
+        "declared_bytes": 1405,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 6999756,
+        "declared_bytes": 2275,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7002752,
+        "declared_bytes": 1790,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7048884,
+        "declared_bytes": 1726,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7070992,
+        "declared_bytes": 3586,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7149652,
+        "declared_bytes": 3414,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7163000,
+        "declared_bytes": 2045,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7178580,
+        "declared_bytes": 2984,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7211264,
+        "declared_bytes": 3579,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7240940,
+        "declared_bytes": 1454,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7257728,
+        "declared_bytes": 1251,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7262704,
+        "declared_bytes": 7662,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7287664,
+        "declared_bytes": 3551,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7291616,
+        "declared_bytes": 2984,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7355732,
+        "declared_bytes": 1652,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7370228,
+        "declared_bytes": 1542,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7373164,
+        "declared_bytes": 1858,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7386444,
+        "declared_bytes": 1349,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7396172,
+        "declared_bytes": 2099,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7415972,
+        "declared_bytes": 1212,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7418016,
+        "declared_bytes": 2874,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7424320,
+        "declared_bytes": 3984,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7446728,
+        "declared_bytes": 1410,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7448364,
+        "declared_bytes": 2292,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7463992,
+        "declared_bytes": 1265,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7466816,
+        "declared_bytes": 1219,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7468064,
+        "declared_bytes": 1348,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7472100,
+        "declared_bytes": 2490,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7479272,
+        "declared_bytes": 1220,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7482628,
+        "declared_bytes": 1203,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7485256,
+        "declared_bytes": 1772,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7487048,
+        "declared_bytes": 2341,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7492780,
+        "declared_bytes": 1412,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7496840,
+        "declared_bytes": 1395,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7501060,
+        "declared_bytes": 3190,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7518168,
+        "declared_bytes": 2260,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7520848,
+        "declared_bytes": 2368,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7523224,
+        "declared_bytes": 1424,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7557808,
+        "declared_bytes": 1706,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7577784,
+        "declared_bytes": 1508,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7586608,
+        "declared_bytes": 5382,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7593008,
+        "declared_bytes": 2534,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7601492,
+        "declared_bytes": 2428,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7604920,
+        "declared_bytes": 1945,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7614152,
+        "declared_bytes": 3749,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7618264,
+        "declared_bytes": 1559,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7625488,
+        "declared_bytes": 2398,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7633488,
+        "declared_bytes": 1915,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7661180,
+        "declared_bytes": 1580,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7663132,
+        "declared_bytes": 1273,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7664464,
+        "declared_bytes": 1394,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7666012,
+        "declared_bytes": 1815,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7670896,
+        "declared_bytes": 6221,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7680684,
+        "declared_bytes": 1355,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7692080,
+        "declared_bytes": 25175,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7719476,
+        "declared_bytes": 1237,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7745664,
+        "declared_bytes": 4276,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7793812,
+        "declared_bytes": 1613,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7806476,
+        "declared_bytes": 2272,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7808860,
+        "declared_bytes": 2280,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7811276,
+        "declared_bytes": 1806,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7813192,
+        "declared_bytes": 1796,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7818728,
+        "declared_bytes": 1594,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7825488,
+        "declared_bytes": 2644,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7832716,
+        "declared_bytes": 2870,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7842348,
+        "declared_bytes": 2491,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7848548,
+        "declared_bytes": 2066,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7874980,
+        "declared_bytes": 22669,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7906688,
+        "declared_bytes": 1667,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7908764,
+        "declared_bytes": 1550,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7910316,
+        "declared_bytes": 1270,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7911592,
+        "declared_bytes": 2869,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7939792,
+        "declared_bytes": 2845,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7976872,
+        "declared_bytes": 1544,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7981784,
+        "declared_bytes": 1841,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 7995212,
+        "declared_bytes": 1527,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8002480,
+        "declared_bytes": 1989,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8022236,
+        "declared_bytes": 1350,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8024136,
+        "declared_bytes": 2037,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8026552,
+        "declared_bytes": 1865,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8029064,
+        "declared_bytes": 2130,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8042244,
+        "declared_bytes": 1264,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8047348,
+        "declared_bytes": 2223,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8051828,
+        "declared_bytes": 1281,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8053536,
+        "declared_bytes": 1629,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8062360,
+        "declared_bytes": 2187,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8064568,
+        "declared_bytes": 1937,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8079676,
+        "declared_bytes": 1506,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8084852,
+        "declared_bytes": 1618,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8087036,
+        "declared_bytes": 3145,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8090212,
+        "declared_bytes": 2765,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8093004,
+        "declared_bytes": 24432,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8121792,
+        "declared_bytes": 2604,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8128592,
+        "declared_bytes": 1558,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8152484,
+        "declared_bytes": 2151,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8159652,
+        "declared_bytes": 5267,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8164956,
+        "declared_bytes": 3181,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8187776,
+        "declared_bytes": 1371,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8195296,
+        "declared_bytes": 1951,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8204792,
+        "declared_bytes": 1600,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8206396,
+        "declared_bytes": 1367,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8208616,
+        "declared_bytes": 1575,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8211924,
+        "declared_bytes": 1711,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8213652,
+        "declared_bytes": 1430,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8216028,
+        "declared_bytes": 1378,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8217696,
+        "declared_bytes": 1263,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8218984,
+        "declared_bytes": 1273,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8225132,
+        "declared_bytes": 2213,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8227348,
+        "declared_bytes": 2383,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8235112,
+        "declared_bytes": 1242,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8239560,
+        "declared_bytes": 2996,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8246644,
+        "declared_bytes": 1465,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8250048,
+        "declared_bytes": 2237,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8252388,
+        "declared_bytes": 1285,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8254460,
+        "declared_bytes": 1492,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8259668,
+        "declared_bytes": 1309,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8261004,
+        "declared_bytes": 10044,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8288820,
+        "declared_bytes": 2257,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8294488,
+        "declared_bytes": 1634,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8298416,
+        "declared_bytes": 1638,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8300056,
+        "declared_bytes": 1269,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8323652,
+        "declared_bytes": 1243,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8324896,
+        "declared_bytes": 1775,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8326672,
+        "declared_bytes": 2172,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8361284,
+        "declared_bytes": 1528,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8385248,
+        "declared_bytes": 1298,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8399772,
+        "declared_bytes": 1252,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8422784,
+        "declared_bytes": 4234,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8443436,
+        "declared_bytes": 1776,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8446572,
+        "declared_bytes": 2186,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8449796,
+        "declared_bytes": 1437,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8455320,
+        "declared_bytes": 1225,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8457072,
+        "declared_bytes": 1551,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8459448,
+        "declared_bytes": 1211,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8460668,
+        "declared_bytes": 1260,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8469192,
+        "declared_bytes": 1318,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8470512,
+        "declared_bytes": 1520,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8472432,
+        "declared_bytes": 1922,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8474360,
+        "declared_bytes": 2410,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8477600,
+        "declared_bytes": 1691,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8479320,
+        "declared_bytes": 1329,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8480932,
+        "declared_bytes": 1732,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8482672,
+        "declared_bytes": 2128,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8489248,
+        "declared_bytes": 5400,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8494680,
+        "declared_bytes": 2546,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8505024,
+        "declared_bytes": 3124,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8509580,
+        "declared_bytes": 2895,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8536744,
+        "declared_bytes": 1228,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8541972,
+        "declared_bytes": 1815,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8554772,
+        "declared_bytes": 1316,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8560576,
+        "declared_bytes": 1922,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8567960,
+        "declared_bytes": 1653,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8570988,
+        "declared_bytes": 1701,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8680828,
+        "declared_bytes": 2225,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8694104,
+        "declared_bytes": 1778,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8696076,
+        "declared_bytes": 1340,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8697620,
+        "declared_bytes": 1313,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8699020,
+        "declared_bytes": 1437,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8701500,
+        "declared_bytes": 2557,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8704128,
+        "declared_bytes": 1466,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8705608,
+        "declared_bytes": 1435,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8718828,
+        "declared_bytes": 1631,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8725144,
+        "declared_bytes": 1357,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8742192,
+        "declared_bytes": 2297,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8767700,
+        "declared_bytes": 2107,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8770968,
+        "declared_bytes": 1422,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8773104,
+        "declared_bytes": 5992,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 8881984,
+        "declared_bytes": 2212,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9043112,
+        "declared_bytes": 1281,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9076400,
+        "declared_bytes": 1734,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9094064,
+        "declared_bytes": 1230,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9105480,
+        "declared_bytes": 2206,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9124288,
+        "declared_bytes": 1440,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9126472,
+        "declared_bytes": 1733,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9144940,
+        "declared_bytes": 1294,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9150504,
+        "declared_bytes": 1401,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9201844,
+        "declared_bytes": 1448,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9211228,
+        "declared_bytes": 1291,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9345420,
+        "declared_bytes": 1571,
+        "group": "boundary_or_large"
+      },
+      {
+        "va": 9880480,
+        "declared_bytes": 9867,
+        "group": "boundary_or_large"
+      }
+    ]
+  },
+  "count": 14,
+  "selected_bytes": 2655,
+  "functions": [
+    {
+      "va": 4635000,
+      "declared_bytes": 1,
+      "instruction_count": 1,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "simple",
+      "chunks": [
+        {
+          "start": 4635000,
+          "end": 4635001
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_0046B978",
+      "owned_bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "chunk_pins": [
+        {
+          "start": 4635000,
+          "end": 4635001,
+          "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+        }
+      ]
+    },
+    {
+      "va": 7922768,
+      "declared_bytes": 7,
+      "instruction_count": 3,
+      "features": [],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "simple",
+      "chunks": [
+        {
+          "start": 7922768,
+          "end": 7922775
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_0078E450",
+      "owned_bytes_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+      "native_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+      "chunk_pins": [
+        {
+          "start": 7922768,
+          "end": 7922775,
+          "sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c"
+        }
+      ]
+    },
+    {
+      "va": 6198400,
+      "declared_bytes": 15,
+      "instruction_count": 7,
+      "features": [
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "simple",
+      "chunks": [
+        {
+          "start": 6198400,
+          "end": 6198415
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_005E9480",
+      "owned_bytes_sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527",
+      "native_sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527",
+      "chunk_pins": [
+        {
+          "start": 6198400,
+          "end": 6198415,
+          "sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527"
+        }
+      ]
+    },
+    {
+      "va": 7358264,
+      "declared_bytes": 31,
+      "instruction_count": 11,
+      "features": [
+        "conditional_branches",
+        "indexed_memory"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "chunks": [
+        {
+          "start": 7358264,
+          "end": 7358295
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_00704738",
+      "owned_bytes_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+      "native_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+      "chunk_pins": [
+        {
+          "start": 7358264,
+          "end": 7358295,
+          "sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c"
+        }
+      ]
+    },
+    {
+      "va": 5489452,
+      "declared_bytes": 20,
+      "instruction_count": 8,
+      "features": [
+        "conditional_branches",
+        "indexed_memory"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "chunks": [
+        {
+          "start": 5489452,
+          "end": 5489472
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_0053C32C",
+      "owned_bytes_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+      "native_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+      "chunk_pins": [
+        {
+          "start": 5489452,
+          "end": 5489472,
+          "sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a"
+        }
+      ]
+    },
+    {
+      "va": 6218524,
+      "declared_bytes": 30,
+      "instruction_count": 9,
+      "features": [
+        "conditional_branches",
+        "indexed_memory"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "chunks": [
+        {
+          "start": 6218524,
+          "end": 6218554
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_005EE31C",
+      "owned_bytes_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+      "native_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+      "chunk_pins": [
+        {
+          "start": 6218524,
+          "end": 6218554,
+          "sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344"
+        }
+      ]
+    },
+    {
+      "va": 5030848,
+      "declared_bytes": 9,
+      "instruction_count": 4,
+      "features": [
+        "conditional_branches"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "branches",
+      "chunks": [
+        {
+          "start": 5030848,
+          "end": 5030857
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_004CC3C0",
+      "owned_bytes_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+      "native_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+      "chunk_pins": [
+        {
+          "start": 5030848,
+          "end": 5030857,
+          "sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c"
+        }
+      ]
+    },
+    {
+      "va": 7769044,
+      "declared_bytes": 51,
+      "instruction_count": 26,
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "indexed_memory",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "loops",
+      "chunks": [
+        {
+          "start": 7769044,
+          "end": 7769095
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_00768BD4",
+      "owned_bytes_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+      "native_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+      "chunk_pins": [
+        {
+          "start": 7769044,
+          "end": 7769095,
+          "sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f"
+        }
+      ]
+    },
+    {
+      "va": 5532500,
+      "declared_bytes": 46,
+      "instruction_count": 22,
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "indexed_memory",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "loops",
+      "chunks": [
+        {
+          "start": 5532500,
+          "end": 5532546
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_00546B54",
+      "owned_bytes_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+      "native_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+      "chunk_pins": [
+        {
+          "start": 5532500,
+          "end": 5532546,
+          "sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721"
+        }
+      ]
+    },
+    {
+      "va": 9154608,
+      "declared_bytes": 80,
+      "instruction_count": 31,
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [],
+      "unresolved_direct_targets": [],
+      "group": "loops",
+      "chunks": [
+        {
+          "start": 9154608,
+          "end": 9154688
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_008BB030",
+      "owned_bytes_sha256": "a2bb6fd1a57f7ad93cb07589abcaf61a237e905ffd29847581b2e67e4eb47066",
+      "native_sha256": "a2bb6fd1a57f7ad93cb07589abcaf61a237e905ffd29847581b2e67e4eb47066",
+      "chunk_pins": [
+        {
+          "start": 9154608,
+          "end": 9154688,
+          "sha256": "a2bb6fd1a57f7ad93cb07589abcaf61a237e905ffd29847581b2e67e4eb47066"
+        }
+      ]
+    },
+    {
+      "va": 6833340,
+      "declared_bytes": 26,
+      "instruction_count": 9,
+      "features": [
+        "direct_calls",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        5988344,
+        7362884
+      ],
+      "unresolved_direct_targets": [],
+      "group": "directcalls",
+      "chunks": [
+        {
+          "start": 6833340,
+          "end": 6833366
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_006844BC",
+      "owned_bytes_sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a",
+      "native_sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a",
+      "chunk_pins": [
+        {
+          "start": 6833340,
+          "end": 6833366,
+          "sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a"
+        }
+      ]
+    },
+    {
+      "va": 5658016,
+      "declared_bytes": 71,
+      "instruction_count": 34,
+      "features": [
+        "back_edges",
+        "conditional_branches",
+        "direct_calls",
+        "indexed_memory",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        4242992,
+        5657932,
+        5657952
+      ],
+      "unresolved_direct_targets": [],
+      "group": "directcalls",
+      "chunks": [
+        {
+          "start": 5658016,
+          "end": 5658087
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_005655A0",
+      "owned_bytes_sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040",
+      "native_sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040",
+      "chunk_pins": [
+        {
+          "start": 5658016,
+          "end": 5658087,
+          "sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040"
+        }
+      ]
+    },
+    {
+      "va": 6836844,
+      "declared_bytes": 43,
+      "instruction_count": 14,
+      "features": [
+        "conditional_branches",
+        "direct_calls"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        5977780,
+        5993152,
+        7362884
+      ],
+      "unresolved_direct_targets": [],
+      "group": "directcalls",
+      "chunks": [
+        {
+          "start": 6836844,
+          "end": 6836887
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_0068526C",
+      "owned_bytes_sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3",
+      "native_sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3",
+      "chunk_pins": [
+        {
+          "start": 6836844,
+          "end": 6836887,
+          "sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3"
+        }
+      ]
+    },
+    {
+      "va": 5980528,
+      "declared_bytes": 13,
+      "instruction_count": 6,
+      "features": [
+        "direct_calls",
+        "stack"
+      ],
+      "cfg": "closed_under_supported_static_rules",
+      "direct_dependencies": [
+        5980080
+      ],
+      "unresolved_direct_targets": [],
+      "group": "directcalls",
+      "chunks": [
+        {
+          "start": 5980528,
+          "end": 5980541
+        }
+      ],
+      "contiguous": true,
+      "name": "sub_005B4170",
+      "owned_bytes_sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09",
+      "native_sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09",
+      "chunk_pins": [
+        {
+          "start": 5980528,
+          "end": 5980541,
+          "sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09"
+        }
+      ]
+    }
+  ],
+  "scope": "Compilation subset only; full frozen sample remains 24, no replacements",
+  "parent_selection_sha256": "8bbb13a000b25490a49ebfaa02593c708f5b1ae76b1f6e38f81fc6070e5e5e6f"
+}

@@ -1,0 +1,243 @@
+[
+  {
+    "name": "open_binary",
+    "arguments": {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\game\\cossacks.exe",
+      "provider_id": "ghidra"
+    }
+  },
+  {
+    "name": "binary_session",
+    "arguments": {}
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x00568820"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x0085F558"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x004E30B4"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x006A96BC"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x004D8730"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x004E11A4"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x007468C4"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x005E1CE0"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x0082AD50"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x006489A8"
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x0085F558",
+      "length": 189
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x00568820",
+      "length": 185
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x004E30B4",
+      "length": 140
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x006A96BC",
+      "length": 134
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x004D8730",
+      "length": 111
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x004E11A4",
+      "length": 171
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x007468C4",
+      "length": 206
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x005E1CE0",
+      "length": 212
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x0082AD50",
+      "length": 444
+    }
+  },
+  {
+    "name": "read_bytes",
+    "arguments": {
+      "address": "0x006489A8",
+      "length": 451
+    }
+  },
+  {
+    "name": "trace_native_values",
+    "arguments": {
+      "procedure": "0x004E11A4",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    }
+  },
+  {
+    "name": "trace_native_values",
+    "arguments": {
+      "procedure": "0x007468C4",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    }
+  },
+  {
+    "name": "trace_native_values",
+    "arguments": {
+      "procedure": "0x005E1CE0",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    }
+  },
+  {
+    "name": "trace_native_values",
+    "arguments": {
+      "procedure": "0x0082AD50",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    }
+  },
+  {
+    "name": "trace_native_values",
+    "arguments": {
+      "procedure": "0x006489A8",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x0085F618"
+    }
+  },
+  {
+    "name": "resolve_containing_procedure",
+    "arguments": {
+      "address": "0x006489A8"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x004A2504"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x004A368C"
+    }
+  },
+  {
+    "name": "analyze_function",
+    "arguments": {
+      "procedure": "0x005E1808"
+    }
+  },
+  {
+    "name": "export_evidence_bundle",
+    "arguments": {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\rea-pilot-20261012\\evidence-bundle.json"
+    }
+  },
+  {
+    "name": "close_binary",
+    "arguments": {}
+  }
+]

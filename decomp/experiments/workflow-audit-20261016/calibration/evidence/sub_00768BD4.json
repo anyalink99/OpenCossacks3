@@ -1,0 +1,284 @@
+{
+  "va": 7769044,
+  "name": "sub_00768BD4",
+  "reference_asm": [
+    {
+      "address": 7769044,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 7769045,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 7769046,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "address": 7769047,
+      "bytes": "83cfff",
+      "text": "or edi, 0xffffffff"
+    },
+    {
+      "address": 7769050,
+      "bytes": "8b4834",
+      "text": "mov ecx, dword ptr [eax + 0x34]"
+    },
+    {
+      "address": 7769053,
+      "bytes": "8b710c",
+      "text": "mov esi, dword ptr [ecx + 0xc]"
+    },
+    {
+      "address": 7769056,
+      "bytes": "4e",
+      "text": "dec esi"
+    },
+    {
+      "address": 7769057,
+      "bytes": "85f6",
+      "text": "test esi, esi"
+    },
+    {
+      "address": 7769059,
+      "bytes": "7c1c",
+      "text": "jl 0x768c01"
+    },
+    {
+      "address": 7769061,
+      "bytes": "46",
+      "text": "inc esi"
+    },
+    {
+      "address": 7769062,
+      "bytes": "33c9",
+      "text": "xor ecx, ecx"
+    },
+    {
+      "address": 7769064,
+      "bytes": "8b5834",
+      "text": "mov ebx, dword ptr [eax + 0x34]"
+    },
+    {
+      "address": 7769067,
+      "bytes": "8b5b08",
+      "text": "mov ebx, dword ptr [ebx + 8]"
+    },
+    {
+      "address": 7769070,
+      "bytes": "8b1c8b",
+      "text": "mov ebx, dword ptr [ebx + ecx*4]"
+    },
+    {
+      "address": 7769073,
+      "bytes": "3b93a8000000",
+      "text": "cmp edx, dword ptr [ebx + 0xa8]"
+    },
+    {
+      "address": 7769079,
+      "bytes": "7504",
+      "text": "jne 0x768bfd"
+    },
+    {
+      "address": 7769081,
+      "bytes": "8bf9",
+      "text": "mov edi, ecx"
+    },
+    {
+      "address": 7769083,
+      "bytes": "eb04",
+      "text": "jmp 0x768c01"
+    },
+    {
+      "address": 7769085,
+      "bytes": "41",
+      "text": "inc ecx"
+    },
+    {
+      "address": 7769086,
+      "bytes": "4e",
+      "text": "dec esi"
+    },
+    {
+      "address": 7769087,
+      "bytes": "75e7",
+      "text": "jne 0x768be8"
+    },
+    {
+      "address": 7769089,
+      "bytes": "8bc7",
+      "text": "mov eax, edi"
+    },
+    {
+      "address": 7769091,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "address": 7769092,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 7769093,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "address": 7769094,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2193082000000004,
+      "returncode": 0,
+      "response": {
+        "id": "a81457df-14bd-4a73-8d77-87981c7b5cc9",
+        "ok": true,
+        "result": {
+          "address": "00768bd4",
+          "length": 51,
+          "hex": "53565783cfff8b48348b710c4e85f67c1c4633c98b58348b5b088b1c8b3b93a800000075048bf9eb04414e75e78bc75f5e5bc3",
+          "hexdump": "00768bd4  53 56 57 83 cf ff 8b 48  34 8b 71 0c 4e 85 f6 7c  |SVW....H4.q.N..||\n00768be4  1c 46 33 c9 8b 58 34 8b  5b 08 8b 1c 8b 3b 93 a8  |.F3..X4.[....;..|\n00768bf4  00 00 00 75 04 8b f9 eb  04 41 4e 75 e7 8b c7 5f  |...u.....ANu..._|\n00768c04  5e 5b c3                                          |^[.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.2089611999999761,
+    "returncode": 0,
+    "response": {
+      "id": "7b34278a-e92c-4f1d-b7f7-2f1427e474d4",
+      "ok": true,
+      "result": {
+        "name": "FUN_00768bd4",
+        "address": "00768bd4",
+        "signature": "int FUN_00768bd4(int param_1,int param_2);",
+        "c_code": "\r\nint FUN_00768bd4(int param_1,int param_2)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  \r\n  iVar2 = *(int *)(*(int *)(param_1 + 0x34) + 0xc);\r\n  if (-1 < iVar2 + -1) {\r\n    iVar1 = 0;\r\n    do {\r\n      if (param_2 == *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x34) + 8) + iVar1 * 4) + 0xa8))\r\n      {\r\n        return iVar1;\r\n      }\r\n      iVar1 = iVar1 + 1;\r\n      iVar2 = iVar2 + -1;\r\n    } while (iVar2 != 0);\r\n  }\r\n  return -1;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.20768089999990025,
+    "returncode": 0,
+    "response": {
+      "id": "d3ee5636-3d93-446b-959f-7cb64bca42b5",
+      "ok": true,
+      "result": {
+        "name": "FUN_00768bd4",
+        "address": "00768bd4",
+        "blocks": [
+          {
+            "start": "00768bd4",
+            "end": "00768be4",
+            "size": 17,
+            "instructions": 9,
+            "successors": [
+              {
+                "address": "00768c01",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00768be5",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00768af7"
+            ]
+          },
+          {
+            "start": "00768be5",
+            "end": "00768be7",
+            "size": 3,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00768be8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00768bd4"
+            ]
+          },
+          {
+            "start": "00768be8",
+            "end": "00768bf8",
+            "size": 17,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "00768bfd",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00768bf9",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00768bfd",
+              "00768be5"
+            ]
+          },
+          {
+            "start": "00768bf9",
+            "end": "00768bfc",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "00768c01",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "00768be8"
+            ]
+          },
+          {
+            "start": "00768bfd",
+            "end": "00768c00",
+            "size": 4,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "00768be8",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00768c01",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00768be8"
+            ]
+          },
+          {
+            "start": "00768c01",
+            "end": "00768c06",
+            "size": 6,
+            "instructions": 5,
+            "successors": [],
+            "predecessors": [
+              "00768bd4",
+              "00768bf9",
+              "00768bfd"
+            ]
+          }
+        ],
+        "num_blocks": 6,
+        "edges": 8
+      }
+    }
+  },
+  "collection_seconds": 0.6368194000000358
+}

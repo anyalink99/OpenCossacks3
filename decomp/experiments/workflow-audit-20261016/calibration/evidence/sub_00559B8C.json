@@ -1,0 +1,530 @@
+{
+  "va": 5610380,
+  "name": "sub_00559B8C",
+  "reference_asm": [
+    {
+      "address": 5610380,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 5610381,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "address": 5610383,
+      "bytes": "6a00",
+      "text": "push 0"
+    },
+    {
+      "address": 5610385,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 5610386,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "address": 5610388,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 5610390,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 5610391,
+      "bytes": "68379c5500",
+      "text": "push 0x559c37"
+    },
+    {
+      "address": 5610396,
+      "bytes": "64ff30",
+      "text": "push dword ptr fs:[eax]"
+    },
+    {
+      "address": 5610399,
+      "bytes": "648920",
+      "text": "mov dword ptr fs:[eax], esp"
+    },
+    {
+      "address": 5610402,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 5610405,
+      "bytes": "8b40ec",
+      "text": "mov eax, dword ptr [eax - 0x14]"
+    },
+    {
+      "address": 5610408,
+      "bytes": "83781c00",
+      "text": "cmp dword ptr [eax + 0x1c], 0"
+    },
+    {
+      "address": 5610412,
+      "bytes": "7473",
+      "text": "je 0x559c21"
+    },
+    {
+      "address": 5610414,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 5610417,
+      "bytes": "8378d800",
+      "text": "cmp dword ptr [eax - 0x28], 0"
+    },
+    {
+      "address": 5610421,
+      "bytes": "750e",
+      "text": "jne 0x559bc5"
+    },
+    {
+      "address": 5610423,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 5610426,
+      "bytes": "50",
+      "text": "push eax"
+    },
+    {
+      "address": 5610427,
+      "bytes": "8bd3",
+      "text": "mov edx, ebx"
+    },
+    {
+      "address": 5610429,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 5610431,
+      "bytes": "e864fdffff",
+      "text": "call 0x559928"
+    },
+    {
+      "address": 5610436,
+      "bytes": "59",
+      "text": "pop ecx"
+    },
+    {
+      "address": 5610437,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 5610439,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 5610440,
+      "bytes": "681a9c5500",
+      "text": "push 0x559c1a"
+    },
+    {
+      "address": 5610445,
+      "bytes": "64ff30",
+      "text": "push dword ptr fs:[eax]"
+    },
+    {
+      "address": 5610448,
+      "bytes": "648920",
+      "text": "mov dword ptr fs:[eax], esp"
+    },
+    {
+      "address": 5610451,
+      "bytes": "eb20",
+      "text": "jmp 0x559bf5"
+    },
+    {
+      "address": 5610453,
+      "bytes": "8d4dfc",
+      "text": "lea ecx, [ebp - 4]"
+    },
+    {
+      "address": 5610456,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 5610459,
+      "bytes": "8b40ec",
+      "text": "mov eax, dword ptr [eax - 0x14]"
+    },
+    {
+      "address": 5610462,
+      "bytes": "83c01c",
+      "text": "add eax, 0x1c"
+    },
+    {
+      "address": 5610465,
+      "bytes": "b220",
+      "text": "mov dl, 0x20"
+    },
+    {
+      "address": 5610467,
+      "bytes": "e8f8eeffff",
+      "text": "call 0x558ae0"
+    },
+    {
+      "address": 5610472,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 5610475,
+      "bytes": "50",
+      "text": "push eax"
+    },
+    {
+      "address": 5610476,
+      "bytes": "8b45fc",
+      "text": "mov eax, dword ptr [ebp - 4]"
+    },
+    {
+      "address": 5610479,
+      "bytes": "e8fcfeffff",
+      "text": "call 0x559af0"
+    },
+    {
+      "address": 5610484,
+      "bytes": "59",
+      "text": "pop ecx"
+    },
+    {
+      "address": 5610485,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 5610488,
+      "bytes": "8b40ec",
+      "text": "mov eax, dword ptr [eax - 0x14]"
+    },
+    {
+      "address": 5610491,
+      "bytes": "83781c00",
+      "text": "cmp dword ptr [eax + 0x1c], 0"
+    },
+    {
+      "address": 5610495,
+      "bytes": "75d4",
+      "text": "jne 0x559bd5"
+    },
+    {
+      "address": 5610497,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 5610499,
+      "bytes": "5a",
+      "text": "pop edx"
+    },
+    {
+      "address": 5610500,
+      "bytes": "59",
+      "text": "pop ecx"
+    },
+    {
+      "address": 5610501,
+      "bytes": "59",
+      "text": "pop ecx"
+    },
+    {
+      "address": 5610502,
+      "bytes": "648910",
+      "text": "mov dword ptr fs:[eax], edx"
+    },
+    {
+      "address": 5610505,
+      "bytes": "68219c5500",
+      "text": "push 0x559c21"
+    },
+    {
+      "address": 5610510,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 5610513,
+      "bytes": "8b40d8",
+      "text": "mov eax, dword ptr [eax - 0x28]"
+    },
+    {
+      "address": 5610516,
+      "bytes": "e82bf1ffff",
+      "text": "call 0x558d44"
+    },
+    {
+      "address": 5610521,
+      "bytes": "c3",
+      "text": "ret "
+    },
+    {
+      "address": 5610529,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 5610531,
+      "bytes": "5a",
+      "text": "pop edx"
+    },
+    {
+      "address": 5610532,
+      "bytes": "59",
+      "text": "pop ecx"
+    },
+    {
+      "address": 5610533,
+      "bytes": "59",
+      "text": "pop ecx"
+    },
+    {
+      "address": 5610534,
+      "bytes": "648910",
+      "text": "mov dword ptr fs:[eax], edx"
+    },
+    {
+      "address": 5610537,
+      "bytes": "683e9c5500",
+      "text": "push 0x559c3e"
+    },
+    {
+      "address": 5610542,
+      "bytes": "8d45fc",
+      "text": "lea eax, [ebp - 4]"
+    },
+    {
+      "address": 5610545,
+      "bytes": "e8cab7eaff",
+      "text": "call 0x405400"
+    },
+    {
+      "address": 5610550,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2163046000000577,
+      "returncode": 0,
+      "response": {
+        "id": "443babe2-0976-4066-a511-3528f3491c0f",
+        "ok": true,
+        "result": {
+          "address": "00559b8c",
+          "length": 142,
+          "hex": "558bec6a00538bd833c05568379c550064ff306489208b45088b40ec83781c0074738b45088378d800750e8b4508508bd333c0e864fdffff5933c055681a9c550064ff30648920eb208d4dfc8b45088b40ec83c01cb220e8f8eeffff8b4508508b45fce8fcfeffff598b45088b40ec83781c0075d433c05a595964891068219c55008b45088b40d8e82bf1ffffc3",
+          "hexdump": "00559b8c  55 8b ec 6a 00 53 8b d8  33 c0 55 68 37 9c 55 00  |U..j.S..3.Uh7.U.|\n00559b9c  64 ff 30 64 89 20 8b 45  08 8b 40 ec 83 78 1c 00  |d.0d. .E..@..x..|\n00559bac  74 73 8b 45 08 83 78 d8  00 75 0e 8b 45 08 50 8b  |ts.E..x..u..E.P.|\n00559bbc  d3 33 c0 e8 64 fd ff ff  59 33 c0 55 68 1a 9c 55  |.3..d...Y3.Uh..U|\n00559bcc  00 64 ff 30 64 89 20 eb  20 8d 4d fc 8b 45 08 8b  |.d.0d. . .M..E..|\n00559bdc  40 ec 83 c0 1c b2 20 e8  f8 ee ff ff 8b 45 08 50  |@..... ......E.P|\n00559bec  8b 45 fc e8 fc fe ff ff  59 8b 45 08 8b 40 ec 83  |.E......Y.E..@..|\n00559bfc  78 1c 00 75 d4 33 c0 5a  59 59 64 89 10 68 21 9c  |x..u.3.ZYYd..h!.|\n00559c0c  55 00 8b 45 08 8b 40 d8  e8 2b f1 ff ff c3        |U..E..@..+....|"
+        }
+      },
+      "match_reference": true
+    },
+    {
+      "seconds": 0.2143093999999337,
+      "returncode": 0,
+      "response": {
+        "id": "9aa4ed98-e4db-40ff-b14c-9b4c8f40113c",
+        "ok": true,
+        "result": {
+          "address": "00559c21",
+          "length": 22,
+          "hex": "33c05a5959648910683e9c55008d45fce8cab7eaffc3",
+          "hexdump": "00559c21  33 c0 5a 59 59 64 89 10  68 3e 9c 55 00 8d 45 fc  |3.ZYYd..h>.U..E.|\n00559c31  e8 ca b7 ea ff c3                                 |......|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.23757449999993696,
+    "returncode": 0,
+    "response": {
+      "id": "b611d5f9-dbfd-41e7-9da8-ee9ab98ef00c",
+      "ok": true,
+      "result": {
+        "name": "FUN_00559b8c",
+        "address": "00559b8c",
+        "signature": "void FUN_00559b8c(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4);",
+        "c_code": "\r\nvoid FUN_00559b8c(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)\r\n\r\n{\r\n  undefined1 *puVar1;\r\n  undefined4 *in_FS_OFFSET;\r\n  undefined4 uStack_24;\r\n  undefined1 *puStack_20;\r\n  undefined1 *puStack_1c;\r\n  undefined4 uStack_18;\r\n  undefined1 *puStack_14;\r\n  undefined1 *puStack_10;\r\n  char *local_8;\r\n  \r\n  puStack_10 = &stack0xfffffffc;\r\n  local_8 = (char *)0x0;\r\n  puStack_14 = &LAB_00559c37;\r\n  uStack_18 = *in_FS_OFFSET;\r\n  *in_FS_OFFSET = &uStack_18;\r\n  if (*(int *)(*(int *)(param_4 + -0x14) + 0x1c) != 0) {\r\n    puVar1 = &stack0xfffffffc;\r\n    if (*(int *)(param_4 + -0x28) == 0) {\r\n      puStack_1c = (undefined1 *)param_4;\r\n      puStack_20 = (undefined1 *)0x559bc4;\r\n      FUN_00559928(0,param_1);\r\n      puVar1 = puStack_10;\r\n    }\r\n    puStack_10 = puVar1;\r\n    puStack_20 = &LAB_00559c1a;\r\n    uStack_24 = *in_FS_OFFSET;\r\n    *in_FS_OFFSET = &uStack_24;\r\n    puStack_1c = &stack0xfffffffc;\r\n    while (puVar1 = puStack_1c, *(int *)(*(int *)(param_4 + -0x14) + 0x1c) != 0) {\r\n      FUN_00558ae0(*(int *)(param_4 + -0x14) + 0x1c,0x20,&local_8);\r\n      FUN_00559af0(local_8);\r\n    }\r\n    *in_FS_OFFSET = uStack_24;\r\n    puStack_1c = (undefined1 *)0x559c21;\r\n    puStack_20 = (undefined1 *)0x559c19;\r\n    FUN_00558d44(*(undefined4 *)(param_4 + -0x28),uStack_24,puVar1);\r\n    return;\r\n  }\r\n  *in_FS_OFFSET = uStack_18;\r\n  puStack_10 = &LAB_00559c3e;\r\n  puStack_14 = (undefined1 *)0x559c36;\r\n  _System_LStrClr(&local_8);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.23293579999995018,
+    "returncode": 0,
+    "response": {
+      "id": "e5609849-f818-4b2c-a758-18f7935eedf3",
+      "ok": true,
+      "result": {
+        "name": "FUN_00559b8c",
+        "address": "00559b8c",
+        "blocks": [
+          {
+            "start": "00559b8c",
+            "end": "00559bad",
+            "size": 34,
+            "instructions": 14,
+            "successors": [
+              {
+                "address": "00559c21",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00559bae",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0055a2be"
+            ]
+          },
+          {
+            "start": "00559bae",
+            "end": "00559bb6",
+            "size": 9,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "00559bc5",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00559bb7",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00559b8c"
+            ]
+          },
+          {
+            "start": "00559bb7",
+            "end": "00559bc4",
+            "size": 14,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "00559928",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00559bc5",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00559bae"
+            ]
+          },
+          {
+            "start": "00559bc5",
+            "end": "00559bd4",
+            "size": 16,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "00559bf5",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "00559bae",
+              "00559bb7"
+            ]
+          },
+          {
+            "start": "00559bd5",
+            "end": "00559bf4",
+            "size": 32,
+            "instructions": 11,
+            "successors": [
+              {
+                "address": "00558ae0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00559af0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00559bf5",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00559bf5"
+            ]
+          },
+          {
+            "start": "00559bf5",
+            "end": "00559c00",
+            "size": 12,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "00559bd5",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "00559c01",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00559bc5",
+              "00559bd5"
+            ]
+          },
+          {
+            "start": "00559c01",
+            "end": "00559c19",
+            "size": 25,
+            "instructions": 10,
+            "successors": [
+              {
+                "address": "00558d44",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "00559bf5"
+            ]
+          },
+          {
+            "start": "00559c21",
+            "end": "00559c36",
+            "size": 22,
+            "instructions": 9,
+            "successors": [
+              {
+                "address": "00405400",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "00559b8c"
+            ]
+          }
+        ],
+        "num_blocks": 8,
+        "edges": 14
+      }
+    }
+  },
+  "collection_seconds": 0.9024472999999489
+}

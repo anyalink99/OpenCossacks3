@@ -1,0 +1,128 @@
+{
+  "va": 4210584,
+  "name": "sub_00403F98",
+  "reference_asm": [
+    {
+      "address": 4210584,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 4210585,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "address": 4210586,
+      "bytes": "89c6",
+      "text": "mov esi, eax"
+    },
+    {
+      "address": 4210588,
+      "bytes": "89d7",
+      "text": "mov edi, edx"
+    },
+    {
+      "address": 4210590,
+      "bytes": "89ca",
+      "text": "mov edx, ecx"
+    },
+    {
+      "address": 4210592,
+      "bytes": "31c9",
+      "text": "xor ecx, ecx"
+    },
+    {
+      "address": 4210594,
+      "bytes": "31c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 4210596,
+      "bytes": "88d1",
+      "text": "mov cl, dl"
+    },
+    {
+      "address": 4210598,
+      "bytes": "f3aa",
+      "text": "rep stosb byte ptr es:[edi], al"
+    },
+    {
+      "address": 4210600,
+      "bytes": "88f1",
+      "text": "mov cl, dh"
+    },
+    {
+      "address": 4210602,
+      "bytes": "28d1",
+      "text": "sub cl, dl"
+    },
+    {
+      "address": 4210604,
+      "bytes": "f3a4",
+      "text": "rep movsb byte ptr es:[edi], byte ptr [esi]"
+    },
+    {
+      "address": 4210606,
+      "bytes": "b120",
+      "text": "mov cl, 0x20"
+    },
+    {
+      "address": 4210608,
+      "bytes": "28f1",
+      "text": "sub cl, dh"
+    },
+    {
+      "address": 4210610,
+      "bytes": "f3aa",
+      "text": "rep stosb byte ptr es:[edi], al"
+    },
+    {
+      "address": 4210612,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "address": 4210613,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 4210614,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2220026999999618,
+      "returncode": 0,
+      "response": {
+        "id": "cdfe8335-49df-44cc-ae79-a7241be30678",
+        "ok": true,
+        "result": {
+          "address": "00403f98",
+          "length": 31,
+          "hex": "565789c689d789ca31c931c088d1f3aa88f128d1f3a4b12028f1f3aa5f5ec3",
+          "hexdump": "00403f98  56 57 89 c6 89 d7 89 ca  31 c9 31 c0 88 d1 f3 aa  |VW......1.1.....|\n00403fa8  88 f1 28 d1 f3 a4 b1 20  28 f1 f3 aa 5f 5e c3     |..(.... (..._^.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.2234573000000637,
+    "returncode": 0,
+    "response": {
+      "id": "c28576c3-844d-48ba-9e1c-13fc36520069",
+      "ok": true,
+      "result": {
+        "name": "FUN_00403f98",
+        "address": "00403f98",
+        "signature": "void FUN_00403f98(undefined1 *param_1,undefined1 *param_2,uint param_3);",
+        "c_code": "\r\nvoid FUN_00403f98(undefined1 *param_1,undefined1 *param_2,uint param_3)\r\n\r\n{\r\n  uint uVar1;\r\n  char cVar2;\r\n  \r\n  for (uVar1 = param_3 & 0xff; uVar1 != 0; uVar1 = uVar1 - 1) {\r\n    *param_2 = 0;\r\n    param_2 = param_2 + 1;\r\n  }\r\n  cVar2 = (char)(param_3 >> 8);\r\n  for (uVar1 = (uint)(byte)(cVar2 - (char)param_3); uVar1 != 0; uVar1 = uVar1 - 1) {\r\n    *param_2 = *param_1;\r\n    param_1 = param_1 + 1;\r\n    param_2 = param_2 + 1;\r\n  }\r\n  for (uVar1 = (uint)(byte)(0x20 - cVar2); uVar1 != 0; uVar1 = uVar1 - 1) {\r\n    *param_2 = 0;\r\n    param_2 = param_2 + 1;\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.4464947999999822
+}

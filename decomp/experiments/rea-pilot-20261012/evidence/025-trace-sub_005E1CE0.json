@@ -1,0 +1,194 @@
+{
+  "canonical_evidence_id": "ev_ccb1567bd6ac9c91e42dc7c46c767aa7f78d7004d3dd2c4f4c38f3e9e973597a",
+  "canonical_record": "evidence-bundle.json.gz",
+  "view_is_not_canonical_evidence": true,
+  "operation": "trace_native_values",
+  "normalized_excerpt": {
+    "seed": "0x005E1CE0",
+    "target_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "procedures": [
+      {
+        "address": "0x5e1ce0",
+        "depth": 0,
+        "evidence_id": "ev_a1eed3fc3b3d38b40916202146c36a863a6fd9bbaec5bb5efcd6091a207621d8",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x405454",
+        "depth": 1,
+        "evidence_id": "ev_219b709f37860bb085592081d200821abf50b3730546173326d7e066932bfd96",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x5e1808",
+        "depth": 1,
+        "evidence_id": "ev_fe2fb5a6a6a3c356731ef7addfe61e234a61ba1e2501ba894459ea8fbbcef10b",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x895878",
+        "depth": 1,
+        "evidence_id": "ev_5ce097d385954108b25f50ee7dc3fdf3f90ee1de0c1e2ac4c2e967dc50f26a08",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x898270",
+        "depth": 1,
+        "evidence_id": "ev_da89ce152b3117d572812b10e979e3dbea576557eb60b75e9b2b74f4db8ce025",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      }
+    ],
+    "unknowns": [
+      {
+        "procedure": "0x405454",
+        "address": "0x405463",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x405454",
+        "address": "0x40546f",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x405454",
+        "address": "0x405491",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": "0x5e1816",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": "0x5e181d",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": "0x5e1830",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": "0x5e1838",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": "0x5e183e",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x895878",
+        "address": "0x89588f",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x895878",
+        "address": "0x895894",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x895878",
+        "address": "0x8958a2",
+        "reason": "Call target unresolved"
+      },
+      {
+        "procedure": "0x898270",
+        "address": "0x898293",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x898270",
+        "address": "0x8982a7",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x898270",
+        "address": "0x8982ba",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x405454",
+        "address": null,
+        "reason": "Parameter bindings for 0x4054c4 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x405454",
+        "address": null,
+        "reason": "Parameter bindings for 0x403104 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x405454",
+        "address": null,
+        "reason": "Parameter bindings for 0x402eac are unavailable or omitted"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": null,
+        "reason": "Parameter bindings for 0x5e19b8 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": null,
+        "reason": "Parameter bindings for 0x5e19b0 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": null,
+        "reason": "Parameter bindings for 0x5e1a18 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": null,
+        "reason": "Parameter bindings for 0x5e184c are unavailable or omitted"
+      },
+      {
+        "procedure": "0x5e1808",
+        "address": null,
+        "reason": "Parameter bindings for 0x5e0ba4 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x895878",
+        "address": null,
+        "reason": "Parameter bindings for 0x895d5c are unavailable or omitted"
+      },
+      {
+        "procedure": "0x895878",
+        "address": null,
+        "reason": "Parameter bindings for 0x895864 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x898270",
+        "address": null,
+        "reason": "Parameter bindings for 0x895430 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x898270",
+        "address": null,
+        "reason": "Parameter bindings for 0x8959b0 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x898270",
+        "address": null,
+        "reason": "Parameter bindings for 0x895d5c are unavailable or omitted"
+      }
+    ],
+    "total_nodes": 260,
+    "total_edges": 348,
+    "decompilations": 5,
+    "truncated": true,
+    "next_offset": null,
+    "limitations": [
+      "Static decompiler def-use graphs cover recovered block members; when membership is unavailable they exclude operations marked dead. Logical CALL argument positions bind to recovered HighParam ordinals and RETURN values bind to recovered CALL outputs; these are decompiler-derived dependencies, not original source or runtime observations. Missing parameters, variadic arguments and alias dependencies remain unknown.",
+      "LOAD and STORE are memory operations; object fields, persistent state and RNG semantics are not inferred from names or pseudocode.",
+      "Traversal caps depth, decompilations, call-site resolutions, nodes, edges and node payloads (8 MiB). Complete serialized output is bounded to 32 MiB. Pagination reruns analysis and returns edges whose source is on the node page; endpoints outside the page retain stable identities."
+    ]
+  }
+}

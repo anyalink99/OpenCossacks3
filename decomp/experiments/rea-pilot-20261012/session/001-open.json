@@ -1,0 +1,36 @@
+{
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "name": "open_binary",
+      "arguments": {
+        "path": "C:\\projects\\other\\cossacks-deep\\decomp\\game\\cossacks.exe",
+        "provider_id": "ghidra"
+      }
+    }
+  },
+  "response": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\":{\"path\":\"C:\\\\projects\\\\other\\\\cossacks-deep\\\\decomp\\\\game\\\\cossacks.exe\",\"format\":\"pe\",\"kind\":\"executable\",\"sha256\":\"1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040\",\"architecture\":\"x86\"}}"
+        }
+      ],
+      "structuredContent": {
+        "result": {
+          "path": "C:\\projects\\other\\cossacks-deep\\decomp\\game\\cossacks.exe",
+          "format": "pe",
+          "kind": "executable",
+          "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+          "architecture": "x86"
+        }
+      }
+    },
+    "jsonrpc": "2.0",
+    "id": 3
+  },
+  "seconds": 0.7492713999999978
+}

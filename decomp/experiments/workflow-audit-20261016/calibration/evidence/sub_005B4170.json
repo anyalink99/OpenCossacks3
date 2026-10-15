@@ -1,0 +1,68 @@
+{
+  "va": 5980528,
+  "name": "sub_005B4170",
+  "reference_asm": [
+    {
+      "address": 5980528,
+      "bytes": "51",
+      "text": "push ecx"
+    },
+    {
+      "address": 5980529,
+      "bytes": "8bd4",
+      "text": "mov edx, esp"
+    },
+    {
+      "address": 5980531,
+      "bytes": "e838feffff",
+      "text": "call 0x5b3fb0"
+    },
+    {
+      "address": 5980536,
+      "bytes": "8b0424",
+      "text": "mov eax, dword ptr [esp]"
+    },
+    {
+      "address": 5980539,
+      "bytes": "5a",
+      "text": "pop edx"
+    },
+    {
+      "address": 5980540,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2132658000000447,
+      "returncode": 0,
+      "response": {
+        "id": "ed2091c6-23c1-4342-a05d-4a9c1c2bf035",
+        "ok": true,
+        "result": {
+          "address": "005b4170",
+          "length": 13,
+          "hex": "518bd4e838feffff8b04245ac3",
+          "hexdump": "005b4170  51 8b d4 e8 38 fe ff ff  8b 04 24 5a c3           |Q...8.....$Z.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.2211597000000438,
+    "returncode": 0,
+    "response": {
+      "id": "23a49545-84d1-45dd-92b2-b77c75a37e87",
+      "ok": true,
+      "result": {
+        "name": "FUN_005b4170",
+        "address": "005b4170",
+        "signature": "undefined4 FUN_005b4170(undefined4 param_1,undefined4 param_2,undefined4 param_3);",
+        "c_code": "\r\nundefined4 FUN_005b4170(undefined4 param_1,undefined4 param_2,undefined4 param_3)\r\n\r\n{\r\n  undefined4 local_4;\r\n  \r\n  local_4 = param_3;\r\n  FUN_005b3fb0(param_1,&local_4);\r\n  return local_4;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.43494190000001254
+}

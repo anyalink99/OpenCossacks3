@@ -1,0 +1,53 @@
+{
+  "va": 7922768,
+  "name": "sub_0078E450",
+  "reference_asm": [
+    {
+      "address": 7922768,
+      "bytes": "8b4018",
+      "text": "mov eax, dword ptr [eax + 0x18]"
+    },
+    {
+      "address": 7922771,
+      "bytes": "885009",
+      "text": "mov byte ptr [eax + 9], dl"
+    },
+    {
+      "address": 7922774,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.21455330000003414,
+      "returncode": 0,
+      "response": {
+        "id": "b611a476-e507-440e-993a-8cac66288631",
+        "ok": true,
+        "result": {
+          "address": "0078e450",
+          "length": 7,
+          "hex": "8b4018885009c3",
+          "hexdump": "0078e450  8b 40 18 88 50 09 c3                              |.@..P..|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.21538459999999304,
+    "returncode": 0,
+    "response": {
+      "id": "91a875aa-84a5-471b-949b-e7d5d469e901",
+      "ok": true,
+      "result": {
+        "name": "FUN_0078e450",
+        "address": "0078e450",
+        "signature": "void FUN_0078e450(int param_1,undefined1 param_2);",
+        "c_code": "\r\nvoid FUN_0078e450(int param_1,undefined1 param_2)\r\n\r\n{\r\n  *(undefined1 *)(*(int *)(param_1 + 0x18) + 9) = param_2;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.4303985000000239
+}

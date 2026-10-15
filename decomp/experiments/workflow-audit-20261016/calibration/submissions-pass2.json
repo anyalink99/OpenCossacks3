@@ -1,0 +1,17 @@
+[
+  {
+    "name": "sub_005E9480",
+    "source": "unit PilotUnit;\ninterface\ntype PBytes=^TBytes; TBytes=array[0..65535] of Byte;\n\nfunction sub_005E9480(Frame: Pointer): Boolean; cdecl;\nimplementation\n\nfunction sub_005E9480(Frame: Pointer): Boolean; cdecl;\nbegin Result := (PBytes(Frame)^[-9] and 4) <> 0; end;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_005EE31C",
+    "source": "unit PilotUnit;\ninterface\ntype PInts=^TInts; TInts=array[0..65535] of Integer; POuter=^TOuter; TOuter=packed record Pad:array[0..563] of Byte; DefaultValue:Integer; Pad2:array[0..19] of Byte; Count:Integer; Items:PInts; end;\n\nfunction sub_005EE31C(Self:POuter; Index:Integer):Integer;\nimplementation\n\nfunction sub_005EE31C(Self:POuter; Index:Integer):Integer;\nbegin if (Self^.Items = nil) or (Index >= Self^.Count) then Result := Self^.DefaultValue else Result := Self^.Items^[Index+1]; end;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_008BB030",
+    "source": "unit PilotUnit;\ninterface\ntype PPtrs=^TPtrs; TPtrs=array[0..65535] of Pointer; PBytes=^TBytes; TBytes=array[0..65535] of Byte; PConfig=^TConfig; TConfig=packed record Pad:array[0..771] of Byte; Limit:Integer; end;\n\nfunction sub_008BB030(Frame:Pointer):Integer; cdecl;\nimplementation\n\nfunction sub_008BB030(Frame:Pointer):Integer; cdecl;\nvar P:PChar; begin Result:=0; P:=PChar(PPtrs(Frame)^[-1]); if P^=#9 then begin Result:=1; PBytes(Frame)^[-5]:=1; Exit; end; while (P^=' ') and (Result<PConfig(PPtrs(Frame)^[-3])^.Limit) do begin Inc(Result); Inc(P); PBytes(Frame)^[-5]:=1; end; if (P^=#9) and (Result<PConfig(PPtrs(Frame)^[-3])^.Limit) then Inc(Result); end;\nend.\n",
+    "dependencies": []
+  }
+]

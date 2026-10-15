@@ -1,0 +1,83 @@
+{
+  "va": 6833340,
+  "name": "sub_006844BC",
+  "reference_asm": [
+    {
+      "address": 6833340,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 6833341,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "address": 6833343,
+      "bytes": "e880140800",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 6833348,
+      "bytes": "8b404c",
+      "text": "mov eax, dword ptr [eax + 0x4c]"
+    },
+    {
+      "address": 6833351,
+      "bytes": "8b406c",
+      "text": "mov eax, dword ptr [eax + 0x6c]"
+    },
+    {
+      "address": 6833354,
+      "bytes": "8b5508",
+      "text": "mov edx, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 6833357,
+      "bytes": "e8261bf3ff",
+      "text": "call 0x5b5ff8"
+    },
+    {
+      "address": 6833362,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "address": 6833363,
+      "bytes": "c20400",
+      "text": "ret 4"
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20171369999991384,
+      "returncode": 0,
+      "response": {
+        "id": "9ea69550-fd93-4661-9fdd-1eaddbd5555c",
+        "ok": true,
+        "result": {
+          "address": "006844bc",
+          "length": 26,
+          "hex": "558bece8801408008b404c8b406c8b5508e8261bf3ff5dc20400",
+          "hexdump": "006844bc  55 8b ec e8 80 14 08 00  8b 40 4c 8b 40 6c 8b 55  |U........@L.@l.U|\n006844cc  08 e8 26 1b f3 ff 5d c2  04 00                    |..&...]...|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.23379909999994197,
+    "returncode": 0,
+    "response": {
+      "id": "40874922-8a54-4b75-926e-adfd0b8a1fd3",
+      "ok": true,
+      "result": {
+        "name": "LanPublicServerForgotPassword",
+        "address": "006844bc",
+        "signature": "void __stdcall LanPublicServerForgotPassword(char *semail);",
+        "c_code": "\r\n/* DWS-native: procedure LanPublicServerForgotPassword(const semail: String) */\r\n\r\nvoid __stdcall LanPublicServerForgotPassword(char *semail)\r\n\r\n{\r\n  DMScriptRoot *pDVar1;\r\n  \r\n  pDVar1 = GetDMScriptRoot();\r\n  FUN_005b5ff8(pDVar1->submanager->record_manager,semail);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.43605379999996785
+}

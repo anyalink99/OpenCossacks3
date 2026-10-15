@@ -1,0 +1,305 @@
+{
+  "canonical_evidence_id": "ev_533731e411e77a59ee2b13a4d579f257a8efa932999cdf7809421d0fefcd457c",
+  "canonical_record": "evidence-bundle.json.gz",
+  "view_is_not_canonical_evidence": true,
+  "operation": "trace_native_values",
+  "normalized_excerpt": {
+    "seed": "0x007468C4",
+    "target_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "procedures": [
+      {
+        "address": "0x7468c4",
+        "depth": 0,
+        "evidence_id": "ev_969b692e76ecbeefbf1959ab47cf886db74df8375d2390184433cf9e737bd40d",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x74a444",
+        "depth": 1,
+        "evidence_id": "ev_7a0bb9a747cc280153bb0b5f6f6c81f15fe9cf48d80475d29efcc3f3e7573a03",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      },
+      {
+        "address": "0x7456e4",
+        "depth": 1,
+        "evidence_id": "ev_dc5c4bda06ef4b7bc7b9e4c55804ab16516a09cfbc79f94484f806e191d4b1ef",
+        "provider": "ghidra",
+        "analysis_profile_digest": "ab59f0d7c00903393d7e0b6c085de184765c16c0b600cc24a2464c3399d5df2e"
+      }
+    ],
+    "unknowns": [
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a456",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a471",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a486",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a48e",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a4a2",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a4ac",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a4b7",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a4c3",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a4cd",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": "0x74a4f1",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x74573a",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x74574c",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x745759",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x74576a",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x74577b",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x745783",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x74578f",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x745798",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x7457ab",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x7457b4",
+        "reason": "Call target unresolved"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x7457dd",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x7457f2",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x7457fd",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x74580a",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x745815",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x745839",
+        "reason": "Call depth budget reached"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": "0x745840",
+        "reason": "Call-site resolution budget reached"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x4058b0 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x425ddc are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x74a2b8 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x425ddc are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x74a2b8 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x749cec are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x40580c are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x74a2b8 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x749cec are unavailable or omitted"
+      },
+      {
+        "procedure": "0x74a444",
+        "address": null,
+        "reason": "Parameter bindings for 0x405400 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x745560 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x749a58 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x745584 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x7ccc18 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x7cce00 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x7c7db8 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x7455b0 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x749da0 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x7cce00 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x424d50 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x424d50 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x405498 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x424d50 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x405498 are unavailable or omitted"
+      },
+      {
+        "procedure": "0x7456e4",
+        "address": null,
+        "reason": "Parameter bindings for 0x7c5238 are unavailable or omitted"
+      }
+    ],
+    "total_nodes": 2389,
+    "total_edges": 2878,
+    "decompilations": 3,
+    "truncated": true,
+    "next_offset": null,
+    "limitations": [
+      "Static decompiler def-use graphs cover recovered block members; when membership is unavailable they exclude operations marked dead. Logical CALL argument positions bind to recovered HighParam ordinals and RETURN values bind to recovered CALL outputs; these are decompiler-derived dependencies, not original source or runtime observations. Missing parameters, variadic arguments and alias dependencies remain unknown.",
+      "LOAD and STORE are memory operations; object fields, persistent state and RNG semantics are not inferred from names or pseudocode.",
+      "Traversal caps depth, decompilations, call-site resolutions, nodes, edges and node payloads (8 MiB). Complete serialized output is bounded to 32 MiB. Pagination reruns analysis and returns edges whose source is on the node page; endpoints outside the page retain stable identities."
+    ]
+  }
+}

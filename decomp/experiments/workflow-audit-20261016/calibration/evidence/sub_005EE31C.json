@@ -1,0 +1,83 @@
+{
+  "va": 6218524,
+  "name": "sub_005EE31C",
+  "reference_asm": [
+    {
+      "address": 6218524,
+      "bytes": "8b8850020000",
+      "text": "mov ecx, dword ptr [eax + 0x250]"
+    },
+    {
+      "address": 6218530,
+      "bytes": "85c9",
+      "text": "test ecx, ecx"
+    },
+    {
+      "address": 6218532,
+      "bytes": "7408",
+      "text": "je 0x5ee32e"
+    },
+    {
+      "address": 6218534,
+      "bytes": "3b904c020000",
+      "text": "cmp edx, dword ptr [eax + 0x24c]"
+    },
+    {
+      "address": 6218540,
+      "bytes": "7c07",
+      "text": "jl 0x5ee335"
+    },
+    {
+      "address": 6218542,
+      "bytes": "8b8034020000",
+      "text": "mov eax, dword ptr [eax + 0x234]"
+    },
+    {
+      "address": 6218548,
+      "bytes": "c3",
+      "text": "ret "
+    },
+    {
+      "address": 6218549,
+      "bytes": "8b449104",
+      "text": "mov eax, dword ptr [ecx + edx*4 + 4]"
+    },
+    {
+      "address": 6218553,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20741290000000845,
+      "returncode": 0,
+      "response": {
+        "id": "0548dcbc-4bf6-4253-96ce-945b562f0f60",
+        "ok": true,
+        "result": {
+          "address": "005ee31c",
+          "length": 30,
+          "hex": "8b885002000085c974083b904c0200007c078b8034020000c38b449104c3",
+          "hexdump": "005ee31c  8b 88 50 02 00 00 85 c9  74 08 3b 90 4c 02 00 00  |..P.....t.;.L...|\n005ee32c  7c 07 8b 80 34 02 00 00  c3 8b 44 91 04 c3        ||...4.....D...|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.20965069999999741,
+    "returncode": 0,
+    "response": {
+      "id": "014b0bfa-e8dc-40f3-bd71-5a1a5c0f36f7",
+      "ok": true,
+      "result": {
+        "name": "FUN_005ee31c",
+        "address": "005ee31c",
+        "signature": "undefined4 FUN_005ee31c(int param_1,int param_2);",
+        "c_code": "\r\nundefined4 FUN_005ee31c(int param_1,int param_2)\r\n\r\n{\r\n  if ((*(int *)(param_1 + 0x250) != 0) && (param_2 < *(int *)(param_1 + 0x24c))) {\r\n    return *(undefined4 *)(*(int *)(param_1 + 0x250) + 4 + param_2 * 4);\r\n  }\r\n  return *(undefined4 *)(param_1 + 0x234);\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.41784900000004654
+}

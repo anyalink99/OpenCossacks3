@@ -1,0 +1,425 @@
+[
+  {
+    "file": "001-open.json",
+    "tool": "open_binary",
+    "seconds": 0.7492713999999978,
+    "tool_error": false,
+    "arguments": {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\game\\cossacks.exe",
+      "provider_id": "ghidra"
+    }
+  },
+  {
+    "file": "002-session.json",
+    "tool": "binary_session",
+    "seconds": 0.600109999999404,
+    "tool_error": false,
+    "arguments": {}
+  },
+  {
+    "file": "003-first-dossier.json",
+    "tool": "analyze_function",
+    "seconds": 235.07812529999865,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x00568820"
+    },
+    "evidence_id": "ev_f65a6c1315f9b36b4d51d5aafbfccd15f9390a153ea5842aaa1613c11da562df"
+  },
+  {
+    "file": "004-dossier-sub_0085F558.json",
+    "tool": "analyze_function",
+    "seconds": 0.11716579999847454,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x0085F558"
+    },
+    "evidence_id": "ev_007d658a3e62db2f94af77b3a12355f62cdd1f58a7582667af368e51203cbe74"
+  },
+  {
+    "file": "005-dossier-sub_004E30B4.json",
+    "tool": "analyze_function",
+    "seconds": 0.0694986999988032,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x004E30B4"
+    },
+    "evidence_id": "ev_7ea6d8e7e5f5cde56659d30bfb29450efeb890d9566426244afb7841704ff633"
+  },
+  {
+    "file": "006-dossier-sub_006A96BC.json",
+    "tool": "analyze_function",
+    "seconds": 0.07023710000066785,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x006A96BC"
+    },
+    "evidence_id": "ev_201beb899b27535649b6eb6574cedddefc844ceaa8196e233715d40bc49571cd"
+  },
+  {
+    "file": "007-dossier-sub_004D8730.json",
+    "tool": "analyze_function",
+    "seconds": 0.103526700000657,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x004D8730"
+    },
+    "evidence_id": "ev_8c5849502a5e49ee73f79ab5f1517385ad03d49caa8a1ab556a51030a6978802"
+  },
+  {
+    "file": "008-dossier-sub_004E11A4.json",
+    "tool": "analyze_function",
+    "seconds": 0.04619319999983418,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x004E11A4"
+    },
+    "evidence_id": "ev_785f2ee0214d976741a33a483ac0c0fcd1771efe3ce1a022b3a1a6bf604ce855"
+  },
+  {
+    "file": "009-dossier-sub_007468C4.json",
+    "tool": "analyze_function",
+    "seconds": 0.08757989999867277,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x007468C4"
+    },
+    "evidence_id": "ev_8fedc12703a6cb03ca5c513d201ecad06469ab0eebb6626607317aaa85a47710"
+  },
+  {
+    "file": "010-dossier-sub_005E1CE0.json",
+    "tool": "analyze_function",
+    "seconds": 0.085195499999827,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x005E1CE0"
+    },
+    "evidence_id": "ev_bc2ab66fda0e620ae4a91c7240cda0ac393bd80735557dd582fd1a982b193869"
+  },
+  {
+    "file": "011-dossier-sub_0082AD50.json",
+    "tool": "analyze_function",
+    "seconds": 0.14650990000154707,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x0082AD50"
+    },
+    "evidence_id": "ev_ef8627db0e8f6b510cd5877b65a49f5eb1cac44185f874104c9990c75f45ccd2"
+  },
+  {
+    "file": "012-dossier-sub_006489A8.json",
+    "tool": "analyze_function",
+    "seconds": 0.005462299999635434,
+    "tool_error": true,
+    "arguments": {
+      "procedure": "0x006489A8"
+    }
+  },
+  {
+    "file": "013-bytes-sub_0085F558.json",
+    "tool": "read_bytes",
+    "seconds": 0.005946799999946961,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x0085F558",
+      "length": 189
+    },
+    "evidence_id": "ev_88a25c9667f237263df122cc65b1c0e5d91dbef416bc27f4c57f10fe115ffcce",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "014-bytes-sub_00568820.json",
+    "tool": "read_bytes",
+    "seconds": 0.002378199998929631,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x00568820",
+      "length": 185
+    },
+    "evidence_id": "ev_0e639dae82e350891139e4093447cab8a285c0e678bbd6a70d82f5bc8e3e656c",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "015-bytes-sub_004E30B4.json",
+    "tool": "read_bytes",
+    "seconds": 0.002680300000065472,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x004E30B4",
+      "length": 140
+    },
+    "evidence_id": "ev_a7068763d81808b63898e15f832a7db2b13cf96718c9b2d777a4f33f1164d342",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "016-bytes-sub_006A96BC.json",
+    "tool": "read_bytes",
+    "seconds": 0.0024712999984330963,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x006A96BC",
+      "length": 134
+    },
+    "evidence_id": "ev_cbe0e02cc6078888936d83993e023f4e6fd6f34daf0b84a324e1becc1afec301",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "017-bytes-sub_004D8730.json",
+    "tool": "read_bytes",
+    "seconds": 0.0023724999991827644,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x004D8730",
+      "length": 111
+    },
+    "evidence_id": "ev_ad93e0c763bd7f436821ce874ed685083cf9cb80dcb36b0401eef2aa53ffac2a",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "018-bytes-sub_004E11A4.json",
+    "tool": "read_bytes",
+    "seconds": 0.0029135999975551385,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x004E11A4",
+      "length": 171
+    },
+    "evidence_id": "ev_74b3d15d9fb11861b5c4ca712aed5189635bfcb9c66f019efd3ecd34bccdb7b7",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "019-bytes-sub_007468C4.json",
+    "tool": "read_bytes",
+    "seconds": 0.002599300001747906,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x007468C4",
+      "length": 206
+    },
+    "evidence_id": "ev_db130fcf010def3a3dddc885c706b4153f7f8e7352676a06f8a550628347b0bd",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "020-bytes-sub_005E1CE0.json",
+    "tool": "read_bytes",
+    "seconds": 0.0025090000017371494,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x005E1CE0",
+      "length": 212
+    },
+    "evidence_id": "ev_a503987213449960117872b985ddf0b2de4c5998838f6b67798f6b4aa9a9e8a5",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "021-bytes-sub_0082AD50.json",
+    "tool": "read_bytes",
+    "seconds": 0.0023581999994348735,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x0082AD50",
+      "length": 444
+    },
+    "evidence_id": "ev_c92a6461424c72cd638da206bf0954974cd9dba5a6092d8298b613d8d47e89af",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "022-bytes-sub_006489A8.json",
+    "tool": "read_bytes",
+    "seconds": 0.002417700001387857,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x006489A8",
+      "length": 451
+    },
+    "evidence_id": "ev_ff5a37b33d8ddcaf9c53ef92d495674a78804d60d21311cfea6d27371c2fcc45",
+    "bytes_match_frozen": true
+  },
+  {
+    "file": "023-trace-sub_004E11A4.json",
+    "tool": "trace_native_values",
+    "seconds": 0.11582260000068345,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x004E11A4",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    },
+    "evidence_id": "ev_ace900998e23b800a9910e2a8a4d47c19822d75352f23b063cc78e334b76b4e0",
+    "trace": {
+      "total_nodes": 71,
+      "total_edges": 116,
+      "decompilations": 4,
+      "truncated": true
+    },
+    "unknowns": 6
+  },
+  {
+    "file": "024-trace-sub_007468C4.json",
+    "tool": "trace_native_values",
+    "seconds": 1.0780869999980496,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x007468C4",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    },
+    "evidence_id": "ev_533731e411e77a59ee2b13a4d579f257a8efa932999cdf7809421d0fefcd457c",
+    "trace": {
+      "total_nodes": 2389,
+      "total_edges": 2878,
+      "decompilations": 3,
+      "truncated": true
+    },
+    "unknowns": 52
+  },
+  {
+    "file": "025-trace-sub_005E1CE0.json",
+    "tool": "trace_native_values",
+    "seconds": 2.287855099999433,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x005E1CE0",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    },
+    "evidence_id": "ev_ccb1567bd6ac9c91e42dc7c46c767aa7f78d7004d3dd2c4f4c38f3e9e973597a",
+    "trace": {
+      "total_nodes": 260,
+      "total_edges": 348,
+      "decompilations": 5,
+      "truncated": true
+    },
+    "unknowns": 27
+  },
+  {
+    "file": "026-trace-sub_0082AD50.json",
+    "tool": "trace_native_values",
+    "seconds": 1.3461887000012212,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x0082AD50",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    },
+    "evidence_id": "ev_8627348df056146c0bd387b6aa2735493dd3473d39d04112b4e6b2403f9fc2da",
+    "trace": {
+      "total_nodes": 799,
+      "total_edges": 1000,
+      "decompilations": 5,
+      "truncated": true
+    },
+    "unknowns": 12
+  },
+  {
+    "file": "027-trace-sub_006489A8.json",
+    "tool": "trace_native_values",
+    "seconds": 0.0031473000017285813,
+    "tool_error": true,
+    "arguments": {
+      "procedure": "0x006489A8",
+      "max_depth": 1,
+      "max_functions": 6,
+      "max_call_sites": 32,
+      "max_nodes": 4000,
+      "max_edges": 8000,
+      "limit": 5000
+    }
+  },
+  {
+    "file": "028-caller-sub_0085F558.json",
+    "tool": "analyze_function",
+    "seconds": 0.2141594000022451,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x0085F618"
+    },
+    "evidence_id": "ev_9c91e25c05119ef49fd27b552b835cdbc820f7ee7c71d0312fb773c3a4adb8b3"
+  },
+  {
+    "file": "029-resolve-sub_006489A8.json",
+    "tool": "resolve_containing_procedure",
+    "seconds": 0.004849099997954909,
+    "tool_error": false,
+    "arguments": {
+      "address": "0x006489A8"
+    },
+    "evidence_id": "ev_76e097f2d6192c370ccfcaa7ed65f5947b71fd72af181701dc57cdf54e4e17e3"
+  },
+  {
+    "file": "030-callee-004A2504.json",
+    "tool": "analyze_function",
+    "seconds": 0.5246398999988742,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x004A2504"
+    },
+    "evidence_id": "ev_7884f9de1a884c2291619248f63d791ab3a13ccf6cedad8ab3c1fcba54b2e9a8"
+  },
+  {
+    "file": "031-callee-004A368C.json",
+    "tool": "analyze_function",
+    "seconds": 0.45107439999992494,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x004A368C"
+    },
+    "evidence_id": "ev_3a32129ae6d113e45c28b4ae4757751df797311b627224225551096a086ca323"
+  },
+  {
+    "file": "032-callee-005E1808.json",
+    "tool": "analyze_function",
+    "seconds": 0.028901699999551056,
+    "tool_error": false,
+    "arguments": {
+      "procedure": "0x005E1808"
+    },
+    "evidence_id": "ev_fa277956deac3ccd917578a47170615bdf3dca86145a5b5988e0fdb9983438cb"
+  },
+  {
+    "file": "033-export.json",
+    "tool": "export_evidence_bundle",
+    "seconds": 0.7517205000003742,
+    "tool_error": false,
+    "arguments": {
+      "path": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\rea-pilot-20261012\\evidence-bundle.json"
+    }
+  },
+  {
+    "file": "034-close.json",
+    "tool": "close_binary",
+    "seconds": 0.4282161000010092,
+    "tool_error": false,
+    "arguments": {}
+  },
+  {
+    "file": "catalog.json",
+    "tool": "tools/list",
+    "seconds": 0.42307139999684296,
+    "tool_error": false,
+    "arguments": {}
+  },
+  {
+    "file": "initialize.json",
+    "tool": "initialize",
+    "seconds": 11.671185500003048,
+    "tool_error": false,
+    "arguments": {}
+  }
+]

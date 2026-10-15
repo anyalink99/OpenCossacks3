@@ -1,0 +1,83 @@
+{
+  "va": 8230304,
+  "name": "sub_007D95A0",
+  "reference_asm": [
+    {
+      "address": 8230304,
+      "bytes": "8bc8",
+      "text": "mov ecx, eax"
+    },
+    {
+      "address": 8230306,
+      "bytes": "0fb74114",
+      "text": "movzx eax, word ptr [ecx + 0x14]"
+    },
+    {
+      "address": 8230310,
+      "bytes": "50",
+      "text": "push eax"
+    },
+    {
+      "address": 8230311,
+      "bytes": "8b4108",
+      "text": "mov eax, dword ptr [ecx + 8]"
+    },
+    {
+      "address": 8230314,
+      "bytes": "5a",
+      "text": "pop edx"
+    },
+    {
+      "address": 8230315,
+      "bytes": "8bca",
+      "text": "mov ecx, edx"
+    },
+    {
+      "address": 8230317,
+      "bytes": "99",
+      "text": "cdq "
+    },
+    {
+      "address": 8230318,
+      "bytes": "f7f9",
+      "text": "idiv ecx"
+    },
+    {
+      "address": 8230320,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20580050000000938,
+      "returncode": 0,
+      "response": {
+        "id": "592b8738-131b-4f6f-837e-2f2ab254b3e6",
+        "ok": true,
+        "result": {
+          "address": "007d95a0",
+          "length": 17,
+          "hex": "8bc80fb74114508b41085a8bca99f7f9c3",
+          "hexdump": "007d95a0  8b c8 0f b7 41 14 50 8b  41 08 5a 8b ca 99 f7 f9  |....A.P.A.Z.....|\n007d95b0  c3                                                |.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.9590496000000712,
+    "returncode": 0,
+    "response": {
+      "id": "4500e7a5-e8f1-409e-b720-8e019cedefaa",
+      "ok": true,
+      "result": {
+        "name": "FUN_007d95a0",
+        "address": "007d95a0",
+        "signature": "int FUN_007d95a0(int param_1);",
+        "c_code": "\r\nint FUN_007d95a0(int param_1)\r\n\r\n{\r\n  return *(int *)(param_1 + 8) / (int)(uint)*(ushort *)(param_1 + 0x14);\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 1.1655133999998952
+}

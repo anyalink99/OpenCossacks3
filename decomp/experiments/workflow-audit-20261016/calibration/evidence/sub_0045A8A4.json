@@ -1,0 +1,98 @@
+{
+  "va": 4565156,
+  "name": "sub_0045A8A4",
+  "reference_asm": [
+    {
+      "address": 4565156,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 4565157,
+      "bytes": "8bf0",
+      "text": "mov esi, eax"
+    },
+    {
+      "address": 4565159,
+      "bytes": "3a967c010000",
+      "text": "cmp dl, byte ptr [esi + 0x17c]"
+    },
+    {
+      "address": 4565165,
+      "bytes": "7419",
+      "text": "je 0x45a8c8"
+    },
+    {
+      "address": 4565167,
+      "bytes": "88967c010000",
+      "text": "mov byte ptr [esi + 0x17c], dl"
+    },
+    {
+      "address": 4565173,
+      "bytes": "83be8401000000",
+      "text": "cmp dword ptr [esi + 0x184], 0"
+    },
+    {
+      "address": 4565180,
+      "bytes": "740a",
+      "text": "je 0x45a8c8"
+    },
+    {
+      "address": 4565182,
+      "bytes": "8bc6",
+      "text": "mov eax, esi"
+    },
+    {
+      "address": 4565184,
+      "bytes": "8b10",
+      "text": "mov edx, dword ptr [eax]"
+    },
+    {
+      "address": 4565186,
+      "bytes": "ff9298000000",
+      "text": "call dword ptr [edx + 0x98]"
+    },
+    {
+      "address": 4565192,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 4565193,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.22352390000003197,
+      "returncode": 0,
+      "response": {
+        "id": "85068568-9d9d-4994-b635-168b881a1303",
+        "ok": true,
+        "result": {
+          "address": "0045a8a4",
+          "length": 38,
+          "hex": "568bf03a967c010000741988967c01000083be8401000000740a8bc68b10ff92980000005ec3",
+          "hexdump": "0045a8a4  56 8b f0 3a 96 7c 01 00  00 74 19 88 96 7c 01 00  |V..:.|...t...|..|\n0045a8b4  00 83 be 84 01 00 00 00  74 0a 8b c6 8b 10 ff 92  |........t.......|\n0045a8c4  98 00 00 00 5e c3                                 |....^.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.20869819999995798,
+    "returncode": 0,
+    "response": {
+      "id": "79d05603-7f82-448c-9f17-bdccb61593fa",
+      "ok": true,
+      "result": {
+        "name": "FUN_0045a8a4",
+        "address": "0045a8a4",
+        "signature": "void FUN_0045a8a4(int *param_1,char param_2);",
+        "c_code": "\r\nvoid FUN_0045a8a4(int *param_1,char param_2)\r\n\r\n{\r\n  if ((param_2 != (char)param_1[0x5f]) && (*(char *)(param_1 + 0x5f) = param_2, param_1[0x61] != 0))\r\n  {\r\n    (**(code **)(*param_1 + 0x98))();\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.4327635999999302
+}

@@ -1,0 +1,488 @@
+{
+  "canonical_evidence_id": "ev_9c91e25c05119ef49fd27b552b835cdbc820f7ee7c71d0312fb773c3a4adb8b3",
+  "canonical_record": "evidence-bundle.json.gz",
+  "view_is_not_canonical_evidence": true,
+  "operation": "analyze_function",
+  "normalized_excerpt": {
+    "procedure": {
+      "address": "0x85f618",
+      "name": "FUN_0085f618",
+      "classification": {
+        "external": false,
+        "thunk": false,
+        "thunk_target": null,
+        "provenance": "ghidra-function-manager"
+      },
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x85f618",
+            "end": "0x85f73c"
+          }
+        ],
+        "total_bytes": 293,
+        "span_bytes": 293,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "signature": "undefined FUN_0085f618()",
+      "locals": [
+        {
+          "description": "undefined local_18 @ Stack[-0x18]:1",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined local_24 @ Stack[-0x24]:1",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_8 @ Stack[-0x8]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined1 local_9 @ Stack[-0x9]:1",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined1 local_a @ Stack[-0xa]:1",
+          "provenance": "ghidra-function-database"
+        }
+      ]
+    },
+    "pseudocode": "\r\nvoid FUN_0085f618(int param_1)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  char cVar2;\r\n  int iVar3;\r\n  int iVar4;\r\n  int iVar5;\r\n  undefined1 *puVar6;\r\n  undefined1 local_24 [12];\r\n  undefined1 local_18 [14];\r\n  char local_a;\r\n  char local_9;\r\n  int local_8;\r\n  \r\n  uVar1 = *(undefined4 *)(*(int *)(*(int *)(param_1 + 8) + 0x10) + 0xcc);\r\n  local_8 = param_1;\r\n  FUN_007d9440(*(undefined4 *)(param_1 + 4),param_1 + 0x10,local_24);\r\n  FUN_007d5a40(uVar1,local_24);\r\n  if (2 < *(int *)(local_8 + 0xc)) {\r\n    local_a = FUN_0085f558(0,1);\r\n    if (1 < *(int *)(local_8 + 0xc) + -1) {\r\n      iVar4 = *(int *)(local_8 + 0xc) + -2;\r\n      iVar5 = 2;\r\n      do {\r\n        local_9 = FUN_0085f558(iVar5 + -1,iVar5);\r\n        if (local_9 != local_a) {\r\n          FUN_007d9440(*(undefined4 *)(local_8 + 4),*(int *)(local_8 + 0x20) + -8 + iVar5 * 8,\r\n                       local_24);\r\n          FUN_007d5a40(uVar1,local_24);\r\n          local_a = local_9;\r\n        }\r\n        iVar5 = iVar5 + 1;\r\n        iVar4 = iVar4 + -1;\r\n      } while (iVar4 != 0);\r\n    }\r\n  }\r\n  FUN_007d9440(*(undefined4 *)(local_8 + 4),local_8 + 0x18,local_24);\r\n  FUN_007d5a40(uVar1,local_24);\r\n  iVar4 = 0;\r\n  do {\r\n    iVar5 = FUN_007d1e20(uVar1);\r\n    if (iVar5 + -1 <= iVar4) {\r\n      return;\r\n    }\r\n    while( true ) {\r\n      iVar5 = FUN_007d1e20(uVar1);\r\n      if (iVar5 <= iVar4 + 2) break;\r\n      puVar6 = local_18;\r\n      iVar5 = FUN_007d5a2c(uVar1,iVar4 + 2);\r\n      iVar3 = FUN_007d5a2c(uVar1,iVar4);\r\n      cVar2 = FUN_0084bc8c(*(undefined4 *)(local_8 + 8),iVar3 + 4,iVar5 + 4,puVar6);\r\n      if (cVar2 != '\\0') break;\r\n      FUN_007d5a8c(uVar1,iVar4 + 1);\r\n    }\r\n    iVar4 = iVar4 + 1;\r\n  } while( true );\r\n}\r\n\r\n",
+    "assembly": [
+      "0x85f618: PUSH EBP",
+      "0x85f619: MOV EBP, ESP",
+      "0x85f61b: ADD ESP, -0x20",
+      "0x85f61e: PUSH EBX",
+      "0x85f61f: PUSH ESI",
+      "0x85f620: PUSH EDI",
+      "0x85f621: MOV dword ptr [EBP + -0x4], EAX",
+      "0x85f624: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f627: MOV EAX, dword ptr [EAX + 0x8]",
+      "0x85f62a: MOV EAX, dword ptr [EAX + 0x10]",
+      "0x85f62d: MOV EBX, dword ptr [EAX + 0xcc]",
+      "0x85f633: LEA ECX, [EBP + -0x20]",
+      "0x85f636: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f639: LEA EDX, [EAX + 0x10]",
+      "0x85f63c: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f63f: MOV EAX, dword ptr [EAX + 0x4]",
+      "0x85f642: CALL 0x007d9440",
+      "0x85f647: LEA EDX, [EBP + -0x20]",
+      "0x85f64a: MOV EAX, EBX",
+      "0x85f64c: CALL 0x007d5a40",
+      "0x85f651: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f654: CMP dword ptr [EAX + 0xc], 0x2",
+      "0x85f658: JLE 0x0085f6c0",
+      "0x85f65a: PUSH EBP",
+      "0x85f65b: MOV EDX, 0x1",
+      "0x85f660: XOR EAX, EAX",
+      "0x85f662: CALL 0x0085f558",
+      "0x85f667: POP ECX",
+      "0x85f668: MOV byte ptr [EBP + -0x6], AL",
+      "0x85f66b: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f66e: MOV ESI, dword ptr [EAX + 0xc]",
+      "0x85f671: DEC ESI",
+      "0x85f672: SUB ESI, 0x2",
+      "0x85f675: JL 0x0085f6c0",
+      "0x85f677: INC ESI",
+      "0x85f678: MOV EDI, 0x2",
+      "0x85f67d: PUSH EBP",
+      "0x85f67e: MOV EAX, EDI",
+      "0x85f680: DEC EAX",
+      "0x85f681: MOV EDX, EDI",
+      "0x85f683: CALL 0x0085f558",
+      "0x85f688: POP ECX",
+      "0x85f689: MOV byte ptr [EBP + -0x5], AL",
+      "0x85f68c: MOV AL, byte ptr [EBP + -0x5]",
+      "0x85f68f: CMP AL, byte ptr [EBP + -0x6]",
+      "0x85f692: JZ 0x0085f6bc",
+      "0x85f694: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f697: MOV EAX, dword ptr [EAX + 0x20]",
+      "0x85f69a: LEA EDX, [EAX + EDI*0x8 + -0x8]",
+      "0x85f69e: LEA ECX, [EBP + -0x20]",
+      "0x85f6a1: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f6a4: MOV EAX, dword ptr [EAX + 0x4]",
+      "0x85f6a7: CALL 0x007d9440",
+      "0x85f6ac: LEA EDX, [EBP + -0x20]",
+      "0x85f6af: MOV EAX, EBX",
+      "0x85f6b1: CALL 0x007d5a40",
+      "0x85f6b6: MOV AL, byte ptr [EBP + -0x5]",
+      "0x85f6b9: MOV byte ptr [EBP + -0x6], AL",
+      "0x85f6bc: INC EDI",
+      "0x85f6bd: DEC ESI",
+      "0x85f6be: JNZ 0x0085f67d",
+      "0x85f6c0: LEA ECX, [EBP + -0x20]",
+      "0x85f6c3: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f6c6: LEA EDX, [EAX + 0x18]",
+      "0x85f6c9: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f6cc: MOV EAX, dword ptr [EAX + 0x4]",
+      "0x85f6cf: CALL 0x007d9440",
+      "0x85f6d4: LEA EDX, [EBP + -0x20]",
+      "0x85f6d7: MOV EAX, EBX",
+      "0x85f6d9: CALL 0x007d5a40",
+      "0x85f6de: XOR EDI, EDI",
+      "0x85f6e0: JMP 0x0085f72a",
+      "0x85f6e2: LEA ESI, [EDI + 0x2]",
+      "0x85f6e5: JMP 0x0085f71e",
+      "0x85f6e7: LEA EAX, [EBP + -0x14]",
+      "0x85f6ea: PUSH EAX",
+      "0x85f6eb: MOV EDX, ESI",
+      "0x85f6ed: MOV EAX, EBX",
+      "0x85f6ef: CALL 0x007d5a2c",
+      "0x85f6f4: ADD EAX, 0x4",
+      "0x85f6f7: PUSH EAX",
+      "0x85f6f8: MOV EDX, EDI",
+      "0x85f6fa: MOV EAX, EBX",
+      "0x85f6fc: CALL 0x007d5a2c",
+      "0x85f701: LEA EDX, [EAX + 0x4]",
+      "0x85f704: MOV EAX, dword ptr [EBP + -0x4]",
+      "0x85f707: MOV EAX, dword ptr [EAX + 0x8]",
+      "0x85f70a: POP ECX",
+      "0x85f70b: CALL 0x0084bc8c",
+      "0x85f710: TEST AL, AL",
+      "0x85f712: JNZ 0x0085f729",
+      "0x85f714: MOV EDX, ESI",
+      "0x85f716: DEC EDX",
+      "0x85f717: MOV EAX, EBX",
+      "0x85f719: CALL 0x007d5a8c",
+      "0x85f71e: MOV EAX, EBX",
+      "0x85f720: CALL 0x007d1e20",
+      "0x85f725: CMP ESI, EAX",
+      "0x85f727: JL 0x0085f6e7",
+      "0x85f729: INC EDI",
+      "0x85f72a: MOV EAX, EBX",
+      "0x85f72c: CALL 0x007d1e20",
+      "0x85f731: DEC EAX",
+      "0x85f732: CMP EDI, EAX",
+      "0x85f734: JL 0x0085f6e2",
+      "0x85f736: POP EDI",
+      "0x85f737: POP ESI",
+      "0x85f738: POP EBX",
+      "0x85f739: MOV ESP, EBP",
+      "0x85f73b: POP EBP",
+      "0x85f73c: RET"
+    ],
+    "callers": [
+      {
+        "address": "0x648834",
+        "name": "FUN_00648834",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x648834",
+              "end": "0x6489a5"
+            }
+          ],
+          "total_bytes": 370,
+          "span_bytes": 370,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      {
+        "address": "0x7cfafc",
+        "name": "FUN_007cfafc",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x7cfafc",
+              "end": "0x7cfd05"
+            }
+          ],
+          "total_bytes": 522,
+          "span_bytes": 522,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      }
+    ],
+    "callees": [
+      {
+        "address": "0x7d1e20",
+        "name": "FUN_007d1e20",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x7d1e20",
+              "end": "0x7d1e26"
+            }
+          ],
+          "total_bytes": 7,
+          "span_bytes": 7,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      {
+        "address": "0x7d5a2c",
+        "name": "FUN_007d5a2c",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x7d5a2c",
+              "end": "0x7d5a3e"
+            }
+          ],
+          "total_bytes": 19,
+          "span_bytes": 19,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      {
+        "address": "0x7d5a40",
+        "name": "FUN_007d5a40",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x7d5a40",
+              "end": "0x7d5a4d"
+            }
+          ],
+          "total_bytes": 14,
+          "span_bytes": 14,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      {
+        "address": "0x7d5a8c",
+        "name": "FUN_007d5a8c",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x7d5a8c",
+              "end": "0x7d5abc"
+            }
+          ],
+          "total_bytes": 49,
+          "span_bytes": 49,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      {
+        "address": "0x7d9440",
+        "name": "FUN_007d9440",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x7d9440",
+              "end": "0x7d9497"
+            }
+          ],
+          "total_bytes": 88,
+          "span_bytes": 88,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      {
+        "address": "0x84bc8c",
+        "name": "FUN_0084bc8c",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x84bc8c",
+              "end": "0x84c228"
+            }
+          ],
+          "total_bytes": 1437,
+          "span_bytes": 1437,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      {
+        "address": "0x85f558",
+        "name": "FUN_0085f558",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x85f558",
+              "end": "0x85f614"
+            }
+          ],
+          "total_bytes": 189,
+          "span_bytes": 189,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      }
+    ],
+    "native_api": {
+      "available": true,
+      "provenance": "ghidra-high-function",
+      "signature_source": "default",
+      "calling_convention": "__register",
+      "return_type": {
+        "ordinal": null,
+        "name": null,
+        "data_type": "void",
+        "size_bytes": 0,
+        "storage": "<VOID>",
+        "confidence": "low",
+        "evidence": [
+          {
+            "kind": "signature-source",
+            "source": "ghidra-function-manager",
+            "detail": "Function signature source is default."
+          },
+          {
+            "kind": "decompiler-type",
+            "source": "ghidra-high-function",
+            "detail": "HighFunction recovered data type void."
+          }
+        ],
+        "decompiler_artifacts": [
+          "recovered-signature",
+          "register-or-stack-storage"
+        ],
+        "role": "return"
+      },
+      "parameters": [
+        {
+          "ordinal": 0,
+          "name": "param_1",
+          "data_type": "int",
+          "size_bytes": 4,
+          "storage": "EAX:4",
+          "confidence": "low",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is default."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type int."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ],
+          "role": "parameter"
+        }
+      ],
+      "jump_tables": [],
+      "pseudocode": {
+        "classification": "decompiler-generated-non-source",
+        "compilable": false
+      },
+      "decompiler_artifacts": [
+        "recovered-signature",
+        "register-and-stack-variables",
+        "compiler-generated-control-flow",
+        "pointer-arithmetic",
+        "pseudocode"
+      ],
+      "limitations": [
+        "Types and calling conventions are Ghidra decompiler observations, not source declarations.",
+        "Register variables, compiler-generated blocks, and pointer arithmetic remain decompiler artifacts.",
+        "Pseudocode is neither original source nor guaranteed to compile."
+      ]
+    },
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  "value_flow_counts": {
+    "operations": 152,
+    "def_use": 177,
+    "parameters": 1,
+    "parameter_uses": 4
+  },
+  "value_flow_limits": {
+    "truncated": false,
+    "limitations": [
+      "High p-code is decompiler-derived, not original source or runtime behavior. is_dead preserves the Java AST flag; decoded block members can retain that flag, so block_membership separately reports actual syntax-tree membership.",
+      "Def-use links do not cross function boundaries and may omit memory aliasing, call side effects, or unresolved indirect flow.",
+      "Memory read/write effects include stack and temporary memory operations; they do not identify persistent state or business meaning.",
+      "Operation, input, and def-use limits can truncate large functions; inspect truncation, omitted lower bounds, and known omitted counts before drawing conclusions.",
+      "Known omitted-edge counts cover links omitted from retained operations; omitted operations may contain additional uncounted links."
+    ],
+    "omitted_operations_lower_bound": 0
+  }
+}

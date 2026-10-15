@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "branch": "independent control without REA",
+  "count": 10,
+  "passes": 2,
+  "accepted": 2,
+  "accepted_bytes": 622,
+  "accepted_names": [
+    "sub_006489A8",
+    "sub_004E11A4"
+  ],
+  "accepted_by_round": [
+    {
+      "control-round1": 1
+    },
+    {
+      "control-round2": 2
+    }
+  ],
+  "compile_verify_seconds": 1.3595050999974774,
+  "compile_failures": 0,
+  "first_source_artifact_created_utc": "2026-10-12T03:39:35.427505+00:00",
+  "finished_utc": "2026-10-12T03:41:34.100686+00:00",
+  "recorded_artifact_to_finish_seconds": 118.673181,
+  "analysis_start_utc": null,
+  "timing_caveat": "Analysis before first source artifact was not independently timestamped; artifact-to-finish span is a lower bound, not total work time.",
+  "evidence_access": "Only frozen selection, baseline sources and prior ghidra-rpc-medium reports; no REA or fresh Ghidra requests or evidence read.",
+  "acceptance": "Unchanged compiler and complete-body byte checker with pinned dependency bindings. No assembly or bytes injected.",
+  "prototype_caveat": "sub_004E11A4 accepted source uses two additional register formal parameters overwritten or ignored to test compiler allocation. This byte proof does not establish the original source-level prototype or recover callees.",
+  "submission_sha256": {
+    "control-round1": "c75652d10896c8586cde2396e91d0a47eb16301c2d3fd241947ee23662902e76",
+    "control-round2": "ec9935d6a0d91902f1fbaf78b56c4ae0ac9fa1c9abc08991ed808d34507852b1"
+  }
+}

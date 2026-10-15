@@ -1,0 +1,73 @@
+{
+  "va": 6198400,
+  "name": "sub_005E9480",
+  "reference_asm": [
+    {
+      "address": 6198400,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 6198401,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "address": 6198403,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 6198406,
+      "bytes": "f640f704",
+      "text": "test byte ptr [eax - 9], 4"
+    },
+    {
+      "address": 6198410,
+      "bytes": "0f95c0",
+      "text": "setne al"
+    },
+    {
+      "address": 6198413,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "address": 6198414,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.21927390000007563,
+      "returncode": 0,
+      "response": {
+        "id": "c8b55a66-892a-4d29-b9e2-136f54184879",
+        "ok": true,
+        "result": {
+          "address": "005e9480",
+          "length": 15,
+          "hex": "558bec8b4508f640f7040f95c05dc3",
+          "hexdump": "005e9480  55 8b ec 8b 45 08 f6 40  f7 04 0f 95 c0 5d c3     |U...E..@.....].|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.20561780000002727,
+    "returncode": 0,
+    "response": {
+      "id": "6a1bd8e2-c481-4b0a-afae-9ff46fd03664",
+      "ok": true,
+      "result": {
+        "name": "FUN_005e9480",
+        "address": "005e9480",
+        "signature": "bool FUN_005e9480(void);",
+        "c_code": "\r\nbool FUN_005e9480(void)\r\n\r\n{\r\n  int in_stack_00000004;\r\n  \r\n  return (*(byte *)(in_stack_00000004 + -9) & 4) != 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 0.42559960000005503
+}

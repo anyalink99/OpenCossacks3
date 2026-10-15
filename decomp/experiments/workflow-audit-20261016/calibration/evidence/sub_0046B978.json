@@ -1,0 +1,39 @@
+{
+  "va": 4635000,
+  "name": "sub_0046B978",
+  "reference_asm": [
+    {
+      "address": 4635000,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2117802999999867,
+      "returncode": 0,
+      "response": {
+        "id": "280d0aac-6a5b-43e6-ba4c-3c62b08ec832",
+        "ok": true,
+        "result": {
+          "address": "0046b978",
+          "length": 1,
+          "hex": "c3",
+          "hexdump": "0046b978  c3                                                |.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "decompile": {
+    "seconds": 0.593681800000013,
+    "returncode": 1,
+    "response": {
+      "id": "30636c26-af1f-4876-9c00-6f285e0cb772",
+      "ok": false,
+      "error": "ValueError",
+      "message": "Function '0x0046B978' not found."
+    }
+  },
+  "collection_seconds": 0.806291500000043
+}

@@ -1,0 +1,75 @@
+{
+  "pins_unchanged": true,
+  "archived_source_matches_submissions": true,
+  "verification": "Independent re-run of unchanged MAP/CFG/body proof over archived DLLs; not a fresh compiler or runtime test",
+  "accepted": 12,
+  "accepted_bytes": 348,
+  "rows": {
+    "sub_0046B978": {
+      "status": "literal_exact",
+      "native_bytes": 1,
+      "round": "pass1-mechanical1"
+    },
+    "sub_0078E450": {
+      "status": "literal_exact",
+      "native_bytes": 7,
+      "round": "pass1-mechanical1"
+    },
+    "sub_00704738": {
+      "status": "address_resolved_exact",
+      "native_bytes": 31,
+      "round": "pass1-mechanical1"
+    },
+    "sub_0053C32C": {
+      "status": "address_resolved_exact",
+      "native_bytes": 20,
+      "round": "pass1-mechanical1"
+    },
+    "sub_004CC3C0": {
+      "status": "address_resolved_exact",
+      "native_bytes": 9,
+      "round": "pass1-mechanical1"
+    },
+    "sub_00768BD4": {
+      "status": "address_resolved_exact",
+      "native_bytes": 51,
+      "round": "pass1-mechanical1"
+    },
+    "sub_00546B54": {
+      "status": "address_resolved_exact",
+      "native_bytes": 46,
+      "round": "pass1-mechanical1"
+    },
+    "sub_006844BC": {
+      "status": "address_resolved_exact",
+      "native_bytes": 26,
+      "round": "pass1-mechanical1"
+    },
+    "sub_0068526C": {
+      "status": "address_resolved_exact",
+      "native_bytes": 43,
+      "round": "pass1-mechanical1"
+    },
+    "sub_005B4170": {
+      "status": "address_resolved_exact",
+      "native_bytes": 13,
+      "round": "pass1-mechanical1"
+    },
+    "sub_005655A0": {
+      "status": "address_resolved_exact",
+      "native_bytes": 71,
+      "round": "pass1-mechanical1"
+    },
+    "sub_005EE31C": {
+      "status": "address_resolved_exact",
+      "native_bytes": 30,
+      "round": "pass2-branch"
+    }
+  },
+  "artifact_sha256": {
+    "calibration\\compile\\pass1-mechanical1\\build\\Pilot.dll": "abbe575de6a45a1698aca8a3fef9ab5f02aa7a4720e4c61253fb50a6fdcb3fd2",
+    "calibration\\compile\\pass1-mechanical1\\build\\Pilot.map": "19028fb542ebb25ab1a6fda1a7139f65276918d6b5f3f0c1a567515a9cd02cb2",
+    "calibration\\compile\\pass2-branch\\build\\Pilot.dll": "6e1ca2ccca3ce39c4747cb639375eebaf159b914828c064d349904429d2f178e",
+    "calibration\\compile\\pass2-branch\\build\\Pilot.map": "2d14d764f7b639a18a4a799cb30dbc9923cc31fc1cd8ca6de4ca9f8d8befed72"
+  }
+}
