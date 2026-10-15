@@ -1,0 +1,148 @@
+{
+  "va": 8518264,
+  "name": "sub_0081FA78",
+  "reference_asm": [
+    {
+      "address": 8518264,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 8518265,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 8518266,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "address": 8518267,
+      "bytes": "8bd9",
+      "text": "mov ebx, ecx"
+    },
+    {
+      "address": 8518269,
+      "bytes": "8bf2",
+      "text": "mov esi, edx"
+    },
+    {
+      "address": 8518271,
+      "bytes": "8bf8",
+      "text": "mov edi, eax"
+    },
+    {
+      "address": 8518273,
+      "bytes": "8bd6",
+      "text": "mov edx, esi"
+    },
+    {
+      "address": 8518275,
+      "bytes": "8b4708",
+      "text": "mov eax, dword ptr [edi + 8]"
+    },
+    {
+      "address": 8518278,
+      "bytes": "e8ade50700",
+      "text": "call 0x89e038"
+    },
+    {
+      "address": 8518283,
+      "bytes": "84db",
+      "text": "test bl, bl"
+    },
+    {
+      "address": 8518285,
+      "bytes": "740b",
+      "text": "je 0x81fa9a"
+    },
+    {
+      "address": 8518287,
+      "bytes": "33c9",
+      "text": "xor ecx, ecx"
+    },
+    {
+      "address": 8518289,
+      "bytes": "8bd7",
+      "text": "mov edx, edi"
+    },
+    {
+      "address": 8518291,
+      "bytes": "8bc6",
+      "text": "mov eax, esi"
+    },
+    {
+      "address": 8518293,
+      "bytes": "e8fa100000",
+      "text": "call 0x820b94"
+    },
+    {
+      "address": 8518298,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "address": 8518299,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 8518300,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "address": 8518301,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20296140000027663,
+      "returncode": 0,
+      "response": {
+        "id": "ffc53ccc-1649-46a6-921a-f473d061c420",
+        "ok": true,
+        "result": {
+          "address": "0081fa78",
+          "length": 38,
+          "hex": "5356578bd98bf28bf88bd68b4708e8ade5070084db740b33c98bd78bc6e8fa1000005f5e5bc3",
+          "hexdump": "0081fa78  53 56 57 8b d9 8b f2 8b  f8 8b d6 8b 47 08 e8 ad  |SVW.........G...|\n0081fa88  e5 07 00 84 db 74 0b 33  c9 8b d7 8b c6 e8 fa 10  |.....t.3........|\n0081fa98  00 00 5f 5e 5b c3                                 |.._^[.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 8518264,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "21cba8920af9c8f3619c634849af8df5884a4803126be4865d9e28805112df7b",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.20130199999994147,
+    "returncode": 0,
+    "response": {
+      "id": "a4bc8083-b2c9-470a-93c1-c7f55ee23c5d",
+      "ok": true,
+      "result": {
+        "name": "FUN_0081fa78",
+        "address": "0081fa78",
+        "signature": "void FUN_0081fa78(int param_1,undefined4 param_2,char param_3);",
+        "c_code": "\r\nvoid FUN_0081fa78(int param_1,undefined4 param_2,char param_3)\r\n\r\n{\r\n  FUN_0089e038(*(undefined4 *)(param_1 + 8),param_2);\r\n  if (param_3 != '\\0') {\r\n    FUN_00820b94(param_2,param_1,0);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 1.5893787999998494
+}

@@ -1,0 +1,1795 @@
+{
+  "schema": 1,
+  "model": "GPT-6.1 Sol",
+  "reasoning": "high",
+  "speed": "unknown",
+  "service_tier": "unknown",
+  "experiment_date": "2026-10-16",
+  "seed": 20261017,
+  "selection_sha256": "bb521608e06f0d66bab6935b559e046c7211fe52a15028822db627f9a746fd71",
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "409664a3584a69fe9a1d7b8fc37159006682c52f1fc378ed364631a395312212",
+    "recovery_gate_sha256": "3da7679b4f68d040a9b3a192d39b5b70e69924d72968bd9814dbe9554980bc73",
+    "abi_helper_sha256": "b693a25f8ff25ff59f3ad6a8e9c35056fbd93b5862257f6b9f15c3344f6a7450",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "implementation": {
+    "recovery_gate.py": "3da7679b4f68d040a9b3a192d39b5b70e69924d72968bd9814dbe9554980bc73",
+    "delphi_abi.py": "b693a25f8ff25ff59f3ad6a8e9c35056fbd93b5862257f6b9f15c3344f6a7450",
+    "graph_link.py": "409664a3584a69fe9a1d7b8fc37159006682c52f1fc378ed364631a395312212",
+    "address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "fixed_image.py": "8e4b197310da3bc37e8148afccdbcdfd22b9a32765fbdf7c5bc8486378ee9297",
+    "library_batch.py": "0e9e54ea10658a95da85378f44494fa5ef0d431445a2b60f7fab1967b6dfda5f",
+    "primitive_recovery.py": "4f0a8f8f6f84c8097bff3eabb79a8235d6cf784c36ce29c6b0f3de1e9d946804",
+    "capstone": "5.0.7"
+  },
+  "counts": {
+    "selected": 24,
+    "selected_bytes": 2747,
+    "preflight_supported": 16,
+    "preflight_supported_bytes": 566,
+    "preflight_blocked": 8,
+    "preflight_blocked_bytes": 2181,
+    "dossiers_requested": 16,
+    "dossiers_successful": 15,
+    "read_byte_chunks_matched": 16,
+    "accepted": 11,
+    "accepted_bytes": 383,
+    "final_compiled_rejections": 5,
+    "compiled_candidates_total": 23,
+    "cached_failures_total": 0,
+    "substantive_source_passes_max": 2,
+    "compiler_errors": 0
+  },
+  "groups": {
+    "simple": {
+      "selected": 4,
+      "selected_bytes": 33,
+      "accepted": 3
+    },
+    "branches": {
+      "selected": 4,
+      "selected_bytes": 112,
+      "accepted": 3
+    },
+    "loops": {
+      "selected": 4,
+      "selected_bytes": 208,
+      "accepted": 2
+    },
+    "directcalls": {
+      "selected": 4,
+      "selected_bytes": 213,
+      "accepted": 3
+    },
+    "hard": {
+      "selected": 4,
+      "selected_bytes": 537,
+      "accepted": 0
+    },
+    "boundary_or_large": {
+      "selected": 4,
+      "selected_bytes": 1644,
+      "accepted": 0
+    }
+  },
+  "timings": {
+    "collection_seconds": 37.14079449999872,
+    "rpc_seconds": 8.157809400000133,
+    "compile_verify_seconds": 0.6642687000003207,
+    "model_seconds": "unknown; no isolated server latency metric",
+    "measurement_start_utc": "2026-10-15T23:39:36Z",
+    "artifact_ready_utc": "2026-10-15T23:44:24Z"
+  },
+  "archive_verification": {
+    "accepted_bodies_rechecked": 11,
+    "pins_unchanged": true,
+    "owned_chunk_hashes_unchanged": true,
+    "compiled_unit_source": "report.compiled_unit; never proposal enumeration"
+  },
+  "source_compiler_errors": [],
+  "rpc_limitations": [
+    {
+      "name": "sub_0048CDB8",
+      "detail": "decompile returned FunctionNotFound for one-byte RET. Native ASM and body proof establish empty body only."
+    }
+  ],
+  "claims": [
+    "Exact complete-body proof only; no target game execution or behavior equivalence test.",
+    "Dependency stubs and observational prototypes are not credited as recovered callees.",
+    "New selection and preflight protocol differ from prior calibration; comparison is descriptive, not causal A/B speedup.",
+    "Integer weekly percent delta zero is not free work; tokens must be measured independently from session log.",
+    "No primitive recognize/generate_source result used as LLM source."
+  ],
+  "functions": [
+    {
+      "va": 5165644,
+      "name": "sub_004ED24C",
+      "group": "simple",
+      "native_size": 11,
+      "preflight": {
+        "va": 5165644,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "0a3cf1b1b3eca1a3d8e489ea4beb1a02ce593540220e61239460dfff6cb7b512",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Byte at +31 is in inclusive range 13..14; Boolean AL only.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_004ED24C",
+          "va": 5165644,
+          "group": "simple",
+          "native_size": 11,
+          "compiled_va": 4207704,
+          "compiled_size": 11,
+          "compiled_sha256": "0a3cf1b1b3eca1a3d8e489ea4beb1a02ce593540220e61239460dfff6cb7b512",
+          "native_sha256": "0a3cf1b1b3eca1a3d8e489ea4beb1a02ce593540220e61239460dfff6cb7b512",
+          "status": "literal_exact",
+          "patches": [],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit01"
+        }
+      ],
+      "source_passes": 1,
+      "status": "literal_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 4293772,
+      "name": "sub_0041848C",
+      "group": "simple",
+      "native_size": 12,
+      "preflight": {
+        "va": 4293772,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "03821f6e9d8d3be4db0d904a324cb8ae52b204b42ca90de186b9b54afcac8931",
+        "abi": {
+          "ret_stack_bytes": [
+            16
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Returns HRESULT-shaped constant 80004001 and pops 16 stack bytes; four-slot stdcall wrapper is observational.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_0041848C",
+          "va": 4293772,
+          "group": "simple",
+          "native_size": 12,
+          "compiled_va": 4207772,
+          "compiled_size": 12,
+          "compiled_sha256": "03821f6e9d8d3be4db0d904a324cb8ae52b204b42ca90de186b9b54afcac8931",
+          "native_sha256": "03821f6e9d8d3be4db0d904a324cb8ae52b204b42ca90de186b9b54afcac8931",
+          "status": "literal_exact",
+          "patches": [],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit02"
+        }
+      ],
+      "source_passes": 1,
+      "status": "literal_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 6428732,
+      "name": "sub_0062183C",
+      "group": "simple",
+      "native_size": 9,
+      "preflight": {
+        "va": 6428732,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "93ab45c9664ef81c3c18092b49b0e92dfaa97390d6ec3771eb60e4d78a7b0153",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Stores DL at +24 and clears 32-bit field at +16.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_0062183C",
+          "va": 6428732,
+          "group": "simple",
+          "native_size": 9,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 11,
+            "hex": "88501883c01033d28910c3",
+            "asm": [
+              "mov byte ptr [eax + 0x18], dl",
+              "add eax, 0x10",
+              "xor edx, edx",
+              "mov dword ptr [eax], edx",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit03"
+        },
+        {
+          "round": "pass2",
+          "name": "sub_0062183C",
+          "va": 6428732,
+          "group": "simple",
+          "native_size": 9,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 11,
+            "hex": "8bc888511833c0894110c3",
+            "asm": [
+              "mov ecx, eax",
+              "mov byte ptr [ecx + 0x18], dl",
+              "xor eax, eax",
+              "mov dword ptr [ecx + 0x10], eax",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit01"
+        }
+      ],
+      "source_passes": 2,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "accepted": false
+    },
+    {
+      "va": 4771256,
+      "name": "sub_0048CDB8",
+      "group": "simple",
+      "native_size": 1,
+      "preflight": {
+        "va": 4771256,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "One-byte RET; observable body is empty, original prototype unknown.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_0048CDB8",
+          "va": 4771256,
+          "group": "simple",
+          "native_size": 1,
+          "compiled_va": 4207908,
+          "compiled_size": 1,
+          "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+          "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+          "status": "literal_exact",
+          "patches": [],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit04"
+        }
+      ],
+      "source_passes": 1,
+      "status": "literal_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 8070524,
+      "name": "sub_007B257C",
+      "group": "branches",
+      "native_size": 47,
+      "preflight": {
+        "va": 8070524,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "0842d4d5ca4d5132956099bb5208d2004f188dc959c65151e520e2f9f1e951a3",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Checks signed index and byte-count bound then loads entry with effective 16-byte stride.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_007B257C",
+          "va": 8070524,
+          "group": "branches",
+          "native_size": 47,
+          "compiled_va": 4207968,
+          "compiled_size": 47,
+          "compiled_sha256": "0842d4d5ca4d5132956099bb5208d2004f188dc959c65151e520e2f9f1e951a3",
+          "native_sha256": "0842d4d5ca4d5132956099bb5208d2004f188dc959c65151e520e2f9f1e951a3",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 4,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208011,
+              "native_target": 8070567,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "26",
+              "dependency": null
+            },
+            {
+              "offset": 25,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208011,
+              "native_target": 8070567,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "11",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit05"
+        }
+      ],
+      "source_passes": 1,
+      "status": "address_resolved_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 4864088,
+      "name": "sub_004A3858",
+      "group": "branches",
+      "native_size": 30,
+      "preflight": {
+        "va": 4864088,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "6f58fa326c04db97480491bb032a89dfefae3f6f2ba26feb86682677f518732f",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Compares three consecutive 32-bit fields; success AL=1, failure EAX=0.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_004A3858",
+          "va": 4864088,
+          "group": "branches",
+          "native_size": 30,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 28,
+            "hex": "8b0a3b0875108b4a043b480475088b52083b5008740333c0c3b001c3",
+            "asm": [
+              "mov ecx, dword ptr [edx]",
+              "cmp ecx, dword ptr [eax]",
+              "jne 0x4035de",
+              "mov ecx, dword ptr [edx + 4]",
+              "cmp ecx, dword ptr [eax + 4]",
+              "jne 0x4035de",
+              "mov edx, dword ptr [edx + 8]",
+              "cmp edx, dword ptr [eax + 8]",
+              "je 0x4035e1",
+              "xor eax, eax",
+              "ret ",
+              "mov al, 1",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit06"
+        },
+        {
+          "round": "pass2",
+          "name": "sub_004A3858",
+          "va": 4864088,
+          "group": "branches",
+          "native_size": 30,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 28,
+            "hex": "8b0a3b0875138b4a043b4804750b8b52083b50087503b001c333c0c3",
+            "asm": [
+              "mov ecx, dword ptr [edx]",
+              "cmp ecx, dword ptr [eax]",
+              "jne 0x4034b5",
+              "mov ecx, dword ptr [edx + 4]",
+              "cmp ecx, dword ptr [eax + 4]",
+              "jne 0x4034b5",
+              "mov edx, dword ptr [edx + 8]",
+              "cmp edx, dword ptr [eax + 8]",
+              "jne 0x4034b5",
+              "mov al, 1",
+              "ret ",
+              "xor eax, eax",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit02"
+        }
+      ],
+      "source_passes": 2,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "accepted": false
+    },
+    {
+      "va": 7059956,
+      "name": "sub_006BB9F4",
+      "group": "branches",
+      "native_size": 21,
+      "preflight": {
+        "va": 7059956,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "4ae82d9b89085ce1a4fab00b91fb07cbbcdd910246660c0b418640b3955bdfdf",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Null pointer returns false; otherwise returns byte at +49 through AL; pops one stack slot.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_006BB9F4",
+          "va": 7059956,
+          "group": "branches",
+          "native_size": 21,
+          "compiled_va": 4208156,
+          "compiled_size": 21,
+          "compiled_sha256": "4ae82d9b89085ce1a4fab00b91fb07cbbcdd910246660c0b418640b3955bdfdf",
+          "native_sha256": "4ae82d9b89085ce1a4fab00b91fb07cbbcdd910246660c0b418640b3955bdfdf",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 9,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208171,
+              "native_target": 7059971,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "05",
+              "dependency": null
+            },
+            {
+              "offset": 14,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208173,
+              "native_target": 7059973,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "02",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit07"
+        }
+      ],
+      "source_passes": 1,
+      "status": "address_resolved_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 9079720,
+      "name": "sub_008A8BA8",
+      "group": "branches",
+      "native_size": 14,
+      "preflight": {
+        "va": 9079720,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "385bfc0a374685717afb95e98f760e4e73b28595ae042f3840e8d3d5dd19b9bc",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Loads nested integer at object +4 then +8 and divides signed value by two toward zero; ADC native sequence.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_008A8BA8",
+          "va": 9079720,
+          "group": "branches",
+          "native_size": 14,
+          "compiled_va": 4208236,
+          "compiled_size": 14,
+          "compiled_sha256": "385bfc0a374685717afb95e98f760e4e73b28595ae042f3840e8d3d5dd19b9bc",
+          "native_sha256": "385bfc0a374685717afb95e98f760e4e73b28595ae042f3840e8d3d5dd19b9bc",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 9,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208249,
+              "native_target": 9079733,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "03",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit08"
+        }
+      ],
+      "source_passes": 1,
+      "status": "address_resolved_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 9055896,
+      "name": "sub_008A2E98",
+      "group": "loops",
+      "native_size": 34,
+      "preflight": {
+        "va": 9055896,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "c23d4cf8aae72c5ef6542c270e155ef624909b4ba46090360ad23aec9ee1fb5d",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Sets output count; scans until NUL or tab, returns whether terminator is tab; null input false.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_008A2E98",
+          "va": 9055896,
+          "group": "loops",
+          "native_size": 34,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 32,
+            "hex": "33c9890a85c0750633c0c3ff02408a0884c9740580f90975f28038090f94c0c3",
+            "asm": [
+              "xor ecx, ecx",
+              "mov dword ptr [edx], ecx",
+              "test eax, eax",
+              "jne 0x4036c2",
+              "xor eax, eax",
+              "ret ",
+              "inc dword ptr [edx]",
+              "inc eax",
+              "mov cl, byte ptr [eax]",
+              "test cl, cl",
+              "je 0x4036cd",
+              "cmp cl, 9",
+              "jne 0x4036bf",
+              "cmp byte ptr [eax], 9",
+              "sete al",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit09"
+        },
+        {
+          "round": "pass2",
+          "name": "sub_008A2E98",
+          "va": 9055896,
+          "group": "loops",
+          "native_size": 34,
+          "compiled_va": 4207856,
+          "compiled_size": 34,
+          "compiled_sha256": "c23d4cf8aae72c5ef6542c270e155ef624909b4ba46090360ad23aec9ee1fb5d",
+          "native_sha256": "c23d4cf8aae72c5ef6542c270e155ef624909b4ba46090360ad23aec9ee1fb5d",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 7,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4207887,
+              "native_target": 9055927,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "17",
+              "dependency": null
+            },
+            {
+              "offset": 9,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4207874,
+              "native_target": 9055914,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "08",
+              "dependency": null
+            },
+            {
+              "offset": 14,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4207880,
+              "native_target": 9055920,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "09",
+              "dependency": null
+            },
+            {
+              "offset": 23,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4207866,
+              "native_target": 9055906,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "f2",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit03"
+        }
+      ],
+      "source_passes": 2,
+      "status": "address_resolved_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 5308112,
+      "name": "sub_0050FED0",
+      "group": "loops",
+      "native_size": 35,
+      "preflight": {
+        "va": 5308112,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "295f4d89c36fd874599fdbba6bf579afbc0f3446c1934ec8674b3034d5b22cbf",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Swaps adjacent dwords at +4/+8 for four 12-byte records.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_0050FED0",
+          "va": 5308112,
+          "group": "loops",
+          "native_size": 35,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 29,
+            "hex": "53ba0400000083c0048b088b5804891889480483c00c4a85d275ee5bc3",
+            "asm": [
+              "push ebx",
+              "mov edx, 4",
+              "add eax, 4",
+              "mov ecx, dword ptr [eax]",
+              "mov ebx, dword ptr [eax + 4]",
+              "mov dword ptr [eax], ebx",
+              "mov dword ptr [eax + 4], ecx",
+              "add eax, 0xc",
+              "dec edx",
+              "test edx, edx",
+              "jne 0x403715",
+              "pop ebx",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit10"
+        },
+        {
+          "round": "pass2",
+          "name": "sub_0050FED0",
+          "va": 5308112,
+          "group": "loops",
+          "native_size": 35,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 27,
+            "hex": "5383c004bafcffffff8b088b5804891889480483c00c4275f05bc3",
+            "asm": [
+              "push ebx",
+              "add eax, 4",
+              "mov edx, 0xfffffffc",
+              "mov ecx, dword ptr [eax]",
+              "mov ebx, dword ptr [eax + 4]",
+              "mov dword ptr [eax], ebx",
+              "mov dword ptr [eax + 4], ecx",
+              "add eax, 0xc",
+              "inc edx",
+              "jne 0x403555",
+              "pop ebx",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit04"
+        }
+      ],
+      "source_passes": 2,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "accepted": false
+    },
+    {
+      "va": 5125528,
+      "name": "sub_004E3598",
+      "group": "loops",
+      "native_size": 78,
+      "preflight": {
+        "va": 5125528,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "7f534c64e14ab11aacb2b9c355493503b760712cdef025703b724f6f5b8fa165",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -12,
+            -8,
+            -4,
+            8
+          ],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "For each pointer, fills [First,Last) using byte immediately preceding First; signed bounds.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_004E3598",
+          "va": 5125528,
+          "group": "loops",
+          "native_size": 78,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 83,
+            "hex": "558bec83c4f456578955fc8b55082bd18955f8837df8007e3233d28955f48b55f43b55fc7d258b55f48b349003f18a56ff8b7df885ff7e088816464f85ff7ff8ff45f48b55f43b55fc7cdb5f5e8be55dc20400",
+            "asm": [
+              "push ebp",
+              "mov ebp, esp",
+              "add esp, -0xc",
+              "push esi",
+              "push edi",
+              "mov dword ptr [ebp - 4], edx",
+              "mov edx, dword ptr [ebp + 8]",
+              "sub edx, ecx",
+              "mov dword ptr [ebp - 8], edx",
+              "cmp dword ptr [ebp - 8], 0",
+              "jle 0x4037af",
+              "xor edx, edx",
+              "mov dword ptr [ebp - 0xc], edx",
+              "mov edx, dword ptr [ebp - 0xc]",
+              "cmp edx, dword ptr [ebp - 4]",
+              "jge 0x4037af",
+              "mov edx, dword ptr [ebp - 0xc]",
+              "mov esi, dword ptr [eax + edx*4]",
+              "add esi, ecx",
+              "mov dl, byte ptr [esi - 1]",
+              "mov edi, dword ptr [ebp - 8]",
+              "test edi, edi",
+              "jle 0x4037a4",
+              "mov byte ptr [esi], dl",
+              "inc esi",
+              "dec edi",
+              "test edi, edi",
+              "jg 0x40379c",
+              "inc dword ptr [ebp - 0xc]",
+              "mov edx, dword ptr [ebp - 0xc]",
+              "cmp edx, dword ptr [ebp - 4]",
+              "jl 0x40378a",
+              "pop edi",
+              "pop esi",
+              "mov esp, ebp",
+              "pop ebp",
+              "ret 4"
+            ]
+          },
+          "compiled_unit": "PilotUnit11"
+        },
+        {
+          "round": "pass2",
+          "name": "sub_004E3598",
+          "va": 5125528,
+          "group": "loops",
+          "native_size": 78,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 76,
+            "hex": "558bec83c4f45657894df88955fc8b55082b55f88955f4837df4007e2733c93b4dfc7d208b300375f88a56ff8b7df485ff7e088816464f85ff7ff84183c0043b4dfc7ce05f5e8be55dc20400",
+            "asm": [
+              "push ebp",
+              "mov ebp, esp",
+              "add esp, -0xc",
+              "push esi",
+              "push edi",
+              "mov dword ptr [ebp - 8], ecx",
+              "mov dword ptr [ebp - 4], edx",
+              "mov edx, dword ptr [ebp + 8]",
+              "sub edx, dword ptr [ebp - 8]",
+              "mov dword ptr [ebp - 0xc], edx",
+              "cmp dword ptr [ebp - 0xc], 0",
+              "jle 0x4035e4",
+              "xor ecx, ecx",
+              "cmp ecx, dword ptr [ebp - 4]",
+              "jge 0x4035e4",
+              "mov esi, dword ptr [eax]",
+              "add esi, dword ptr [ebp - 8]",
+              "mov dl, byte ptr [esi - 1]",
+              "mov edi, dword ptr [ebp - 0xc]",
+              "test edi, edi",
+              "jle 0x4035db",
+              "mov byte ptr [esi], dl",
+              "inc esi",
+              "dec edi",
+              "test edi, edi",
+              "jg 0x4035d3",
+              "inc ecx",
+              "add eax, 4",
+              "cmp ecx, dword ptr [ebp - 4]",
+              "jl 0x4035c4",
+              "pop edi",
+              "pop esi",
+              "mov esp, ebp",
+              "pop ebp",
+              "ret 4"
+            ]
+          },
+          "compiled_unit": "PilotUnit05"
+        }
+      ],
+      "source_passes": 2,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "accepted": false
+    },
+    {
+      "va": 8582288,
+      "name": "sub_0082F490",
+      "group": "loops",
+      "native_size": 61,
+      "preflight": {
+        "va": 8582288,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "79b8c2bb6fc0c25024085203e83928cbc3e40945b725498fc936b8cc960a9daa",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Zeros two pointer matrices using dimensions at +4 and +8.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_0082F490",
+          "va": 8582288,
+          "group": "loops",
+          "native_size": 61,
+          "compiled_va": 4208624,
+          "compiled_size": 61,
+          "compiled_sha256": "79b8c2bb6fc0c25024085203e83928cbc3e40945b725498fc936b8cc960a9daa",
+          "native_sha256": "79b8c2bb6fc0c25024085203e83928cbc3e40945b725498fc936b8cc960a9daa",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 11,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208680,
+              "native_target": 8582344,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "2c",
+              "dependency": null
+            },
+            {
+              "offset": 22,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208676,
+              "native_target": 8582340,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "1d",
+              "dependency": null
+            },
+            {
+              "offset": 51,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208650,
+              "native_target": 8582314,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "e6",
+              "dependency": null
+            },
+            {
+              "offset": 55,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208639,
+              "native_target": 8582303,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "d7",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {},
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit12"
+        }
+      ],
+      "source_passes": 1,
+      "status": "address_resolved_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 6860440,
+      "name": "sub_0068AE98",
+      "group": "directcalls",
+      "native_size": 37,
+      "preflight": {
+        "va": 6860440,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "73a629027212bc6a55c8d3da455479391427de539754cee060ec34c4f1ad4940",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Obtains root and nested pool then removes indexed node via three observed direct call targets.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_0068AE98",
+          "va": 6860440,
+          "group": "directcalls",
+          "native_size": 37,
+          "compiled_va": 4208756,
+          "compiled_size": 37,
+          "compiled_sha256": "a591aaef6d794511688aa756efa41262ef9e0bf3929c9aa9f30f1f847462df3f",
+          "native_sha256": "73a629027212bc6a55c8d3da455479391427de539754cee060ec34c4f1ad4940",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 4,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208744,
+              "native_target": 7362884,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "a4aa0700",
+              "dependency": null
+            },
+            {
+              "offset": 21,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208748,
+              "native_target": 8282024,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "f7b01500",
+              "dependency": null
+            },
+            {
+              "offset": 29,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208752,
+              "native_target": 8276580,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "ab9b1500",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {
+            "4208744": 7362884,
+            "4208748": 8282024,
+            "4208752": 8276580
+          },
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit13"
+        }
+      ],
+      "source_passes": 1,
+      "status": "address_resolved_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 9071604,
+      "name": "sub_008A6BF4",
+      "group": "directcalls",
+      "native_size": 31,
+      "preflight": {
+        "va": 9071604,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "fb4727fd58c453b6ccffbf1d493bc939108cbd0d4cac35860a53a286ce8d125c",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Returns zero for empty list, otherwise invokes item getter with last index.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_008A6BF4",
+          "va": 9071604,
+          "group": "directcalls",
+          "native_size": 31,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 23,
+            "hex": "33c98b40108b50084a85d27c07e8eaffffff8bc88bc1c3",
+            "asm": [
+              "xor ecx, ecx",
+              "mov eax, dword ptr [eax + 0x10]",
+              "mov edx, dword ptr [eax + 8]",
+              "dec edx",
+              "test edx, edx",
+              "jl 0x4038ec",
+              "call 0x4038d4",
+              "mov ecx, eax",
+              "mov eax, ecx",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit14"
+        },
+        {
+          "round": "pass2",
+          "name": "sub_008A6BF4",
+          "va": 9071604,
+          "group": "directcalls",
+          "native_size": 31,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 23,
+            "hex": "33c98b40108b50084a85d27c07e8eaffffff8bc88bc1c3",
+            "asm": [
+              "xor ecx, ecx",
+              "mov eax, dword ptr [eax + 0x10]",
+              "mov edx, dword ptr [eax + 8]",
+              "dec edx",
+              "test edx, edx",
+              "jl 0x40363c",
+              "call 0x403624",
+              "mov ecx, eax",
+              "mov eax, ecx",
+              "ret "
+            ]
+          },
+          "compiled_unit": "PilotUnit06"
+        }
+      ],
+      "source_passes": 2,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "accepted": false
+    },
+    {
+      "va": 6859416,
+      "name": "sub_0068AA98",
+      "group": "directcalls",
+      "native_size": 107,
+      "preflight": {
+        "va": 6859416,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "6be8389b9680e85cb13c9aa197d9b138369921f6496723dd2dac6db14d2f8e6c",
+        "abi": {
+          "ret_stack_bytes": [
+            8
+          ],
+          "frame_stack_offsets": [
+            8,
+            12
+          ],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Gets two nodes by handles, checks nonnull and whether either observed find call returns >-1.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_0068AA98",
+          "va": 6859416,
+          "group": "directcalls",
+          "native_size": 107,
+          "status": "rejected",
+          "reason": "body_size_differs",
+          "detail": "body_size_differs",
+          "compiled_diagnostic": {
+            "size": 111,
+            "hex": "558bec5356e8e6ffffff8b404c8b405c8b40048b405ce8d9ffffffe8d0ffffff8b5508e8d0ffffff8bd8e8c1ffffff8b550ce8c1ffffff8bf085db742a85f674268bd68b4328e8b1ffffff4085c07f0f8bd38b4628e8a2ffffff4085c07e04b001eb0633c0eb0233c05e5b5dc20800",
+            "asm": [
+              "push ebp",
+              "mov ebp, esp",
+              "push ebx",
+              "push esi",
+              "call 0x403928",
+              "mov eax, dword ptr [eax + 0x4c]",
+              "mov eax, dword ptr [eax + 0x5c]",
+              "mov eax, dword ptr [eax + 4]",
+              "mov eax, dword ptr [eax + 0x5c]",
+              "call 0x40392c",
+              "call 0x403928",
+              "mov edx, dword ptr [ebp + 8]",
+              "call 0x403930",
+              "mov ebx, eax",
+              "call 0x403928",
+              "mov edx, dword ptr [ebp + 0xc]",
+              "call 0x403930",
+              "mov esi, eax",
+              "test ebx, ebx",
+              "je 0x40399f",
+              "test esi, esi",
+              "je 0x40399f",
+              "mov edx, esi",
+              "mov eax, dword ptr [ebx + 0x28]",
+              "call 0x403934",
+              "inc eax",
+              "test eax, eax",
+              "jg 0x403997",
+              "mov edx, ebx",
+              "mov eax, dword ptr [esi + 0x28]",
+              "call 0x403934",
+              "inc eax",
+              "test eax, eax",
+              "jle 0x40399b",
+              "mov al, 1",
+              "jmp 0x4039a1",
+              "xor eax, eax",
+              "jmp 0x4039a1",
+              "xor eax, eax",
+              "pop esi",
+              "pop ebx",
+              "pop ebp",
+              "ret 8"
+            ]
+          },
+          "compiled_unit": "PilotUnit15"
+        },
+        {
+          "round": "pass2",
+          "name": "sub_0068AA98",
+          "va": 6859416,
+          "group": "directcalls",
+          "native_size": 107,
+          "compiled_va": 4208264,
+          "compiled_size": 107,
+          "compiled_sha256": "3ce06595c187277225a718e04755f927e95b6f4d3058fdf2cc2ea2932d816dc9",
+          "native_sha256": "6be8389b9680e85cb13c9aa197d9b138369921f6496723dd2dac6db14d2f8e6c",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 6,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208248,
+              "native_target": 7362884,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "a2ae0700",
+              "dependency": null
+            },
+            {
+              "offset": 23,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208252,
+              "native_target": 8282024,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "f5b41500",
+              "dependency": null
+            },
+            {
+              "offset": 28,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208248,
+              "native_target": 7362884,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "8cae0700",
+              "dependency": null
+            },
+            {
+              "offset": 36,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208256,
+              "native_target": 7365548,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "ecb80700",
+              "dependency": null
+            },
+            {
+              "offset": 43,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208248,
+              "native_target": 7362884,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "7dae0700",
+              "dependency": null
+            },
+            {
+              "offset": 51,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208256,
+              "native_target": 7365548,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "ddb80700",
+              "dependency": null
+            },
+            {
+              "offset": 60,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208363,
+              "native_target": 6859515,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "26",
+              "dependency": null
+            },
+            {
+              "offset": 64,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208363,
+              "native_target": 6859515,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "22",
+              "dependency": null
+            },
+            {
+              "offset": 71,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208260,
+              "native_target": 4345260,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "c9a2d9ff",
+              "dependency": null
+            },
+            {
+              "offset": 77,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208355,
+              "native_target": 6859507,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "0d",
+              "dependency": null
+            },
+            {
+              "offset": 84,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4208260,
+              "native_target": 4345260,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "bca2d9ff",
+              "dependency": null
+            },
+            {
+              "offset": 90,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208359,
+              "native_target": 6859511,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "04",
+              "dependency": null
+            },
+            {
+              "offset": 94,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208365,
+              "native_target": 6859517,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "06",
+              "dependency": null
+            },
+            {
+              "offset": 98,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4208365,
+              "native_target": 6859517,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "02",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {
+            "4208248": 7362884,
+            "4208252": 8282024,
+            "4208256": 7365548,
+            "4208260": 4345260
+          },
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit07"
+        }
+      ],
+      "source_passes": 2,
+      "status": "address_resolved_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 8518264,
+      "name": "sub_0081FA78",
+      "group": "directcalls",
+      "native_size": 38,
+      "preflight": {
+        "va": 8518264,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "21cba8920af9c8f3619c634849af8df5884a4803126be4865d9e28805112df7b",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        }
+      },
+      "semantics_observed": "Calls setter with field +8 and value; conditionally calls notification with value, object and zero.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [
+        {
+          "round": "pass1",
+          "name": "sub_0081FA78",
+          "va": 8518264,
+          "group": "directcalls",
+          "native_size": 38,
+          "compiled_va": 4209128,
+          "compiled_size": 38,
+          "compiled_sha256": "cf435a30f0e99747a8c6d2e8ef766ed8f264808e4bfbb53d04e8382c74797a17",
+          "native_sha256": "21cba8920af9c8f3619c634849af8df5884a4803126be4865d9e28805112df7b",
+          "status": "address_resolved_exact",
+          "patches": [
+            {
+              "offset": 15,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4209120,
+              "native_target": 9035832,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "ade50700",
+              "dependency": null
+            },
+            {
+              "offset": 22,
+              "width": 1,
+              "kind": "relative_branch",
+              "compiled_target": 4209162,
+              "native_target": 8518298,
+              "relative": true,
+              "evidence": "same_internal_instruction",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "0b",
+              "dependency": null
+            },
+            {
+              "offset": 30,
+              "width": 4,
+              "kind": "relative_branch",
+              "compiled_target": 4209124,
+              "native_target": 8522644,
+              "relative": true,
+              "evidence": "pinned_symbol_binding",
+              "access_width": 0,
+              "literal_read": false,
+              "native_field_hex": "fa100000",
+              "dependency": null
+            }
+          ],
+          "dependency_bindings": {
+            "4209120": 9035832,
+            "4209124": 8522644
+          },
+          "claim": "Exact complete body; called dependencies are not recovered by this proof",
+          "compiled_unit": "PilotUnit16"
+        }
+      ],
+      "source_passes": 1,
+      "status": "address_resolved_exact",
+      "reason": null,
+      "accepted": true
+    },
+    {
+      "va": 7011412,
+      "name": "sub_006AFC54",
+      "group": "hard",
+      "native_size": 53,
+      "preflight": {
+        "va": 7011412,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_image_data_requires_relocation_backend",
+        "detail": "graph_image_data_requires_relocation_backend"
+      },
+      "semantics_observed": "ASM includes relocated image data; ownership retained, recovery backend cannot prove data references.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [],
+      "source_passes": 0,
+      "status": "blocked",
+      "reason": "graph_image_data_requires_relocation_backend",
+      "accepted": false
+    },
+    {
+      "va": 5433144,
+      "name": "sub_0052E738",
+      "group": "hard",
+      "native_size": 19,
+      "preflight": {
+        "va": 5433144,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "semantics_observed": "Indirect control transfer prevents supported static body proof.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [],
+      "source_passes": 0,
+      "status": "blocked",
+      "reason": "graph_indirect_control_flow",
+      "accepted": false
+    },
+    {
+      "va": 8842248,
+      "name": "sub_0086EC08",
+      "group": "hard",
+      "native_size": 80,
+      "preflight": {
+        "va": 8842248,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "semantics_observed": "Indirect control transfer prevents supported static body proof.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [],
+      "source_passes": 0,
+      "status": "blocked",
+      "reason": "graph_indirect_control_flow",
+      "accepted": false
+    },
+    {
+      "va": 9148204,
+      "name": "sub_008B972C",
+      "group": "hard",
+      "native_size": 385,
+      "preflight": {
+        "va": 9148204,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_segment_or_seh_reference",
+        "detail": "graph_segment_or_seh_reference"
+      },
+      "semantics_observed": "Segment/SEH reference prevents supported recovery body proof.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [],
+      "source_passes": 0,
+      "status": "blocked",
+      "reason": "graph_segment_or_seh_reference",
+      "accepted": false
+    },
+    {
+      "va": 5921440,
+      "name": "sub_005A5AA0",
+      "group": "boundary_or_large",
+      "native_size": 679,
+      "preflight": {
+        "va": 5921440,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_instruction_not_supported",
+        "detail": "graph_instruction_not_supported: fld"
+      },
+      "semantics_observed": "Large body contains instruction outside recovery profile; no generated source.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [],
+      "source_passes": 0,
+      "status": "blocked",
+      "reason": "graph_instruction_not_supported",
+      "accepted": false
+    },
+    {
+      "va": 7509404,
+      "name": "sub_0072959C",
+      "group": "boundary_or_large",
+      "native_size": 401,
+      "preflight": {
+        "va": 7509404,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_segment_or_seh_reference",
+        "detail": "graph_segment_or_seh_reference"
+      },
+      "semantics_observed": "Boundary stratum body contains segment/SEH reference; no generated source.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [],
+      "source_passes": 0,
+      "status": "blocked",
+      "reason": "graph_segment_or_seh_reference",
+      "accepted": false
+    },
+    {
+      "va": 7592036,
+      "name": "sub_0073D864",
+      "group": "boundary_or_large",
+      "native_size": 558,
+      "preflight": {
+        "va": 7592036,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "semantics_observed": "Large body contains indirect control flow; no generated source.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [],
+      "source_passes": 0,
+      "status": "blocked",
+      "reason": "graph_indirect_control_flow",
+      "accepted": false
+    },
+    {
+      "va": 4229180,
+      "name": "sub_0040883C",
+      "group": "boundary_or_large",
+      "native_size": 6,
+      "preflight": {
+        "va": 4229180,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "semantics_observed": "Six-byte indirect import-style transfer; no generated source.",
+      "original_prototype": "Unproved; candidate declarations are observational ABI wrappers.",
+      "attempts": [],
+      "source_passes": 0,
+      "status": "blocked",
+      "reason": "graph_indirect_control_flow",
+      "accepted": false
+    }
+  ]
+}

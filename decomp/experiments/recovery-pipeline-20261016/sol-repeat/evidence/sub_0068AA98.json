@@ -1,0 +1,261 @@
+{
+  "va": 6859416,
+  "name": "sub_0068AA98",
+  "reference_asm": [
+    {
+      "address": 6859416,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 6859417,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "address": 6859419,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 6859420,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 6859421,
+      "bytes": "e8a2ae0700",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 6859426,
+      "bytes": "8b404c",
+      "text": "mov eax, dword ptr [eax + 0x4c]"
+    },
+    {
+      "address": 6859429,
+      "bytes": "8b405c",
+      "text": "mov eax, dword ptr [eax + 0x5c]"
+    },
+    {
+      "address": 6859432,
+      "bytes": "8b4004",
+      "text": "mov eax, dword ptr [eax + 4]"
+    },
+    {
+      "address": 6859435,
+      "bytes": "8b405c",
+      "text": "mov eax, dword ptr [eax + 0x5c]"
+    },
+    {
+      "address": 6859438,
+      "bytes": "e8f5b41500",
+      "text": "call 0x7e5fa8"
+    },
+    {
+      "address": 6859443,
+      "bytes": "e88cae0700",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 6859448,
+      "bytes": "8b5508",
+      "text": "mov edx, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 6859451,
+      "bytes": "e8ecb80700",
+      "text": "call 0x7063ac"
+    },
+    {
+      "address": 6859456,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "address": 6859458,
+      "bytes": "e87dae0700",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 6859463,
+      "bytes": "8b550c",
+      "text": "mov edx, dword ptr [ebp + 0xc]"
+    },
+    {
+      "address": 6859466,
+      "bytes": "e8ddb80700",
+      "text": "call 0x7063ac"
+    },
+    {
+      "address": 6859471,
+      "bytes": "8bf0",
+      "text": "mov esi, eax"
+    },
+    {
+      "address": 6859473,
+      "bytes": "85db",
+      "text": "test ebx, ebx"
+    },
+    {
+      "address": 6859475,
+      "bytes": "7426",
+      "text": "je 0x68aafb"
+    },
+    {
+      "address": 6859477,
+      "bytes": "85f6",
+      "text": "test esi, esi"
+    },
+    {
+      "address": 6859479,
+      "bytes": "7422",
+      "text": "je 0x68aafb"
+    },
+    {
+      "address": 6859481,
+      "bytes": "8bd6",
+      "text": "mov edx, esi"
+    },
+    {
+      "address": 6859483,
+      "bytes": "8b4328",
+      "text": "mov eax, dword ptr [ebx + 0x28]"
+    },
+    {
+      "address": 6859486,
+      "bytes": "e8c9a2d9ff",
+      "text": "call 0x424dac"
+    },
+    {
+      "address": 6859491,
+      "bytes": "40",
+      "text": "inc eax"
+    },
+    {
+      "address": 6859492,
+      "bytes": "7f0d",
+      "text": "jg 0x68aaf3"
+    },
+    {
+      "address": 6859494,
+      "bytes": "8bd3",
+      "text": "mov edx, ebx"
+    },
+    {
+      "address": 6859496,
+      "bytes": "8b4628",
+      "text": "mov eax, dword ptr [esi + 0x28]"
+    },
+    {
+      "address": 6859499,
+      "bytes": "e8bca2d9ff",
+      "text": "call 0x424dac"
+    },
+    {
+      "address": 6859504,
+      "bytes": "40",
+      "text": "inc eax"
+    },
+    {
+      "address": 6859505,
+      "bytes": "7e04",
+      "text": "jle 0x68aaf7"
+    },
+    {
+      "address": 6859507,
+      "bytes": "b001",
+      "text": "mov al, 1"
+    },
+    {
+      "address": 6859509,
+      "bytes": "eb06",
+      "text": "jmp 0x68aafd"
+    },
+    {
+      "address": 6859511,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 6859513,
+      "bytes": "eb02",
+      "text": "jmp 0x68aafd"
+    },
+    {
+      "address": 6859515,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 6859517,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 6859518,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "address": 6859519,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "address": 6859520,
+      "bytes": "c20800",
+      "text": "ret 8"
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2098974000000453,
+      "returncode": 0,
+      "response": {
+        "id": "84ea8348-bc23-43f6-9267-2e24c2b0a1f3",
+        "ok": true,
+        "result": {
+          "address": "0068aa98",
+          "length": 107,
+          "hex": "558bec5356e8a2ae07008b404c8b405c8b40048b405ce8f5b41500e88cae07008b5508e8ecb807008bd8e87dae07008b550ce8ddb807008bf085db742685f674228bd68b4328e8c9a2d9ff407f0d8bd38b4628e8bca2d9ff407e04b001eb0633c0eb0233c05e5b5dc20800",
+          "hexdump": "0068aa98  55 8b ec 53 56 e8 a2 ae  07 00 8b 40 4c 8b 40 5c  |U..SV......@L.@\\|\n0068aaa8  8b 40 04 8b 40 5c e8 f5  b4 15 00 e8 8c ae 07 00  |.@..@\\..........|\n0068aab8  8b 55 08 e8 ec b8 07 00  8b d8 e8 7d ae 07 00 8b  |.U.........}....|\n0068aac8  55 0c e8 dd b8 07 00 8b  f0 85 db 74 26 85 f6 74  |U..........t&..t|\n0068aad8  22 8b d6 8b 43 28 e8 c9  a2 d9 ff 40 7f 0d 8b d3  |\"...C(.....@....|\n0068aae8  8b 46 28 e8 bc a2 d9 ff  40 7e 04 b0 01 eb 06 33  |.F(.....@~.....3|\n0068aaf8  c0 eb 02 33 c0 5e 5b 5d  c2 08 00                 |...3.^[]...|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 6859416,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "6be8389b9680e85cb13c9aa197d9b138369921f6496723dd2dac6db14d2f8e6c",
+    "abi": {
+      "ret_stack_bytes": [
+        8
+      ],
+      "frame_stack_offsets": [
+        8,
+        12
+      ],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.20451719999982743,
+    "returncode": 0,
+    "response": {
+      "id": "02179150-de86-48af-bce9-b71773867398",
+      "ok": true,
+      "result": {
+        "name": "GetTrackNodesConnectedByHandle",
+        "address": "0068aa98",
+        "signature": "bool __stdcall GetTrackNodesConnectedByHandle(int tnhandle1,int tnhandle2);",
+        "c_code": "\r\n/* DWS-native: function GetTrackNodesConnectedByHandle(const tnhandle1, tnhandle2 : Integer) :\r\n   Boolean */\r\n\r\nbool __stdcall GetTrackNodesConnectedByHandle(int tnhandle1,int tnhandle2)\r\n\r\n{\r\n  bool bVar1;\r\n  DMScriptRoot *pDVar2;\r\n  int iVar3;\r\n  int iVar4;\r\n  uint uVar5;\r\n  \r\n  pDVar2 = GetDMScriptRoot();\r\n  FUN_007e5fa8(*(undefined4 *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x5c));\r\n  pDVar2 = GetDMScriptRoot();\r\n  iVar3 = FUN_007063ac(pDVar2,tnhandle1);\r\n  pDVar2 = GetDMScriptRoot();\r\n  iVar4 = FUN_007063ac(pDVar2,tnhandle2);\r\n  if ((iVar3 == 0) || (iVar4 == 0)) {\r\n    bVar1 = false;\r\n  }\r\n  else {\r\n    uVar5 = FUN_00424dac(*(undefined4 *)(iVar3 + 0x28),iVar4);\r\n    if ((0x7fffffff < uVar5) &&\r\n       (iVar3 = FUN_00424dac(*(undefined4 *)(iVar4 + 0x28),iVar3), iVar3 < 0)) {\r\n      return false;\r\n    }\r\n    bVar1 = true;\r\n  }\r\n  return bVar1;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 1.3319005000003017
+}

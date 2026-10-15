@@ -1,0 +1,105 @@
+{
+  "va": 7059956,
+  "name": "sub_006BB9F4",
+  "reference_asm": [
+    {
+      "address": 7059956,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 7059957,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "address": 7059959,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 7059962,
+      "bytes": "85c0",
+      "text": "test eax, eax"
+    },
+    {
+      "address": 7059964,
+      "bytes": "7405",
+      "text": "je 0x6bba03"
+    },
+    {
+      "address": 7059966,
+      "bytes": "8a4031",
+      "text": "mov al, byte ptr [eax + 0x31]"
+    },
+    {
+      "address": 7059969,
+      "bytes": "eb02",
+      "text": "jmp 0x6bba05"
+    },
+    {
+      "address": 7059971,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 7059973,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "address": 7059974,
+      "bytes": "c20400",
+      "text": "ret 4"
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20636569999987842,
+      "returncode": 0,
+      "response": {
+        "id": "20982744-d49f-4cb3-9433-4b0975778ce8",
+        "ok": true,
+        "result": {
+          "address": "006bb9f4",
+          "length": 21,
+          "hex": "558bec8b450885c074058a4031eb0233c05dc20400",
+          "hexdump": "006bb9f4  55 8b ec 8b 45 08 85 c0  74 05 8a 40 31 eb 02 33  |U...E...t..@1..3|\n006bba04  c0 5d c2 04 00                                    |.]...|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 7059956,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "4ae82d9b89085ce1a4fab00b91fb07cbbcdd910246660c0b418640b3955bdfdf",
+    "abi": {
+      "ret_stack_bytes": [
+        4
+      ],
+      "frame_stack_offsets": [
+        8
+      ],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.1926115999999638,
+    "returncode": 0,
+    "response": {
+      "id": "c8454053-9386-47fd-9d67-19611dc5ddf1",
+      "ok": true,
+      "result": {
+        "name": "GetSndSoundMute",
+        "address": "006bb9f4",
+        "signature": "bool __stdcall GetSndSoundMute(int sound);",
+        "c_code": "\r\n/* DWS-native: function GetSndSoundMute(sound: Integer): Boolean */\r\n\r\nbool __stdcall GetSndSoundMute(int sound)\r\n\r\n{\r\n  undefined1 uVar1;\r\n  \r\n  if (sound == 0) {\r\n    uVar1 = 0;\r\n  }\r\n  else {\r\n    uVar1 = *(undefined1 *)(sound + 0x31);\r\n  }\r\n  return (bool)uVar1;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 1.3116877999996177
+}

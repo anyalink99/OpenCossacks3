@@ -1,0 +1,35 @@
+{
+  "model_contexts": [
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "service_tier": null
+    }
+  ],
+  "last_counter_within_usage_measurement": {
+    "timestamp": "2026-10-15T23:44:49.704Z",
+    "usage": {
+      "input_tokens": 1132905,
+      "cached_input_tokens": 1085312,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10861,
+      "reasoning_output_tokens": 2093,
+      "total_tokens": 1143766
+    }
+  },
+  "final_counter": {
+    "timestamp": "2026-10-15T23:45:27.143Z",
+    "usage": {
+      "input_tokens": 1374235,
+      "cached_input_tokens": 1324544,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12157,
+      "reasoning_output_tokens": 2609,
+      "total_tokens": 1386392
+    }
+  },
+  "uncached_input": 49691,
+  "cached_input_share": 0.9638409733415318,
+  "source": "Sanitized local child-session telemetry, no message content",
+  "caveat": "Cumulative calls repeat cached context; reasoning included in output. Final counter includes answer after usage endpoint. Not convertible to weekly quota. Account snapshots also include brief parent Astra orchestration overhead."
+}

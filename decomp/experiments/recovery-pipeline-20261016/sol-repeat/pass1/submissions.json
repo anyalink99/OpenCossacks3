@@ -1,0 +1,126 @@
+[
+  {
+    "name": "sub_004ED24C",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_004ED24C(P:PChar):Boolean;\nimplementation\n\nfunction sub_004ED24C(P:PChar):Boolean;\n\nbegin\nResult := Ord(P[$1F]) in [13..14];\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_0041848C",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_0041848C(A,B,C,D:Integer):Longword; stdcall;\nimplementation\n\nfunction sub_0041848C(A,B,C,D:Integer):Longword; stdcall;\n\nbegin\nResult := $80004001;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_0062183C",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nprocedure sub_0062183C(P:PChar; V:Byte);\nimplementation\n\nprocedure sub_0062183C(P:PChar; V:Byte);\n\nbegin\nP[$18] := Char(V); PInteger(P+$10)^ := 0;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_0048CDB8",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nprocedure sub_0048CDB8;\nimplementation\n\nprocedure sub_0048CDB8;\n\nbegin\n\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_007B257C",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_007B257C(P:PInts; Index:Integer):Integer;\nimplementation\n\nfunction sub_007B257C(P:PInts; Index:Integer):Integer;\n\nbegin\nif (Index >= 0) and ((Index shl 2) <= PInts(P^[71])^[3]-4) then Result := PInts(PInts(P^[71])^[2])^[Index shl 2] else Result := 0;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_004A3858",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_004A3858(A,B:PInts):Boolean;\nimplementation\n\nfunction sub_004A3858(A,B:PInts):Boolean;\n\nbegin\nResult := (B^[0]=A^[0]) and (B^[1]=A^[1]) and (B^[2]=A^[2]);\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_006BB9F4",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_006BB9F4(P:PChar):Boolean; stdcall;\nimplementation\n\nfunction sub_006BB9F4(P:PChar):Boolean; stdcall;\n\nbegin\nif P<>nil then Result := Boolean(P[$31]) else Result := False;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_008A8BA8",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_008A8BA8(P:PInts):Integer;\nimplementation\n\nfunction sub_008A8BA8(P:PInts):Integer;\n\nbegin\nResult := PInts(P^[1])^[2] div 2;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_008A2E98",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_008A2E98(P:PChar; var Count:Integer):Boolean;\nimplementation\n\nfunction sub_008A2E98(P:PChar; var Count:Integer):Boolean;\n\nbegin\nCount := 0; if P=nil then begin Result:=False; Exit end; while (P^<>#0) and (P^<>#9) do begin Inc(Count); Inc(P) end; Result:=P^=#9;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_0050FED0",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nprocedure sub_0050FED0(P:PChar);\nimplementation\n\nprocedure sub_0050FED0(P:PChar);\nvar N,Temp:Integer; Q:PInts;\nbegin\nN:=4; Q:=PInts(P+4); repeat Temp:=Q^[0]; Q^[0]:=Q^[1]; Q^[1]:=Temp; Inc(PChar(Q),12); Dec(N) until N=0;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_004E3598",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nprocedure sub_004E3598(P:PPtrs; Count,First,Last:Integer);\nimplementation\n\nprocedure sub_004E3598(P:PPtrs; Count,First,Last:Integer);\nvar Length,I,N:Integer; Q:PChar; V:Char;\nbegin\nLength:=Last-First; if Length>0 then begin I:=0; while I<Count do begin Q:=P^[I]+First; V:=Q[-1]; N:=Length; while N>0 do begin Q^:=V; Inc(Q); Dec(N) end; Inc(I) end end;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_0082F490",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nprocedure sub_0082F490(P:PInts);\nimplementation\n\nprocedure sub_0082F490(P:PInts);\nvar I,J:Integer;\nbegin\nfor I:=0 to P^[1]-1 do for J:=0 to P^[2]-1 do begin PInts(PInts(P^[12])^[I])^[J]:=0; PInts(PInts(P^[13])^[I])^[J]:=0 end;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_0068AE98",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\nfunction GetRoot:PInts;\nfunction GetPool(P:Integer):Integer;\nprocedure RemoveNode(P,Index:Integer);\nprocedure sub_0068AE98(Index:Integer); stdcall;\nimplementation\nfunction GetRoot:PInts;\nbegin Result:=nil; end;\nfunction GetPool(P:Integer):Integer;\nbegin Result:=0; end;\nprocedure RemoveNode(P,Index:Integer);\nbegin  end;\nprocedure sub_0068AE98(Index:Integer); stdcall;\n\nbegin\nRemoveNode(GetPool(PInts(PInts(PInts(GetRoot^[19])^[23])^[1])^[23]),Index);\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "GetRoot",
+        "va": 7362884
+      },
+      {
+        "name": "GetPool",
+        "va": 8282024
+      },
+      {
+        "name": "RemoveNode",
+        "va": 8276580
+      }
+    ]
+  },
+  {
+    "name": "sub_008A6BF4",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\nfunction GetItem(P:Integer; Index:Integer):Integer;\nfunction sub_008A6BF4(P:PInts):Integer;\nimplementation\nfunction GetItem(P:Integer; Index:Integer):Integer;\nbegin Result:=0; end;\nfunction sub_008A6BF4(P:PInts):Integer;\nvar List,Index:Integer;\nbegin\nResult:=0; List:=P^[4]; Index:=PInts(List)^[2]-1; if Index>=0 then Result:=GetItem(List,Index);\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "GetItem",
+        "va": 4345168
+      }
+    ]
+  },
+  {
+    "name": "sub_0068AA98",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\nfunction GetRoot:PInts;\nfunction GetPool(P:Integer):Integer;\nfunction GetNode(P:PInts; Handle:Integer):PInts;\nfunction Find(P:Integer; Node:PInts):Integer;\nfunction sub_0068AA98(A,B:Integer):Boolean; stdcall;\nimplementation\nfunction GetRoot:PInts;\nbegin Result:=nil; end;\nfunction GetPool(P:Integer):Integer;\nbegin Result:=0; end;\nfunction GetNode(P:PInts; Handle:Integer):PInts;\nbegin Result:=nil; end;\nfunction Find(P:Integer; Node:PInts):Integer;\nbegin Result:=-1; end;\nfunction sub_0068AA98(A,B:Integer):Boolean; stdcall;\nvar X,Y:PInts;\nbegin\nGetPool(PInts(PInts(PInts(GetRoot^[19])^[23])^[1])^[23]); X:=GetNode(GetRoot,A); Y:=GetNode(GetRoot,B); if (X<>nil) and (Y<>nil) then begin if (Find(X^[10],Y)+1>0) or (Find(Y^[10],X)+1>0) then Result:=True else Result:=False end else Result:=False;\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "GetRoot",
+        "va": 7362884
+      },
+      {
+        "name": "GetPool",
+        "va": 8282024
+      },
+      {
+        "name": "GetNode",
+        "va": 7365548
+      },
+      {
+        "name": "Find",
+        "va": 4345260
+      }
+    ]
+  },
+  {
+    "name": "sub_0081FA78",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\nprocedure SetValue(P,V:Integer);\nprocedure Notify(V,P,Zero:Integer);\nprocedure sub_0081FA78(P:PInts; V:Integer; Flag:Boolean);\nimplementation\nprocedure SetValue(P,V:Integer);\nbegin  end;\nprocedure Notify(V,P,Zero:Integer);\nbegin  end;\nprocedure sub_0081FA78(P:PInts; V:Integer; Flag:Boolean);\n\nbegin\nSetValue(P^[2],V); if Flag then Notify(V,Integer(P),0);\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "SetValue",
+        "va": 9035832
+      },
+      {
+        "name": "Notify",
+        "va": 8522644
+      }
+    ]
+  }
+]

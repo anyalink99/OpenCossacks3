@@ -1,0 +1,83 @@
+{
+  "va": 9079720,
+  "name": "sub_008A8BA8",
+  "reference_asm": [
+    {
+      "address": 9079720,
+      "bytes": "8b4004",
+      "text": "mov eax, dword ptr [eax + 4]"
+    },
+    {
+      "address": 9079723,
+      "bytes": "8b4008",
+      "text": "mov eax, dword ptr [eax + 8]"
+    },
+    {
+      "address": 9079726,
+      "bytes": "d1f8",
+      "text": "sar eax, 1"
+    },
+    {
+      "address": 9079728,
+      "bytes": "7903",
+      "text": "jns 0x8a8bb5"
+    },
+    {
+      "address": 9079730,
+      "bytes": "83d000",
+      "text": "adc eax, 0"
+    },
+    {
+      "address": 9079733,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2810610999999881,
+      "returncode": 0,
+      "response": {
+        "id": "90a52108-ca32-49ba-b448-6670c18d5a47",
+        "ok": true,
+        "result": {
+          "address": "008a8ba8",
+          "length": 14,
+          "hex": "8b40048b4008d1f8790383d000c3",
+          "hexdump": "008a8ba8  8b 40 04 8b 40 08 d1 f8  79 03 83 d0 00 c3        |.@..@...y.....|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 9079720,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "385bfc0a374685717afb95e98f760e4e73b28595ae042f3840e8d3d5dd19b9bc",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.31463140000005296,
+    "returncode": 0,
+    "response": {
+      "id": "efaea14b-eb3b-4ff8-bea1-2fc19996f10f",
+      "ok": true,
+      "result": {
+        "name": "FUN_008a8ba8",
+        "address": "008a8ba8",
+        "signature": "int FUN_008a8ba8(int param_1);",
+        "c_code": "\r\nint FUN_008a8ba8(int param_1)\r\n\r\n{\r\n  uint uVar1;\r\n  int iVar2;\r\n  \r\n  uVar1 = *(uint *)(*(int *)(param_1 + 4) + 8);\r\n  iVar2 = (int)uVar1 >> 1;\r\n  if (iVar2 < 0) {\r\n    iVar2 = iVar2 + (uint)((uVar1 & 1) != 0);\r\n  }\r\n  return iVar2;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 1.8240031999998791
+}

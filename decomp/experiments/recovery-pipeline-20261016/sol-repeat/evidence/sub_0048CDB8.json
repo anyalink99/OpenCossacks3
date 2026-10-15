@@ -1,0 +1,54 @@
+{
+  "va": 4771256,
+  "name": "sub_0048CDB8",
+  "reference_asm": [
+    {
+      "address": 4771256,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.20072700000037003,
+      "returncode": 0,
+      "response": {
+        "id": "f1535862-966b-4238-839c-89cbcd963980",
+        "ok": true,
+        "result": {
+          "address": "0048cdb8",
+          "length": 1,
+          "hex": "c3",
+          "hexdump": "0048cdb8  c3                                                |.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 4771256,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.43565629999966404,
+    "returncode": 1,
+    "response": {
+      "id": "9939b68e-1d15-4210-bc07-3e0a911ad50c",
+      "ok": false,
+      "error": "ValueError",
+      "message": "Function '0x0048CDB8' not found."
+    }
+  },
+  "collection_seconds": 1.8598188999999365
+}

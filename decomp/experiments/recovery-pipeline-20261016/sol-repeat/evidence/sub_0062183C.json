@@ -1,0 +1,73 @@
+{
+  "va": 6428732,
+  "name": "sub_0062183C",
+  "reference_asm": [
+    {
+      "address": 6428732,
+      "bytes": "885018",
+      "text": "mov byte ptr [eax + 0x18], dl"
+    },
+    {
+      "address": 6428735,
+      "bytes": "33d2",
+      "text": "xor edx, edx"
+    },
+    {
+      "address": 6428737,
+      "bytes": "895010",
+      "text": "mov dword ptr [eax + 0x10], edx"
+    },
+    {
+      "address": 6428740,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2089697999999771,
+      "returncode": 0,
+      "response": {
+        "id": "61571f29-6198-49d3-acbc-197cf5dae673",
+        "ok": true,
+        "result": {
+          "address": "0062183c",
+          "length": 9,
+          "hex": "88501833d2895010c3",
+          "hexdump": "0062183c  88 50 18 33 d2 89 50 10  c3                       |.P.3..P..|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 6428732,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "93ab45c9664ef81c3c18092b49b0e92dfaa97390d6ec3771eb60e4d78a7b0153",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.20344130000012228,
+    "returncode": 0,
+    "response": {
+      "id": "9dee9b99-f9e1-4dbd-8059-a24e7daaa46f",
+      "ok": true,
+      "result": {
+        "name": "FUN_0062183c",
+        "address": "0062183c",
+        "signature": "void FUN_0062183c(int param_1,undefined1 param_2);",
+        "c_code": "\r\nvoid FUN_0062183c(int param_1,undefined1 param_2)\r\n\r\n{\r\n  *(undefined1 *)(param_1 + 0x18) = param_2;\r\n  *(undefined4 *)(param_1 + 0x10) = 0;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 1.6735057999999299
+}

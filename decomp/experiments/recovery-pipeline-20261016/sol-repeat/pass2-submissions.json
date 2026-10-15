@@ -1,0 +1,59 @@
+[
+  {
+    "name": "sub_0062183C",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TObj=packed record Pad:array[0..15] of Byte; N:Integer; Pad2:array[0..3] of Byte; V:Byte; end; PObj=^TObj; TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nprocedure sub_0062183C(P:PChar; V:Byte);\nimplementation\n\nprocedure sub_0062183C(P:PChar; V:Byte);\n\nbegin\nPObj(P)^.V := V; PObj(P)^.N := 0;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_004A3858",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_004A3858(A,B:PInts):Boolean;\nimplementation\n\nfunction sub_004A3858(A,B:PInts):Boolean;\n\nbegin\nif (B^[0]=A^[0]) and (B^[1]=A^[1]) and (B^[2]=A^[2]) then Result:=True else Result:=False;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_008A2E98",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nfunction sub_008A2E98(P:PChar; var Count:Integer):Boolean;\nimplementation\n\nfunction sub_008A2E98(P:PChar; var Count:Integer):Boolean;\n\nbegin\nCount:=0; if P<>nil then begin while P^<>#0 do begin if P^=#9 then Break; Inc(Count); Inc(P) end; Result:=P^=#9 end else Result:=False;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_0050FED0",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nprocedure sub_0050FED0(P:PChar);\nimplementation\n\nprocedure sub_0050FED0(P:PChar);\nvar N,Temp:Integer; Q:PInts;\nbegin\nQ:=PInts(P+4); for N:=3 downto 0 do begin Temp:=Q^[0]; Q^[0]:=Q^[1]; Q^[1]:=Temp; Inc(PChar(Q),12) end;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_004E3598",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\n\nprocedure sub_004E3598(P:PPtrs; Count,First,Last:Integer);\nimplementation\n\nprocedure sub_004E3598(P:PPtrs; Count,First,Last:Integer);\nvar Length,I,N:Integer; Q:PChar; V:Char;\nbegin\nLength:=Last-First; if Length>0 then begin I:=0; while I<Count do begin Q:=P^[0]+First; V:=Q[-1]; N:=Length; while N>0 do begin Q^:=V; Inc(Q); Dec(N) end; Inc(I); Inc(PChar(P),4) end end;\nend;\nend.\n",
+    "dependencies": []
+  },
+  {
+    "name": "sub_008A6BF4",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\nfunction GetItem(P:Integer; Index:Integer):Integer;\nfunction sub_008A6BF4(P:PInts):Integer;\nimplementation\nfunction GetItem(P:Integer; Index:Integer):Integer;\nbegin Result:=0; end;\nfunction sub_008A6BF4(P:PInts):Integer;\nvar Obj:PInts; List,Index:Integer;\nbegin\nObj:=P; Result:=0; List:=Obj^[4]; Index:=PInts(List)^[2]-1; if Index>=0 then Result:=GetItem(List,Index);\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "GetItem",
+        "va": 4345168
+      }
+    ]
+  },
+  {
+    "name": "sub_0068AA98",
+    "source": "unit PilotUnit;\ninterface\n{$R-}{$Q-}{$B-}\ntype TInts=array[0..65535] of Integer; PInts=^TInts; TPtrs=array[0..65535] of PChar; PPtrs=^TPtrs;\nfunction GetRoot:PInts;\nfunction GetPool(P:Integer):Integer;\nfunction GetNode(P:PInts; Handle:Integer):PInts;\nfunction Find(P:Integer; Node:PInts):Integer;\nfunction sub_0068AA98(A,B:Integer):Boolean; stdcall;\nimplementation\nfunction GetRoot:PInts;\nbegin Result:=nil; end;\nfunction GetPool(P:Integer):Integer;\nbegin Result:=0; end;\nfunction GetNode(P:PInts; Handle:Integer):PInts;\nbegin Result:=nil; end;\nfunction Find(P:Integer; Node:PInts):Integer;\nbegin Result:=-1; end;\nfunction sub_0068AA98(A,B:Integer):Boolean; stdcall;\nvar X,Y:PInts;\nbegin\nGetPool(PInts(PInts(PInts(GetRoot^[19])^[23])^[1])^[23]); X:=GetNode(GetRoot,A); Y:=GetNode(GetRoot,B); if (X<>nil) and (Y<>nil) then begin if (Find(X^[10],Y)>-1) or (Find(Y^[10],X)>-1) then Result:=True else Result:=False end else Result:=False;\nend;\nend.\n",
+    "dependencies": [
+      {
+        "name": "GetRoot",
+        "va": 7362884
+      },
+      {
+        "name": "GetPool",
+        "va": 8282024
+      },
+      {
+        "name": "GetNode",
+        "va": 7365548
+      },
+      {
+        "name": "Find",
+        "va": 4345260
+      }
+    ]
+  }
+]

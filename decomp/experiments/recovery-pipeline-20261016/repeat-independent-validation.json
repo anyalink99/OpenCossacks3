@@ -1,0 +1,102 @@
+{
+  "accepted": 11,
+  "bytes": 383,
+  "all_native_chunk_pins_unchanged": true,
+  "source_matches_submissions": true,
+  "rows": {
+    "sub_004ED24C": {
+      "status": "literal_exact",
+      "bytes": 11,
+      "round": "pass1",
+      "unit": "PilotUnit01"
+    },
+    "sub_0041848C": {
+      "status": "literal_exact",
+      "bytes": 12,
+      "round": "pass1",
+      "unit": "PilotUnit02"
+    },
+    "sub_0048CDB8": {
+      "status": "literal_exact",
+      "bytes": 1,
+      "round": "pass1",
+      "unit": "PilotUnit04"
+    },
+    "sub_007B257C": {
+      "status": "address_resolved_exact",
+      "bytes": 47,
+      "round": "pass1",
+      "unit": "PilotUnit05"
+    },
+    "sub_006BB9F4": {
+      "status": "address_resolved_exact",
+      "bytes": 21,
+      "round": "pass1",
+      "unit": "PilotUnit07"
+    },
+    "sub_008A8BA8": {
+      "status": "address_resolved_exact",
+      "bytes": 14,
+      "round": "pass1",
+      "unit": "PilotUnit08"
+    },
+    "sub_008A2E98": {
+      "status": "address_resolved_exact",
+      "bytes": 34,
+      "round": "pass2",
+      "unit": "PilotUnit03"
+    },
+    "sub_0082F490": {
+      "status": "address_resolved_exact",
+      "bytes": 61,
+      "round": "pass1",
+      "unit": "PilotUnit12"
+    },
+    "sub_0068AE98": {
+      "status": "address_resolved_exact",
+      "bytes": 37,
+      "round": "pass1",
+      "unit": "PilotUnit13"
+    },
+    "sub_0068AA98": {
+      "status": "address_resolved_exact",
+      "bytes": 107,
+      "round": "pass2",
+      "unit": "PilotUnit07"
+    },
+    "sub_0081FA78": {
+      "status": "address_resolved_exact",
+      "bytes": 38,
+      "round": "pass1",
+      "unit": "PilotUnit16"
+    }
+  },
+  "artifact_sha256": {
+    "sol-repeat\\pass1\\PilotUnit01.pas": "8cd28edea312788902cecdcdf5e731627197520545170798e6d73aab21900e53",
+    "sol-repeat\\pass1\\build\\Pilot.dll": "0a9634a8e43dd32bf48b1d0406adfd0acf293d8cbe386e81591755689fe27a42",
+    "sol-repeat\\pass1\\build\\Pilot.map": "9c24c4e7212c384e1ed96a86ac68765817c91d4f8bed709bc53755f83ba48851",
+    "sol-repeat\\pass1\\PilotUnit02.pas": "9a30811117ad457d5b004bcc73408bb524ed8ba3c58fe06a7c560f7ea46198c3",
+    "sol-repeat\\pass1\\PilotUnit04.pas": "921a241469e188dc4de0407bfe7a1d080ca91d10d67f2127777eda5de9ec82b8",
+    "sol-repeat\\pass1\\PilotUnit05.pas": "cbd4fe74aa93f25d4be891b030aadcb65167f357eb17952de6492ccbe35aa958",
+    "sol-repeat\\pass1\\PilotUnit07.pas": "4b29cae8451121974eefed31c6f5cd2a8d2e7eb1468b6acd9822e08d70e58423",
+    "sol-repeat\\pass1\\PilotUnit08.pas": "767502f44eba8ae66c375f7ab2ee7ce0fe42bb09c9a6bc559e3002edfe6c753c",
+    "sol-repeat\\pass2\\PilotUnit03.pas": "395261a6f22f8ebb9c27582a5545d8e7fd5d1a26e16e22222a8884613655ede2",
+    "sol-repeat\\pass2\\build\\Pilot.dll": "ab6482f01a571437d991043f489bc863d8224091201567852e3933ff5174370c",
+    "sol-repeat\\pass2\\build\\Pilot.map": "8dfd7e77b1aa40f4e67cfe93497d78069df15f1eabf7714dbbe2ada35356908c",
+    "sol-repeat\\pass1\\PilotUnit12.pas": "5b51fe52523177b1106fbe7909e84d57463225ebc44f694754c622dab19e9859",
+    "sol-repeat\\pass1\\PilotUnit13.pas": "25de8bee025201e7765a2cbb1b346126253c3c734c2f0e5782b43af7361bf964",
+    "sol-repeat\\pass2\\PilotUnit07.pas": "d7c570b9a1e3dc702e3d2cceab1d1c2fe19ff241a029bf70208a305e422aa0cf",
+    "sol-repeat\\pass1\\PilotUnit16.pas": "3ca54cfae059f4142ef6717c9a7157aa55985f79a76fe7543b9aa100da939bed"
+  },
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "409664a3584a69fe9a1d7b8fc37159006682c52f1fc378ed364631a395312212",
+    "recovery_gate_sha256": "3da7679b4f68d040a9b3a192d39b5b70e69924d72968bd9814dbe9554980bc73",
+    "abi_helper_sha256": "b693a25f8ff25ff59f3ad6a8e9c35056fbd93b5862257f6b9f15c3344f6a7450",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "scope": "Independent archived body proof replay, not behavior testing or fresh compilation"
+}

@@ -1,0 +1,21 @@
+{
+  "va": 4229180,
+  "name": "sub_0040883C",
+  "reference_asm": [
+    {
+      "address": 4229180,
+      "bytes": "ff25d0799000",
+      "text": "jmp dword ptr [0x9079d0]"
+    }
+  ],
+  "bytes": [],
+  "preflight": {
+    "va": 4229180,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "blocked",
+    "reason": "graph_indirect_control_flow",
+    "detail": "graph_indirect_control_flow"
+  },
+  "collection_seconds": 1.192084100000102
+}

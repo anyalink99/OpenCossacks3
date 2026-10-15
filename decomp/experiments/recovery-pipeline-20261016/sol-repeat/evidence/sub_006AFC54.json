@@ -1,0 +1,101 @@
+{
+  "va": 7011412,
+  "name": "sub_006AFC54",
+  "reference_asm": [
+    {
+      "address": 7011412,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 7011413,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "address": 7011415,
+      "bytes": "e8e85c0500",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 7011420,
+      "bytes": "83784c00",
+      "text": "cmp dword ptr [eax + 0x4c], 0"
+    },
+    {
+      "address": 7011424,
+      "bytes": "7423",
+      "text": "je 0x6afc85"
+    },
+    {
+      "address": 7011426,
+      "bytes": "6a00",
+      "text": "push 0"
+    },
+    {
+      "address": 7011428,
+      "bytes": "a1dcbb8f00",
+      "text": "mov eax, dword ptr [0x8fbbdc]"
+    },
+    {
+      "address": 7011433,
+      "bytes": "8b4d08",
+      "text": "mov ecx, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 7011436,
+      "bytes": "ba05000000",
+      "text": "mov edx, 5"
+    },
+    {
+      "address": 7011441,
+      "bytes": "e8e2561e00",
+      "text": "call 0x895358"
+    },
+    {
+      "address": 7011446,
+      "bytes": "50",
+      "text": "push eax"
+    },
+    {
+      "address": 7011447,
+      "bytes": "e8c85c0500",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 7011452,
+      "bytes": "8b404c",
+      "text": "mov eax, dword ptr [eax + 0x4c]"
+    },
+    {
+      "address": 7011455,
+      "bytes": "5a",
+      "text": "pop edx"
+    },
+    {
+      "address": 7011456,
+      "bytes": "e8e37c0600",
+      "text": "call 0x717968"
+    },
+    {
+      "address": 7011461,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "address": 7011462,
+      "bytes": "c20400",
+      "text": "ret 4"
+    }
+  ],
+  "bytes": [],
+  "preflight": {
+    "va": 7011412,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "blocked",
+    "reason": "graph_image_data_requires_relocation_backend",
+    "detail": "graph_image_data_requires_relocation_backend"
+  },
+  "collection_seconds": 1.5056697999998505
+}

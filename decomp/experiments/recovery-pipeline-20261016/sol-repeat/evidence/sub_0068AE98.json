@@ -1,0 +1,115 @@
+{
+  "va": 6860440,
+  "name": "sub_0068AE98",
+  "reference_asm": [
+    {
+      "address": 6860440,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 6860441,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "address": 6860443,
+      "bytes": "e8a4aa0700",
+      "text": "call 0x705944"
+    },
+    {
+      "address": 6860448,
+      "bytes": "8b404c",
+      "text": "mov eax, dword ptr [eax + 0x4c]"
+    },
+    {
+      "address": 6860451,
+      "bytes": "8b405c",
+      "text": "mov eax, dword ptr [eax + 0x5c]"
+    },
+    {
+      "address": 6860454,
+      "bytes": "8b4004",
+      "text": "mov eax, dword ptr [eax + 4]"
+    },
+    {
+      "address": 6860457,
+      "bytes": "8b405c",
+      "text": "mov eax, dword ptr [eax + 0x5c]"
+    },
+    {
+      "address": 6860460,
+      "bytes": "e8f7b01500",
+      "text": "call 0x7e5fa8"
+    },
+    {
+      "address": 6860465,
+      "bytes": "8b5508",
+      "text": "mov edx, dword ptr [ebp + 8]"
+    },
+    {
+      "address": 6860468,
+      "bytes": "e8ab9b1500",
+      "text": "call 0x7e4a64"
+    },
+    {
+      "address": 6860473,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "address": 6860474,
+      "bytes": "c20400",
+      "text": "ret 4"
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.21381810000002588,
+      "returncode": 0,
+      "response": {
+        "id": "53f8cbf7-d9f6-42f2-a169-7f9f35c0fc7a",
+        "ok": true,
+        "result": {
+          "address": "0068ae98",
+          "length": 37,
+          "hex": "558bece8a4aa07008b404c8b405c8b40048b405ce8f7b015008b5508e8ab9b15005dc20400",
+          "hexdump": "0068ae98  55 8b ec e8 a4 aa 07 00  8b 40 4c 8b 40 5c 8b 40  |U........@L.@\\.@|\n0068aea8  04 8b 40 5c e8 f7 b0 15  00 8b 55 08 e8 ab 9b 15  |..@\\......U.....|\n0068aeb8  00 5d c2 04 00                                    |.]...|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 6860440,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "73a629027212bc6a55c8d3da455479391427de539754cee060ec34c4f1ad4940",
+    "abi": {
+      "ret_stack_bytes": [
+        4
+      ],
+      "frame_stack_offsets": [
+        8
+      ],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.2128522999996676,
+    "returncode": 0,
+    "response": {
+      "id": "be5a2565-fadd-4a48-b4b5-f998c8975889",
+      "ok": true,
+      "result": {
+        "name": "DeleteTrackNodeByIndex",
+        "address": "0068ae98",
+        "signature": "void __stdcall DeleteTrackNodeByIndex(int index);",
+        "c_code": "\r\n/* DWS-native: procedure DeleteTrackNodeByIndex(const index : Integer) */\r\n\r\nvoid __stdcall DeleteTrackNodeByIndex(int index)\r\n\r\n{\r\n  DMScriptRoot *pDVar1;\r\n  undefined4 uVar2;\r\n  \r\n  pDVar1 = GetDMScriptRoot();\r\n  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x5c));\r\n  FUN_007e4a64(uVar2,index);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 1.6229988999998568
+}

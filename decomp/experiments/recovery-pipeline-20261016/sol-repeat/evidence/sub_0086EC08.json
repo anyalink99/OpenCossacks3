@@ -1,0 +1,181 @@
+{
+  "va": 8842248,
+  "name": "sub_0086EC08",
+  "reference_asm": [
+    {
+      "address": 8842248,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 8842249,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 8842250,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "address": 8842251,
+      "bytes": "8bf0",
+      "text": "mov esi, eax"
+    },
+    {
+      "address": 8842253,
+      "bytes": "8b4608",
+      "text": "mov eax, dword ptr [esi + 8]"
+    },
+    {
+      "address": 8842256,
+      "bytes": "e83f77bbff",
+      "text": "call 0x426354"
+    },
+    {
+      "address": 8842261,
+      "bytes": "8b4608",
+      "text": "mov eax, dword ptr [esi + 8]"
+    },
+    {
+      "address": 8842264,
+      "bytes": "8b10",
+      "text": "mov edx, dword ptr [eax]"
+    },
+    {
+      "address": 8842266,
+      "bytes": "ff5244",
+      "text": "call dword ptr [edx + 0x44]"
+    },
+    {
+      "address": 8842269,
+      "bytes": "8bc6",
+      "text": "mov eax, esi"
+    },
+    {
+      "address": 8842271,
+      "bytes": "e8acfeffff",
+      "text": "call 0x86ead0"
+    },
+    {
+      "address": 8842276,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "address": 8842278,
+      "bytes": "4b",
+      "text": "dec ebx"
+    },
+    {
+      "address": 8842279,
+      "bytes": "83fb00",
+      "text": "cmp ebx, 0"
+    },
+    {
+      "address": 8842282,
+      "bytes": "7c1c",
+      "text": "jl 0x86ec48"
+    },
+    {
+      "address": 8842284,
+      "bytes": "8bd3",
+      "text": "mov edx, ebx"
+    },
+    {
+      "address": 8842286,
+      "bytes": "8bc6",
+      "text": "mov eax, esi"
+    },
+    {
+      "address": 8842288,
+      "bytes": "e8cbfbffff",
+      "text": "call 0x86e800"
+    },
+    {
+      "address": 8842293,
+      "bytes": "8b5038",
+      "text": "mov edx, dword ptr [eax + 0x38]"
+    },
+    {
+      "address": 8842296,
+      "bytes": "8bcb",
+      "text": "mov ecx, ebx"
+    },
+    {
+      "address": 8842298,
+      "bytes": "8b4608",
+      "text": "mov eax, dword ptr [esi + 8]"
+    },
+    {
+      "address": 8842301,
+      "bytes": "8b38",
+      "text": "mov edi, dword ptr [eax]"
+    },
+    {
+      "address": 8842303,
+      "bytes": "ff573c",
+      "text": "call dword ptr [edi + 0x3c]"
+    },
+    {
+      "address": 8842306,
+      "bytes": "4b",
+      "text": "dec ebx"
+    },
+    {
+      "address": 8842307,
+      "bytes": "83fbff",
+      "text": "cmp ebx, -1"
+    },
+    {
+      "address": 8842310,
+      "bytes": "75e4",
+      "text": "jne 0x86ec2c"
+    },
+    {
+      "address": 8842312,
+      "bytes": "8b4608",
+      "text": "mov eax, dword ptr [esi + 8]"
+    },
+    {
+      "address": 8842315,
+      "bytes": "e8c077bbff",
+      "text": "call 0x426410"
+    },
+    {
+      "address": 8842320,
+      "bytes": "c6460c00",
+      "text": "mov byte ptr [esi + 0xc], 0"
+    },
+    {
+      "address": 8842324,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "address": 8842325,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 8842326,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "address": 8842327,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [],
+  "preflight": {
+    "va": 8842248,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "blocked",
+    "reason": "graph_indirect_control_flow",
+    "detail": "graph_indirect_control_flow"
+  },
+  "collection_seconds": 1.2622275000003356
+}

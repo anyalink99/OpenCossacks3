@@ -1,0 +1,138 @@
+{
+  "va": 9071604,
+  "name": "sub_008A6BF4",
+  "reference_asm": [
+    {
+      "address": 9071604,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 9071605,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 9071606,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "address": 9071607,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "address": 9071609,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "address": 9071611,
+      "bytes": "8b7b10",
+      "text": "mov edi, dword ptr [ebx + 0x10]"
+    },
+    {
+      "address": 9071614,
+      "bytes": "8b7708",
+      "text": "mov esi, dword ptr [edi + 8]"
+    },
+    {
+      "address": 9071617,
+      "bytes": "4e",
+      "text": "dec esi"
+    },
+    {
+      "address": 9071618,
+      "bytes": "85f6",
+      "text": "test esi, esi"
+    },
+    {
+      "address": 9071620,
+      "bytes": "7c09",
+      "text": "jl 0x8a6c0f"
+    },
+    {
+      "address": 9071622,
+      "bytes": "8bd6",
+      "text": "mov edx, esi"
+    },
+    {
+      "address": 9071624,
+      "bytes": "8bc7",
+      "text": "mov eax, edi"
+    },
+    {
+      "address": 9071626,
+      "bytes": "e841e1b7ff",
+      "text": "call 0x424d50"
+    },
+    {
+      "address": 9071631,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "address": 9071632,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 9071633,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "address": 9071634,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.2209975000000668,
+      "returncode": 0,
+      "response": {
+        "id": "bf3929e3-327e-479a-a8ae-4b73edbe9bcd",
+        "ok": true,
+        "result": {
+          "address": "008a6bf4",
+          "length": 31,
+          "hex": "5356578bd833c08b7b108b77084e85f67c098bd68bc7e841e1b7ff5f5e5bc3",
+          "hexdump": "008a6bf4  53 56 57 8b d8 33 c0 8b  7b 10 8b 77 08 4e 85 f6  |SVW..3..{..w.N..|\n008a6c04  7c 09 8b d6 8b c7 e8 41  e1 b7 ff 5f 5e 5b c3     ||......A..._^[.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 9071604,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "fb4727fd58c453b6ccffbf1d493bc939108cbd0d4cac35860a53a286ce8d125c",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.21870149999995192,
+    "returncode": 0,
+    "response": {
+      "id": "6111d0c0-f48e-43d6-b954-85f7c8d1b6fa",
+      "ok": true,
+      "result": {
+        "name": "FUN_008a6bf4",
+        "address": "008a6bf4",
+        "signature": "undefined * FUN_008a6bf4(int param_1);",
+        "c_code": "\r\nundefined * FUN_008a6bf4(int param_1)\r\n\r\n{\r\n  undefined *puVar1;\r\n  int index;\r\n  \r\n  puVar1 = (undefined *)0x0;\r\n  index = *(int *)(*(undefined **)(param_1 + 0x10) + 8) + -1;\r\n  if (-1 < index) {\r\n    puVar1 = _TList_GetItem(*(undefined **)(param_1 + 0x10),index);\r\n  }\r\n  return puVar1;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "collection_seconds": 1.6911133000003247
+}

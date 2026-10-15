@@ -1,0 +1,56 @@
+{
+  "va": 5433144,
+  "name": "sub_0052E738",
+  "reference_asm": [
+    {
+      "address": 5433144,
+      "bytes": "33d2",
+      "text": "xor edx, edx"
+    },
+    {
+      "address": 5433146,
+      "bytes": "89500c",
+      "text": "mov dword ptr [eax + 0xc], edx"
+    },
+    {
+      "address": 5433149,
+      "bytes": "33d2",
+      "text": "xor edx, edx"
+    },
+    {
+      "address": 5433151,
+      "bytes": "895008",
+      "text": "mov dword ptr [eax + 8], edx"
+    },
+    {
+      "address": 5433154,
+      "bytes": "8b4004",
+      "text": "mov eax, dword ptr [eax + 4]"
+    },
+    {
+      "address": 5433157,
+      "bytes": "8b10",
+      "text": "mov edx, dword ptr [eax]"
+    },
+    {
+      "address": 5433159,
+      "bytes": "ff524c",
+      "text": "call dword ptr [edx + 0x4c]"
+    },
+    {
+      "address": 5433162,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [],
+  "preflight": {
+    "va": 5433144,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "blocked",
+    "reason": "graph_indirect_control_flow",
+    "detail": "graph_indirect_control_flow"
+  },
+  "collection_seconds": 1.0545885999999882
+}

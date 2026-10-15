@@ -1,0 +1,365 @@
+{
+  "va": 8582288,
+  "name": "sub_0082F490",
+  "reference_asm": [
+    {
+      "address": 8582288,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "address": 8582289,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "address": 8582290,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "address": 8582291,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "address": 8582292,
+      "bytes": "8b7004",
+      "text": "mov esi, dword ptr [eax + 4]"
+    },
+    {
+      "address": 8582295,
+      "bytes": "4e",
+      "text": "dec esi"
+    },
+    {
+      "address": 8582296,
+      "bytes": "85f6",
+      "text": "test esi, esi"
+    },
+    {
+      "address": 8582298,
+      "bytes": "7c2c",
+      "text": "jl 0x82f4c8"
+    },
+    {
+      "address": 8582300,
+      "bytes": "46",
+      "text": "inc esi"
+    },
+    {
+      "address": 8582301,
+      "bytes": "33db",
+      "text": "xor ebx, ebx"
+    },
+    {
+      "address": 8582303,
+      "bytes": "8b4808",
+      "text": "mov ecx, dword ptr [eax + 8]"
+    },
+    {
+      "address": 8582306,
+      "bytes": "49",
+      "text": "dec ecx"
+    },
+    {
+      "address": 8582307,
+      "bytes": "85c9",
+      "text": "test ecx, ecx"
+    },
+    {
+      "address": 8582309,
+      "bytes": "7c1d",
+      "text": "jl 0x82f4c4"
+    },
+    {
+      "address": 8582311,
+      "bytes": "41",
+      "text": "inc ecx"
+    },
+    {
+      "address": 8582312,
+      "bytes": "33d2",
+      "text": "xor edx, edx"
+    },
+    {
+      "address": 8582314,
+      "bytes": "8b7830",
+      "text": "mov edi, dword ptr [eax + 0x30]"
+    },
+    {
+      "address": 8582317,
+      "bytes": "8b3c9f",
+      "text": "mov edi, dword ptr [edi + ebx*4]"
+    },
+    {
+      "address": 8582320,
+      "bytes": "33ed",
+      "text": "xor ebp, ebp"
+    },
+    {
+      "address": 8582322,
+      "bytes": "892c97",
+      "text": "mov dword ptr [edi + edx*4], ebp"
+    },
+    {
+      "address": 8582325,
+      "bytes": "8b7834",
+      "text": "mov edi, dword ptr [eax + 0x34]"
+    },
+    {
+      "address": 8582328,
+      "bytes": "8b3c9f",
+      "text": "mov edi, dword ptr [edi + ebx*4]"
+    },
+    {
+      "address": 8582331,
+      "bytes": "33ed",
+      "text": "xor ebp, ebp"
+    },
+    {
+      "address": 8582333,
+      "bytes": "892c97",
+      "text": "mov dword ptr [edi + edx*4], ebp"
+    },
+    {
+      "address": 8582336,
+      "bytes": "42",
+      "text": "inc edx"
+    },
+    {
+      "address": 8582337,
+      "bytes": "49",
+      "text": "dec ecx"
+    },
+    {
+      "address": 8582338,
+      "bytes": "75e6",
+      "text": "jne 0x82f4aa"
+    },
+    {
+      "address": 8582340,
+      "bytes": "43",
+      "text": "inc ebx"
+    },
+    {
+      "address": 8582341,
+      "bytes": "4e",
+      "text": "dec esi"
+    },
+    {
+      "address": 8582342,
+      "bytes": "75d7",
+      "text": "jne 0x82f49f"
+    },
+    {
+      "address": 8582344,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "address": 8582345,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "address": 8582346,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "address": 8582347,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "address": 8582348,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "bytes": [
+    {
+      "seconds": 0.1932507000001351,
+      "returncode": 0,
+      "response": {
+        "id": "ba853960-da01-4c7d-b6ef-b302ab9d134b",
+        "ok": true,
+        "result": {
+          "address": "0082f490",
+          "length": 61,
+          "hex": "535657558b70044e85f67c2c4633db8b48084985c97c1d4133d28b78308b3c9f33ed892c978b78348b3c9f33ed892c97424975e6434e75d75d5f5e5bc3",
+          "hexdump": "0082f490  53 56 57 55 8b 70 04 4e  85 f6 7c 2c 46 33 db 8b  |SVWU.p.N..|,F3..|\n0082f4a0  48 08 49 85 c9 7c 1d 41  33 d2 8b 78 30 8b 3c 9f  |H.I..|.A3..x0.<.|\n0082f4b0  33 ed 89 2c 97 8b 78 34  8b 3c 9f 33 ed 89 2c 97  |3..,..x4.<.3..,.|\n0082f4c0  42 49 75 e6 43 4e 75 d7  5d 5f 5e 5b c3           |BIu.CNu.]_^[.|"
+        }
+      },
+      "match_reference": true
+    }
+  ],
+  "preflight": {
+    "va": 8582288,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "79b8c2bb6fc0c25024085203e83928cbc3e40945b725498fc936b8cc960a9daa",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    }
+  },
+  "decompile": {
+    "seconds": 0.205738200000269,
+    "returncode": 0,
+    "response": {
+      "id": "433f3e34-be81-475e-9cd3-82b17153d252",
+      "ok": true,
+      "result": {
+        "name": "FUN_0082f490",
+        "address": "0082f490",
+        "signature": "void FUN_0082f490(int param_1);",
+        "c_code": "\r\nvoid FUN_0082f490(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  int iVar4;\r\n  \r\n  iVar4 = *(int *)(param_1 + 4);\r\n  if (-1 < iVar4 + -1) {\r\n    iVar3 = 0;\r\n    do {\r\n      iVar1 = *(int *)(param_1 + 8);\r\n      if (-1 < iVar1 + -1) {\r\n        iVar2 = 0;\r\n        do {\r\n          *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x30) + iVar3 * 4) + iVar2 * 4) = 0;\r\n          *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x34) + iVar3 * 4) + iVar2 * 4) = 0;\r\n          iVar2 = iVar2 + 1;\r\n          iVar1 = iVar1 + -1;\r\n        } while (iVar1 != 0);\r\n      }\r\n      iVar3 = iVar3 + 1;\r\n      iVar4 = iVar4 + -1;\r\n    } while (iVar4 != 0);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.20516240000006292,
+    "returncode": 0,
+    "response": {
+      "id": "352ae615-d7fa-4bc2-98f3-8ab83da9b0e6",
+      "ok": true,
+      "result": {
+        "name": "FUN_0082f490",
+        "address": "0082f490",
+        "blocks": [
+          {
+            "start": "0082f490",
+            "end": "0082f49b",
+            "size": 12,
+            "instructions": 8,
+            "successors": [
+              {
+                "address": "0082f4c8",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0082f49c",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0082f4d0",
+              "008302b0"
+            ]
+          },
+          {
+            "start": "0082f49c",
+            "end": "0082f49e",
+            "size": 3,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "0082f49f",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0082f490"
+            ]
+          },
+          {
+            "start": "0082f49f",
+            "end": "0082f4a6",
+            "size": 8,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "0082f4c4",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0082f4a7",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0082f4c4",
+              "0082f49c"
+            ]
+          },
+          {
+            "start": "0082f4a7",
+            "end": "0082f4a9",
+            "size": 3,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "0082f4aa",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0082f49f"
+            ]
+          },
+          {
+            "start": "0082f4aa",
+            "end": "0082f4c3",
+            "size": 26,
+            "instructions": 11,
+            "successors": [
+              {
+                "address": "0082f4aa",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0082f4c4",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0082f4aa",
+              "0082f4a7"
+            ]
+          },
+          {
+            "start": "0082f4c4",
+            "end": "0082f4c7",
+            "size": 4,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0082f49f",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0082f4c8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0082f49f",
+              "0082f4aa"
+            ]
+          },
+          {
+            "start": "0082f4c8",
+            "end": "0082f4cc",
+            "size": 5,
+            "instructions": 5,
+            "successors": [],
+            "predecessors": [
+              "0082f490",
+              "0082f4c4"
+            ]
+          }
+        ],
+        "num_blocks": 7,
+        "edges": 10
+      }
+    }
+  },
+  "collection_seconds": 1.7637630999997782
+}
