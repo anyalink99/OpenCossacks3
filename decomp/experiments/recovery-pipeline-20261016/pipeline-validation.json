@@ -1,0 +1,517 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "409664a3584a69fe9a1d7b8fc37159006682c52f1fc378ed364631a395312212",
+    "recovery_gate_sha256": "3da7679b4f68d040a9b3a192d39b5b70e69924d72968bd9814dbe9554980bc73",
+    "abi_helper_sha256": "b693a25f8ff25ff59f3ad6a8e9c35056fbd93b5862257f6b9f15c3344f6a7450",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "scratch": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\recovery-pipeline-20261016\\template-validation-1792107410755055600",
+  "first": {
+    "schema": 1,
+    "status": "verified_candidates",
+    "seconds": 3.859,
+    "recognized_pool": 7,
+    "candidates": 7,
+    "accepted_bodies": 1,
+    "cached_failures": 0,
+    "accepted_native_bytes": 15,
+    "accepted_patterns": {
+      "frame_bit_test": 1
+    },
+    "blocked_reasons": {
+      "body_size_differs": 6
+    },
+    "accepted": [
+      {
+        "name": "sub_005E9480",
+        "unit": "C3NativePrimitives",
+        "va": 6198400,
+        "size": 15,
+        "file_offset": 2001024,
+        "baseline_sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527",
+        "instructions": 7,
+        "origin": "generated_pascal_template",
+        "pattern": "frame_bit_test"
+      }
+    ],
+    "blocked": [
+      {
+        "name": "sub_00742054",
+        "va": 7610452,
+        "status": "rejected",
+        "stage": "compiled_body_proof",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_005D1EE8",
+        "va": 6102760,
+        "status": "rejected",
+        "stage": "compiled_body_proof",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_0051B4CC",
+        "va": 5354700,
+        "status": "rejected",
+        "stage": "compiled_body_proof",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_0052137C",
+        "va": 5378940,
+        "status": "rejected",
+        "stage": "compiled_body_proof",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_0052D7C4",
+        "va": 5429188,
+        "status": "rejected",
+        "stage": "compiled_body_proof",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_0051B298",
+        "va": 5354136,
+        "status": "rejected",
+        "stage": "compiled_body_proof",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "pattern": "constant_field_set"
+      }
+    ],
+    "runtime_tested": false,
+    "claim": "Generated Pascal primitives; original prototypes/names are unknown; exact native bodies required"
+  },
+  "second": {
+    "schema": 1,
+    "status": "no_fresh_supported_candidates",
+    "layer": null,
+    "recognized_pool": 6,
+    "candidates": 0,
+    "accepted_bodies": 0,
+    "accepted_native_bytes": 0,
+    "cached_failures": 6,
+    "blocked_reasons": {
+      "body_size_differs": 6
+    },
+    "accepted": [],
+    "blocked": [
+      {
+        "name": "sub_00742054",
+        "va": 7610452,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "stage": "compiled_body_proof",
+        "cached": true,
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_005D1EE8",
+        "va": 6102760,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "stage": "compiled_body_proof",
+        "cached": true,
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_0051B4CC",
+        "va": 5354700,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "stage": "compiled_body_proof",
+        "cached": true,
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_0052137C",
+        "va": 5378940,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "stage": "compiled_body_proof",
+        "cached": true,
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_0052D7C4",
+        "va": 5429188,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "stage": "compiled_body_proof",
+        "cached": true,
+        "pattern": "constant_field_set"
+      },
+      {
+        "name": "sub_0051B298",
+        "va": 5354136,
+        "status": "rejected",
+        "reason": "body_size_differs",
+        "detail": "body_size_differs",
+        "stage": "compiled_body_proof",
+        "cached": true,
+        "pattern": "constant_field_set"
+      }
+    ],
+    "runtime_tested": false
+  },
+  "second_run_compiler_invocations": 0,
+  "no_empty_layer_created": true,
+  "previous_sample_preflight": [
+    {
+      "va": 4635000,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_0046B978"
+    },
+    {
+      "va": 8230304,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "5f7f5c6aedac7721781f69e804cede0fe95128941e31ba40c695c51357a181b3",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": true,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_007D95A0"
+    },
+    {
+      "va": 7922768,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_0078E450"
+    },
+    {
+      "va": 6198400,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [
+          8
+        ],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_005E9480"
+    },
+    {
+      "va": 7358264,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_00704738"
+    },
+    {
+      "va": 5489452,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_0053C32C"
+    },
+    {
+      "va": 6218524,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_005EE31C"
+    },
+    {
+      "va": 5030848,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_004CC3C0"
+    },
+    {
+      "va": 4254266,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "7f8c2197901fd4a77d946f7dc6cb7bca336cf66df076a041a29687a37eca626b",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_0040EA3A"
+    },
+    {
+      "va": 7769044,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_00768BD4"
+    },
+    {
+      "va": 5532500,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_00546B54"
+    },
+    {
+      "va": 9154608,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "a2bb6fd1a57f7ad93cb07589abcaf61a237e905ffd29847581b2e67e4eb47066",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [
+          8
+        ],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_008BB030"
+    },
+    {
+      "va": 6833340,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a",
+      "abi": {
+        "ret_stack_bytes": [
+          4
+        ],
+        "frame_stack_offsets": [
+          8
+        ],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_006844BC"
+    },
+    {
+      "va": 5658016,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_005655A0"
+    },
+    {
+      "va": 6836844,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_0068526C"
+    },
+    {
+      "va": 5980528,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09",
+      "abi": {
+        "ret_stack_bytes": [
+          0
+        ],
+        "frame_stack_offsets": [],
+        "signed_division": false,
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "name": "sub_005B4170"
+    },
+    {
+      "va": 4565156,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "blocked",
+      "reason": "graph_indirect_control_flow",
+      "detail": "graph_indirect_control_flow",
+      "name": "sub_0045A8A4"
+    },
+    {
+      "va": 5334044,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "blocked",
+      "reason": "graph_instruction_not_supported",
+      "detail": "graph_instruction_not_supported: fld",
+      "name": "sub_0051641C"
+    },
+    {
+      "va": 4644180,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "blocked",
+      "reason": "graph_indirect_control_flow",
+      "detail": "graph_indirect_control_flow",
+      "name": "sub_0046DD54"
+    },
+    {
+      "va": 4210584,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "blocked",
+      "reason": "graph_instruction_not_supported",
+      "detail": "graph_instruction_not_supported: rep stosb",
+      "name": "sub_00403F98"
+    },
+    {
+      "va": 8050136,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "blocked",
+      "reason": "graph_instruction_not_supported",
+      "detail": "graph_instruction_not_supported: fcomp",
+      "name": "sub_007AD5D8"
+    },
+    {
+      "va": 6381488,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "blocked",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference",
+      "name": "sub_00615FB0"
+    },
+    {
+      "va": 5610380,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "blocked",
+      "reason": "not_one_contiguous_entry_span",
+      "detail": "not_one_contiguous_entry_span",
+      "name": "sub_00559B8C"
+    },
+    {
+      "va": 7576892,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "blocked",
+      "reason": "graph_indirect_control_flow",
+      "detail": "graph_indirect_control_flow",
+      "name": "sub_00739D3C"
+    }
+  ],
+  "production_unchanged": true,
+  "scope": "Real template compiler/proof first run and cache-only second run; no runtime execution"
+}

@@ -84,7 +84,8 @@ def run(project,index,session,binary,workbench,worker,limit=1000,new_job=False):
             layer='auto-'+state['job'][:10]+'-'+str(attempt)
             try:
                 report=primitives(project,binary,index,limit,0x4b0000,layer)
-                return {'layer':layer,**{k:report[k] for k in ('candidates','accepted_bodies','accepted_native_bytes','blocked_reasons')}}
+                return {'layer':report.get('layer',layer),'cached_failures':report.get('cached_failures',0),
+                        **{k:report[k] for k in ('candidates','accepted_bodies','accepted_native_bytes','blocked_reasons')}}
             except ValueError as error:
                 if str(error)!='No complete native primitive candidates found':
                     raise

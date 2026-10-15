@@ -30,6 +30,9 @@ INTEGER_OPS = {'mov','movzx','movsx','lea','push','pop','add','sub','and','or','
                'leave','ret','call','jmp'}
 CONDITIONS = {'a','ae','b','be','e','g','ge','l','le','ne','no','np','ns','o','p','s'}
 INTEGER_OPS |= {'j'+suffix for suffix in CONDITIONS} | {'set'+suffix for suffix in CONDITIONS}
+# Recovery compares original complete bodies; it does not relocate edited code
+# or promise safe execution. Keep the modification profile unchanged.
+RECOVERY_INTEGER_OPS = INTEGER_OPS | {'cdq','cwd','cwde','cbw','idiv','div','mul','adc','sbb','xchg'}
 
 
 def code_symbols(text, pe, unit):
@@ -67,8 +70,11 @@ def code_symbols(text, pe, unit):
     return result
 
 
-def bounded_body(pe, address, upper):
+def bounded_body(pe, address, upper, profile='graph'):
     """Walk reachable CFG up to MAP bounds; require contiguous complete bytes."""
+    if profile not in ('graph','recovery'):
+        raise ValueError('Unknown bounds profile')
+    supported = INTEGER_OPS if profile=='graph' else RECOVERY_INTEGER_OPS
     if not address < upper or upper-address>65536:
         raise LinkFailure('compiled_map_bound_invalid')
     md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
@@ -87,7 +93,7 @@ def bounded_body(pe, address, upper):
             raise LinkFailure('compiled_cfg_decode_failed',hex(at))
         if any(lo<at+ins.size and at<lo+previous.size for lo,previous in visited.items()):
             raise LinkFailure('compiled_cfg_gap_or_overlapping_instructions',hex(at))
-        if ins.mnemonic not in INTEGER_OPS:
+        if ins.mnemonic not in supported:
             raise LinkFailure('graph_instruction_not_supported',ins.mnemonic)
         if any(op.type==X86_OP_MEM and op.mem.segment for op in ins.operands):
             raise LinkFailure('graph_segment_or_seh_reference')

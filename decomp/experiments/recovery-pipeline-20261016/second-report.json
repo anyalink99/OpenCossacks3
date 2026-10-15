@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "no_fresh_supported_candidates",
+  "layer": null,
+  "recognized_pool": 6,
+  "candidates": 0,
+  "accepted_bodies": 0,
+  "accepted_native_bytes": 0,
+  "cached_failures": 6,
+  "blocked_reasons": {
+    "body_size_differs": 6
+  },
+  "accepted": [],
+  "blocked": [
+    {
+      "name": "sub_00742054",
+      "va": 7610452,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "stage": "compiled_body_proof",
+      "cached": true,
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_005D1EE8",
+      "va": 6102760,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "stage": "compiled_body_proof",
+      "cached": true,
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0051B4CC",
+      "va": 5354700,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "stage": "compiled_body_proof",
+      "cached": true,
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0052137C",
+      "va": 5378940,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "stage": "compiled_body_proof",
+      "cached": true,
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0052D7C4",
+      "va": 5429188,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "stage": "compiled_body_proof",
+      "cached": true,
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0051B298",
+      "va": 5354136,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "stage": "compiled_body_proof",
+      "cached": true,
+      "pattern": "constant_field_set"
+    }
+  ],
+  "runtime_tested": false
+}

@@ -17,6 +17,8 @@ from address_link import LinkFailure, decode, image_bytes, load_pe, prove_body, 
 from fixed_image import ROOT, TARGET, compile_pascal, pascal_sets, write_json
 from graph_link import bounded_body, code_symbols
 from primitive_recovery import generate_source, recognize
+from recovery_gate import FailureCache, candidate_key, compiler_context, preflight
+from batch_recovery import job_lock
 
 PILOT = ROOT / '.local/ghidra-rpc-pilot-20261011'
 SKILL = Path.home() / '.codex/skills/ghidra-rpc'
@@ -41,6 +43,8 @@ def inputs():
         'manifest_sha256': sha(manifest.read_bytes()),
         'checker_sha256': sha((ROOT / 'toolchain/c3/address_link.py').read_bytes()),
         'bounds_checker_sha256': sha((ROOT / 'toolchain/c3/graph_link.py').read_bytes()),
+        'recovery_gate_sha256': sha((ROOT / 'toolchain/c3/recovery_gate.py').read_bytes()),
+        'abi_helper_sha256': sha((ROOT / 'toolchain/c3/delphi_abi.py').read_bytes()),
         'ghidra_rpc_revision': UPSTREAM,
     }
 
@@ -200,7 +204,7 @@ def check_compiled(pe, source_dir, row, native, dependencies, unit='PilotUnit'):
     if len(roots) != 1:
         raise LinkFailure('compiled_root_identity_ambiguous')
     root = roots[0]
-    code, _ = bounded_body(pe, root['va'], root['upper_bound'])
+    code, _ = bounded_body(pe, root['va'], root['upper_bound'], profile='recovery')
     bindings = {}
     for dep in dependencies:
         hits = [s for s in symbols.values() if s['name'].lower() == dep['name'].lower()]
@@ -296,7 +300,7 @@ def evaluate(submissions, round_name):
                     pe = load_pe((out / 'build/Pilot.dll').read_bytes())
                     symbols = code_symbols((out / 'build/Pilot.map').read_text(errors='replace'), pe, 'PilotUnit')
                     symbol = next(s for s in symbols.values() if s['name'].lower() == row['name'].lower())
-                    code, _ = bounded_body(pe, symbol['va'], symbol['upper_bound'])
+                    code, _ = bounded_body(pe, symbol['va'], symbol['upper_bound'],profile='recovery')
                     result['compiled_diagnostic'] = {
                         'size': len(code), 'hex': code.hex(),
                         'asm': [{'address': i.address, 'bytes': i.bytes.hex(),
@@ -311,7 +315,12 @@ def evaluate(submissions, round_name):
     print('accepted', sum(r['status'].endswith('_exact') for r in report['rows']), '/', len(report['rows']))
 
 
-def evaluate_batch(submissions, round_name):
+def evaluate_batch(submissions, round_name, retry_failures=False):
+    with job_lock(PILOT, 'recovery-evaluate.lock'):
+        return _evaluate_batch(submissions, round_name, retry_failures)
+
+
+def _evaluate_batch(submissions, round_name, retry_failures=False):
     frozen, native, manifest = selection()
     if not re.fullmatch(r'[a-z0-9-]+', round_name):
         raise ValueError('Invalid round name')
@@ -322,45 +331,83 @@ def evaluate_batch(submissions, round_name):
     if len({p['name'] for p in proposals}) != len(proposals):
         raise ValueError('Duplicate candidate')
     (directory / 'submissions.json').write_bytes(submissions.read_bytes())
-    units, exports = [], []
-    for number, proposal in enumerate(proposals, 1):
+    index = read(ROOT / 'reference/native_ranges.json')
+    settings = settings_for(manifest, round_name)
+    context = {'pins':frozen['pins'], 'compiler':compiler_context(PILOT,settings)}
+    cache = FailureCache(PILOT / 'recovery-failures.json')
+    active, outcomes, keys = [], {}, {}
+    for proposal in proposals:
         source = proposal['source']
         if re.search(r'\b(asm|assembler|absolute|external)\b', re.sub(r'//[^\n]*', '', source), re.I):
             raise ValueError('ASM/absolute addresses/external directives forbidden')
+        row = by_name[proposal['name']]
+        key = candidate_key(native,index,row['va'],source,context,proposal.get('dependencies',[]))
+        keys[row['name']] = key
+        saved = cache.get(key,retry_failures)
+        base = {k:row[k] for k in ('name','va','group')}
+        base['native_size'] = row['declared_bytes']
+        if saved:
+            outcomes[row['name']] = {**base,**saved,'cached':True}
+            continue
+        gate = preflight(native,index,row['va'])
+        if gate['status']!='supported':
+            negative = {**base,**gate}
+            cache.put(key,negative)
+            outcomes[row['name']] = negative
+            continue
+        active.append(proposal)
+    units, exports = [], []
+    for number, proposal in enumerate(active, 1):
+        source = proposal['source']
         unit = 'PilotUnit%02d' % number
         units.append(unit)
         (directory / (unit + '.pas')).write_text(source.replace('PilotUnit', unit), encoding='utf-8')
         exports += [unit + '.' + proposal['name']]
         exports += [unit + '.' + d['name'] for d in proposal.get('dependencies', [])]
-    (directory / 'Pilot.dpr').write_text('library Pilot;\nuses ' + ','.join(units) +
-        ';\nexports\n' + ',\n'.join(exports) + ';\nbegin end.\n', encoding='utf-8')
     started = time.perf_counter()
-    pe = compile_pascal(PILOT, settings_for(manifest, round_name))
     report = {'round': round_name, 'pins': frozen['pins'], 'rows': []}
-    for proposal, unit in zip(proposals, units):
+    if active:
+        (directory / 'Pilot.dpr').write_text('library Pilot;\nuses ' + ','.join(units) +
+            ';\nexports\n' + ',\n'.join(exports) + ';\nbegin end.\n', encoding='utf-8')
+        try:
+            pe = compile_pascal(PILOT, settings)
+        except (RuntimeError,OSError,ValueError) as error:
+            write_json(directory/'report.json', {**report,'status':'compile_failed',
+                       'rows':list(outcomes.values()),'detail':str(error),'negative_cache_written_for_compile_failure':False})
+            raise
+    for proposal, unit in zip(active, units):
         row = by_name[proposal['name']]
         result = {'name': row['name'], 'va': row['va'], 'group': row['group'],
                   'native_size': row['declared_bytes']}
         try:
             result.update(check_compiled(pe, directory, row, native,
                                          proposal.get('dependencies', []), unit))
+            cache.discard(keys[row['name']])
         except (ValueError, LinkFailure) as error:
             result.update(status='rejected', reason=getattr(error, 'reason', 'bounds_error'),
                           detail=str(error))
+            if isinstance(error,LinkFailure):
+                cache.put(keys[row['name']],{**result,'stage':'compiled_body_proof'})
             try:
                 symbols = code_symbols((directory / 'build/Pilot.map').read_text(errors='replace'), pe, unit)
                 symbol = next(s for s in symbols.values() if s['name'].lower() == row['name'].lower())
-                code, _ = bounded_body(pe, symbol['va'], symbol['upper_bound'])
+                code, _ = bounded_body(pe, symbol['va'], symbol['upper_bound'],profile='recovery')
                 result['compiled_diagnostic'] = {'size': len(code), 'hex': code.hex(),
                     'asm': [i.mnemonic + ' ' + i.op_str for i in decode(code, symbol['va'])]}
             except (ValueError, StopIteration, KeyError):
                 pass
-        report['rows'].append(result)
+        result['compiled_unit'] = unit
+        outcomes[row['name']] = result
         print(row['name'], result['status'], result.get('detail', ''), flush=True)
+    report['rows'] = [outcomes[p['name']] for p in proposals]
+    report['compiled_candidates'] = len(active)
+    report['cached_failures'] = sum(bool(r.get('cached')) for r in report['rows'])
+    report['preflight_blocked'] = sum(r.get('stage')=='native_preflight' and not r.get('cached') for r in report['rows'])
     report['compile_verify_seconds'] = time.perf_counter() - started
     report['accepted'] = sum(r['status'].endswith('_exact') for r in report['rows'])
     write_json(directory / 'report.json', report)
     print('accepted', report['accepted'], '/', len(report['rows']))
+    return report
 
 
 def main():
@@ -368,12 +415,16 @@ def main():
     parser.add_argument('command', choices=['connect', 'select', 'collect', 'baseline', 'evaluate', 'evaluate-batch'])
     parser.add_argument('--submissions', type=Path)
     parser.add_argument('--round')
+    parser.add_argument('--retry-failures',action='store_true')
     args = parser.parse_args()
     PILOT.mkdir(parents=True, exist_ok=True)
     if args.command in ('evaluate', 'evaluate-batch'):
         if not args.submissions or not args.round:
             parser.error('evaluate requires --submissions and --round')
-        (evaluate_batch if args.command == 'evaluate-batch' else evaluate)(args.submissions, args.round)
+        if args.command == 'evaluate-batch':
+            evaluate_batch(args.submissions,args.round,args.retry_failures)
+        else:
+            evaluate(args.submissions,args.round)
     else:
         globals()[args.command]()
 

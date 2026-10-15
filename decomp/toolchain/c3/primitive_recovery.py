@@ -19,6 +19,8 @@ from address_link import LinkFailure, decode, has_relocation, image_contains, lo
 from fixed_image import (ROOT, TARGET, compile_pascal, exported_body, inside,
                          pascal_sets, write_json)
 from batch_recovery import checkpoint, job_lock
+from recovery_gate import FailureCache, candidate_key, compiler_context, preflight
+from delphi_abi import frame_bit_test
 
 
 def recognize(code, va, pe):
@@ -27,6 +29,9 @@ def recognize(code, va, pe):
         return None
     if has_relocation(pe,va,len(code)):
         return None
+    frame=frame_bit_test(instructions)
+    if frame:
+        return frame
     compound=recognize_fields(instructions[:-1])
     if compound:
         return compound
@@ -162,7 +167,7 @@ def generate_source(candidates):
     return {'C3NativePrimitives.pas':unit,'C3Primitives.dpr':project}
 
 
-def run(project, binary, index_path, limit=300, minimum_va=0x4b0000, layer='primitives'):
+def run(project, binary, index_path, limit=300, minimum_va=0x4b0000, layer='primitives', retry_failures=False):
     started=time.monotonic()
     with job_lock(project):
         manifest_path=project/'project.json'
@@ -201,12 +206,40 @@ def run(project, binary, index_path, limit=300, minimum_va=0x4b0000, layer='prim
         # Do not fill the pilot with hundreds of empty event handlers simply
         # because they occur earlier in the binary. Prefer meaningful access
         # and arithmetic templates, then larger complete bodies within a kind.
-        priorities={'field_chain':0,'constant_field_set':0,'field_set':0,'field_get':1,'binary':2,'scalar_arithmetic':3,
+        priorities={'frame_bit_test':0,'field_chain':0,'constant_field_set':0,'field_set':0,'field_get':1,'binary':2,'scalar_arithmetic':3,
                     'unary':4,'register_value':5,'constant':6,'empty':7}
         pool=len(candidates)
-        candidates=sorted(candidates,key=lambda r:(priorities[r['template']['kind']],-r['size'],r['va']))[:limit]
-        if not candidates:
+        ordered=sorted(candidates,key=lambda r:(priorities[r['template']['kind']],-r['size'],r['va']))
+        if not ordered:
             raise ValueError('No complete native primitive candidates found')
+        context={'binary_sha256':sha(original),'compiler':compiler_context(project,manifest['pascal'])}
+        cache=FailureCache(project/'build/recovery-failures.json')
+        candidates,skipped=[],[]
+        for row in ordered:
+            key=candidate_key(native,index,row['va'],generate_source([row]),context)
+            row['failure_key']=key
+            previous=cache.get(key,retry_failures)
+            if previous:
+                skipped.append({**previous,'cached':True,'pattern':row['template']['kind']})
+                continue
+            gate=preflight(native,index,row['va'])
+            if gate['status']!='supported':
+                negative={**gate,'name':row['name'],'pattern':row['template']['kind']}
+                cache.put(key,negative)
+                skipped.append(negative)
+                continue
+            candidates.append(row)
+            if len(candidates)>=limit:
+                break
+        report_path=project/('build/'+layer+'-report.json')
+        if not candidates:
+            report={'schema':1,'status':'no_fresh_supported_candidates','layer':None,
+                    'recognized_pool':pool,'candidates':0,'accepted_bodies':0,'accepted_native_bytes':0,
+                    'cached_failures':sum(bool(r.get('cached')) for r in skipped),
+                    'blocked_reasons':dict(Counter(r['reason'] for r in skipped)),
+                    'accepted':[],'blocked':skipped,'runtime_tested':False}
+            checkpoint(report_path,report)
+            return report
         directory.mkdir()
         settings=copy.deepcopy(manifest['pascal'])
         settings.update(source_directory='pascal-'+layer,entry_point='C3Primitives.dpr',
@@ -216,18 +249,22 @@ def run(project, binary, index_path, limit=300, minimum_va=0x4b0000, layer='prim
             path=directory/name
             path.write_text(source,encoding='utf-8',newline='\n')
             settings['sources'].append({'path':'pascal-'+layer+'/'+name,'sha256':sha(path.read_bytes())})
-        report_path=project/('build/'+layer+'-report.json')
         checkpoint(report_path,{'status':'compiling','candidates':len(candidates),'runtime_tested':False})
         try:
             compiled=compile_pascal(project,settings)
         except (RuntimeError,OSError,ValueError) as error:
             checkpoint(report_path,{'status':'compile_failed','detail':str(error),'runtime_tested':False})
             raise
-        accepted,blocked=[],[]
+        # Independent compiled bounds, never a prefix cut to native length.
+        from graph_link import code_symbols, bounded_body
+        symbols=code_symbols((directory/'build/C3Primitives.map').read_text(errors='replace'),compiled,'C3NativePrimitives')
+        accepted,blocked=[],list(skipped)
         for row in candidates:
             try:
                 target=exported_body(compiled,row['name'])
-                code=compiled.get_data(target-compiled.OPTIONAL_HEADER.ImageBase,row['size'])
+                if target not in symbols or symbols[target]['name'].lower()!=row['name'].lower():
+                    raise LinkFailure('compiled_root_identity_ambiguous')
+                code,_=bounded_body(compiled,target,symbols[target]['upper_bound'],profile='recovery')
                 raw=native.get_data(row['va']-native.OPTIONAL_HEADER.ImageBase,row['size'])
                 patches=prove_body(code,target,compiled,raw,row['va'],native,{})
                 if patches or code!=raw:
@@ -236,13 +273,18 @@ def run(project, binary, index_path, limit=300, minimum_va=0x4b0000, layer='prim
                                  'file_offset':row['file_offset'],'baseline_sha256':sha(code),
                                  'instructions':len(decode(code,target)),'origin':'generated_pascal_template',
                                  'pattern':row['template']['kind']})
+                cache.discard(row['failure_key'])
             except (ValueError,LinkFailure) as error:
-                blocked.append({'name':row['name'],'va':row['va'],'reason':getattr(error,'reason','export_failed'),
-                                'detail':str(error),'pattern':row['template']['kind']})
+                negative={'name':row['name'],'va':row['va'],'status':'rejected','stage':'compiled_body_proof',
+                          'reason':getattr(error,'reason','export_failed'),'detail':str(error),'pattern':row['template']['kind']}
+                blocked.append(negative)
+                if isinstance(error,LinkFailure):
+                    cache.put(row['failure_key'],negative)
         settings['functions'],settings['skipped']=accepted,blocked
         manifest.setdefault('pascal_layers',[]).append(settings)
         report={'schema':1,'status':'verified_candidates','seconds':round(time.monotonic()-started,3),
                 'recognized_pool':pool,'candidates':len(candidates),'accepted_bodies':len(accepted),
+                'cached_failures':sum(bool(r.get('cached')) for r in skipped),
                 'accepted_native_bytes':sum(r['size'] for r in accepted),
                 'accepted_patterns':dict(Counter(r['pattern'] for r in accepted)),
                 'blocked_reasons':dict(Counter(r['reason'] for r in blocked)),
@@ -263,10 +305,11 @@ def main(args=None):
     parser.add_argument('--limit',type=int,default=300)
     parser.add_argument('--minimum-va',type=lambda value:int(value,0),default=0x4b0000)
     parser.add_argument('--layer',default='primitives')
+    parser.add_argument('--retry-failures',action='store_true',help='Retry unchanged cached negatives explicitly')
     opts=parser.parse_args(args)
     if not 1<=opts.limit<=5000:
         parser.error('--limit must be between 1 and 5000')
-    run(opts.project.resolve(),opts.binary.resolve(),opts.index.resolve(),opts.limit,opts.minimum_va,opts.layer)
+    run(opts.project.resolve(),opts.binary.resolve(),opts.index.resolve(),opts.limit,opts.minimum_va,opts.layer,opts.retry_failures)
 
 
 if __name__=='__main__':

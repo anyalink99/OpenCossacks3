@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "verified_candidates",
+  "seconds": 3.859,
+  "recognized_pool": 7,
+  "candidates": 7,
+  "accepted_bodies": 1,
+  "cached_failures": 0,
+  "accepted_native_bytes": 15,
+  "accepted_patterns": {
+    "frame_bit_test": 1
+  },
+  "blocked_reasons": {
+    "body_size_differs": 6
+  },
+  "accepted": [
+    {
+      "name": "sub_005E9480",
+      "unit": "C3NativePrimitives",
+      "va": 6198400,
+      "size": 15,
+      "file_offset": 2001024,
+      "baseline_sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527",
+      "instructions": 7,
+      "origin": "generated_pascal_template",
+      "pattern": "frame_bit_test"
+    }
+  ],
+  "blocked": [
+    {
+      "name": "sub_00742054",
+      "va": 7610452,
+      "status": "rejected",
+      "stage": "compiled_body_proof",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_005D1EE8",
+      "va": 6102760,
+      "status": "rejected",
+      "stage": "compiled_body_proof",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0051B4CC",
+      "va": 5354700,
+      "status": "rejected",
+      "stage": "compiled_body_proof",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0052137C",
+      "va": 5378940,
+      "status": "rejected",
+      "stage": "compiled_body_proof",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0052D7C4",
+      "va": 5429188,
+      "status": "rejected",
+      "stage": "compiled_body_proof",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0051B298",
+      "va": 5354136,
+      "status": "rejected",
+      "stage": "compiled_body_proof",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs",
+      "pattern": "constant_field_set"
+    }
+  ],
+  "runtime_tested": false,
+  "claim": "Generated Pascal primitives; original prototypes/names are unknown; exact native bodies required"
+}

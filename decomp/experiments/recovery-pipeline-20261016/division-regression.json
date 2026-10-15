@@ -1,0 +1,24 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "409664a3584a69fe9a1d7b8fc37159006682c52f1fc378ed364631a395312212",
+    "recovery_gate_sha256": "baa2ae2a78140c5527bfcfd92ab7c4ff78c83431eb99200c7797dfc3dafd2bac",
+    "abi_helper_sha256": "b693a25f8ff25ff59f3ad6a8e9c35056fbd93b5862257f6b9f15c3344f6a7450",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "source": "unit PilotUnit; interface type PObj=^TObj; TObj=packed record Pad:array[0..7] of Byte; Value:Integer; Pad2:array[0..7] of Byte; Divisor:Word; end; function sub_007D95A0(Self:PObj):Integer; implementation function sub_007D95A0(Self:PObj):Integer; begin Result := Self^.Value div Self^.Divisor; end; end.",
+  "scratch": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\recovery-pipeline-20261016\\division-1792107332397366400",
+  "proof": {
+    "compiled_va": 4207704,
+    "compiled_size": 17,
+    "compiled_sha256": "5f7f5c6aedac7721781f69e804cede0fe95128941e31ba40c695c51357a181b3",
+    "native_sha256": "5f7f5c6aedac7721781f69e804cede0fe95128941e31ba40c695c51357a181b3",
+    "status": "literal_exact",
+    "patches": [],
+    "dependency_bindings": {},
+    "claim": "Exact complete body; called dependencies are not recovered by this proof"
+  }
+}
