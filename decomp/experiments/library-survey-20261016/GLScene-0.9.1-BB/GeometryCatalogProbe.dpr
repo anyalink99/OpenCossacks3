@@ -1,0 +1,269 @@
+library GeometryCatalogProbe;
+uses Geometry, VectorTypes, GLCrossPlatform, GeometryBB;
+type
+TTarget0000 = function(var c1 : THmgBoundingBox; const c2 : THmgBoundingBox) : THmgBoundingBox;
+TTarget0001 = procedure(var aabb : TAABB; const aabb1 : TAABB);
+TTarget0002 = procedure(var c : THmgBoundingBox; const v : TVector);
+TTarget0003 = procedure(var bb : TAABB; const v : TVector);
+TTarget0004 = procedure(var c : THmgBoundingBox; const m : TMatrix);
+TTarget0005 = procedure(var bb : TAABB; const m : TMatrix);
+TTarget0006 = procedure(var bb : TAABB; const v : TAffineVector);
+TTarget0007 = function(const c : THmgBoundingBox) : Single;
+TTarget0008 = function(const c : THmgBoundingBox) : Single;
+TTarget0009 = function(const c : THmgBoundingBox) : Single;
+TTarget0010 = function(const c : THmgBoundingBox) : Single;
+TTarget0011 = function(const c : THmgBoundingBox) : Single;
+TTarget0012 = function(const c : THmgBoundingBox) : Single;
+TTarget0013 = procedure(var bb : TAABB; const p : TAffineVector);
+TTarget0014 = function(const aBB : THmgBoundingBox) : TAABB;
+TTarget0015 = function(const anAABB : TAABB) : THmgBoundingBox;
+TTarget0016 = function(const anAABB : TAABB; const m : TMatrix) : THmgBoundingBox;
+TTarget0017 = function(const aabb1, aabb2 : TAABB; const m1To2, m2To1 : TMatrix) : Boolean;
+TTarget0018 = function(const aabb1, aabb2 : TAABB) : Boolean;
+TTarget0019 = function(const aabb1, aabb2 : TAABB) : Boolean;
+TTarget0020 = function(const aabb1, aabb2 : TAABB) : Boolean;
+TTarget0021 = function(const aabb1, aabb2 : TAABB) : Boolean;
+TTarget0022 = function(const p: TAffineVector; const aabb: TAABB): boolean;
+TTarget0023 = function(Normal: TAffineVector; d: single; aabb: TAABB): boolean;
+TTarget0024 = function(const aabb: TAABB; v1, v2, v3: TAffineVector): boolean;
+TTarget0025 = procedure(const AABB: TAABB; var AABBCorners : TAABBCorners);
+TTarget0026 = procedure(const AABB : TAABB; var BSphere : TBSphere);
+TTarget0027 = procedure(const BSphere : TBSphere; var AABB : TAABB);
+TTarget0028 = function(const mainAABB, testAABB : TAABB) : TSpaceContains;
+TTarget0029 = function(const mainBSphere : TBSphere; const testAABB : TAABB) : TSpaceContains;
+TTarget0030 = function(const mainBSphere, testBSphere : TBSphere) : TSpaceContains;
+TTarget0031 = function(const mainAABB : TAABB; const testBSphere : TBSphere) : TSpaceContains;
+TTarget0032 = function(const v : TAffineVector; const AABB : TAABB) : TAffineVector;
+function Keep0000: Pointer;
+var Target: TTarget0000;
+begin
+  Target := GeometryBB.AddBB;
+  Result := @Target;
+end;
+function Keep0001: Pointer;
+var Target: TTarget0001;
+begin
+  Target := GeometryBB.AddAABB;
+  Result := @Target;
+end;
+function Keep0002: Pointer;
+var Target: TTarget0002;
+begin
+  Target := GeometryBB.SetBB;
+  Result := @Target;
+end;
+function Keep0003: Pointer;
+var Target: TTarget0003;
+begin
+  Target := GeometryBB.SetAABB;
+  Result := @Target;
+end;
+function Keep0004: Pointer;
+var Target: TTarget0004;
+begin
+  Target := GeometryBB.BBTransform;
+  Result := @Target;
+end;
+function Keep0005: Pointer;
+var Target: TTarget0005;
+begin
+  Target := GeometryBB.AABBTransform;
+  Result := @Target;
+end;
+function Keep0006: Pointer;
+var Target: TTarget0006;
+begin
+  Target := GeometryBB.AABBScale;
+  Result := @Target;
+end;
+function Keep0007: Pointer;
+var Target: TTarget0007;
+begin
+  Target := GeometryBB.BBMinX;
+  Result := @Target;
+end;
+function Keep0008: Pointer;
+var Target: TTarget0008;
+begin
+  Target := GeometryBB.BBMaxX;
+  Result := @Target;
+end;
+function Keep0009: Pointer;
+var Target: TTarget0009;
+begin
+  Target := GeometryBB.BBMinY;
+  Result := @Target;
+end;
+function Keep0010: Pointer;
+var Target: TTarget0010;
+begin
+  Target := GeometryBB.BBMaxY;
+  Result := @Target;
+end;
+function Keep0011: Pointer;
+var Target: TTarget0011;
+begin
+  Target := GeometryBB.BBMinZ;
+  Result := @Target;
+end;
+function Keep0012: Pointer;
+var Target: TTarget0012;
+begin
+  Target := GeometryBB.BBMaxZ;
+  Result := @Target;
+end;
+function Keep0013: Pointer;
+var Target: TTarget0013;
+begin
+  Target := GeometryBB.AABBInclude;
+  Result := @Target;
+end;
+function Keep0014: Pointer;
+var Target: TTarget0014;
+begin
+  Target := GeometryBB.BBToAABB;
+  Result := @Target;
+end;
+function Keep0015: Pointer;
+var Target: TTarget0015;
+begin
+  Target := GeometryBB.AABBToBB;
+  Result := @Target;
+end;
+function Keep0016: Pointer;
+var Target: TTarget0016;
+begin
+  Target := GeometryBB.AABBToBB;
+  Result := @Target;
+end;
+function Keep0017: Pointer;
+var Target: TTarget0017;
+begin
+  Target := GeometryBB.IntersectAABBs;
+  Result := @Target;
+end;
+function Keep0018: Pointer;
+var Target: TTarget0018;
+begin
+  Target := GeometryBB.IntersectAABBsAbsoluteXY;
+  Result := @Target;
+end;
+function Keep0019: Pointer;
+var Target: TTarget0019;
+begin
+  Target := GeometryBB.IntersectAABBsAbsoluteXZ;
+  Result := @Target;
+end;
+function Keep0020: Pointer;
+var Target: TTarget0020;
+begin
+  Target := GeometryBB.IntersectAABBsAbsolute;
+  Result := @Target;
+end;
+function Keep0021: Pointer;
+var Target: TTarget0021;
+begin
+  Target := GeometryBB.AABBFitsInAABBAbsolute;
+  Result := @Target;
+end;
+function Keep0022: Pointer;
+var Target: TTarget0022;
+begin
+  Target := GeometryBB.PointInAABB;
+  Result := @Target;
+end;
+function Keep0023: Pointer;
+var Target: TTarget0023;
+begin
+  Target := GeometryBB.PlaneIntersectAABB;
+  Result := @Target;
+end;
+function Keep0024: Pointer;
+var Target: TTarget0024;
+begin
+  Target := GeometryBB.TriangleIntersectAABB;
+  Result := @Target;
+end;
+function Keep0025: Pointer;
+var Target: TTarget0025;
+begin
+  Target := GeometryBB.ExtractAABBCorners;
+  Result := @Target;
+end;
+function Keep0026: Pointer;
+var Target: TTarget0026;
+begin
+  Target := GeometryBB.AABBToBSphere;
+  Result := @Target;
+end;
+function Keep0027: Pointer;
+var Target: TTarget0027;
+begin
+  Target := GeometryBB.BSphereToAABB;
+  Result := @Target;
+end;
+function Keep0028: Pointer;
+var Target: TTarget0028;
+begin
+  Target := GeometryBB.AABBContainsAABB;
+  Result := @Target;
+end;
+function Keep0029: Pointer;
+var Target: TTarget0029;
+begin
+  Target := GeometryBB.BSphereContainsAABB;
+  Result := @Target;
+end;
+function Keep0030: Pointer;
+var Target: TTarget0030;
+begin
+  Target := GeometryBB.BSphereContainsBSphere;
+  Result := @Target;
+end;
+function Keep0031: Pointer;
+var Target: TTarget0031;
+begin
+  Target := GeometryBB.AABBContainsBSphere;
+  Result := @Target;
+end;
+function Keep0032: Pointer;
+var Target: TTarget0032;
+begin
+  Target := GeometryBB.ClipToAABB;
+  Result := @Target;
+end;
+exports
+  Keep0000,
+  Keep0001,
+  Keep0002,
+  Keep0003,
+  Keep0004,
+  Keep0005,
+  Keep0006,
+  Keep0007,
+  Keep0008,
+  Keep0009,
+  Keep0010,
+  Keep0011,
+  Keep0012,
+  Keep0013,
+  Keep0014,
+  Keep0015,
+  Keep0016,
+  Keep0017,
+  Keep0018,
+  Keep0019,
+  Keep0020,
+  Keep0021,
+  Keep0022,
+  Keep0023,
+  Keep0024,
+  Keep0025,
+  Keep0026,
+  Keep0027,
+  Keep0028,
+  Keep0029,
+  Keep0030,
+  Keep0031,
+  Keep0032;
+begin end.
