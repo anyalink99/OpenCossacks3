@@ -1,0 +1,1842 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "fb98238827c0716fc419c848242f182a31fa78dce12c8b579839657a63849d66",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "94eaa7f75656b25a28f94d8e095d9484cb8d0b7a305e93c4b68df4abf845689b",
+    "seh_shape_sha256": "b3b42ee65dd67ed9312cea3f1297088e2fd7dd225888244a77b6b80e807d0f1d",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "previous_commit": "f9ba793",
+  "previous_bounds_sha256": "409664a3584a69fe9a1d7b8fc37159006682c52f1fc378ed364631a395312212",
+  "samples": [
+    {
+      "path": "workflow-audit-20261016\\calibration\\selection.json",
+      "sha256": "8bbb13a000b25490a49ebfaa02593c708f5b1ae76b1f6e38f81fc6070e5e5e6f"
+    },
+    {
+      "path": "recovery-pipeline-20261016\\sol-repeat\\selection.json",
+      "sha256": "bb521608e06f0d66bab6935b559e046c7211fe52a15028822db627f9a746fd71"
+    }
+  ],
+  "functions": 48,
+  "bytes": 5402,
+  "before": {
+    "supported": 32,
+    "bytes": 1073,
+    "blocked_reasons": {
+      "graph_indirect_control_flow": 7,
+      "graph_instruction_not_supported": 4,
+      "graph_segment_or_seh_reference": 3,
+      "not_one_contiguous_entry_span": 1,
+      "graph_image_data_requires_relocation_backend": 1
+    }
+  },
+  "after": {
+    "supported": 44,
+    "bytes": 4816,
+    "blocked_reasons": {
+      "graph_instruction_not_supported": 1,
+      "not_one_contiguous_entry_span": 1,
+      "graph_segment_or_seh_reference": 1,
+      "graph_indirect_control_flow": 1
+    }
+  },
+  "newly_supported": [
+    "sub_0045A8A4",
+    "sub_0051641C",
+    "sub_0046DD54",
+    "sub_007AD5D8",
+    "sub_00615FB0",
+    "sub_00739D3C",
+    "sub_006AFC54",
+    "sub_0052E738",
+    "sub_0086EC08",
+    "sub_005A5AA0",
+    "sub_0072959C",
+    "sub_0073D864"
+  ],
+  "rows": [
+    {
+      "name": "sub_0046B978",
+      "bytes": 1,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 4635000,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_007D95A0",
+      "bytes": 17,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 8230304,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "5f7f5c6aedac7721781f69e804cede0fe95128941e31ba40c695c51357a181b3",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": true,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0078E450",
+      "bytes": 7,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 7922768,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "1306ef791c6b7c211c3c1d0c1fe49150aed4fd6d9fa9ad8138b9c50a4529920c",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_005E9480",
+      "bytes": 15,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 6198400,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "7daaeff41ef2ad7cbb9f35ca25730a573db6a3e34df2ee7d08a63f4b656cd527",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_00704738",
+      "bytes": 31,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 7358264,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "00c7e6f541dc162703862546c1781cf37d51dc3a93cb11787cf26a7a68a4777c",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0053C32C",
+      "bytes": 20,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 5489452,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "ddf182055fa82b8aa8c9ec934aaef7620ba4ea28a6152ff09c8cece4b877026a",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_005EE31C",
+      "bytes": 30,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 6218524,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "e0211367ac9c1fc4e1f45189b6225609ee17a898c60108f2b6b64486686c5344",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_004CC3C0",
+      "bytes": 9,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 5030848,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "cc8f31001c968f92bb2ef32e3f53672d9ba478c469f331fc6a2fa13ad07b256c",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0040EA3A",
+      "bytes": 47,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 4254266,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "7f8c2197901fd4a77d946f7dc6cb7bca336cf66df076a041a29687a37eca626b",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_00768BD4",
+      "bytes": 51,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 7769044,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "01c47f27e0f96f714ff174b1bba02245a8daadde720a0e53680e804a9a34816f",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_00546B54",
+      "bytes": 46,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 5532500,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "7a7d4a25711bbe151cfaa043b95897135005ce325ca3ba4d329e7172a8b9b721",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_008BB030",
+      "bytes": 80,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 9154608,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "a2bb6fd1a57f7ad93cb07589abcaf61a237e905ffd29847581b2e67e4eb47066",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_006844BC",
+      "bytes": 26,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 6833340,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "5ab438578751e54fff6c3e660b01630229a80c8d9a7411ea1daf86c1f2a7231a",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_005655A0",
+      "bytes": 71,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 5658016,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "58f33551660c096d1df7da66843b2be8a541241858cbb9147680f339d926e040",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0068526C",
+      "bytes": 43,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 6836844,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "d654590e7e0575ce75996fdbd948f2922ca4cda006a3dc00e49c8a6409555af3",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_005B4170",
+      "bytes": 13,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 5980528,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "22009cb373bdcd971edc6bc9b3a4ee657ca8db16e8df3c787c5dbfe8daeafb09",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0045A8A4",
+      "bytes": 38,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "after": {
+        "va": 4565156,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "e1dc9e1ce47896a84cbc8f7bcc3edc61cf638bddea49100170cfac4904401fc9",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 4565186,
+              "operand": "dword ptr [edx + 0x98]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0051641C",
+      "bytes": 366,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_instruction_not_supported",
+        "detail": "graph_instruction_not_supported: fld"
+      },
+      "after": {
+        "va": 5334044,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "9c95918b3825da36ce52fdba11f4ee0ea49dc06fff91773dbe54e74507774817",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -20,
+            -4,
+            8
+          ],
+          "signed_division": true,
+          "x87_instructions": [
+            "fld",
+            "fstp",
+            "wait",
+            "fld",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [
+            {
+              "address": 5334136,
+              "operand": "dword ptr [ecx + 0x44]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 5334149,
+              "operand": "dword ptr [ecx + 0x48]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 5334210,
+              "operand": "dword ptr [ecx + 0x3c]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 5334327,
+              "operand": "dword ptr [ecx + 0x38]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 5334346,
+              "operand": "dword ptr [ecx + 0x30]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 64,
+            "target": 5334412,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sub_0046DD54",
+      "bytes": 37,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "after": {
+        "va": 4644180,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "163da699b3947847b8fbb669a7f5fa24ba5f0019ff1ba4b73bc2a8c459f1c4c5",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 4644205,
+              "operand": "dword ptr [ebx + 0x270]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_00403F98",
+      "bytes": 31,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_instruction_not_supported",
+        "detail": "graph_instruction_not_supported: rep stosb"
+      },
+      "after": {
+        "va": 4210584,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_instruction_not_supported",
+        "detail": "graph_instruction_not_supported: rep stosb"
+      }
+    },
+    {
+      "name": "sub_007AD5D8",
+      "bytes": 518,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_instruction_not_supported",
+        "detail": "graph_instruction_not_supported: fcomp"
+      },
+      "after": {
+        "va": 8050136,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "6c3ffc0bb55d52baf9f8b87cf6a98cad6f61f405bc035f560c14c96f8c85db48",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [
+            0,
+            8
+          ],
+          "signed_division": true,
+          "x87_instructions": [
+            "fcomp",
+            "fnstsw",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_00615FB0",
+      "bytes": 255,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_segment_or_seh_reference",
+        "detail": "graph_segment_or_seh_reference"
+      },
+      "after": {
+        "va": 6381488,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "9b3c760af52e657b984dc1a19b9176301b72874c5e1935873e1a1cad5dda0fce",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [
+            -8,
+            -4
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 17,
+            "target": 6381730,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 224,
+            "target": 6381737,
+            "kind": "image_immediate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sub_00559B8C",
+      "bytes": 164,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "blocked",
+        "reason": "not_one_contiguous_entry_span",
+        "detail": "not_one_contiguous_entry_span"
+      },
+      "after": {
+        "va": 5610380,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "not_one_contiguous_entry_span",
+        "detail": "not_one_contiguous_entry_span"
+      }
+    },
+    {
+      "name": "sub_00739D3C",
+      "bytes": 739,
+      "sample": "workflow-audit-20261016/calibration",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "after": {
+        "va": 7576892,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "11df646454ca78166084d030287d872e41073c135963f17e295521b3193b7c2e",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [
+            16
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 7576942,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7576957,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7576972,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7576987,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7577072,
+              "operand": "dword ptr [ebp + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7577259,
+              "operand": "dword ptr [ebp + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7577277,
+              "operand": "dword ptr [ebp + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7577370,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7577385,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7577400,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 7577555,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 27,
+            "target": 7577640,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 253,
+            "target": 7577664,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 299,
+            "target": 7577692,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 341,
+            "target": 7577716,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 615,
+            "target": 7577744,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 720,
+            "target": 7577768,
+            "kind": "image_immediate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sub_004ED24C",
+      "bytes": 11,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 5165644,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "0a3cf1b1b3eca1a3d8e489ea4beb1a02ce593540220e61239460dfff6cb7b512",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0041848C",
+      "bytes": 12,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 4293772,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "03821f6e9d8d3be4db0d904a324cb8ae52b204b42ca90de186b9b54afcac8931",
+        "abi": {
+          "ret_stack_bytes": [
+            16
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0062183C",
+      "bytes": 9,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 6428732,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "93ab45c9664ef81c3c18092b49b0e92dfaa97390d6ec3771eb60e4d78a7b0153",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0048CDB8",
+      "bytes": 1,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 4771256,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_007B257C",
+      "bytes": 47,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 8070524,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "0842d4d5ca4d5132956099bb5208d2004f188dc959c65151e520e2f9f1e951a3",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_004A3858",
+      "bytes": 30,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 4864088,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "6f58fa326c04db97480491bb032a89dfefae3f6f2ba26feb86682677f518732f",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_006BB9F4",
+      "bytes": 21,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 7059956,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "4ae82d9b89085ce1a4fab00b91fb07cbbcdd910246660c0b418640b3955bdfdf",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_008A8BA8",
+      "bytes": 14,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 9079720,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "385bfc0a374685717afb95e98f760e4e73b28595ae042f3840e8d3d5dd19b9bc",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_008A2E98",
+      "bytes": 34,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 9055896,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "c23d4cf8aae72c5ef6542c270e155ef624909b4ba46090360ad23aec9ee1fb5d",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0050FED0",
+      "bytes": 35,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 5308112,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "295f4d89c36fd874599fdbba6bf579afbc0f3446c1934ec8674b3034d5b22cbf",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_004E3598",
+      "bytes": 78,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 5125528,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "7f534c64e14ab11aacb2b9c355493503b760712cdef025703b724f6f5b8fa165",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -12,
+            -8,
+            -4,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0082F490",
+      "bytes": 61,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 8582288,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "79b8c2bb6fc0c25024085203e83928cbc3e40945b725498fc936b8cc960a9daa",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0068AE98",
+      "bytes": 37,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 6860440,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "73a629027212bc6a55c8d3da455479391427de539754cee060ec34c4f1ad4940",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_008A6BF4",
+      "bytes": 31,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 9071604,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "fb4727fd58c453b6ccffbf1d493bc939108cbd0d4cac35860a53a286ce8d125c",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0068AA98",
+      "bytes": 107,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 6859416,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "6be8389b9680e85cb13c9aa197d9b138369921f6496723dd2dac6db14d2f8e6c",
+        "abi": {
+          "ret_stack_bytes": [
+            8
+          ],
+          "frame_stack_offsets": [
+            8,
+            12
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0081FA78",
+      "bytes": 38,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "supported"
+      },
+      "after": {
+        "va": 8518264,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "21cba8920af9c8f3619c634849af8df5884a4803126be4865d9e28805112df7b",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_006AFC54",
+      "bytes": 53,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_image_data_requires_relocation_backend",
+        "detail": "graph_image_data_requires_relocation_backend"
+      },
+      "after": {
+        "va": 7011412,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "713e4cf167164ed4a9d73bf3303bdd0a4554a14e9daed92e34f2e9ebe956372d",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 17,
+            "target": 9419740,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sub_0052E738",
+      "bytes": 19,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "after": {
+        "va": 5433144,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "5157ed5c42d2d3246b8284ddaa3f931499c2b022a95ff68498c52963a99f594f",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 5433159,
+              "operand": "dword ptr [edx + 0x4c]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_0086EC08",
+      "bytes": 80,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "after": {
+        "va": 8842248,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "000243ba15a186ffe2ce6319484599165c01c1f4972ead9e5c3e0d77e4ad41f8",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 8842266,
+              "operand": "dword ptr [edx + 0x44]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8842303,
+              "operand": "dword ptr [edi + 0x3c]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "name": "sub_008B972C",
+      "bytes": 385,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_segment_or_seh_reference",
+        "detail": "graph_segment_or_seh_reference"
+      },
+      "after": {
+        "va": 9148204,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_segment_or_seh_reference",
+        "detail": "graph_segment_or_seh_reference"
+      }
+    },
+    {
+      "name": "sub_005A5AA0",
+      "bytes": 679,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_instruction_not_supported",
+        "detail": "graph_instruction_not_supported: fld"
+      },
+      "after": {
+        "va": 5921440,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "4cda319b6483b5a67917d171da0186edb68d91d10f696616e3f3d2d6dda8e7ec",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -28,
+            -24,
+            -20,
+            -16,
+            -12,
+            -8,
+            -1
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld",
+            "fcomp",
+            "fnstsw",
+            "fild",
+            "fdiv",
+            "fstp",
+            "wait",
+            "fild",
+            "fdivr",
+            "fstp",
+            "wait",
+            "fild",
+            "fdivr",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fild",
+            "fmul",
+            "fsubrp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fild",
+            "fmul",
+            "fsubp",
+            "fstp",
+            "wait",
+            "fld",
+            "fcomp",
+            "fnstsw",
+            "fld",
+            "fchs",
+            "fmul",
+            "fmul",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fadd",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fmul",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fsubr",
+            "fstp",
+            "wait",
+            "fild",
+            "fstp",
+            "wait",
+            "fild",
+            "fstp",
+            "wait",
+            "fild",
+            "fstp",
+            "wait",
+            "fild",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [
+            {
+              "address": 5921878,
+              "operand": "eax",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 5921913,
+              "operand": "eax",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 5921959,
+              "operand": "eax",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 5921994,
+              "operand": "eax",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 5922104,
+              "operand": "dword ptr [ebx + 0x9c]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 47,
+            "target": 5922120,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 132,
+            "target": 5922124,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 150,
+            "target": 5922128,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 166,
+            "target": 5922128,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 199,
+            "target": 5922132,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 223,
+            "target": 5922132,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 249,
+            "target": 5922136,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 347,
+            "target": 5922132,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 382,
+            "target": 5922132,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 417,
+            "target": 9422524,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 432,
+            "target": 9419612,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 467,
+            "target": 9419612,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 513,
+            "target": 9419612,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 548,
+            "target": 9419612,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sub_0072959C",
+      "bytes": 401,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_segment_or_seh_reference",
+        "detail": "graph_segment_or_seh_reference"
+      },
+      "after": {
+        "va": 7509404,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "0c7fd83cbbe797b07e4b32c99a70371c4460c5c6ae9985636695c077711a8230",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [
+            -8,
+            -4
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 17,
+            "target": 7509792,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 43,
+            "target": 7509816,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 73,
+            "target": 7509836,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 99,
+            "target": 7509856,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 118,
+            "target": 7509876,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 137,
+            "target": 7509896,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 156,
+            "target": 7509916,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 175,
+            "target": 7509936,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 194,
+            "target": 7509960,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 213,
+            "target": 7509988,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 232,
+            "target": 7510012,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 251,
+            "target": 7510040,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 269,
+            "target": 7510064,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 288,
+            "target": 7510096,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 307,
+            "target": 7510128,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 325,
+            "target": 7510156,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 340,
+            "target": 7510184,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 370,
+            "target": 7509799,
+            "kind": "image_immediate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sub_0073D864",
+      "bytes": 558,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "after": {
+        "va": 7592036,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "3ccbaaccd34dcbde408dbf62eec3557742d327ec9fd8549125aa697f5fe0b983",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 7592589,
+              "operand": "dword ptr [edx + 0x4c]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 11,
+            "target": 7592596,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 42,
+            "target": 9421576,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 64,
+            "target": 9421576,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 113,
+            "target": 9421576,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 167,
+            "target": 9421576,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 530,
+            "target": 9032156,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sub_0040883C",
+      "bytes": 6,
+      "sample": "recovery-pipeline-20261016/sol-repeat",
+      "before": {
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      },
+      "after": {
+        "va": 4229180,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "blocked",
+        "reason": "graph_indirect_control_flow",
+        "detail": "graph_indirect_control_flow"
+      }
+    }
+  ],
+  "claim": "Capability only. No source generated or accepted, no throughput or quota estimate."
+}

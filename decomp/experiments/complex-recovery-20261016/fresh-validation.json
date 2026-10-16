@@ -1,0 +1,865 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "fb98238827c0716fc419c848242f182a31fa78dce12c8b579839657a63849d66",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "94eaa7f75656b25a28f94d8e095d9484cb8d0b7a305e93c4b68df4abf845689b",
+    "seh_shape_sha256": "b3b42ee65dd67ed9312cea3f1297088e2fd7dd225888244a77b6b80e807d0f1d",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "original_probe_pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "2b2482d68c5e46ef2a5fe8a7f6a6606953497a5a551c23463f99910b59bb63ce",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "94eaa7f75656b25a28f94d8e095d9484cb8d0b7a305e93c4b68df4abf845689b",
+    "seh_shape_sha256": "b3b42ee65dd67ed9312cea3f1297088e2fd7dd225888244a77b6b80e807d0f1d",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "implementation": {
+    "recovery_gate.py": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "recovery_seh.py": "94eaa7f75656b25a28f94d8e095d9484cb8d0b7a305e93c4b68df4abf845689b",
+    "seh_supplement.py": "b3b42ee65dd67ed9312cea3f1297088e2fd7dd225888244a77b6b80e807d0f1d",
+    "delphi_abi.py": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "graph_link.py": "fb98238827c0716fc419c848242f182a31fa78dce12c8b579839657a63849d66",
+    "address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "fixed_image.py": "8e4b197310da3bc37e8148afccdbcdfd22b9a32765fbdf7c5bc8486378ee9297",
+    "library_batch.py": "0e9e54ea10658a95da85378f44494fa5ef0d431445a2b60f7fab1967b6dfda5f",
+    "primitive_recovery.py": "4f0a8f8f6f84c8097bff3eabb79a8235d6cf784c36ce29c6b0f3de1e9d946804",
+    "capstone": "5.0.7",
+    "runtime_catalog": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b"
+  },
+  "fresh_compilation": true,
+  "accepted": 5,
+  "bytes": 197,
+  "proofs": [
+    {
+      "name": "sub_00515720",
+      "bytes": 12,
+      "archived": {
+        "compiled_va": 4207704,
+        "compiled_size": 12,
+        "compiled_sha256": "981e882fd074c11787e4b39b3f98a7b8ec4dfabbd67cc646ed4bc3d1a860701c",
+        "native_sha256": "981e882fd074c11787e4b39b3f98a7b8ec4dfabbd67cc646ed4bc3d1a860701c",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "fresh_compile": {
+        "compiled_va": 4207704,
+        "compiled_size": 12,
+        "compiled_sha256": "981e882fd074c11787e4b39b3f98a7b8ec4dfabbd67cc646ed4bc3d1a860701c",
+        "native_sha256": "981e882fd074c11787e4b39b3f98a7b8ec4dfabbd67cc646ed4bc3d1a860701c",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004CC794",
+      "bytes": 40,
+      "archived": {
+        "compiled_va": 4207704,
+        "compiled_size": 40,
+        "compiled_sha256": "2e014c6c117035e4d01ebf394e9eca462c0e984a0ee4e66070fc901a2e5da36a",
+        "native_sha256": "1982095083f90bfc0dc154dcf80aec17a2949562ec373cac1206c3fd9641170e",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207735,
+            "native_target": 5031859,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "b3c74c00",
+            "dependency": null
+          },
+          {
+            "offset": 26,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207742,
+            "native_target": 5031866,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "bac74c00",
+            "dependency": null
+          },
+          {
+            "offset": 32,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4204936,
+            "native_target": 4214044,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "6485f3ff",
+            "dependency": null
+          },
+          {
+            "offset": 37,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207734,
+            "native_target": 5031858,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f8",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "fresh_compile": {
+        "compiled_va": 4207704,
+        "compiled_size": 40,
+        "compiled_sha256": "2e014c6c117035e4d01ebf394e9eca462c0e984a0ee4e66070fc901a2e5da36a",
+        "native_sha256": "1982095083f90bfc0dc154dcf80aec17a2949562ec373cac1206c3fd9641170e",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207735,
+            "native_target": 5031859,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "b3c74c00",
+            "dependency": null
+          },
+          {
+            "offset": 26,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207742,
+            "native_target": 5031866,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "bac74c00",
+            "dependency": null
+          },
+          {
+            "offset": 32,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4204936,
+            "native_target": 4214044,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "6485f3ff",
+            "dependency": null
+          },
+          {
+            "offset": 37,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207734,
+            "native_target": 5031858,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f8",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004EC3E8",
+      "bytes": 6,
+      "archived": {
+        "compiled_va": 4207704,
+        "compiled_size": 6,
+        "compiled_sha256": "ac41d7839a04c4d75590d5806f8c4d40eccddf6dd2ce74ed88a925727265f93e",
+        "native_sha256": "ac41d7839a04c4d75590d5806f8c4d40eccddf6dd2ce74ed88a925727265f93e",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 5161962,
+              "operand": "dword ptr [edx + 0x14]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "fresh_compile": {
+        "compiled_va": 4207704,
+        "compiled_size": 6,
+        "compiled_sha256": "ac41d7839a04c4d75590d5806f8c4d40eccddf6dd2ce74ed88a925727265f93e",
+        "native_sha256": "ac41d7839a04c4d75590d5806f8c4d40eccddf6dd2ce74ed88a925727265f93e",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 5161962,
+              "operand": "dword ptr [edx + 0x14]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_004A2888",
+      "bytes": 76,
+      "archived": {
+        "compiled_va": 4207704,
+        "compiled_size": 76,
+        "compiled_sha256": "097b1dffb2fac07fde418f6c72989652f700952a8f6dd31c1c224fcd60155da2",
+        "native_sha256": "097b1dffb2fac07fde418f6c72989652f700952a8f6dd31c1c224fcd60155da2",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            8
+          ],
+          "frame_stack_offsets": [
+            8,
+            12
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "fresh_compile": {
+        "compiled_va": 4207704,
+        "compiled_size": 76,
+        "compiled_sha256": "097b1dffb2fac07fde418f6c72989652f700952a8f6dd31c1c224fcd60155da2",
+        "native_sha256": "097b1dffb2fac07fde418f6c72989652f700952a8f6dd31c1c224fcd60155da2",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            8
+          ],
+          "frame_stack_offsets": [
+            8,
+            12
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "name": "sub_006AFABC",
+      "bytes": 63,
+      "archived": {
+        "compiled_va": 4207716,
+        "compiled_size": 63,
+        "compiled_sha256": "3733190db58361761d4e00c9c9e19954bcdfd7fe4787317519f2c4725df8ca10",
+        "native_sha256": "203f6ab1cca37c0423c938b59e10b0a1d202d138c5b4885d2a840472b643d033",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207768,
+            "native_target": 7011056,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f0fa6a00",
+            "dependency": null
+          },
+          {
+            "offset": 18,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 7362884,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "725e0500",
+            "dependency": null
+          },
+          {
+            "offset": 26,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207708,
+            "native_target": 7406192,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "96070600",
+            "dependency": null
+          },
+          {
+            "offset": 34,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207712,
+            "native_target": 8038792,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "a6ae0f00",
+            "dependency": null
+          },
+          {
+            "offset": 47,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207775,
+            "native_target": 7011063,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f7fa6a00",
+            "dependency": null
+          },
+          {
+            "offset": 53,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4204936,
+            "native_target": 4214044,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "2752d5ff",
+            "dependency": null
+          },
+          {
+            "offset": 58,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207767,
+            "native_target": 7011055,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f8",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4204936": 4214044,
+          "4207704": 7362884,
+          "4207708": 7406192,
+          "4207712": 8038792
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0,
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      },
+      "fresh_compile": {
+        "compiled_va": 4207716,
+        "compiled_size": 63,
+        "compiled_sha256": "3733190db58361761d4e00c9c9e19954bcdfd7fe4787317519f2c4725df8ca10",
+        "native_sha256": "203f6ab1cca37c0423c938b59e10b0a1d202d138c5b4885d2a840472b643d033",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207768,
+            "native_target": 7011056,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f0fa6a00",
+            "dependency": null
+          },
+          {
+            "offset": 18,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 7362884,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "725e0500",
+            "dependency": null
+          },
+          {
+            "offset": 26,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207708,
+            "native_target": 7406192,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "96070600",
+            "dependency": null
+          },
+          {
+            "offset": 34,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207712,
+            "native_target": 8038792,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "a6ae0f00",
+            "dependency": null
+          },
+          {
+            "offset": 47,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207775,
+            "native_target": 7011063,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f7fa6a00",
+            "dependency": null
+          },
+          {
+            "offset": 53,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4204936,
+            "native_target": 4214044,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "2752d5ff",
+            "dependency": null
+          },
+          {
+            "offset": 58,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207767,
+            "native_target": 7011055,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f8",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4204936": 4214044,
+          "4207704": 7362884,
+          "4207708": 7406192,
+          "4207712": 8038792
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0,
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    }
+  ],
+  "previous_positive_regression": [
+    {
+      "archive": "workflow-audit-20261016/calibration",
+      "original_pins": {
+        "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+        "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+        "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+        "bounds_checker_sha256": "8c5440fb5f3bc9ffb90de75d8412d11aa4cf3438e27116c6a4882479b92d2848",
+        "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+      },
+      "accepted": 12,
+      "bytes": 348,
+      "rows": {
+        "sub_0046B978": {
+          "status": "literal_exact",
+          "bytes": 1
+        },
+        "sub_0078E450": {
+          "status": "literal_exact",
+          "bytes": 7
+        },
+        "sub_00704738": {
+          "status": "address_resolved_exact",
+          "bytes": 31
+        },
+        "sub_0053C32C": {
+          "status": "address_resolved_exact",
+          "bytes": 20
+        },
+        "sub_004CC3C0": {
+          "status": "address_resolved_exact",
+          "bytes": 9
+        },
+        "sub_00768BD4": {
+          "status": "address_resolved_exact",
+          "bytes": 51
+        },
+        "sub_00546B54": {
+          "status": "address_resolved_exact",
+          "bytes": 46
+        },
+        "sub_006844BC": {
+          "status": "address_resolved_exact",
+          "bytes": 26
+        },
+        "sub_0068526C": {
+          "status": "address_resolved_exact",
+          "bytes": 43
+        },
+        "sub_005B4170": {
+          "status": "address_resolved_exact",
+          "bytes": 13
+        },
+        "sub_005655A0": {
+          "status": "address_resolved_exact",
+          "bytes": 71
+        },
+        "sub_005EE31C": {
+          "status": "address_resolved_exact",
+          "bytes": 30
+        }
+      }
+    },
+    {
+      "archive": "recovery-pipeline-20261016/sol-repeat",
+      "original_pins": {
+        "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+        "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+        "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+        "bounds_checker_sha256": "409664a3584a69fe9a1d7b8fc37159006682c52f1fc378ed364631a395312212",
+        "recovery_gate_sha256": "3da7679b4f68d040a9b3a192d39b5b70e69924d72968bd9814dbe9554980bc73",
+        "abi_helper_sha256": "b693a25f8ff25ff59f3ad6a8e9c35056fbd93b5862257f6b9f15c3344f6a7450",
+        "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+      },
+      "accepted": 11,
+      "bytes": 383,
+      "rows": {
+        "sub_004ED24C": {
+          "status": "literal_exact",
+          "bytes": 11
+        },
+        "sub_0041848C": {
+          "status": "literal_exact",
+          "bytes": 12
+        },
+        "sub_0048CDB8": {
+          "status": "literal_exact",
+          "bytes": 1
+        },
+        "sub_007B257C": {
+          "status": "address_resolved_exact",
+          "bytes": 47
+        },
+        "sub_006BB9F4": {
+          "status": "address_resolved_exact",
+          "bytes": 21
+        },
+        "sub_008A8BA8": {
+          "status": "address_resolved_exact",
+          "bytes": 14
+        },
+        "sub_0082F490": {
+          "status": "address_resolved_exact",
+          "bytes": 61
+        },
+        "sub_0068AE98": {
+          "status": "address_resolved_exact",
+          "bytes": 37
+        },
+        "sub_0081FA78": {
+          "status": "address_resolved_exact",
+          "bytes": 38
+        },
+        "sub_008A2E98": {
+          "status": "address_resolved_exact",
+          "bytes": 34
+        },
+        "sub_0068AA98": {
+          "status": "address_resolved_exact",
+          "bytes": 107
+        }
+      }
+    }
+  ],
+  "scope": "Complete exact body proof only; runtime/callee sources and behavior not proved"
+}
