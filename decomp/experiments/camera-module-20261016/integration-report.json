@@ -1,0 +1,40 @@
+{
+  "pins_before": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8044f87b32cf13fb1fcc326fd6cf0fe13104ad17f0257329fd9f2f7cb92c5dac",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "manifest_after_sha256": "4fade55dd6d6e6dc36ead76603602ce802f96863ae2dd115aaf99b3da52d262a",
+  "layers": [
+    {
+      "unit": "CameraPresets",
+      "bodies": 29,
+      "full_bytes": 3742,
+      "indexed_bytes": 3712,
+      "skipped": [
+        {
+          "name": "GetCameraInfoManager",
+          "va": 7406192,
+          "reason": "Already installed by another source layer"
+        }
+      ]
+    },
+    {
+      "unit": "CameraMotion",
+      "bodies": 9,
+      "full_bytes": 3868,
+      "indexed_bytes": 3868,
+      "skipped": []
+    }
+  ],
+  "new_source_coverage_bytes": 0,
+  "claim": "Integration of already proved source; no duplicate coverage credit. Compiler placeholders are never installed."
+}

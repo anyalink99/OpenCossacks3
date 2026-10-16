@@ -1,0 +1,654 @@
+
+ Start         Length     Name                   Class
+ 0001:00000000 00003B1CH .text                   CODE
+ 0002:00000000 000000B8H .data                   DATA
+ 0002:000000B8 00000665H .bss                    BSS
+
+
+Detailed map of segments
+
+ 0001:00000000 00002903 C=CODE     S=.text    G=(none)   M=System   ACBP=A9
+ 0001:00002904 000001CC C=CODE     S=.text    G=(none)   M=SysInit  ACBP=A9
+ 0001:00002AD0 00000FE4 C=CODE     S=.text    G=(none)   M=CameraPresets ACBP=A9
+ 0001:00003AB4 00000065 C=CODE     S=.text    G=(none)   M=Pilot    ACBP=A9
+ 0002:00000000 0000008C C=DATA     S=.data    G=DGROUP   M=System   ACBP=A9
+ 0002:0000008C 0000002C C=DATA     S=.data    G=DGROUP   M=SysInit  ACBP=A9
+ 0002:00001000 0000064C C=BSS      S=.bss     G=DGROUP   M=System   ACBP=A9
+ 0002:0000164C 00000014 C=BSS      S=.bss     G=DGROUP   M=SysInit  ACBP=A9
+ 0002:00001660 00000004 C=BSS      S=.bss     G=DGROUP   M=CameraPresets ACBP=A9
+
+
+  Address         Publics by Name
+
+ 0002:00001658       .1
+ 0002:00001660       .3
+ 0002:000015A4       .5
+ 0001:00001548       @Close
+ 0001:000024C4       @CopyArray
+ 0001:000023A8       @CopyRecord
+ 0001:000025DC       @DispCallByIDError
+ 0001:000025CC       @Dispose
+ 0001:00001A4C       @DoneExcept
+ 0001:00002620       @DynArrayAsg
+ 0001:000025E4       @DynArrayClear
+ 0001:00001B34       @ExceptionHandler
+ 0001:00002384       @Finalize
+ 0001:00002298       @FinalizeArray
+ 0001:0000224C       @FinalizeRecord
+ 0001:0000178C       @FpuInit
+ 0001:000016C8       @FpuMaskInit
+ 0001:00001474       @FreeMem
+ 0001:00001454       @GetMem
+ 0001:00002A04       @GetTls
+ 0001:00001F94       @Halt
+ 0001:00001EBC       @Halt0
+ 0001:00001894       @HandleAnyException
+ 0001:000019C0       @HandleFinally
+ 0001:00002240       @Initialize
+ 0001:000021AC       @InitializeArray
+ 0001:0000217C       @InitializeRecord
+ 0001:00002A50       @InitLib
+ 0001:00002724       @IntfClear
+ 0001:0000273C       @IntfCopy
+ 0001:00001698       @isNECWindows
+ 0001:00001FD0       @LStrArrayClr
+ 0001:00002000       @LStrAsg
+ 0001:00001FAC       @LStrClr
+ 0001:000020D8       @LStrFromArray
+ 0001:0000209C       @LStrFromPCharLen
+ 0001:000020CC       @LStrFromString
+ 0001:00002044       @LStrLAsg
+ 0001:000020F0       @LStrToString
+ 0001:000025B8       @New
+ 0001:00002070       @NewAnsiString
+ 0001:000015A0       @PStrNCpy
+ 0001:000019F8       @RaiseAgain
+ 0001:00001FA0       @RunError
+ 0001:00001CDC       @StartLib
+ 0001:00001A7C       @TryFinallyExit
+ 0001:000015BC       @ValLong
+ 0001:00002280       @VarClr
+ 0001:00002390       @VarCopy
+ 0001:00002134       @WStrArrayClr
+ 0001:00002158       @WStrAsg
+ 0001:0000211C       @WStrClr
+ 0001:00000160       AddBlockAfter
+ 0001:000031BC       AddCameraInfo
+ 0002:0000159C       AllocMemCount
+ 0002:000015A0       AllocMemSize
+ 0001:00002934       AllocTlsBuffer
+ 0001:00002B24       ApplyCameraView
+ 0002:000015F4       avail
+ 0002:000015CC       blockDescBlockList
+ 0002:000015D0       blockDescFreeList
+ 0001:0000335C       CameraInfoAssignFromCamera
+ 0001:000034E0       CameraInfoLoadToCurrentView
+ 0001:00003834       CameraInfoLoadWithProperties
+ 0001:000035A0       CameraInfoNormalizeToElastic
+ 0001:00003614       CameraInfoNormalizeToFreeRotation
+ 0001:00003688       CameraInfoReadDepthOfView
+ 0001:00003780       CameraInfoReadProperties
+ 0001:00003414       CameraInfoSaveFromCurrentView
+ 0001:00003980       CameraInfoSaveWithProperties
+ 0001:00003708       CameraInfoWriteDepthOfView
+ 0001:00003AAC       CameraPresets
+ 0001:0000300C       CaptureCameraView
+ 0001:00001810       CheckJmp
+ 0002:0000102C       CmdLine
+ 0002:00001028       CmdShow
+ 0001:00000440       Commit
+ 0002:00001610       committedRoot
+ 0002:00001608       curAlloc
+ 0002:00000018       DebugHook
+ 0001:000004D4       Decommit
+ 0001:00000AF0       DecommitFree
+ 0002:000015E4       decommittedRoot
+ 0002:00000014       Default8087CW
+ 0002:000015A8       DefaultUserCodePage
+ 0001:00000190       DeleteBlock
+ 0001:000031F8       DeleteCameraInfo
+ 0001:00000100       DeleteCriticalSection
+ 0001:00000938       DeleteFree
+ 0002:0000007C       dig
+ 0002:00001000       DispCallByIDProc
+ 0002:00001654       DllProc
+ 0001:000000F0       EnterCriticalSection
+ 0002:00000054       errCaption
+ 0001:000014EC       Error
+ 0002:00000004       ErrorAddr
+ 0001:000014A0       ErrorAt
+ 0002:00001008       ErrorProc
+ 0002:000013D0       ErrOutput
+ 0002:0000100C       ExceptObjProc
+ 0002:00001004       ExceptProc
+ 0002:00000000       ExitCode
+ 0001:00001E00       ExitDll
+ 0002:00001030       ExitProc
+ 0001:00000034       ExitProcess
+ 0002:00001018       ExitProcessProc
+ 0001:000029E0       ExitProcessTLS
+ 0001:000029B8       ExitThreadTLS
+ 0002:00000008       FileMode
+ 0001:00000A20       FillAfterGap
+ 0001:000009CC       FillBeforeGap
+ 0001:00000AB8       FillerSizeAfterGap
+ 0001:00000A48       FillerSizeBeforeGap
+ 0001:00002A98       Finalization
+ 0001:000027DC       Finalization
+ 0001:00003AB4       Finalization
+ 0001:00003A7C       Finalization
+ 0001:00001C1C       FinalizeUnits
+ 0001:0000099C       FindCommitted
+ 0001:00000708       FreeCommitted
+ 0001:00000C28       FreeCurAlloc
+ 0001:00000044       FreeLibrary
+ 0001:00000388       FreeSpace
+ 0001:00002AFC       GetAbsolutePosition
+ 0001:00000108       GetBlockDesc
+ 0001:00003270       GetCameraInfoCount
+ 0001:00003144       GetCameraInfoManager
+ 0001:00003284       GetCameraInfoNameByIndex
+ 0001:000032F4       GetCameraInfoSmoothingChange
+ 0001:00003340       GetCameraInfoSmoothingTime
+ 0001:00003154       GetCameraManager
+ 0001:000000A4       GetCmdShow
+ 0001:0000004C       GetCommandLine
+ 0001:00000554       GetCommitted
+ 0001:000005E4       GetCommittedAt
+ 0001:00000094       GetCurrentThreadId
+ 0001:00002C20       GetDMScriptRoot
+ 0001:00001690       GetKeyboardType
+ 0001:00000054       GetLocaleInfo
+ 0001:000002AC       GetSpace
+ 0001:00000310       GetSpaceAt
+ 0001:0000005C       GetStartupInfo
+ 0001:0000000C       GetStdHandle
+ 0001:00000064       GetThreadLocale
+ 0001:00002940       GetTlsSize
+ 0001:0000009C       GetVersion
+ 0002:000015B0       heapErrorCode
+ 0002:000015B4       heapLock
+ 0002:00001650       HInstance
+ 0001:00000794       InitAllocator
+ 0002:00001620       InitContext
+ 0001:000000E8       InitializeCriticalSection
+ 0002:000015AC       initialized
+ 0001:00002A44       InitializeModule
+ 0001:00002B70       InitPreset
+ 0001:0000298C       InitProcessTLS
+ 0001:00002948       InitThreadTLS
+ 0001:00001C7C       InitUnits
+ 0002:00001038       Input
+ 0001:00000BA0       InsertFree
+ 0001:000009FC       InternalFreeMem
+ 0002:00001034       IsConsole
+ 0002:00001024       IsLibrary
+ 0002:00001035       IsMultiThread
+ 0002:0000001C       JITEnable
+ 0001:00002768       LCIDToCodePage
+ 0001:000000F8       LeaveCriticalSection
+ 0002:00000024       LibModuleList
+ 0001:00002B68       ListAdd
+ 0001:00002B6C       ListDelete
+ 0001:00002C24       ListGetItem
+ 0001:00002904       LocalAlloc
+ 0001:000000C8       LocalAlloc
+ 0001:000000D0       LocalFree
+ 0001:0000290C       LocalFree
+ 0002:0000101C       MainInstance
+ 0002:00001020       MainThreadID
+ 0001:00000158       MakeEmpty
+ 0001:00001DA4       MakeErrorMessage
+ 0001:00002B28       MakeVector
+ 0001:00001A94       MapToRunError
+ 0002:0000002C       MemoryManager
+ 0001:000001A8       MergeBlockAfter
+ 0001:00000C74       MergeCommit
+ 0001:0000003C       MessageBox
+ 0002:00000090       Module
+ 0002:0000164C       ModuleIsLib
+ 0002:00000028       ModuleUnloadList
+ 0001:00001508       Move
+ 0001:00002B64       NamesEqual
+ 0001:00000D00       NewCommit
+ 0001:00000D2C       NewCommitAt
+ 0002:00000020       NoErrMsg
+ 0001:0000313C       NormalizeElastic
+ 0001:00003140       NormalizeFreeRotation
+ 0001:000017FC       NotifyAnyExcept
+ 0001:000017E4       NotifyExcept
+ 0001:00001830       NotifyExceptFinally
+ 0001:00002648       NotifyModuleUnload
+ 0001:000017C0       NotifyNonDelphiException
+ 0001:000017A4       NotifyReRaise
+ 0001:00001858       NotifyTerminate
+ 0001:00001874       NotifyUnhandled
+ 0002:00001204       Output
+ 0001:00003B04       Pilot
+ 0001:00002CE0       PresetAdd
+ 0001:00002DB8       PresetApply
+ 0001:00002D74       PresetAssign
+ 0001:00003168       PresetByIndex
+ 0001:0000317C       PresetByName
+ 0001:00002D30       PresetDeleteIndex
+ 0001:0000319C       PresetDeleteName
+ 0001:00002C28       PresetIndexOf
+ 0001:00000014       RaiseException
+ 0002:00001010       RaiseExceptionProc
+ 0001:0000006C       RegCloseKey
+ 0001:000026A4       RegisterModule
+ 0001:00000074       RegOpenKeyEx
+ 0001:0000007C       RegQueryValueEx
+ 0002:00000038       reMap
+ 0002:00001604       remBytes
+ 0001:00000218       RemoveBlock
+ 0001:000011B4       ResizeInPlace
+ 0002:00001600       rover
+ 0001:0000001C       RtlUnwind
+ 0002:00001014       RTLUnwindProc
+ 0002:0000005C       runErrMsg
+ 0001:00001494       RunErrorAt
+ 0001:00000D60       SearchSmallBlocks
+ 0001:00002B00       SetAbsolutePosition
+ 0001:000032D4       SetCameraInfoSmoothingChange
+ 0001:00003308       SetCameraInfoSmoothingTime
+ 0001:00001BD4       SetExceptionHandler
+ 0001:00002B08       SetFocalLength
+ 0001:000014F8       SetInOutRes
+ 0001:00002B5C       SetTransformPosition
+ 0001:00002B04       SetTransformVector
+ 0002:0000160C       smallTab
+ 0002:000015D4       spaceRoot
+ 0001:00002B60       StartCameraMovement
+ 0001:00002B40       SubtractVector
+ 0001:00001010       SysFreeMem
+ 0001:0000008C       SysFreeString
+ 0001:00000E80       SysGetMem
+ 0001:00002AC8       SysInit
+ 0001:00001390       SysReallocMem
+ 0001:00000084       SysReAllocStringLen
+ 0001:00002830       System
+ 0002:00001036       Test8086
+ 0001:00002914       TlsAlloc
+ 0002:0000165C       tlsBuffer
+ 0001:0000291C       TlsFree
+ 0001:00002924       TlsGetValue
+ 0002:0000008C       TlsIndex
+ 0002:FFBFB008       TlsLast
+ 0002:000000A8       TlsProc
+ 0001:0000292C       TlsSetValue
+ 0001:00003014       TNativeLiveCamera.Capture
+ 0001:00002D38       TNativePresetManager.DeleteIndex
+ 0001:00002C34       TNativePresetManager.DeleteItem
+ 0001:00002C30       TNativePresetManager.GetItem
+ 0001:00002C38       TNativePresetManager.IndexOf
+ 0001:00001798       TObject.Free
+ 0001:00000D8C       TryHarder
+ 0001:00000024       UnhandledExceptionFilter
+ 0001:00000858       UninitAllocator
+ 0001:000026B4       UnregisterModule
+ 0001:00001BF4       UnsetExceptionHandler
+ 0002:0000000C       VarClearProc
+ 0002:00000010       VarCopyProc
+ 0001:00002B10       Vector4To3
+ 0001:000000D8       VirtualAlloc
+ 0001:000000E0       VirtualFree
+ 0001:00001E30       WriteErrorMessage
+ 0001:0000002C       WriteFile
+ 0001:00002114       WStrError
+
+
+  Address         Publics by Value
+
+ 0002:FFBFB008       TlsLast
+ 0001:0000000C       GetStdHandle
+ 0001:00000014       RaiseException
+ 0001:0000001C       RtlUnwind
+ 0001:00000024       UnhandledExceptionFilter
+ 0001:0000002C       WriteFile
+ 0001:00000034       ExitProcess
+ 0001:0000003C       MessageBox
+ 0001:00000044       FreeLibrary
+ 0001:0000004C       GetCommandLine
+ 0001:00000054       GetLocaleInfo
+ 0001:0000005C       GetStartupInfo
+ 0001:00000064       GetThreadLocale
+ 0001:0000006C       RegCloseKey
+ 0001:00000074       RegOpenKeyEx
+ 0001:0000007C       RegQueryValueEx
+ 0001:00000084       SysReAllocStringLen
+ 0001:0000008C       SysFreeString
+ 0001:00000094       GetCurrentThreadId
+ 0001:0000009C       GetVersion
+ 0001:000000A4       GetCmdShow
+ 0001:000000C8       LocalAlloc
+ 0001:000000D0       LocalFree
+ 0001:000000D8       VirtualAlloc
+ 0001:000000E0       VirtualFree
+ 0001:000000E8       InitializeCriticalSection
+ 0001:000000F0       EnterCriticalSection
+ 0001:000000F8       LeaveCriticalSection
+ 0001:00000100       DeleteCriticalSection
+ 0001:00000108       GetBlockDesc
+ 0001:00000158       MakeEmpty
+ 0001:00000160       AddBlockAfter
+ 0001:00000190       DeleteBlock
+ 0001:000001A8       MergeBlockAfter
+ 0001:00000218       RemoveBlock
+ 0001:000002AC       GetSpace
+ 0001:00000310       GetSpaceAt
+ 0001:00000388       FreeSpace
+ 0001:00000440       Commit
+ 0001:000004D4       Decommit
+ 0001:00000554       GetCommitted
+ 0001:000005E4       GetCommittedAt
+ 0001:00000708       FreeCommitted
+ 0001:00000794       InitAllocator
+ 0001:00000858       UninitAllocator
+ 0001:00000938       DeleteFree
+ 0001:0000099C       FindCommitted
+ 0001:000009CC       FillBeforeGap
+ 0001:000009FC       InternalFreeMem
+ 0001:00000A20       FillAfterGap
+ 0001:00000A48       FillerSizeBeforeGap
+ 0001:00000AB8       FillerSizeAfterGap
+ 0001:00000AF0       DecommitFree
+ 0001:00000BA0       InsertFree
+ 0001:00000C28       FreeCurAlloc
+ 0001:00000C74       MergeCommit
+ 0001:00000D00       NewCommit
+ 0001:00000D2C       NewCommitAt
+ 0001:00000D60       SearchSmallBlocks
+ 0001:00000D8C       TryHarder
+ 0001:00000E80       SysGetMem
+ 0001:00001010       SysFreeMem
+ 0001:000011B4       ResizeInPlace
+ 0001:00001390       SysReallocMem
+ 0001:00001454       @GetMem
+ 0001:00001474       @FreeMem
+ 0001:00001494       RunErrorAt
+ 0001:000014A0       ErrorAt
+ 0001:000014EC       Error
+ 0001:000014F8       SetInOutRes
+ 0001:00001508       Move
+ 0001:00001548       @Close
+ 0001:000015A0       @PStrNCpy
+ 0001:000015BC       @ValLong
+ 0001:00001690       GetKeyboardType
+ 0001:00001698       @isNECWindows
+ 0001:000016C8       @FpuMaskInit
+ 0001:0000178C       @FpuInit
+ 0001:00001798       TObject.Free
+ 0001:000017A4       NotifyReRaise
+ 0001:000017C0       NotifyNonDelphiException
+ 0001:000017E4       NotifyExcept
+ 0001:000017FC       NotifyAnyExcept
+ 0001:00001810       CheckJmp
+ 0001:00001830       NotifyExceptFinally
+ 0001:00001858       NotifyTerminate
+ 0001:00001874       NotifyUnhandled
+ 0001:00001894       @HandleAnyException
+ 0001:000019C0       @HandleFinally
+ 0001:000019F8       @RaiseAgain
+ 0001:00001A4C       @DoneExcept
+ 0001:00001A7C       @TryFinallyExit
+ 0001:00001A94       MapToRunError
+ 0001:00001B34       @ExceptionHandler
+ 0001:00001BD4       SetExceptionHandler
+ 0001:00001BF4       UnsetExceptionHandler
+ 0001:00001C1C       FinalizeUnits
+ 0001:00001C7C       InitUnits
+ 0001:00001CDC       @StartLib
+ 0001:00001DA4       MakeErrorMessage
+ 0001:00001E00       ExitDll
+ 0001:00001E30       WriteErrorMessage
+ 0001:00001EBC       @Halt0
+ 0001:00001F94       @Halt
+ 0001:00001FA0       @RunError
+ 0001:00001FAC       @LStrClr
+ 0001:00001FD0       @LStrArrayClr
+ 0001:00002000       @LStrAsg
+ 0001:00002044       @LStrLAsg
+ 0001:00002070       @NewAnsiString
+ 0001:0000209C       @LStrFromPCharLen
+ 0001:000020CC       @LStrFromString
+ 0001:000020D8       @LStrFromArray
+ 0001:000020F0       @LStrToString
+ 0001:00002114       WStrError
+ 0001:0000211C       @WStrClr
+ 0001:00002134       @WStrArrayClr
+ 0001:00002158       @WStrAsg
+ 0001:0000217C       @InitializeRecord
+ 0001:000021AC       @InitializeArray
+ 0001:00002240       @Initialize
+ 0001:0000224C       @FinalizeRecord
+ 0001:00002280       @VarClr
+ 0001:00002298       @FinalizeArray
+ 0001:00002384       @Finalize
+ 0001:00002390       @VarCopy
+ 0001:000023A8       @CopyRecord
+ 0001:000024C4       @CopyArray
+ 0001:000025B8       @New
+ 0001:000025CC       @Dispose
+ 0001:000025DC       @DispCallByIDError
+ 0001:000025E4       @DynArrayClear
+ 0001:00002620       @DynArrayAsg
+ 0001:00002648       NotifyModuleUnload
+ 0001:000026A4       RegisterModule
+ 0001:000026B4       UnregisterModule
+ 0001:00002724       @IntfClear
+ 0001:0000273C       @IntfCopy
+ 0001:00002768       LCIDToCodePage
+ 0001:000027DC       Finalization
+ 0001:00002830       System
+ 0001:00002904       LocalAlloc
+ 0001:0000290C       LocalFree
+ 0001:00002914       TlsAlloc
+ 0001:0000291C       TlsFree
+ 0001:00002924       TlsGetValue
+ 0001:0000292C       TlsSetValue
+ 0001:00002934       AllocTlsBuffer
+ 0001:00002940       GetTlsSize
+ 0001:00002948       InitThreadTLS
+ 0001:0000298C       InitProcessTLS
+ 0001:000029B8       ExitThreadTLS
+ 0001:000029E0       ExitProcessTLS
+ 0001:00002A04       @GetTls
+ 0001:00002A44       InitializeModule
+ 0001:00002A50       @InitLib
+ 0001:00002A98       Finalization
+ 0001:00002AC8       SysInit
+ 0001:00002AFC       GetAbsolutePosition
+ 0001:00002B00       SetAbsolutePosition
+ 0001:00002B04       SetTransformVector
+ 0001:00002B08       SetFocalLength
+ 0001:00002B10       Vector4To3
+ 0001:00002B24       ApplyCameraView
+ 0001:00002B28       MakeVector
+ 0001:00002B40       SubtractVector
+ 0001:00002B5C       SetTransformPosition
+ 0001:00002B60       StartCameraMovement
+ 0001:00002B64       NamesEqual
+ 0001:00002B68       ListAdd
+ 0001:00002B6C       ListDelete
+ 0001:00002B70       InitPreset
+ 0001:00002C20       GetDMScriptRoot
+ 0001:00002C24       ListGetItem
+ 0001:00002C28       PresetIndexOf
+ 0001:00002C30       TNativePresetManager.GetItem
+ 0001:00002C34       TNativePresetManager.DeleteItem
+ 0001:00002C38       TNativePresetManager.IndexOf
+ 0001:00002CE0       PresetAdd
+ 0001:00002D30       PresetDeleteIndex
+ 0001:00002D38       TNativePresetManager.DeleteIndex
+ 0001:00002D74       PresetAssign
+ 0001:00002DB8       PresetApply
+ 0001:0000300C       CaptureCameraView
+ 0001:00003014       TNativeLiveCamera.Capture
+ 0001:0000313C       NormalizeElastic
+ 0001:00003140       NormalizeFreeRotation
+ 0001:00003144       GetCameraInfoManager
+ 0001:00003154       GetCameraManager
+ 0001:00003168       PresetByIndex
+ 0001:0000317C       PresetByName
+ 0001:0000319C       PresetDeleteName
+ 0001:000031BC       AddCameraInfo
+ 0001:000031F8       DeleteCameraInfo
+ 0001:00003270       GetCameraInfoCount
+ 0001:00003284       GetCameraInfoNameByIndex
+ 0001:000032D4       SetCameraInfoSmoothingChange
+ 0001:000032F4       GetCameraInfoSmoothingChange
+ 0001:00003308       SetCameraInfoSmoothingTime
+ 0001:00003340       GetCameraInfoSmoothingTime
+ 0001:0000335C       CameraInfoAssignFromCamera
+ 0001:00003414       CameraInfoSaveFromCurrentView
+ 0001:000034E0       CameraInfoLoadToCurrentView
+ 0001:000035A0       CameraInfoNormalizeToElastic
+ 0001:00003614       CameraInfoNormalizeToFreeRotation
+ 0001:00003688       CameraInfoReadDepthOfView
+ 0001:00003708       CameraInfoWriteDepthOfView
+ 0001:00003780       CameraInfoReadProperties
+ 0001:00003834       CameraInfoLoadWithProperties
+ 0001:00003980       CameraInfoSaveWithProperties
+ 0001:00003A7C       Finalization
+ 0001:00003AAC       CameraPresets
+ 0001:00003AB4       Finalization
+ 0001:00003B04       Pilot
+ 0002:00000000       ExitCode
+ 0002:00000004       ErrorAddr
+ 0002:00000008       FileMode
+ 0002:0000000C       VarClearProc
+ 0002:00000010       VarCopyProc
+ 0002:00000014       Default8087CW
+ 0002:00000018       DebugHook
+ 0002:0000001C       JITEnable
+ 0002:00000020       NoErrMsg
+ 0002:00000024       LibModuleList
+ 0002:00000028       ModuleUnloadList
+ 0002:0000002C       MemoryManager
+ 0002:00000038       reMap
+ 0002:00000054       errCaption
+ 0002:0000005C       runErrMsg
+ 0002:0000007C       dig
+ 0002:0000008C       TlsIndex
+ 0002:00000090       Module
+ 0002:000000A8       TlsProc
+ 0002:00001000       DispCallByIDProc
+ 0002:00001004       ExceptProc
+ 0002:00001008       ErrorProc
+ 0002:0000100C       ExceptObjProc
+ 0002:00001010       RaiseExceptionProc
+ 0002:00001014       RTLUnwindProc
+ 0002:00001018       ExitProcessProc
+ 0002:0000101C       MainInstance
+ 0002:00001020       MainThreadID
+ 0002:00001024       IsLibrary
+ 0002:00001028       CmdShow
+ 0002:0000102C       CmdLine
+ 0002:00001030       ExitProc
+ 0002:00001034       IsConsole
+ 0002:00001035       IsMultiThread
+ 0002:00001036       Test8086
+ 0002:00001038       Input
+ 0002:00001204       Output
+ 0002:000013D0       ErrOutput
+ 0002:0000159C       AllocMemCount
+ 0002:000015A0       AllocMemSize
+ 0002:000015A4       .5
+ 0002:000015A8       DefaultUserCodePage
+ 0002:000015AC       initialized
+ 0002:000015B0       heapErrorCode
+ 0002:000015B4       heapLock
+ 0002:000015CC       blockDescBlockList
+ 0002:000015D0       blockDescFreeList
+ 0002:000015D4       spaceRoot
+ 0002:000015E4       decommittedRoot
+ 0002:000015F4       avail
+ 0002:00001600       rover
+ 0002:00001604       remBytes
+ 0002:00001608       curAlloc
+ 0002:0000160C       smallTab
+ 0002:00001610       committedRoot
+ 0002:00001620       InitContext
+ 0002:0000164C       ModuleIsLib
+ 0002:00001650       HInstance
+ 0002:00001654       DllProc
+ 0002:00001658       .1
+ 0002:0000165C       tlsBuffer
+ 0002:00001660       .3
+
+
+Line numbers for CameraPresets(CameraPresets.pas) segment .text
+
+   167 0001:00002AFC   168 0001:00002B00   169 0001:00002B04   170 0001:00002B08
+   170 0001:00002B0B   171 0001:00002B10   171 0001:00002B20   172 0001:00002B24
+   172 0001:00002B26   173 0001:00002B28   173 0001:00002B3C   174 0001:00002B40
+   174 0001:00002B5B   175 0001:00002B5C   176 0001:00002B60   177 0001:00002B64
+   177 0001:00002B66   178 0001:00002B68   178 0001:00002B6B   179 0001:00002B6C
+   181 0001:00002B70   182 0001:00002B71   183 0001:00002B79   184 0001:00002B7B
+   185 0001:00002B8A   186 0001:00002B9D   187 0001:00002BAE   188 0001:00002BBF
+   189 0001:00002BDB   190 0001:00002BEF   191 0001:00002C07   193 0001:00002C17
+   195 0001:00002C1B   196 0001:00002C1D   197 0001:00002C20   197 0001:00002C22
+   198 0001:00002C24   198 0001:00002C26   200 0001:00002C28   200 0001:00002C2D
+   201 0001:00002C30   201 0001:00002C32   202 0001:00002C34   205 0001:00002C38
+   206 0001:00002C5D   207 0001:00002C64   208 0001:00002C72   209 0001:00002C7E
+   210 0001:00002CAD   207 0001:00002CAE   211 0001:00002CD6   215 0001:00002CE0
+   216 0001:00002CE7   217 0001:00002CF3   218 0001:00002D28   219 0001:00002D2B
+   221 0001:00002D30   221 0001:00002D35   223 0001:00002D38   224 0001:00002D3E
+   225 0001:00002D4A   226 0001:00002D6C   227 0001:00002D6E   230 0001:00002D74
+   231 0001:00002D7D   232 0001:00002D85   233 0001:00002DAE   234 0001:00002DB0
+   237 0001:00002DB8   238 0001:00002DC2   239 0001:00002DCA   240 0001:00002DD3
+   241 0001:00002DD9   242 0001:00002DF1   244 0001:00002DFC   245 0001:00002E10
+   246 0001:00002E1C   247 0001:00002E2B   248 0001:00002E32   249 0001:00002E3F
+   250 0001:00002E4D   251 0001:00002E65   252 0001:00002E74   253 0001:00002EA5
+   254 0001:00002ED6   255 0001:00002F03   256 0001:00002F15   257 0001:00002F27
+   258 0001:00002F4B   259 0001:00002F69   260 0001:00002F70   262 0001:00002F81
+   263 0001:00002F90   264 0001:00002FA2   265 0001:00002FB4   266 0001:00002FD8
+   267 0001:00002FF6   269 0001:00002FFD   270 0001:00003001   271 0001:00003003
+   273 0001:0000300C   273 0001:00003011   275 0001:00003014   276 0001:0000301A
+   277 0001:00003022   278 0001:00003031   279 0001:00003040   280 0001:0000304F
+   281 0001:00003058   282 0001:00003061   283 0001:0000306A   284 0001:00003073
+   285 0001:0000307C   286 0001:00003085   287 0001:0000308E   288 0001:00003097
+   289 0001:000030A0   290 0001:000030A9   291 0001:000030B2   292 0001:000030BB
+   293 0001:000030C4   294 0001:000030CD   295 0001:000030D6   296 0001:000030DF
+   297 0001:000030ED   298 0001:000030FB   299 0001:00003104   300 0001:0000310D
+   301 0001:00003116   302 0001:0000311F   303 0001:00003128   304 0001:00003131
+   306 0001:00003136   307 0001:00003138   308 0001:0000313C   309 0001:00003140
+   312 0001:00003144   312 0001:00003150   314 0001:00003154   314 0001:00003164
+   317 0001:00003168   318 0001:00003177   319 0001:0000317A   322 0001:0000317C
+   323 0001:0000317F   324 0001:00003186   325 0001:00003199   328 0001:0000319C
+   329 0001:0000319F   330 0001:000031A6   331 0001:000031B8   332 0001:000031BA
+   334 0001:000031BC   334 0001:000031F2   337 0001:000031F8   337 0001:00003269
+   339 0001:00003270   339 0001:00003280   341 0001:00003284   342 0001:0000328F
+   343 0001:000032A5   344 0001:000032C4   345 0001:000032CB   347 0001:000032D4
+   347 0001:000032ED   349 0001:000032F4   349 0001:00003307   352 0001:00003308
+   352 0001:00003336   354 0001:00003340   354 0001:0000335A   357 0001:0000335C
+   358 0001:00003367   359 0001:00003396   360 0001:000033C5   361 0001:000033CD
+   364 0001:0000340B   367 0001:00003414   368 0001:0000341E   369 0001:0000344D
+   370 0001:00003455   371 0001:00003471   372 0001:0000348D   373 0001:000034A9
+   375 0001:000034D7   378 0001:000034E0   379 0001:000034EA   380 0001:00003519
+   381 0001:0000351D   382 0001:00003539   383 0001:00003555   384 0001:00003571
+   386 0001:00003599   389 0001:000035A0   390 0001:000035AA   391 0001:000035D9
+   393 0001:0000360B   396 0001:00003614   397 0001:0000361E   398 0001:0000364D
+   400 0001:0000367F   402 0001:00003688   403 0001:00003695   404 0001:0000369A
+   405 0001:000036CA   406 0001:000036FF   408 0001:00003708   409 0001:00003715
+   410 0001:00003745   411 0001:00003777   414 0001:00003780   415 0001:0000378E
+   416 0001:00003790   417 0001:000037C0   418 0001:000037EC   419 0001:00003804
+   420 0001:00003810   421 0001:0000381C   422 0001:00003828   424 0001:0000382C
+   428 0001:00003834   429 0001:0000383A   431 0001:0000387C   432 0001:00003883
+   433 0001:000038A5   434 0001:000038C5   435 0001:000038DB   436 0001:00003903
+   437 0001:0000392B   439 0001:00003941   440 0001:0000395F   442 0001:00003977
+   443 0001:00003979   446 0001:00003980   447 0001:0000398E   448 0001:00003990
+   449 0001:000039B2   450 0001:000039D2   451 0001:00003A02   452 0001:00003A30
+   453 0001:00003A4A   455 0001:00003A72   456 0001:00003AAC   456 0001:00003AB3
+
+Line numbers for Pilot(Pilot.dpr) segment .text
+
+    48 0001:00003B04    48 0001:00003B14
+
+Bound resource files
+
+C:\Users\stasi\AppData\Local\Temp\dtfAC70.tmp
+
+
+Program entry point at 0001:00003B04
