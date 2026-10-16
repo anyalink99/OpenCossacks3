@@ -108,10 +108,10 @@ recovery has stopped at the requested threshold.
 
 Sanitized snapshots are stored as `usage-parent-before.json`,
 `usage-agent-before.json`, `usage-threshold.json`, `usage-agent-after.json` and
-`usage-final.json`.
+`usage-final.json` and `usage-post-commit.json`.
 The account-wide weekly `codex.primary` window has 10,080 minutes and reset
 timestamp `1792649594`. At the agent baseline (01:48:35 UTC) and the ending
-observation (02:08:34 UTC), the tool displayed **15% used → 15% used**, a visible
+observation (02:11:29 UTC, after commit/push), the tool displayed **15% used → 15% used**, a visible
 delta of **0 percentage points** for **3,868 new indexed bytes**.
 
 That integer reading does **not** establish zero consumption. It is an

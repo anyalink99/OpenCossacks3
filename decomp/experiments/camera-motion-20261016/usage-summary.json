@@ -1,7 +1,7 @@
 {
   "window_key": "rateLimitsByLimitId.codex.primary",
   "baseline_timestamp_utc": "2026-10-16T01:48:35.140228+00:00",
-  "end_timestamp_utc": "2026-10-16T02:08:34.779Z",
+  "end_timestamp_utc": "2026-10-16T02:11:29.454Z",
   "windowDurationMins": 10080,
   "resetsAt": 1792649594,
   "baseline_used_percent": 15,
@@ -16,5 +16,7 @@
     "Parent dispatch/review overhead cannot be isolated; no concurrent user account tasks were requested.",
     "Reporting delay remains possible; no whole-EXE cost forecast."
   ],
-  "additional_final_settling_wait_seconds": 0
+  "additional_final_settling_wait_seconds": 0,
+  "end_snapshot": "usage-post-commit.json",
+  "recovery_commit": "1752d0f"
 }
