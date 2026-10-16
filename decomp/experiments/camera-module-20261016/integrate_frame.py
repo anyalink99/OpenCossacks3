@@ -1,5 +1,5 @@
 """Install accepted camera source layers, with explicit complete body proofs."""
-import copy,json,shutil,sys
+import argparse,copy,json,shutil,sys
 from pathlib import Path
 OUT=Path(__file__).resolve().parent;ROOT=OUT.parents[1]
 sys.path.insert(0,str(ROOT/'toolchain/c3'))
@@ -11,16 +11,17 @@ from address_link import prove_body,decode,readonly_literal
 from recovery_seh import runtime_bindings
 
 def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--checkpoint',default='frame29');args=ap.parse_args()
     project=ROOT/'recovered';path=project/'project.json'
     native,index,manifest,pins=p.inputs()
-    if any(s.get('camera_unit')=='CameraFrame'for s in pascal_sets(manifest)):raise ValueError('Frame is already integrated')
+    manifest['pascal_layers']=[s for s in manifest['pascal_layers']if s.get('camera_unit')!='CameraFrame']
     owned={r['va']for s in pascal_sets(manifest)for r in s['functions']}
     integrated=[]
-    for folder,checkpoint,unit in [('camera-module-20261016','frame10','CameraFrame')]:
+    for folder,checkpoint,unit in [('camera-module-20261016',args.checkpoint,'CameraFrame')]:
         frozen=ROOT/'experiments'/folder/checkpoint;old=p.read(frozen/'report.json')
         assert old['pins']['binary_sha256']==pins['binary_sha256'] and old['pins']['index_sha256']==pins['index_sha256']
         assert old['source_sha256']==p.sha((frozen/(unit+'.pas')).read_bytes())
-        label='pascal-camera-frame';directory=project/label;directory.mkdir()
+        label='pascal-camera-frame';directory=project/label;directory.mkdir(exist_ok=True)
         files=['CameraFrame.pas','CameraMotion.pas','CameraPresets.pas','Pilot.dpr']
         for name in files:shutil.copyfile(frozen/name,directory/name)
         # Freeze exact input bytes independently of platform Git line endings.
@@ -64,7 +65,7 @@ def main():
           'indexed_bytes':sum(r['indexed_bytes']for r in settings['functions']),'skipped':skipped})
     path.write_bytes((json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     report={'pins_before':pins,'manifest_after_sha256':p.sha(path.read_bytes()),'layers':integrated,
-      'new_source_coverage_bytes':sum(r['indexed_bytes']for r in integrated),'claim':'Integration of the exact frame recovery checkpoint; union ledger determines new credit. Compiler placeholders are never installed.'}
-    (OUT/'frame-integration-report.json').write_text(json.dumps(report,indent=2)+'\n')
+      'integrated_indexed_bytes':sum(r['indexed_bytes']for r in integrated),'claim':'Integration of the exact frame recovery checkpoint; union ledger determines new credit. Compiler placeholders are never installed.'}
+    (OUT/'frame-final-integration-report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

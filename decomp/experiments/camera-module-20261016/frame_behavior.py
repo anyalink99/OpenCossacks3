@@ -8,7 +8,9 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--artifacts',type=Path);args=parser.parse_args()
     source=(OUT/'CameraFrame.pas').read_text(encoding='utf-8')
     declarations="""
-var FixtureTerrain:Single;FixtureTracked:PCameraFrame;
+var FixtureTerrain:Single;FixtureTracked,FixtureCell:PCameraFrame;
+ FixtureVertices:array[0..31]of TVector3;FixtureInside:Boolean;FixtureClosest:TVector3;
+ FixtureZones:array[0..3]of TBoundsZone;FixtureZoneCount:Integer;
 """
     source=source.replace('uses CameraMotion,CameraPresets;','uses CameraMotion,CameraPresets,Math;')
     source=source.replace('procedure ProgressCamera',declarations+'\nprocedure ProgressCamera',1)
@@ -18,7 +20,10 @@ var FixtureTerrain:Single;FixtureTracked:PCameraFrame;
      'SetFocalLength':'A^.FocalLength:=Value;',
      'Vector3':'Result.X:=X;Result.Y:=Y;Result.Z:=Z;',
      'MakeVector3':'Result.X:=X;Result.Y:=Y;Result.Z:=Z;',
-     'TerrainHeight':'Result:=FixtureTerrain;',
+     'BaseTerrainHeight':'Result:=FixtureTerrain;',
+     'RoundCoordinate':'Result:=Round(Value);',
+     'TerrainCell':'Result:=FixtureCell;',
+     'CellHeight':'Result:=7;',
      'GetTerrain':'Result:=A;',
      'VectorLength2':'Result:=Sqrt(Sqr(X)+Sqr(Z));',
      'VectorLength':'Result:=Sqrt(Sqr(V.X)+Sqr(V.Y)+Sqr(V.Z));',
@@ -43,6 +48,21 @@ var FixtureTerrain:Single;FixtureTracked:PCameraFrame;
      'GroundProbe':'Result:=False;',
      'Maximum':'if A>B then Result:=A else Result:=B;',
      'FollowUnitActive':'Result:=True;',
+     'ReadBound':'Result:=FixtureVertices[Index];',
+     'ClearBounds':'A^.Count:=0;',
+     'AddBound':'FixtureVertices[A^.Count]:=V;Inc(A^.Count);',
+     'DeleteBounds':'var I:Integer;begin for I:=Index to A^.Count-Count-1 do FixtureVertices[I]:=FixtureVertices[I+Count];A^.Count:=A^.Count-Count;end;',
+     'WeightedVector':'Result.X:=A.X*FA+B.X*FB;Result.Y:=A.Y*FA+B.Y*FB;Result.Z:=A.Z*FA+B.Z*FB;',
+     'DistanceVector':'Result:=Sqrt(Sqr(A.X-B.X)+Sqr(A.Y-B.Y)+Sqr(A.Z-B.Z));',
+     'AddVectorInPlace':'A:=AddVector(A,B);',
+     'ScaleInPlace':'A:=ScaleVector(A,Factor);',
+     'InsideBounds':'Result:=FixtureInside;',
+     'ClosestPoint':'Nearest:=FixtureClosest;',
+     'SceneDescendantCount':'Result:=0;',
+     'ZoneCount':'Result:=FixtureZoneCount;',
+     'ZoneAt':'Result:=@FixtureZones[Index];',
+     'BoundedTarget':'Result:=TCameraFrameView(A).ComputeBoundedTarget;',
+
     }
     for name,body in boundaries.items():
         pattern=r'((?:function|procedure) '+re.escape(name)+r'\b[^\n]*?;)\s*begin[^\n]*?end;'
@@ -63,8 +83,8 @@ var FixtureTerrain:Single;FixtureTracked:PCameraFrame;
      'executable_sha256':p.sha((directory/'build/Pilot.exe').read_bytes()),'result':result,
      'mocked_boundaries':boundaries,'scratch':str(directory),
      'scope':'Recovered frame/update Pascal bodies with deterministic named terrain/vector/native-boundary fixtures; no renderer or spontaneous game-frame claim.'}
-    (OUT/'frame-behavior-report.json').write_text(json.dumps(report,indent=2)+'\n')
-    artifacts=args.artifacts or OUT/'frame-behavior-fixture'
+    (OUT/'frame-final-behavior-report.json').write_text(json.dumps(report,indent=2)+'\n')
+    artifacts=args.artifacts or OUT/'frame-final-behavior-fixture'
     if args.artifacts or not artifacts.exists():
         artifacts.mkdir(parents=True,exist_ok=False)
         for name in ('CameraFrame.pas','CameraMotion.pas','CameraPresets.pas','Pilot.dpr','build/Pilot.exe','build/Pilot.map','build/compiler.log'):

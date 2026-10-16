@@ -7,7 +7,9 @@ from runtime_verify import prepare,deployment_image
 from attach import find_pid_by_name
 from address_link import sha
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--edited-project',type=Path,default=ROOT/'.local/camera-edit-main-20261016');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--edited-project',type=Path,default=ROOT/'.local/camera-edit-main-20261016');ap.add_argument('--assets',type=Path,required=True,help='Full owned asset snapshot created by recovery runtime-assets');ap.add_argument('--mod-profile',choices=['none','copy'],default='none');ap.add_argument('--startup-seconds',type=float,default=12);args=ap.parse_args()
+    if not 0<args.startup_seconds<=60:raise ValueError('Startup wait must be within 0..60 seconds')
+    if not(args.assets/'owned-assets.json').exists():raise ValueError('Native test requires a full owned asset snapshot')
     if find_pid_by_name(b'cossacks.exe')is not None:raise RuntimeError('Existing game is outside ownership')
     scratch=ROOT/'.local'/('camera-main-native-'+str(time.time_ns()));scratch.mkdir()
     batch=scratch/'build-probe.bat';batch.write_text('@echo off\ncall "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars32.bat"\nif errorlevel 1 exit /b 1\n'+f'cl /nologo /W4 /O2 /EHsc /LD "{OUT/"native_probe.cpp"}" /Fe:camera-probe.dll /link user32.lib\n')
@@ -19,11 +21,13 @@ def main():
     try:
         for name,image in [('baseline',baseline),('cubic',edited)]:
             if find_pid_by_name(b'cossacks.exe')is not None:raise RuntimeError('Another game appeared')
-            package=scratch/name;prepare(image,Path('C:/Program Files (x86)/Steam/steamapps/common/Cossacks 3'),package,evidence if name=='cubic'else None,baseline)
-            deploy=deployment_image(package);run={'exe_sha256':deploy['exe_sha256']};report['runs'][name]=run;game=None
+            package=scratch/name;prepare(image,args.assets,package,evidence if name=='cubic'else None,baseline,mod_profile=args.mod_profile)
+            deploy=deployment_image(package)
+            if deploy['runtime_environment']['active_mods_after']:raise ValueError('Enabled mods require a separately reviewed runtime baseline')
+            run={'exe_sha256':deploy['exe_sha256']};report['runs'][name]=run;game=None
             try:
                 game=subprocess.Popen([str(package/'cossacks.exe')],cwd=package);run['pid']=game.pid
-                for _ in range(24):
+                for _ in range(int(args.startup_seconds*2)):
                     if game.poll()is not None:raise RuntimeError('Game exited during startup')
                     time.sleep(.5)
                 attach=subprocess.run([sys.executable,str(ROOT.parent/'native_mods/dev/attach.py'),'--pid',str(game.pid),'--dll',str(scratch/'camera-probe.dll')],capture_output=True,text=True,timeout=25)

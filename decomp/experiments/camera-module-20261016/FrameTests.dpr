@@ -3,6 +3,8 @@ program FrameTests;
 uses SysUtils,CameraFrame;
 var A,Track:TCameraFrame;T,R:TTransformData;Times:TProgressTime;
     I,Checks:Integer;Expected:Single;
+ Manager:TMotionManager;Terrain:TTerrain;BoundsList:TVectorList;
+ Zero,XAxis,ZAxis:TVector3;Scene:TBoundsScene;
 procedure Check(Condition:Boolean;const Name:string);
 begin Inc(Checks);if not Condition then begin Writeln('FAILED: ',Name);Halt(1);end;end;
 procedure Near(Value,Expected:Single;const Name:string);
@@ -14,7 +16,13 @@ begin
  A.Transform:=@R;A.TargetObject:=@Track;Track.Transform:=@T;
  A.FollowTime:=1000;A.MinTargetHeight:=100;A.MinRelativeHeight:=200;
  A.MaxTargetHeight:=1;A.SmoothRelative.Z:=10;A.Value3B0:=100;
- A.SkipHeight:=True;FixtureTerrain:=0;FixtureTracked:=nil;
+ A.SkipHeight:=True;FixtureTerrain:=0;FixtureTracked:=nil;FixtureCell:=nil;
+ FillChar(Manager,SizeOf(Manager),0);FillChar(Terrain,SizeOf(Terrain),0);
+ Manager.Context:=@Terrain;A.Presets:=@Manager;
+ FillChar(BoundsList,SizeOf(BoundsList),0);A.Bounds:=@BoundsList;
+ FillChar(Zero,SizeOf(Zero),0);XAxis:=Zero;ZAxis:=Zero;XAxis.X:=1;ZAxis.Z:=1;
+ ZeroVector:=@Zero;AxisX:=@XAxis;AxisZ:=@ZAxis;FixtureInside:=True;
+ FillChar(FixtureVertices,SizeOf(FixtureVertices),0);FixtureZoneCount:=0;
 end;
 begin
  Checks:=0;Init;
@@ -71,5 +79,31 @@ begin
  A.Value1F8:=-3;A.Value1FC:=3;A.SmoothTarget.X:=100;A.SmoothTarget.Z:=-100;
  UpdateFree(@A,False,0);Near(A.SmoothTarget.X,2,'free x bounds');
  Near(A.SmoothTarget.Z,-3,'free z bounds');
+ for I:=0 to 10 do begin
+  Init;FixtureTerrain:=I;Near(TerrainHeight(@A,5,6),I,'base terrain height');
+  FixtureCell:=@Track;T.Vector.Y:=10;Near(TerrainHeight(@A,5,6),17,'cell terrain maximum');
+ end;
+ Init;A.SmoothTarget.X:=30;A.SmoothTarget.Y:=4;
+ Near(TCameraFrameView(@A).ComputeBoundedTarget.X,30,'empty bounds preserve target');
+ BoundsList.Count:=1;FixtureVertices[0].X:=2;
+ Near(TCameraFrameView(@A).ComputeBoundedTarget.Y,4,'inside bounds preserve height');
+ FixtureInside:=False;FixtureClosest.X:=7;FixtureClosest.Z:=8;A.BoundInset:=0;
+ Near(TCameraFrameView(@A).ComputeBoundedTarget.X,7,'nearest bound projection');
+ Near(TCameraFrameView(@A).ComputeBoundedTarget.Y,4,'projection keeps target height');
+ Init;BoundsList.Count:=1;FixtureVertices[0].X:=10;FixtureVertices[0].Z:=20;
+ A.Value338:=3;RebuildVisibleBounds(@A);Check(BoundsList.Count=4,'one point expanded to four');
+ Near(FixtureVertices[0].X,13,'expanded point x');Near(FixtureVertices[0].Z,23,'expanded point z');
+ Near(FixtureVertices[2].X,7,'opposite expanded x');Near(FixtureVertices[2].Z,17,'opposite expanded z');
+ Init;Scene.Zones:=@Scene;A.ExclusionList:=@Scene;FixtureZoneCount:=1;
+ FixtureZones[0].Active:=True;FixtureZones[0].Kind:=0;FixtureZones[0].Position.X:=5;
+ FixtureZones[0].Position.Y:=100;FixtureZones[0].Position.Z:=9;RebuildBounds(@A);
+ Check(BoundsList.Count=1,'single active zone hull');Near(FixtureVertices[0].Y,0,'hull flattens height');
+ Init;FixtureZoneCount:=0;A.ExclusionList:=nil;RebuildBounds(@A);
+ Check(BoundsList.Count=0,'missing scene clears bounds');
+ for I:=0 to 10 do begin
+  Init;A.Flag115:=True;A.OtherDestX:=100;A.OtherDestZ:=50;A.Value11C:=1;
+  Times.DeltaTime:=I/10;UpdateOtherMovement(@A,Times);
+  Near(A.SmoothTarget.X,I*10,'other target interpolation');Near(A.SmoothTarget.Z,I*5,'other z interpolation');
+ end;
  Writeln('{"status":"passed","checks":',Checks,'}');
 end.

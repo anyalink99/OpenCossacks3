@@ -121,7 +121,8 @@ def deployment_image(package):
     return deployment
 
 
-def prepare(executable, installed, destination, evidence_path=None, baseline=None):
+def prepare(executable, installed, destination, evidence_path=None, baseline=None, mod_profile="copy"):
+    from runtime_environment import copy_tree,configure_owned
     if os.name != 'nt':
         raise RuntimeError('Runtime probe is Windows-only')
     data=executable.read_bytes()
@@ -139,7 +140,9 @@ def prepare(executable, installed, destination, evidence_path=None, baseline=Non
     for item in installed.iterdir():
         if item.is_file() and item.suffix.lower() in ('.dll','.ini','.vdf'):
             shutil.copyfile(item, destination/item.name)
-        elif item.is_dir() and item.name in ('data','dlcs','mods','scripts'):
+        elif item.is_dir() and item.name in ('mods','scripts'):
+            copy_tree(item,destination/item.name)
+        elif item.is_dir() and item.name in ('data','dlcs'):
             # Scoped junctions share existing assets; no copy/delete of the
             # multi-GB installation and no recursive cleanup through junctions.
             quote = lambda text: "'" + str(text).replace("'", "''") + "'"
@@ -147,11 +150,15 @@ def prepare(executable, installed, destination, evidence_path=None, baseline=Non
                 quote(destination/item.name), quote(item))
             subprocess.run(['powershell','-NoProfile','-Command',command], check=True,
                            creationflags=subprocess.CREATE_NO_WINDOW)
+    environment=configure_owned(destination,mod_profile)
+    environment['bulk_assets_owned']=bool((installed/'owned-assets.json').exists())
+    environment['bulk_asset_source']=str(installed.resolve())
+    (destination/'runtime-environment.json').write_bytes((json.dumps(environment,indent=2)+'\n').encode())
     # Steam development/app identity for an owned installed title; no change
     # to Steam binaries or the installed EXE.
     (destination/'steam_appid.txt').write_text('333420\n',encoding='ascii')
     write_json(destination/'deployment.json',{'source':str(executable),'installed':str(installed),
-                                            'exe_sha256':digest(data),'evidence':evidence,'created_unix':time.time()})
+                                            'exe_sha256':digest(data),'evidence':evidence,'runtime_environment':environment,'created_unix':time.time()})
     print('Isolated runtime package: ' + str(destination),flush=True)
 
 
@@ -160,6 +167,9 @@ def run(package, agent, duration=15, startup=12, keep_game=False):
         raise RuntimeError('Runtime probe is Windows-only')
     executable = package/'cossacks.exe'
     deployment=deployment_image(package)
+    environment=deployment.get('runtime_environment',{})
+    if not environment.get('bulk_assets_owned')or environment.get('active_mods_after'):
+        raise ValueError('Runtime launch requires full owned assets and a reviewed mod-free baseline; see contributor quickstart')
     # Existing user sessions are out of scope. Do not inject an arbitrary first
     # process selected by c3agent, and do not stop it to make room for a test.
     sys.path.insert(0, str(ROOT.parent/'native_mods/dev'))

@@ -1,0 +1,782 @@
+{
+  "installed": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Cossacks 3",
+  "files": [
+    {
+      "path": "mods\\Deterministic Cossacks.7z",
+      "size": 125209,
+      "sha256": "43fae516ea4739f16e38fa9fbd914cc6010f57e7b6f751ac8347b4756e92ffcd"
+    },
+    {
+      "path": "mods\\mods.ini",
+      "size": 1151,
+      "sha256": "3ad007f3ae48e9a48165a1d2f79cb8b7b2265d6071425b9764c2f075c4b61bf8"
+    },
+    {
+      "path": "mods\\Deterministic Cossacks\\mod.ini",
+      "size": 4086,
+      "sha256": "9306f64caff29de97dc0216847fde554e7b0665e3e7bd4cc9f45e8c30c7b5034"
+    },
+    {
+      "path": "mods\\Deterministic Cossacks\\data\\scripts\\lib\\misc.script",
+      "size": 252277,
+      "sha256": "05ec5c98dbce365c2d3f365daec7362cb198798fcfcc6b186caae54b774754ba"
+    },
+    {
+      "path": "mods\\Deterministic Cossacks\\data\\scripts\\lib\\miscext2.script",
+      "size": 215462,
+      "sha256": "c1b9b725ec62daa7428b33229837a4edd9e0794b52f2dd0aa6d18af50e1678c6"
+    },
+    {
+      "path": "mods\\Deterministic Cossacks\\data\\scripts\\lib\\unit.script",
+      "size": 568104,
+      "sha256": "3221e5e7b9d6ee07e25757e76724f0afb4d51a4e3b168e353e3b646d18416742"
+    },
+    {
+      "path": "mods\\Soft Map Borders\\mod.ini",
+      "size": 1822,
+      "sha256": "e4c4fd1aab7112c5b7da88b3301f250edb2ee56d5c36c6db44c492141c647852"
+    },
+    {
+      "path": "mods\\Soft Map Borders\\data\\scripts\\common.inc\\dogenerate.inc",
+      "size": 114539,
+      "sha256": "59eea562e7aa3297acd2f34cfd5d02c644de537a05ade2290fd8c9880f4d6b05"
+    },
+    {
+      "path": "mods\\Soft Map Borders\\data\\scripts\\common.inc\\initmapgen.inc",
+      "size": 13711,
+      "sha256": "d8fd8bca8484c19c7877369cb321576090f96c6c1c46019c31aa0bfbc238d4c7"
+    },
+    {
+      "path": "mods\\Soft Map Borders\\data\\scripts\\common.inc\\onloadfull.inc",
+      "size": 6868,
+      "sha256": "7c71ecf01b28f74889de827e732b491dda06e60c0928fb3d7e8004d946b7be7b"
+    },
+    {
+      "path": "scripts\\editor.aix",
+      "size": 124060,
+      "sha256": "6c06784c4485b62dcf793025babe3dc8a41c4627d92dc6fb941efa9410a75a9c"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_xadd.inc",
+      "size": 636,
+      "sha256": "d3c547520f2840b20746d8f9f65ccc6a9bf47cd655b13ba12ccdc1dd361d04dd"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_xmaxadd.inc",
+      "size": 639,
+      "sha256": "257554e07c112e1b2d643e2d83344dc3e9b154ebdaeb19224b18f6202ddca962"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_xmaxmin.inc",
+      "size": 639,
+      "sha256": "c9b8d57f284a72cf284c0cf366ebdeef79addd4949ad787a90d2351df70c1c94"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_xmin.inc",
+      "size": 636,
+      "sha256": "2c826fbad71e7df6cad8861c9bd1fc796229f2484419878000c1071b8f23db0e"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_yadd.inc",
+      "size": 636,
+      "sha256": "ff60eb0a92711c0f457f5dee7e11fdea124232981742fc35e8f37ee9cf6cf9fd"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_ymaxadd.inc",
+      "size": 1278,
+      "sha256": "3220c75bc0f6b9ce7722426950acabf9a1fd256b693d016eb86750f9e84337f1"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_ymin.inc",
+      "size": 636,
+      "sha256": "1466370646f0e03d0f075df28dd779a337d6c01cbca938aaee92d43353c81b8a"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_zadd.inc",
+      "size": 636,
+      "sha256": "3e17bafb2dd05252f9805c7d2d097ad2c187a864e2dcf250ad248dc4d47b0965"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_zmaxadd.inc",
+      "size": 639,
+      "sha256": "5005f61fe105ee3cf97ffcbc0a98a3f927a39f477207effe4be929a05cc5b22c"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_zmaxmin.inc",
+      "size": 639,
+      "sha256": "0c42ede409584990fde6710a8a7d965132f1ac6d56381a3423c053e8b3f117b7"
+    },
+    {
+      "path": "scripts\\editor.inc\\aabb_zmin.inc",
+      "size": 636,
+      "sha256": "86d0324647ab162535c54d8082344b17c64eabaf0b09f13d97709d1bcc008198"
+    },
+    {
+      "path": "scripts\\editor.inc\\adddecalhelper.inc",
+      "size": 2189,
+      "sha256": "397950cbf0af59c3f54821722267c2bf2d3d7583e08556a58e79cd76a4c68d07"
+    },
+    {
+      "path": "scripts\\editor.inc\\addresources.inc",
+      "size": 932,
+      "sha256": "c71e1bc092587140ab741b2bdce558717ee0d83e495cd786364d7813ffc1c0cc"
+    },
+    {
+      "path": "scripts\\editor.inc\\buildtopology.inc",
+      "size": 163,
+      "sha256": "e8e8c15d3e6bc57b91557b33270a588e222fceca72ea7d829c752f5f2162504d"
+    },
+    {
+      "path": "scripts\\editor.inc\\c1watergenmapconverter.inc",
+      "size": 8580,
+      "sha256": "b5a2d3dc8fb21ee3495ee03ef9d56d73d686b0b853fb6436ed905790b62a68fe"
+    },
+    {
+      "path": "scripts\\editor.inc\\calcanglecollision.inc",
+      "size": 985,
+      "sha256": "8996e0b7c2d2750b1fa69bd1fe10e86b73c28c7d4940731a548e9f279f685d9a"
+    },
+    {
+      "path": "scripts\\editor.inc\\calcelo.inc",
+      "size": 2850,
+      "sha256": "dedcd1d86b18a4d064b139794e764a7d8ce75cfcf14bdae64e1d6cdcb047872b"
+    },
+    {
+      "path": "scripts\\editor.inc\\checkbuildingscales.inc",
+      "size": 13505,
+      "sha256": "bfe9786c14e363b9ced9d15b8863ef5a5d4d1c5be1a49b653514853f76d16d21"
+    },
+    {
+      "path": "scripts\\editor.inc\\checkbypassmap.inc",
+      "size": 4681,
+      "sha256": "554e325f77846abd1948eea21e4a5cae176fdf18288ed61456055b3d086309db"
+    },
+    {
+      "path": "scripts\\editor.inc\\checkgamedata.inc",
+      "size": 363,
+      "sha256": "03bc68807d809b7a2dc7921d0b142d1d86b3c3bb6e23f67367b92d56541bce4d"
+    },
+    {
+      "path": "scripts\\editor.inc\\checksquadformations.inc",
+      "size": 3015,
+      "sha256": "c6bb9b1ab0610e55030aaa00e6664c75c238c887fcdb2bfb6f75be11e63d49e1"
+    },
+    {
+      "path": "scripts\\editor.inc\\checktopzonesinfo.inc",
+      "size": 2921,
+      "sha256": "2c354e825a803c6e8125439ac819f4e859537c766fbe8817ba22d0a431fe8171"
+    },
+    {
+      "path": "scripts\\editor.inc\\clearbuildingpoints.inc",
+      "size": 339,
+      "sha256": "37d5107a9985d014ac791d06dc435e5aa4adde678b21b2f0f32fef0c763713e4"
+    },
+    {
+      "path": "scripts\\editor.inc\\clearcollision.inc",
+      "size": 329,
+      "sha256": "e81fb2710a63a3006d075a7108e4867b675e610354caf3562315060e67481d6e"
+    },
+    {
+      "path": "scripts\\editor.inc\\clearhighlights.inc",
+      "size": 532,
+      "sha256": "71d9b820c8db19ce3247db991de91999910b4618f1d6ff58900d939936b3c0a3"
+    },
+    {
+      "path": "scripts\\editor.inc\\cleartrackpoints.inc",
+      "size": 517,
+      "sha256": "9a61f7d3e2126a08ac4c382479742e47924788e6249adcdc982b607b1250e3d7"
+    },
+    {
+      "path": "scripts\\editor.inc\\createallbuildings.inc",
+      "size": 2614,
+      "sha256": "3c52fbe140f6703e70acb33a0318fe8e1368340016aeb366579cfcc50e2c8223"
+    },
+    {
+      "path": "scripts\\editor.inc\\createallshooters.inc",
+      "size": 2104,
+      "sha256": "41c120fa6bafa00e59488a477631c521149f196774c9331d071fb6bf91dc2319"
+    },
+    {
+      "path": "scripts\\editor.inc\\createallunits.inc",
+      "size": 3868,
+      "sha256": "b012b921955659c3203ca2811e3804bd2aab04cf6148791fa92a684793682805"
+    },
+    {
+      "path": "scripts\\editor.inc\\createbridge.inc",
+      "size": 2580,
+      "sha256": "a37f630322f1ffbe967822a9fe4d34beabac5a38de723a693af16751b90dc271"
+    },
+    {
+      "path": "scripts\\editor.inc\\createdecalborders.inc",
+      "size": 1613,
+      "sha256": "067769a9ccbd7ef1681a5d588f2ed0b924d12780820733d27c9a6de17c210e5b"
+    },
+    {
+      "path": "scripts\\editor.inc\\createenvironemttest.inc",
+      "size": 3531,
+      "sha256": "f020c5a6fcbdfe672ea26477982590a78741ef8d7cb58f3307396c5bdecd3b30"
+    },
+    {
+      "path": "scripts\\editor.inc\\creategameobjects.inc",
+      "size": 1362,
+      "sha256": "daf8a23d0b5bf805eed71f9d70d9e20a41973353c39c9b7df0f13509306901ce"
+    },
+    {
+      "path": "scripts\\editor.inc\\createstartpatterns.inc",
+      "size": 4328,
+      "sha256": "9d10ba3d57a9cea821ec16fcbfb220f188874f28d7ce399e7ef19166852450e1"
+    },
+    {
+      "path": "scripts\\editor.inc\\createunits.inc",
+      "size": 2539,
+      "sha256": "f1eca35c56ce9cad76b16660ef64accd0cad5c8f21f1e5e98fbe5f511b531d96"
+    },
+    {
+      "path": "scripts\\editor.inc\\debugdrawclean.inc",
+      "size": 96,
+      "sha256": "434469f1de80990be047d1ead3da08a7bcfa8851751a30054a7c2d60ab886205"
+    },
+    {
+      "path": "scripts\\editor.inc\\deleteenvironmentobjectsoncollision.inc",
+      "size": 935,
+      "sha256": "ee88785105548884e378a81fb98a716adea7268225b53046abf6e47e307ead14"
+    },
+    {
+      "path": "scripts\\editor.inc\\doplayanimation.inc",
+      "size": 4562,
+      "sha256": "8a9959970393f8ca90d9a7b3c448cbc374e642a5bc317c72dbca97d6bd4e5f3c"
+    },
+    {
+      "path": "scripts\\editor.inc\\drawcollision.inc",
+      "size": 330,
+      "sha256": "64d9d422fed9c505da0e0f2a277860864ef0bc02dac34c62745783cac8d8be2f"
+    },
+    {
+      "path": "scripts\\editor.inc\\exitpointslog.inc",
+      "size": 2206,
+      "sha256": "d5e6e88734b9781f043b351801a0a589d0732542a2bbfc87fe820e6b05bd4bc8"
+    },
+    {
+      "path": "scripts\\editor.inc\\fixobjbaseintervaldecal.inc",
+      "size": 2645,
+      "sha256": "46400f919199f009a0fd57315b94d308446b84a254ac3d177aa04c65b41a59e4"
+    },
+    {
+      "path": "scripts\\editor.inc\\fixwrongbuildingsnearcollision.inc",
+      "size": 1417,
+      "sha256": "f4924283f461cfd12f5064d29099bc7c02eb3bd7a06eaeb9f79549f5843fbed5"
+    },
+    {
+      "path": "scripts\\editor.inc\\generatemap.inc",
+      "size": 222,
+      "sha256": "75eb79892dd8a0529c3be01a7821f3e5036952494266e1f123b23143fabb5f91"
+    },
+    {
+      "path": "scripts\\editor.inc\\generatemapfrombitmap.inc",
+      "size": 16411,
+      "sha256": "a0073e622dfe7645af1adb23266a6dca19f6ee22721b33d33c161bb9972f44ef"
+    },
+    {
+      "path": "scripts\\editor.inc\\generatewaterfields.inc",
+      "size": 5885,
+      "sha256": "e2966f000b47bb369961987ba16ac78d84384c92b20224027def15e32c9243ca"
+    },
+    {
+      "path": "scripts\\editor.inc\\getonanglebyaxisx.inc",
+      "size": 351,
+      "sha256": "a3173e47e8b9628a040e51417d67fd38c75982c83c58852ef363c873708c417a"
+    },
+    {
+      "path": "scripts\\editor.inc\\getonanglebyaxisz.inc",
+      "size": 351,
+      "sha256": "d58ecc5a3ec13c54c07662226cd40f7ede073d2db1719a7a052afc82d9bef5b8"
+    },
+    {
+      "path": "scripts\\editor.inc\\grassstonestodesertstones.inc",
+      "size": 1085,
+      "sha256": "d594c4105267eadaa74110af7f1cd664dd29517af708475a294eb3d8f4621986"
+    },
+    {
+      "path": "scripts\\editor.inc\\grasstodesert.inc",
+      "size": 31077,
+      "sha256": "7a5332de11a9dbfd4dbbab28d935cee0098417fe5305bad1a589ab7330615a83"
+    },
+    {
+      "path": "scripts\\editor.inc\\grasstodesert_newbad.inc",
+      "size": 33201,
+      "sha256": "8ec0b6edc3e1e982653cde4eed25b16e136642fe7e8b7723c926ff1b24a734e2"
+    },
+    {
+      "path": "scripts\\editor.inc\\hellonearth.inc",
+      "size": 6739,
+      "sha256": "7cedde8536bdcee693f9740ec9907aa5da772a5ff45d8493e051540e5fdd34f7"
+    },
+    {
+      "path": "scripts\\editor.inc\\hidetrackpoints.inc",
+      "size": 1218,
+      "sha256": "d652a35c7c2d7d555f438c68e6c36bdc814890f6a137cc674be507b6c9893863"
+    },
+    {
+      "path": "scripts\\editor.inc\\insertbreakline.inc",
+      "size": 109,
+      "sha256": "77df06413531bee31abc84c22d5aa5c5a3717161ebe05621c04eaefc45d6337b"
+    },
+    {
+      "path": "scripts\\editor.inc\\loadenvironmentfrombitmap.inc",
+      "size": 127,
+      "sha256": "d1c7d86d57560dab1da787ba5215bedd1d64e0fce5787ef929b59172c6f78466"
+    },
+    {
+      "path": "scripts\\editor.inc\\loadgeneratedmapfromfile.inc",
+      "size": 4427,
+      "sha256": "6abd2c2391e19485e5671ccefbdec60515914843c1568a6004f8543962feb1b7"
+    },
+    {
+      "path": "scripts\\editor.inc\\loadmapfrom.inc",
+      "size": 425,
+      "sha256": "b04500a9aaed025c26fe2d2114e996f50a93433ee2c02a64bad59ea223f5f1ff"
+    },
+    {
+      "path": "scripts\\editor.inc\\loadmapterraindata.inc",
+      "size": 2974,
+      "sha256": "e22396de59fa8170484446f7018265233a4e5737daee49cf65bf3e372423240c"
+    },
+    {
+      "path": "scripts\\editor.inc\\loadscenariodatafromfile.inc",
+      "size": 2583,
+      "sha256": "bf8c7f0e5d7f23f565214ba9843589564781085ec9ebefaf0ee064d2dfceca0f"
+    },
+    {
+      "path": "scripts\\editor.inc\\loadscenarioforbattlemap.inc",
+      "size": 815,
+      "sha256": "153bb4f1f38ceabc3124c7efe8f9ccb21bdc5061b6fb8931d016374aec9058e9"
+    },
+    {
+      "path": "scripts\\editor.inc\\loadtextureterrainfrombitmap.inc",
+      "size": 134,
+      "sha256": "5ea176cc748db70d8be2adea0a0466de86f0d920dcfd5b43d5b095f94a334b01"
+    },
+    {
+      "path": "scripts\\editor.inc\\logallbuildingscales.inc",
+      "size": 13702,
+      "sha256": "a3cbe8255b4c011447a0ff68cd3c3980122f56ca050beefbe6924c3c95e53a09"
+    },
+    {
+      "path": "scripts\\editor.inc\\logpickedobjectsscales.inc",
+      "size": 6394,
+      "sha256": "2bc2f900103c6c6c2db55f0893b7dbeba18fc8c37873206eade63d470054777e"
+    },
+    {
+      "path": "scripts\\editor.inc\\logstatunits.inc",
+      "size": 15942,
+      "sha256": "f719bdbe48b959ff25a7bdda2a68ba439000a616552c11ff256cbf6f8f0e3208"
+    },
+    {
+      "path": "scripts\\editor.inc\\logupgrades.inc",
+      "size": 6218,
+      "sha256": "5be6e2e0271b986ef46b51eae8af0156bc6de689fa2e7bdbfc499afed3337833"
+    },
+    {
+      "path": "scripts\\editor.inc\\logwallsinfo.inc",
+      "size": 2546,
+      "sha256": "f5295731418c9f15c72a8135167d5b35a540b57f468cb116bbd2025fcf9f1acd"
+    },
+    {
+      "path": "scripts\\editor.inc\\mouseoctreeraycastgameobject.inc",
+      "size": 3149,
+      "sha256": "5ea5b71283ef1a6d584f220b92cd2b18ae12f65e822e5f663ce6c37f0580a134"
+    },
+    {
+      "path": "scripts\\editor.inc\\mouseoctreesearchnearestsmokepoint.inc",
+      "size": 6386,
+      "sha256": "927b1926f25039a5a8460bb17a789334a90f56492bf91991ee92d54f52751ef2"
+    },
+    {
+      "path": "scripts\\editor.inc\\noiseposition.inc",
+      "size": 1930,
+      "sha256": "22598732e2b36794d19894f3f0d1820bed3bc96c8d4d3d56a137471a3b411c19"
+    },
+    {
+      "path": "scripts\\editor.inc\\normalizeallbuildingspos.inc",
+      "size": 1144,
+      "sha256": "0dae08185b1f3a0b9b6c3c9872e0371d27f1402dbe329a5b19d942eadf438dd9"
+    },
+    {
+      "path": "scripts\\editor.inc\\normalizewallposition.inc",
+      "size": 1320,
+      "sha256": "fb45ac3bf6b9df1a35e9e7ad442586b0bac29546f3a1e6cc7a94a4a2b472ceca"
+    },
+    {
+      "path": "scripts\\editor.inc\\onautoruneditor.inc",
+      "size": 6888,
+      "sha256": "5fb4cbcf92ffd390d40dc5e74996f9bfec9a0218e6a962e6982ed7427d7378f6"
+    },
+    {
+      "path": "scripts\\editor.inc\\plateaugenerator1.inc",
+      "size": 13803,
+      "sha256": "cd354408618e81d1404c94f85cc8de82713c3544b69b218dc01f34ef8eb591c3"
+    },
+    {
+      "path": "scripts\\editor.inc\\plateaugenerator2.inc",
+      "size": 13844,
+      "sha256": "5fe9e85ba2121f8f610a1d2f10f8ae811f7a642a76c1d3210bb774ce7e31b87c"
+    },
+    {
+      "path": "scripts\\editor.inc\\plateaugenerator3.inc",
+      "size": 2132,
+      "sha256": "246b1c20931875601c5059789dd6d4cbb7493256a974c444740c29467c0cbe2a"
+    },
+    {
+      "path": "scripts\\editor.inc\\positionydown.inc",
+      "size": 1041,
+      "sha256": "408aac08d4deebb30412ed962737edf145b5841e34ef142d641a43567767fae5"
+    },
+    {
+      "path": "scripts\\editor.inc\\positionyup.inc",
+      "size": 1038,
+      "sha256": "064b67607cf193f5a5f443e98d73dfe87c6c62d13b10af9b08389e522f412c51"
+    },
+    {
+      "path": "scripts\\editor.inc\\postprocess.inc",
+      "size": 100,
+      "sha256": "5ef3d95787a1e41b28fd770f24572bad9f417f50c636405e6569ca5b25c54b18"
+    },
+    {
+      "path": "scripts\\editor.inc\\postprocessbitmap.inc",
+      "size": 15471,
+      "sha256": "6709659b5e387b597d8b2e61593e77a9cce62644aac3fe3eda2276844a66734b"
+    },
+    {
+      "path": "scripts\\editor.inc\\postprocesssaver.inc",
+      "size": 27312,
+      "sha256": "13e11e80fffc691199f89b2164c6806488f2480037f278d6a23f807ff7425bb2"
+    },
+    {
+      "path": "scripts\\editor.inc\\proceedselectedsquads.inc",
+      "size": 5736,
+      "sha256": "bb48296b9de5e1ec1cbe26a23cf32497632ac990a6df20e322a53f0e870f281c"
+    },
+    {
+      "path": "scripts\\editor.inc\\proceedselectedunits.inc",
+      "size": 3196,
+      "sha256": "4940b4e260b87b9d8f2d76a9da314ebce1dd748ccaf424eea6556cde96508801"
+    },
+    {
+      "path": "scripts\\editor.inc\\querymachineinitialize.inc",
+      "size": 1242,
+      "sha256": "2d30a2e19175fd1a15ef8f26c7e0c0c3bdbc8b60669a4fabd2485f6b6bfc74ee"
+    },
+    {
+      "path": "scripts\\editor.inc\\recreateunits.inc",
+      "size": 2065,
+      "sha256": "05de57e943785d387c9c1d752c75ca8ecf0c614952551fff74d789bfbfad2d33"
+    },
+    {
+      "path": "scripts\\editor.inc\\replacecollisiontag.inc",
+      "size": 659,
+      "sha256": "095071bd116f3d4b3e6fc72fb18a5295ec4dc1108966626b7352c51ceaabd70d"
+    },
+    {
+      "path": "scripts\\editor.inc\\resetpatternmap.inc",
+      "size": 337,
+      "sha256": "edd782ff78cfa5a678f2d555b22fa278bf4f282dcc24a4d1f0078ebf72602b34"
+    },
+    {
+      "path": "scripts\\editor.inc\\rotaterelativeleft.inc",
+      "size": 2587,
+      "sha256": "ff62fa1026f870a963085b1c203a1499b6bcca5344323dd9ffc456972ccc198c"
+    },
+    {
+      "path": "scripts\\editor.inc\\rotaterelativeright.inc",
+      "size": 2616,
+      "sha256": "8c9539938982252f591dd627107b09e08b4b90abbd1630ba80ac8e5c36399c26"
+    },
+    {
+      "path": "scripts\\editor.inc\\saveenvironmenttobitmap.inc",
+      "size": 124,
+      "sha256": "efd71d38a09e90fa9a10946e6c10eee45e0abfcb64e64c7151f0c09702c0ff31"
+    },
+    {
+      "path": "scripts\\editor.inc\\savegeneratedmaptofile.inc",
+      "size": 4394,
+      "sha256": "3f7586572906f7526384f2eb489d4fce0c0108daa2aa1fc9f9839e20e94e2612"
+    },
+    {
+      "path": "scripts\\editor.inc\\savemapas.inc",
+      "size": 423,
+      "sha256": "7af6c8afa3f13fffda93c4c0d21c5d9f358dcd5606f99da08bbd059c007749ae"
+    },
+    {
+      "path": "scripts\\editor.inc\\savemapterraindata.inc",
+      "size": 1460,
+      "sha256": "d662185fe417499d4c14fe50e8dbb290251d9f0904679a35896d5895b78a1895"
+    },
+    {
+      "path": "scripts\\editor.inc\\savescenariodatatofile.inc",
+      "size": 2558,
+      "sha256": "2153be7fd0fbf2b57bf17e2811f89527b0c6e3a37372436dd301bc97bff6791b"
+    },
+    {
+      "path": "scripts\\editor.inc\\savetextureterraintobitmap.inc",
+      "size": 2301,
+      "sha256": "287cd2e5b3cbda7dc02ada3a5a020b6ac757129e5a8d4f02a19c1da6bab733e9"
+    },
+    {
+      "path": "scripts\\editor.inc\\scaleplateauterrain.inc",
+      "size": 2239,
+      "sha256": "576f3c32ae7f0b3c1804f74345f5365639b0687cc15be8aa36ad874ad07c69a7"
+    },
+    {
+      "path": "scripts\\editor.inc\\scalerelativedown.inc",
+      "size": 2896,
+      "sha256": "9664b774e004f55b4dd821a0942ab8606c863669887549d1ebba910bb0521abb"
+    },
+    {
+      "path": "scripts\\editor.inc\\scalerelativeup.inc",
+      "size": 2892,
+      "sha256": "9e6d5d4def9401dea90824eeefabeb8fff9acd64bc9c8c582a199f313ae1cc8f"
+    },
+    {
+      "path": "scripts\\editor.inc\\selectedunitsinfo.inc",
+      "size": 21248,
+      "sha256": "a47c54829102da4f10b4dadcbbe53f24692fc6d94bf8cfa4bad3c8bd18f5655f"
+    },
+    {
+      "path": "scripts\\editor.inc\\setbuildingsconstructionstage.inc",
+      "size": 1798,
+      "sha256": "2ec1b126762a3a70157a7c158a8e7b0e141c6d4d15c3f3944e248832701611c6"
+    },
+    {
+      "path": "scripts\\editor.inc\\setbuildingsdeathstage.inc",
+      "size": 2262,
+      "sha256": "f0976929aa8d36888fdc07f3210d68ed392e116a7e5db243119151fe0de04d96"
+    },
+    {
+      "path": "scripts\\editor.inc\\setinfinitehp.inc",
+      "size": 1022,
+      "sha256": "0a2fb20d9bae28fae04abdaa720493c8b3d6ad9e1498b971b04b4c7d3e4d9124"
+    },
+    {
+      "path": "scripts\\editor.inc\\setplayerresources.inc",
+      "size": 1744,
+      "sha256": "721557dcd61d6055b1a30a908a4396f13f3d4e3438107ff5ebc63ff4c292e825"
+    },
+    {
+      "path": "scripts\\editor.inc\\setposition.inc",
+      "size": 658,
+      "sha256": "51a53112dc08c4f4b657f22e095b5458bfa10377d9a6a7c1421b18d9b413d7cc"
+    },
+    {
+      "path": "scripts\\editor.inc\\setunitsbuilttimetofast.inc",
+      "size": 605,
+      "sha256": "fcf2c15fc412c73649585451045cf7d36725137d7dffba3394a6fb40dd8fab38"
+    },
+    {
+      "path": "scripts\\editor.inc\\setuprespawnpoint.inc",
+      "size": 102,
+      "sha256": "1295409ddaeae1c26fd9ce77e0bc51f005373ac44f3d32c636263bb001e139c8"
+    },
+    {
+      "path": "scripts\\editor.inc\\shadowlightdepth.inc",
+      "size": 137,
+      "sha256": "ec7207040d843bda97c2a903853c97887aab546926916ba11d50d465c28ecdcb"
+    },
+    {
+      "path": "scripts\\editor.inc\\showplayerinfo.inc",
+      "size": 8732,
+      "sha256": "9ab45bee3ce885be51993b3da8c8381d728cf394870945780488fb11b6aeeef6"
+    },
+    {
+      "path": "scripts\\editor.inc\\showprofilerreport.inc",
+      "size": 185,
+      "sha256": "7e3a177cc7478b8cf34f6ba13f1eb9252a3a360afdcccfafe057599da0abed82"
+    },
+    {
+      "path": "scripts\\editor.inc\\showtrackpoints.inc",
+      "size": 1071,
+      "sha256": "ece9e9747b576206331cab54d78d7de43e0d7ae78b92c51c089744fde2075e59"
+    },
+    {
+      "path": "scripts\\editor.inc\\smokepointaddtoparser.inc",
+      "size": 2307,
+      "sha256": "f04316205de25fbcb621c26021e5f970bf83653dce291c68f6b3225bdcf86d2f"
+    },
+    {
+      "path": "scripts\\editor.inc\\smokepointclearparser.inc",
+      "size": 227,
+      "sha256": "85159a7d88d8a5ada57b3dc9e888e403ca85ec97d8578007f65a80eb27840549"
+    },
+    {
+      "path": "scripts\\editor.inc\\smokepointremovefromparser.inc",
+      "size": 2248,
+      "sha256": "41dffc3c93911eeb8b88b723a4847dd61f59cad7ca401efff73f59adc7657227"
+    },
+    {
+      "path": "scripts\\editor.inc\\smokepointsburn.inc",
+      "size": 8163,
+      "sha256": "194f9ff5e02e4c195e67de636d355de1410fae2acb5332f566df35f5fe51db76"
+    },
+    {
+      "path": "scripts\\editor.inc\\smokepointsshowpickedbuilding.inc",
+      "size": 3027,
+      "sha256": "517bc49087c03919bd61e010118d89efac8b72ed927273eceaa8a59d6f366e92"
+    },
+    {
+      "path": "scripts\\editor.inc\\smokepointssort.inc",
+      "size": 7471,
+      "sha256": "4cf26791a115dd8c3e708b652a689d574550023a2cf33eacf560f063643bbf59"
+    },
+    {
+      "path": "scripts\\editor.inc\\startprofiler.inc",
+      "size": 462,
+      "sha256": "260078158f6d226bbab6b5b11f98e712942e912f92bdf6d12bf68773d009fce5"
+    },
+    {
+      "path": "scripts\\editor.inc\\stopprofiler.inc",
+      "size": 878,
+      "sha256": "03a9e9e1be8ac5ee26978fadb8c5238c10968764c72429c19ca5ff0a51b5d064"
+    },
+    {
+      "path": "scripts\\editor.inc\\switchfxaa.inc",
+      "size": 192,
+      "sha256": "c6621474ace1d6fd7f9f11b8c71cf4f66bbd485aa7290812aba447cb8790d9d6"
+    },
+    {
+      "path": "scripts\\editor.inc\\switchssao.inc",
+      "size": 192,
+      "sha256": "b81eff32cc37f402ff4b6d8d785808810e4bd107d3c45444fcf1f11a20be9f60"
+    },
+    {
+      "path": "scripts\\editor.inc\\test.inc",
+      "size": 5591,
+      "sha256": "d2edc37fe07d2f04a9d4643f689886153c5386835646ab10509467c461b9bcc8"
+    },
+    {
+      "path": "scripts\\editor.inc\\testallbuildingsarglists.inc",
+      "size": 5860,
+      "sha256": "2d824f19fc441baa7303a2a3938129722c5e98ee0595c57f74a197d41ab9d8ac"
+    },
+    {
+      "path": "scripts\\editor.inc\\testcolor.inc",
+      "size": 270,
+      "sha256": "147df0e2344ab2afb9c6f7266f0ad2654995aec88246f3aca8381d9f365a6598"
+    },
+    {
+      "path": "scripts\\editor.inc\\testeloserver.inc",
+      "size": 9043,
+      "sha256": "5f950e90265382ab5899f5be75658cdb90ead2ff36af9de1de208ab2a249ed94"
+    },
+    {
+      "path": "scripts\\editor.inc\\testfaust.inc",
+      "size": 13216,
+      "sha256": "eae9be7ad28f8df0904a7385cadb707199b4c6fa9bf94058d53768b220dd0d0c"
+    },
+    {
+      "path": "scripts\\editor.inc\\testgec.inc",
+      "size": 1713,
+      "sha256": "d01bb2828728635e1851e3d9a4414bc538ea2ceb2927210ed0969d5fafa6f065"
+    },
+    {
+      "path": "scripts\\editor.inc\\testkeycolor.inc",
+      "size": 3402,
+      "sha256": "b00a9e2b72ad4e3ebf683ccdef991fcee70c2de53749eeb9c99397875c6f7512"
+    },
+    {
+      "path": "scripts\\editor.inc\\testpool.inc",
+      "size": 2772,
+      "sha256": "f41055e2bbd0cd65e2fd5be0f84845737beaa8e670d910beabddabbead5b2166"
+    },
+    {
+      "path": "scripts\\editor.inc\\testrepair.inc",
+      "size": 10110,
+      "sha256": "b952c842277ad2c9c856e739342a905c1dfd6cdee3d9a0fdc4d1d03fabb53473"
+    },
+    {
+      "path": "scripts\\editor.inc\\teststate.inc",
+      "size": 5108,
+      "sha256": "74ba7542c454f96169c9caa678cf58a730cef113571c574a23ac8ce599182caa"
+    },
+    {
+      "path": "scripts\\editor.inc\\teststate1.inc",
+      "size": 2642,
+      "sha256": "45c96a9f05cbb86646e921c07e891c4e98f0e0540647491d609f52bbb6044d64"
+    },
+    {
+      "path": "scripts\\editor.inc\\teststate2.inc",
+      "size": 3964,
+      "sha256": "7b3037857b78dcc70b704c44d29124a9aeed0d6441b30be2f5e22c57f71396ff"
+    },
+    {
+      "path": "scripts\\editor.inc\\teststate3.inc",
+      "size": 52,
+      "sha256": "217a509751cc6972e157b764abd9d312a9b3d899af574d227a20ba766b539542"
+    },
+    {
+      "path": "scripts\\editor.inc\\texturemap.inc",
+      "size": 98,
+      "sha256": "acc846589daf946899c8657d2ea7d8acc2e45fe3bc2ea4d45b38507e97ca3195"
+    },
+    {
+      "path": "scripts\\editor.inc\\textureterrain.inc",
+      "size": 16890,
+      "sha256": "01ab87a38c7ff7fa4d5a2969be461c81d160a551b9a97d1a4d3d22562099352b"
+    },
+    {
+      "path": "scripts\\editor.inc\\turncollisiononoff.inc",
+      "size": 950,
+      "sha256": "74b01598dc4013bb71c1bcc52c2b7314f0f78d387a09a016af718ce37d103002"
+    },
+    {
+      "path": "scripts\\editor.inc\\editor\\editor.cadencer.inc",
+      "size": 133,
+      "sha256": "fd8bb8e55e810994a49a895f3050d3b7ae40a0c9451e43e4c6cfad89b9c539f0"
+    },
+    {
+      "path": "scripts\\editor.inc\\editor\\editor.copy.inc",
+      "size": 745,
+      "sha256": "f3e061ba19b7ebc14d5da294f9705b4330e900468f144f9be380e7b1b4179be0"
+    },
+    {
+      "path": "scripts\\editor.inc\\editor\\editor.guiwindow.inc",
+      "size": 263,
+      "sha256": "56987e286af8fc32c5e53aa9986d2ce841df210a4c173df768bcb968cc50de7c"
+    },
+    {
+      "path": "scripts\\editor.inc\\editor\\editor.initmapmachine.inc",
+      "size": 234,
+      "sha256": "6b22379f42d45d14cbddcc76824b8ffb0caa73e30ceb0b02b28b31ff99c97eb3"
+    },
+    {
+      "path": "scripts\\editor.inc\\editor\\editor.paste.inc",
+      "size": 2516,
+      "sha256": "2343976861fcd3d34832dbda0d7b5b82b2271bbe4bcf05dcbbe76b490d5a3a55"
+    },
+    {
+      "path": "scripts\\editor.inc\\editor\\editor.playerwindow.inc",
+      "size": 163,
+      "sha256": "2cc5f70f73e277ce5d143bd37c1b467b2c7fd4455047b08c34d1e3b8d991bee4"
+    },
+    {
+      "path": "scripts\\editor.inc\\editor\\editor.snapshot.inc",
+      "size": 171,
+      "sha256": "2b3d3f8f8cb49f5588cd9680192c9d9636577bc45288bcd91892a75e66807417"
+    },
+    {
+      "path": "scripts\\editor.inc\\editor\\editor.statemachines.inc",
+      "size": 179,
+      "sha256": "388e95f56f7894c7525c72077d56d5523cb35bf9d43bf5ca24082019a8b17bbb"
+    },
+    {
+      "path": "scripts\\testcases\\args.aix",
+      "size": 2572,
+      "sha256": "6748f15821581b7cd9b4c70bc702e34028ad1b5ff0ea3379d3bc2f2706c611e3"
+    },
+    {
+      "path": "scripts\\testcases\\formation.aix",
+      "size": 24005,
+      "sha256": "098714b6797364941028367d6f984bb2bb63f79cc25067c1d93c5e14dc107532"
+    }
+  ],
+  "logging_enabled": false,
+  "reason": "Shared scripts/mods via junctions; engine modal reported by user; exact script diagnostic unavailable with logging disabled."
+}

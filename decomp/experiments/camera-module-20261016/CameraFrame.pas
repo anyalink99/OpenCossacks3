@@ -89,9 +89,7 @@ type
     Value11C:Single; { +$11C }
     Flag120:Boolean; { +$120 }
     Pad121:array[0..2]of Byte;
-    Value124:Single; { +$124 }
-    Value128:Single; { +$128 }
-    Value12C:Single; { +$12C }
+    OtherRelativeStart:TVector3; { +$124 }
     Elapsed:Single; { +$130 }
     RelativeStart:TVector3; { +$134 }
     TargetStart:TVector3; { +$140 }
@@ -251,7 +249,18 @@ type
  PUnitFlags=^TUnitFlags;TUnitFlags=packed record Pad:array[0..$25]of Byte;Active:Boolean;end;
  PUnitState=^TUnitState;TUnitState=packed record Pad:array[0..7]of Byte;Flags:PUnitFlags;end;
  PFollowUnit=^TFollowUnit;TFollowUnit=packed record Pad:array[0..$43]of Byte;Transform:PTransform;Pad48:array[$48..$C7]of Byte;State:PUnitState;end;
-var ScriptRootSlot:^Pointer;UnitClass:Pointer;
+type
+ PTerrain=^TTerrain;TTerrain=packed record Pad:array[0..$C7]of Byte;Cells:Pointer;PadCC:array[$CC..$D3]of Byte;Width,Height:Integer;end;
+type
+ PBoundsScene=^TBoundsScene;TBoundsScene=packed record Pad:array[0..$2F]of Byte;Zones:Pointer;end;
+ PBoundsZone=^TBoundsZone;TBoundsZone=packed record Pad:array[0..$2F]of Byte;Active:Boolean;Pad31:array[$31..$3B]of Byte;Kind:Integer;Pad40:array[$40..$47]of Byte;Position:TVector3;end;
+ TCameraFrameView=class
+ Pad004:array[$004..$30B]of Byte;SmoothTarget:TVector3;
+ Pad318:array[$318..$333]of Byte;Bounds:PVectorList;
+ Pad338:array[$338..$343]of Byte;BoundInset:Single;
+ function ComputeBoundedTarget:TVector3;
+end;
+var ScriptRootSlot:^Pointer;UnitClass:Pointer;ZeroVector,AxisX,AxisZ:PVector3;
 procedure ProgressCamera(A:PCameraFrame;const Times:TProgressTime);
 procedure BaseProgress(A:PCameraFrame;const Times:TProgressTime);
 function GetPosition(A:PTransform):TVector3;
@@ -322,7 +331,61 @@ function Degrees(Value:Extended):Extended;
 procedure ApplyElasticAngles(A:PCameraFrame);
 function Maximum(A,B:Single):Single;
 procedure UpdateElasticTarget(A:PCameraFrame;DeltaTime:Double);
+function ReadBound(A:PVectorList;Index:Integer):TVector3;
+procedure AddVectorInPlace(var A:TVector3;const B:TVector3);
+procedure ScaleInPlace(var A:TVector3;Factor:Single);
+function InsideBounds(A:PVectorList;const Point:TVector3):Boolean;
+procedure ClosestPoint(const Point,Start,Finish:TVector3;out Nearest:TVector3);
+function BaseTerrainHeight(A:PTerrain;X,Z:Single):Single;
+function RoundCoordinate(Value:Single):Integer;
+function TerrainCell(A:Pointer;X,Z:Integer):PCameraFrame;
+function CellHeight(A:PCameraFrame):Single;
+function FrameMethodAnchor:Pointer;
+procedure ClearBounds(A:PVectorList);
+procedure AddBound(A:PVectorList;const V:TVector3);
+function SceneDescendantCount(A:PBoundsScene):Integer;
+function SceneDescendant(A:PBoundsScene;Index:Integer):PBoundsScene;
+function ZoneCount(A:Pointer):Integer;
+function ZoneAt(A:Pointer;Index:Integer):PBoundsZone;
+procedure RefreshZone(A:PBoundsZone);
+procedure BoundDestination(A:PCameraFrame;const Start:TVector3;var Dest:TVector3);
+function SignedValue(Value:Single):Integer;
+function AngleFromAxes(Cosine,Sine:Single):Single;
+function WrapRadians(Value:Single):Single;
+function LerpAngle(A,B,Factor:Single):Single;
+function MakeVector4(X,Y,Z,W:Single):TVector4;
+function WeightedVector(const A,B:TVector3;FA,FB:Single):TVector3;
+function TurnXZ(const A,B:TVector3):Single;
+procedure IntersectLines(var X,Z:Single;X1,Z1,X2,Z2,X3,Z3,X4,Z4:Single);
+procedure DeleteBounds(A:PVectorList;Index,Count:Integer);
 implementation
+function WeightedVector(const A,B:TVector3;FA,FB:Single):TVector3;begin end;
+function TurnXZ(const A,B:TVector3):Single;begin end;
+procedure IntersectLines(var X,Z:Single;X1,Z1,X2,Z2,X3,Z3,X4,Z4:Single);begin end;
+procedure DeleteBounds(A:PVectorList;Index,Count:Integer);begin end;
+procedure BoundDestination(A:PCameraFrame;const Start:TVector3;var Dest:TVector3);begin end;
+function SignedValue(Value:Single):Integer;begin end;
+function AngleFromAxes(Cosine,Sine:Single):Single;begin end;
+function WrapRadians(Value:Single):Single;begin end;
+function LerpAngle(A,B,Factor:Single):Single;begin end;
+function MakeVector4(X,Y,Z,W:Single):TVector4;begin end;
+procedure ClearBounds(A:PVectorList);begin end;
+procedure AddBound(A:PVectorList;const V:TVector3);begin end;
+function SceneDescendantCount(A:PBoundsScene):Integer;begin end;
+function SceneDescendant(A:PBoundsScene;Index:Integer):PBoundsScene;begin end;
+function ZoneCount(A:Pointer):Integer;begin end;
+function ZoneAt(A:Pointer;Index:Integer):PBoundsZone;begin end;
+procedure RefreshZone(A:PBoundsZone);begin end;
+function FrameMethodAnchor:Pointer;begin Result:=@TCameraFrameView.ComputeBoundedTarget;end;
+function ReadBound(A:PVectorList;Index:Integer):TVector3;begin end;
+procedure AddVectorInPlace(var A:TVector3;const B:TVector3);begin end;
+procedure ScaleInPlace(var A:TVector3;Factor:Single);begin end;
+function InsideBounds(A:PVectorList;const Point:TVector3):Boolean;begin end;
+procedure ClosestPoint(const Point,Start,Finish:TVector3;out Nearest:TVector3);begin end;
+function BaseTerrainHeight(A:PTerrain;X,Z:Single):Single;begin end;
+function RoundCoordinate(Value:Single):Integer;begin end;
+function TerrainCell(A:Pointer;X,Z:Integer):PCameraFrame;begin end;
+function CellHeight(A:PCameraFrame):Single;begin end;
 procedure RotateAxisInPlace(var V:TVector3;const Axis:TVector3;Angle:Single);begin end;
 function Degrees(Value:Extended):Extended;begin end;
 procedure ApplyElasticAngles(A:PCameraFrame);begin end;
@@ -333,6 +396,27 @@ function SlerpVector(const A,B:TVector3;Factor:Single):TVector3;begin end;
 procedure NormalizeInPlace(var A:TVector3);begin end;
 procedure RotateInPlace(var A:TVector3;Angle:Single);begin end;
 function BoundedTarget(A:PCameraFrame):TVector3;begin end;
+function TCameraFrameView.ComputeBoundedTarget:TVector3;
+var N,I:Integer;MinDistance:Single;Closest,Start,Finish,Center,Pos,Nearest,GroundPoint,Dir:TVector3;
+begin
+ Result:=Self.SmoothTarget;N:=Self.Bounds^.Count;
+ if N>0 then begin
+  Pos:=Self.SmoothTarget;GroundPoint:=Pos;GroundPoint.Y:=0;Center:=ZeroVector^;
+  for I:=0 to N-1 do AddVectorInPlace(Center,ReadBound(Self.Bounds,I));
+  ScaleInPlace(Center,1/N);
+  if not InsideBounds(Self.Bounds,Pos) then begin
+   MinDistance:=3.4E38;
+   for I:=0 to N-1 do begin
+    Start:=ReadBound(Self.Bounds,I);Finish:=ReadBound(Self.Bounds,(I+1)mod N);
+    ClosestPoint(GroundPoint,Start,Finish,Closest);
+    if DistanceVector(GroundPoint,Closest)<MinDistance then begin
+     MinDistance:=DistanceVector(GroundPoint,Closest);Nearest:=Closest;Dir:=SubtractVector(Start,Finish);
+    end;
+   end;
+   RotateInPlace(Dir,-Pi/2);Nearest:=AddVector(Nearest,ScaleVector(Dir,Self.BoundInset));Pos.X:=Nearest.X;Pos.Z:=Nearest.Z;Result:=Pos;
+  end;
+ end;
+end;
 function DistanceVector(const A,B:TVector3):Extended;begin end;
 function MakeVector3(X,Y,Z:Single):TVector3;begin end;
 function TrackedObject(A:PCameraFrame):PCameraFrame;begin end;
@@ -356,7 +440,15 @@ procedure SetMode1CA(A:PCameraFrame;Value:Boolean);begin end;
 procedure SetMode1CB(A:PCameraFrame;Value:Boolean);begin end;
 function Vector3(X,Y,Z:Single):TVector3;begin end;
 procedure PrepareInterpolation(A:PCameraFrame;const TS,TD,RS,RD:TVector3);begin end;
-function TerrainHeight(A:PCameraFrame;X,Z:Single):Single;begin Result:=0;end;
+function TerrainHeight(A:PCameraFrame;X,Z:Single):Single;
+var Terrain:PTerrain;Cell:PCameraFrame;
+begin
+ Terrain:=GetTerrain(A^.Presets^.Context);Result:=BaseTerrainHeight(Terrain,X,-Z);
+ Cell:=TerrainCell(Terrain^.Cells,RoundCoordinate(X)+Terrain^.Width div 2,RoundCoordinate(Z)+Terrain^.Height div 2);
+ if Cell<>nil then begin
+  if CellHeight(Cell)+PTransformData(Cell^.Transform)^.Vector.Y>Result then Result:=CellHeight(Cell)+PTransformData(Cell^.Transform)^.Vector.Y;
+ end;
+end;
 procedure SetElasticHeight(A:PCameraFrame;Value:Single);begin end;
 function VectorLength2(X,Z:Single):Extended;begin Result:=0;end;
 function Clamp(Value,Low,High:Single):Single;begin Result:=0;end;
@@ -393,10 +485,158 @@ function GetPosition(A:PTransform):TVector3;begin end;
 procedure SetPosition(A:PTransform;const V:TVector3);begin end;
 function GetScaleManager(A:Pointer):Pointer;begin Result:=nil;end;
 function GetSceneScale(A:Pointer):Single;begin Result:=0;end;
-procedure RebuildBounds(A:PCameraFrame);begin end;
-procedure RebuildVisibleBounds(A:PCameraFrame);begin end;
+procedure RebuildBounds(A:PCameraFrame);
+var First,Next,Current:PBoundsZone;Distance,Dot,MinX,MaxDot:Single;I,J:Integer;Root,Scene:PBoundsScene;Zone:PBoundsZone;Pos,Dir:TVector3;
+begin
+ ClearBounds(A^.Bounds);MinX:=3.4E38;
+ if (A^.ExclusionList<>nil)and(PBoundsScene(A^.ExclusionList)^.Zones<>nil) then begin
+  Root:=A^.ExclusionList;
+  Current:=nil;
+  for I:=SceneDescendantCount(Root)-1 downto -1 do begin
+   if I=-1 then Scene:=A^.ExclusionList else Scene:=SceneDescendant(Root,I);
+   for J:=0 to ZoneCount(Scene^.Zones)-1 do begin
+    if ZoneAt(Scene^.Zones,J)^.Active and(ZoneAt(Scene^.Zones,J)^.Kind<>8)then begin
+     Zone:=ZoneAt(Scene^.Zones,J);RefreshZone(Zone);
+     if Zone^.Position.X<MinX then begin Current:=Zone;MinX:=Current^.Position.X;end;
+    end;
+   end;
+  end;
+  if Current<>nil then begin
+   First:=Current;Pos:=First^.Position;Pos.Y:=0;AddBound(A^.Bounds,Pos);
+   Next:=nil;Pos:=Current^.Position;Dir:=AxisX^;
+   while Next<>First do begin
+    MaxDot:=-1.1;Pos:=Current^.Position;Distance:=0;
+    for I:=SceneDescendantCount(Root)-1 downto -1 do begin
+     if I=-1 then Scene:=A^.ExclusionList else Scene:=SceneDescendant(Root,I);
+     for J:=0 to ZoneCount(Scene^.Zones)-1 do begin
+      if ZoneAt(Scene^.Zones,J)^.Active and(ZoneAt(Scene^.Zones,J)^.Kind<>8)then begin
+       Zone:=ZoneAt(Scene^.Zones,J);
+       if Zone<>Current then begin
+        if EqualVector(Zone^.Position,Pos)then Dot:=0 else Dot:=DotVector(Dir,SubtractVector(Zone^.Position,Pos));
+        if Dot-MaxDot>-0.000001 then begin
+         if Abs(Dot-MaxDot)>0.000001 then begin
+          Next:=Zone;Distance:=VectorLength(SubtractVector(Next^.Position,Pos));MaxDot:=Dot;
+         end else if VectorLength(SubtractVector(Zone^.Position,Pos))>Distance then begin
+          Distance:=VectorLength(SubtractVector(Zone^.Position,Pos));Next:=Zone;
+         end;
+        end;
+       end;
+      end;
+     end;
+    end;
+    if Next<>nil then begin
+     if EqualVector(Next^.Position,Current^.Position)then Dir:=AxisZ^
+     else Dir:=NormalizeVector(SubtractVector(Next^.Position,Current^.Position));
+     Current:=Next;
+     if Current<>First then begin Pos:=Current^.Position;Pos.Y:=0;AddBound(A^.Bounds,Pos);end;
+    end else Break;
+   end;
+  end;
+ end;
+end;
+procedure RebuildVisibleBounds(A:PCameraFrame);
+var List:PVectorList;I,N:Integer;Len:Single;Segment,Normal,Point,Center,Start,Prev,Corner,NextDir,PrevDir,Bisector:TVector3;
+begin
+ List:=A^.Bounds;
+ if List^.Count>=1 then begin
+  if List^.Count=1 then begin
+   Center:=ReadBound(List,0);ClearBounds(A^.Bounds);
+   Point:=AddVector(Center,AddVector(ScaleVector(AxisZ^,A^.Value338),ScaleVector(AxisX^,A^.Value338)));AddBound(A^.Bounds,Point);
+   Point:=AddVector(Center,AddVector(ScaleVector(AxisZ^,A^.Value338),ScaleVector(AxisX^,-A^.Value338)));AddBound(A^.Bounds,Point);
+   Point:=AddVector(Center,AddVector(ScaleVector(AxisZ^,-A^.Value338),ScaleVector(AxisX^,-A^.Value338)));AddBound(A^.Bounds,Point);
+   Point:=AddVector(Center,AddVector(ScaleVector(AxisZ^,-A^.Value338),ScaleVector(AxisX^,A^.Value338)));AddBound(A^.Bounds,Point);
+  end else if List^.Count=2 then begin
+   Segment:=SubtractVector(ReadBound(List,0),ReadBound(A^.Bounds,1));NormalizeInPlace(Segment);Normal:=RotateVector(Segment,Pi/2);
+   Len:=DistanceVector(ReadBound(A^.Bounds,0),ReadBound(A^.Bounds,1));Len:=Len/2+A^.Value338;
+   Center:=WeightedVector(ReadBound(A^.Bounds,0),ReadBound(A^.Bounds,1),0.5,0.5);ClearBounds(A^.Bounds);
+   Point:=AddVector(Center,AddVector(ScaleVector(Segment,Len),ScaleVector(Normal,A^.Value338)));AddBound(A^.Bounds,Point);
+   Point:=AddVector(Center,AddVector(ScaleVector(Segment,Len),ScaleVector(Normal,-A^.Value338)));AddBound(A^.Bounds,Point);
+   Point:=AddVector(Center,AddVector(ScaleVector(Segment,-Len),ScaleVector(Normal,-A^.Value338)));AddBound(A^.Bounds,Point);
+   Point:=AddVector(Center,AddVector(ScaleVector(Segment,-Len),ScaleVector(Normal,A^.Value338)));AddBound(A^.Bounds,Point);
+  end else begin
+   N:=List^.Count;Point:=ZeroVector^;
+   for I:=0 to N-1 do begin
+    Start:=ReadBound(A^.Bounds,I);NextDir:=SubtractVector(ReadBound(A^.Bounds,(I+1)mod N),ReadBound(A^.Bounds,I));NextDir.Y:=0;
+    NormalizeInPlace(NextDir);Normal:=RotateVector(NextDir,-Pi/2);Start:=AddVector(Start,ScaleVector(Normal,A^.Value338));
+    Prev:=ReadBound(A^.Bounds,(I+N-1)mod N);PrevDir:=SubtractVector(ReadBound(A^.Bounds,I),ReadBound(A^.Bounds,(I+N-1)mod N));PrevDir.Y:=0;
+    NormalizeInPlace(PrevDir);Normal:=RotateVector(PrevDir,-Pi/2);Prev:=AddVector(Prev,ScaleVector(Normal,A^.Value338));
+    if TurnXZ(NextDir,PrevDir)>0 then begin
+    IntersectLines(Point.X,Point.Z,Start.X,Start.Z,Start.X+NextDir.X,Start.Z+NextDir.Z,Prev.X,Prev.Z,Prev.X+PrevDir.X,Prev.Z+PrevDir.Z);
+    AddBound(A^.Bounds,Point);
+    end else begin
+     Corner:=ReadBound(A^.Bounds,I);Bisector:=AddVector(NextDir,PrevDir);
+     if VectorLength(Bisector)>0.000001 then NormalizeInPlace(Bisector)else Bisector:=RotateVector(NextDir,-Pi/2);
+     Normal:=RotateVector(Bisector,-Pi/2);Corner:=AddVector(Corner,ScaleVector(Normal,A^.Value338));
+    IntersectLines(Point.X,Point.Z,Prev.X,Prev.Z,Prev.X+PrevDir.X,Prev.Z+PrevDir.Z,Corner.X,Corner.Z,Corner.X+Bisector.X,Corner.Z+Bisector.Z);
+    AddBound(A^.Bounds,Point);
+    IntersectLines(Point.X,Point.Z,Start.X,Start.Z,Start.X+NextDir.X,Start.Z+NextDir.Z,Corner.X,Corner.Z,Corner.X+Bisector.X,Corner.Z+Bisector.Z);
+    AddBound(A^.Bounds,Point);
+    end;
+   end;DeleteBounds(A^.Bounds,0,N);
+  end;
+ end;
+end;
 function Fraction(Value:Single):Single;begin Result:=0;end;
-procedure UpdateOtherMovement(A:PCameraFrame;const Times:TProgressTime);begin end;
+procedure UpdateOtherMovement(A:PCameraFrame;const Times:TProgressTime);
+var Height,Rotation,C,S,OldAngle,NewAngle:Single;OldRelative,InitialRelative,Forward,Start,Dest:TVector3;Absolute:TVector4;CurrentRelative:TVector3;
+begin
+ OldAngle:=0;Forward:=MakeVector3(1,0,0);
+ if A^.Bounded then begin
+  Dest.X:=A^.OtherDestX;Dest.Y:=0;Dest.Z:=A^.OtherDestZ;
+  Start.X:=A^.OtherStartX;Start.Y:=0;Start.Z:=A^.OtherStartZ;
+  BoundDestination(A,Start,Dest);A^.OtherDestX:=Dest.X;A^.OtherDestZ:=Dest.Z;
+ end;
+ if A^.Flag120 then begin
+  OldRelative:=A^.OtherRelativeStart;C:=DotVector(OldRelative,Forward);
+  S:=SignedValue(CrossVector(OldRelative,Forward).Y)*VectorLength(CrossVector(OldRelative,Forward));
+  OldAngle:=AngleFromAxes(C,S);OldAngle:=WrapRadians(OldAngle);
+  InitialRelative:=MakeVector3(GetAbsolute(A).X-A^.SmoothTarget.X,0,GetAbsolute(A).Z-A^.SmoothTarget.Z);
+ end;
+ if A^.Flag115=True then begin
+  A^.OtherElapsed:=A^.OtherElapsed+Times.DeltaTime;
+  if A^.OtherElapsed*A^.Value11C>1 then begin
+   A^.SmoothTarget.X:=A^.OtherDestX;A^.SmoothTarget.Z:=A^.OtherDestZ;StartOtherMovement(A,False);
+   if A^.Flag120 then begin
+    CurrentRelative:=MakeVector3(GetAbsolute(A).X-A^.SmoothTarget.X,0,GetAbsolute(A).Z-A^.SmoothTarget.Z);
+    NormalizeInPlace(CurrentRelative);
+    C:=DotVector(CurrentRelative,Forward);S:=SignedValue(CrossVector(CurrentRelative,Forward).Y)*VectorLength(CrossVector(CurrentRelative,Forward));
+    NewAngle:=AngleFromAxes(C,S);NewAngle:=WrapRadians(NewAngle);
+    if Abs(NewAngle-OldAngle)>Pi then begin
+     if NewAngle>0 then NewAngle:=NewAngle-2*Pi else NewAngle:=NewAngle+2*Pi;
+    end;
+    Rotation:=OldAngle-NewAngle;
+    Rotation:=WrapRadians(-Rotation);C:=Cos(Rotation);S:=Sin(Rotation);
+    Absolute:=MakeVector4(
+     (GetAbsolute(A).X-A^.SmoothTarget.X)*C+PTransformData(A^.TargetObject^.Transform)^.Vector.X+(GetAbsolute(A).Z-A^.SmoothTarget.Z)*S,
+     GetAbsolute(A).Y,
+     (GetAbsolute(A).Z-A^.SmoothTarget.Z)*C+PTransformData(A^.TargetObject^.Transform)^.Vector.Z-(GetAbsolute(A).X-A^.SmoothTarget.X)*S,1);
+    SetAbsolute(A,Absolute);
+   end;
+  end else begin
+   A^.SmoothTarget.X:=Lerp(A^.OtherStartX,A^.OtherDestX,A^.OtherElapsed*A^.Value11C);
+   A^.SmoothTarget.Z:=Lerp(A^.OtherStartZ,A^.OtherDestZ,A^.OtherElapsed*A^.Value11C);
+   if A^.Flag120 then begin
+    CurrentRelative:=MakeVector3(GetAbsolute(A).X-A^.SmoothTarget.X,0,GetAbsolute(A).Z-A^.SmoothTarget.Z);
+    NormalizeInPlace(CurrentRelative);
+    C:=DotVector(CurrentRelative,Forward);S:=SignedValue(CrossVector(CurrentRelative,Forward).Y)*VectorLength(CrossVector(CurrentRelative,Forward));
+    NewAngle:=AngleFromAxes(C,S);NewAngle:=WrapRadians(NewAngle);
+    if Abs(NewAngle-OldAngle)>Pi then begin
+     if NewAngle>0 then NewAngle:=NewAngle-2*Pi else NewAngle:=NewAngle+2*Pi;
+    end;
+    Rotation:=LerpAngle(NewAngle,OldAngle,A^.OtherElapsed*A^.Value11C)-NewAngle;
+    Rotation:=WrapRadians(-Rotation);C:=Cos(Rotation);S:=Sin(Rotation);
+    Absolute:=MakeVector4(
+     (GetAbsolute(A).X-A^.SmoothTarget.X)*C+A^.SmoothTarget.X+(GetAbsolute(A).Z-A^.SmoothTarget.Z)*S,
+     GetAbsolute(A).Y,
+     (GetAbsolute(A).Z-A^.SmoothTarget.Z)*C+A^.SmoothTarget.Z-(GetAbsolute(A).X-A^.SmoothTarget.X)*S,1);
+    SetAbsolute(A,Absolute);
+   end;
+  end;
+  if not A^.SkipHeight and not A^.Elastic then begin
+   Height:=TerrainHeight(A,A^.SmoothTarget.X,A^.SmoothTarget.Z);A^.SmoothTarget.Y:=Height+A^.HeightOffset;
+  end;
+ end;
+end;
 procedure UpdateFrameMotion(A:PCameraFrame;const Times:TProgressTime);begin end;
 procedure UpdateDynModes(A:PCameraFrame;const Times:TProgressTime);
 var BeforeAngle,AfterAngle,Angle:Single;Pos,Dir,NextTarget,NextRelative,DestRelative:TVector3;

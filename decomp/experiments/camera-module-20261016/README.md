@@ -66,22 +66,31 @@ checks** exercise offsets, dynamic and marked following, timer boundaries,
 free/elastic movement and bounds; terrain/vector dependencies are named fixtures.
 They do not claim renderer or spontaneous game-frame verification.
 
-Total source is **931 unique bodies / 39,204 indexed bytes = 1.307995508%**.
-Full proved bytes are 39,898; the 694 outside-index bytes are excluded. Production
-is 849 bodies / 34,356 indexed bytes. `coverage-frame.json` deduplicates integration
-and every accepted experiment. The target still needs **5,755** indexed bytes;
-recovery continues on actual camera dependencies, with no new candidate after
-crossing 44,959. Usage still displays 16% in the same weekly window, versus 15%
-at the start; the integer counter cannot resolve the cost of this checkpoint.
+Final recovery checkpoint `frame29/`: **20 complete bodies / 14,982 indexed
+bytes**, plus the same 664-byte unindexed callback. This adds terrain/object height,
+polygon projection, boundary hull/expansion and timed movement with rotation.
+`frame-final-archive.json` preserves the final source/carrier/proofs alongside the
+unchanged earlier `frame10/` archive. `verify_frame.py` replays all 20 proofs;
+**219 fixture checks and five negative proof/coverage controls pass**. The full
+main EXE is byte-exact with 854 production Pascal bodies / 40,134 indexed bytes.
+
+Total source is **936 unique bodies / 44,982 indexed bytes = 1.500771705%**.
+Full proved bytes are 45,676; the 694 outside-index bytes are excluded. The target
+44,959 is crossed by the complete 2,223-byte boundary-expansion body. **No new
+recovery candidates are selected after this checkpoint.** The fixed denominator
+has not changed. `coverage-final.json` is the deduplicated ledger. Usage displayed
+17% at the threshold versus 15% at start, same weekly window/reset. This is a
+visible account-wide +2 percentage points, not exact per-model token cost.
 
 ```powershell
 python decomp/decomp.py mixed build --project recovered
 python decomp/experiments/camera-module-20261016/verify_edit.py
 python decomp/experiments/camera-module-20261016/verify_frame.py
 python decomp/experiments/camera-module-20261016/frame_behavior.py --artifacts decomp/.local/frame-fixture-replay
+python decomp/experiments/camera-module-20261016/test_frame_evidence.py
 python -m unittest discover -s decomp/toolchain/c3 -p test_*.py
 python decomp/toolchain/c3/source_coverage.py --output decomp/.local/coverage.json
-python decomp/experiments/camera-module-20261016/native_runtime.py --edited-project decomp/.local/my-camera
+python decomp/experiments/camera-module-20261016/native_runtime.py --edited-project decomp/.local/my-camera --assets decomp/.local/owned-assets
 ```
 
 The native harness expects the edited project to contain `build/cossacks.cubic.exe`
@@ -90,3 +99,27 @@ working directory. Mixed-build CLI paths instead start at `decomp/`.
 Usage snapshots retain the account-wide weekly window and quantization limits;
 start was 15%, integration checkpoint displayed 16%. No exact per-model cost or
 whole-game forecast is inferred.
+
+Runtime follow-up after final integration: rebuilding the current full main project
+reproduces both earlier A/B image hashes exactly. A first new run timed out;
+one justified retry with 30 s startup confirmed the baseline's real callback
+sequence again, while the cubic launch reported no main window (`error=8`).
+The user observed a script-compile warning after installing a new mod. This is
+consistent with an environment failure, but no exact offending script/mod/line
+was identified: logging was disabled. Both owned processes stopped.
+The failed reports are preserved separately from the earlier successful A/B
+archive. No further launch loops were made.
+
+`runtime-environment-audit.json` pins the installed script/mod inventory at the
+failure; `runtime-environment/mods.ini` preserves the observed configuration.
+Five Workshop mods were enabled, two local mods disabled. Earlier packages
+shared `mods` and `scripts` through junctions, and the engine itself rewrote the
+shared `mods.ini`. Therefore those historical tests do **not** prove that every
+installed configuration file remained unchanged. Our tools did not disable mods
+or restore the shared file. The precise script-compile cause remains unknown.
+
+Future launch paths require a full **owned asset snapshot**; mutable scripts,
+mods and INI files are copied, logging enabled only in the package, and a separate
+owned profile selected. A mod-free profile changes only the owned `mods.ini`.
+An enabled mod profile requires separate review and is rejected by the automatic
+native harness. No additional native run was made after this isolation change.

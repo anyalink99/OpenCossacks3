@@ -1,84 +1,95 @@
 
  Start         Length     Name                   Class
- 0001:00000000 00004E9CH .text                   CODE
+ 0001:00000000 00006628H .text                   CODE
  0002:00000000 000000B0H .data                   DATA
- 0002:000000B0 00000675H .bss                    BSS
+ 0002:000000B0 00000681H .bss                    BSS
 
 
 Detailed map of segments
 
- 0001:00000000 0000229B C=CODE     S=.text    G=(none)   M=System   ACBP=A9
- 0001:0000229C 000001CC C=CODE     S=.text    G=(none)   M=SysInit  ACBP=A9
- 0001:00002468 00000038 C=CODE     S=.text    G=(none)   M=CameraMotion ACBP=A9
- 0001:000024A0 00000038 C=CODE     S=.text    G=(none)   M=CameraPresets ACBP=A9
- 0001:000024D8 0000294C C=CODE     S=.text    G=(none)   M=CameraFrame ACBP=A9
- 0001:00004E24 00000075 C=CODE     S=.text    G=(none)   M=Pilot    ACBP=A9
+ 0001:00000000 000022AB C=CODE     S=.text    G=(none)   M=System   ACBP=A9
+ 0001:000022AC 000001CC C=CODE     S=.text    G=(none)   M=SysInit  ACBP=A9
+ 0001:00002478 00000038 C=CODE     S=.text    G=(none)   M=CameraMotion ACBP=A9
+ 0001:000024B0 00000038 C=CODE     S=.text    G=(none)   M=CameraPresets ACBP=A9
+ 0001:000024E8 000040C8 C=CODE     S=.text    G=(none)   M=CameraFrame ACBP=A9
+ 0001:000065B0 00000075 C=CODE     S=.text    G=(none)   M=Pilot    ACBP=A9
  0002:00000000 00000084 C=DATA     S=.data    G=DGROUP   M=System   ACBP=A9
  0002:00000084 0000002C C=DATA     S=.data    G=DGROUP   M=SysInit  ACBP=A9
  0002:00001000 0000064C C=BSS      S=.bss     G=DGROUP   M=System   ACBP=A9
  0002:0000164C 00000014 C=BSS      S=.bss     G=DGROUP   M=SysInit  ACBP=A9
  0002:00001660 00000004 C=BSS      S=.bss     G=DGROUP   M=CameraMotion ACBP=A9
  0002:00001664 00000004 C=BSS      S=.bss     G=DGROUP   M=CameraPresets ACBP=A9
- 0002:00001668 0000000C C=BSS      S=.bss     G=DGROUP   M=CameraFrame ACBP=A9
+ 0002:00001668 00000018 C=BSS      S=.bss     G=DGROUP   M=CameraFrame ACBP=A9
 
 
   Address         Publics by Name
 
  0002:00001660       .1
  0002:00001658       .1
- 0002:00001670       .1
+ 0002:0000167C       .2
  0002:00001664       .3
  0002:000015A4       .5
- 0001:0000153C       @Close
- 0001:0000201C       @DispCallByIDError
- 0001:00001A24       @DoneExcept
- 0001:00001B0C       @ExceptionHandler
- 0001:00001764       @FpuInit
- 0001:000016A0       @FpuMaskInit
+ 0001:0000154C       @Close
+ 0001:0000152C       @COS
+ 0001:0000202C       @DispCallByIDError
+ 0001:00001A34       @DoneExcept
+ 0001:00001B1C       @ExceptionHandler
+ 0001:00001774       @FpuInit
+ 0001:000016B0       @FpuMaskInit
  0001:00001458       @FreeMem
  0001:00001438       @GetMem
- 0001:0000239C       @GetTls
- 0001:00001F6C       @Halt
- 0001:00001E94       @Halt0
- 0001:0000186C       @HandleAnyException
- 0001:00001998       @HandleFinally
- 0001:000023E8       @InitLib
- 0001:00001670       @isNECWindows
- 0001:00001F84       @LStrClr
- 0001:00002004       @LStrFromArray
- 0001:00001FD4       @LStrFromPCharLen
- 0001:00001FA8       @NewAnsiString
- 0001:000019D0       @RaiseAgain
- 0001:00001F78       @RunError
- 0001:0000152C       @SIN
- 0001:00001CB4       @StartLib
- 0001:00001A54       @TryFinallyExit
- 0001:00001594       @ValLong
+ 0001:000023AC       @GetTls
+ 0001:00001F7C       @Halt
+ 0001:00001EA4       @Halt0
+ 0001:0000187C       @HandleAnyException
+ 0001:000019A8       @HandleFinally
+ 0001:000023F8       @InitLib
+ 0001:00001680       @isNECWindows
+ 0001:00001F94       @LStrClr
+ 0001:00002014       @LStrFromArray
+ 0001:00001FE4       @LStrFromPCharLen
+ 0001:00001FB8       @NewAnsiString
+ 0001:000019E0       @RaiseAgain
+ 0001:00001F88       @RunError
+ 0001:0000153C       @SIN
+ 0001:00001CC4       @StartLib
+ 0001:00001A64       @TryFinallyExit
+ 0001:000015A4       @ValLong
  0001:00000144       AddBlockAfter
- 0001:00002560       AddVector
+ 0001:00002540       AddBound
+ 0001:00002844       AddVector
+ 0001:00002564       AddVectorInPlace
  0002:0000159C       AllocMemCount
  0002:000015A0       AllocMemSize
- 0001:000022CC       AllocTlsBuffer
- 0001:0000257C       ApplyCameraRotation
- 0001:000024F0       ApplyElasticAngles
- 0001:00004284       ApplyFocalAndFactors
+ 0001:000022DC       AllocTlsBuffer
+ 0001:00002510       AngleFromAxes
+ 0001:00002860       ApplyCameraRotation
+ 0001:000025B4       ApplyElasticAngles
+ 0001:00005A10       ApplyFocalAndFactors
  0002:000015F4       avail
- 0001:000027FC       BaseProgress
+ 0002:00001674       AxisX
+ 0002:00001678       AxisZ
+ 0001:00002B70       BaseProgress
+ 0001:0000257C       BaseTerrainHeight
  0002:000015CC       blockDescBlockList
  0002:000015D0       blockDescFreeList
- 0001:00002524       BoundedTarget
- 0001:00004E1C       CameraFrame
- 0001:000049C4       CameraHeight
- 0001:00002498       CameraMotion
- 0001:000024D0       CameraPresets
- 0001:000017E8       CheckJmp
- 0001:000025E0       Clamp
- 0001:000040C4       ClampHeight
+ 0001:00002504       BoundDestination
+ 0001:000025E8       BoundedTarget
+ 0001:000065A8       CameraFrame
+ 0001:00006150       CameraHeight
+ 0001:000024A8       CameraMotion
+ 0001:000024E0       CameraPresets
+ 0001:00002594       CellHeight
+ 0001:000017F8       CheckJmp
+ 0001:00002954       Clamp
+ 0001:00005850       ClampHeight
+ 0001:0000253C       ClearBounds
+ 0001:00002574       ClosestPoint
  0002:0000102C       CmdLine
  0002:00001028       CmdShow
  0001:00000424       Commit
  0002:00001610       committedRoot
- 0001:00002564       CrossVector
+ 0001:00002848       CrossVector
  0002:00001608       curAlloc
  0002:00000010       DebugHook
  0001:000004B8       Decommit
@@ -86,18 +97,19 @@ Detailed map of segments
  0002:000015E4       decommittedRoot
  0002:0000000C       Default8087CW
  0002:000015A8       DefaultUserCodePage
- 0001:000024E0       Degrees
+ 0001:000025A4       Degrees
  0001:00000174       DeleteBlock
+ 0001:00002500       DeleteBounds
  0001:000000E4       DeleteCriticalSection
  0001:0000091C       DeleteFree
  0002:00000074       dig
  0002:00001000       DispCallByIDProc
- 0001:00002528       DistanceVector
+ 0001:0000280C       DistanceVector
  0002:00001654       DllProc
- 0001:00002568       DotVector
- 0001:00002D88       ElasticStep
+ 0001:0000284C       DotVector
+ 0001:00004514       ElasticStep
  0001:000000D4       EnterCriticalSection
- 0001:00002570       EqualVector
+ 0001:00002854       EqualVector
  0002:0000004C       errCaption
  0001:000014D0       Error
  0002:00000004       ErrorAddr
@@ -107,54 +119,55 @@ Detailed map of segments
  0002:0000100C       ExceptObjProc
  0002:00001004       ExceptProc
  0002:00000000       ExitCode
- 0001:00001DD8       ExitDll
+ 0001:00001DE8       ExitDll
  0002:00001030       ExitProc
  0001:00000028       ExitProcess
  0002:00001018       ExitProcessProc
- 0001:00002378       ExitProcessTLS
- 0001:00002350       ExitThreadTLS
+ 0001:00002388       ExitProcessTLS
+ 0001:00002360       ExitThreadTLS
  0002:00000008       FileMode
  0001:00000A04       FillAfterGap
  0001:000009B0       FillBeforeGap
  0001:00000A9C       FillerSizeAfterGap
  0001:00000A2C       FillerSizeBeforeGap
- 0001:00004E24       Finalization
- 0001:00004DEC       Finalization
- 0001:000024A0       Finalization
- 0001:00002174       Finalization
- 0001:00002468       Finalization
- 0001:00002430       Finalization
- 0001:00001BF4       FinalizeUnits
+ 0001:00002440       Finalization
+ 0001:00002478       Finalization
+ 0001:000024B0       Finalization
+ 0001:00006578       Finalization
+ 0001:00002184       Finalization
+ 0001:000065B0       Finalization
+ 0001:00001C04       FinalizeUnits
  0001:00000980       FindCommitted
- 0001:00002508       FloorValue
- 0001:00002580       FollowUnitActive
- 0001:00002820       Fraction
+ 0001:000025CC       FloorValue
+ 0001:00002864       FollowUnitActive
+ 0001:00003844       Fraction
+ 0001:00002558       FrameMethodAnchor
  0001:000006EC       FreeCommitted
  0001:00000C0C       FreeCurAlloc
  0001:00000038       FreeLibrary
  0001:0000036C       FreeSpace
- 0001:00003680       FreeStep
- 0001:00002574       GetAbsolute
+ 0001:00004E0C       FreeStep
+ 0001:00002858       GetAbsolute
  0001:000000EC       GetBlockDesc
  0001:00000088       GetCmdShow
  0001:00000040       GetCommandLine
  0001:00000538       GetCommitted
  0001:000005C8       GetCommittedAt
  0001:00000078       GetCurrentThreadId
- 0001:00001668       GetKeyboardType
+ 0001:00001678       GetKeyboardType
  0001:00000048       GetLocaleInfo
- 0001:00002800       GetPosition
- 0001:00002808       GetScaleManager
- 0001:0000280C       GetSceneScale
+ 0001:00002B74       GetPosition
+ 0001:00002B7C       GetScaleManager
+ 0001:00002B80       GetSceneScale
  0001:00000290       GetSpace
  0001:000002F4       GetSpaceAt
  0001:00000050       GetStartupInfo
  0001:00000000       GetStdHandle
- 0001:000027D8       GetTerrain
+ 0001:00002B4C       GetTerrain
  0001:00000058       GetThreadLocale
- 0001:000022D8       GetTlsSize
+ 0001:000022E8       GetTlsSize
  0001:00000080       GetVersion
- 0001:000027F0       GroundProbe
+ 0001:00002B64       GroundProbe
  0002:000015B0       heapErrorCode
  0002:000015B4       heapLock
  0002:00001650       HInstance
@@ -162,35 +175,39 @@ Detailed map of segments
  0002:00001620       InitContext
  0001:000000CC       InitializeCriticalSection
  0002:000015AC       initialized
- 0001:000023DC       InitializeModule
- 0001:00002324       InitProcessTLS
- 0001:000022E0       InitThreadTLS
- 0001:00001C54       InitUnits
+ 0001:000023EC       InitializeModule
+ 0001:00002334       InitProcessTLS
+ 0001:000022F0       InitThreadTLS
+ 0001:00001C64       InitUnits
  0002:00001038       Input
  0001:00000B84       InsertFree
+ 0001:00002570       InsideBounds
  0001:000009E0       InternalFreeMem
- 0001:00002624       InterpolateFactors
- 0001:00002540       IsClassInstance
+ 0001:00002998       InterpolateFactors
+ 0001:000024F8       IntersectLines
+ 0001:00002824       IsClassInstance
  0002:00001034       IsConsole
  0002:00001024       IsLibrary
  0002:00001035       IsMultiThread
  0002:00000014       JITEnable
- 0001:00002100       LCIDToCodePage
+ 0001:00002110       LCIDToCodePage
  0001:000000DC       LeaveCriticalSection
- 0001:00002608       Lerp
- 0001:00002584       LerpVector
+ 0001:0000297C       Lerp
+ 0001:00002528       LerpAngle
+ 0001:00002868       LerpVector
  0002:0000001C       LibModuleList
+ 0001:000022AC       LocalAlloc
  0001:000000AC       LocalAlloc
- 0001:0000229C       LocalAlloc
- 0001:000022A4       LocalFree
  0001:000000B4       LocalFree
+ 0001:000022B4       LocalFree
  0002:0000101C       MainInstance
  0002:00001020       MainThreadID
  0001:0000013C       MakeEmpty
- 0001:00001D7C       MakeErrorMessage
- 0001:00002534       MakeVector3
- 0001:00001A6C       MapToRunError
- 0001:000024F4       Maximum
+ 0001:00001D8C       MakeErrorMessage
+ 0001:00002818       MakeVector3
+ 0001:00002534       MakeVector4
+ 0001:00001A7C       MapToRunError
+ 0001:000025B8       Maximum
  0002:00000024       MemoryManager
  0001:0000018C       MergeBlockAfter
  0001:00000C58       MergeCommit
@@ -199,111 +216,126 @@ Detailed map of segments
  0002:0000164C       ModuleIsLib
  0002:00000020       ModuleUnloadList
  0001:000014EC       Move
- 0001:00002548       NegateVector
+ 0001:0000282C       NegateVector
  0001:00000CE4       NewCommit
  0001:00000D10       NewCommitAt
  0002:00000018       NoErrMsg
- 0001:00002518       NormalizeInPlace
- 0001:00004A40       NormalizePresetElastic
- 0001:00004CA4       NormalizePresetFree
- 0001:000027EC       NormalizeRelative
- 0001:0000254C       NormalizeVector
- 0001:000017D4       NotifyAnyExcept
- 0001:000017BC       NotifyExcept
- 0001:00001808       NotifyExceptFinally
- 0001:00002024       NotifyModuleUnload
- 0001:00001798       NotifyNonDelphiException
- 0001:0000177C       NotifyReRaise
- 0001:00001830       NotifyTerminate
- 0001:0000184C       NotifyUnhandled
+ 0001:000025DC       NormalizeInPlace
+ 0001:000061CC       NormalizePresetElastic
+ 0001:00006430       NormalizePresetFree
+ 0001:00002B60       NormalizeRelative
+ 0001:00002830       NormalizeVector
+ 0001:000017E4       NotifyAnyExcept
+ 0001:000017CC       NotifyExcept
+ 0001:00001818       NotifyExceptFinally
+ 0001:00002034       NotifyModuleUnload
+ 0001:000017A8       NotifyNonDelphiException
+ 0001:0000178C       NotifyReRaise
+ 0001:00001840       NotifyTerminate
+ 0001:0000185C       NotifyUnhandled
  0002:00001204       Output
- 0001:00004E84       Pilot
- 0001:000025A0       PrepareInterpolation
- 0001:00004544       ProgressCamera
+ 0001:00006610       Pilot
+ 0001:00002884       PrepareInterpolation
+ 0001:00005CD0       ProgressCamera
  0001:00000008       RaiseException
  0002:00001010       RaiseExceptionProc
- 0001:00002818       RebuildBounds
- 0001:0000281C       RebuildVisibleBounds
+ 0001:00002560       ReadBound
+ 0001:00002B8C       RebuildBounds
+ 0001:00002F80       RebuildVisibleBounds
+ 0001:00002554       RefreshZone
  0001:00000060       RegCloseKey
- 0001:00002080       RegisterModule
+ 0001:00002090       RegisterModule
  0001:00000068       RegOpenKeyEx
  0001:00000070       RegQueryValueEx
- 0001:0000496C       RelativeCameraHeight
+ 0001:000060F8       RelativeCameraHeight
  0002:00000030       reMap
  0002:00001604       remBytes
  0001:000001FC       RemoveBlock
- 0001:00003F10       ResetElastic
- 0001:00003F14       ResetFree
+ 0001:0000569C       ResetElastic
+ 0001:000056A0       ResetFree
  0001:00001198       ResizeInPlace
- 0001:000024D8       RotateAxisInPlace
- 0001:0000251C       RotateInPlace
- 0001:00002550       RotateVector
+ 0001:0000259C       RotateAxisInPlace
+ 0001:000025E0       RotateInPlace
+ 0001:00002834       RotateVector
+ 0001:00002588       RoundCoordinate
  0002:00001600       rover
  0001:00000010       RtlUnwind
  0002:00001014       RTLUnwindProc
  0002:00000054       runErrMsg
  0001:00001478       RunErrorAt
- 0001:00002558       ScaleVector
+ 0001:00002568       ScaleInPlace
+ 0001:0000283C       ScaleVector
+ 0001:00002548       SceneDescendant
+ 0001:00002544       SceneDescendantCount
  0002:00001668       ScriptRootSlot
  0001:00000D44       SearchSmallBlocks
- 0001:00002578       SetAbsolute
- 0001:000025BC       SetElasticHeight
- 0001:00001BAC       SetExceptionHandler
- 0001:0000261C       SetFocalLength
+ 0001:0000285C       SetAbsolute
+ 0001:00002930       SetElasticHeight
+ 0001:00001BBC       SetExceptionHandler
+ 0001:00002990       SetFocalLength
  0001:000014DC       SetInOutRes
- 0001:0000258C       SetMode1C9
- 0001:00002590       SetMode1CA
- 0001:00002594       SetMode1CB
- 0001:00002804       SetPosition
- 0001:000025F4       Shape
- 0001:00002510       SlerpVector
+ 0001:00002870       SetMode1C9
+ 0001:00002874       SetMode1CA
+ 0001:00002878       SetMode1CB
+ 0001:00002B78       SetPosition
+ 0001:00002968       Shape
+ 0001:00002508       SignedValue
+ 0001:000025D4       SlerpVector
  0002:0000160C       smallTab
  0002:000015D4       spaceRoot
- 0001:000047E4       StartOtherMovement
- 0001:000027DC       SubtractVector
+ 0001:00005F70       StartOtherMovement
+ 0001:00002B50       SubtractVector
  0001:00000FF4       SysFreeMem
  0001:00000E64       SysGetMem
- 0001:00002460       SysInit
+ 0001:00002470       SysInit
  0001:00001374       SysReallocMem
- 0001:000021C8       System
- 0001:000025A8       TerrainHeight
+ 0001:000021D8       System
+ 0001:000025EC       TCameraFrameView.ComputeBoundedTarget
+ 0001:00002590       TerrainCell
+ 0001:0000288C       TerrainHeight
  0002:00001036       Test8086
- 0001:000022AC       TlsAlloc
+ 0001:000022BC       TlsAlloc
  0002:0000165C       tlsBuffer
- 0001:000022B4       TlsFree
- 0001:000022BC       TlsGetValue
+ 0001:000022C4       TlsFree
+ 0001:000022CC       TlsGetValue
  0002:00000084       TlsIndex
- 0002:FFBFA008       TlsLast
+ 0002:FFBF8008       TlsLast
  0002:000000A0       TlsProc
- 0001:000022C4       TlsSetValue
- 0001:00001770       TObject.Free
- 0001:0000253C       TrackedObject
+ 0001:000022D4       TlsSetValue
+ 0001:00001780       TObject.Free
+ 0001:00002820       TrackedObject
  0001:00000D70       TryHarder
+ 0001:000024F0       TurnXZ
  0001:00000018       UnhandledExceptionFilter
  0001:0000083C       UninitAllocator
  0002:0000166C       UnitClass
- 0001:00002544       UnitDirection
- 0001:00002090       UnregisterModule
- 0001:00001BCC       UnsetExceptionHandler
- 0001:0000283C       UpdateDynModes
- 0001:00002DFC       UpdateElastic
- 0001:00002500       UpdateElasticTarget
- 0001:00002838       UpdateFrameMotion
- 0001:000036F4       UpdateFree
- 0001:00003F18       UpdateMarked
- 0001:00002834       UpdateOtherMovement
- 0001:00002598       Vector3
- 0001:000027E0       VectorLength
- 0001:000025C4       VectorLength2
+ 0001:00002828       UnitDirection
+ 0001:000020A0       UnregisterModule
+ 0001:00001BDC       UnsetExceptionHandler
+ 0001:00003FC8       UpdateDynModes
+ 0001:00004588       UpdateElastic
+ 0001:000025C4       UpdateElasticTarget
+ 0001:00003FC4       UpdateFrameMotion
+ 0001:00004E80       UpdateFree
+ 0001:000056A4       UpdateMarked
+ 0001:00003858       UpdateOtherMovement
+ 0001:0000287C       Vector3
+ 0001:00002B54       VectorLength
+ 0001:00002938       VectorLength2
  0001:000000BC       VirtualAlloc
  0001:000000C4       VirtualFree
- 0001:00001E08       WriteErrorMessage
+ 0001:000024E8       WeightedVector
+ 0001:0000251C       WrapRadians
+ 0001:00001E18       WriteErrorMessage
  0001:00000020       WriteFile
+ 0002:00001670       ZeroVector
+ 0001:00002550       ZoneAt
+ 0001:0000254C       ZoneCount
 
 
   Address         Publics by Value
 
- 0002:FFBFA008       TlsLast
+ 0002:FFBF8008       TlsLast
  0001:00000000       GetStdHandle
  0001:00000008       RaiseException
  0001:00000010       RtlUnwind
@@ -372,148 +404,177 @@ Detailed map of segments
  0001:000014D0       Error
  0001:000014DC       SetInOutRes
  0001:000014EC       Move
- 0001:0000152C       @SIN
- 0001:0000153C       @Close
- 0001:00001594       @ValLong
- 0001:00001668       GetKeyboardType
- 0001:00001670       @isNECWindows
- 0001:000016A0       @FpuMaskInit
- 0001:00001764       @FpuInit
- 0001:00001770       TObject.Free
- 0001:0000177C       NotifyReRaise
- 0001:00001798       NotifyNonDelphiException
- 0001:000017BC       NotifyExcept
- 0001:000017D4       NotifyAnyExcept
- 0001:000017E8       CheckJmp
- 0001:00001808       NotifyExceptFinally
- 0001:00001830       NotifyTerminate
- 0001:0000184C       NotifyUnhandled
- 0001:0000186C       @HandleAnyException
- 0001:00001998       @HandleFinally
- 0001:000019D0       @RaiseAgain
- 0001:00001A24       @DoneExcept
- 0001:00001A54       @TryFinallyExit
- 0001:00001A6C       MapToRunError
- 0001:00001B0C       @ExceptionHandler
- 0001:00001BAC       SetExceptionHandler
- 0001:00001BCC       UnsetExceptionHandler
- 0001:00001BF4       FinalizeUnits
- 0001:00001C54       InitUnits
- 0001:00001CB4       @StartLib
- 0001:00001D7C       MakeErrorMessage
- 0001:00001DD8       ExitDll
- 0001:00001E08       WriteErrorMessage
- 0001:00001E94       @Halt0
- 0001:00001F6C       @Halt
- 0001:00001F78       @RunError
- 0001:00001F84       @LStrClr
- 0001:00001FA8       @NewAnsiString
- 0001:00001FD4       @LStrFromPCharLen
- 0001:00002004       @LStrFromArray
- 0001:0000201C       @DispCallByIDError
- 0001:00002024       NotifyModuleUnload
- 0001:00002080       RegisterModule
- 0001:00002090       UnregisterModule
- 0001:00002100       LCIDToCodePage
- 0001:00002174       Finalization
- 0001:000021C8       System
- 0001:0000229C       LocalAlloc
- 0001:000022A4       LocalFree
- 0001:000022AC       TlsAlloc
- 0001:000022B4       TlsFree
- 0001:000022BC       TlsGetValue
- 0001:000022C4       TlsSetValue
- 0001:000022CC       AllocTlsBuffer
- 0001:000022D8       GetTlsSize
- 0001:000022E0       InitThreadTLS
- 0001:00002324       InitProcessTLS
- 0001:00002350       ExitThreadTLS
- 0001:00002378       ExitProcessTLS
- 0001:0000239C       @GetTls
- 0001:000023DC       InitializeModule
- 0001:000023E8       @InitLib
- 0001:00002430       Finalization
- 0001:00002460       SysInit
- 0001:00002468       Finalization
- 0001:00002498       CameraMotion
- 0001:000024A0       Finalization
- 0001:000024D0       CameraPresets
- 0001:000024D8       RotateAxisInPlace
- 0001:000024E0       Degrees
- 0001:000024F0       ApplyElasticAngles
- 0001:000024F4       Maximum
- 0001:00002500       UpdateElasticTarget
- 0001:00002508       FloorValue
- 0001:00002510       SlerpVector
- 0001:00002518       NormalizeInPlace
- 0001:0000251C       RotateInPlace
- 0001:00002524       BoundedTarget
- 0001:00002528       DistanceVector
- 0001:00002534       MakeVector3
- 0001:0000253C       TrackedObject
- 0001:00002540       IsClassInstance
- 0001:00002544       UnitDirection
- 0001:00002548       NegateVector
- 0001:0000254C       NormalizeVector
- 0001:00002550       RotateVector
- 0001:00002558       ScaleVector
- 0001:00002560       AddVector
- 0001:00002564       CrossVector
- 0001:00002568       DotVector
- 0001:00002570       EqualVector
- 0001:00002574       GetAbsolute
- 0001:00002578       SetAbsolute
- 0001:0000257C       ApplyCameraRotation
- 0001:00002580       FollowUnitActive
- 0001:00002584       LerpVector
- 0001:0000258C       SetMode1C9
- 0001:00002590       SetMode1CA
- 0001:00002594       SetMode1CB
- 0001:00002598       Vector3
- 0001:000025A0       PrepareInterpolation
- 0001:000025A8       TerrainHeight
- 0001:000025BC       SetElasticHeight
- 0001:000025C4       VectorLength2
- 0001:000025E0       Clamp
- 0001:000025F4       Shape
- 0001:00002608       Lerp
- 0001:0000261C       SetFocalLength
- 0001:00002624       InterpolateFactors
- 0001:000027D8       GetTerrain
- 0001:000027DC       SubtractVector
- 0001:000027E0       VectorLength
- 0001:000027EC       NormalizeRelative
- 0001:000027F0       GroundProbe
- 0001:000027FC       BaseProgress
- 0001:00002800       GetPosition
- 0001:00002804       SetPosition
- 0001:00002808       GetScaleManager
- 0001:0000280C       GetSceneScale
- 0001:00002818       RebuildBounds
- 0001:0000281C       RebuildVisibleBounds
- 0001:00002820       Fraction
- 0001:00002834       UpdateOtherMovement
- 0001:00002838       UpdateFrameMotion
- 0001:0000283C       UpdateDynModes
- 0001:00002D88       ElasticStep
- 0001:00002DFC       UpdateElastic
- 0001:00003680       FreeStep
- 0001:000036F4       UpdateFree
- 0001:00003F10       ResetElastic
- 0001:00003F14       ResetFree
- 0001:00003F18       UpdateMarked
- 0001:000040C4       ClampHeight
- 0001:00004284       ApplyFocalAndFactors
- 0001:00004544       ProgressCamera
- 0001:000047E4       StartOtherMovement
- 0001:0000496C       RelativeCameraHeight
- 0001:000049C4       CameraHeight
- 0001:00004A40       NormalizePresetElastic
- 0001:00004CA4       NormalizePresetFree
- 0001:00004DEC       Finalization
- 0001:00004E1C       CameraFrame
- 0001:00004E24       Finalization
- 0001:00004E84       Pilot
+ 0001:0000152C       @COS
+ 0001:0000153C       @SIN
+ 0001:0000154C       @Close
+ 0001:000015A4       @ValLong
+ 0001:00001678       GetKeyboardType
+ 0001:00001680       @isNECWindows
+ 0001:000016B0       @FpuMaskInit
+ 0001:00001774       @FpuInit
+ 0001:00001780       TObject.Free
+ 0001:0000178C       NotifyReRaise
+ 0001:000017A8       NotifyNonDelphiException
+ 0001:000017CC       NotifyExcept
+ 0001:000017E4       NotifyAnyExcept
+ 0001:000017F8       CheckJmp
+ 0001:00001818       NotifyExceptFinally
+ 0001:00001840       NotifyTerminate
+ 0001:0000185C       NotifyUnhandled
+ 0001:0000187C       @HandleAnyException
+ 0001:000019A8       @HandleFinally
+ 0001:000019E0       @RaiseAgain
+ 0001:00001A34       @DoneExcept
+ 0001:00001A64       @TryFinallyExit
+ 0001:00001A7C       MapToRunError
+ 0001:00001B1C       @ExceptionHandler
+ 0001:00001BBC       SetExceptionHandler
+ 0001:00001BDC       UnsetExceptionHandler
+ 0001:00001C04       FinalizeUnits
+ 0001:00001C64       InitUnits
+ 0001:00001CC4       @StartLib
+ 0001:00001D8C       MakeErrorMessage
+ 0001:00001DE8       ExitDll
+ 0001:00001E18       WriteErrorMessage
+ 0001:00001EA4       @Halt0
+ 0001:00001F7C       @Halt
+ 0001:00001F88       @RunError
+ 0001:00001F94       @LStrClr
+ 0001:00001FB8       @NewAnsiString
+ 0001:00001FE4       @LStrFromPCharLen
+ 0001:00002014       @LStrFromArray
+ 0001:0000202C       @DispCallByIDError
+ 0001:00002034       NotifyModuleUnload
+ 0001:00002090       RegisterModule
+ 0001:000020A0       UnregisterModule
+ 0001:00002110       LCIDToCodePage
+ 0001:00002184       Finalization
+ 0001:000021D8       System
+ 0001:000022AC       LocalAlloc
+ 0001:000022B4       LocalFree
+ 0001:000022BC       TlsAlloc
+ 0001:000022C4       TlsFree
+ 0001:000022CC       TlsGetValue
+ 0001:000022D4       TlsSetValue
+ 0001:000022DC       AllocTlsBuffer
+ 0001:000022E8       GetTlsSize
+ 0001:000022F0       InitThreadTLS
+ 0001:00002334       InitProcessTLS
+ 0001:00002360       ExitThreadTLS
+ 0001:00002388       ExitProcessTLS
+ 0001:000023AC       @GetTls
+ 0001:000023EC       InitializeModule
+ 0001:000023F8       @InitLib
+ 0001:00002440       Finalization
+ 0001:00002470       SysInit
+ 0001:00002478       Finalization
+ 0001:000024A8       CameraMotion
+ 0001:000024B0       Finalization
+ 0001:000024E0       CameraPresets
+ 0001:000024E8       WeightedVector
+ 0001:000024F0       TurnXZ
+ 0001:000024F8       IntersectLines
+ 0001:00002500       DeleteBounds
+ 0001:00002504       BoundDestination
+ 0001:00002508       SignedValue
+ 0001:00002510       AngleFromAxes
+ 0001:0000251C       WrapRadians
+ 0001:00002528       LerpAngle
+ 0001:00002534       MakeVector4
+ 0001:0000253C       ClearBounds
+ 0001:00002540       AddBound
+ 0001:00002544       SceneDescendantCount
+ 0001:00002548       SceneDescendant
+ 0001:0000254C       ZoneCount
+ 0001:00002550       ZoneAt
+ 0001:00002554       RefreshZone
+ 0001:00002558       FrameMethodAnchor
+ 0001:00002560       ReadBound
+ 0001:00002564       AddVectorInPlace
+ 0001:00002568       ScaleInPlace
+ 0001:00002570       InsideBounds
+ 0001:00002574       ClosestPoint
+ 0001:0000257C       BaseTerrainHeight
+ 0001:00002588       RoundCoordinate
+ 0001:00002590       TerrainCell
+ 0001:00002594       CellHeight
+ 0001:0000259C       RotateAxisInPlace
+ 0001:000025A4       Degrees
+ 0001:000025B4       ApplyElasticAngles
+ 0001:000025B8       Maximum
+ 0001:000025C4       UpdateElasticTarget
+ 0001:000025CC       FloorValue
+ 0001:000025D4       SlerpVector
+ 0001:000025DC       NormalizeInPlace
+ 0001:000025E0       RotateInPlace
+ 0001:000025E8       BoundedTarget
+ 0001:000025EC       TCameraFrameView.ComputeBoundedTarget
+ 0001:0000280C       DistanceVector
+ 0001:00002818       MakeVector3
+ 0001:00002820       TrackedObject
+ 0001:00002824       IsClassInstance
+ 0001:00002828       UnitDirection
+ 0001:0000282C       NegateVector
+ 0001:00002830       NormalizeVector
+ 0001:00002834       RotateVector
+ 0001:0000283C       ScaleVector
+ 0001:00002844       AddVector
+ 0001:00002848       CrossVector
+ 0001:0000284C       DotVector
+ 0001:00002854       EqualVector
+ 0001:00002858       GetAbsolute
+ 0001:0000285C       SetAbsolute
+ 0001:00002860       ApplyCameraRotation
+ 0001:00002864       FollowUnitActive
+ 0001:00002868       LerpVector
+ 0001:00002870       SetMode1C9
+ 0001:00002874       SetMode1CA
+ 0001:00002878       SetMode1CB
+ 0001:0000287C       Vector3
+ 0001:00002884       PrepareInterpolation
+ 0001:0000288C       TerrainHeight
+ 0001:00002930       SetElasticHeight
+ 0001:00002938       VectorLength2
+ 0001:00002954       Clamp
+ 0001:00002968       Shape
+ 0001:0000297C       Lerp
+ 0001:00002990       SetFocalLength
+ 0001:00002998       InterpolateFactors
+ 0001:00002B4C       GetTerrain
+ 0001:00002B50       SubtractVector
+ 0001:00002B54       VectorLength
+ 0001:00002B60       NormalizeRelative
+ 0001:00002B64       GroundProbe
+ 0001:00002B70       BaseProgress
+ 0001:00002B74       GetPosition
+ 0001:00002B78       SetPosition
+ 0001:00002B7C       GetScaleManager
+ 0001:00002B80       GetSceneScale
+ 0001:00002B8C       RebuildBounds
+ 0001:00002F80       RebuildVisibleBounds
+ 0001:00003844       Fraction
+ 0001:00003858       UpdateOtherMovement
+ 0001:00003FC4       UpdateFrameMotion
+ 0001:00003FC8       UpdateDynModes
+ 0001:00004514       ElasticStep
+ 0001:00004588       UpdateElastic
+ 0001:00004E0C       FreeStep
+ 0001:00004E80       UpdateFree
+ 0001:0000569C       ResetElastic
+ 0001:000056A0       ResetFree
+ 0001:000056A4       UpdateMarked
+ 0001:00005850       ClampHeight
+ 0001:00005A10       ApplyFocalAndFactors
+ 0001:00005CD0       ProgressCamera
+ 0001:00005F70       StartOtherMovement
+ 0001:000060F8       RelativeCameraHeight
+ 0001:00006150       CameraHeight
+ 0001:000061CC       NormalizePresetElastic
+ 0001:00006430       NormalizePresetFree
+ 0001:00006578       Finalization
+ 0001:000065A8       CameraFrame
+ 0001:000065B0       Finalization
+ 0001:00006610       Pilot
  0002:00000000       ExitCode
  0002:00000004       ErrorAddr
  0002:00000008       FileMode
@@ -577,136 +638,185 @@ Detailed map of segments
  0002:00001664       .3
  0002:00001668       ScriptRootSlot
  0002:0000166C       UnitClass
- 0002:00001670       .1
+ 0002:00001670       ZeroVector
+ 0002:00001674       AxisX
+ 0002:00001678       AxisZ
+ 0002:0000167C       .2
 
 
 Line numbers for CameraMotion(CameraMotion.pas) segment .text
 
-   395 0001:00002498   395 0001:0000249F
+   395 0001:000024A8   395 0001:000024AF
 
 Line numbers for CameraPresets(CameraPresets.pas) segment .text
 
-   456 0001:000024D0   456 0001:000024D7
+   456 0001:000024E0   456 0001:000024E7
 
 Line numbers for CameraFrame(CameraFrame.pas) segment .text
 
-   326 0001:000024D8   326 0001:000024DB   327 0001:000024E0   327 0001:000024E9
-   328 0001:000024F0   329 0001:000024F4   329 0001:000024FB   330 0001:00002500
-   330 0001:00002503   331 0001:00002508   331 0001:0000250B   332 0001:00002510
-   332 0001:00002513   333 0001:00002518   334 0001:0000251C   334 0001:0000251F
-   335 0001:00002524   336 0001:00002528   336 0001:0000252E   337 0001:00002534
-   337 0001:00002537   338 0001:0000253C   339 0001:00002540   340 0001:00002544
-   341 0001:00002548   342 0001:0000254C   343 0001:00002550   343 0001:00002553
-   344 0001:00002558   344 0001:0000255B   345 0001:00002560   346 0001:00002564
-   347 0001:00002568   347 0001:0000256C   348 0001:00002570   349 0001:00002574
-   350 0001:00002578   351 0001:0000257C   352 0001:00002580   353 0001:00002584
-   353 0001:00002587   354 0001:0000258C   355 0001:00002590   356 0001:00002594
-   357 0001:00002598   357 0001:0000259B   358 0001:000025A0   358 0001:000025A3
-   359 0001:000025A8   359 0001:000025B4   360 0001:000025BC   360 0001:000025BF
-   361 0001:000025C4   361 0001:000025D9   362 0001:000025E0   362 0001:000025EC
-   363 0001:000025F4   363 0001:00002600   364 0001:00002608   364 0001:00002614
-   365 0001:0000261C   365 0001:0000261F   368 0001:00002624   369 0001:00002630
-   370 0001:00002647   371 0001:0000265A   372 0001:00002674   373 0001:000026A6
-   374 0001:000026C1   376 0001:000026F7   377 0001:00002704   378 0001:00002733
-   381 0001:0000276D   382 0001:00002795   384 0001:000027C2   385 0001:000027D8
-   385 0001:000027DA   386 0001:000027DC   387 0001:000027E0   387 0001:000027E9
-   388 0001:000027EC   389 0001:000027F0   389 0001:000027F5   391 0001:000027FC
-   392 0001:00002800   393 0001:00002804   394 0001:00002808   394 0001:0000280A
-   395 0001:0000280C   395 0001:00002815   396 0001:00002818   397 0001:0000281C
-   398 0001:00002820   398 0001:0000282C   399 0001:00002834   400 0001:00002838
-   404 0001:0000283C   405 0001:00002848   406 0001:00002857   407 0001:00002871
-   408 0001:00002884   409 0001:0000289A   410 0001:000028AC   411 0001:000028CB
-   412 0001:000028EF   414 0001:00002911   416 0001:00002936   417 0001:0000295C
-   418 0001:0000297B   419 0001:00002992   420 0001:000029E7   421 0001:00002A4B
-   424 0001:00002A69   425 0001:00002A76   426 0001:00002A9C   427 0001:00002AB3
-   428 0001:00002B08   429 0001:00002B6C   432 0001:00002B8A   433 0001:00002BB1
-   434 0001:00002BC8   435 0001:00002BDB   436 0001:00002C23   437 0001:00002C3B
-   438 0001:00002C5B   439 0001:00002CC6   440 0001:00002CDF   441 0001:00002D1B
-   443 0001:00002D43   444 0001:00002D69   446 0001:00002D79   450 0001:00002D88
-   451 0001:00002D8F   452 0001:00002DA1   453 0001:00002DAC   454 0001:00002DE6
-   456 0001:00002DE8   457 0001:00002DFC   458 0001:00002E08   459 0001:00002E21
-   460 0001:00002E43   461 0001:00002E47   462 0001:00002E5E   463 0001:00002E73
-   465 0001:00002EB0   466 0001:00002EB9   467 0001:00002ED4   468 0001:00002EE4
-   470 0001:00002F1D   471 0001:00002F26   472 0001:00002F3D   473 0001:00002F4D
-   476 0001:00002F7C   477 0001:00002F9F   478 0001:00002FD0   479 0001:00002FE3
-   480 0001:00002FFC   481 0001:00003013   482 0001:0000302E   485 0001:00003087
-   486 0001:00003090   487 0001:000030A7   488 0001:000030C4   489 0001:000030CE
-   490 0001:000030DE   491 0001:000030FD   492 0001:00003125   493 0001:00003136
-   494 0001:00003142   495 0001:0000316B   496 0001:0000318A   497 0001:00003198
-   498 0001:000031A4   499 0001:000031B1   501 0001:000031E9   502 0001:000031F6
-   503 0001:0000320D   504 0001:00003234   507 0001:00003263   508 0001:00003278
-   509 0001:00003293   510 0001:000032CF   511 0001:000032EA   512 0001:00003319
-   513 0001:00003338   516 0001:00003341   517 0001:00003368   518 0001:00003396
-   519 0001:000033CC   520 0001:000033E4   521 0001:000033ED   522 0001:0000340A
-   523 0001:00003427   524 0001:00003444   526 0001:00003461   527 0001:0000346E
-   528 0001:0000347B   529 0001:00003492   530 0001:000034AF   531 0001:000034E6
-   534 0001:00003517   535 0001:00003520   537 0001:0000354E   538 0001:00003570
-   539 0001:0000357A   540 0001:0000358C   541 0001:0000359E   542 0001:000035C4
-   543 0001:000035DC   544 0001:000035FA   548 0001:00003646   553 0001:00003680
-   554 0001:00003687   555 0001:00003699   556 0001:000036A4   557 0001:000036DE
-   559 0001:000036E0   560 0001:000036F4   561 0001:00003700   562 0001:00003711
-   563 0001:0000372A   564 0001:0000374C   565 0001:00003750   566 0001:00003767
-   567 0001:0000377C   569 0001:000037B9   570 0001:000037C2   571 0001:000037DD
-   572 0001:000037ED   574 0001:00003826   575 0001:0000382F   576 0001:00003846
-   577 0001:00003856   580 0001:00003885   581 0001:000038A0   582 0001:000038D1
-   583 0001:000038E4   584 0001:000038FD   585 0001:00003914   586 0001:0000392F
-   589 0001:00003988   590 0001:00003995   592 0001:000039CD   593 0001:000039E2
-   594 0001:000039FD   595 0001:00003A12   596 0001:00003A2A   597 0001:00003A56
-   598 0001:00003A75   601 0001:00003A9B   602 0001:00003AB0   603 0001:00003AC2
-   604 0001:00003AE6   606 0001:00003B12   607 0001:00003B1B   608 0001:00003B38
-   609 0001:00003B55   610 0001:00003B72   612 0001:00003B8F   613 0001:00003BA9
-   614 0001:00003BD3   615 0001:00003BEE   616 0001:00003C05   618 0001:00003C32
-   620 0001:00003C56   621 0001:00003C6D   622 0001:00003C87   623 0001:00003CBE
-   624 0001:00003CCE   625 0001:00003CE9   626 0001:00003D00   628 0001:00003D2D
-   629 0001:00003D53   630 0001:00003D77   631 0001:00003DAE   633 0001:00003DE1
-   634 0001:00003DEE   635 0001:00003E10   636 0001:00003E1A   637 0001:00003E39
-   638 0001:00003E5F   639 0001:00003E77   640 0001:00003E95   644 0001:00003EE1
-   645 0001:00003F10   646 0001:00003F14   649 0001:00003F18   650 0001:00003F21
-   651 0001:00003F56   652 0001:00003F8A   653 0001:00003F9C   654 0001:00003FB8
-   655 0001:00003FCF   656 0001:00004016   657 0001:00004028   658 0001:0000403A
-   659 0001:00004079   661 0001:000040A6   662 0001:000040AE   665 0001:000040C4
-   666 0001:000040D1   667 0001:000040DF   668 0001:000040F2   669 0001:0000412A
-   670 0001:00004192   671 0001:000041A0   672 0001:000041AC   673 0001:000041B6
-   674 0001:000041D5   675 0001:000041F0   678 0001:00004239   679 0001:0000423D
-   680 0001:0000425A   682 0001:00004271   685 0001:00004284   686 0001:0000428A
-   687 0001:000042A5   688 0001:000042B2   689 0001:000042BB   690 0001:000042D3
-   692 0001:000042F7   693 0001:00004329   695 0001:00004357   696 0001:00004368
-   697 0001:00004392   698 0001:0000439B   700 0001:000043D2   701 0001:000043DF
-   702 0001:0000440F   705 0001:00004449   706 0001:0000445F   708 0001:0000448C
-   709 0001:000044B4   712 0001:000044DE   713 0001:000044F5   715 0001:0000453D
-   717 0001:00004544   718 0001:0000454D   719 0001:00004556   720 0001:00004563
-   721 0001:0000458A   722 0001:000045B7   723 0001:000045C0   724 0001:000045EE
-   725 0001:000045FF   728 0001:0000461F   729 0001:00004628   730 0001:00004638
-   731 0001:00004667   732 0001:00004670   733 0001:00004685   734 0001:000046A0
-   735 0001:000046B2   736 0001:000046C5   737 0001:000046D5   738 0001:000046E5
-   739 0001:000046E9   740 0001:000046F9   741 0001:00004709   742 0001:00004716
-   744 0001:00004730   745 0001:00004739   746 0001:00004742   747 0001:00004760
-   748 0001:00004775   750 0001:00004789   751 0001:000047B4   752 0001:000047C2
-   754 0001:000047D6   757 0001:000047E4   758 0001:000047ED   759 0001:000047F1
-   760 0001:00004813   761 0001:0000482E   762 0001:00004849   763 0001:0000486B
-   764 0001:00004878   765 0001:0000489F   766 0001:000048B0   767 0001:000048D3
-   769 0001:000048F6   772 0001:00004919   773 0001:00004927   774 0001:00004939
-   775 0001:0000494B   776 0001:00004961   778 0001:0000496C   779 0001:00004973
-   780 0001:000049AC   783 0001:000049C4   784 0001:000049CD   785 0001:000049E4
-   786 0001:00004A01   787 0001:00004A21   789 0001:00004A37   792 0001:00004A40
-   793 0001:00004A49   794 0001:00004A51   795 0001:00004A63   796 0001:00004A75
-   797 0001:00004A82   798 0001:00004AA4   799 0001:00004AC6   800 0001:00004AE8
-   802 0001:00004B0A   803 0001:00004B13   804 0001:00004B42   806 0001:00004B62
-   807 0001:00004B76   808 0001:00004B83   809 0001:00004BB0   810 0001:00004BCA
-   811 0001:00004BEC   812 0001:00004C0C   813 0001:00004C3D   815 0001:00004C68
-   816 0001:00004C70   817 0001:00004C85   819 0001:00004C9A   822 0001:00004CA4
-   823 0001:00004CAD   824 0001:00004CB5   825 0001:00004CC7   826 0001:00004CD9
-   827 0001:00004CE8   828 0001:00004CF5   829 0001:00004D17   830 0001:00004D39
-   831 0001:00004D5B   833 0001:00004D7D   834 0001:00004D86   836 0001:00004DB9
-   837 0001:00004DCE   839 0001:00004DE3   840 0001:00004E1C   840 0001:00004E23
+   362 0001:000024E8   362 0001:000024EB   363 0001:000024F0   363 0001:000024F4
+   364 0001:000024F8   364 0001:000024FB   365 0001:00002500   366 0001:00002504
+   367 0001:00002508   367 0001:0000250B   368 0001:00002510   368 0001:00002517
+   369 0001:0000251C   369 0001:00002523   370 0001:00002528   370 0001:0000252F
+   371 0001:00002534   371 0001:00002537   372 0001:0000253C   373 0001:00002540
+   374 0001:00002544   375 0001:00002548   376 0001:0000254C   377 0001:00002550
+   378 0001:00002554   379 0001:00002558   379 0001:0000255D   380 0001:00002560
+   381 0001:00002564   382 0001:00002568   382 0001:0000256B   383 0001:00002570
+   384 0001:00002574   384 0001:00002577   385 0001:0000257C   385 0001:00002583
+   386 0001:00002588   386 0001:0000258B   387 0001:00002590   388 0001:00002594
+   388 0001:00002598   389 0001:0000259C   389 0001:0000259F   390 0001:000025A4
+   390 0001:000025AD   391 0001:000025B4   392 0001:000025B8   392 0001:000025BF
+   393 0001:000025C4   393 0001:000025C7   394 0001:000025CC   394 0001:000025CF
+   395 0001:000025D4   395 0001:000025D7   396 0001:000025DC   397 0001:000025E0
+   397 0001:000025E3   398 0001:000025E8   401 0001:000025EC   402 0001:000025FB
+   403 0001:00002621   404 0001:00002629   405 0001:0000267E   406 0001:000026AA
+   407 0001:000026C8   408 0001:000026DF   409 0001:000026E7   410 0001:000026F5
+   411 0001:0000271B   412 0001:00002731   413 0001:00002747   415 0001:00002782
+   409 0001:00002783   416 0001:0000278A   419 0001:000027FB   420 0001:0000280C
+   420 0001:00002812   421 0001:00002818   421 0001:0000281B   422 0001:00002820
+   423 0001:00002824   424 0001:00002828   425 0001:0000282C   426 0001:00002830
+   427 0001:00002834   427 0001:00002837   428 0001:0000283C   428 0001:0000283F
+   429 0001:00002844   430 0001:00002848   431 0001:0000284C   431 0001:00002850
+   432 0001:00002854   433 0001:00002858   434 0001:0000285C   435 0001:00002860
+   436 0001:00002864   437 0001:00002868   437 0001:0000286B   438 0001:00002870
+   439 0001:00002874   440 0001:00002878   441 0001:0000287C   441 0001:0000287F
+   442 0001:00002884   442 0001:00002887   445 0001:0000288C   446 0001:00002891
+   447 0001:000028BE   448 0001:000028FD   449 0001:00002901   451 0001:0000292A
+   452 0001:00002930   452 0001:00002933   453 0001:00002938   453 0001:0000294D
+   454 0001:00002954   454 0001:00002960   455 0001:00002968   455 0001:00002974
+   456 0001:0000297C   456 0001:00002988   457 0001:00002990   457 0001:00002993
+   460 0001:00002998   461 0001:000029A4   462 0001:000029BB   463 0001:000029CE
+   464 0001:000029E8   465 0001:00002A1A   466 0001:00002A35   468 0001:00002A6B
+   469 0001:00002A78   470 0001:00002AA7   473 0001:00002AE1   474 0001:00002B09
+   476 0001:00002B36   477 0001:00002B4C   477 0001:00002B4E   478 0001:00002B50
+   479 0001:00002B54   479 0001:00002B5D   480 0001:00002B60   481 0001:00002B64
+   481 0001:00002B69   483 0001:00002B70   484 0001:00002B74   485 0001:00002B78
+   486 0001:00002B7C   486 0001:00002B7E   487 0001:00002B80   487 0001:00002B89
+   490 0001:00002B8C   491 0001:00002B96   492 0001:00002BAC   493 0001:00002BC7
+   494 0001:00002BCB   495 0001:00002BD1   496 0001:00002BE8   497 0001:00002C09
+   498 0001:00002C1B   499 0001:00002C3B   500 0001:00002C4E   502 0001:00002C69
+   497 0001:00002C6A   503 0001:00002C6D   495 0001:00002C71   504 0001:00002C7C
+   505 0001:00002C87   506 0001:00002CC0   507 0001:00002CF8   508 0001:00002D06
+   509 0001:00002D2D   510 0001:00002D44   511 0001:00002D65   512 0001:00002D7B
+   513 0001:00002DA3   514 0001:00002DAF   515 0001:00002DB9   516 0001:00002DF3
+   517 0001:00002E0C   518 0001:00002E23   519 0001:00002E53   520 0001:00002E75
+   525 0001:00002E97   511 0001:00002E98   526 0001:00002E9F   509 0001:00002EA3
+   527 0001:00002EAE   528 0001:00002EB9   529 0001:00002EEB   530 0001:00002F0F
+   531 0001:00002F17   507 0001:00002F52   536 0001:00002F60   539 0001:00002F80
+   540 0001:00002F8C   541 0001:00002F92   542 0001:00002F9E   543 0001:00002FA7
+   544 0001:00002FBF   545 0001:00003029   546 0001:0000309C   547 0001:00003118
+   548 0001:00003190   549 0001:00003199   550 0001:000031EE   551 0001:0000323F
+   552 0001:00003298   553 0001:000032FE   554 0001:0000336D   555 0001:000033E5
+   557 0001:00003459   558 0001:00003474   559 0001:00003482   560 0001:000034D8
+   561 0001:0000353B   562 0001:00003597   563 0001:000035FA   564 0001:00003612
+   565 0001:0000366E   567 0001:00003682   568 0001:000036A4   569 0001:000036D7
+   570 0001:00003731   571 0001:00003790   572 0001:0000379F   573 0001:000037FE
+   575 0001:0000380D   558 0001:0000380E   575 0001:00003815   578 0001:00003824
+   579 0001:00003844   579 0001:00003850   582 0001:00003858   583 0001:00003864
+   584 0001:0000387C   585 0001:00003885   586 0001:0000389F   587 0001:000038B9
+   589 0001:000038DC   590 0001:000038E9   591 0001:00003919   592 0001:0000396B
+   593 0001:0000398B   595 0001:000039DA   596 0001:000039E7   597 0001:000039F6
+   598 0001:00003A11   599 0001:00003A32   600 0001:00003A3F   601 0001:00003A8E
+   602 0001:00003A97   603 0001:00003AFB   604 0001:00003B1B   605 0001:00003B32
+   607 0001:00003B61   608 0001:00003B6E   609 0001:00003BA1   613 0001:00003C88
+   616 0001:00003C98   617 0001:00003CC3   618 0001:00003CEE   619 0001:00003CFB
+   620 0001:00003D4A   621 0001:00003D53   622 0001:00003DB7   623 0001:00003DD7
+   624 0001:00003DEE   626 0001:00003E1D   627 0001:00003E46   628 0001:00003E79
+   632 0001:00003F54   635 0001:00003F5F   636 0001:00003F71   639 0001:00003F98
+   640 0001:00003FC4   644 0001:00003FC8   645 0001:00003FD4   646 0001:00003FE3
+   647 0001:00003FFD   648 0001:00004010   649 0001:00004026   650 0001:00004038
+   651 0001:00004057   652 0001:0000407B   654 0001:0000409D   656 0001:000040C2
+   657 0001:000040E8   658 0001:00004107   659 0001:0000411E   660 0001:00004173
+   661 0001:000041D7   664 0001:000041F5   665 0001:00004202   666 0001:00004228
+   667 0001:0000423F   668 0001:00004294   669 0001:000042F8   672 0001:00004316
+   673 0001:0000433D   674 0001:00004354   675 0001:00004367   676 0001:000043AF
+   677 0001:000043C7   678 0001:000043E7   679 0001:00004452   680 0001:0000446B
+   681 0001:000044A7   683 0001:000044CF   684 0001:000044F5   686 0001:00004505
+   690 0001:00004514   691 0001:0000451B   692 0001:0000452D   693 0001:00004538
+   694 0001:00004572   696 0001:00004574   697 0001:00004588   698 0001:00004594
+   699 0001:000045AD   700 0001:000045CF   701 0001:000045D3   702 0001:000045EA
+   703 0001:000045FF   705 0001:0000463C   706 0001:00004645   707 0001:00004660
+   708 0001:00004670   710 0001:000046A9   711 0001:000046B2   712 0001:000046C9
+   713 0001:000046D9   716 0001:00004708   717 0001:0000472B   718 0001:0000475C
+   719 0001:0000476F   720 0001:00004788   721 0001:0000479F   722 0001:000047BA
+   725 0001:00004813   726 0001:0000481C   727 0001:00004833   728 0001:00004850
+   729 0001:0000485A   730 0001:0000486A   731 0001:00004889   732 0001:000048B1
+   733 0001:000048C2   734 0001:000048CE   735 0001:000048F7   736 0001:00004916
+   737 0001:00004924   738 0001:00004930   739 0001:0000493D   741 0001:00004975
+   742 0001:00004982   743 0001:00004999   744 0001:000049C0   747 0001:000049EF
+   748 0001:00004A04   749 0001:00004A1F   750 0001:00004A5B   751 0001:00004A76
+   752 0001:00004AA5   753 0001:00004AC4   756 0001:00004ACD   757 0001:00004AF4
+   758 0001:00004B22   759 0001:00004B58   760 0001:00004B70   761 0001:00004B79
+   762 0001:00004B96   763 0001:00004BB3   764 0001:00004BD0   766 0001:00004BED
+   767 0001:00004BFA   768 0001:00004C07   769 0001:00004C1E   770 0001:00004C3B
+   771 0001:00004C72   774 0001:00004CA3   775 0001:00004CAC   777 0001:00004CDA
+   778 0001:00004CFC   779 0001:00004D06   780 0001:00004D18   781 0001:00004D2A
+   782 0001:00004D50   783 0001:00004D68   784 0001:00004D86   788 0001:00004DD2
+   793 0001:00004E0C   794 0001:00004E13   795 0001:00004E25   796 0001:00004E30
+   797 0001:00004E6A   799 0001:00004E6C   800 0001:00004E80   801 0001:00004E8C
+   802 0001:00004E9D   803 0001:00004EB6   804 0001:00004ED8   805 0001:00004EDC
+   806 0001:00004EF3   807 0001:00004F08   809 0001:00004F45   810 0001:00004F4E
+   811 0001:00004F69   812 0001:00004F79   814 0001:00004FB2   815 0001:00004FBB
+   816 0001:00004FD2   817 0001:00004FE2   820 0001:00005011   821 0001:0000502C
+   822 0001:0000505D   823 0001:00005070   824 0001:00005089   825 0001:000050A0
+   826 0001:000050BB   829 0001:00005114   830 0001:00005121   832 0001:00005159
+   833 0001:0000516E   834 0001:00005189   835 0001:0000519E   836 0001:000051B6
+   837 0001:000051E2   838 0001:00005201   841 0001:00005227   842 0001:0000523C
+   843 0001:0000524E   844 0001:00005272   846 0001:0000529E   847 0001:000052A7
+   848 0001:000052C4   849 0001:000052E1   850 0001:000052FE   852 0001:0000531B
+   853 0001:00005335   854 0001:0000535F   855 0001:0000537A   856 0001:00005391
+   858 0001:000053BE   860 0001:000053E2   861 0001:000053F9   862 0001:00005413
+   863 0001:0000544A   864 0001:0000545A   865 0001:00005475   866 0001:0000548C
+   868 0001:000054B9   869 0001:000054DF   870 0001:00005503   871 0001:0000553A
+   873 0001:0000556D   874 0001:0000557A   875 0001:0000559C   876 0001:000055A6
+   877 0001:000055C5   878 0001:000055EB   879 0001:00005603   880 0001:00005621
+   884 0001:0000566D   885 0001:0000569C   886 0001:000056A0   889 0001:000056A4
+   890 0001:000056AD   891 0001:000056E2   892 0001:00005716   893 0001:00005728
+   894 0001:00005744   895 0001:0000575B   896 0001:000057A2   897 0001:000057B4
+   898 0001:000057C6   899 0001:00005805   901 0001:00005832   902 0001:0000583A
+   905 0001:00005850   906 0001:0000585D   907 0001:0000586B   908 0001:0000587E
+   909 0001:000058B6   910 0001:0000591E   911 0001:0000592C   912 0001:00005938
+   913 0001:00005942   914 0001:00005961   915 0001:0000597C   918 0001:000059C5
+   919 0001:000059C9   920 0001:000059E6   922 0001:000059FD   925 0001:00005A10
+   926 0001:00005A16   927 0001:00005A31   928 0001:00005A3E   929 0001:00005A47
+   930 0001:00005A5F   932 0001:00005A83   933 0001:00005AB5   935 0001:00005AE3
+   936 0001:00005AF4   937 0001:00005B1E   938 0001:00005B27   940 0001:00005B5E
+   941 0001:00005B6B   942 0001:00005B9B   945 0001:00005BD5   946 0001:00005BEB
+   948 0001:00005C18   949 0001:00005C40   952 0001:00005C6A   953 0001:00005C81
+   955 0001:00005CC9   957 0001:00005CD0   958 0001:00005CD9   959 0001:00005CE2
+   960 0001:00005CEF   961 0001:00005D16   962 0001:00005D43   963 0001:00005D4C
+   964 0001:00005D7A   965 0001:00005D8B   968 0001:00005DAB   969 0001:00005DB4
+   970 0001:00005DC4   971 0001:00005DF3   972 0001:00005DFC   973 0001:00005E11
+   974 0001:00005E2C   975 0001:00005E3E   976 0001:00005E51   977 0001:00005E61
+   978 0001:00005E71   979 0001:00005E75   980 0001:00005E85   981 0001:00005E95
+   982 0001:00005EA2   984 0001:00005EBC   985 0001:00005EC5   986 0001:00005ECE
+   987 0001:00005EEC   988 0001:00005F01   990 0001:00005F15   991 0001:00005F40
+   992 0001:00005F4E   994 0001:00005F62   997 0001:00005F70   998 0001:00005F79
+   999 0001:00005F7D  1000 0001:00005F9F  1001 0001:00005FBA  1002 0001:00005FD5
+  1003 0001:00005FF7  1004 0001:00006004  1005 0001:0000602B  1006 0001:0000603C
+  1007 0001:0000605F  1009 0001:00006082  1012 0001:000060A5  1013 0001:000060B3
+  1014 0001:000060C5  1015 0001:000060D7  1016 0001:000060ED  1018 0001:000060F8
+  1019 0001:000060FF  1020 0001:00006138  1023 0001:00006150  1024 0001:00006159
+  1025 0001:00006170  1026 0001:0000618D  1027 0001:000061AD  1029 0001:000061C3
+  1032 0001:000061CC  1033 0001:000061D5  1034 0001:000061DD  1035 0001:000061EF
+  1036 0001:00006201  1037 0001:0000620E  1038 0001:00006230  1039 0001:00006252
+  1040 0001:00006274  1042 0001:00006296  1043 0001:0000629F  1044 0001:000062CE
+  1046 0001:000062EE  1047 0001:00006302  1048 0001:0000630F  1049 0001:0000633C
+  1050 0001:00006356  1051 0001:00006378  1052 0001:00006398  1053 0001:000063C9
+  1055 0001:000063F4  1056 0001:000063FC  1057 0001:00006411  1059 0001:00006426
+  1062 0001:00006430  1063 0001:00006439  1064 0001:00006441  1065 0001:00006453
+  1066 0001:00006465  1067 0001:00006474  1068 0001:00006481  1069 0001:000064A3
+  1070 0001:000064C5  1071 0001:000064E7  1073 0001:00006509  1074 0001:00006512
+  1076 0001:00006545  1077 0001:0000655A  1079 0001:0000656F  1080 0001:000065A8
+  1080 0001:000065AF
 
 Line numbers for Pilot(Pilot.dpr) segment .text
 
-    71 0001:00004E84    71 0001:00004E94
+    97 0001:00006610    97 0001:00006620
 
 Bound resource files
 
-C:\Users\stasi\AppData\Local\Temp\dtfDEB4.tmp
+C:\Users\stasi\AppData\Local\Temp\dtf9C30.tmp
 
 
-Program entry point at 0001:00004E84
+Program entry point at 0001:00006610
