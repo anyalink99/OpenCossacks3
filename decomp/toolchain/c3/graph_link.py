@@ -49,7 +49,7 @@ RECOVERY_X87_OPS = {
 }
 
 
-def code_symbols(text, pe, unit):
+def code_symbols(text, pe, unit, allow_methods=False):
     """Upper bounds come from independent MAP ownership, not the native size."""
     section=next(s for s in pe.sections if s.Characteristics & 0x20)
     base=pe.OPTIONAL_HEADER.ImageBase+section.VirtualAddress
@@ -73,7 +73,8 @@ def code_symbols(text, pe, unit):
             continue
         name=row['symbol'][len(unit)+1:]
         # Unit initialization and anonymous linker symbols aren't mod helpers.
-        if name.lower()==unit.lower() or not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name):
+        name_pattern=r'[A-Za-z_][A-Za-z_0-9]*(?:\.[A-Za-z_][A-Za-z_0-9]*)*' if allow_methods else r'[A-Za-z_][A-Za-z_0-9]*'
+        if name.lower()==unit.lower() or not re.fullmatch(name_pattern,name):
             continue
         address=row['address']
         owners=[(lo,hi) for lo,hi in contributions if lo<=address<hi]

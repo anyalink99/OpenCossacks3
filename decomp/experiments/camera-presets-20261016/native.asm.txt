@@ -993,6 +993,57 @@
 007A970D  5b                     pop ebx
 007A970E  c3                     ret
 
+007A9ED8 InitPreset (175 bytes)
+007A9ED8  53                     push ebx
+007A9ED9  85d2                   test edx, edx
+007A9EDB  0f84a2000000           je 0x7a9f83
+007A9EE1  8bda                   mov ebx, edx
+007A9EE3  33c0                   xor eax, eax
+007A9EE5  894318                 mov dword ptr [ebx + 0x18], eax
+007A9EE8  33c0                   xor eax, eax
+007A9EEA  89431c                 mov dword ptr [ebx + 0x1c], eax
+007A9EED  33c0                   xor eax, eax
+007A9EEF  894320                 mov dword ptr [ebx + 0x20], eax
+007A9EF2  33c0                   xor eax, eax
+007A9EF4  894324                 mov dword ptr [ebx + 0x24], eax
+007A9EF7  c7432800004041         mov dword ptr [ebx + 0x28], 0x41400000
+007A9EFE  c7432c0000c040         mov dword ptr [ebx + 0x2c], 0x40c00000
+007A9F05  33c0                   xor eax, eax
+007A9F07  894330                 mov dword ptr [ebx + 0x30], eax
+007A9F0A  33c0                   xor eax, eax
+007A9F0C  894334                 mov dword ptr [ebx + 0x34], eax
+007A9F0F  c74338000080bf         mov dword ptr [ebx + 0x38], 0xbf800000
+007A9F16  33c0                   xor eax, eax
+007A9F18  89433c                 mov dword ptr [ebx + 0x3c], eax
+007A9F1B  c743400000803f         mov dword ptr [ebx + 0x40], 0x3f800000
+007A9F22  33c0                   xor eax, eax
+007A9F24  894344                 mov dword ptr [ebx + 0x44], eax
+007A9F27  c7434800004842         mov dword ptr [ebx + 0x48], 0x42480000
+007A9F2E  c7434c00004842         mov dword ptr [ebx + 0x4c], 0x42480000
+007A9F35  c743500000803f         mov dword ptr [ebx + 0x50], 0x3f800000
+007A9F3C  c74354cdcccc3d         mov dword ptr [ebx + 0x54], 0x3dcccccd
+007A9F43  c6435800               mov byte ptr [ebx + 0x58], 0
+007A9F47  c6435b00               mov byte ptr [ebx + 0x5b], 0
+007A9F4B  c6435900               mov byte ptr [ebx + 0x59], 0
+007A9F4F  c6435a00               mov byte ptr [ebx + 0x5a], 0
+007A9F53  c6437400               mov byte ptr [ebx + 0x74], 0
+007A9F57  c7435c0000803f         mov dword ptr [ebx + 0x5c], 0x3f800000
+007A9F5E  33c0                   xor eax, eax
+007A9F60  894360                 mov dword ptr [ebx + 0x60], eax
+007A9F63  c743640000803f         mov dword ptr [ebx + 0x64], 0x3f800000
+007A9F6A  33c0                   xor eax, eax
+007A9F6C  894368                 mov dword ptr [ebx + 0x68], eax
+007A9F6F  8d436c                 lea eax, [ebx + 0x6c]
+007A9F72  e889b4c5ff             call 0x405400
+007A9F77  8d4370                 lea eax, [ebx + 0x70]
+007A9F7A  e881b4c5ff             call 0x405400
+007A9F7F  b001                   mov al, 1
+007A9F81  5b                     pop ebx
+007A9F82  c3                     ret
+007A9F83  33c0                   xor eax, eax
+007A9F85  5b                     pop ebx
+007A9F86  c3                     ret
+
 007AA008 sub_007AA008 (58 bytes)
 007AA008  53                     push ebx
 007AA009  56                     push esi

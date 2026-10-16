@@ -18,7 +18,7 @@ def main():
               (ROOT.parent/'decompiled/camera/info.c').read_text(),re.M)}
     entries=dict(wrappers)
     entries.update({0x710270:'GetCameraInfoManager',0x710280:'GetCameraManager',
-                    0x7a95e8:'CaptureCameraView',0x7a5d44:'StartCameraMovement'})
+                    0x7a95e8:'CaptureCameraView',0x7a5d44:'StartCameraMovement',0x7a9ed8:'InitPreset'})
     # Enumerate the native manager implementation; its exact ownership comes
     # from the index, never from the names inferred from pseudocode.
     entries.update({int(a):'sub_%08X'%int(a) for a in index['ranges'] if 0x7aa000<=int(a)<0x7aa500})

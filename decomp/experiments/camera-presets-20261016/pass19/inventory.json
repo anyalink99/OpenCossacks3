@@ -1,0 +1,1910 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8044f87b32cf13fb1fcc326fd6cf0fe13104ad17f0257329fd9f2f7cb92c5dac",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "local_ownership_repairs": [
+    {
+      "va": 6292744,
+      "old_end": 6292850,
+      "upper_bound": 6292864,
+      "layout": {
+        "start": 6292744,
+        "old_end": 6292850,
+        "end": 6292863,
+        "handler": 6292850,
+        "runtime": 4214044,
+        "cleanup": 6292841,
+        "continuation": 6292857,
+        "epilogue_kind": "ordinary",
+        "instructions": [
+          [
+            6292744,
+            1
+          ],
+          [
+            6292745,
+            2
+          ],
+          [
+            6292747,
+            6
+          ],
+          [
+            6292753,
+            2
+          ],
+          [
+            6292755,
+            3
+          ],
+          [
+            6292758,
+            2
+          ],
+          [
+            6292760,
+            1
+          ],
+          [
+            6292761,
+            5
+          ],
+          [
+            6292766,
+            3
+          ],
+          [
+            6292769,
+            3
+          ],
+          [
+            6292772,
+            3
+          ],
+          [
+            6292775,
+            3
+          ],
+          [
+            6292778,
+            5
+          ],
+          [
+            6292783,
+            5
+          ],
+          [
+            6292788,
+            3
+          ],
+          [
+            6292791,
+            5
+          ],
+          [
+            6292796,
+            1
+          ],
+          [
+            6292797,
+            6
+          ],
+          [
+            6292803,
+            3
+          ],
+          [
+            6292806,
+            5
+          ],
+          [
+            6292811,
+            5
+          ],
+          [
+            6292816,
+            6
+          ],
+          [
+            6292822,
+            1
+          ],
+          [
+            6292823,
+            5
+          ],
+          [
+            6292828,
+            2
+          ],
+          [
+            6292830,
+            1
+          ],
+          [
+            6292831,
+            1
+          ],
+          [
+            6292832,
+            1
+          ],
+          [
+            6292833,
+            3
+          ],
+          [
+            6292836,
+            5
+          ],
+          [
+            6292841,
+            3
+          ],
+          [
+            6292844,
+            5
+          ],
+          [
+            6292849,
+            1
+          ],
+          [
+            6292850,
+            5
+          ],
+          [
+            6292855,
+            2
+          ],
+          [
+            6292857,
+            2
+          ],
+          [
+            6292859,
+            1
+          ],
+          [
+            6292860,
+            3
+          ]
+        ],
+        "registration": 6292758,
+        "fs_instructions": [
+          6292766,
+          6292769,
+          6292833
+        ]
+      }
+    },
+    {
+      "va": 8036420,
+      "old_end": 8036568,
+      "upper_bound": 8036588,
+      "layout": {
+        "start": 8036420,
+        "old_end": 8036568,
+        "end": 8036585,
+        "handler": 8036568,
+        "runtime": 4214044,
+        "cleanup": 8036554,
+        "continuation": 8036575,
+        "epilogue_kind": "ordinary",
+        "instructions": [
+          [
+            8036420,
+            1
+          ],
+          [
+            8036421,
+            2
+          ],
+          [
+            8036423,
+            3
+          ],
+          [
+            8036426,
+            1
+          ],
+          [
+            8036427,
+            1
+          ],
+          [
+            8036428,
+            1
+          ],
+          [
+            8036429,
+            2
+          ],
+          [
+            8036431,
+            3
+          ],
+          [
+            8036434,
+            3
+          ],
+          [
+            8036437,
+            3
+          ],
+          [
+            8036440,
+            3
+          ],
+          [
+            8036443,
+            2
+          ],
+          [
+            8036445,
+            1
+          ],
+          [
+            8036446,
+            5
+          ],
+          [
+            8036451,
+            3
+          ],
+          [
+            8036454,
+            3
+          ],
+          [
+            8036457,
+            7
+          ],
+          [
+            8036464,
+            3
+          ],
+          [
+            8036467,
+            3
+          ],
+          [
+            8036470,
+            1
+          ],
+          [
+            8036471,
+            2
+          ],
+          [
+            8036473,
+            2
+          ],
+          [
+            8036475,
+            1
+          ],
+          [
+            8036476,
+            2
+          ],
+          [
+            8036478,
+            2
+          ],
+          [
+            8036480,
+            3
+          ],
+          [
+            8036483,
+            5
+          ],
+          [
+            8036488,
+            2
+          ],
+          [
+            8036490,
+            2
+          ],
+          [
+            8036492,
+            2
+          ],
+          [
+            8036494,
+            3
+          ],
+          [
+            8036497,
+            3
+          ],
+          [
+            8036500,
+            5
+          ],
+          [
+            8036505,
+            3
+          ],
+          [
+            8036508,
+            1
+          ],
+          [
+            8036509,
+            3
+          ],
+          [
+            8036512,
+            2
+          ],
+          [
+            8036514,
+            5
+          ],
+          [
+            8036519,
+            3
+          ],
+          [
+            8036522,
+            1
+          ],
+          [
+            8036523,
+            5
+          ],
+          [
+            8036528,
+            2
+          ],
+          [
+            8036530,
+            2
+          ],
+          [
+            8036532,
+            3
+          ],
+          [
+            8036535,
+            2
+          ],
+          [
+            8036537,
+            1
+          ],
+          [
+            8036538,
+            1
+          ],
+          [
+            8036539,
+            2
+          ],
+          [
+            8036541,
+            2
+          ],
+          [
+            8036543,
+            1
+          ],
+          [
+            8036544,
+            1
+          ],
+          [
+            8036545,
+            1
+          ],
+          [
+            8036546,
+            3
+          ],
+          [
+            8036549,
+            5
+          ],
+          [
+            8036554,
+            3
+          ],
+          [
+            8036557,
+            5
+          ],
+          [
+            8036562,
+            5
+          ],
+          [
+            8036567,
+            1
+          ],
+          [
+            8036568,
+            5
+          ],
+          [
+            8036573,
+            2
+          ],
+          [
+            8036575,
+            3
+          ],
+          [
+            8036578,
+            1
+          ],
+          [
+            8036579,
+            1
+          ],
+          [
+            8036580,
+            1
+          ],
+          [
+            8036581,
+            2
+          ],
+          [
+            8036583,
+            1
+          ],
+          [
+            8036584,
+            1
+          ]
+        ],
+        "registration": 8036443,
+        "fs_instructions": [
+          8036451,
+          8036454,
+          8036546
+        ]
+      }
+    }
+  ],
+  "functions": [
+    {
+      "va": 6291008,
+      "name": "AddCameraInfo",
+      "wrapper": true,
+      "declared_bytes": 60,
+      "native_sha256": "f876768e8069d2b38636e2b715d131c79bf1e59069fba1a8f525357ef749ec88",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8036588
+      ],
+      "preflight": {
+        "va": 6291008,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "f876768e8069d2b38636e2b715d131c79bf1e59069fba1a8f525357ef749ec88",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -256,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6291068,
+      "name": "GetCameraInfoCount",
+      "wrapper": true,
+      "declared_bytes": 17,
+      "native_sha256": "186ddb46c4c20678174268b4705504996b2bc5bfded6827ed7b5a2cf6f11a0e6",
+      "direct_dependencies": [
+        7362884,
+        7406192
+      ],
+      "preflight": {
+        "va": 6291068,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "186ddb46c4c20678174268b4705504996b2bc5bfded6827ed7b5a2cf6f11a0e6",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6291088,
+      "name": "GetCameraInfoNameByIndex",
+      "wrapper": true,
+      "declared_bytes": 77,
+      "native_sha256": "e469521934f1cf0907816ed906c81c87e49fd07db2f3dbe07afa1f0e862bb5ff",
+      "direct_dependencies": [
+        4215808,
+        4216420,
+        7362884,
+        7406192,
+        8036792
+      ],
+      "preflight": {
+        "va": 6291088,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "e469521934f1cf0907816ed906c81c87e49fd07db2f3dbe07afa1f0e862bb5ff",
+        "abi": {
+          "ret_stack_bytes": [
+            8
+          ],
+          "frame_stack_offsets": [
+            8,
+            12
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6291168,
+      "name": "CameraInfoSaveFromCurrentView",
+      "wrapper": true,
+      "declared_bytes": 202,
+      "native_sha256": "56ce81272f944139e68db1f8d17140eedbf295260558577560435d588081bc2e",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8033768,
+        8036420,
+        8036792
+      ],
+      "preflight": {
+        "va": 6291168,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "56ce81272f944139e68db1f8d17140eedbf295260558577560435d588081bc2e",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -256,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6291372,
+      "name": "CameraInfoNormalizeToElastic",
+      "wrapper": true,
+      "declared_bytes": 114,
+      "native_sha256": "934d7713a8bba42aa98123d039a786571b5a61984a30a2cf200a7ce2f8cae132",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8036420,
+        8036792,
+        8055704
+      ],
+      "preflight": {
+        "va": 6291372,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "934d7713a8bba42aa98123d039a786571b5a61984a30a2cf200a7ce2f8cae132",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -256,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6291488,
+      "name": "CameraInfoNormalizeToFreeRotation",
+      "wrapper": true,
+      "declared_bytes": 114,
+      "native_sha256": "a1660b64fb0fd1f080e3abf7cc6f4085dfb714aeccaf52678f921932a310183b",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8036420,
+        8036792,
+        8056316
+      ],
+      "preflight": {
+        "va": 6291488,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "a1660b64fb0fd1f080e3abf7cc6f4085dfb714aeccaf52678f921932a310183b",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -256,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6291604,
+      "name": "CameraInfoLoadWithProperties",
+      "wrapper": true,
+      "declared_bytes": 331,
+      "native_sha256": "ce925cb4138cc200264ecce60dd7aa2aaa94582543ab1f24032a389ddbb804ec",
+      "direct_dependencies": [
+        4858248,
+        4859140,
+        7362884,
+        7406192,
+        7406208,
+        8019268,
+        8981760
+      ],
+      "preflight": {
+        "va": 6291604,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "ce925cb4138cc200264ecce60dd7aa2aaa94582543ab1f24032a389ddbb804ec",
+        "abi": {
+          "ret_stack_bytes": [
+            24
+          ],
+          "frame_stack_offsets": [
+            -36,
+            -32,
+            -28,
+            -24,
+            -20,
+            -16,
+            -12,
+            -8,
+            -4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6291936,
+      "name": "CameraInfoSaveWithProperties",
+      "wrapper": true,
+      "declared_bytes": 250,
+      "native_sha256": "731fd18d7e4eb1ccc10cd658363021b9f760e213c51fb44917668805148b43d9",
+      "direct_dependencies": [
+        4216476,
+        4858248,
+        4859140,
+        7362884,
+        7406192,
+        8033768,
+        8036420,
+        8036760
+      ],
+      "preflight": {
+        "va": 6291936,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "731fd18d7e4eb1ccc10cd658363021b9f760e213c51fb44917668805148b43d9",
+        "abi": {
+          "ret_stack_bytes": [
+            28
+          ],
+          "frame_stack_offsets": [
+            -292,
+            -36,
+            -32,
+            -28,
+            -24,
+            -20,
+            -16,
+            -12,
+            -8,
+            -4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6292188,
+      "name": "CameraInfoReadProperties",
+      "wrapper": true,
+      "declared_bytes": 180,
+      "native_sha256": "75e1154f07ba0b4bef36d286e0819e01369ff63b9ecbd0601ea279ffe1218e5d",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8036420,
+        8036760
+      ],
+      "preflight": {
+        "va": 6292188,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "75e1154f07ba0b4bef36d286e0819e01369ff63b9ecbd0601ea279ffe1218e5d",
+        "abi": {
+          "ret_stack_bytes": [
+            28
+          ],
+          "frame_stack_offsets": [
+            -256,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld",
+            "fadd",
+            "fstp",
+            "wait",
+            "fld",
+            "fadd",
+            "fstp",
+            "wait",
+            "fld",
+            "fadd",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6292368,
+      "name": "CameraInfoLoadToCurrentView",
+      "wrapper": true,
+      "declared_bytes": 192,
+      "native_sha256": "de09e2dc7ea32a022720126b721bddb121b1a283e98f8a4a41df905bc60d2a6d",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8036420,
+        8036792,
+        8036924
+      ],
+      "preflight": {
+        "va": 6292368,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "de09e2dc7ea32a022720126b721bddb121b1a283e98f8a4a41df905bc60d2a6d",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -256,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6292560,
+      "name": "CameraInfoAssignFromCamera",
+      "wrapper": true,
+      "declared_bytes": 183,
+      "native_sha256": "15679fd1a41782089f5ed52e5e1b4ada6102bb73e6817287abd9db405424ee10",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8036420,
+        8036792,
+        8036812
+      ],
+      "preflight": {
+        "va": 6292560,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "15679fd1a41782089f5ed52e5e1b4ada6102bb73e6817287abd9db405424ee10",
+        "abi": {
+          "ret_stack_bytes": [
+            8
+          ],
+          "frame_stack_offsets": [
+            -256,
+            8,
+            12
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6292744,
+      "name": "DeleteCameraInfo",
+      "wrapper": true,
+      "declared_bytes": 119,
+      "native_sha256": "2f4473e2746574932ebf082d89bdc64ea485a9075e0f96ecf4b375c4574a4e44",
+      "direct_dependencies": [
+        4215808,
+        4215960,
+        4216476,
+        7362884,
+        7406192,
+        8036728
+      ],
+      "preflight": {
+        "va": 6292744,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "2f4473e2746574932ebf082d89bdc64ea485a9075e0f96ecf4b375c4574a4e44",
+        "abi": {
+          "ret_stack_bytes": [
+            0,
+            4
+          ],
+          "frame_stack_offsets": [
+            -260,
+            -4,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 18,
+            "target": 6292850,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 93,
+            "target": 6292857,
+            "kind": "image_immediate"
+          }
+        ]
+      }
+    },
+    {
+      "va": 6292864,
+      "name": "SetCameraInfoSmoothingTime",
+      "wrapper": true,
+      "declared_bytes": 51,
+      "native_sha256": "c57fc7eabeed85b614a3f6af85d1b75cdd3c6236576c17b4ac4e33aca10d0d28",
+      "direct_dependencies": [
+        7362884,
+        7406192
+      ],
+      "preflight": {
+        "va": 6292864,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "c57fc7eabeed85b614a3f6af85d1b75cdd3c6236576c17b4ac4e33aca10d0d28",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -4,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld",
+            "fcomp",
+            "fnstsw"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 15,
+            "target": 6292916,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "va": 6292920,
+      "name": "SetCameraInfoSmoothingChange",
+      "wrapper": true,
+      "declared_bytes": 29,
+      "native_sha256": "d00805b5bc830ab1867c603dab801b037074bded482a1fec286d8152fcd6a4aa",
+      "direct_dependencies": [
+        7362884,
+        7406192
+      ],
+      "preflight": {
+        "va": 6292920,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "d00805b5bc830ab1867c603dab801b037074bded482a1fec286d8152fcd6a4aa",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6292952,
+      "name": "GetCameraInfoSmoothingTime",
+      "wrapper": true,
+      "declared_bytes": 28,
+      "native_sha256": "e200752c892ff8090f25d7b2d05bd60516553f50d0a0d6b5cbb2b2dba44c3e56",
+      "direct_dependencies": [
+        7362884,
+        7406192
+      ],
+      "preflight": {
+        "va": 6292952,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "e200752c892ff8090f25d7b2d05bd60516553f50d0a0d6b5cbb2b2dba44c3e56",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6292980,
+      "name": "GetCameraInfoSmoothingChange",
+      "wrapper": true,
+      "declared_bytes": 20,
+      "native_sha256": "07428d081328d55d139c12bf93cb57f615bb9b1fc8e62a424b6508470276ca2f",
+      "direct_dependencies": [
+        7362884,
+        7406192
+      ],
+      "preflight": {
+        "va": 6292980,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "07428d081328d55d139c12bf93cb57f615bb9b1fc8e62a424b6508470276ca2f",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6293744,
+      "name": "CameraInfoReadDepthOfView",
+      "wrapper": true,
+      "declared_bytes": 126,
+      "native_sha256": "c522fd8b4b9abfc5d3a5f2b191c7af5878ce540453f8afbb51eb82959a0e2308",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8036420,
+        8036760
+      ],
+      "preflight": {
+        "va": 6293744,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "c522fd8b4b9abfc5d3a5f2b191c7af5878ce540453f8afbb51eb82959a0e2308",
+        "abi": {
+          "ret_stack_bytes": [
+            4
+          ],
+          "frame_stack_offsets": [
+            -260,
+            -4,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 6293872,
+      "name": "CameraInfoWriteDepthOfView",
+      "wrapper": true,
+      "declared_bytes": 118,
+      "native_sha256": "ad70f189409121c6fe00f19ff1e56dc8eed1c4a6e25184d941d12a0a1dc9ff6b",
+      "direct_dependencies": [
+        4216476,
+        7362884,
+        7406192,
+        8036420,
+        8036760
+      ],
+      "preflight": {
+        "va": 6293872,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "ad70f189409121c6fe00f19ff1e56dc8eed1c4a6e25184d941d12a0a1dc9ff6b",
+        "abi": {
+          "ret_stack_bytes": [
+            8
+          ],
+          "frame_stack_offsets": [
+            -256,
+            8,
+            12
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 7406192,
+      "name": "GetCameraInfoManager",
+      "wrapper": false,
+      "declared_bytes": 13,
+      "native_sha256": "0c0b8dee3e9bb4d9006df2fc6e1c1efaa1fb681921dea285f0ec345bc4ddaea5",
+      "direct_dependencies": [],
+      "preflight": {
+        "va": 7406192,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "0c0b8dee3e9bb4d9006df2fc6e1c1efaa1fb681921dea285f0ec345bc4ddaea5",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 7406208,
+      "name": "GetCameraManager",
+      "wrapper": false,
+      "declared_bytes": 18,
+      "native_sha256": "9b749b3d59329d61d59fed9e10d931f226231c43cb954998042adbf151d46f5c",
+      "direct_dependencies": [
+        7406192
+      ],
+      "preflight": {
+        "va": 7406208,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "9b749b3d59329d61d59fed9e10d931f226231c43cb954998042adbf151d46f5c",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 8019268,
+      "name": "StartCameraMovement",
+      "wrapper": false,
+      "declared_bytes": 862,
+      "native_sha256": "0857d70b3cedd6519b12020e6af01438526a1fe4da3dde95a75d9c5f9c785b19",
+      "direct_dependencies": [
+        4862604,
+        4863444,
+        4864272,
+        5309408,
+        8031252,
+        8031596,
+        8031636,
+        8044956,
+        8050136,
+        8051828,
+        8053412,
+        8058124,
+        8981800
+      ],
+      "preflight": {
+        "va": 8019268,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "0857d70b3cedd6519b12020e6af01438526a1fe4da3dde95a75d9c5f9c785b19",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld",
+            "fcompp",
+            "fnstsw",
+            "fld",
+            "fcompp",
+            "fnstsw",
+            "fstp",
+            "wait",
+            "fld",
+            "fadd",
+            "fstp",
+            "wait",
+            "fld",
+            "fadd",
+            "fstp",
+            "wait",
+            "fld",
+            "fadd",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fld",
+            "fadd",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fstp",
+            "wait",
+            "fld",
+            "fadd",
+            "fstp",
+            "wait",
+            "fld",
+            "fcomp",
+            "fnstsw",
+            "fld",
+            "fsub",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 70,
+            "target": 8020132,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 403,
+            "target": 8020132,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 645,
+            "target": 8020144,
+            "kind": "image_memory"
+          },
+          {
+            "offset": 814,
+            "target": 8020148,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "va": 8033768,
+      "name": "CaptureCameraView",
+      "wrapper": false,
+      "declared_bytes": 295,
+      "native_sha256": "197402c07ab55ba639711fb700c75fe30c904495e901c29892ec6e6cff60625a",
+      "direct_dependencies": [
+        4215892
+      ],
+      "preflight": {
+        "va": 8033768,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "197402c07ab55ba639711fb700c75fe30c904495e901c29892ec6e6cff60625a",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 8036056,
+      "name": "InitPreset",
+      "wrapper": false,
+      "declared_bytes": 175,
+      "native_sha256": "839318502d3f182133dc8402ef888cd2c4d8418ab95a3b0816a7b5d39d1c68d6",
+      "direct_dependencies": [
+        4215808
+      ],
+      "preflight": {
+        "va": 8036056,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "839318502d3f182133dc8402ef888cd2c4d8418ab95a3b0816a7b5d39d1c68d6",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 8036360,
+      "name": "sub_007AA008",
+      "wrapper": false,
+      "declared_bytes": 58,
+      "native_sha256": "fd63564352998035bd527ddeb96433da1df3bc35fb6e873c07d4ac3bed1ace1a",
+      "direct_dependencies": [
+        4220588,
+        4344816,
+        4345168
+      ],
+      "preflight": {
+        "va": 8036360,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "fd63564352998035bd527ddeb96433da1df3bc35fb6e873c07d4ac3bed1ace1a",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 8036412,
+              "operand": "dword ptr [edx + 8]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 24,
+            "target": 8015660,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "va": 8036420,
+      "name": "sub_007AA044",
+      "wrapper": false,
+      "declared_bytes": 165,
+      "native_sha256": "e3a23a21694c41856be1c1c1f0a8a2b197a58e4a6191ec7dd018166be1563217",
+      "direct_dependencies": [
+        4215844,
+        4216420,
+        4242992,
+        4345168
+      ],
+      "preflight": {
+        "va": 8036420,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "e3a23a21694c41856be1c1c1f0a8a2b197a58e4a6191ec7dd018166be1563217",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [
+            -20,
+            -16,
+            -12,
+            -8,
+            -4
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 27,
+            "target": 8036568,
+            "kind": "image_immediate"
+          },
+          {
+            "offset": 130,
+            "target": 8036575,
+            "kind": "image_immediate"
+          }
+        ]
+      }
+    },
+    {
+      "va": 8036588,
+      "name": "sub_007AA0EC",
+      "wrapper": false,
+      "declared_bytes": 79,
+      "native_sha256": "d2b2f9afb0ef32a14a7e95fa0ca53550666af8fafa6ea21ddc6bf1238b365ccc",
+      "direct_dependencies": [
+        4208860,
+        4220568,
+        4344740,
+        8036056,
+        8036420
+      ],
+      "preflight": {
+        "va": 8036588,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "d2b2f9afb0ef32a14a7e95fa0ca53550666af8fafa6ea21ddc6bf1238b365ccc",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 21,
+            "target": 8015660,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "va": 8036668,
+      "name": "sub_007AA13C",
+      "wrapper": false,
+      "declared_bytes": 57,
+      "native_sha256": "5d57cca6c1c580bffaa471c568312bdd8e088b2499c399ab74f49ef6a2a47507",
+      "direct_dependencies": [
+        4220588,
+        4344816,
+        4345168
+      ],
+      "preflight": {
+        "va": 8036668,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "5d57cca6c1c580bffaa471c568312bdd8e088b2499c399ab74f49ef6a2a47507",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 29,
+            "target": 8015660,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "va": 8036728,
+      "name": "sub_007AA178",
+      "wrapper": false,
+      "declared_bytes": 32,
+      "native_sha256": "b30abdc80bb2294b54eea06cd912f83b4bae22be31abd464b0ebe57d36e6dc3b",
+      "direct_dependencies": [
+        8036420,
+        8036668
+      ],
+      "preflight": {
+        "va": 8036728,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "b30abdc80bb2294b54eea06cd912f83b4bae22be31abd464b0ebe57d36e6dc3b",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 8036760,
+      "name": "sub_007AA198",
+      "wrapper": false,
+      "declared_bytes": 31,
+      "native_sha256": "d95c465d43867d79f50a7ed662e6b1c836538346193dc5aeea50ff0f9212d516",
+      "direct_dependencies": [
+        4345168,
+        8036420
+      ],
+      "preflight": {
+        "va": 8036760,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "d95c465d43867d79f50a7ed662e6b1c836538346193dc5aeea50ff0f9212d516",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 8036792,
+      "name": "sub_007AA1B8",
+      "wrapper": false,
+      "declared_bytes": 19,
+      "native_sha256": "207bc451c55294dc0b40db26d1e415c95948134ec3694714aa1d6b53526dd2d0",
+      "direct_dependencies": [
+        4345168
+      ],
+      "preflight": {
+        "va": 8036792,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "207bc451c55294dc0b40db26d1e415c95948134ec3694714aa1d6b53526dd2d0",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 8036812,
+      "name": "sub_007AA1CC",
+      "wrapper": false,
+      "declared_bytes": 66,
+      "native_sha256": "d2c19ab45b9171e69c2403fdbbbe9831a860a87171fd8c95fdb430687c976ceb",
+      "direct_dependencies": [
+        4208860,
+        4220040
+      ],
+      "preflight": {
+        "va": 8036812,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "d2c19ab45b9171e69c2403fdbbbe9831a860a87171fd8c95fdb430687c976ceb",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 34,
+            "target": 8015660,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "va": 8036880,
+      "name": "sub_007AA210",
+      "wrapper": false,
+      "declared_bytes": 44,
+      "native_sha256": "4e8ec57e558b66c9e1f0ceb23e0680af678d9d2791f2f7c250e2d9933e97b7f0",
+      "direct_dependencies": [
+        4345168,
+        8036420,
+        8036924
+      ],
+      "preflight": {
+        "va": 8036880,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "4e8ec57e558b66c9e1f0ceb23e0680af678d9d2791f2f7c250e2d9933e97b7f0",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    },
+    {
+      "va": 8036924,
+      "name": "sub_007AA23C",
+      "wrapper": false,
+      "declared_bytes": 594,
+      "native_sha256": "04db02030434bfb66a2bbe4a8028512c1c23c10d1c2f9e7e03c107015ca94873",
+      "direct_dependencies": [
+        4220040,
+        4858204,
+        4858248,
+        5022760,
+        5022788,
+        5040316,
+        8019268,
+        8033280,
+        8036812,
+        8981712
+      ],
+      "preflight": {
+        "va": 8036924,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "04db02030434bfb66a2bbe4a8028512c1c23c10d1c2f9e7e03c107015ca94873",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": [
+          {
+            "offset": 79,
+            "target": 8015660,
+            "kind": "image_memory"
+          }
+        ]
+      }
+    },
+    {
+      "va": 8037520,
+      "name": "sub_007AA490",
+      "wrapper": false,
+      "declared_bytes": 436,
+      "native_sha256": "f752f8f123376279716b8cf1d012ba289d7ef0ff09c91f6a3b1f91820738ae1f",
+      "direct_dependencies": [
+        8678024
+      ],
+      "preflight": {
+        "va": 8037520,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "f752f8f123376279716b8cf1d012ba289d7ef0ff09c91f6a3b1f91820738ae1f",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [
+            -4,
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [
+            {
+              "address": 8037552,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037567,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037582,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037597,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037612,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037627,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037642,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037657,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037672,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037687,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037702,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037717,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037732,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037747,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037762,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037777,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037792,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037807,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037822,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037837,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037852,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037867,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037882,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037897,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037912,
+              "operand": "dword ptr [edi + 0x10]",
+              "target_set": "unresolved"
+            },
+            {
+              "address": 8037947,
+              "operand": "dword ptr [ebx + 0x10]",
+              "target_set": "unresolved"
+            }
+          ],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      }
+    }
+  ]
+}
