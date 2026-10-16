@@ -74,13 +74,16 @@ core venv; guarded `run -- ... python ...` также выбирает этот 
 ```powershell
 python tools/recovery.py sync
 python tools/recovery.py status
-git worktree add -b work/my-camera ../cossacks-my-camera origin/main
+git worktree add -b work/niotid/camera-bounds ../cossacks-camera-bounds origin/main
 ```
 
 Продолжайте в созданном worktree. `sync` получает текущие remote main и
 `recovery-coordination`, читает **remote** accepted ledger и сохраняет все
 незакоммиченные файлы. Он не делает pull, stash, reset, merge или rebase.
 Рабочий путь и branch можно выбрать иначе; не работайте вдвоём в одном checkout.
+Используйте ветку **на задачу** `work/<actor>/<task>`, например
+`work/niotid/camera-bounds` или `work/FG/scene-types`. Это не две постоянные
+персональные ветки: следующая задача начинается от свежего main в новой ветке.
 Локальная конфигурация не копируется в worktree: выполните setup там.
 Для исторических RPC evidence-скриптов `C3_RECOVERY_CONFIG` может явно указать
 другую собственную конфигурацию; bootstrap CLI настраивается отдельно в checkout.
@@ -168,6 +171,17 @@ manifest/README/ledger и повторите validation. Инструмент н
 в чужом или грязном checkout. Разные VA не исключают конфликт общего manifest;
 полная сборка и повторная проверка после интеграции обязательны.
 
+Участник с Git write access может поручить агенту задачу до публикации, например:
+«Выполни эту задачу по CONTRIBUTING.md, интегрируй и опубликуй в main».
+В таком разрешённом объёме агент самостоятельно интегрирует upstream, разрешает
+обычные конфликты и выполняет `validate → publish`; отдельное человеческое approve
+каждого merge не требуется. При несовместимых продуктовых решениях уточняет scope.
+При гонке main повторяет `sync → integrate → validate → publish`, без force-push.
+Интеграция здесь — обычный fast-forward push проверенного HEAD в main, **не PR merge**.
+PR может использоваться по желанию; он не является обязательной очередью одобрения.
+AGENTS/skill описывают workflow, но не разрешают агенту действия вне порученной
+задачи. GitHub права/branch protection инструмент не меняет.
+
 Гарантии относятся к участникам, использующим этот путь. Прямой Git push,
 внешний анализ и ручная правка coordination branch могут обойти протокол.
 Fetch — снимок на момент команды, а не непрерывный мониторинг; уже начатый анализ
@@ -176,8 +190,8 @@ lock всей камеры не требуется. Локальный build/job
 
 ## Native runtime — отдельный уровень
 
-Последний внешний mod вызвал script-compile modal; точный виновный мод/строка
-не установлены. Старые пакеты разделяли mods/scripts с установкой, и игра сама
+После установки нового мода наблюдался script-compile modal; причинная связь,
+точный виновный мод/строка не подтверждены. Старые пакеты разделяли mods/scripts с установкой, и игра сама
 перезаписывала общий mods.ini. Не восстанавливайте его поверх нового выбора
 пользователя. Больше не называем такие junction-пакеты полной изоляцией.
 

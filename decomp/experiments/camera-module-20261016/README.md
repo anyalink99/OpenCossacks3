@@ -151,9 +151,9 @@ commands; direct Git pushes can bypass them. Source coverage stops at the reache
 threshold. The next separate scope is natural loaded-map frames with owned assets.
 
 Usage measurement for this stage began at 15% (`usage-agent-before.json`, 02:18:11 UTC)
-and displays 18% before final validation/publication (`usage-final-validation.json`).
+and displays 19% before final validation/publication (`usage-final-validation.json`).
 Both are `codex.primary`, 10080-minute weekly window, reset 1792649594; no reset.
-Visible delta is +3 percentage points for +14,982 indexed source bytes and the
+Visible delta is +4 percentage points for +14,982 indexed source bytes and the
 integration/workflow work. The account-wide integer counter has quantization and
 reporting lag; parent overhead cannot be isolated, and an unchanged integer is
 not zero actual spend. Final publication overhead follows this committed snapshot;
