@@ -8,6 +8,7 @@ import argparse
 from collections import Counter
 import copy
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -21,9 +22,13 @@ from recovery_gate import FailureCache, candidate_key, compiler_context, preflig
 from batch_recovery import job_lock
 
 PILOT = ROOT / '.local/ghidra-rpc-pilot-20261011'
-SKILL = Path.home() / '.codex/skills/ghidra-rpc'
-UV = Path.home() / 'AppData/Local/Programs/Python/Python314/Scripts/uv.exe'
-GPR = Path('C:/re/experiments/ghidra-rpc-pilot-20261011/cossacks.gpr')
+CONFIG_PATH=Path(os.environ.get('C3_RECOVERY_CONFIG',ROOT.parent/'.local/recovery-config.json'))
+CONFIG=json.loads(CONFIG_PATH.read_text(encoding='utf-8'))if CONFIG_PATH.exists()else{}
+# Historical fallbacks preserve old local replay scripts; new contributors use setup/doctor.
+SKILL=Path(CONFIG.get('ghidra_rpc_dir',Path.home()/'.codex/skills/ghidra-rpc'))
+UV=Path(CONFIG.get('uv',Path.home()/'AppData/Local/Programs/Python/Python314/Scripts/uv.exe'))
+GPR=Path(CONFIG.get('ghidra_project','C:/re/experiments/ghidra-rpc-pilot-20261011/cossacks.gpr'))
+GHIDRA_INSTALL=Path(CONFIG.get('ghidra_install','C:/re/ghidra'))
 UPSTREAM = '5b5cb7ba4666215122718ce1ac5a1299ea3db722'
 
 
@@ -126,7 +131,7 @@ def selection():
 
 def rpc(*args):
     started = time.perf_counter()
-    result = subprocess.run([str(UV), 'run', 'ghidra-rpc', *map(str, args),
+    result = subprocess.run([str(UV), 'run', '--frozen', 'ghidra-rpc', *map(str, args),
                              '--project', str(GPR)], cwd=SKILL, capture_output=True,
                             text=True, encoding='utf-8', errors='replace', timeout=50)
     try:
@@ -142,7 +147,7 @@ def connect():
     status = rpc('status')
     records = {'status': status}
     if not status['response'].get('result', {}).get('running'):
-        records['start'] = rpc('start', '--ghidra-install-dir', 'C:/re/ghidra',
+        records['start'] = rpc('start', '--ghidra-install-dir', str(GHIDRA_INSTALL),
                                '--headless', '--detach', '--timeout', 40)
         if not records['start']['response'].get('ok'):
             raise RuntimeError('Ghidra daemon startup failed: ' + repr(records['start']))

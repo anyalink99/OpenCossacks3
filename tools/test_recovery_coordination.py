@@ -1,0 +1,115 @@
+"""Real Git races against a local bare remote; never touches live origin/main."""
+import hashlib,json,subprocess,sys,tempfile,unittest
+from pathlib import Path
+from recovery_coordination import Repository,Refusal,encoded
+
+CLI=Path(__file__).with_name('recovery.py')
+def git(root,*args):
+    result=subprocess.run(['git',*args],cwd=root,capture_output=True,text=True)
+    if result.returncode:raise AssertionError(result.stderr)
+    return result.stdout.strip()
+
+class Coordination(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
+        self.remote=self.root/'remote.git';git(self.root,'init','--bare',str(self.remote))
+        git(self.remote,'config','receive.denyNonFastForwards','true')
+        self.seed=self.root/'seed';git(self.root,'clone',str(self.remote),str(self.seed))
+        git(self.seed,'config','user.name','Fixture');git(self.seed,'config','user.email','fixture@example.invalid')
+        git(self.seed,'checkout','-b','main');(self.seed/'.gitignore').write_text('.local/\n')
+        (self.seed/'.gitattributes').write_bytes(b'* text eol=lf\n')
+        index={'ranges':{str(va):{'chunks':[{'start':va,'end':va+32}]}for va in [0x401000,0x401010,0x402000,0x403000]}}
+        path=self.seed/'decomp/reference/native_ranges.json';path.parent.mkdir(parents=True);path.write_bytes(encoded(index))
+        self.ledger={'schema':1,'binary_sha256':'1'*64,'index_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'functions':[]}
+        (self.seed/'recovery').mkdir();(self.seed/'recovery/accepted.json').write_bytes(encoded(self.ledger))
+        git(self.seed,'add','.');git(self.seed,'commit','-m','fixture baseline');git(self.seed,'push','origin','main')
+        git(self.remote,'symbolic-ref','HEAD','refs/heads/main')
+        self.a,self.b=[self.root/name for name in ['a','b']]
+        for directory in [self.a,self.b]:
+            git(self.root,'clone',str(self.remote),str(directory));git(directory,'config','user.name',directory.name);git(directory,'config','user.email',directory.name+'@example.invalid')
+        self.ra,self.rb=Repository(self.a),Repository(self.b)
+    def tearDown(self):
+        # Validation worktrees reside inside their clone; remove registration first.
+        for repo in [self.ra,self.rb]:
+            for row in repo.git('worktree','list','--porcelain').stdout.splitlines():
+                if row.startswith('worktree ')and Path(row[9:]).resolve()!=repo.root:
+                    Path(row[9:]).resolve().relative_to(self.root.resolve())
+                    repo.git('worktree','remove','--force',row[9:])
+        self.temp.cleanup()
+    def claim(self,repo,va='00401000',resource=None):
+        return repo.claim(repo.root.name,'fixture task',[]if resource else repo.targets([va]),[resource]if resource else[])
+    def processes(self,arguments):
+        processes=[subprocess.Popen([sys.executable,str(CLI),'--repo',str(repo),*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)for repo,args in arguments]
+        return [(p.returncode,*outputs)for p in processes for outputs in [p.communicate(timeout=30)]]
+    def test_two_processes_exactly_one_competing_claim_wins(self):
+        results=self.processes([(self.a,['claim','--actor','a','--task','same-a','--va','00401000']),(self.b,['claim','--actor','b','--task','same-b','--va','00401000'])])
+        self.assertEqual(sorted(r[0]for r in results),[0,2],results)
+        self.assertIn('claim_conflict',''.join(r[2]for r in results))
+        claims=self.ra.sync()['claims'];self.assertEqual(len(claims),1);self.assertEqual(claims[0]['status'],'active')
+    def test_two_processes_disjoint_claims_both_survive_retry(self):
+        results=self.processes([(self.a,['claim','--actor','a','--task','different-a','--va','00401000']),(self.b,['claim','--actor','b','--task','different-b','--va','00402000'])])
+        self.assertEqual([r[0]for r in results],[0,0],results)
+        self.assertEqual(len(self.ra.sync()['claims']),2)
+    def test_alias_interval_conflicts_and_release_allows_new_owner(self):
+        row=self.claim(self.ra)
+        with self.assertRaisesRegex(Refusal,'owned by'):self.claim(self.rb,'00401010')
+        with self.assertRaisesRegex(Refusal,'capability'):self.rb.change(row['id'],'released','not owner')
+        self.ra.change(row['id'],'released','done with investigation')
+        self.assertEqual(self.claim(self.rb,'00401010')['status'],'active')
+    def test_new_upstream_proof_skips_claim_and_existing_work(self):
+        row=self.claim(self.ra);self.ledger['functions']=[{'va':0x401000,'ranges':[[0x401000,0x401020]]}]
+        (self.seed/'recovery/accepted.json').write_bytes(encoded(self.ledger));git(self.seed,'add','.');git(self.seed,'commit','-m','another contributor proved it');git(self.seed,'push','origin','main')
+        with self.assertRaises(Refusal)as failure:self.claim(self.rb)
+        self.assertEqual(failure.exception.code,'accepted_skip')
+        with self.assertRaises(Refusal)as failure:self.ra.run(row['id'],[sys.executable,'-c',"open('should-not-run','w').write('bad')"])
+        self.assertEqual(failure.exception.code,'accepted_skip');self.assertFalse((self.a/'should-not-run').exists())
+    def test_sync_preserves_dirty_tree(self):
+        (self.a/'user-work.txt').write_text('uncommitted user data');head=self.ra.rev()
+        self.assertTrue(self.ra.sync()['dirty_worktree_preserved']);self.assertEqual(self.ra.rev(),head)
+        self.assertEqual((self.a/'user-work.txt').read_text(),'uncommitted user data')
+    def test_old_claim_does_not_expire_and_pushes_never_force(self):
+        pushes=[];original=self.ra.git
+        def record(*args,**kwargs):
+            if args and args[0]=='push':pushes.append(args)
+            return original(*args,**kwargs)
+        from unittest.mock import patch
+        with patch.object(self.ra,'git',side_effect=record):
+            row=self.claim(self.ra)
+            def age(state,base,accepted):
+                state['claims'][0]['renewed_at']='2000-01-01T00:00:00+00:00';return state['claims'][0]
+            self.ra.mutate(age,'fixture old claim')
+            with self.assertRaises(Refusal)as failure:self.claim(self.rb)
+            self.assertEqual(failure.exception.code,'claim_conflict')
+            self.ra.change(row['id'])
+        self.assertTrue(pushes)
+        self.assertFalse(any('--force'in arg or arg.startswith('+')for args in pushes for arg in args))
+    def proposal(self,repo,name):
+        git(repo.root,'checkout','-b','work-'+name);(repo.root/(name+'.txt')).write_text(name)
+        git(repo.root,'add','.');git(repo.root,'commit','-m','proposal '+name)
+    def test_stale_publish_preserves_work_then_rebase_validation_succeeds(self):
+        row=self.claim(self.ra,resource='maintenance-a');self.proposal(self.ra,'a')
+        self.ra.validate(row['id'],[[sys.executable,'-c','print("fixture validation")']]);head=self.ra.rev()
+        self.proposal(self.rb,'b');git(self.b,'push','origin','HEAD:main');remote=self.rb.rev()
+        with self.assertRaises(Refusal)as failure:self.ra.publish(row['id'])
+        self.assertEqual(failure.exception.code,'stale_validation');self.assertEqual(self.ra.rev(),head)
+        self.assertEqual(git(self.remote,'rev-parse','main'),remote)
+        git(self.a,'rebase','origin/main');self.ra.validate(row['id'],[[sys.executable,'-c','print("fixture validation")']])
+        self.assertEqual(self.ra.publish(row['id'])['status'],'completed')
+        self.assertEqual(git(self.remote,'rev-parse','main'),self.ra.rev());self.assertTrue((self.a/'a.txt').exists());self.assertTrue((self.a/'b.txt').exists())
+    def test_failed_validation_and_released_claim_never_execute(self):
+        row=self.claim(self.ra,resource='maintenance-a');self.proposal(self.ra,'a')
+        with self.assertRaises(Refusal)as failure:self.ra.validate(row['id'],[[sys.executable,'-c','raise SystemExit(7)']])
+        self.assertEqual(failure.exception.code,'validation_failed')
+        with self.assertRaises(Refusal)as failure:self.ra.publish(row['id'])
+        self.assertEqual(failure.exception.code,'validation_missing')
+        self.ra.change(row['id'],'released','abandoned')
+        with self.assertRaises(Refusal):self.ra.run(row['id'],[sys.executable,'-c','raise SystemExit(99)'])
+    def test_two_disjoint_publications_cannot_overwrite_each_other(self):
+        a=self.claim(self.ra,resource='maintenance-a');b=self.claim(self.rb,resource='maintenance-b')
+        for repo,name,row in [(self.ra,'a',a),(self.rb,'b',b)]:
+            self.proposal(repo,name);repo.validate(row['id'],[[sys.executable,'-c','print("fixture validation")']])
+        results=self.processes([(self.a,['publish','--claim',a['id']]),(self.b,['publish','--claim',b['id']])])
+        self.assertEqual(sorted(r[0]for r in results),[0,2],results)
+        states=[r['status']for r in self.ra.sync()['claims']];self.assertEqual(sorted(states),['active','completed'])
+
+if __name__=='__main__':unittest.main()

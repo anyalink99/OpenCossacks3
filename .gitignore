@@ -1,4 +1,5 @@
 # OS / editor
+/.local/
 .DS_Store
 Thumbs.db
 .vscode/
@@ -8,6 +9,7 @@ Thumbs.db
 *.gpr
 *.rep/
 *.lock
+!/tools/ghidra-rpc.uv.lock
 *.lock~
 
 # Headless analyzer logs

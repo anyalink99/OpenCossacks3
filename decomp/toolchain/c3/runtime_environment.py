@@ -4,6 +4,8 @@ from pathlib import Path
 
 def inventory(directory,limit=100000):
     directory=Path(directory);rows=[]
+    if directory.is_symlink()or getattr(directory.lstat(),'st_file_attributes',0)&0x400:
+        raise ValueError('Asset snapshot refuses reparse root: '+str(directory))
     def visit(parent):
         for item in os.scandir(parent):
             info=item.stat(follow_symlinks=False)

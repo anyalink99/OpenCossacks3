@@ -25,7 +25,8 @@ class RuntimeEnvironment(unittest.TestCase):
             self.assertEqual((root/'new/sentinel').read_text(),'keep')
     def test_reparse_entry_rejects_before_traversal(self):
         entry=SimpleNamespace(path='untrusted-junction',stat=lambda **k:SimpleNamespace(st_file_attributes=0x400),is_symlink=lambda:False)
-        with patch('runtime_environment.os.scandir',return_value=[entry]),self.assertRaisesRegex(ValueError,'reparse'):
-            inventory(Path('unused'))
+        with tempfile.TemporaryDirectory()as name:
+            with patch('runtime_environment.os.scandir',return_value=[entry]),self.assertRaisesRegex(ValueError,'reparse'):
+                inventory(Path(name))
 
 if __name__=='__main__':unittest.main()

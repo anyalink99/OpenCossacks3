@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Contributor entry point: setup -> sync -> claim -> run -> validate -> publish."""
+import argparse,json,os,subprocess,sys
+from pathlib import Path
+from recovery_coordination import Repository,Refusal,encoded,digest
+
+def ledger(root,experiments=(),check=False):
+    root=Path(root).resolve();sys.path.insert(0,str(root/'decomp/toolchain/c3'))
+    from source_coverage import measure,union
+    path=root/'recovery/accepted.json'
+    old=json.loads(path.read_bytes())if path.exists()else{}
+    experiments=sorted(set(old.get('experiments',[]))|set(experiments))
+    result=measure([root/p for p in experiments]);functions={}
+    for row in result['ledger']:
+        item=functions.setdefault(row['va'],{'va':row['va'],'ranges':[],'indexed_ranges':[],'proof_sources':[]})
+        source=row['source'];candidate=Path(source)
+        if candidate.is_absolute():
+            try:source=candidate.relative_to(root).as_posix()
+            except ValueError:pass  # Frozen historical labels remain evidence, not executable paths.
+        item['ranges']+=row['proved_ranges'];item['indexed_ranges']+=row['indexed_ranges'];item['proof_sources'].append(source)
+    for item in functions.values():
+        item['ranges']=union(item['ranges']);item['indexed_ranges']=union(item['indexed_ranges']);item['proof_sources']=sorted(set(item['proof_sources']))
+    value={'schema':1,'binary_sha256':'1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040',
+           'index_sha256':result['index_sha256'],'denominator':result['denominator'],'source':result['source'],
+           'experiments':experiments,'functions':[functions[k]for k in sorted(functions)],
+           'claim':'Source-only complete proofs; native VA/owned intervals deduplicated. Frozen index remains incomplete/versioned. DCU, ASM, identities and placeholders excluded.'}
+    if check:
+        if value!=old:raise Refusal('ledger_stale','Run ledger, review its source-only union, and commit it before validation')
+    else:path.parent.mkdir(exist_ok=True);path.write_bytes(encoded(value))
+    return {'status':'current'if check else'written','source':value['source'],'path':str(path)}
+
+def main(argv=None):
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default='origin');ap.add_argument('--main',default='main')
+    commands=ap.add_subparsers(dest='action',required=True)
+    commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
+    setup=commands.add_parser('setup');setup.add_argument('--ghidra-install');setup.add_argument('--ghidra-project');setup.add_argument('--uv');setup.add_argument('--reference-exe');setup.add_argument('--install-rpc',action='store_true');setup.add_argument('--skip-venv',action='store_true')
+    commands.add_parser('ghidra-init')
+    claim=commands.add_parser('claim');claim.add_argument('--actor',required=True);claim.add_argument('--task',required=True);claim.add_argument('--va',action='append',default=[]);claim.add_argument('--range',action='append',default=[]);claim.add_argument('--ownership');claim.add_argument('--resource',action='append',default=[])
+    for action in ['renew','finish','release','recover','publish']:
+        parser=commands.add_parser(action);parser.add_argument('--claim',required=True)
+        if action in ['finish','release']:parser.add_argument('--reason',required=True)
+    run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('command',nargs=argparse.REMAINDER)
+    validate=commands.add_parser('validate');validate.add_argument('--claim',required=True);validate.add_argument('--proof-script',action='append',default=[])
+    reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--check',action='store_true')
+    assets=commands.add_parser('runtime-assets');assets.add_argument('--installed',type=Path,required=True);assets.add_argument('--destination',type=Path,required=True)
+    args=ap.parse_args(argv);root=args.repo.resolve()
+    from recovery_setup import load_config
+    core=load_config(root).get('core_python')
+    if args.action!='setup'and core and Path(core).resolve()!=Path(sys.executable).resolve():
+        if not Path(core).exists():raise Refusal('python_environment_missing','Configured core venv disappeared; rerun setup')
+        return subprocess.run([core,str(Path(__file__).resolve()),*(sys.argv[1:]if argv is None else argv)]).returncode
+    if args.action in ['setup','doctor','ghidra-init']:
+        from recovery_setup import setup as install,doctor,initialize_ghidra
+        if args.action=='doctor':result=doctor(root)
+        elif args.action=='ghidra-init':result=initialize_ghidra(root)
+        else:result=install(root,args.ghidra_install,args.uv,args.reference_exe,args.install_rpc,args.skip_venv,args.ghidra_project)
+    elif args.action=='ledger':result=ledger(root,args.experiment,args.check)
+    elif args.action=='runtime-assets':
+        sys.path.insert(0,str(root/'decomp/toolchain/c3'));from runtime_environment import snapshot
+        args.destination.resolve().relative_to(root)
+        result=snapshot(args.installed,args.destination)
+        result={'status':'copied','manifest':str(args.destination/'owned-assets.json'),'folders':list(result['folders'])}
+    else:
+        repo=Repository(root,args.remote,args.main)
+        if args.action in ['sync','status']:result=repo.sync()
+        elif args.action=='claim':
+            if args.range and not args.ownership:raise Refusal('ownership_missing','Explicit unindexed ranges need independent ownership evidence/note')
+            result=repo.claim(args.actor,args.task,repo.targets(args.va,args.range),args.resource,args.ownership)
+        elif args.action=='renew':result=repo.change(args.claim)
+        elif args.action=='release':result=repo.change(args.claim,'released',args.reason)
+        elif args.action=='finish':result=repo.change(args.claim,'completed',args.reason)
+        elif args.action=='recover':result=repo.recover(args.claim)
+        elif args.action=='publish':result=repo.publish(args.claim)
+        elif args.action=='run':
+            command=args.command[1:]if args.command[:1]==['--']else args.command
+            if command and command[0].lower()in ('python','python.exe'):command[0]=sys.executable
+            result=repo.run(args.claim,command)
+            if result['exit_code']:print(json.dumps(result));return result['exit_code']
+        elif args.action=='validate':
+            # Exact build/ledger are mandatory; optional task scripts supplement them.
+            validation=[[sys.executable,'tools/recovery.py','setup','--skip-venv'],[sys.executable,'decomp/decomp.py','mixed','build','--project','recovered'],[sys.executable,'tools/recovery.py','ledger','--check']]
+            for name in args.proof_script:
+                path=(root/name).resolve();path.relative_to(root)
+                if not path.is_file():raise Refusal('proof_script_missing',name)
+                validation.append([sys.executable,str(path.relative_to(root))])
+            result=repo.validate(args.claim,validation)
+    print(json.dumps(result,ensure_ascii=False,indent=2));return 0
+
+if __name__=='__main__':
+    try:raise SystemExit(main())
+    except (Refusal,ValueError,FileNotFoundError,subprocess.CalledProcessError)as error:
+        print(json.dumps({'status':'refused','code':getattr(error,'code','setup_error'),'message':str(error)},ensure_ascii=False),file=sys.stderr)
+        raise SystemExit(3 if getattr(error,'code',None)=='accepted_skip'else 2)

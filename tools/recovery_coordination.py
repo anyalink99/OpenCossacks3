@@ -1,0 +1,195 @@
+"""Atomic cross-clone claims and guarded publication through ordinary Git refs."""
+import datetime,hashlib,json,os,secrets,subprocess,sys,time,uuid
+from pathlib import Path
+
+COORD='recovery-coordination'
+LEDGER='recovery/accepted.json'
+
+class Refusal(RuntimeError):
+    def __init__(self,code,message):self.code=code;super().__init__(message)
+
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def digest(data):return hashlib.sha256(data).hexdigest()
+def encoded(data):return (json.dumps(data,sort_keys=True,indent=2)+'\n').encode()
+
+class Repository:
+    def __init__(self,path='.',remote='origin',main='main'):
+        self.root=Path(self._execute(Path(path),'rev-parse','--show-toplevel').stdout.strip()).resolve()
+        self.remote,self.main=remote,main
+        self.local=self.root/'.local/recovery';self.local.mkdir(parents=True,exist_ok=True)
+    @staticmethod
+    def _execute(root,*args,input=None,check=True):
+        # Binary stdin keeps mktree path terminators exact on Windows (no CRLF translation).
+        result=subprocess.run(['git','-c','http.version=HTTP/1.1',*args],cwd=root,input=input.encode('utf-8')if isinstance(input,str)else input,capture_output=True)
+        result.stdout=result.stdout.decode('utf-8',errors='replace');result.stderr=result.stderr.decode('utf-8',errors='replace')
+        if check and result.returncode:raise Refusal('git_error',result.stderr.strip()or result.stdout.strip())
+        return result
+    def git(self,*args,**kwargs):return self._execute(self.root,*args,**kwargs)
+    def rev(self,name='HEAD'):return self.git('rev-parse',name).stdout.strip()
+    def dirty(self):return bool(self.git('status','--porcelain').stdout)
+    def fetch(self):
+        self.git('fetch','--no-tags',self.remote,f'refs/heads/{self.main}:refs/remotes/{self.remote}/{self.main}')
+        exists=self.git('ls-remote','--exit-code','--heads',self.remote,'refs/heads/'+COORD,check=False)
+        if exists.returncode==0:
+            self.git('fetch','--no-tags',self.remote,f'refs/heads/{COORD}:refs/remotes/{self.remote}/{COORD}')
+            parent=self.rev(f'refs/remotes/{self.remote}/{COORD}')
+        elif exists.returncode==2:parent=None
+        else:raise Refusal('remote_unavailable',exists.stderr.strip())
+        base=self.rev(f'refs/remotes/{self.remote}/{self.main}')
+        return base,parent
+    def json_at(self,ref,path):return json.loads(self.git('show',ref+':'+path).stdout)
+    def accepted(self,base):
+        upstream=self.json_at(base,LEDGER);local=json.loads((self.root/LEDGER).read_text(encoding='utf-8'))
+        for key in ['binary_sha256','index_sha256']:
+            if local[key]!=upstream[key]:raise Refusal('input_version_changed','Sync the versioned native inputs/ledger before work')
+        index=self.root/'decomp/reference/native_ranges.json'
+        if index.exists()and digest(index.read_bytes())!=local['index_sha256']:raise Refusal('index_changed','Local index differs from the accepted ledger version')
+        return upstream
+    def state(self,parent):
+        return self.json_at(parent,'claims.json')if parent else {'schema':1,'claims':[],'claim':'Atomic Git ref updates; no automatic expiration or takeover.'}
+    def token_path(self,identity):return self.local/(identity+'.owner.json')
+    def token(self,identity):
+        try:return json.loads(self.token_path(identity).read_text())['token']
+        except FileNotFoundError:raise Refusal('not_owner','This checkout has no ownership capability for this claim')
+    def owner(self,row,identity):
+        if row['owner_token_sha256']!=digest(self.token(identity).encode()):raise Refusal('not_owner','Ownership capability was revoked or belongs to another claim')
+    def mutate(self,operation,label):
+        transaction=str(uuid.uuid4())
+        for attempt in range(12):
+            base,parent=self.fetch();accepted=self.accepted(base);state=self.state(parent)
+            confirmed=next((t for t in state.get('transactions',[])if t['id']==transaction),None)
+            if confirmed is not None:return confirmed['result']
+            result=operation(state,base,accepted)
+            state['transactions']=(state.get('transactions',[])+[{'id':transaction,'at':now(),'result':result}])[-128:]
+            blob=self.git('hash-object','-w','--stdin',input=encoded(state).decode()).stdout.strip()
+            tree=self.git('mktree',input=f'100644 blob {blob}\tclaims.json\n').stdout.strip()
+            args=['commit-tree',tree]
+            if parent:args+=['-p',parent]
+            commit=self.git(*args,input=label+'\n').stdout.strip()
+            pushed=self.git('push',self.remote,f'{commit}:refs/heads/{COORD}',check=False)
+            if pushed.returncode==0:return result
+            # Never force; fetch and reevaluate every conflict against the winning state.
+            remote=self.git('ls-remote','--heads',self.remote,'refs/heads/'+COORD,check=False)
+            current=remote.stdout.split()[0]if remote.returncode==0 and remote.stdout.strip()else None
+            if current==parent:raise Refusal('push_failed',pushed.stderr.strip())
+            time.sleep(min(.05*(attempt+1),.4))
+        raise Refusal('coordination_busy','Concurrent updates did not settle; no claim was granted')
+    def sync(self):
+        base,parent=self.fetch();accepted=self.accepted(base)
+        return {'remote_main':base,'local_head':self.rev(),'dirty_worktree_preserved':self.dirty(),
+                'base_is_ancestor':self.git('merge-base','--is-ancestor',base,'HEAD',check=False).returncode==0,
+                'accepted_bodies':len(accepted['functions']),'claims':self.state(parent)['claims']}
+    def targets(self,entries=(),ranges=()):
+        index=json.loads((self.root/'decomp/reference/native_ranges.json').read_text(encoding='utf-8'))
+        result=[]
+        for entry in entries:
+            va=int(entry,16);row=index['ranges'].get(str(va))
+            if not row:raise Refusal('unindexed_entry','Use an explicit --range and --ownership note for independently owned, unindexed code')
+            result.append({'va':va,'ranges':[[c['start'],c['end']]for c in row['chunks']]})
+        for value in ranges:
+            lo,hi=(int(x,16)for x in value.split(':'))
+            if not 0<=lo<hi<=0x100000000:raise Refusal('invalid_range','Require a valid 32-bit native address interval')
+            result.append({'va':lo,'ranges':[[lo,hi]]})
+        return result
+    @staticmethod
+    def overlap(left,right):return any(a<d and c<b for a,b in left for c,d in right)
+    @classmethod
+    def reused(cls,targets,accepted):
+        for target in targets:
+            for row in accepted['functions']:
+                if target['va']==row['va']or cls.overlap(target['ranges'],row['ranges']):return row['va']
+        return None
+    def claim(self,actor,task,targets,resources=(),ownership=None):
+        if not actor.strip()or not task.strip()or any(not r.strip()for r in resources):raise Refusal('invalid_identity','Actor, task and resource names must be nonempty')
+        if not targets and not resources:raise Refusal('empty_claim','Declare native targets or a named maintenance resource')
+        identity=str(uuid.uuid4());token=secrets.token_hex(32)
+        row={'id':identity,'actor':actor,'task':task,'targets':targets,'resources':sorted(set(resources)),
+             'status':'active','created_at':now(),'renewed_at':now(),'owner_token_sha256':digest(token.encode()),'ownership_note':ownership}
+        def apply(state,base,accepted):
+            reused=self.reused(targets,accepted)
+            if reused is not None:raise Refusal('accepted_skip',f'Already accepted or overlapping source: {reused:08X}; reuse it')
+            for other in state['claims']:
+                if other['status']not in ('active','publishing')or other['binary_sha256']!=accepted['binary_sha256']:continue
+                overlap=self.overlap([r for t in targets for r in t['ranges']],[r for t in other['targets']for r in t['ranges']])
+                if overlap or set(resources)&set(other['resources']):raise Refusal('claim_conflict','Target is owned by '+other['id']+' ('+other['task']+')')
+            row.update(binary_sha256=accepted['binary_sha256'],index_sha256=accepted['index_sha256'],base_sha=base)
+            state['claims'].append(row);return row
+        self.token_path(identity).write_bytes(encoded({'id':identity,'token':token}))
+        try:return self.mutate(apply,'Claim '+task)
+        except Exception:
+            # Local capability alone is never a granted claim; preserve it for uncertain network outcomes.
+            raise
+    def current(self,identity,allow_publishing=False,check_reuse=True):
+        base,parent=self.fetch();accepted=self.accepted(base);state=self.state(parent)
+        row=next((r for r in state['claims']if r['id']==identity),None)
+        if row is None:raise Refusal('unknown_claim','Claim is not present on the canonical remote')
+        self.owner(row,identity)
+        if row['status']not in (('active','publishing')if allow_publishing else ('active',)):raise Refusal('inactive_claim','Claim is '+row['status'])
+        if check_reuse and self.reused(row['targets'],accepted)is not None:raise Refusal('accepted_skip','Upstream already accepted this work; reuse it instead of repeating analysis')
+        return row,base,accepted
+    def change(self,identity,status=None,reason=None):
+        def apply(state,base,accepted):
+            row=next((r for r in state['claims']if r['id']==identity),None)
+            if row is None:raise Refusal('unknown_claim',identity)
+            self.owner(row,identity)
+            if row['status']!='active':raise Refusal('inactive_claim','Use recover for an interrupted publication; inactive claims cannot be renewed/released')
+            if status=='completed':
+                owned=[r for t in row['targets']for r in t['ranges']]
+                if not owned:raise Refusal('validation_required','Maintenance work completes through guarded publish, or is explicitly released')
+                proved=[r for t in accepted['functions']for r in t['ranges']]
+                if owned and not all(any(a<=lo and hi<=b for a,b in proved)for lo,hi in owned):raise Refusal('proof_missing','Finish requires every claimed interval in the upstream accepted ledger')
+            row.update(renewed_at=now())
+            if status:row.update(status=status,reason=reason,finished_at=now())
+            return row
+        return self.mutate(apply,'Update claim '+identity)
+    def run(self,identity,command):
+        self.current(identity)
+        if not command:raise Refusal('command_missing','Supply a command after --')
+        result=subprocess.run(command,cwd=self.root)
+        return {'claim':identity,'exit_code':result.returncode}
+    def validate(self,identity,commands):
+        row,base,_=self.current(identity)
+        if self.dirty():raise Refusal('dirty_worktree','Commit the proposed source/proofs first; no stash/reset is performed')
+        if self.git('merge-base','--is-ancestor',base,'HEAD',check=False).returncode:raise Refusal('stale_base','Integrate latest remote main on your isolated branch, then validate')
+        local=json.loads((self.root/LEDGER).read_bytes());proved=[r for f in local['functions']for r in f['ranges']]
+        if not all(any(a<=lo and hi<=b for a,b in proved)for target in row['targets']for lo,hi in target['ranges']):
+            raise Refusal('ledger_missing','Commit the proved claimed intervals to the accepted ledger before validation')
+        head=self.rev();work=self.local/('validation-'+str(uuid.uuid4()))
+        self.git('worktree','add','--detach',str(work),head)
+        results=[]
+        for command in commands:
+            result=subprocess.run(command,cwd=work,capture_output=True,text=True,encoding='utf-8',errors='replace')
+            (work/('validation-%d.log'%len(results))).write_text(result.stdout+result.stderr,encoding='utf-8')
+            results.append({'command':command,'exit_code':result.returncode})
+            if result.returncode:raise Refusal('validation_failed',str(work)+' (logs preserved)')
+        self.current(identity)
+        receipt={'claim':identity,'head':head,'remote_base':base,'validated_at':now(),'commands':results,'worktree':str(work)}
+        (self.local/(identity+'.validation.json')).write_bytes(encoded(receipt));return receipt
+    def publish(self,identity):
+        row,base,_=self.current(identity)
+        if self.dirty():raise Refusal('dirty_worktree','Commit source/proofs first; local changes remain intact')
+        try:receipt=json.loads((self.local/(identity+'.validation.json')).read_bytes())
+        except FileNotFoundError:raise Refusal('validation_missing','Validate this exact committed proposal first')
+        if receipt['head']!=self.rev()or receipt['remote_base']!=base:raise Refusal('stale_validation','HEAD or remote main changed; integrate, validate and publish again')
+        head=self.rev()
+        def begin(state,current,accepted):
+            target=next(r for r in state['claims']if r['id']==identity);self.owner(target,identity)
+            if target['status']!='active':raise Refusal('inactive_claim',target['status'])
+            if current!=base:raise Refusal('stale_base','Remote advanced before publication')
+            target.update(status='publishing',publish_head=head,publish_base=base,renewed_at=now());return target
+        self.mutate(begin,'Begin publication '+identity)
+        pushed=self.git('push',self.remote,f'{head}:refs/heads/{self.main}',check=False)
+        result=self.recover(identity)
+        if result['status']!='completed':raise Refusal('publish_rejected',pushed.stderr.strip()or'Publication did not reach remote; local work preserved')
+        return result
+    def recover(self,identity):
+        def apply(state,base,accepted):
+            row=next((r for r in state['claims']if r['id']==identity),None)
+            if row is None:raise Refusal('unknown_claim',identity)
+            self.owner(row,identity)
+            if row['status']!='publishing':raise Refusal('inactive_claim','Only interrupted/pending publication can be recovered')
+            landed=self.git('merge-base','--is-ancestor',row['publish_head'],base,check=False).returncode==0
+            row.update(status='completed'if landed else'active',renewed_at=now(),publication_confirmed=landed)
+            if landed:row['finished_at']=now()
+            return row
+        return self.mutate(apply,'Recover publication '+identity)

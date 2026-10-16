@@ -1,0 +1,190 @@
+# Как продолжить работу
+
+Цель — редактируемый проект Cossacks 3 с проверяемым исходным поведением.
+Прочитайте [направление](DEVELOPMENT_DIRECTION.md), текущий статус в README и
+[руководство камеры](decomp/recovered/CAMERA.md). Активная сборка находится в
+`decomp/recovered/`; `decompiled/` — справочный псевдокод.
+
+Подписки ChatGPT самой по себе недостаточно. Нужны доступ к этому закрытому
+Git-репозиторию и право записи, Windows x64, Python >=3.10, Git с настроенной
+авторской идентичностью, а для анализа — uv, Ghidra 12.1 и JDK >=21.
+NASM, Delphi 7/DCU и исходные артефакты уже входят в разрешённый закрытый снимок.
+Не переносите их в публичный репозиторий. Для запуска игры нужны собственные
+легальные игровые assets; они не заменяются подпиской или этим снимком.
+
+Codex CLI работает с установленными локальными инструментами и поддерживает
+вход через ChatGPT; доступность модели и квота зависят от аккаунта, конкретная
+модель не гарантируется. См. [официальный CLI quickstart](https://learn.chatgpt.com/docs/codex/cli).
+Нативный Codex Windows исполняет PowerShell; Windows и WSL не разделяют
+авторизацию и настройки автоматически. См. [официальную Windows-инструкцию](https://learn.chatgpt.com/docs/windows/windows-app).
+Рабочий агент читает [AGENTS.md](AGENTS.md) и repo-owned skill; личный каталог
+предыдущего автора `C:/Users/.../.codex/skills` не является требованием.
+
+## Чистый checkout и инструменты
+
+Установите Python/Git, [uv](https://docs.astral.sh/uv/getting-started/installation/),
+[Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) и JDK.
+Проверенное окружение и хеши описаны в `recovery/toolchain-lock.json`.
+Не подменяйте версию binary/index ради прохождения проверок.
+
+Из корня checkout:
+
+```powershell
+python tools/recovery.py setup --install-rpc --uv C:/Tools/uv.exe --ghidra-install C:/Tools/ghidra_12.1
+& ".\.local\recovery-venv\Scripts\python.exe" tools/recovery.py doctor
+& ".\.local\recovery-venv\Scripts\python.exe" tools/recovery.py ghidra-init
+```
+
+`setup` создаёт отдельный core venv, устанавливает точные версии зависимостей,
+материализует `decomp/game/cossacks.exe` из уже включённого закреплённого EXE
+и устанавливает RPC из commit/hash-проверенного архива. Можно явно передать
+`--reference-exe PATH`. Изменённый существующий binary/tool не перезаписывается.
+RPC upstream не содержит lockfile: repo-owned `tools/ghidra-rpc.uv.lock` фиксирует
+проверенное разрешение зависимостей с публичного PyPI. Исходники RPC, lockfile
+и runtime-пути проверяются отдельно. Конфигурация — только локальные пути в
+`.local/recovery-config.json`, без учётных данных.
+Последующие `python tools/recovery.py ...` автоматически используют настроенный
+core venv; guarded `run -- ... python ...` также выбирает этот интерпретатор.
+Прямые вызовы других Python-скриптов выполняйте из venv, как в команде сборки выше.
+
+`ghidra-init` создаёт и анализирует **новый** локальный проект. Это может занять
+несколько минут. Существующий проект не переимпортируется и не анализируется
+повторно. Для существующей собственной базы передайте `--ghidra-project PATH`
+при setup. Все RPC-команды выполняются через `uv run --frozen` из настроенного
+каталога RPC. Не используйте старые абсолютные пути из исторических отчётов.
+
+`doctor` разделяет build-ready, analysis-ready и требования runtime. Он не
+авторизует Git/Codex и не обещает возможность запуска игры. Запись на remote
+подтверждается фактическим успешным claim/push, а не наличием настроенного URL.
+Точные команды общей сборки:
+
+```powershell
+& ".\.local\recovery-venv\Scripts\python.exe" decomp/decomp.py mixed build --project recovered
+& ".\.local\recovery-venv\Scripts\python.exe" tools/recovery.py ledger --check
+```
+
+## Синхронизация и одна работа на диапазон
+
+Обычный путь восстановления обязательно проходит через `sync → claim → run`.
+Сначала настройте окружение, затем выбирайте незанятый, ещё не принятый объём.
+
+```powershell
+python tools/recovery.py sync
+python tools/recovery.py status
+git worktree add -b work/my-camera ../cossacks-my-camera origin/main
+```
+
+Продолжайте в созданном worktree. `sync` получает текущие remote main и
+`recovery-coordination`, читает **remote** accepted ledger и сохраняет все
+незакоммиченные файлы. Он не делает pull, stash, reset, merge или rebase.
+Рабочий путь и branch можно выбрать иначе; не работайте вдвоём в одном checkout.
+Локальная конфигурация не копируется в worktree: выполните setup там либо
+задайте `C3_RECOVERY_CONFIG` на свою уже настроенную конфигурацию.
+
+```powershell
+python tools/recovery.py claim --actor YOUR_NAME --task "camera task" --va NATIVE_HEX_VA
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/YOUR_TASK/build.py --round pass01
+python tools/recovery.py renew --claim CLAIM_UUID
+```
+
+Для индексированного входа инструмент сам берёт все принадлежащие ему chunks.
+Для независимо доказанного внеиндексного диапазона используйте
+`--range START_HEX:END_HEX --ownership "evidence path and basis"`.
+Это не добавляет диапазон в знаменатель. Для обслуживания инструментов/документов
+используйте точечный `--resource contributor-workflow` вместо вымышленного VA.
+
+Ledger `recovery/accepted.json` содержит binary hash, версию index и уникальные
+VA/интервалы полных Pascal-доказательств. Имена/алиасы не дают второй зачёт.
+Если upstream уже принял тело или пересекающийся диапазон, `claim` и `run`
+возвращают `accepted_skip`. Повторный анализ не запускается. Интеграция старого
+доказательства меняет production-показатель, но не общий числитель.
+Отказы повторно проверяются только при изменении ключей входов, исходника,
+компилятора или checker; существующий `recovery_gate` хранит такие ключи.
+
+Claims хранятся **на общем remote в отдельной ветке**, не в локальном lockfile.
+Каждое обновление — обычный fast-forward Git push. Две гоняющиеся регистрации
+одного диапазона не получают обе разрешение: проигравшая перечитывает победивший
+state и отказывается. Независимые диапазоны могут работать одновременно.
+Запись содержит actor/task, binary/index hash, VA/диапазоны, base SHA, статус,
+время создания/продления и хеш локального owner capability. Сам capability
+лежит только в игнорируемом `.local/recovery/` и не публикуется.
+
+Claims не истекают автоматически. Для освобождения:
+
+```powershell
+python tools/recovery.py release --claim CLAIM_UUID --reason "scope completed or abandoned"
+```
+
+Не удаляйте «старую» чужую запись по времени. При потерянном owner checkout
+нужен явный аудируемый административный commit в coordination branch с причиной,
+освобождением статуса и отзывом старого capability hash. История сохраняется;
+force-push и молчаливый takeover не являются штатным путём.
+
+## Доказать, интегрировать и опубликовать
+
+Для каждого нового тела нужны native ownership и независимые MAP/CFG-границы,
+закреплённые входы, правильный ABI и явные bindings. Все неадресные байты должны
+совпасть. Псевдокод, inline ASM, opaque, compiler-only stubs, runtime identities
+и готовые DCU не получают source credit. Исторические архивы не переписываются.
+Внеиндексные байты показываются отдельно; индекс заведомо неполон.
+
+Сначала работайте в изолированном эксперименте, сохраните source/DLL/MAP/log,
+полные proofs и необходимые отрицательные/поведенческие проверки. Затем
+интегрируйте полезный исходник в `recovered/project.json` и руководство модуля.
+Обновите обе оси README и ledger. Для принятого отдельного эксперимента можно
+передать `ledger --experiment RELATIVE_REPORT_JSON`; приложите его fresh verifier.
+
+```powershell
+python tools/recovery.py ledger
+git add EXPLICIT_SOURCE_PROOFS_DOCS_AND_LEDGER_PATHS
+git commit -m "Describe the final recovered behavior and evidence"
+python tools/recovery.py validate --claim CLAIM_UUID --proof-script decomp/experiments/YOUR_TASK/verify.py
+python tools/recovery.py publish --claim CLAIM_UUID
+```
+
+`validate` создаёт отдельный detached worktree точного committed HEAD, запускает
+setup ссылки на pinned EXE, обязательную полную baseline-сборку, проверку ledger
+и дополнительные verifier scripts. Логи/receipt сохраняются локально.
+Грязный checkout, отсутствующий ledger диапазонов, провал проверки и устаревшая
+база дают отказ без перезаписи работы. `publish` проверяет тот же HEAD/remote base,
+переводит claim в publishing, делает обычный push и подтверждает результат remote.
+Успешная публикация завершает claim. Для уже вручную опубликованных доказательств
+`finish --claim UUID --reason ...` проверяет покрытие всех заявленных интервалов
+в upstream ledger. Для неопределённого/прерванного push — `recover --claim UUID`.
+
+Если другой участник продвинул main, публикация откажется. На **своей изолированной
+ветке** намеренно интегрируйте актуальный `origin/main`, решите конфликты исходников,
+manifest/README/ledger и повторите validation. Инструмент не делает это за вас
+в чужом или грязном checkout. Разные VA не исключают конфликт общего manifest;
+полная сборка и повторная проверка после интеграции обязательны.
+
+Гарантии относятся к участникам, использующим этот путь. Прямой Git push,
+внешний анализ и ручная правка coordination branch могут обойти протокол.
+Fetch — снимок на момент команды, а не непрерывный мониторинг; уже начатый анализ
+не прерывается магически при новом commit другого человека. Никакой глобальный
+lock всей камеры не требуется. Локальный build/job lock решает другую задачу.
+
+## Native runtime — отдельный уровень
+
+Последний внешний mod вызвал script-compile modal; точный виновный мод/строка
+не установлены. Старые пакеты разделяли mods/scripts с установкой, и игра сама
+перезаписывала общий mods.ini. Не восстанавливайте его поверх нового выбора
+пользователя. Больше не называем такие junction-пакеты полной изоляцией.
+
+Создайте **полную собственную копию assets** (нужно место для data/dlcs):
+
+```powershell
+python tools/recovery.py runtime-assets --installed "C:/Program Files (x86)/Steam/steamapps/common/Cossacks 3" --destination .local/owned-assets
+python decomp/experiments/camera-module-20261016/native_runtime.py --edited-project decomp/.local/my-camera --assets .local/owned-assets --mod-profile none
+```
+
+Snapshot отказывается идти через reparse points и сохраняет manifest. Малые
+файлы получают SHA, большие — size/mtime provenance; это не объявляется полным
+криптографическим asset proof. A/B разделяют только owned bulk-копию, scripts,
+mods и INI копируются отдельно; собственный профиль/logs не заменяют пользовательские.
+`none` выключает моды только в **owned** mods.ini. Автоматический harness не
+запускает непроверенный enabled-mod profile. Нужен VS2022 x86 compiler для probe.
+Тестировать только явно созданные PID и основной оконный поток; существующая
+игра пользователя не инъектируется и не завершается. Ни скриншоты, ни фокус/
+клавиатура не подменяют доказательство кадра. После изменения изоляции новый
+native-запуск ещё не выполнялся; fixtures и прежние A/B-SHA имеют свои границы.

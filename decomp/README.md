@@ -238,3 +238,8 @@ MAP, не по размеру ожидаемой нативной функции
 равенство исходников, вызываемых функций или всего EXE.
 Таблицы `native-*.tsv` в upstream-каталоге относятся к Space Rangers;
 их адреса нельзя применять к Cossacks. Происхождение и лицензии — [UPSTREAM.md](UPSTREAM.md).
+
+Актуальные две оси прогресса и активные назначения см. в [корневом README](../README.md),
+[CONTRIBUTING](../CONTRIBUTING.md) и `python tools/recovery.py status` из корня.
+Общий source-only ledger: `recovery/accepted.json`; исторические отчёты ниже не
+подменяют текущий dedup/state.
