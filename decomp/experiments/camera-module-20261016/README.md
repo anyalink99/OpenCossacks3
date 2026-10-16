@@ -49,15 +49,36 @@ height restriction are temporarily disabled for the deterministic full callback
 test, then restored. This confirms **explicit full callback/state progression**;
 it does not prove spontaneous game-timer updates, a loaded map or rendered pixels.
 
-The callback itself is a separately identified 664-byte, currently unindexed
-body. Its recovery would improve the module but cannot increase indexed coverage.
-The remaining coverage goal needs **14,959** new unique indexed bytes. Recovery
-will focus on camera updates, parameters, serialization and real scene/geometry
-dependencies; after crossing 44,959 bytes no new candidates will be selected.
+The frame recovery checkpoint `frame10/` adds **15 complete bodies / 9,204
+indexed bytes**, with a further **664-byte callback outside the fixed index**.
+The VMT, IDR and complete CFG independently identify the callback; the historical
+reason for its index omission is unknown. The index is known to be incomplete.
+Its later audit/versioning is a separate task; the current target keeps the
+original denominator.
+
+The new main layer `pascal-camera-frame/CameraFrame.pas` owns the callback,
+free/elastic movement, marked/dynamic following, terrain height restrictions,
+parameter interpolation and two lexical timer helpers. Only accepted roots are
+installed; compiler-only boundary placeholders never enter the game.
+`frame-archive.json` pins source/carrier/proofs; `verify_frame.py` recompiles and
+replays all 15 proofs. The main whole EXE remains byte-exact. **163 fixture
+checks** exercise offsets, dynamic and marked following, timer boundaries,
+free/elastic movement and bounds; terrain/vector dependencies are named fixtures.
+They do not claim renderer or spontaneous game-frame verification.
+
+Total source is **931 unique bodies / 39,204 indexed bytes = 1.307995508%**.
+Full proved bytes are 39,898; the 694 outside-index bytes are excluded. Production
+is 849 bodies / 34,356 indexed bytes. `coverage-frame.json` deduplicates integration
+and every accepted experiment. The target still needs **5,755** indexed bytes;
+recovery continues on actual camera dependencies, with no new candidate after
+crossing 44,959. Usage still displays 16% in the same weekly window, versus 15%
+at the start; the integer counter cannot resolve the cost of this checkpoint.
 
 ```powershell
 python decomp/decomp.py mixed build --project recovered
 python decomp/experiments/camera-module-20261016/verify_edit.py
+python decomp/experiments/camera-module-20261016/verify_frame.py
+python decomp/experiments/camera-module-20261016/frame_behavior.py --artifacts decomp/.local/frame-fixture-replay
 python -m unittest discover -s decomp/toolchain/c3 -p test_*.py
 python decomp/toolchain/c3/source_coverage.py --output decomp/.local/coverage.json
 python decomp/experiments/camera-module-20261016/native_runtime.py --edited-project decomp/.local/my-camera

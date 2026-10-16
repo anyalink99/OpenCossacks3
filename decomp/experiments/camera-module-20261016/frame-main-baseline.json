@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "output": "C:\\projects\\other\\cossacks-deep\\decomp\\recovered\\build\\cossacks.exe",
+  "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "size": 5768048,
+  "whole_file_byte_exact": true,
+  "source_edits_allowed": false,
+  "assembly_chunks_built": 83,
+  "coverage": {
+    "nasm_reassembled_instructions": 972903,
+    "nasm_reassembled_bytes": 2943992,
+    "opaque_indexed_instruction_bytes": 14101,
+    "executable_section_raw_bytes": 5327728,
+    "unindexed_executable_section_bytes": 2330470,
+    "other_pe_bytes": 440320,
+    "warning": "Unindexed executable bytes include both embedded data and unknown code; none are counted as recovered source. ASM coverage is not Pascal recovery.",
+    "pascal_recompiled_bodies": 849,
+    "pascal_recompiled_bytes": 35050,
+    "stock_dcu_linked_bodies": 94,
+    "stock_dcu_linked_bytes": 4115
+  },
+  "runtime_tested": false,
+  "claim": "Mixed assembly/binary reconstruction; NOT recovered standalone Delphi sources",
+  "tool": {
+    "version": "NASM version 3.01 compiled on Oct 10 2025",
+    "sha256": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c"
+  }
+}

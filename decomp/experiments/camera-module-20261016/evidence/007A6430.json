@@ -885,5 +885,18 @@
       "asm": "ret "
     }
   ],
-  "identity_evidence": "derived/cossacks_idr.map: XCamera.sub_007A6430_007A6430; ownership/entry xrefs still require proof"
+  "identity_evidence": "derived/cossacks_idr.map: XCamera.sub_007A6430_007A6430; ownership/entry xrefs still require proof",
+  "ownership": {
+    "metadata_file_sha256": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874",
+    "class_name": "TXCamera",
+    "instance_size": 980,
+    "vmt": 8015780,
+    "slot": 48,
+    "relocated_pointer_va": 8015828,
+    "expected_function": 8021040,
+    "idr_symbol": "XCamera.sub_007A6430_007A6430",
+    "cfg_end": 8021704,
+    "next_index_entry": 8021712,
+    "overlaps_existing_index": false
+  }
 }
