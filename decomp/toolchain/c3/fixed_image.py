@@ -482,6 +482,11 @@ def pascal_sets(manifest):
 
 
 def apply_pascal(project, manifest, rebuilt, allow_changes):
+    if allow_changes and any(s.get('module')=='camera' for s in pascal_sets(manifest)):
+        ordinary={**manifest,'pascal_layers':[s for s in manifest.get('pascal_layers',[])if s.get('module')!='camera']}
+        coverage=apply_pascal(project,ordinary,rebuilt,allow_changes)
+        from camera_edit import apply_camera
+        return apply_camera(project,manifest,rebuilt,coverage)
     settings_list = pascal_sets(manifest)
     if not settings_list:
         return dict(manifest['coverage'])

@@ -75,6 +75,9 @@ def verify_edited_image(data, evidence, baseline):
     import struct
     from address_link import image_bytes, load_pe
     from out_of_line import append_code_section
+    if evidence.get('status')=='edited_camera_image_built':
+        from camera_edit import verify_image
+        return verify_image(data,evidence,baseline)
     if digest(baseline) != TARGET or evidence.get('baseline_sha256') != TARGET:
         raise ValueError('Edited runtime baseline is not pinned')
     if evidence.get('sha256') != digest(data) or evidence.get('status') != 'experimental_edited_image_built':
@@ -113,7 +116,7 @@ def deployment_image(package):
     actual=digest((package/'cossacks.exe').read_bytes())
     if actual != deployment.get('exe_sha256'):
         raise ValueError('Runtime package EXE changed after preparation')
-    if actual != TARGET and deployment.get('evidence',{}).get('kind') != 'out_of_line_edit':
+    if actual != TARGET and deployment.get('evidence',{}).get('kind') not in ('out_of_line_edit','camera_source_edit'):
         raise ValueError('Runtime package has no validated edited-image provenance')
     return deployment
 

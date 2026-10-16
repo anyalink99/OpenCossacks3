@@ -1,0 +1,18 @@
+{
+  "source": {
+    "before": "-Cos(A^.Elapsed/(A^.Presets^.SmoothingTime/1000)*Pi)/2+0.5",
+    "after": "(A^.Elapsed/(A^.Presets^.SmoothingTime/1000))*(A^.Elapsed/(A^.Presets^.SmoothingTime/1000))*(A^.Elapsed/(A^.Presets^.SmoothingTime/1000))"
+  },
+  "artifacts": {
+    "CameraMotion.pas": "cae0ef99eff5b07563873bb1f7f751b756bc01bcb4397f02dab52ae6040f6df6",
+    "cossacks.cubic.exe": "c27908ee3a8cf5a4274c04683c48467b5299305df7468f9ecf625193521a08d0",
+    "mixed-build.json": "0b567f9544a2908669984901682145f7ae312b56787e1d04f8f9e542a6b7e3d9",
+    "Pilot.dpr": "599769e8368b59128001d90897baeacdf7faa6486c7a212da6e0d274d80e8625",
+    "placement.json": "b05421aef30a5aacd3b5f5d9bc5df034bee568ad47d5ce197c768b078532acd4",
+    "build/compiler.log": "4181a93b957c9dc8fa7c3795560e647c2bcd5f791ad643e3c8bc3dc7eb4fa51d",
+    "build/Pilot.dll": "1fd632b5f2345640b8edf762e86142609a7feeb9546ed3b1733db5a0a28917cb",
+    "build/Pilot.map": "87ca0d57f044b72e3adce08b734d3e24910528ed7f64fc3307595127da773e44",
+    "camera-layer.json": "4433804f8561fbaa61c166e54116261d6d5b38532d5c7eaa76487a16369d69d2"
+  },
+  "claim": "Real edit of the main camera source in an isolated copy, full mixed rebuild; ordinary declared ABI unchanged, body grew 488 to 538 bytes."
+}
