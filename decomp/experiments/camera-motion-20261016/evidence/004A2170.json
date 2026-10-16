@@ -1,0 +1,67 @@
+{
+  "va": 4858224,
+  "index": {
+    "chunks": [
+      {
+        "start": 4858224,
+        "end": 4858248
+      }
+    ]
+  },
+  "decompile": {
+    "seconds": 0.19990469999902416,
+    "returncode": 0,
+    "response": {
+      "id": "bb84e644-bb94-4585-ba99-248883858cf4",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a2170",
+        "address": "004a2170",
+        "signature": "void FUN_004a2170(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,undefined4 param_6);",
+        "c_code": "\r\nvoid FUN_004a2170(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,\r\n                 undefined4 param_5,undefined4 param_6)\r\n\r\n{\r\n  *param_1 = param_6;\r\n  param_1[1] = param_5;\r\n  param_1[2] = param_4;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "asm": [
+    {
+      "va": 4858224,
+      "asm": "push ebp"
+    },
+    {
+      "va": 4858225,
+      "asm": "mov ebp, esp"
+    },
+    {
+      "va": 4858227,
+      "asm": "mov edx, dword ptr [ebp + 0x10]"
+    },
+    {
+      "va": 4858230,
+      "asm": "mov dword ptr [eax], edx"
+    },
+    {
+      "va": 4858232,
+      "asm": "mov edx, dword ptr [ebp + 0xc]"
+    },
+    {
+      "va": 4858235,
+      "asm": "mov dword ptr [eax + 4], edx"
+    },
+    {
+      "va": 4858238,
+      "asm": "mov edx, dword ptr [ebp + 8]"
+    },
+    {
+      "va": 4858241,
+      "asm": "mov dword ptr [eax + 8], edx"
+    },
+    {
+      "va": 4858244,
+      "asm": "pop ebp"
+    },
+    {
+      "va": 4858245,
+      "asm": "ret 0xc"
+    }
+  ]
+}

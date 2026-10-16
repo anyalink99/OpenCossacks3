@@ -1,0 +1,407 @@
+{
+  "va": 8020152,
+  "index": {
+    "chunks": [
+      {
+        "start": 8020152,
+        "end": 8020539
+      }
+    ]
+  },
+  "decompile": {
+    "seconds": 0.22405499999877065,
+    "returncode": 0,
+    "response": {
+      "id": "8815cd7e-475a-4d31-9986-19ad51cf0dc0",
+      "ok": true,
+      "result": {
+        "name": "FUN_007a60b8",
+        "address": "007a60b8",
+        "signature": "void FUN_007a60b8(int param_1,undefined4 param_2,undefined4 param_3);",
+        "c_code": "\r\nvoid FUN_007a60b8(int param_1,undefined4 param_2,undefined4 param_3)\r\n\r\n{\r\n  float10 in_ST0;\r\n  undefined1 local_20 [12];\r\n  undefined1 local_14 [12];\r\n  \r\n  if ((char)param_2 == '\\0') {\r\n    if (*(char *)(param_1 + 799) != '\\0') {\r\n      FUN_007af50c(param_1,param_2,param_3,*(undefined4 *)(param_1 + 0x314),\r\n                   *(undefined4 *)(param_1 + 0x30c));\r\n      *(float *)(param_1 + 0x3ac) = (float)in_ST0 + *(float *)(param_1 + 0x20c);\r\n      if (*(float *)(param_1 + 0x3ac) <= *(float *)(param_1 + 0x310)) {\r\n        *(undefined4 *)(param_1 + 0x3b0) = *(undefined4 *)(param_1 + 0x310);\r\n        FUN_007ab56c(param_1);\r\n        *(undefined4 *)(param_1 + 800) = 0x3f800000;\r\n      }\r\n      else {\r\n        *(undefined4 *)(param_1 + 0x3b0) = *(undefined4 *)(param_1 + 0x3ac);\r\n        FUN_007ab56c(param_1);\r\n        *(float *)(param_1 + 800) =\r\n             (*(float *)(param_1 + 0x294) - *(float *)(param_1 + 0x210)) /\r\n             (*(float *)(param_1 + 0x20c) - *(float *)(param_1 + 0x210));\r\n      }\r\n    }\r\n  }\r\n  else {\r\n    *(undefined1 *)(param_1 + 0x164) = 0;\r\n    FUN_007a8c14(param_1,0);\r\n    FUN_007a8d6c(param_1,0);\r\n    FUN_007a8d94(param_1,0);\r\n    _Vector_Init3Reversed(local_20);\r\n    _Vector_Init3Reversed(local_14);\r\n    FUN_007adc74(param_1,local_20,local_14,param_1 + 0x300,param_1 + 0x300);\r\n  }\r\n  *(char *)(param_1 + 0x114) = (char)param_2;\r\n  *(undefined4 *)(param_1 + 0x118) = 0;\r\n  *(undefined4 *)(param_1 + 0x104) =\r\n       *(undefined4 *)(*(int *)(*(int *)(param_1 + 0xb4) + 0x44) + 0x1c);\r\n  *(undefined4 *)(param_1 + 0x108) =\r\n       *(undefined4 *)(*(int *)(*(int *)(param_1 + 0xb4) + 0x44) + 0x24);\r\n  *(ushort *)(param_1 + 0x29c) = *(ushort *)(param_1 + 0x29c) & 0xfff8;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "asm": [
+    {
+      "va": 8020152,
+      "asm": "push ebx"
+    },
+    {
+      "va": 8020153,
+      "asm": "push esi"
+    },
+    {
+      "va": 8020154,
+      "asm": "add esp, -0x1c"
+    },
+    {
+      "va": 8020157,
+      "asm": "mov ebx, edx"
+    },
+    {
+      "va": 8020159,
+      "asm": "mov esi, eax"
+    },
+    {
+      "va": 8020161,
+      "asm": "test bl, bl"
+    },
+    {
+      "va": 8020163,
+      "asm": "je 0x7a613f"
+    },
+    {
+      "va": 8020165,
+      "asm": "mov byte ptr [esi + 0x164], 0"
+    },
+    {
+      "va": 8020172,
+      "asm": "xor edx, edx"
+    },
+    {
+      "va": 8020174,
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8020176,
+      "asm": "call 0x7a8c14"
+    },
+    {
+      "va": 8020181,
+      "asm": "xor edx, edx"
+    },
+    {
+      "va": 8020183,
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8020185,
+      "asm": "call 0x7a8d6c"
+    },
+    {
+      "va": 8020190,
+      "asm": "xor edx, edx"
+    },
+    {
+      "va": 8020192,
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8020194,
+      "asm": "call 0x7a8d94"
+    },
+    {
+      "va": 8020199,
+      "asm": "push dword ptr [esi + 0x104]"
+    },
+    {
+      "va": 8020205,
+      "asm": "push dword ptr [esi + 0x310]"
+    },
+    {
+      "va": 8020211,
+      "asm": "push dword ptr [esi + 0x108]"
+    },
+    {
+      "va": 8020217,
+      "asm": "lea eax, [esp + 0x10]"
+    },
+    {
+      "va": 8020221,
+      "asm": "call 0x4a2144"
+    },
+    {
+      "va": 8020226,
+      "asm": "push dword ptr [esi + 0x10c]"
+    },
+    {
+      "va": 8020232,
+      "asm": "push dword ptr [esi + 0x310]"
+    },
+    {
+      "va": 8020238,
+      "asm": "push dword ptr [esi + 0x110]"
+    },
+    {
+      "va": 8020244,
+      "asm": "lea eax, [esp + 0x1c]"
+    },
+    {
+      "va": 8020248,
+      "asm": "call 0x4a2144"
+    },
+    {
+      "va": 8020253,
+      "asm": "lea eax, [esi + 0x300]"
+    },
+    {
+      "va": 8020259,
+      "asm": "push eax"
+    },
+    {
+      "va": 8020260,
+      "asm": "lea eax, [esi + 0x300]"
+    },
+    {
+      "va": 8020266,
+      "asm": "push eax"
+    },
+    {
+      "va": 8020267,
+      "asm": "lea ecx, [esp + 0x18]"
+    },
+    {
+      "va": 8020271,
+      "asm": "lea edx, [esp + 0xc]"
+    },
+    {
+      "va": 8020275,
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8020277,
+      "asm": "call 0x7adc74"
+    },
+    {
+      "va": 8020282,
+      "asm": "jmp 0x7a61ed"
+    },
+    {
+      "va": 8020287,
+      "asm": "cmp byte ptr [esi + 0x31f], 0"
+    },
+    {
+      "va": 8020294,
+      "asm": "je 0x7a61ed"
+    },
+    {
+      "va": 8020300,
+      "asm": "push dword ptr [esi + 0x30c]"
+    },
+    {
+      "va": 8020306,
+      "asm": "push dword ptr [esi + 0x314]"
+    },
+    {
+      "va": 8020312,
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8020314,
+      "asm": "call 0x7af50c"
+    },
+    {
+      "va": 8020319,
+      "asm": "fstp dword ptr [esp]"
+    },
+    {
+      "va": 8020322,
+      "asm": "wait "
+    },
+    {
+      "va": 8020323,
+      "asm": "fld dword ptr [esp]"
+    },
+    {
+      "va": 8020326,
+      "asm": "fadd dword ptr [esi + 0x20c]"
+    },
+    {
+      "va": 8020332,
+      "asm": "fstp dword ptr [esi + 0x3ac]"
+    },
+    {
+      "va": 8020338,
+      "asm": "wait "
+    },
+    {
+      "va": 8020339,
+      "asm": "fld dword ptr [esi + 0x3ac]"
+    },
+    {
+      "va": 8020345,
+      "asm": "fcomp dword ptr [esi + 0x310]"
+    },
+    {
+      "va": 8020351,
+      "asm": "fnstsw ax"
+    },
+    {
+      "va": 8020353,
+      "asm": "sahf "
+    },
+    {
+      "va": 8020354,
+      "asm": "jbe 0x7a61ca"
+    },
+    {
+      "va": 8020356,
+      "asm": "mov eax, dword ptr [esi + 0x3ac]"
+    },
+    {
+      "va": 8020362,
+      "asm": "mov dword ptr [esi + 0x3b0], eax"
+    },
+    {
+      "va": 8020368,
+      "asm": "fld dword ptr [esi + 0x310]"
+    },
+    {
+      "va": 8020374,
+      "asm": "fsub dword ptr [esp]"
+    },
+    {
+      "va": 8020377,
+      "asm": "add esp, -4"
+    },
+    {
+      "va": 8020380,
+      "asm": "fstp dword ptr [esp]"
+    },
+    {
+      "va": 8020383,
+      "asm": "wait "
+    },
+    {
+      "va": 8020384,
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8020386,
+      "asm": "call 0x7ab56c"
+    },
+    {
+      "va": 8020391,
+      "asm": "fld dword ptr [esi + 0x294]"
+    },
+    {
+      "va": 8020397,
+      "asm": "fsub dword ptr [esi + 0x210]"
+    },
+    {
+      "va": 8020403,
+      "asm": "fld dword ptr [esi + 0x20c]"
+    },
+    {
+      "va": 8020409,
+      "asm": "fsub dword ptr [esi + 0x210]"
+    },
+    {
+      "va": 8020415,
+      "asm": "fdivp st(1)"
+    },
+    {
+      "va": 8020417,
+      "asm": "fstp dword ptr [esi + 0x320]"
+    },
+    {
+      "va": 8020423,
+      "asm": "wait "
+    },
+    {
+      "va": 8020424,
+      "asm": "jmp 0x7a61ed"
+    },
+    {
+      "va": 8020426,
+      "asm": "mov eax, dword ptr [esi + 0x310]"
+    },
+    {
+      "va": 8020432,
+      "asm": "mov dword ptr [esi + 0x3b0], eax"
+    },
+    {
+      "va": 8020438,
+      "asm": "push dword ptr [esi + 0x20c]"
+    },
+    {
+      "va": 8020444,
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8020446,
+      "asm": "call 0x7ab56c"
+    },
+    {
+      "va": 8020451,
+      "asm": "mov dword ptr [esi + 0x320], 0x3f800000"
+    },
+    {
+      "va": 8020461,
+      "asm": "mov byte ptr [esi + 0x114], bl"
+    },
+    {
+      "va": 8020467,
+      "asm": "xor eax, eax"
+    },
+    {
+      "va": 8020469,
+      "asm": "mov dword ptr [esi + 0x118], eax"
+    },
+    {
+      "va": 8020475,
+      "asm": "mov eax, dword ptr [esi + 0xb4]"
+    },
+    {
+      "va": 8020481,
+      "asm": "mov eax, dword ptr [eax + 0x44]"
+    },
+    {
+      "va": 8020484,
+      "asm": "mov eax, dword ptr [eax + 0x1c]"
+    },
+    {
+      "va": 8020487,
+      "asm": "mov dword ptr [esi + 0x104], eax"
+    },
+    {
+      "va": 8020493,
+      "asm": "mov eax, dword ptr [esi + 0xb4]"
+    },
+    {
+      "va": 8020499,
+      "asm": "mov eax, dword ptr [eax + 0x44]"
+    },
+    {
+      "va": 8020502,
+      "asm": "mov eax, dword ptr [eax + 0x24]"
+    },
+    {
+      "va": 8020505,
+      "asm": "mov dword ptr [esi + 0x108], eax"
+    },
+    {
+      "va": 8020511,
+      "asm": "mov ax, word ptr [0x7a623c]"
+    },
+    {
+      "va": 8020517,
+      "asm": "not eax"
+    },
+    {
+      "va": 8020519,
+      "asm": "and ax, word ptr [esi + 0x29c]"
+    },
+    {
+      "va": 8020526,
+      "asm": "mov word ptr [esi + 0x29c], ax"
+    },
+    {
+      "va": 8020533,
+      "asm": "add esp, 0x1c"
+    },
+    {
+      "va": 8020536,
+      "asm": "pop esi"
+    },
+    {
+      "va": 8020537,
+      "asm": "pop ebx"
+    },
+    {
+      "va": 8020538,
+      "asm": "ret "
+    }
+  ]
+}

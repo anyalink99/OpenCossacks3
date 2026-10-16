@@ -1,0 +1,12 @@
+Python:     64-bit
+DLL:        C:\projects\other\cossacks-deep\decomp\.local\camera-motion-native-1792116243708700700\camera-probe.dll
+Target PID: 15356 (explicit)
+
+  [+] OpenProcess: pid=15356 handle=0x9c
+  [+] VirtualAllocEx: 0x1c800000 (104 bytes)
+  [+] WriteProcessMemory: 104 bytes
+  [+] LoadLibraryA in target: 0x75f00e70
+  [+] CreateRemoteThread: handle=0x170
+  [+] LoadLibrary returned in target process
+
+DLL injected into pid=15356. Check C:\Temp\cossacks_inject.log.

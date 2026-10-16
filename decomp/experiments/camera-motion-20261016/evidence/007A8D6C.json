@@ -1,0 +1,107 @@
+{
+  "va": 8031596,
+  "index": {
+    "chunks": [
+      {
+        "start": 8031596,
+        "end": 8031633
+      }
+    ]
+  },
+  "decompile": {
+    "seconds": 0.225337000001673,
+    "returncode": 0,
+    "response": {
+      "id": "a021648b-cba5-4544-a2d7-cc4c34c1c986",
+      "ok": true,
+      "result": {
+        "name": "FUN_007a8d6c",
+        "address": "007a8d6c",
+        "signature": "void FUN_007a8d6c(int param_1,char param_2);",
+        "c_code": "\r\nvoid FUN_007a8d6c(int param_1,char param_2)\r\n\r\n{\r\n  if (param_2 != '\\0') {\r\n    FUN_007a5d44(param_1,0);\r\n    FUN_007a60b8(param_1,0);\r\n  }\r\n  *(char *)(param_1 + 0x1ca) = param_2;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "asm": [
+    {
+      "va": 8031596,
+      "bytes": "53",
+      "asm": "push ebx"
+    },
+    {
+      "va": 8031597,
+      "bytes": "56",
+      "asm": "push esi"
+    },
+    {
+      "va": 8031598,
+      "bytes": "8bda",
+      "asm": "mov ebx, edx"
+    },
+    {
+      "va": 8031600,
+      "bytes": "8bf0",
+      "asm": "mov esi, eax"
+    },
+    {
+      "va": 8031602,
+      "bytes": "84db",
+      "asm": "test bl, bl"
+    },
+    {
+      "va": 8031604,
+      "bytes": "7412",
+      "asm": "je 0x7a8d88"
+    },
+    {
+      "va": 8031606,
+      "bytes": "33d2",
+      "asm": "xor edx, edx"
+    },
+    {
+      "va": 8031608,
+      "bytes": "8bc6",
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8031610,
+      "bytes": "e8c5cfffff",
+      "asm": "call 0x7a5d44"
+    },
+    {
+      "va": 8031615,
+      "bytes": "33d2",
+      "asm": "xor edx, edx"
+    },
+    {
+      "va": 8031617,
+      "bytes": "8bc6",
+      "asm": "mov eax, esi"
+    },
+    {
+      "va": 8031619,
+      "bytes": "e830d3ffff",
+      "asm": "call 0x7a60b8"
+    },
+    {
+      "va": 8031624,
+      "bytes": "889eca010000",
+      "asm": "mov byte ptr [esi + 0x1ca], bl"
+    },
+    {
+      "va": 8031630,
+      "bytes": "5e",
+      "asm": "pop esi"
+    },
+    {
+      "va": 8031631,
+      "bytes": "5b",
+      "asm": "pop ebx"
+    },
+    {
+      "va": 8031632,
+      "bytes": "c3",
+      "asm": "ret "
+    }
+  ]
+}

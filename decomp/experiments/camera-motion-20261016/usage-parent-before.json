@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-10-16 01:46:31 UTC",
+  "phase": "parent_before_sol_dispatch",
+  "requested_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "rateLimitsByLimitId": {
+    "codex": {
+      "limitId": "codex",
+      "limitName": null,
+      "normalModelSlug": null,
+      "primary": {
+        "usedPercent": 15,
+        "windowDurationMins": 10080,
+        "resetsAt": 1792649594
+      },
+      "secondary": null,
+      "credits": {
+        "hasCredits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individualLimit": null,
+      "spendControlReached": false,
+      "planType": "pro",
+      "rateLimitReachedType": null
+    }
+  },
+  "baseline": {
+    "pascal_bodies": 907,
+    "indexed_pascal_bytes": 26132,
+    "indexed_bytes": 2997258,
+    "threshold_indexed_pascal_bytes": 29973
+  },
+  "measurement_notes": [
+    "Account-wide rounded usage counter, not model-isolated billing.",
+    "Parent dispatch/review overhead is included; work agent instructed to capture its own start/end counters.",
+    "User previously agreed no concurrent account tasks; any later concurrency would confound attribution."
+  ]
+}

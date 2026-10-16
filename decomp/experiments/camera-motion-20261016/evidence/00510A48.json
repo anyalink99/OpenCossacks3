@@ -1,0 +1,499 @@
+{
+  "va": 5311048,
+  "index": {
+    "chunks": [
+      {
+        "start": 5311048,
+        "end": 5311417
+      }
+    ]
+  },
+  "decompile": {
+    "seconds": 0.21688060000087717,
+    "returncode": 0,
+    "response": {
+      "id": "1b62a138-e232-4905-b405-99bdd5b00fce",
+      "ok": true,
+      "result": {
+        "name": "FUN_00510a48",
+        "address": "00510a48",
+        "signature": "uint FUN_00510a48(int param_1,float *param_2);",
+        "c_code": "\r\nuint FUN_00510a48(int param_1,float *param_2)\r\n\r\n{\r\n  float fVar1;\r\n  float fVar2;\r\n  int iVar3;\r\n  uint uVar4;\r\n  int iVar5;\r\n  undefined1 local_ac [8];\r\n  float local_a4;\r\n  undefined1 local_a0 [8];\r\n  float local_98;\r\n  undefined1 local_94 [8];\r\n  float local_8c;\r\n  undefined1 local_88 [8];\r\n  float local_80;\r\n  float local_7c [3];\r\n  float local_70 [3];\r\n  float10 local_64;\r\n  undefined1 local_58 [8];\r\n  float local_50;\r\n  float10 local_4c;\r\n  undefined1 local_40 [8];\r\n  float local_38;\r\n  undefined1 local_34 [8];\r\n  float local_2c;\r\n  float10 local_28;\r\n  float local_1c [3];\r\n  \r\n  fVar1 = *param_2;\r\n  fVar2 = param_2[2];\r\n  uVar4 = 0;\r\n  iVar5 = *(int *)(param_1 + 8) + -1;\r\n  if (-1 < iVar5) {\r\n    do {\r\n      iVar3 = (iVar5 + 1) % *(int *)(param_1 + 8);\r\n      FUN_004a9d98(param_1,iVar5,local_ac);\r\n      if (fVar2 < local_a4) {\r\nLAB_00510ab8:\r\n        FUN_004a9d98(param_1,iVar3,local_94);\r\n        if (local_8c <= fVar2) {\r\n          FUN_004a9d98(param_1,iVar5,local_88);\r\n          if (fVar2 < local_80) goto LAB_00510af4;\r\n        }\r\n      }\r\n      else {\r\n        FUN_004a9d98(param_1,iVar3,local_a0);\r\n        if (local_98 <= fVar2) goto LAB_00510ab8;\r\nLAB_00510af4:\r\n        FUN_004a9d98(param_1,iVar3,local_7c);\r\n        FUN_004a9d98(param_1,iVar5,local_70);\r\n        local_64 = (float10)local_7c[0] - (float10)local_70[0];\r\n        FUN_004a9d98(param_1,iVar5,local_58);\r\n        local_4c = local_64 * ((float10)fVar2 - (float10)local_50);\r\n        FUN_004a9d98(param_1,iVar3,local_40);\r\n        FUN_004a9d98(param_1,iVar5,local_34);\r\n        local_28 = local_4c / ((float10)local_38 - (float10)local_2c);\r\n        FUN_004a9d98(param_1,iVar5,local_1c);\r\n        if ((float10)fVar1 < local_28 + (float10)local_1c[0]) {\r\n          uVar4 = uVar4 ^ 1;\r\n        }\r\n      }\r\n      iVar5 = iVar5 + -1;\r\n    } while (iVar5 != -1);\r\n  }\r\n  return uVar4;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "asm": [
+    {
+      "va": 5311048,
+      "asm": "push ebx"
+    },
+    {
+      "va": 5311049,
+      "asm": "push esi"
+    },
+    {
+      "va": 5311050,
+      "asm": "push edi"
+    },
+    {
+      "va": 5311051,
+      "asm": "push ebp"
+    },
+    {
+      "va": 5311052,
+      "asm": "add esp, 0xffffff50"
+    },
+    {
+      "va": 5311058,
+      "asm": "mov esi, edx"
+    },
+    {
+      "va": 5311060,
+      "asm": "lea edi, [esp + 8]"
+    },
+    {
+      "va": 5311064,
+      "asm": "movsd dword ptr es:[edi], dword ptr [esi]"
+    },
+    {
+      "va": 5311065,
+      "asm": "movsd dword ptr es:[edi], dword ptr [esi]"
+    },
+    {
+      "va": 5311066,
+      "asm": "movsd dword ptr es:[edi], dword ptr [esi]"
+    },
+    {
+      "va": 5311067,
+      "asm": "mov ebp, eax"
+    },
+    {
+      "va": 5311069,
+      "asm": "xor ebx, ebx"
+    },
+    {
+      "va": 5311071,
+      "asm": "mov eax, dword ptr [esp + 8]"
+    },
+    {
+      "va": 5311075,
+      "asm": "mov dword ptr [esp], eax"
+    },
+    {
+      "va": 5311078,
+      "asm": "mov eax, dword ptr [esp + 0x10]"
+    },
+    {
+      "va": 5311082,
+      "asm": "mov dword ptr [esp + 4], eax"
+    },
+    {
+      "va": 5311086,
+      "asm": "mov esi, dword ptr [ebp + 8]"
+    },
+    {
+      "va": 5311089,
+      "asm": "dec esi"
+    },
+    {
+      "va": 5311090,
+      "asm": "cmp esi, 0"
+    },
+    {
+      "va": 5311093,
+      "asm": "jl 0x510bac"
+    },
+    {
+      "va": 5311099,
+      "asm": "lea eax, [esi + 1]"
+    },
+    {
+      "va": 5311102,
+      "asm": "cdq "
+    },
+    {
+      "va": 5311103,
+      "asm": "idiv dword ptr [ebp + 8]"
+    },
+    {
+      "va": 5311106,
+      "asm": "mov edi, edx"
+    },
+    {
+      "va": 5311108,
+      "asm": "lea ecx, [esp + 0x14]"
+    },
+    {
+      "va": 5311112,
+      "asm": "mov edx, esi"
+    },
+    {
+      "va": 5311114,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311116,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311121,
+      "asm": "fld dword ptr [esp + 0x1c]"
+    },
+    {
+      "va": 5311125,
+      "asm": "fcomp dword ptr [esp + 4]"
+    },
+    {
+      "va": 5311129,
+      "asm": "fnstsw ax"
+    },
+    {
+      "va": 5311131,
+      "asm": "sahf "
+    },
+    {
+      "va": 5311132,
+      "asm": "ja 0x510ab8"
+    },
+    {
+      "va": 5311134,
+      "asm": "lea ecx, [esp + 0x20]"
+    },
+    {
+      "va": 5311138,
+      "asm": "mov edx, edi"
+    },
+    {
+      "va": 5311140,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311142,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311147,
+      "asm": "fld dword ptr [esp + 0x28]"
+    },
+    {
+      "va": 5311151,
+      "asm": "fcomp dword ptr [esp + 4]"
+    },
+    {
+      "va": 5311155,
+      "asm": "fnstsw ax"
+    },
+    {
+      "va": 5311157,
+      "asm": "sahf "
+    },
+    {
+      "va": 5311158,
+      "asm": "ja 0x510af4"
+    },
+    {
+      "va": 5311160,
+      "asm": "lea ecx, [esp + 0x2c]"
+    },
+    {
+      "va": 5311164,
+      "asm": "mov edx, edi"
+    },
+    {
+      "va": 5311166,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311168,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311173,
+      "asm": "fld dword ptr [esp + 0x34]"
+    },
+    {
+      "va": 5311177,
+      "asm": "fcomp dword ptr [esp + 4]"
+    },
+    {
+      "va": 5311181,
+      "asm": "fnstsw ax"
+    },
+    {
+      "va": 5311183,
+      "asm": "sahf "
+    },
+    {
+      "va": 5311184,
+      "asm": "ja 0x510ba2"
+    },
+    {
+      "va": 5311190,
+      "asm": "lea ecx, [esp + 0x38]"
+    },
+    {
+      "va": 5311194,
+      "asm": "mov edx, esi"
+    },
+    {
+      "va": 5311196,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311198,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311203,
+      "asm": "fld dword ptr [esp + 0x40]"
+    },
+    {
+      "va": 5311207,
+      "asm": "fcomp dword ptr [esp + 4]"
+    },
+    {
+      "va": 5311211,
+      "asm": "fnstsw ax"
+    },
+    {
+      "va": 5311213,
+      "asm": "sahf "
+    },
+    {
+      "va": 5311214,
+      "asm": "jbe 0x510ba2"
+    },
+    {
+      "va": 5311220,
+      "asm": "lea ecx, [esp + 0x44]"
+    },
+    {
+      "va": 5311224,
+      "asm": "mov edx, edi"
+    },
+    {
+      "va": 5311226,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311228,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311233,
+      "asm": "lea ecx, [esp + 0x50]"
+    },
+    {
+      "va": 5311237,
+      "asm": "mov edx, esi"
+    },
+    {
+      "va": 5311239,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311241,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311246,
+      "asm": "fld dword ptr [esp + 0x50]"
+    },
+    {
+      "va": 5311250,
+      "asm": "fsubr dword ptr [esp + 0x44]"
+    },
+    {
+      "va": 5311254,
+      "asm": "fstp xword ptr [esp + 0x5c]"
+    },
+    {
+      "va": 5311258,
+      "asm": "wait "
+    },
+    {
+      "va": 5311259,
+      "asm": "lea ecx, [esp + 0x68]"
+    },
+    {
+      "va": 5311263,
+      "asm": "mov edx, esi"
+    },
+    {
+      "va": 5311265,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311267,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311272,
+      "asm": "fld dword ptr [esp + 0x70]"
+    },
+    {
+      "va": 5311276,
+      "asm": "fsubr dword ptr [esp + 4]"
+    },
+    {
+      "va": 5311280,
+      "asm": "fld xword ptr [esp + 0x5c]"
+    },
+    {
+      "va": 5311284,
+      "asm": "fmulp st(1)"
+    },
+    {
+      "va": 5311286,
+      "asm": "fstp xword ptr [esp + 0x74]"
+    },
+    {
+      "va": 5311290,
+      "asm": "wait "
+    },
+    {
+      "va": 5311291,
+      "asm": "lea ecx, [esp + 0x80]"
+    },
+    {
+      "va": 5311298,
+      "asm": "mov edx, edi"
+    },
+    {
+      "va": 5311300,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311302,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311307,
+      "asm": "lea ecx, [esp + 0x8c]"
+    },
+    {
+      "va": 5311314,
+      "asm": "mov edx, esi"
+    },
+    {
+      "va": 5311316,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311318,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311323,
+      "asm": "fld dword ptr [esp + 0x94]"
+    },
+    {
+      "va": 5311330,
+      "asm": "fsubr dword ptr [esp + 0x88]"
+    },
+    {
+      "va": 5311337,
+      "asm": "fld xword ptr [esp + 0x74]"
+    },
+    {
+      "va": 5311341,
+      "asm": "fdivrp st(1)"
+    },
+    {
+      "va": 5311343,
+      "asm": "fstp xword ptr [esp + 0x98]"
+    },
+    {
+      "va": 5311350,
+      "asm": "wait "
+    },
+    {
+      "va": 5311351,
+      "asm": "lea ecx, [esp + 0xa4]"
+    },
+    {
+      "va": 5311358,
+      "asm": "mov edx, esi"
+    },
+    {
+      "va": 5311360,
+      "asm": "mov eax, ebp"
+    },
+    {
+      "va": 5311362,
+      "asm": "call 0x4a9d98"
+    },
+    {
+      "va": 5311367,
+      "asm": "fld dword ptr [esp + 0xa4]"
+    },
+    {
+      "va": 5311374,
+      "asm": "fld xword ptr [esp + 0x98]"
+    },
+    {
+      "va": 5311381,
+      "asm": "faddp st(1)"
+    },
+    {
+      "va": 5311383,
+      "asm": "fcomp dword ptr [esp]"
+    },
+    {
+      "va": 5311386,
+      "asm": "fnstsw ax"
+    },
+    {
+      "va": 5311388,
+      "asm": "sahf "
+    },
+    {
+      "va": 5311389,
+      "asm": "jbe 0x510ba2"
+    },
+    {
+      "va": 5311391,
+      "asm": "xor bl, 1"
+    },
+    {
+      "va": 5311394,
+      "asm": "dec esi"
+    },
+    {
+      "va": 5311395,
+      "asm": "cmp esi, -1"
+    },
+    {
+      "va": 5311398,
+      "asm": "jne 0x510a7b"
+    },
+    {
+      "va": 5311404,
+      "asm": "mov eax, ebx"
+    },
+    {
+      "va": 5311406,
+      "asm": "add esp, 0xb0"
+    },
+    {
+      "va": 5311412,
+      "asm": "pop ebp"
+    },
+    {
+      "va": 5311413,
+      "asm": "pop edi"
+    },
+    {
+      "va": 5311414,
+      "asm": "pop esi"
+    },
+    {
+      "va": 5311415,
+      "asm": "pop ebx"
+    },
+    {
+      "va": 5311416,
+      "asm": "ret "
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "window_key": "rateLimitsByLimitId.codex.primary",
+  "baseline_timestamp_utc": "2026-10-16T01:48:35.140228+00:00",
+  "end_timestamp_utc": "2026-10-16T02:08:34.779Z",
+  "windowDurationMins": 10080,
+  "resetsAt": 1792649594,
+  "baseline_used_percent": 15,
+  "end_used_percent": 15,
+  "displayed_percentage_point_delta": 0,
+  "new_unique_indexed_pascal_bytes": 3868,
+  "new_unique_pascal_bodies": 9,
+  "coverage_percentage": 1.0009148361602505,
+  "limitations": [
+    "Account-wide integer/quantized indicator, not model-isolated tokens or billing.",
+    "Unchanged 15% readings do not establish zero consumption.",
+    "Parent dispatch/review overhead cannot be isolated; no concurrent user account tasks were requested.",
+    "Reporting delay remains possible; no whole-EXE cost forecast."
+  ],
+  "additional_final_settling_wait_seconds": 0
+}

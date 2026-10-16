@@ -1,0 +1,123 @@
+{
+  "va": 4872916,
+  "index": {
+    "chunks": [
+      {
+        "start": 4872916,
+        "end": 4872969
+      }
+    ]
+  },
+  "decompile": {
+    "seconds": 0.19635639999978594,
+    "returncode": 0,
+    "response": {
+      "id": "fb02cf3f-ba73-4ecb-991b-0e8914fae4b7",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a5ad4",
+        "address": "004a5ad4",
+        "signature": "void FUN_004a5ad4(undefined4 param_1,undefined4 param_2,undefined4 param_3);",
+        "c_code": "\r\nvoid FUN_004a5ad4(undefined4 param_1,undefined4 param_2,undefined4 param_3)\r\n\r\n{\r\n  undefined1 local_18 [12];\r\n  \r\n  FUN_004a5a20(param_1,param_2,param_3,local_18);\r\n  FUN_004a3910(param_1,local_18);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "asm": [
+    {
+      "va": 4872916,
+      "asm": "push ebx"
+    },
+    {
+      "va": 4872917,
+      "asm": "push esi"
+    },
+    {
+      "va": 4872918,
+      "asm": "push edi"
+    },
+    {
+      "va": 4872919,
+      "asm": "add esp, -0x10"
+    },
+    {
+      "va": 4872922,
+      "asm": "mov edi, ecx"
+    },
+    {
+      "va": 4872924,
+      "asm": "mov esi, edx"
+    },
+    {
+      "va": 4872926,
+      "asm": "mov ebx, eax"
+    },
+    {
+      "va": 4872928,
+      "asm": "lea eax, [esp + 4]"
+    },
+    {
+      "va": 4872932,
+      "asm": "push eax"
+    },
+    {
+      "va": 4872933,
+      "asm": "mov ecx, edi"
+    },
+    {
+      "va": 4872935,
+      "asm": "mov edx, esi"
+    },
+    {
+      "va": 4872937,
+      "asm": "mov eax, ebx"
+    },
+    {
+      "va": 4872939,
+      "asm": "call 0x4a5a20"
+    },
+    {
+      "va": 4872944,
+      "asm": "lea edx, [esp + 4]"
+    },
+    {
+      "va": 4872948,
+      "asm": "mov eax, ebx"
+    },
+    {
+      "va": 4872950,
+      "asm": "call 0x4a3910"
+    },
+    {
+      "va": 4872955,
+      "asm": "fstp dword ptr [esp]"
+    },
+    {
+      "va": 4872958,
+      "asm": "wait "
+    },
+    {
+      "va": 4872959,
+      "asm": "fld dword ptr [esp]"
+    },
+    {
+      "va": 4872962,
+      "asm": "add esp, 0x10"
+    },
+    {
+      "va": 4872965,
+      "asm": "pop edi"
+    },
+    {
+      "va": 4872966,
+      "asm": "pop esi"
+    },
+    {
+      "va": 4872967,
+      "asm": "pop ebx"
+    },
+    {
+      "va": 4872968,
+      "asm": "ret "
+    }
+  ]
+}
