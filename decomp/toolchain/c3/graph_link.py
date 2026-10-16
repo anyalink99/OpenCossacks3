@@ -2,8 +2,9 @@
 
 Generated root interfaces/exports are pinned. Private helpers, direct calls,
 integer CFGs and ordinary stack frames are supported. Image-address data,
-imports, indirect calls/jumps, x87 and SEH are deliberately rejected. This is
-modification infrastructure, not automatic recovery or original equivalence.
+imports, indirect calls/jumps, x87 and SEH are rejected by the default graph
+profile. The separate recovery profile accepts exact x87/dynamic-call bytes
+and one pinned finally shape; it does not authorize relocating edited bodies.
 """
 import argparse
 from collections import deque
@@ -33,6 +34,19 @@ INTEGER_OPS |= {'j'+suffix for suffix in CONDITIONS} | {'set'+suffix for suffix 
 # Recovery compares original complete bodies; it does not relocate edited code
 # or promise safe execution. Keep the modification profile unchanged.
 RECOVERY_INTEGER_OPS = INTEGER_OPS | {'cdq','cwd','cwde','cbw','idiv','div','mul','adc','sbb','xchg'}
+# Explicit x87 operations used by Delphi, not a permissive mnemonic-prefix test.
+# Identical instruction bytes preserve operand widths and rounding instructions;
+# this does not prove numerical equivalence of rewritten algorithms.
+RECOVERY_X87_OPS = {
+    'fld','fld1','fldz','fldpi','fldl2e','fldl2t','fldlg2','fldln2',
+    'fild','fst','fstp','fist','fistp','fxch','ffree','fchs','fabs','fsqrt',
+    'fadd','faddp','fiadd','fsub','fsubp','fsubr','fsubrp','fisub','fisubr',
+    'fmul','fmulp','fimul','fdiv','fdivp','fdivr','fdivrp','fidiv','fidivr',
+    'fcom','fcomp','fcompp','fucom','fucomp','fucompp','fcomi','fcomip','fucomi','fucomip',
+    'ftst','fxam','frndint','fscale','fprem','fprem1','fsin','fcos','fsincos',
+    'fptan','fpatan','fyl2x','fyl2xp1','f2xm1','fincstp','fdecstp',
+    'fnstsw','fstsw','fnstcw','fstcw','fldcw','wait','sahf','lahf',
+}
 
 
 def code_symbols(text, pe, unit):
@@ -70,17 +84,23 @@ def code_symbols(text, pe, unit):
     return result
 
 
-def bounded_body(pe, address, upper, profile='graph'):
+def bounded_body(pe, address, upper, profile='graph', finally_handlers=()):
     """Walk reachable CFG up to MAP bounds; require contiguous complete bytes."""
     if profile not in ('graph','recovery'):
         raise ValueError('Unknown bounds profile')
-    supported = INTEGER_OPS if profile=='graph' else RECOVERY_INTEGER_OPS
+    supported = INTEGER_OPS if profile=='graph' else RECOVERY_INTEGER_OPS | RECOVERY_X87_OPS
     if not address < upper or upper-address>65536:
         raise LinkFailure('compiled_map_bound_invalid')
     md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
     md.detail=True
     raw=image_bytes(pe,address,upper-address)
+    seh=None
+    if profile=='recovery':
+        from recovery_seh import finally_layout
+        seh=finally_layout(pe,raw,address,upper,finally_handlers)
     pending=deque([address])
+    if seh:
+        pending.extend([seh['handler'],seh['continuation']])
     visited={}
     while pending:
         at=pending.popleft()
@@ -96,7 +116,8 @@ def bounded_body(pe, address, upper, profile='graph'):
         if ins.mnemonic not in supported:
             raise LinkFailure('graph_instruction_not_supported',ins.mnemonic)
         if any(op.type==X86_OP_MEM and op.mem.segment for op in ins.operands):
-            raise LinkFailure('graph_segment_or_seh_reference')
+            if not seh or at not in seh['fs_instructions']:
+                raise LinkFailure('graph_segment_or_seh_reference')
         visited[at]=ins
         if ins.group(capstone.CS_GRP_RET):
             continue
@@ -104,14 +125,23 @@ def bounded_body(pe, address, upper, profile='graph'):
         call=ins.group(capstone.CS_GRP_CALL)
         if jump or call:
             if len(ins.operands)!=1 or ins.operands[0].type!=X86_OP_IMM:
-                raise LinkFailure('graph_indirect_control_flow')
-            target=ins.operands[0].imm & 0xffffffff
-            if address<=target<upper:
-                pending.append(target)
-            elif jump and ins.mnemonic!='jmp':
-                raise LinkFailure('graph_conditional_edge_leaves_function')
-            if ins.mnemonic=='jmp':
-                continue
+                # An indirect CALL returns to fallthrough; an indirect JMP has
+                # unknown intra-body edges and still needs a table proof.
+                op=ins.operands[0] if len(ins.operands)==1 else None
+                dynamic=(op is not None and op.size==4 and (op.type==X86_OP_REG or
+                         (op.type==X86_OP_MEM and (op.mem.base or op.mem.index))))
+                if profile!='recovery' or not call or not dynamic:
+                    raise LinkFailure('graph_indirect_control_flow')
+            else:
+                target=ins.operands[0].imm & 0xffffffff
+                if address<=target<upper:
+                    pending.append(target)
+                elif jump and ins.mnemonic!='jmp':
+                    raise LinkFailure('graph_conditional_edge_leaves_function')
+                if ins.mnemonic=='jmp':
+                    if seh and at==seh['handler'] and target==seh['runtime']:
+                        pending.append(at+ins.size)
+                    continue
         pending.append(at+ins.size)
     end=max(i.address+i.size for i in visited.values())
     cursor=address
@@ -120,16 +150,20 @@ def bounded_body(pe, address, upper, profile='graph'):
             raise LinkFailure('compiled_cfg_gap_or_overlapping_instructions',hex(at))
         cursor+=ins.size
     code=raw[:end-address]
+    if seh and (end!=seh['end'] or not set(seh['fs_instructions']).issubset(visited)):
+        raise LinkFailure('recovery_seh_incomplete_owned_frame')
     instructions=decode(code,address)
     fields=address_fields(instructions,address,pe)
-    if any(not f.relative for f in fields):
+    if profile=='graph' and any(not f.relative for f in fields):
         raise LinkFailure('graph_image_data_requires_relocation_backend')
     # An image-looking immediate without a relocation is not guessed scalar.
     for ins in instructions:
         if not (ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_JUMP)):
-            if any(op.type==X86_OP_IMM and image_contains(pe,op.imm & 0xffffffff) for op in ins.operands):
+            relocated_immediate=any(not f.relative and f.offset==ins.address-address+ins.imm_offset
+                                    and f.kind=='image_immediate' for f in fields)
+            if not relocated_immediate and any(op.type==X86_OP_IMM and image_contains(pe,op.imm & 0xffffffff) for op in ins.operands):
                 raise LinkFailure('graph_unrelocated_image_immediate')
-    closed_cfg(instructions,address,fields)
+    closed_cfg(instructions,address,fields,finally_handlers if seh else ())
     return code,fields
 
 

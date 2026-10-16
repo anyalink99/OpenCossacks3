@@ -30,8 +30,8 @@ class RecoveryGateTests(unittest.TestCase):
         with self.assertRaises(LinkFailure):
             prove_body(bytes.fromhex('99f7fbc3'),0x401000,pe,code,0x401000,pe,{})
 
-    def test_recovery_still_rejects_indirect_seh_fpu_gaps_and_cross_bounds(self):
-        for raw in ('ffd0c3','ffe0','64a100000000c3','d9e8c3','eb029090c3','ebffc3','90'):
+    def test_recovery_still_rejects_unknown_jumps_absolute_calls_seh_gaps_and_cross_bounds(self):
+        for raw in ('ff1500104000c3','ffe0','64a100000000c3','eb029090c3','ebffc3','90'):
             pe,index,_=self.body(raw)
             with self.subTest(raw=raw):
                 self.assertEqual(preflight(pe,index,0x401000)['status'],'blocked')
@@ -107,7 +107,7 @@ class PilotCacheIntegrationTests(unittest.TestCase):
 
     def test_preflight_and_cached_rejections_never_invoke_compiler(self):
         import ghidra_rpc_pilot as pilot
-        pe=load_pe(fixture(bytes.fromhex('ffd0c3')))
+        pe=load_pe(fixture(bytes.fromhex('ffe090')))
         index={'ranges':{'4198400':{'chunks':[{'start':0x401000,'end':0x401003}]}}}
         row={'va':0x401000,'name':'sub_00401000','group':'hard','declared_bytes':3}
         with tempfile.TemporaryDirectory() as temp:

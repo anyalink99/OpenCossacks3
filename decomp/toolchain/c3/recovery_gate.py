@@ -15,9 +15,10 @@ from address_link import LinkFailure, decode, image_bytes, sha
 def implementation_fingerprint():
     root = Path(__file__).parent
     return {**{name: sha((root/name).read_bytes()) for name in (
-        'recovery_gate.py', 'delphi_abi.py', 'graph_link.py', 'address_link.py',
+        'recovery_gate.py', 'recovery_seh.py', 'seh_supplement.py', 'delphi_abi.py', 'graph_link.py', 'address_link.py',
         'fixed_image.py', 'library_batch.py', 'primitive_recovery.py')},
-        'capstone': capstone.__version__}
+        'capstone': capstone.__version__,
+        'runtime_catalog':sha((root.parents[1]/'reference/library_matches.json').read_bytes())}
 
 
 def compiler_context(project, settings):
@@ -76,11 +77,13 @@ def preflight(pe, index, va):
     try:
         if len(chunks)!=1 or chunks[0]['start']!=va or chunks[0]['end']<=va:
             raise LinkFailure('not_one_contiguous_entry_span')
-        code, _ = bounded_body(pe,va,chunks[0]['end'],profile='recovery')
+        from recovery_seh import native_finally_handlers
+        code, fields = bounded_body(pe,va,chunks[0]['end'],profile='recovery',finally_handlers=native_finally_handlers(pe))
         if len(code)!=chunks[0]['end']-va:
             raise LinkFailure('native_owned_span_has_unreachable_suffix')
         from delphi_abi import observations
-        result.update(status='supported', native_sha256=sha(code), abi=observations(decode(code,va)))
+        result.update(status='supported', native_sha256=sha(code), abi=observations(decode(code,va)),
+                      address_fields_requiring_proof=[{'offset':f.offset,'target':f.target,'kind':f.kind} for f in fields if not f.relative])
     except LinkFailure as error:
         result.update(status='blocked',reason=error.reason,detail=str(error))
     return result

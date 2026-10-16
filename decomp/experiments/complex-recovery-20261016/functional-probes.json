@@ -1,0 +1,246 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "2b2482d68c5e46ef2a5fe8a7f6a6606953497a5a551c23463f99910b59bb63ce",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "94eaa7f75656b25a28f94d8e095d9484cb8d0b7a305e93c4b68df4abf845689b",
+    "seh_shape_sha256": "b3b42ee65dd67ed9312cea3f1297088e2fd7dd225888244a77b6b80e807d0f1d",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "rows": [
+    {
+      "label": "weighted-vector",
+      "scratch": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\complex-recovery-20261016\\weighted-vector-1792108885204581500",
+      "source": "unit PilotUnit;interface\ntype PV=^TV;TV=packed record X,Y,Z,W:Single;end;\n\nprocedure sub_004A2888(A,B,Dest:PV;S,T:Single);\nimplementation\n\nprocedure sub_004A2888(A,B,Dest:PV;S,T:Single);\nbegin Dest^.X:=S*A^.X+T*B^.X;Dest^.Y:=S*A^.Y+T*B^.Y;Dest^.Z:=S*A^.Z+T*B^.Z;Dest^.W:=S*A^.W+T*B^.W; end;\nend.",
+      "row": {
+        "name": "sub_004A2888",
+        "va": 4860040,
+        "declared_bytes": 76,
+        "direct_dependencies": []
+      },
+      "dependencies": [],
+      "proof": {
+        "compiled_va": 4207704,
+        "compiled_size": 76,
+        "compiled_sha256": "097b1dffb2fac07fde418f6c72989652f700952a8f6dd31c1c224fcd60155da2",
+        "native_sha256": "097b1dffb2fac07fde418f6c72989652f700952a8f6dd31c1c224fcd60155da2",
+        "status": "literal_exact",
+        "patches": [],
+        "dependency_bindings": {
+          "4204936": 4214044
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            8
+          ],
+          "frame_stack_offsets": [
+            8,
+            12
+          ],
+          "signed_division": false,
+          "x87_instructions": [
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait",
+            "fld",
+            "fmul",
+            "fld",
+            "fmul",
+            "faddp",
+            "fstp",
+            "wait"
+          ],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    },
+    {
+      "label": "seh-calls",
+      "scratch": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\complex-recovery-20261016\\seh-calls-1792108885434137400",
+      "source": "unit PilotUnit;interface\ntype PObj=^TObj;TObj=packed record Pad:array[0..75]of Byte; Manager:Pointer;end;\nfunction dep_00705944:PObj;function dep_00710270(A:Pointer):Pointer;procedure dep_007AA988(A,B:Pointer);\nprocedure sub_006AFABC(A:Pointer);stdcall;\nimplementation\nfunction dep_00705944:PObj;begin Result:=nil;end; function dep_00710270(A:Pointer):Pointer;begin Result:=nil;end; procedure dep_007AA988(A,B:Pointer);begin end;\nprocedure sub_006AFABC(A:Pointer);stdcall;\nbegin try dep_007AA988(dep_00710270(dep_00705944^.Manager),A);finally end;end;\nend.",
+      "row": {
+        "name": "sub_006AFABC",
+        "va": 7011004,
+        "declared_bytes": 63,
+        "direct_dependencies": [
+          7362884,
+          7406192,
+          8038792
+        ]
+      },
+      "dependencies": [
+        {
+          "name": "dep_00705944",
+          "va": 7362884
+        },
+        {
+          "name": "dep_00710270",
+          "va": 7406192
+        },
+        {
+          "name": "dep_007AA988",
+          "va": 8038792
+        }
+      ],
+      "proof": {
+        "compiled_va": 4207716,
+        "compiled_size": 63,
+        "compiled_sha256": "3733190db58361761d4e00c9c9e19954bcdfd7fe4787317519f2c4725df8ca10",
+        "native_sha256": "203f6ab1cca37c0423c938b59e10b0a1d202d138c5b4885d2a840472b643d033",
+        "status": "address_resolved_exact",
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207768,
+            "native_target": 7011056,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f0fa6a00",
+            "dependency": null
+          },
+          {
+            "offset": 18,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 7362884,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "725e0500",
+            "dependency": null
+          },
+          {
+            "offset": 26,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207708,
+            "native_target": 7406192,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "96070600",
+            "dependency": null
+          },
+          {
+            "offset": 34,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207712,
+            "native_target": 8038792,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "a6ae0f00",
+            "dependency": null
+          },
+          {
+            "offset": 47,
+            "width": 4,
+            "kind": "image_immediate",
+            "compiled_target": 4207775,
+            "native_target": 7011063,
+            "relative": false,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f7fa6a00",
+            "dependency": null
+          },
+          {
+            "offset": 53,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4204936,
+            "native_target": 4214044,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "2752d5ff",
+            "dependency": null
+          },
+          {
+            "offset": 58,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4207767,
+            "native_target": 7011055,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f8",
+            "dependency": null
+          }
+        ],
+        "dependency_bindings": {
+          "4204936": 4214044,
+          "4207704": 7362884,
+          "4207708": 7406192,
+          "4207712": 8038792
+        },
+        "compiled_finally_handlers": [
+          4204936
+        ],
+        "native_finally_handlers": [
+          4214044
+        ],
+        "runtime_identity_claim": "Pinned catalog/MAP symbol binding only; runtime source not recovered",
+        "native_abi_observations": {
+          "ret_stack_bytes": [
+            0,
+            4
+          ],
+          "frame_stack_offsets": [
+            8
+          ],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "claim": "Exact complete body; called dependencies are not recovered by this proof"
+      }
+    }
+  ]
+}

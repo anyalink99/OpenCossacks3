@@ -8,6 +8,9 @@ def observations(instructions):
             'frame_stack_offsets':sorted({op.mem.disp for i in instructions for op in i.operands
                                          if op.type==X86_OP_MEM and i.reg_name(op.mem.base)=='ebp'}),
             'signed_division':any(i.mnemonic=='idiv' for i in instructions),
+            'x87_instructions':[i.mnemonic for i in instructions if i.mnemonic.startswith('f') or i.mnemonic=='wait'],
+            'indirect_calls':[{'address':i.address,'operand':i.op_str,'target_set':'unresolved'}
+                              for i in instructions if i.mnemonic=='call' and i.operands and i.operands[0].type!=X86_OP_IMM],
             'claim':'Observed instructions only; original prototype and parent-frame identity unproved'}
 
 

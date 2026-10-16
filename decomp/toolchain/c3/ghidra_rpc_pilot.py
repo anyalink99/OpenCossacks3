@@ -45,6 +45,9 @@ def inputs():
         'bounds_checker_sha256': sha((ROOT / 'toolchain/c3/graph_link.py').read_bytes()),
         'recovery_gate_sha256': sha((ROOT / 'toolchain/c3/recovery_gate.py').read_bytes()),
         'abi_helper_sha256': sha((ROOT / 'toolchain/c3/delphi_abi.py').read_bytes()),
+        'seh_checker_sha256': sha((ROOT / 'toolchain/c3/recovery_seh.py').read_bytes()),
+        'seh_shape_sha256': sha((ROOT / 'toolchain/c3/seh_supplement.py').read_bytes()),
+        'runtime_catalog_sha256': sha((ROOT / 'reference/library_matches.json').read_bytes()),
         'ghidra_rpc_revision': UPSTREAM,
     }
 
@@ -204,19 +207,25 @@ def check_compiled(pe, source_dir, row, native, dependencies, unit='PilotUnit'):
     if len(roots) != 1:
         raise LinkFailure('compiled_root_identity_ambiguous')
     root = roots[0]
-    code, _ = bounded_body(pe, root['va'], root['upper_bound'], profile='recovery')
-    bindings = {}
+    from recovery_seh import runtime_bindings
+    runtime=runtime_bindings(map_text,pe,native)
+    code, _ = bounded_body(pe, root['va'], root['upper_bound'], profile='recovery',finally_handlers=tuple(runtime))
+    bindings = dict(runtime)
     for dep in dependencies:
         hits = [s for s in symbols.values() if s['name'].lower() == dep['name'].lower()]
         if len(hits) != 1 or dep['va'] not in row['direct_dependencies']:
             raise LinkFailure('dependency_identity_not_declared_by_native_calls')
         bindings[hits[0]['va']] = dep['va']
     original = image_bytes(native, row['va'], row['declared_bytes'])
-    patches = prove_body(code, root['va'], pe, original, row['va'], native, bindings)
+    patches = prove_body(code, root['va'], pe, original, row['va'], native, bindings,finally_handlers=tuple(runtime.values()))
+    from delphi_abi import observations
     return {'compiled_va': root['va'], 'compiled_size': len(code),
             'compiled_sha256': sha(code), 'native_sha256': sha(original),
             'status': 'address_resolved_exact' if patches else 'literal_exact',
             'patches': patches, 'dependency_bindings': bindings,
+            'compiled_finally_handlers':list(runtime), 'native_finally_handlers':list(runtime.values()),
+            'runtime_identity_claim':'Pinned catalog/MAP symbol binding only; runtime source not recovered',
+            'native_abi_observations': observations(decode(original,row['va'])),
             'claim': 'Exact complete body; called dependencies are not recovered by this proof'}
 
 
@@ -298,9 +307,12 @@ def evaluate(submissions, round_name):
             if (out / 'build/Pilot.dll').exists():
                 try:
                     pe = load_pe((out / 'build/Pilot.dll').read_bytes())
-                    symbols = code_symbols((out / 'build/Pilot.map').read_text(errors='replace'), pe, 'PilotUnit')
+                    map_text = (out / 'build/Pilot.map').read_text(errors='replace')
+                    symbols = code_symbols(map_text, pe, 'PilotUnit')
                     symbol = next(s for s in symbols.values() if s['name'].lower() == row['name'].lower())
-                    code, _ = bounded_body(pe, symbol['va'], symbol['upper_bound'],profile='recovery')
+                    from recovery_seh import runtime_bindings
+                    code, _ = bounded_body(pe, symbol['va'], symbol['upper_bound'],profile='recovery',
+                                           finally_handlers=tuple(runtime_bindings(map_text,pe,native)))
                     result['compiled_diagnostic'] = {
                         'size': len(code), 'hex': code.hex(),
                         'asm': [{'address': i.address, 'bytes': i.bytes.hex(),
@@ -389,9 +401,12 @@ def _evaluate_batch(submissions, round_name, retry_failures=False):
             if isinstance(error,LinkFailure):
                 cache.put(keys[row['name']],{**result,'stage':'compiled_body_proof'})
             try:
-                symbols = code_symbols((directory / 'build/Pilot.map').read_text(errors='replace'), pe, unit)
+                map_text = (directory / 'build/Pilot.map').read_text(errors='replace')
+                symbols = code_symbols(map_text, pe, unit)
                 symbol = next(s for s in symbols.values() if s['name'].lower() == row['name'].lower())
-                code, _ = bounded_body(pe, symbol['va'], symbol['upper_bound'],profile='recovery')
+                from recovery_seh import runtime_bindings
+                code, _ = bounded_body(pe, symbol['va'], symbol['upper_bound'],profile='recovery',
+                                       finally_handlers=tuple(runtime_bindings(map_text,pe,native)))
                 result['compiled_diagnostic'] = {'size': len(code), 'hex': code.hex(),
                     'asm': [i.mnemonic + ' ' + i.op_str for i in decode(code, symbol['va'])]}
             except (ValueError, StopIteration, KeyError):
