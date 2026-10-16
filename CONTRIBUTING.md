@@ -78,8 +78,9 @@ git worktree add -b work/my-camera ../cossacks-my-camera origin/main
 `recovery-coordination`, читает **remote** accepted ledger и сохраняет все
 незакоммиченные файлы. Он не делает pull, stash, reset, merge или rebase.
 Рабочий путь и branch можно выбрать иначе; не работайте вдвоём в одном checkout.
-Локальная конфигурация не копируется в worktree: выполните setup там либо
-задайте `C3_RECOVERY_CONFIG` на свою уже настроенную конфигурацию.
+Локальная конфигурация не копируется в worktree: выполните setup там.
+Для исторических RPC evidence-скриптов `C3_RECOVERY_CONFIG` может явно указать
+другую собственную конфигурацию; bootstrap CLI настраивается отдельно в checkout.
 
 ```powershell
 python tools/recovery.py claim --actor YOUR_NAME --task "camera task" --va NATIVE_HEX_VA
@@ -96,7 +97,9 @@ python tools/recovery.py renew --claim CLAIM_UUID
 Ledger `recovery/accepted.json` содержит binary hash, версию index и уникальные
 VA/интервалы полных Pascal-доказательств. Имена/алиасы не дают второй зачёт.
 Если upstream уже принял тело или пересекающийся диапазон, `claim` и `run`
-возвращают `accepted_skip`. Повторный анализ не запускается. Интеграция старого
+возвращают `accepted_skip`. `run` также отказывает с `stale_base`, если remote main
+не является предком текущего HEAD: сначала интегрируйте свежие tools/source.
+Повторный анализ не запускается. Интеграция старого
 доказательства меняет production-показатель, но не общий числитель.
 Отказы повторно проверяются только при изменении ключей входов, исходника,
 компилятора или checker; существующий `recovery_gate` хранит такие ключи.
@@ -132,7 +135,11 @@ force-push и молчаливый takeover не являются штатным
 полные proofs и необходимые отрицательные/поведенческие проверки. Затем
 интегрируйте полезный исходник в `recovered/project.json` и руководство модуля.
 Обновите обе оси README и ledger. Для принятого отдельного эксперимента можно
-передать `ledger --experiment RELATIVE_REPORT_JSON`; приложите его fresh verifier.
+передать `ledger --experiment RELATIVE_REPORT_JSON
+--experiment-verifier RELATIVE_REPORT_JSON=RELATIVE_VERIFY_PY`.
+Каждый такой эксперимент обязан объявить собственный fresh verifier в ledger;
+`validate` автоматически запускает все объявленные scripts. Без привязки отказ.
+Это проверка полноты workflow, а не защита от намеренно ложного verifier.
 
 ```powershell
 python tools/recovery.py ledger

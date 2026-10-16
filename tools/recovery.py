@@ -4,12 +4,16 @@ import argparse,json,os,subprocess,sys
 from pathlib import Path
 from recovery_coordination import Repository,Refusal,encoded,digest
 
-def ledger(root,experiments=(),check=False):
+def ledger(root,experiments=(),check=False,verifiers=()):
     root=Path(root).resolve();sys.path.insert(0,str(root/'decomp/toolchain/c3'))
     from source_coverage import measure,union
     path=root/'recovery/accepted.json'
     old=json.loads(path.read_bytes())if path.exists()else{}
     experiments=sorted(set(old.get('experiments',[]))|set(experiments))
+    scripts=dict(old.get('experiment_verifiers',{}))
+    for value in verifiers:
+        report,script=value.split('=',1);scripts[report]=script
+    experiment_scripts(root,{'experiments':experiments,'experiment_verifiers':scripts})
     result=measure([root/p for p in experiments]);functions={}
     for row in result['ledger']:
         item=functions.setdefault(row['va'],{'va':row['va'],'ranges':[],'indexed_ranges':[],'proof_sources':[]})
@@ -24,10 +28,29 @@ def ledger(root,experiments=(),check=False):
            'index_sha256':result['index_sha256'],'denominator':result['denominator'],'source':result['source'],
            'experiments':experiments,'functions':[functions[k]for k in sorted(functions)],
            'claim':'Source-only complete proofs; native VA/owned intervals deduplicated. Frozen index remains incomplete/versioned. DCU, ASM, identities and placeholders excluded.'}
+    if scripts:value['experiment_verifiers']=scripts
     if check:
         if value!=old:raise Refusal('ledger_stale','Run ledger, review its source-only union, and commit it before validation')
     else:path.parent.mkdir(exist_ok=True);path.write_bytes(encoded(value))
     return {'status':'current'if check else'written','source':value['source'],'path':str(path)}
+
+def experiment_scripts(root,ledger):
+    """Each separately accepted experiment declares a committed fresh verifier."""
+    scripts=ledger.get('experiment_verifiers',{});result=[]
+    for report in ledger.get('experiments',[]):
+        report_path=(Path(root)/report).resolve()
+        try:report_path.relative_to(Path(root).resolve())
+        except ValueError:raise Refusal('experiment_report_outside','Report must be committed inside this repository')
+        if Path(report).is_absolute()or not report_path.is_file():raise Refusal('experiment_report_missing',report)
+        name=scripts.get(report)
+        if not name:raise Refusal('experiment_verifier_missing','Declare a fresh verifier for '+report+' with ledger --experiment-verifier REPORT=SCRIPT')
+        if Path(name).is_absolute():raise Refusal('experiment_verifier_outside','Use a portable repository-relative verifier path')
+        path=(Path(root)/name).resolve()
+        try:relative=path.relative_to(Path(root).resolve())
+        except ValueError:raise Refusal('experiment_verifier_outside','Verifier must be committed inside this repository')
+        if not path.is_file()or path.suffix!='.py':raise Refusal('experiment_verifier_missing',str(relative))
+        result.append(str(relative))
+    return sorted(set(result))
 
 def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default='origin');ap.add_argument('--main',default='main')
@@ -41,7 +64,7 @@ def main(argv=None):
         if action in ['finish','release']:parser.add_argument('--reason',required=True)
     run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('command',nargs=argparse.REMAINDER)
     validate=commands.add_parser('validate');validate.add_argument('--claim',required=True);validate.add_argument('--proof-script',action='append',default=[])
-    reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--check',action='store_true')
+    reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--experiment-verifier',action='append',default=[],metavar='REPORT=SCRIPT');reg.add_argument('--check',action='store_true')
     assets=commands.add_parser('runtime-assets');assets.add_argument('--installed',type=Path,required=True);assets.add_argument('--destination',type=Path,required=True)
     args=ap.parse_args(argv);root=args.repo.resolve()
     from recovery_setup import load_config
@@ -54,7 +77,7 @@ def main(argv=None):
         if args.action=='doctor':result=doctor(root)
         elif args.action=='ghidra-init':result=initialize_ghidra(root)
         else:result=install(root,args.ghidra_install,args.uv,args.reference_exe,args.install_rpc,args.skip_venv,args.ghidra_project)
-    elif args.action=='ledger':result=ledger(root,args.experiment,args.check)
+    elif args.action=='ledger':result=ledger(root,args.experiment,args.check,args.experiment_verifier)
     elif args.action=='runtime-assets':
         sys.path.insert(0,str(root/'decomp/toolchain/c3'));from runtime_environment import snapshot
         args.destination.resolve().relative_to(root)
@@ -79,7 +102,8 @@ def main(argv=None):
         elif args.action=='validate':
             # Exact build/ledger are mandatory; optional task scripts supplement them.
             validation=[[sys.executable,'tools/recovery.py','setup','--skip-venv'],[sys.executable,'decomp/decomp.py','mixed','build','--project','recovered'],[sys.executable,'tools/recovery.py','ledger','--check']]
-            for name in args.proof_script:
+            required=experiment_scripts(root,json.loads((root/'recovery/accepted.json').read_bytes()))
+            for name in sorted(set(args.proof_script+required)):
                 path=(root/name).resolve();path.relative_to(root)
                 if not path.is_file():raise Refusal('proof_script_missing',name)
                 validation.append([sys.executable,str(path.relative_to(root))])

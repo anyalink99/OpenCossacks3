@@ -67,6 +67,13 @@ class Coordination(unittest.TestCase):
         (self.a/'user-work.txt').write_text('uncommitted user data');head=self.ra.rev()
         self.assertTrue(self.ra.sync()['dirty_worktree_preserved']);self.assertEqual(self.ra.rev(),head)
         self.assertEqual((self.a/'user-work.txt').read_text(),'uncommitted user data')
+    def test_stale_run_refuses_unrelated_upstream_change_preserves_dirty_work(self):
+        row=self.claim(self.ra,resource='maintenance-a')
+        (self.seed/'checker.txt').write_text('new checker');git(self.seed,'add','.');git(self.seed,'commit','-m','update checker');git(self.seed,'push','origin','main')
+        (self.a/'user-work.txt').write_text('keep me');head=self.ra.rev()
+        with self.assertRaises(Refusal)as failure:self.ra.run(row['id'],[sys.executable,'-c',"open('should-not-run','w').write('bad')"])
+        self.assertEqual(failure.exception.code,'stale_base');self.assertEqual(self.ra.rev(),head)
+        self.assertFalse((self.a/'should-not-run').exists());self.assertEqual((self.a/'user-work.txt').read_text(),'keep me')
     def test_old_claim_does_not_expire_and_pushes_never_force(self):
         pushes=[];original=self.ra.git
         def record(*args,**kwargs):

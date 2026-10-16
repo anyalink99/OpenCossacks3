@@ -35,5 +35,18 @@ class SetupControls(unittest.TestCase):
     def test_repo_dependency_freeze_is_content_pinned(self):
         root=Path(__file__).resolve().parents[1];lock=json.loads((root/'recovery/toolchain-lock.json').read_bytes())
         self.assertEqual(setup.sha(root/'tools/ghidra-rpc.uv.lock'),lock['rpc_files']['uv.lock'])
+    def test_separate_experiment_requires_its_declared_in_repo_verifier(self):
+        from recovery import experiment_scripts
+        from recovery_coordination import Refusal
+        with tempfile.TemporaryDirectory()as name:
+            root=Path(name);ledger={'experiments':['proof.json']};(root/'proof.json').write_text('{}')
+            with self.assertRaises(Refusal)as failure:experiment_scripts(root,ledger)
+            self.assertEqual(failure.exception.code,'experiment_verifier_missing')
+            ledger['experiment_verifiers']={'proof.json':'../outside.py'}
+            with self.assertRaises(Refusal)as failure:experiment_scripts(root,ledger)
+            self.assertEqual(failure.exception.code,'experiment_verifier_outside')
+            (root/'verify.py').write_text('print("fresh proof")')
+            ledger['experiment_verifiers']['proof.json']='verify.py'
+            self.assertEqual(experiment_scripts(root,ledger),['verify.py'])
 
 if __name__=='__main__':unittest.main()

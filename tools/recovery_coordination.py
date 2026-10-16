@@ -143,7 +143,8 @@ class Repository:
             return row
         return self.mutate(apply,'Update claim '+identity)
     def run(self,identity,command):
-        self.current(identity)
+        _,base,_=self.current(identity)
+        if self.git('merge-base','--is-ancestor',base,'HEAD',check=False).returncode:raise Refusal('stale_base','Integrate latest remote main before expensive work; local changes remain intact')
         if not command:raise Refusal('command_missing','Supply a command after --')
         result=subprocess.run(command,cwd=self.root)
         return {'claim':identity,'exit_code':result.returncode}

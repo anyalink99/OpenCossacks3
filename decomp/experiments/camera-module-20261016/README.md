@@ -44,7 +44,8 @@ transform follows the source edit:
 
 Both stop and keep the endpoint. The test also checks the interpolation
 component separately. Preset counts and settings are restored; both owned
-processes stop. Installed game files are untouched. Boundary checks and the
+processes stop. Later audit found that the game rewrote shared mod configuration;
+see the runtime follow-up below. Boundary checks and the
 height restriction are temporarily disabled for the deterministic full callback
 test, then restored. This confirms **explicit full callback/state progression**;
 it does not prove spontaneous game-timer updates, a loaded map or rendered pixels.
