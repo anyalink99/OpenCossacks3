@@ -1,0 +1,44 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8044f87b32cf13fb1fcc326fd6cf0fe13104ad17f0257329fd9f2f7cb92c5dac",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "source_sha256": "1fbc66d44e92acf05c87ec3a59f7bf8d87cb97e46b61e60feaf092a4675a9a6e",
+  "fixture_source_sha256": "20d4bab4201c8af81043a27d8d895ab75acca6b551456ee44f8c74b3d2f7cc71",
+  "driver_sha256": "4b662cc7b2c1fa9ee4da71017adfe3f90d5b950d4d192e5ded32dfdc19ec2a1e",
+  "executable_sha256": "0c101c0fd9a3dc00116cd3cce49d1fb914c73bcc8c9980828d67b34158defee5",
+  "scratch": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\camera-behavior-1792110971901746100\\fixture",
+  "mocked_boundaries": {
+    "GetDMScriptRoot": "Result:=TestRoot;",
+    "NamesEqual": "Result:=SameText(A,B);",
+    "ListGetItem": "if (Index<0) or (Index>=A^.Count) then raise Exception.Create('fixture list bounds');Result:=PPresetStorage(A^.Items)^[Index];",
+    "ListAdd": "if A^.Count>=A^.Capacity then raise Exception.Create('fixture capacity');Result:=A^.Count;PPresetStorage(A^.Items)^[Result]:=Value;Inc(A^.Count);",
+    "ListDelete": "if (Index<0) or (Index>=A^.Count) then raise Exception.Create('fixture delete bounds');Dec(A^.Count);Move(PPresetStorage(A^.Items)^[Index+1],PPresetStorage(A^.Items)^[Index],(A^.Count-Index)*4);",
+    "TNativePresetManager.GetItem": "Result:=ListGetItem(PPresetManager(Self),Index);",
+    "TNativePresetManager.DeleteItem": "ListDelete(PPresetManager(Self),Index);",
+    "GetAbsolutePosition": "Result:=A^.Transform^.Vector;",
+    "SetAbsolutePosition": "A^.Transform^.Vector:=Value;",
+    "SetTransformVector": "A^.Vector:=Value;",
+    "SetTransformPosition": "PTransform(A)^.Vector.X:=Value.X;PTransform(A)^.Vector.Y:=Value.Y;PTransform(A)^.Vector.Z:=Value.Z;",
+    "SetFocalLength": "A^.FocalLength:=Value;",
+    "StartCameraMovement": "A^.Moving:=Value;Inc(TestMovementCount);",
+    "NormalizeElastic": "Inc(TestNormalizeCount);",
+    "NormalizeFreeRotation": "Inc(TestNormalizeCount);",
+    "ApplyCameraView": "A^.TargetObject^.Transform^.Vector.X:=Value^.Target.X;\nA^.TargetObject^.Transform^.Vector.Y:=Value^.Target.Y;A^.TargetObject^.Transform^.Vector.Z:=Value^.Target.Z;\nA^.Transform^.Vector.X:=Value^.RelativePosition.X;A^.Transform^.Vector.Y:=Value^.RelativePosition.Y;\nA^.Transform^.Vector.Z:=Value^.RelativePosition.Z;A^.FocalLength:=Value^.FocalLength;\nA^.DepthOfView:=Value^.DepthOfView;Result:=True;"
+  },
+  "result": {
+    "status": "passed",
+    "checks": 309,
+    "movement_boundary_calls": 3
+  },
+  "scope": "Owned object fixtures, real compiled Pascal and managed strings; no game startup, scene-graph transforms or real animation tested"
+}

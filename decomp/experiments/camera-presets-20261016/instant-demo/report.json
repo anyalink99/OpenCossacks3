@@ -1,0 +1,63 @@
+{
+  "status": "experimental_edited_image_built",
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "sha256": "cab971d3e5f9d9e96e0360307038dd4bffd16e4fae1e3ce1645978e9774fb892",
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8044f87b32cf13fb1fcc326fd6cf0fe13104ad17f0257329fd9f2f7cb92c5dac",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "source_sha256": "63c1692e3ed0a0c9b5d6fa2efd7af294109679eeadc41bd44dbb878aa12162c9",
+  "compiler_image_sha256": "b173a4bea0f25c548dc6ec8a1ebf6150a5b9f1267d0e7a451b3cca6591340c3d",
+  "change": {
+    "before": "begin GetCameraInfoManager(GetDMScriptRoot^.SubManager)^.Smoothing := Value; end;",
+    "after": "begin GetCameraInfoManager(GetDMScriptRoot^.SubManager)^.Smoothing := False; end;"
+  },
+  "bindings": {
+    "4207704": 7362884,
+    "4207708": 7406192
+  },
+  "patches": [
+    {
+      "offset": 4,
+      "width": 4,
+      "compiled_target": 4207704,
+      "placed_target": 7362884
+    },
+    {
+      "offset": 12,
+      "width": 4,
+      "compiled_target": 4207708,
+      "placed_target": 7406192
+    }
+  ],
+  "section": {
+    "va": 10027008,
+    "rva": 5832704,
+    "raw_offset": 5768192,
+    "raw_size": 512,
+    "code_size": 27,
+    "size_of_image": 5836800
+  },
+  "placement": {
+    "entry_va": 6292920,
+    "old_size": 29,
+    "placed_va": 10027008,
+    "new_size": 27,
+    "entry_thunk_hex": "e943fa3800909090909090909090909090909090909090909090909090",
+    "entry_checks": {
+      "indexed_spans_checked": 23290,
+      "relocated_pointers_checked": 118840,
+      "unknown_indirect_entries_proven_absent": false
+    }
+  },
+  "claim": "Intentional force-instant setter edit, not original equivalence; only this compiled body is installed"
+}

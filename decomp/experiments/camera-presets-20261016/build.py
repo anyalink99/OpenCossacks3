@@ -66,10 +66,12 @@ def managed_record_layout(pe,slot):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--round',required=True)
+    parser.add_argument('--workspace',type=Path,default=OUT)
     args=parser.parse_args()
-    directory=OUT/args.round
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',args.round):raise ValueError('Round must be a plain directory name')
+    directory=args.workspace/args.round
     if directory.exists():raise ValueError('Round already exists')
-    directory.mkdir()
+    directory.mkdir(parents=True)
     native,index,manifest,pins=p.inputs()
     inventory=p.read(OUT/'inventory.json')
     assert inventory['pins']==pins
@@ -80,7 +82,7 @@ def main():
     shutil.copyfile(OUT/'CameraPresets.pas',directory/'CameraPresets.pas')
     shutil.copyfile(OUT/'inventory.json',directory/'inventory.json')
     (directory/'Pilot.dpr').write_text('library Pilot; uses CameraPresets; exports\n'+',\n'.join(n for n in available if '.' not in n)+'; begin end.\n')
-    pe=compile_pascal(OUT,p.settings_for(manifest,args.round))
+    pe=compile_pascal(args.workspace,p.settings_for(manifest,args.round))
     map_text=(directory/'build/Pilot.map').read_text()
     symbols=code_symbols(map_text,pe,'CameraPresets',allow_methods=True)
     by_name={r['name']:r for r in symbols.values()}

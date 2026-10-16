@@ -1,0 +1,131 @@
+program Pilot;
+{$APPTYPE CONSOLE}
+uses SysUtils, CameraPresets;
+var
+  Manager:PPresetManager;
+  Root:PScriptRoot;
+  Camera:PLiveCamera;
+  Checks,I:Integer;
+  TX,TY,TZ,CX,CY,CZ:Single;
+  Value,CopyValue:PCameraPreset;
+
+procedure Check(Value:Boolean;const MessageText:AnsiString);
+begin
+ Inc(Checks);
+ if not Value then raise Exception.Create(MessageText);
+end;
+
+procedure MakeTransform(var Value:PTransform;X,Y,Z:Single);
+begin
+ New(Value);FillChar(Value^,SizeOf(Value^),0);
+ Value^.Vector.X:=X;Value^.Vector.Y:=Y;Value^.Vector.Z:=Z;Value^.Vector.W:=1;
+end;
+
+begin
+ try
+  New(Manager);FillChar(Manager^,SizeOf(Manager^),0);
+  GetMem(Manager^.Items,256*SizeOf(Pointer));FillChar(Manager^.Items^,256*SizeOf(Pointer),0);
+  Manager^.Capacity:=256;
+  Check(InitPreset(Manager,@Manager^.Fallback),'fallback init');
+  Check(InitPreset(Manager,@Manager^.Previous),'previous init');
+  New(Camera);FillChar(Camera^,SizeOf(Camera^),0);Manager^.Camera:=Camera;
+  New(Camera^.TargetObject);FillChar(Camera^.TargetObject^,SizeOf(Camera^.TargetObject^),0);
+  MakeTransform(Camera^.Transform,4,5,6);
+  MakeTransform(Camera^.Direction,0,0,-1);
+  MakeTransform(Camera^.Up,0,1,0);
+  MakeTransform(Camera^.TargetObject^.Transform,10,20,30);
+  Camera^.FocalLength:=55;Camera^.DepthOfView:=75;
+  Camera^.PropertyA:='property-a';Camera^.PropertyB:='property-b';
+  New(Root);New(Root^.SubManager);New(Root^.SubManager^.Bridge);
+  New(Root^.SubManager^.Bridge^.Owner);Root^.SubManager^.Bridge^.Owner^.Presets:=Manager;
+  TestRoot:=Root;
+  Check(GetCameraInfoManager(Root^.SubManager)=Manager,'manager chain');
+  Check(GetCameraManager(Root^.SubManager)=Camera,'camera chain');
+  Check(GetCameraInfoCount=0,'empty collection');
+  Check(GetCameraInfoNameByIndex(-1)='','invalid name index');
+  Check(PresetByIndex(Manager,-1)=@Manager^.Fallback,'fallback by index');
+  Check(PresetByName(Manager,'missing')=@Manager^.Fallback,'fallback by name');
+  Check(not PresetDeleteName(Manager,'missing'),'missing deletion');
+  Check(not PresetAssign(Manager,nil,@Manager^.Fallback),'nil copy');
+  Check(not PresetApply(Manager,nil),'nil apply');
+  Check(not InitPreset(Manager,nil),'nil init');
+  Check(not CaptureCameraView(Camera,nil),'nil capture');
+  SetCameraInfoSmoothingTime(1000);
+  Check(GetCameraInfoSmoothingTime=1000,'positive smoothing time');
+  SetCameraInfoSmoothingTime(0);SetCameraInfoSmoothingTime(-12);
+  Check(GetCameraInfoSmoothingTime=1000,'non-positive time ignored');
+  AddCameraInfo('Alpha');AddCameraInfo('alpha');AddCameraInfo('Beta');
+  Check(GetCameraInfoCount=2,'case-insensitive duplicate ignored');
+  Check(GetCameraInfoNameByIndex(0)='Alpha','stored name');
+  Check(PresetByName(Manager,'ALPHA')=PresetByIndex(Manager,0),'name lookup');
+  Value:=PresetByIndex(Manager,0);CopyValue:=PresetByIndex(Manager,1);
+  Check((Value^.RelativePosition.Y=12) and (Value^.RelativePosition.Z=6),'default relative view');
+  CameraInfoSaveFromCurrentView('Alpha');
+  Check((Value^.Target.X=10) and (Value^.RelativePosition.Z=6),'capture vectors');
+  Check((Value^.FocalLength=55) and (Value^.DepthOfView=75),'capture optics');
+  Check((Value^.PropertyA='property-a') and (Value^.PropertyB='property-b'),'capture managed strings');
+  CameraInfoAssignFromCamera('Beta','Alpha');
+  Check(CopyValue^.Name='Beta','copy preserves destination name');
+  Check(CopyValue^.PropertyA='property-a','copy string value');
+  Value^.PropertyA:='changed';
+  Check(CopyValue^.PropertyA='property-a','managed copy remains independent');
+  CameraInfoWriteDepthOfView('ALPHA',91);
+  Check(CameraInfoReadDepthOfView('alpha')=91,'depth roundtrip');
+  Check(CameraInfoReadDepthOfView('absent')=0,'missing depth default');
+  Check(CameraInfoSaveWithProperties('Alpha',1,2,3,11,22,33),'save explicit properties');
+  Check(CameraInfoReadProperties('Alpha',TX,TY,TZ,CX,CY,CZ),'read explicit properties');
+  Check((TX=1) and (TY=2) and (TZ=3) and (CX=11) and (CY=22) and (CZ=33),'absolute/relative coordinate conversion');
+  TX:=77;
+  Check(not CameraInfoReadProperties('missing',TX,TY,TZ,CX,CY,CZ),'missing properties');
+  Check(TX=77,'missing properties do not overwrite output');
+  Camera^.Mode1CB:=True;Camera^.TargetObject^.Transform^.Vector.X:=999;
+  CameraInfoSaveFromCurrentView('Alpha');
+  Check(Value^.Target.X=1,'mode blocks capture');
+  Check(not CameraInfoLoadWithProperties(1,2,3,4,5,6),'mode blocks explicit load');
+  Camera^.Mode1CB:=False;
+  SetCameraInfoSmoothingChange(False);
+  Check(not GetCameraInfoSmoothingChange,'smoothing flag false');
+  CameraInfoLoadToCurrentView('Alpha');
+  Check(Camera^.TargetObject^.Transform^.Vector.X=1,'instant load target');
+  Check(Camera^.Transform^.Vector.Z=30,'instant load relative position');
+  SetCameraInfoSmoothingChange(True);
+  Check(GetCameraInfoSmoothingChange,'smoothing flag true');
+  Camera^.TargetObject^.Transform^.Vector.X:=99;
+  Camera^.Transform^.Vector.X:=88;
+  CameraInfoLoadToCurrentView('Beta');
+  Check(Camera^.TargetObject^.Transform^.Vector.X=99,'smooth apply restores current target');
+  Check(Camera^.Transform^.Vector.X=88,'smooth apply restores current position');
+  Check(Camera^.SmoothTargetStart.X=99,'smooth start target');
+  Check(Camera^.SmoothRelativeStart.X=88,'smooth start position');
+  Check(Camera^.TargetDestination.X=10,'smooth target destination');
+  Check(Camera^.RelativeDestination.X=4,'smooth relative destination');
+  Check(Camera^.Moving,'motion engine requested');
+  Check(Camera^.TargetFocalLength=CopyValue^.FocalLength,'smooth focal target');
+  SetCameraInfoSmoothingChange(False);
+  CameraInfoLoadToCurrentView('Alpha');
+  Check(not Camera^.Moving,'instant load cancels previous movement');
+  Check(CameraInfoLoadWithProperties(2,3,4,12,23,34),'instant properties load');
+  Check((Camera^.TargetObject^.Transform^.Vector.X=2) and (Camera^.Transform^.Vector.Y=20),'instant properties coordinates');
+  SetCameraInfoSmoothingChange(True);
+  Check(CameraInfoLoadWithProperties(5,6,7,15,26,37),'smooth properties load');
+  Check((Camera^.TargetDestination.X=5) and (Camera^.RelativeDestination.Y=20),'smooth properties coordinates');
+  CameraInfoNormalizeToElastic('Alpha');CameraInfoNormalizeToFreeRotation('Beta');
+  Check(TestNormalizeCount=2,'normalization boundary calls');
+  for I:=1 to 128 do begin
+   AddCameraInfo('cycle');Value:=PresetByName(Manager,'cycle');Value^.PropertyA:='managed-'+IntToStr(I);
+   CameraInfoAssignFromCamera('Beta','cycle');
+   Check(PresetByName(Manager,'Beta')^.PropertyA='managed-'+IntToStr(I),'repeated managed copy');
+   DeleteCameraInfo('cycle');Check(GetCameraInfoCount=2,'repeated dispose');
+  end;
+  DeleteCameraInfo('Alpha');DeleteCameraInfo('Beta');
+  Check(GetCameraInfoCount=0,'collection cleanup');
+  FreeMem(Manager^.Items);Dispose(Manager);
+  Dispose(Camera^.Transform);Dispose(Camera^.Direction);Dispose(Camera^.Up);
+  Dispose(Camera^.TargetObject^.Transform);Dispose(Camera^.TargetObject);Dispose(Camera);
+  Dispose(Root^.SubManager^.Bridge^.Owner);Dispose(Root^.SubManager^.Bridge);
+  Dispose(Root^.SubManager);Dispose(Root);
+  Writeln('{"status":"passed","checks":',Checks,',"movement_boundary_calls":',TestMovementCount,'}');
+ except
+  on E:Exception do begin Writeln(E.ClassName,': ',E.Message);Halt(1);end;
+ end;
+end.

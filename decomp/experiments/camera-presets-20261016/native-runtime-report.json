@@ -1,0 +1,61 @@
+{
+  "probe_source_sha256": "365f832e924c61eea3078fa0ef5c226d46b312345ebfd009d103525a0a8c134f",
+  "probe_dll_sha256": "403577861ad7bc6f5d277dac9d2dcce76b7975f83d2b83be1773dcd03cc66e98",
+  "scratch": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\camera-native-1792111397009857300",
+  "runs": {
+    "baseline": {
+      "pid": 28524,
+      "exe_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+      "observation": {
+        "pid": 28524,
+        "worker_thread": 27840,
+        "engine_thread": 21404,
+        "error": 0,
+        "ready": 1,
+        "modes": [
+          0,
+          0,
+          0
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "smoothing": 1,
+        "moving": 1,
+        "entry_jump": 0,
+        "before_x": 0,
+        "requested_x": 128,
+        "after_x": 0,
+        "destination_x": 128
+      },
+      "status": "passed"
+    },
+    "instant": {
+      "pid": 27204,
+      "exe_sha256": "cab971d3e5f9d9e96e0360307038dd4bffd16e4fae1e3ce1645978e9774fb892",
+      "observation": {
+        "pid": 27204,
+        "worker_thread": 27716,
+        "engine_thread": 27056,
+        "error": 0,
+        "ready": 1,
+        "modes": [
+          0,
+          0,
+          0
+        ],
+        "count_before": 0,
+        "count_after": 0,
+        "smoothing": 0,
+        "moving": 0,
+        "entry_jump": 1,
+        "before_x": 0,
+        "requested_x": 128,
+        "after_x": 128,
+        "destination_x": 0
+      },
+      "status": "passed"
+    }
+  },
+  "scope": "Real engine calls on window thread; synchronous state before next frame. No rendered animation or full-game equivalence claim.",
+  "status": "passed"
+}

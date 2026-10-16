@@ -75,6 +75,11 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(set(symbols),{0x401000,0x401010})
         self.assertEqual(symbols[0x401000]['upper_bound'],0x401010)
         self.assertEqual(symbols[0x401010]['upper_bound'],0x40101c)
+        methods=text.replace('0001:00000010 Root','0001:00000010 TCamera.Capture')
+        self.assertEqual(set(code_symbols(methods,pe,'C3NativePrimitives')),{0x401000})
+        enabled=code_symbols(methods,pe,'C3NativePrimitives',allow_methods=True)
+        self.assertEqual(enabled[0x401010]['name'],'TCamera.Capture')
+        self.assertEqual(enabled[0x401010]['upper_bound'],0x40101c)
 
     def test_actual_windows_mapping_executes_shared_loop_graph(self):
         worker=ROOT/'.local/behavior-worker/pe_leaf_worker.exe'
