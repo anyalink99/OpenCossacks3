@@ -1,0 +1,14 @@
+{
+  "seconds": 0.27115950000006706,
+  "returncode": 0,
+  "response": {
+    "id": "62d8bff8-5a58-4a99-94d5-bf557c9e2625",
+    "ok": true,
+    "result": {
+      "name": "FUN_007aa178",
+      "address": "007aa178",
+      "signature": "undefined4 FUN_007aa178(undefined4 param_1);",
+      "c_code": "\r\nundefined4 FUN_007aa178(undefined4 param_1)\r\n\r\n{\r\n  int iVar1;\r\n  \r\n  iVar1 = FUN_007aa044(param_1);\r\n  if (-1 < iVar1) {\r\n    FUN_007aa13c(param_1,iVar1);\r\n    return 1;\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+    }
+  }
+}

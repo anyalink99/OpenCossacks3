@@ -16,6 +16,23 @@ def finally_fixture(start=0x401000,runtime=0x403000):
 
 
 class ComplexRecoveryTests(unittest.TestCase):
+    def test_integer_movsd_only_and_managed_local_finally_epilogues(self):
+        code=bytes.fromhex('a5a5c3');pe=FakePE(constants={0x401000:code})
+        self.assertEqual(bounded_body(pe,0x401000,0x401003,profile='recovery')[0],code)
+        for raw in ('f20f1000c3','64a5c3'):
+            code=bytes.fromhex(raw);pe=FakePE(constants={0x401000:code})
+            with self.assertRaises(LinkFailure):
+                bounded_body(pe,0x401000,0x401000+len(code),profile='recovery')
+        original,_=finally_fixture()
+        for suffix in ('8be55dc20400','8b45f45f5e5b8be55dc3'):
+            code=original[:-2]+bytes.fromhex(suffix)
+            pe=FakePE([0x401007,0x40101a],{0x401000:code})
+            self.assertEqual(bounded_body(pe,0x401000,0x401000+len(code),profile='recovery',finally_handlers=[0x403000])[0],code)
+        code=original[:-2]+bytes.fromhex('8be5415dc3')
+        pe=FakePE([0x401007,0x40101a],{0x401000:code})
+        with self.assertRaises(LinkFailure):
+            bounded_body(pe,0x401000,0x401000+len(code),profile='recovery',finally_handlers=[0x403000])
+
     def test_x87_and_dynamic_calls_are_recovery_only(self):
         for raw in ('d900d808c3','d9e8d9fcc3','d9e8dfe09ec3','ffd0c3','8b10ff5214c3'):
             code=bytes.fromhex(raw);pe=FakePE(constants={0x401000:code})

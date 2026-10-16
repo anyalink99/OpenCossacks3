@@ -1,0 +1,14 @@
+{
+  "seconds": 0.24208249999992404,
+  "returncode": 0,
+  "response": {
+    "id": "25849a51-e439-4a39-ac9e-16d317cc2200",
+    "ok": true,
+    "result": {
+      "name": "GetCameraManager",
+      "address": "00710280",
+      "signature": "undefined * GetCameraManager(undefined *submanager);",
+      "c_code": "\r\n/* anonymous-named: Live Camera state manager. Chain accessor on submanager. Used by all\r\n   GetCamera*/SetCamera* DWS functions (camera/_misc bucket). */\r\n\r\nundefined * GetCameraManager(undefined *submanager)\r\n\r\n{\r\n  undefined *puVar1;\r\n  \r\n  puVar1 = GetCameraInfoManager(submanager);\r\n  return *(undefined **)(puVar1 + 0x11c);\r\n}\r\n\r\n"
+    }
+  }
+}

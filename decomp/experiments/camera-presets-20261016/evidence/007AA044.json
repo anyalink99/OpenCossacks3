@@ -1,0 +1,14 @@
+{
+  "seconds": 0.2901302999998734,
+  "returncode": 0,
+  "response": {
+    "id": "050e823a-ee1e-486e-8fff-b43090710e4b",
+    "ok": true,
+    "result": {
+      "name": "FUN_007aa044",
+      "address": "007aa044",
+      "signature": "void FUN_007aa044(undefined *param_1,undefined4 param_2);",
+      "c_code": "\r\nvoid FUN_007aa044(undefined *param_1,undefined4 param_2)\r\n\r\n{\r\n  char *b;\r\n  int iVar1;\r\n  bool bVar2;\r\n  undefined *puVar3;\r\n  int index;\r\n  int iVar4;\r\n  undefined4 *in_FS_OFFSET;\r\n  undefined4 uStack_30;\r\n  undefined1 *puStack_2c;\r\n  undefined1 *puStack_28;\r\n  char *local_18;\r\n  char *local_14;\r\n  int local_10;\r\n  undefined4 local_c;\r\n  undefined *local_8;\r\n  \r\n  puStack_28 = &stack0xfffffffc;\r\n  local_14 = (char *)0x0;\r\n  local_18 = (char *)0x0;\r\n  puStack_2c = &LAB_007aa0d8;\r\n  uStack_30 = *in_FS_OFFSET;\r\n  *in_FS_OFFSET = &uStack_30;\r\n  local_10 = -1;\r\n  iVar4 = *(int *)(param_1 + 8);\r\n  iVar1 = local_10;\r\n  local_c = param_2;\r\n  local_8 = param_1;\r\n  if (-1 < iVar4 + -1) {\r\n    index = 0;\r\n    do {\r\n      puVar3 = _TList_GetItem(local_8,index);\r\n      if (puVar3 != (undefined *)0x0) {\r\n        FUN_00405664(&local_14,local_c);\r\n        b = local_14;\r\n        FUN_00405664(&local_18,puVar3);\r\n        bVar2 = _System_LStrEqu(local_18,b);\r\n        iVar1 = index;\r\n        if (bVar2) break;\r\n      }\r\n      index = index + 1;\r\n      iVar4 = iVar4 + -1;\r\n      iVar1 = local_10;\r\n    } while (iVar4 != 0);\r\n  }\r\n  local_10 = iVar1;\r\n  *in_FS_OFFSET = uStack_30;\r\n  puStack_28 = &LAB_007aa0df;\r\n  puStack_2c = (undefined1 *)0x7aa0d7;\r\n  _System_LStrArrayClr(&local_18,2);\r\n  return;\r\n}\r\n\r\n"
+    }
+  }
+}

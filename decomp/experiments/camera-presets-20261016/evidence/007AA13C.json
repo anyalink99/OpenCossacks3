@@ -1,0 +1,14 @@
+{
+  "seconds": 0.3234941999999137,
+  "returncode": 0,
+  "response": {
+    "id": "34785485-b97b-447c-a0e3-6a5ba5358da3",
+    "ok": true,
+    "result": {
+      "name": "FUN_007aa13c",
+      "address": "007aa13c",
+      "signature": "undefined4 FUN_007aa13c(undefined *param_1,int param_2);",
+      "c_code": "\r\nundefined4 FUN_007aa13c(undefined *param_1,int param_2)\r\n\r\n{\r\n  undefined *puVar1;\r\n  \r\n  if ((-1 < param_2) && (param_2 <= *(int *)(param_1 + 8) + -1)) {\r\n    puVar1 = _TList_GetItem(param_1,param_2);\r\n    FUN_004066ac(puVar1,&DAT_007a4f30);\r\n    FUN_00424bf0(param_1,param_2);\r\n    return 1;\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+    }
+  }
+}

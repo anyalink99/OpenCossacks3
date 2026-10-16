@@ -1,0 +1,14 @@
+{
+  "seconds": 0.7243822999998883,
+  "returncode": 0,
+  "response": {
+    "id": "097a986a-b3a9-4008-850e-dcfb7f1a3eea",
+    "ok": true,
+    "result": {
+      "name": "GetCameraInfoManager",
+      "address": "00710270",
+      "signature": "undefined * GetCameraInfoManager(undefined *submanager);",
+      "c_code": "\r\n/* anonymous-named: CameraInfo presets collection. Chain accessor on submanager. Used by all\r\n   CameraInfo*/AddCameraInfo/DeleteCameraInfo DWS funcs. */\r\n\r\nundefined * GetCameraInfoManager(undefined *submanager)\r\n\r\n{\r\n  return *(undefined **)(*(int *)(*(int *)(submanager + 0x58) + 0x34) + 0xbc);\r\n}\r\n\r\n"
+    }
+  }
+}

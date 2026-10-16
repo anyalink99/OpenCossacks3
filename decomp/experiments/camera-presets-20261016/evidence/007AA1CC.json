@@ -1,0 +1,14 @@
+{
+  "seconds": 0.22862009999971633,
+  "returncode": 0,
+  "response": {
+    "id": "ac82f9b6-808f-4c96-a369-66845cb656af",
+    "ok": true,
+    "result": {
+      "name": "FUN_007aa1cc",
+      "address": "007aa1cc",
+      "signature": "undefined4 FUN_007aa1cc(undefined4 param_1,int param_2,int param_3);",
+      "c_code": "\r\nundefined4 FUN_007aa1cc(undefined4 param_1,int param_2,int param_3)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  undefined1 auStack_20 [24];\r\n  \r\n  if ((param_2 == 0) || (param_3 == 0)) {\r\n    uVar1 = 0;\r\n  }\r\n  else {\r\n    FUN_004038dc(auStack_20,param_3,0x14);\r\n    FUN_00406488(param_3,param_2,&DAT_007a4f30);\r\n    FUN_004038dc(param_3,auStack_20,0x14);\r\n    uVar1 = 1;\r\n  }\r\n  return uVar1;\r\n}\r\n\r\n"
+    }
+  }
+}

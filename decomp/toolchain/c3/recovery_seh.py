@@ -23,7 +23,7 @@ def finally_layout(pe, raw, address, upper, handlers):
             handler=struct.unpack_from('<I',raw,offset+4)[0]
             if address<handler<upper and address+offset+4 in relocs:
                 for runtime in handlers:
-                    result=finally_tail(raw,address,handler,runtime,relocs)
+                    result=finally_tail(raw,address,handler,runtime,relocs,recovery_epilogue=True)
                     if result and result['end']<=upper:
                         # Unlink is an exact sequence independently checked by
                         # finally_tail; every allowed FS instruction is explicit.

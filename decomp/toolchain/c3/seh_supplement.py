@@ -15,7 +15,7 @@ from capstone.x86_const import X86_OP_IMM
 from inventory import ROOT, TARGET, image, save
 
 
-def finally_tail(data, start, end, runtime, relocations, after_construction=None):
+def finally_tail(data, start, end, runtime, relocations, after_construction=None, recovery_epilogue=False):
     decoder = capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
     decoder.detail = True
     owned = end-start
@@ -75,6 +75,17 @@ def finally_tail(data, start, end, runtime, relocations, after_construction=None
                     'runtime':runtime,'cleanup':cleanup,'continuation':continuation,
                     'epilogue_kind':kind,
                     'instructions':[[i.address,i.size] for i in prefix+tail[:epilogue_start]+epilogue]}
+        if recovery_epilogue:
+            # D7 managed-local functions may restore a saved Integer result,
+            # callee-saved registers, then reset ESP before POP EBP / RET.
+            raw=bytes(instruction.bytes)
+            if len(epilogue)==1 and len(raw)==3 and raw[:2]==b'\x8b\x45' and raw[2]>=0x80:
+                continue
+            if raw==b'\x8b\xe5':
+                following=tail[epilogue_start+len(epilogue):]
+                if len(following)<2 or bytes(following[0].bytes)!=b'\x5d' or following[1].mnemonic!='ret':
+                    return None
+                continue
         if instruction.mnemonic != 'pop':
             return None
     return None
