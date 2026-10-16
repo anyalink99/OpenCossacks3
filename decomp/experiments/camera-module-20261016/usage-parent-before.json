@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-10-16 02:17:06 UTC",
+  "phase": "parent_before_sol_dispatch",
+  "requested_model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "rateLimitsByLimitId": {
+    "codex": {
+      "limitId": "codex",
+      "limitName": null,
+      "normalModelSlug": null,
+      "primary": {
+        "usedPercent": 15,
+        "windowDurationMins": 10080,
+        "resetsAt": 1792649594
+      },
+      "secondary": null,
+      "credits": {
+        "hasCredits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individualLimit": null,
+      "spendControlReached": false,
+      "planType": "pro",
+      "rateLimitReachedType": null
+    }
+  },
+  "baseline": {
+    "pascal_bodies": 916,
+    "indexed_pascal_bytes": 30000,
+    "indexed_bytes": 2997258,
+    "threshold_indexed_pascal_bytes": 44959
+  },
+  "measurement_notes": [
+    "Account-wide rounded usage counter, not model-isolated billing.",
+    "Parent dispatch/review overhead included; Sol agent captures own start and end.",
+    "New task supersedes prior 1% stop: reach 1.5% and finish editable camera integration."
+  ]
+}
