@@ -1,0 +1,196 @@
+{
+  "observed_at_utc": "2026-10-16T04:25:53.831078+00:00",
+  "clone_head": "1f059d85c1ad4d158d2d7f79d7c856ec9b91c387",
+  "clone_method": "git clone --no-hardlinks of committed proposal into an independent ignored checkout",
+  "setup": "Normal setup created new core venv, installed all pinned direct/transitive requirements, downloaded/hash-verified RPC source and synchronized repo-owned uv freeze. Explicit host uv/Ghidra paths supplied.",
+  "doctor": {
+    "build_ready": true,
+    "analysis_ready": false,
+    "checks": [
+      {
+        "check": "platform",
+        "ready": true,
+        "detail": "Native Delphi/NASM build and engine tests require Windows x64",
+        "required_for": "build"
+      },
+      {
+        "check": "python",
+        "ready": true,
+        "detail": "3.10.11",
+        "required_for": "build"
+      },
+      {
+        "check": "pefile",
+        "ready": true,
+        "detail": {
+          "actual": "2024.8.26",
+          "pinned": "2024.8.26"
+        },
+        "required_for": "build"
+      },
+      {
+        "check": "capstone",
+        "ready": true,
+        "detail": {
+          "actual": "5.0.9",
+          "pinned": "5.0.9"
+        },
+        "required_for": "build"
+      },
+      {
+        "check": "requests",
+        "ready": true,
+        "detail": {
+          "actual": "2.34.2",
+          "pinned": "2.34.2"
+        },
+        "required_for": "build"
+      },
+      {
+        "check": "nasm",
+        "ready": true,
+        "detail": "Pinned repo-owned NASM",
+        "required_for": "build"
+      },
+      {
+        "check": "delphi_snapshot",
+        "ready": true,
+        "detail": "Pinned private compiler/DCUs/support files",
+        "required_for": "build"
+      },
+      {
+        "check": "reference_exe",
+        "ready": true,
+        "detail": "Run setup to materialize the already included pinned baseline, or supply --reference-exe",
+        "required_for": "build"
+      },
+      {
+        "check": "accepted_ledger",
+        "ready": true,
+        "detail": "Versioned source-only ledger; sync before work",
+        "required_for": "build"
+      },
+      {
+        "check": "git",
+        "ready": true,
+        "detail": "Git identity and remote write access are required for shared claims",
+        "required_for": "build"
+      },
+      {
+        "check": "git_identity",
+        "ready": true,
+        "detail": "Configured author identity; write access is confirmed only by a successful remote claim/push",
+        "required_for": "build"
+      },
+      {
+        "check": "uv",
+        "ready": true,
+        "detail": "C:\\Users\\stasi\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\uv.exe",
+        "required_for": "analysis"
+      },
+      {
+        "check": "ghidra_rpc_dir",
+        "ready": true,
+        "detail": "C:\\projects\\other\\cossacks-deep\\.local\\contributor-clean-clone-fixed-20261016\\.local\\tools\\ghidra-rpc",
+        "required_for": "analysis"
+      },
+      {
+        "check": "ghidra_install",
+        "ready": true,
+        "detail": "C:\\re\\ghidra",
+        "required_for": "analysis"
+      },
+      {
+        "check": "ghidra_project",
+        "ready": false,
+        "detail": "C:\\projects\\other\\cossacks-deep\\.local\\contributor-clean-clone-fixed-20261016\\decomp\\.local\\ghidra\\cossacks.gpr",
+        "required_for": "analysis"
+      },
+      {
+        "check": "ghidra_version",
+        "ready": true,
+        "detail": "Tested Ghidra 12.1; JDK >=21 required",
+        "required_for": "analysis"
+      },
+      {
+        "check": "rpc_pin",
+        "ready": true,
+        "detail": "Installed source must match the recorded pinned archive",
+        "required_for": "analysis"
+      },
+      {
+        "check": "rpc_source_hashes",
+        "ready": true,
+        "detail": "Pinned Python/package/lock/skill files match",
+        "required_for": "analysis"
+      },
+      {
+        "check": "java",
+        "ready": true,
+        "detail": "openjdk version \"25.0.3\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-25.0.3+9 (build 25.0.3+9-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.3+9 (build 25.0.3+9-LTS, mixed mode, sharing)",
+        "required_for": "analysis"
+      },
+      {
+        "check": "runtime_assets",
+        "ready": false,
+        "detail": "Runtime is separate: licensed game assets, full owned snapshot, owned mod/profile config and VS2022 x86 build tools; installed Workshop mods can break script compilation",
+        "required_for": "runtime"
+      }
+    ],
+    "claim": "A ChatGPT subscription alone does not install local tools, grant Git access, or guarantee any particular model/quota."
+  },
+  "ledger": {
+    "status": "current",
+    "source": {
+      "unique_bodies": 936,
+      "unique_indexed_bodies": 935,
+      "indexed_bytes": 44982,
+      "full_proved_bytes": 45676,
+      "outside_index_bytes": 694,
+      "byte_percentage": 1.5007717053386795
+    },
+    "path": "C:\\projects\\other\\cossacks-deep\\.local\\contributor-clean-clone-fixed-20261016\\recovery\\accepted.json"
+  },
+  "build": {
+    "schema": 1,
+    "output": "C:\\projects\\other\\cossacks-deep\\.local\\contributor-clean-clone-fixed-20261016\\decomp\\recovered\\build\\cossacks.exe",
+    "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "size": 5768048,
+    "whole_file_byte_exact": true,
+    "source_edits_allowed": false,
+    "assembly_chunks_built": 83,
+    "coverage": {
+      "nasm_reassembled_instructions": 971441,
+      "nasm_reassembled_bytes": 2938366,
+      "opaque_indexed_instruction_bytes": 13949,
+      "executable_section_raw_bytes": 5327728,
+      "unindexed_executable_section_bytes": 2330470,
+      "other_pe_bytes": 440320,
+      "warning": "Unindexed executable bytes include both embedded data and unknown code; none are counted as recovered source. ASM coverage is not Pascal recovery.",
+      "pascal_recompiled_bodies": 854,
+      "pascal_recompiled_bytes": 40828,
+      "stock_dcu_linked_bodies": 94,
+      "stock_dcu_linked_bytes": 4115
+    },
+    "runtime_tested": false,
+    "claim": "Mixed assembly/binary reconstruction; NOT recovered standalone Delphi sources",
+    "tool": {
+      "version": "NASM version 3.01 compiled on Oct 10 2025",
+      "sha256": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c"
+    }
+  },
+  "native_index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "tests": {
+    "contributor": 16,
+    "toolchain": 118,
+    "frame_negative_controls": 5,
+    "frame_fixture_checks": 219
+  },
+  "limitations": [
+    "Fresh Ghidra project initialization/analysis was deliberately not repeated; analysis_ready is false only because the newly configured GPR does not yet exist. Existing host saved analysis transport was separately checked before this clone.",
+    "No native launch or installed game modification in this check. Runtime needs licensed full owned assets and VS2022 x86 tools.",
+    "First clone at 2c7ecd5 reproduced the full EXE, but doctor/ledger detected Git normalization of the native index final CRLF. 1f059d8 preserves the exact original pinned bytes; logical content/denominator unchanged.",
+    "Real remote maintenance claim exists; final exact-HEAD guarded validation/publication receipt is stored locally and remote coordination history records completion."
+  ],
+  "logs": ".local/contributor-verification-logs"
+}

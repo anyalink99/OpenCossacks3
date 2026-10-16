@@ -13,7 +13,7 @@
 *.json text eol=lf
 # This historical one-line index is hash-pinned including its final CRLF.
 # Preserve its original bytes rather than normalizing the evidence on checkout.
-reference/native_ranges.json -text
+reference/native_ranges.json binary
 *.jsonl text eol=lf
 *.asm text eol=lf
 *.bin binary

@@ -43,6 +43,9 @@ RPC upstream не содержит lockfile: repo-owned `tools/ghidra-rpc.uv.loc
 проверенное разрешение зависимостей с публичного PyPI. Исходники RPC, lockfile
 и runtime-пути проверяются отдельно. Конфигурация — только локальные пути в
 `.local/recovery-config.json`, без учётных данных.
+Исторический `decomp/reference/native_ranges.json` закреплён вместе с завершающим
+CRLF и хранится без Git newline conversion. Исправление checkout сохраняет его
+прежние байты/hash, состав, знаменатель и все frozen proofs.
 Последующие `python tools/recovery.py ...` автоматически используют настроенный
 core venv; guarded `run -- ... python ...` также выбирает этот интерпретатор.
 Прямые вызовы других Python-скриптов выполняйте из venv, как в команде сборки выше.

@@ -124,3 +124,38 @@ mods and INI files are copied, logging enabled only in the package, and a separa
 owned profile selected. A mod-free profile changes only the owned `mods.ini`.
 An enabled mod profile requires separate review and is rejected by the automatic
 native harness. No additional native run was made after this isolation change.
+
+Contributor workflow is now repository-owned: root `CONTRIBUTING.md`, `AGENTS.md`,
+`.agents/skills/cossacks-recovery/SKILL.md`, pinned setup/doctor, canonical accepted
+ledger and atomic remote claims. Sixteen tests pass, including two independent
+clones/processes racing against a local bare Git remote, disjoint work, overlap,
+upstream reuse, stale run/publish, dirty preservation, ownership, failed validation
+and missing experimental verifiers. Tests never use live main as a race arena.
+
+`contributor-verification.json` records a real independent clone at `1f059d8`:
+normal setup created its own core/RPC environments; build-ready doctor, unchanged
+936-body ledger and whole-EXE byte-exact rebuild passed. Its new Ghidra project
+was configured but not initialized/analyzed again; this is the documented remaining
+first-use analysis command, not a build prerequisite. Explicit host uv/Ghidra
+paths were supplied; there is no dependency on the previous author's skill folder.
+The first clone detected Git changing the index's final CRLF. The repair stores
+the original pinned bytes without newline conversion; content, denominator and
+all frozen evidence hashes stay unchanged. Critical core and transitive package
+versions, upstream RPC archive/source hashes and the repo-owned uv freeze are pinned.
+
+The real shared `recovery-coordination` branch was initialized by maintenance claim
+`3fdc437a-4fc6-473b-b2c7-c253ef65b39f`. Final publication uses the documented exact-HEAD
+detached-worktree validation and normal fast-forward push. Receipt/logs are local;
+the remote claim history records completion. These guarantees require tool-managed
+commands; direct Git pushes can bypass them. Source coverage stops at the reached
+threshold. The next separate scope is natural loaded-map frames with owned assets.
+
+Usage measurement for this stage began at 15% (`usage-agent-before.json`, 02:18:11 UTC)
+and displays 18% before final validation/publication (`usage-final-validation.json`).
+Both are `codex.primary`, 10080-minute weekly window, reset 1792649594; no reset.
+Visible delta is +3 percentage points for +14,982 indexed source bytes and the
+integration/workflow work. The account-wide integer counter has quantization and
+reporting lag; parent overhead cannot be isolated, and an unchanged integer is
+not zero actual spend. Final publication overhead follows this committed snapshot;
+an end observation is retained locally as `.local/recovery/usage-end.json`.
+No exact model token count or whole-game cost forecast is inferred.
