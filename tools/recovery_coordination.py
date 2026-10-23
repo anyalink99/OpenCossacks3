@@ -4,6 +4,19 @@ from pathlib import Path
 
 COORD='recovery-coordination'
 LEDGER='recovery/accepted.json'
+READ_TRANSPORT_DELAYS=(.5,1.,2.)
+
+def transient_read_failure(args,stderr):
+    # These commands read the server. Never replay push or a local mutation:
+    # a failed push may already have landed and requires the existing recovery.
+    if not args or args[0]not in ('fetch','ls-remote'):return False
+    message=stderr.lower()
+    return (('tls connect error'in message and 'unexpected eof while reading'in message)
+            or ('gnutls_handshake() failed'in message and
+                ('non-properly terminated'in message or 'error in the pull function'in message))
+            or ('schannel:'in message and 'failed to receive handshake'in message)
+            or ('unable to access'in message and
+                ('connection timed out'in message or 'operation timed out'in message)))
 
 class Refusal(RuntimeError):
     def __init__(self,code,message):self.code=code;super().__init__(message)
@@ -20,8 +33,13 @@ class Repository:
     @staticmethod
     def _execute(root,*args,input=None,check=True):
         # Binary stdin keeps mktree path terminators exact on Windows (no CRLF translation).
-        result=subprocess.run(['git','-c','http.version=HTTP/1.1',*args],cwd=root,input=input.encode('utf-8')if isinstance(input,str)else input,capture_output=True)
-        result.stdout=result.stdout.decode('utf-8',errors='replace');result.stderr=result.stderr.decode('utf-8',errors='replace')
+        command=['git','-c','http.version=HTTP/1.1',*args]
+        payload=input.encode('utf-8')if isinstance(input,str)else input
+        for attempt in range(len(READ_TRANSPORT_DELAYS)+1):
+            result=subprocess.run(command,cwd=root,input=payload,capture_output=True)
+            result.stdout=result.stdout.decode('utf-8',errors='replace');result.stderr=result.stderr.decode('utf-8',errors='replace')
+            if not result.returncode or attempt==len(READ_TRANSPORT_DELAYS)or not transient_read_failure(args,result.stderr):break
+            time.sleep(READ_TRANSPORT_DELAYS[attempt])
         if check and result.returncode:raise Refusal('git_error',result.stderr.strip()or result.stdout.strip())
         return result
     def git(self,*args,**kwargs):return self._execute(self.root,*args,**kwargs)
