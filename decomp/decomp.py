@@ -12,8 +12,11 @@ sys.path.insert(0, str(ROOT / 'toolchain' / 'c3'))
 def main():
     os.chdir(ROOT)
     if len(sys.argv) < 2:
-        sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify|mixed|batch|primitives|library-batch|behavior|pipeline|out-of-line|graph-link|census|runtime')
+        sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify|mixed|batch|primitives|library-batch|behavior|pipeline|out-of-line|graph-link|census|runtime|camera')
     command, args = sys.argv[1], sys.argv[2:]
+    if command == 'camera':
+        from camera_workflow import main as camera
+        return camera(args)
     if command == 'census':
         from recovery_census import main as census
         return census(args)

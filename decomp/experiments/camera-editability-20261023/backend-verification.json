@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "cubic_sha256": "c27908ee3a8cf5a4274c04683c48467b5299305df7468f9ecf625193521a08d0",
+  "changed_bodies": [
+    {
+      "name": "UpdateCameraMovement",
+      "old_size": 488,
+      "new_size": 538
+    }
+  ],
+  "unchanged_bodies": 57,
+  "runtime_tested": false,
+  "claim": "Fresh full builds, strict body proofs, complete edited-image replay; no native runtime claim."
+}
