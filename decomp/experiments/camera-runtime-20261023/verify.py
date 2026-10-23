@@ -27,7 +27,7 @@ def main():
     assert audit['mods_ini_unchanged_during_owned_run'] and audit['cossacks_ini_unchanged_during_owned_run']
     assert all(row['unchanged_since_owned_snapshot']for row in audit['folders'].values())
     subprocess.run([sys.executable,str(ROOT/'test_observations.py')],check=True)
-    print('Archived owned refusal, installed configuration audit and four observation controls verified; no new native run or natural-frame success claimed.')
+    print('Archived owned refusal, installed configuration audit and observation controls verified; no new native run or natural-frame success claimed.')
 
 
 if __name__=='__main__':main()

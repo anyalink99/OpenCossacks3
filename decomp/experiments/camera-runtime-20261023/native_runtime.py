@@ -20,13 +20,20 @@ from runtime_verify import NativeClient,prepare,deployment_image
 
 def check_samples(data,curve,groups=('manual','frame','natural')):
     if not(data['ready']==1 and data['error']==0):raise ValueError('Camera probe not ready: '+str(data))
-    if data['engine_thread']==data['worker_thread']:raise ValueError('Camera probe used worker thread')
+    if data['engine_thread']<=0 or data['worker_thread']<=0 or data['engine_thread']==data['worker_thread']:
+        raise ValueError('Camera probe did not confirm a separate engine thread')
     if data['count_before']!=data['count_after']:raise ValueError('Camera preset count was not restored')
+    if data['duration_ms']!=600:raise ValueError('Unexpected camera duration')
     for group in groups:
         samples=data[group]
         if len(samples)<7:raise ValueError('Insufficient camera samples: '+group)
         start=samples[0]['smooth_x'];destination=data['destination_x']
+        if not math.isfinite(destination):raise ValueError('Non-finite camera destination')
         for sample in samples:
+            if not all(math.isfinite(sample[key])for key in ('elapsed','smooth_x','transform_x','ms','moving')):
+                raise ValueError('Non-finite camera sample: '+group)
+            if sample['ms']<0 or sample['moving']not in (0,1):raise ValueError('Invalid native camera sample state')
+            if not -.0001<=sample['elapsed']<=.6001:raise ValueError('Camera elapsed time outside transition')
             t=min(max(sample['elapsed']/.6,0),1)
             factor=t*t*t if curve=='cubic' else -math.cos(t*math.pi)/2+.5
             expected=start+(destination-start)*factor
@@ -35,10 +42,18 @@ def check_samples(data,curve,groups=('manual','frame','natural')):
                 raise ValueError('Transform differs from '+group+' smoothing')
         if not(samples[0]['moving']==1 and samples[-1]['moving']==0):
             raise ValueError('Motion start/stop was not observed: '+group)
+        if abs(samples[0]['elapsed'])>.0001 or abs(samples[-1]['elapsed']-.6)>.0001:
+            raise ValueError('Camera transition endpoints were not observed: '+group)
+        if any(b['elapsed']+.000001<a['elapsed']for a,b in zip(samples,samples[1:])):
+            raise ValueError('Camera elapsed time moved backwards: '+group)
+        if group!='natural' and (len(samples)!=7 or any(abs(sample['elapsed']-min(i*.15,.6))>.0001 for i,sample in enumerate(samples))):
+            raise ValueError('Explicit callback delta sequence differs: '+group)
     if 'natural' in groups:
         natural=data['natural']
         if not any(0<s['elapsed']<.6 for s in natural):raise ValueError('No intermediate natural frame')
         if natural[-1]['ms']-natural[0]['ms']<600:raise ValueError('Natural samples do not span transition')
+        if any(b['ms']<=a['ms']for a,b in zip(natural,natural[1:])):
+            raise ValueError('Natural sample timestamps did not advance')
 
 
 def main():
