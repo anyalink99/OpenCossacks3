@@ -15,6 +15,53 @@
 - [Направление проекта](../../DEVELOPMENT_DIRECTION.md): критерии готовности
   и следующая связанная задача.
 
+## Где править и какой API использовать
+
+| Задача | Основной исходник и входы | Граница ответственности |
+| --- | --- | --- |
+| Именованные виды, чтение/запись параметров | `CameraPresets.pas`: 18 `CameraInfo*`/`*CameraInfo*` API с `stdcall`, `PresetApply`, capture/assign | Пресеты и параметры; не создаёт сам игровой контекст |
+| Профиль движения между двумя видами | `CameraMotion.pas`: `StartCameraMovement`, `UpdateCameraMovement`, `PrepareInterpolation` | Стартовое/целевое состояние и интерполяция; transform применяет кадровый слой |
+| Ограничение назначения, высоты и режимов | `CameraMotion.pas`: `BoundDestination`, `NormalizeRelative`; `CameraFrame.pas`: `ClampHeight`, `UpdateFree`, `UpdateElastic`, `UpdateMarked` | Требует настоящих scene/terrain/target-зависимостей |
+| Один полный шаг камеры | `CameraFrame.pas`: `ProgressCamera(A, Times)` / native `007A6430` | Читает transform, выбирает режим, обновляет состояние и записывает transform |
+
+Сначала найдите функцию в `functions` соответствующего слоя `project.json`:
+именно этот список устанавливается в EXE. Наличие Pascal-декларации в `interface`
+само по себе не означает, что её implementation восстановлен: там также описаны
+compiler-only границы. Нельзя вызывать carrier DLL как библиотеку камеры.
+
+`CameraInfoLoadWithProperties(TX,TY,TZ,CX,CY,CZ)` принимает целевую точку T и
+абсолютную позицию камеры C; внутри сохраняется относительный вектор C−T.
+`CameraInfoReadProperties` возвращает ту же пару. Сглаживание настраивают
+`SetCameraInfoSmoothingChange` и `SetCameraInfoSmoothingTime`; время — **миллисекунды**,
+setter принимает только значения больше нуля. `UpdateCameraMovement` принимает
+`var Double` в **секундах**; `TProgressTime` содержит `DeltaTime` и `NewTime` типа Double.
+Прямой шаг движения меняет `SmoothRelative`/`SmoothTarget`, а `ProgressCamera`
+применяет их к настоящим transform. Для проверки видимого движения нужен весь путь.
+
+Именованные API работают в уже инициализированном игровом контексте через
+`GetDMScriptRoot → SubManager → Bridge → Owner → Presets`. У них нет общего
+nil-safe bootstrap. `CameraInfoSaveFromCurrentView` и `CameraInfoLoadToCurrentView`
+пропускают операцию при активных `Mode1C9/Mode1CA/Mode1CB`;
+`CameraInfoLoadWithProperties` тогда возвращает False.
+Неизвестные значения режимов не следует переименовывать в новые функции продукта.
+
+## Типы и владение
+
+| Данные | Контракт |
+| --- | --- |
+| `PLiveCamera`, `PCamera`, `PCameraFrame` | Заимствованные представления одного engine-owned объекта; каждый слой описывает нужные ему поля. Не выделять/освобождать объект через эти records и не менять offsets/packing |
+| `TCameraPreset` / `PCameraPreset` | Имя `string[20]`, Target и RelativePosition, остальные параметры и две `AnsiString`. `PresetAdd` выделяет пресет, `PresetDeleteIndex` освобождает его; полученный указатель принадлежит менеджеру и не живёт после удаления |
+| `Fallback`, `Previous` | Встроенные значения `TPresetManager`. `PresetByName/Index` при промахе возвращают адрес Fallback, а не nil; проверять индекс до изменения именованного пресета |
+| `PropertyA`, `PropertyB` | Managed `AnsiString` с Delphi RTL. Использовать доказанные операции присваивания/удаления, не копировать весь record через сырой `Move` и не обнулять живую память |
+| Transform, Bounds, TargetObject, MarkedObject | Заимствованные engine-owned указатели. Их lifetime и scene/container операции остаются native-границами |
+
+Код работает с 32-битным Delphi ABI. Обычные внутренние функции используют
+соглашения Delphi, внешние скриптовые API явно объявлены `stdcall`; это не
+взаимозаменяемые C API. У разных единиц есть одноимённые типы с частичным
+представлением объекта: сохраняйте квалификацию имени при работе с несколькими
+слоями. `ValueXXX`, `FactorXXX` и `ModeXXX` фиксируют наблюдаемое смещение,
+а не полностью установленную семантику. `TCameraFrame` имеет 980 байт.
+
 Из корня репозитория:
 
 ```powershell
@@ -49,6 +96,55 @@ Compiler-only границы в implementation позволяют Delphi сге�
 
 ## Как изменить движение
 
+Короткий путь из корня репозитория после `setup`/`doctor`:
+
+```powershell
+python decomp/decomp.py camera init --project .local/my-camera --example cubic
+python decomp/decomp.py camera inspect --project .local/my-camera
+python decomp/decomp.py camera build --project .local/my-camera
+```
+
+`init` создаёт самостоятельную копию общей сборки и отказывается перезаписывать
+существующий проект. Без `--example cubic` получается исходный baseline. Пример
+меняет только два коэффициента `LerpVector` внутри `UpdateCameraMovement`.
+Далее правьте Pascal в `decomp/.local/my-camera/`; `inspect` показывает изменение
+исходников и публичного контракта, `build` собирает **весь EXE** существующим
+строгим backend и выдаёт пути отчётов. Успех `inspect` не доказывает допустимость
+правки и не заменяет сборку или проверку поведения.
+Этот короткий workflow принимает правки implementation камеры; изменение
+manifest, публичного ABI или исходников других слоёв отклоняется до компиляции.
+Для нового связанного объёма с изменением контракта нужен отдельный доказанный
+путь интеграции, а не обход отказа CLI.
+В каталоге `pascal-camera-frame/` лежат частные dependency-копии
+`CameraMotion.pas` и `CameraPresets.pas`: их хеши закреплены, менять их нельзя.
+Правьте implementation в собственном `pascal-camera-motion/` или
+`pascal-camera-presets/`. Ошибка `camera_dependency_source_changed` защищает
+согласованность импортированных типов и действует также для прямого
+`mixed build --allow-changes`.
+
+Все пути `--project` отсчитываются от `decomp/`. Копия — рабочий проект, не
+готовое runtime-окружение. Полная установка assets и состояние игры задаются
+отдельно. Новое поведение не прибавляет source coverage исходного binary.
+
+Краткий итог сборки — `build/camera-workflow-report.json` в проекте: путь и
+SHA-256 EXE, `whole_file_byte_exact`, изменённые исходники, имена и старые/новые
+размеры изменённых тел, число неизменившихся тел и пути полного build/placement
+отчётов. Поле `runtime_tested: false` означает, что сборка сама игру не запускала.
+`inspect` описывает 58 тел трёх camera-слоёв; 59-е, `GetCameraInfoManager`, уже
+устанавливается отдельным принятым слоем. Это не потеря тела при копировании.
+
+Для приёмки самого workflow есть fresh verifier:
+
+```powershell
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/toolchain/c3/verify_camera_workflow.py
+```
+
+Он проверяет полный baseline и вариант cubic заново; его можно передать в
+`validate --proof-script decomp/toolchain/c3/verify_camera_workflow.py`.
+Это проверка сборки и размещения, а не естественной анимации камеры.
+
+Низкоуровневые команды остаются доступны; эквивалентное ручное создание копии:
+
 Создать собственную рабочую копию общей сборки:
 
 ```powershell
@@ -74,8 +170,9 @@ python decomp/decomp.py mixed build --project .local/my-camera --allow-changes -
 Пути аргументов этой команды отсчитываются от `decomp/`. Отчёт сборки —
 `decomp/.local/my-camera/build/report.json`, размещение камеры —
 `camera-edit-report.json` рядом. Исходная установленная игра не изменяется.
-Для запуска нужны её игровые данные; изолированный A/B-пробник находится в
-`decomp/experiments/camera-module-20261016/native_runtime.py`.
+Для запуска нужны собственные игровые данные. Текущий изолированный harness —
+`decomp/experiments/camera-runtime-20261023/native_runtime.py`; точная команда и
+результат приведены в [отчёте этапа](../experiments/camera-editability-20261023/README.md).
 
 Эта правка проверена: функция выросла **488 → 538 байт**; main mixed build
 разместил её код, read-only scalar constants и PE HIGHLOW fixups. В двух
@@ -104,8 +201,21 @@ python decomp/decomp.py mixed build --project .local/my-camera --allow-changes -
 запись по абсолютным адресам и новые необъявленные helper-вызовы отвергаются.
 Поэтому весь модуль не обещает произвольного редактирования любой функции:
 пресеты с managed lifetime требуют отдельного расширения backend. Типовые
-алгоритмические правки движения/нормализации/ограничений уже проходят полный
-путь сборки. Compiler-only тела не заменяют нативные зависимости.
+алгоритмические правки движения/нормализации/ограничений проходят тот же строгий
+путь сборки; конкретный пример, доказанный A/B, — cubic-интерполяция выше.
+Compiler-only тела не заменяют нативные зависимости.
+
+| Оставшаяся граница | Примеры явных bindings | Что это ограничивает |
+| --- | --- | --- |
+| Жизненный цикл scene и transform | `BaseProgress` (`004CBB04`), `GetPosition` (`00890D28`), `SetPosition` (`00890D00`) | Создание/разрушение камеры, связь с естественным таймером и render не восстановлены этим модулем |
+| Terrain и пространство карты | `GetTerrain`, `BaseTerrainHeight`, `TerrainCell`, `CellHeight`, `InsideBounds` | Доказанные алгоритмы камеры используют нативные источники высоты и геометрию |
+| Хранилище границ и математические примитивы | `ClearBounds`, `AddBound`, `ClosestPoint`, векторные helpers | Нет самостоятельной Pascal-реализации всех контейнеров и математики |
+| Контекст игры, типы объектов и RTL | `ScriptRootSlot` (`008FC414`), `UnitClass`, Delphi string/memory/runtime bindings | Нельзя запускать камеру как независимую библиотеку или менять managed lifetime без ABI и проверки backend |
+
+Это карта семейств, не замена исчерпывающему `camera_bindings` manifest.
+Bindings могут вести и к уже установленному Pascal другого слоя: переход между
+слоями сам по себе не доказывает оставшийся opaque-код. Для конкретной правки
+сверяйте native VA с `functions`, а не считайте все bindings новыми зависимостями.
 
 ## Кадровый слой
 
@@ -138,10 +248,15 @@ callback отсутствует в исходном индексе и учиты
 функции остаются явными зависимостями; вся подсистема камеры не объявляется
 полностью восстановленной.
 
-Последний runtime follow-up выявил внешний script-compile modal при включённых
+Runtime follow-up 16 октября выявил внешний script-compile modal при включённых
 Workshop-модах. Точный мод/строка не установлены. Историческая успешная A/B-пара
 сохранена, новые сборки имеют те же полные SHA. Новый harness требует полного
 owned asset snapshot, не разделяет изменяемые scripts/mods с установкой и
 отключает моды только в явно выбранном собственном профиле `none`.
-Изоляция окружения покрыта отдельными отрицательными тестами; после её изменения
-новый native-запуск не выполнялся.
+Изоляция окружения покрыта отдельными отрицательными тестами. Состояние свежей
+проверки и её точный уровень см. в [отчёте 23 октября](../experiments/camera-editability-20261023/README.md).
+В свежем owned-запуске baseline дошёл до меню, но bridge отклонил старт skirmish
+до загрузки карты. Пробник камеры не инъектировался, cubic не запускался;
+новых успешных доказательств естественных кадров этот этап не добавил.
+Следующий runtime-шаг — установить причину отказа native guard с сохранением
+проверки single-player, затем подтвердить естественные кадры на собственной карте.

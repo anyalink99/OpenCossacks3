@@ -25,8 +25,13 @@ this workflow; no permission or publication authority is inferred from this file
    reachable CFG bound compiler output. Use strict prove_body and named ABI bindings.
    Count full proved source intervals once; aliases, DCU, opaque, ASM and stubs earn
    no source credit. The fixed index is incomplete; new outside-index code is separate.
-5. Integrate maintainable source in recovered/project.json, with public API/types,
-   native boundaries and useful editing commands. Preserve complete archives.
+5. Deliver each related subsystem increment as usable source in the main
+   recovered/project.json: explain its API/types, pointer and managed-data ownership,
+   remaining native boundaries, supported edits and reproducible editing commands.
+   Complete source edit -> full EXE -> behavior validation for the stated scope.
+   Coverage and exact baseline are evidence, not a subsystem completion criterion.
+   Preserve complete archives and distinguish a shipped increment from the entire
+   subsystem. Do not leave useful accepted code only in an experiment.
    Behavior tests state whether they cover fixtures, explicit callbacks, natural
    frames or rendered output. These are different claims.
 6. Update both README progress axes and the accepted ledger; commit reviewable work.
@@ -39,5 +44,7 @@ this workflow; no permission or publication authority is inferred from this file
 
 Runtime requires an owned asset snapshot, copied mutable configuration and owned
 processes. Never repair a script-compile modal by changing the user's installed mods.
-The current camera recovery threshold has already been reached; do not start new
-recovery candidates unless a later human instruction changes that scope.
+The current camera recovery threshold has already been reached. Camera editing
+ergonomics and isolated behavior validation are the documented follow-up increment;
+consult recovered/CAMERA.md. Do not start unrelated recovery candidates or infer
+new recovery scope from a coverage target without a human instruction.

@@ -140,6 +140,12 @@ force-push и молчаливый takeover не являются штатным
 Сначала работайте в изолированном эксперименте, сохраните source/DLL/MAP/log,
 полные proofs и необходимые отрицательные/поведенческие проверки. Затем
 интегрируйте полезный исходник в `recovered/project.json` и руководство модуля.
+Сдаваемый объём должен иметь понятные API и типы, правила владения указателями
+и managed-данными, перечень оставшихся native-зависимостей и команды
+«изменить исходник → собрать полный EXE → подтвердить поведение». Указывайте,
+какая именно правка и на каком уровне проверена. Достижение процента покрытия
+не завершает подсистему; каждый следующий связанный объём улучшает её
+практическое использование и проходит интеграцию в main.
 Обновите обе оси README и ledger. Для принятого отдельного эксперимента можно
 передать `ledger --experiment RELATIVE_REPORT_JSON
 --experiment-verifier RELATIVE_REPORT_JSON=RELATIVE_VERIFY_PY`.
@@ -199,16 +205,21 @@ lock всей камеры не требуется. Локальный build/job
 
 ```powershell
 python tools/recovery.py runtime-assets --installed "C:/Program Files (x86)/Steam/steamapps/common/Cossacks 3" --destination .local/owned-assets
-python decomp/experiments/camera-module-20261016/native_runtime.py --edited-project decomp/.local/my-camera --assets .local/owned-assets --mod-profile none
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/camera-runtime-20261023/native_runtime.py --edited-project decomp/.local/my-camera --assets .local/owned-assets
 ```
 
 Snapshot отказывается идти через reparse points и сохраняет manifest. Малые
 файлы получают SHA, большие — size/mtime provenance; это не объявляется полным
-криптографическим asset proof. A/B разделяют только owned bulk-копию, scripts,
+криптографическим asset proof. Перед запуском проверяются точный состав каталогов,
+содержимое небольших файлов и размеры больших; одного marker-файла недостаточно
+для подтверждения владения. A/B разделяют только owned bulk-копию; scripts,
 mods и INI копируются отдельно; собственный профиль/logs не заменяют пользовательские.
 `none` выключает моды только в **owned** mods.ini. Автоматический harness не
 запускает непроверенный enabled-mod profile. Нужен VS2022 x86 compiler для probe.
 Тестировать только явно созданные PID и основной оконный поток; существующая
 игра пользователя не инъектируется и не завершается. Ни скриншоты, ни фокус/
-клавиатура не подменяют доказательство кадра. После изменения изоляции новый
-native-запуск ещё не выполнялся; fixtures и прежние A/B-SHA имеют свои границы.
+клавиатура не подменяют доказательство кадра. Свежий owned-запуск 23 октября
+дошёл до меню, но native bridge отклонил старт карты; до camera-пробника и
+естественных кадров он не дошёл. Повтор не запускался, guard не ослаблялся.
+См. [точные результаты и границы](decomp/experiments/camera-editability-20261023/README.md).
+Fixtures и прежние A/B-SHA сохраняют свои отдельные границы.
