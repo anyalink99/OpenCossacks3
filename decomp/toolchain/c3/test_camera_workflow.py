@@ -85,6 +85,21 @@ class CameraWorkflowTests(unittest.TestCase):
         finally:
             path.write_bytes(before)
 
+    def test_imported_camera_type_copies_cannot_bypass_abi_contract(self):
+        for unit in ('CameraMotion', 'CameraPresets'):
+            with self.subTest(unit=unit):
+                path = self.project / 'pascal-camera-frame' / (unit + '.pas')
+                before = path.read_bytes()
+                try:
+                    path.write_bytes(before.replace(b'X,Y,Z:Single', b'X,Y,Z:Double')
+                                     .replace(b'X, Y, Z: Single', b'X, Y, Z: Double'))
+                    self.assertNotEqual(before, path.read_bytes())
+                    report = workflow.inspect_project(self.project)
+                    self.assertFalse(report['ready_for_compile'])
+                    self.assertIn('camera_dependency_source_changed', str(report['layers']))
+                finally:
+                    path.write_bytes(before)
+
     def test_refuses_to_create_project_within_accepted_source(self):
         with self.assertRaisesRegex(ValueError, 'outside recovered'):
             workflow.initialize(ROOT / 'recovered' / 'nested')

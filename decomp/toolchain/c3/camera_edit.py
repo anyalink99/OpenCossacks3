@@ -38,6 +38,12 @@ def check_interface(project,settings):
     for source in settings['sources']:
         if source['path'].lower().endswith('.dpr')and sha(inside(project,source['path']).read_bytes())!=source['sha256']:
             raise LinkFailure('camera_exports_changed')
+        # Frame compilation imports private copies of Motion/Presets for their
+        # native types and call ABI. They are dependencies, not additional edit
+        # entry points: changing one must not bypass its owning unit's contract.
+        if source['path'].lower().endswith('.pas')and Path(source['path']).stem.lower()!=unit.lower():
+            if sha(inside(project,source['path']).read_bytes())!=source['sha256']:
+                raise LinkFailure('camera_dependency_source_changed',source['path'])
     source=(directory/(unit+'.pas')).read_text(encoding='utf-8')
     parts=source.split('\nimplementation\n',1)
     if len(parts)!=2 or sha(parts[0].encode('utf-8'))!=settings['camera_interface_sha256']:
