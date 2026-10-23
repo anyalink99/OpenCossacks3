@@ -1,0 +1,3 @@
+{"timestamp":"2026-10-23T04:22:06.590","source":"c3agent","direction":"lifecycle","event":"server_started","process_id":29232}
+{"timestamp":"2026-10-23T04:22:06.592","source":"mcp","direction":"request","method":"initialize","tool":"","request":{"id":1,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"C3CameraOwnedRuntime","version":"1"},"protocolVersion":"2024-11-05"}}}
+{"timestamp":"2026-10-23T04:22:06.766","source":"mcp","direction":"request","method":"tools/call","tool":"start_skirmish","request":{"id":3,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"ai_difficulty":"easy","map_size":"tiny","opponent_country":"pru","peace_time_minutes":15,"player_country":"rus"},"name":"start_skirmish"}}}

@@ -1,0 +1,74 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "purpose": "Read-only guard diagnosis; no recovered source or coverage claim.",
+  "functions": {
+    "IsLanGame": {
+      "va": "0x684010",
+      "bytes": "e82f1908008b404c8b406c80781c000f95c0c3",
+      "instructions": [
+        {
+          "va": "0x684010",
+          "mnemonic": "call",
+          "operands": "0x705944"
+        },
+        {
+          "va": "0x684015",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [eax + 0x4c]"
+        },
+        {
+          "va": "0x684018",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [eax + 0x6c]"
+        },
+        {
+          "va": "0x68401b",
+          "mnemonic": "cmp",
+          "operands": "byte ptr [eax + 0x1c], 0"
+        },
+        {
+          "va": "0x68401f",
+          "mnemonic": "setne",
+          "operands": "al"
+        },
+        {
+          "va": "0x684022",
+          "mnemonic": "ret",
+          "operands": ""
+        }
+      ]
+    },
+    "GetLanMode": {
+      "va": "0x6840a4",
+      "bytes": "e89b1808008b404c8b406c0fb6401cc3",
+      "instructions": [
+        {
+          "va": "0x6840a4",
+          "mnemonic": "call",
+          "operands": "0x705944"
+        },
+        {
+          "va": "0x6840a9",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [eax + 0x4c]"
+        },
+        {
+          "va": "0x6840ac",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [eax + 0x6c]"
+        },
+        {
+          "va": "0x6840af",
+          "mnemonic": "movzx",
+          "operands": "eax, byte ptr [eax + 0x1c]"
+        },
+        {
+          "va": "0x6840b3",
+          "mnemonic": "ret",
+          "operands": ""
+        }
+      ]
+    }
+  },
+  "conclusion": "Both functions read the same byte at record_manager+0x1c; GetLanMode zero-extends it, IsLanGame normalizes nonzero to AL=1. The current boolean guard therefore has the same ordinary truth value. The binding name mismatch does not establish the cause of the observed refusal. No guard bypass, canonical binding change, bridge rebuild or second launch performed."
+}

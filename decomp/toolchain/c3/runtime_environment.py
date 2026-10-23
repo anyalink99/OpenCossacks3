@@ -67,3 +67,50 @@ def snapshot(installed,destination):
     report['configuration']=configure_owned(destination,'none')
     (destination/'owned-assets.json').write_bytes((json.dumps(report,indent=2)+'\n').encode())
     return report
+
+
+def verify_snapshot(directory):
+    """Check an owned copy before any game process may write through its junctions.
+
+    The manifest is provenance, not a trust boundary against a malicious author.
+    Large assets have size provenance only; small assets have content pins.
+    """
+    directory=Path(directory).resolve()
+    if not directory.is_dir():raise ValueError('Owned asset snapshot directory is missing')
+    inventory(directory)  # Reject reparse points anywhere, including mutable trees.
+    manifest=directory/'owned-assets.json'
+    if not manifest.is_file():raise ValueError('Full owned asset snapshot manifest is required')
+    report=json.loads(manifest.read_text(encoding='utf-8'))
+    if Path(report.get('owned_snapshot','')).resolve()!=directory:
+        raise ValueError('Owned asset snapshot path does not match its manifest')
+    source=Path(report.get('source','')).resolve()
+    if source==directory or source in directory.parents or directory in source.parents:
+        raise ValueError('Owned asset snapshot must be separate from the installed source')
+    folders=report.get('folders',{})
+    if not {'data','scripts','mods'}<=folders.keys():
+        raise ValueError('Owned snapshot is missing required asset folders')
+    total=0;small=0;large=0
+    for name,entries in folders.items():
+        if name not in ('data','dlcs','mods','scripts'):raise ValueError('Unknown snapshot asset folder')
+        actual={p.relative_to(directory/name).as_posix():(p,size)for p,size,_ in inventory(directory/name)}
+        expected={row['path']:row for row in entries}
+        if len(expected)!=len(entries)or set(actual)!=set(expected):
+            raise ValueError('Owned asset inventory changed: '+name)
+        for relative,row in expected.items():
+            path,size=actual[relative]
+            # configure_owned deliberately changes only the copied mods.ini.
+            configured=report.get('configuration',{}).get('configs',{}).get(name+'/'+relative)
+            if not configured and size!=row['size']:
+                raise ValueError('Owned asset size changed: '+name+'/'+relative)
+            pin=configured or row.get('sha256')
+            if pin:
+                if hashlib.sha256(path.read_bytes()).hexdigest()!=pin:
+                    raise ValueError('Owned asset content changed: '+name+'/'+relative)
+                small+=1
+            else:large+=1
+            total+=size
+    if not(directory/'steam_api.dll').is_file():raise ValueError('Owned Steam DLL is missing')
+    return {'owned_snapshot':str(directory),'source':str(source),'files':small+large,
+            'bytes':total,'content_pinned_files':small,'size_only_files':large,
+            'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest(),
+            'claim':'No reparse points; exact folder inventories and small-file content pins. Large assets checked by size, not full cryptographic proof.'}

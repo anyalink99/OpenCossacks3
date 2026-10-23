@@ -111,20 +111,29 @@ def verify_edited_image(data, evidence, baseline):
             'placement_report':evidence,'original_equivalence_proven':False}
 
 
-def deployment_image(package):
+def deployment_image(package,require_owned_assets=False):
+    from runtime_environment import verify_snapshot
     deployment=json.loads((package/'deployment.json').read_text(encoding='utf-8'))
     actual=digest((package/'cossacks.exe').read_bytes())
     if actual != deployment.get('exe_sha256'):
         raise ValueError('Runtime package EXE changed after preparation')
     if actual != TARGET and deployment.get('evidence',{}).get('kind') not in ('out_of_line_edit','camera_source_edit'):
         raise ValueError('Runtime package has no validated edited-image provenance')
+    if require_owned_assets:
+        environment=deployment.get('runtime_environment',{})
+        if not environment.get('bulk_assets_owned') or not environment.get('bulk_asset_source') or not environment.get('asset_verification'):
+            raise ValueError('Runtime package has no verified owned asset provenance')
+        assets=verify_snapshot(Path(environment['bulk_asset_source']))
+        if assets!=environment.get('asset_verification'):
+            raise ValueError('Owned asset snapshot changed after package preparation')
     return deployment
 
 
 def prepare(executable, installed, destination, evidence_path=None, baseline=None, mod_profile="copy"):
-    from runtime_environment import copy_tree,configure_owned
+    from runtime_environment import copy_tree,configure_owned,verify_snapshot
     if os.name != 'nt':
         raise RuntimeError('Runtime probe is Windows-only')
+    assets=verify_snapshot(installed)
     data=executable.read_bytes()
     evidence={'kind':'byte_exact_baseline'}
     if digest(data) != TARGET:
@@ -151,8 +160,12 @@ def prepare(executable, installed, destination, evidence_path=None, baseline=Non
             subprocess.run(['powershell','-NoProfile','-Command',command], check=True,
                            creationflags=subprocess.CREATE_NO_WINDOW)
     environment=configure_owned(destination,mod_profile)
+    config=destination/'cossacks.ini'
+    if not config.is_file() or 'GameSaveDirectoryPath=cossacks-deep-owned-' not in config.read_text(encoding='utf-8-sig').replace(' ',''):
+        raise ValueError('Owned runtime profile was not configured; launch refused')
     environment['bulk_assets_owned']=bool((installed/'owned-assets.json').exists())
     environment['bulk_asset_source']=str(installed.resolve())
+    environment['asset_verification']=assets
     (destination/'runtime-environment.json').write_bytes((json.dumps(environment,indent=2)+'\n').encode())
     # Steam development/app identity for an owned installed title; no change
     # to Steam binaries or the installed EXE.
@@ -166,7 +179,7 @@ def run(package, agent, duration=15, startup=12, keep_game=False):
     if os.name != 'nt':
         raise RuntimeError('Runtime probe is Windows-only')
     executable = package/'cossacks.exe'
-    deployment=deployment_image(package)
+    deployment=deployment_image(package,require_owned_assets=True)
     environment=deployment.get('runtime_environment',{})
     if not environment.get('bulk_assets_owned')or environment.get('active_mods_after'):
         raise ValueError('Runtime launch requires full owned assets and a reviewed mod-free baseline; see contributor quickstart')
@@ -310,7 +323,7 @@ def observe(package, agent, duration=12):
             raise RuntimeError('Recorded PID now belongs to another executable')
     finally:
         kernel.CloseHandle(handle)
-    deployment=deployment_image(package)
+    deployment=deployment_image(package,require_owned_assets=True)
     if report.get('owned_test_process_stopped') or report.get('exe_sha256')!=deployment['exe_sha256']:
         raise RuntimeError('Not a continuing owned image test')
     client=NativeClient(agent)
