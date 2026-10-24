@@ -1,16 +1,18 @@
 """Camera-only edited placement: explicit native ABI, x87 scalar constants, PE fixups.
 
-The default graph profile stays unchanged. Edited SEH, managed data, indirect
-control flow, writable/image pointer literals and new undeclared callees reject.
+The default graph profile stays unchanged. Edited SEH, arbitrary managed data,
+indirect control flow, image pointer literals and undeclared callees reject.
+One source-pinned scalar PresetApply recipe reuses its proven native RTTI slot.
 Only original accepted entry points are replaced; compiler placeholders never run.
 """
-import json,struct
+import json,struct,re
+from decimal import Decimal
 from pathlib import Path
 from collections import defaultdict
 import capstone
 from address_link import (LinkFailure,address_fields,decode,image_bytes,load_pe,
                          prove_body,readonly_literal,relocation_types,sha)
-from fixed_image import compile_pascal,inside,pascal_sets,write_json
+from fixed_image import ROOT,compile_pascal,inside,pascal_sets,write_json
 from graph_link import bounded_body,code_symbols
 from library_batch import map_entries,unique_names
 from out_of_line import append_code_section,incoming_references
@@ -49,14 +51,54 @@ def check_interface(project,settings):
     if len(parts)!=2 or sha(parts[0].encode('utf-8'))!=settings['camera_interface_sha256']:
         raise LinkFailure('camera_public_abi_changed')
 
-def edited_body(pe,va,upper):
+def focal_weight_contract(project,settings,row):
+    """One scalar edit in a managed wrapper; never infer lifetime from call counts.
+
+    The complete CameraPresets unit must equal the pinned accepted source,
+    except for the positive decimal multiplier on TargetFocalLength. Thus all
+    record copies, string ownership, their arguments and control flow remain
+    the reviewed Pascal statements. This does not authorize other managed edits.
+    """
+    if settings['camera_unit']!='CameraPresets' or row['name']!='PresetApply':
+        raise LinkFailure('camera_managed_edit_not_supported')
+    name=settings['source_directory']+'/CameraPresets.pas'
+    expected=next(s['sha256']for s in settings['sources']if s['path']==name)
+    canonical=inside(ROOT/'recovered',name).read_bytes()
+    if sha(canonical)!=expected:raise LinkFailure('camera_managed_template_changed')
+    # Match the entire unit: a comment containing a forged function declaration
+    # must not make a textual function extractor approve a different real body.
+    original=canonical.decode('utf-8').replace('\r\n','\n')
+    current=inside(project,name).read_text(encoding='utf-8')
+    assignment='A^.Camera^.TargetFocalLength:=Value^.FocalLength;'
+    if original.count(assignment)!=1:raise LinkFailure('camera_managed_template_changed')
+    before,after=original.split(assignment)
+    pattern=(re.escape(before)+'A\\^\\.Camera\\^\\.TargetFocalLength:=Value\\^\\.FocalLength\\*\\('
+             +r'([0-9]+(?:\.[0-9]+)?)'+r'\);'+re.escape(after))
+    match=re.fullmatch(pattern,current)
+    if not match or not Decimal('0.125')<=Decimal(match[1])<=Decimal('8'):
+        raise LinkFailure('camera_managed_edit_not_supported')
+    return {'kind':'preset_apply_focal_weight','weight':match[1],
+            'canonical_source_sha256':expected,'managed_statements_unchanged':True,
+            'whole_unit_template':True}
+
+def edited_body(pe,va,upper,image_bindings=None):
+    image_bindings=image_bindings or {}
     code,fields=bounded_body(pe,va,upper,profile='recovery')
     for ins in decode(code,va):
-        if any(op.type==3 and op.mem.segment for op in ins.operands):raise LinkFailure('camera_edited_seh_not_supported')
+        # A5 has Capstone's implicit ES destination, not an FS exception frame.
+        # Admit it only for the source-pinned managed recipe; explicit segment
+        # prefixes, REP and other string instructions remain blocked.
+        record_copy=image_bindings and bytes(ins.bytes)==b'\xa5'
+        if any(op.type==3 and op.mem.segment for op in ins.operands)and not record_copy:
+            raise LinkFailure('camera_edited_seh_not_supported')
         if ins.group(capstone.CS_GRP_CALL)or ins.group(capstone.CS_GRP_JUMP):
             if len(ins.operands)!=1 or ins.operands[0].type!=2:raise LinkFailure('camera_edited_indirect_control_flow')
     for field in fields:
         if not field.relative:
+            if field.target in image_bindings:
+                if field.kind!='image_memory' or not field.literal_read or field.read_width!=4:
+                    raise LinkFailure('camera_managed_type_operand_changed')
+                continue
             if field.kind!='image_memory'or not field.literal_read or field.read_width not in (2,4,8,10):
                 raise LinkFailure('camera_edited_image_reference_not_scalar_read')
             if readonly_literal(pe,field.target,field.read_width)is None:raise LinkFailure('camera_edited_writable_literal')
@@ -113,6 +155,7 @@ def place(data,index,changed):
         blob.extend(b'\x90'*((-len(blob))%16));offsets[body['va']]=len(blob);blob.extend(body['code'])
         for field in body['fields']:
             if not field.relative:
+                if field.target in body.get('image_bindings',{}):continue
                 literal=readonly_literal(body['pe'],field.target,field.read_width)
                 if literal is None:raise LinkFailure('camera_literal_lost_readonly_identity')
                 key=(field.read_width,literal)
@@ -136,8 +179,12 @@ def place(data,index,changed):
                 encoded=value.to_bytes(field.width,'little',signed=True)
             else:
                 if field.width!=4:raise LinkFailure('camera_absolute_operand_width')
-                literal=readonly_literal(body['pe'],field.target,field.read_width)
-                target=base+literals[(field.read_width,literal)];encoded=struct.pack('<I',target)
+                if field.target in body.get('image_bindings',{}):
+                    target=body['image_bindings'][field.target]
+                else:
+                    literal=readonly_literal(body['pe'],field.target,field.read_width)
+                    target=base+literals[(field.read_width,literal)]
+                encoded=struct.pack('<I',target)
                 new_rvas.append(placed+field.offset-native.OPTIONAL_HEADER.ImageBase)
             linked[field.offset:field.offset+field.width]=encoded
             patches.append({'offset':field.offset,'width':field.width,'relative':field.relative,'compiled_target':field.target,'placed_target':target})
@@ -145,7 +192,8 @@ def place(data,index,changed):
         offset=offsets[body['va']];blob[offset:offset+len(linked)]=linked
         placements.append({'name':body['row']['name'],'entry_va':body['row']['va'],'old_size':body['row']['size'],
           'compiled_va':body['va'],'placed_va':placed,'new_size':len(linked),'compiled_sha256':sha(original),'placed_sha256':sha(linked),
-          'patches':patches,'entry_checks':body['entry_checks']})
+          'patches':patches,'entry_checks':body['entry_checks'],
+          **({'managed_edit_contract':body['managed_edit_contract']}if body.get('managed_edit_contract')else {})})
     blob.extend(bytes((-len(blob))%4));reloc_offset=len(blob)
     reloc=relocation_directory(native)+make_relocations(new_rvas);blob.extend(reloc)
     result,section=append_code_section(data,blob)
@@ -175,7 +223,7 @@ def apply_camera(project,manifest,rebuilt,coverage):
         maps=(directory/'build/Pilot.map').read_text(encoding='utf-8');names=unique_names(map_entries(maps,pe))
         symbols=code_symbols(maps,pe,settings['camera_unit'],allow_methods=True)
         bindings={names[canonical(r['symbol'])]:r['native_va']for r in settings['camera_bindings']if canonical(r['symbol'])in names}
-        runtime=runtime_bindings(maps,pe,native)
+        runtime=runtime_bindings(maps,pe,native);record_bindings={}
         if settings.get('camera_managed_record_proof'):
             preset=next(r for r in settings['functions']if r['name']=='PresetAdd');sym=symbols[names[canonical(preset['map_symbol'])]]
             _,fields=bounded_body(pe,sym['va'],sym['upper_bound'],profile='recovery',finally_handlers=tuple(runtime))
@@ -183,6 +231,7 @@ def apply_camera(project,manifest,rebuilt,coverage):
             old=settings['camera_managed_record_proof']
             if record_layout(pe,slots[0])!=old['layout']or record_layout(native,old['native_slot'])!=old['layout']:raise LinkFailure('camera_managed_record_layout_changed')
             bindings[slots[0]]=old['native_slot']
+            record_bindings[slots[0]]=old['native_slot']
         for row in settings['functions']:
             all_rows.append(row);va=names[canonical(row['map_symbol'])];symbol=symbols[va]
             original=image_bytes(native,row['va'],row['size'])
@@ -192,9 +241,21 @@ def apply_camera(project,manifest,rebuilt,coverage):
                 patches=prove_body(code,va,pe,original,row['va'],native,bindings,finally_handlers=tuple(runtime.values()))
                 proofs.append({'name':row['name'],'status':'unchanged_exact','patches':patches})
             except LinkFailure:
-                code,fields=edited_body(pe,va,symbol['upper_bound'])
+                image_bindings={};contract=None
+                # Only an already-present record type operand can use the
+                # narrow source contract. New metadata/literals stay rejected.
+                metadata=[f for f in fields if not f.relative and f.target in record_bindings]
+                if metadata:
+                    contract=focal_weight_contract(project,settings,row)
+                    old_fields=address_fields(decode(original,row['va']),row['va'],native)
+                    old_metadata=[f for f in old_fields if not f.relative and f.target in record_bindings.values()]
+                    if len(metadata)!=1 or len(old_metadata)!=1:
+                        raise LinkFailure('camera_managed_type_reference_count_changed')
+                    image_bindings=record_bindings
+                code,fields=edited_body(pe,va,symbol['upper_bound'],image_bindings)
                 if return_abi(code,va)!=return_abi(original,row['va']):raise LinkFailure('camera_return_stack_abi_changed')
-                changed.append({'row':row,'va':va,'code':code,'fields':fields,'bindings':bindings,'pe':pe})
+                changed.append({'row':row,'va':va,'code':code,'fields':fields,'bindings':bindings,'pe':pe,
+                                'image_bindings':image_bindings,'managed_edit_contract':contract})
     placement={}
     if changed:
         image,placement=place(bytes(rebuilt),index,changed);rebuilt[:]=image
@@ -210,7 +271,7 @@ def apply_camera(project,manifest,rebuilt,coverage):
                     result['nasm_reassembled_bytes']+=fallback['size'];result['nasm_reassembled_instructions']+=1;result['opaque_indexed_instruction_bytes']-=fallback['size']
     report={'status':'edited_camera_image_built'if changed else 'unchanged_camera_exact','changed_bodies':len(changed),
       'unchanged_bodies':len(proofs),'sha256':sha(rebuilt),'unchanged_proofs':proofs,**placement,
-      'claim':'Intentional source edit, not a recovery proof. Only accepted camera entries and read-only scalar constants are placed; native boundaries remain native.'}
+      'claim':'Intentional source edit, not a recovery proof. Only accepted camera entries and read-only scalar constants are placed; the source-pinned focal recipe may reuse proven native preset RTTI; native boundaries remain native.'}
     write_json(project/'build/camera-edit-report.json',report)
     return result
 

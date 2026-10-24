@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "weighted_sha256": "65675999ef85bc695835e8a02c50f5676434f5adbab65c8307cf33dc801c51fb",
+  "changed_bodies": [
+    {
+      "name": "PresetApply",
+      "old_size": 594,
+      "new_size": 601
+    }
+  ],
+  "unchanged_bodies": 57,
+  "managed_edit_contract": {
+    "kind": "preset_apply_focal_weight",
+    "weight": "0.5",
+    "canonical_source_sha256": "1fbc66d44e92acf05c87ec3a59f7bf8d87cb97e46b61e60feaf092a4675a9a6e",
+    "managed_statements_unchanged": true,
+    "whole_unit_template": true
+  },
+  "fixtures": {
+    "baseline": {
+      "result": {
+        "status": "passed",
+        "checks": 702,
+        "target_focal_length": 80.0
+      },
+      "source_sha256": "1fbc66d44e92acf05c87ec3a59f7bf8d87cb97e46b61e60feaf092a4675a9a6e",
+      "fixture_source_sha256": "eb70bdc2d2ecd76ee78fde3e1e153b89bbb2fce4ba4f2555c40460c5b316b361",
+      "fixture_executable_sha256": "4cd5709096614c4418cc93635337b841df9260c5b46e08c755550bd49f4b4b31",
+      "mocked_boundaries": [
+        "GetAbsolutePosition",
+        "SetAbsolutePosition",
+        "SetTransformVector",
+        "SetFocalLength",
+        "StartCameraMovement",
+        "ApplyCameraView"
+      ]
+    },
+    "weighted": {
+      "result": {
+        "status": "passed",
+        "checks": 702,
+        "target_focal_length": 40.0
+      },
+      "source_sha256": "787e7e434d4296c60c4da2b96b99190d18454e56e27ba4f1a5c3f789a555dc85",
+      "fixture_source_sha256": "583b2952a15d03384c2be7df82c1343107e5a992b5a01db8ff9a12233c2810ac",
+      "fixture_executable_sha256": "84d6f96eb9ece8990428cd97216551dd3c9844ec6bfd6225d4417ce6472215bc",
+      "mocked_boundaries": [
+        "GetAbsolutePosition",
+        "SetAbsolutePosition",
+        "SetTransformVector",
+        "SetFocalLength",
+        "StartCameraMovement",
+        "ApplyCameraView"
+      ]
+    }
+  },
+  "runtime_tested": false,
+  "scope": "Full mixed EXEs plus compiled owned Pascal fixtures with real Delphi string/record lifetime; no game process or natural frames."
+}
