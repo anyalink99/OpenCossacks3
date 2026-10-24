@@ -2,9 +2,35 @@ import tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
-from runtime_environment import copy_tree,configure_owned,active_mods,inventory,snapshot,verify_snapshot
+from runtime_environment import copy_tree,configure_owned,active_mods,inventory,snapshot,verify_snapshot,bootstrap_owned_profile
 
 class RuntimeEnvironment(unittest.TestCase):
+    def test_hardware_bootstrap_is_owned_minimal_and_source_unchanged(self):
+        with tempfile.TemporaryDirectory()as name:
+            root=Path(name);documents=root/'documents';documents.mkdir()
+            user=documents/'cossacks';user.mkdir();source=user/'hardware.info';source.write_bytes(b'hardware detection')
+            (user/'profile.ini').write_bytes(b'personal configuration')
+            targets=[]
+            for variant in ('baseline','cubic'):
+                package=root/'run'/variant;package.mkdir(parents=True)
+                (package/'cossacks.ini').write_text('GameSaveDirectoryPath=cossacks\n')
+                configure_owned(package,'none')
+                evidence=bootstrap_owned_profile(package,source,documents)
+                target=Path(evidence['destination']);targets.append(target)
+                self.assertEqual(target.read_bytes(),source.read_bytes())
+                self.assertEqual([p.name for p in target.parent.iterdir()],['hardware.info'])
+                with self.assertRaisesRegex(ValueError,'existing owned profile'):
+                    bootstrap_owned_profile(package,source,documents)
+            self.assertNotEqual(targets[0].parent,targets[1].parent)
+            self.assertEqual(source.read_bytes(),b'hardware detection')
+            self.assertEqual((user/'profile.ini').read_bytes(),b'personal configuration')
+    def test_hardware_bootstrap_rejects_profile_escape_before_write(self):
+        with tempfile.TemporaryDirectory()as name:
+            root=Path(name);package=root/'package';package.mkdir();source=root/'hardware.info';source.write_bytes(b'hardware')
+            (package/'cossacks.ini').write_text('GameSaveDirectoryPath=../cossacks\n')
+            with self.assertRaisesRegex(ValueError,'does not match package'):
+                bootstrap_owned_profile(package,source,root)
+            self.assertEqual(sorted(p.name for p in root.iterdir()),['hardware.info','package'])
     def test_owned_config_does_not_change_source(self):
         with tempfile.TemporaryDirectory()as name:
             root=Path(name);source=root/'installed';source.mkdir();(source/'mods.ini').write_text('dir = external\\mod\n dis = False\n')

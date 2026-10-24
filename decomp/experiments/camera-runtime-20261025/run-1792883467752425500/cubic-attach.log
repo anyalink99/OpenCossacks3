@@ -1,0 +1,12 @@
+Python:     64-bit
+DLL:        C:\projects\other\cossacks-camera-runtime-20261023\decomp\.local\camera-owned-runtime-1792883464344020900\camera-probe.dll
+Target PID: 4276 (explicit)
+
+  [+] OpenProcess: pid=4276 handle=0xb0
+  [+] VirtualAllocEx: 0x0b460000 (123 bytes)
+  [+] WriteProcessMemory: 123 bytes
+  [+] LoadLibraryA in target: 0x76980e70
+  [+] CreateRemoteThread: handle=0x1f4
+  [+] LoadLibrary returned in target process
+
+DLL injected into pid=4276. Check C:\Temp\cossacks_inject.log.

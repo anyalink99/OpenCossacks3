@@ -50,11 +50,47 @@ def configure_owned(package,profile='copy'):
         text=config.read_text(encoding='utf-8-sig');text=re.sub(r'(LogFileEnabled\s*=\s*)false',r'\1true',text,flags=re.I)
         text=re.sub(r'(LogFileRoot\s*=\s*)false',r'\1true',text,flags=re.I)
         # Separate owned document/profile directory; never rewrites the user's cossacks profile.
-        text=re.sub(r'(GameSaveDirectoryPath\s*=\s*)[^\r\n]+',r'\1cossacks-deep-owned-'+package.parent.name,text)
+        text=re.sub(r'(GameSaveDirectoryPath\s*=\s*)[^\r\n]+',lambda m:m[1]+'cossacks-deep-owned-'+package.parent.name+'-'+package.name,text)
         config.write_bytes(text.encode('utf-8'))
     return {'profile':profile,'active_mods_before':before,'active_mods_after':active_mods(path),
             'configs':{name:hashlib.sha256((package/name).read_bytes()).hexdigest()for name in ['mods/mods.ini','cossacks.ini']if(package/name).exists()},
             'claim':'Only owned copies edited. Bulk asset provenance and external Workshop paths require separate review.'}
+
+
+def bootstrap_owned_profile(package,hardware_info,documents=None):
+    """Copy only a prior hardware detection result into a fresh owned profile.
+
+    A fresh profile otherwise opens the configuration utility before the game
+    window/context exists. Source hardware.info is read-only; no user profile,
+    mod selection, saved game, or installed config is rewritten.
+    """
+    package,hardware_info=Path(package),Path(hardware_info)
+    if hardware_info.name.lower()!='hardware.info' or not hardware_info.is_file():
+        raise ValueError('An existing hardware.info is required')
+    if hardware_info.is_symlink() or getattr(hardware_info.lstat(),'st_file_attributes',0)&0x400:
+        raise ValueError('Hardware source refuses reparse points')
+    raw=hardware_info.read_bytes()
+    if not raw or len(raw)>1024*1024:raise ValueError('Invalid hardware.info size')
+    text=(package/'cossacks.ini').read_text(encoding='utf-8-sig')
+    values=re.findall(r'GameSaveDirectoryPath\s*=\s*([^\r\n]+)',text)
+    expected='cossacks-deep-owned-'+package.parent.name+'-'+package.name
+    if values!=[expected]:raise ValueError('Owned profile configuration does not match package')
+    if documents is None:
+        import ctypes
+        buffer=ctypes.create_unicode_buffer(32768)
+        if ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,buffer):
+            raise ValueError('Windows Documents folder is unavailable')
+        documents=Path(buffer.value)
+    documents=Path(documents).resolve()
+    destination=documents/expected
+    if destination.parent!=documents or destination.exists():
+        raise ValueError('Preserve existing owned profile')
+    destination.mkdir()
+    target=destination/'hardware.info';target.write_bytes(raw)
+    if hardware_info.read_bytes()!=raw:raise ValueError('Hardware source changed while copying')
+    return {'source':str(hardware_info.resolve()),'destination':str(target),
+            'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),
+            'claim':'Only hardware detection result copied into a fresh owned profile; source remains unchanged.'}
 
 def snapshot(installed,destination):
     installed,destination=Path(installed),Path(destination)

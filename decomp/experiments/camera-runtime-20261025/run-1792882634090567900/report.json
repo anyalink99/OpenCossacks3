@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scratch": "C:\\projects\\other\\cossacks-camera-runtime-20261023\\decomp\\.local\\camera-owned-runtime-1792882627337777600",
+  "status": "failed",
+  "runs": {
+    "baseline": {
+      "exe_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+      "deployment": {
+        "source": "C:\\projects\\other\\cossacks-camera-runtime-20261023\\decomp\\game\\cossacks.exe",
+        "installed": ".local\\owned-assets",
+        "exe_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "evidence": {
+          "kind": "byte_exact_baseline"
+        },
+        "runtime_environment": {
+          "profile": "none",
+          "active_mods_before": [],
+          "active_mods_after": [],
+          "configs": {
+            "mods/mods.ini": "cf8173c19347bc9b89cec6a87f34a58eea15dbfc5d7e5276519cccb7d8f47584",
+            "cossacks.ini": "975040674f10d3728dd6094d1dcab3e40d559382088dc5241df594aeefd20daf"
+          },
+          "claim": "Only owned copies edited. Bulk asset provenance and external Workshop paths require separate review.",
+          "bulk_assets_owned": true,
+          "bulk_asset_source": "C:\\projects\\other\\cossacks-camera-runtime-20261023\\.local\\owned-assets",
+          "asset_verification": {
+            "owned_snapshot": "C:\\projects\\other\\cossacks-camera-runtime-20261023\\.local\\owned-assets",
+            "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Cossacks 3",
+            "files": 17160,
+            "bytes": 7383042646,
+            "content_pinned_files": 17114,
+            "size_only_files": 46,
+            "manifest_sha256": "4377372d20dc1e99ec3f7559fdd1a0feb534d898e21aa502cee5bb57338376a7",
+            "claim": "No reparse points; exact folder inventories and small-file content pins. Large assets checked by size, not full cryptographic proof."
+          }
+        },
+        "created_unix": 1792882761.107762
+      },
+      "map_loaded": false,
+      "explicit_callback_verified": false,
+      "natural_frames_verified": false,
+      "rendered_output_verified": false,
+      "pid": 11752,
+      "owned_process_stopped": true
+    }
+  },
+  "scope": "Owned mod-free assets/profile/PIDs. Explicit manual/full callback checks; natural timer samples only after native map readiness. No rendered-image claim.",
+  "probe_source_sha256": "e6e24662bb9ceb919c95fcb82bb460007cde12ebd29e33117dba89950527abef",
+  "agent_sha256": "cb4d5fa2b686ed36636fc4d463ae4dfa6d31c6cf8078f00ad193781a348f988e",
+  "probe_dll_sha256": "db322e3df3da4d2e71d1cd71b92b87a857bc2bcf215d4b25ff3ac8cd3d97ee88",
+  "guard_probe_dll_sha256": "7e75e92172a76d97b3ef7d6a2fd236cada97964fa1bf88807d1c9ba961f45f09",
+  "error": "Owned guard diagnosis timed out; no reinjection"
+}

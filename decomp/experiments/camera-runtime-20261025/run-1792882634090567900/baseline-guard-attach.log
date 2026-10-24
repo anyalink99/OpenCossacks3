@@ -1,0 +1,12 @@
+Python:     64-bit
+DLL:        C:\projects\other\cossacks-camera-runtime-20261023\decomp\.local\camera-owned-runtime-1792882627337777600\guard-probe.dll
+Target PID: 11752 (explicit)
+
+  [+] OpenProcess: pid=11752 handle=0x17c
+  [+] VirtualAllocEx: 0x0ba80000 (122 bytes)
+  [+] WriteProcessMemory: 122 bytes
+  [+] LoadLibraryA in target: 0x76980e70
+  [+] CreateRemoteThread: handle=0x144
+  [+] LoadLibrary returned in target process
+
+DLL injected into pid=11752. Check C:\Temp\cossacks_inject.log.

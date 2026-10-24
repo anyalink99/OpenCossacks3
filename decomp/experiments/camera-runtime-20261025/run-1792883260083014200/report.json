@@ -1,0 +1,3264 @@
+{
+  "schema": 1,
+  "scratch": "C:\\projects\\other\\cossacks-camera-runtime-20261023\\decomp\\.local\\camera-owned-runtime-1792883256595358800",
+  "status": "failed",
+  "runs": {
+    "baseline": {
+      "exe_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+      "deployment": {
+        "source": "C:\\projects\\other\\cossacks-camera-runtime-20261023\\decomp\\game\\cossacks.exe",
+        "installed": ".local\\owned-assets",
+        "exe_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "evidence": {
+          "kind": "byte_exact_baseline"
+        },
+        "runtime_environment": {
+          "profile": "none",
+          "active_mods_before": [],
+          "active_mods_after": [],
+          "configs": {
+            "mods/mods.ini": "cf8173c19347bc9b89cec6a87f34a58eea15dbfc5d7e5276519cccb7d8f47584",
+            "cossacks.ini": "ed805052faf932ccdb423ae415b8d2f822d54accc565c24d675644d29664c717"
+          },
+          "claim": "Only owned copies edited. Bulk asset provenance and external Workshop paths require separate review.",
+          "bulk_assets_owned": true,
+          "bulk_asset_source": "C:\\projects\\other\\cossacks-camera-runtime-20261023\\.local\\owned-assets",
+          "asset_verification": {
+            "owned_snapshot": "C:\\projects\\other\\cossacks-camera-runtime-20261023\\.local\\owned-assets",
+            "source": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Cossacks 3",
+            "files": 17160,
+            "bytes": 7383042646,
+            "content_pinned_files": 17114,
+            "size_only_files": 46,
+            "manifest_sha256": "4377372d20dc1e99ec3f7559fdd1a0feb534d898e21aa502cee5bb57338376a7",
+            "claim": "No reparse points; exact folder inventories and small-file content pins. Large assets checked by size, not full cryptographic proof."
+          }
+        },
+        "created_unix": 1792883294.967859
+      },
+      "map_loaded": true,
+      "explicit_callback_verified": true,
+      "natural_frames_verified": false,
+      "rendered_output_verified": false,
+      "profile_bootstrap": {
+        "source": "C:\\Users\\stasi\\OneDrive\\\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b\\cossacks\\hardware.info",
+        "destination": "C:\\Users\\stasi\\OneDrive\\\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b\\cossacks-deep-owned-camera-owned-runtime-1792883256595358800-baseline\\hardware.info",
+        "sha256": "534ef299314fd35cb5dfe96c575e06abf12926638937fc8dc3bb0fdc5d5e3788",
+        "bytes": 1129,
+        "claim": "Only hardware detection result copied into a fresh owned profile; source remains unchanged."
+      },
+      "pid": 9588,
+      "guard_observation": {
+        "pid": 9588,
+        "worker_thread": 16268,
+        "engine_thread": 19576,
+        "root": 373899776,
+        "sub": 141089216,
+        "record_manager": 141627328,
+        "mode": 0,
+        "lan": 0,
+        "project": 2,
+        "stage": 7,
+        "fault": 0,
+        "window_count": 6,
+        "dispatch_sent": 1,
+        "dispatch_error": 0,
+        "window_titles": "FormDWSDebugger;NVOpenGLPbuffer;__wglDummyWindowFodder;NVOGLDC invisible;;Cossacks 3;"
+      },
+      "native_events": [
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Live observation captured",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": false,
+            "game_time": 5.547,
+            "player_handle": 539162168,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2137578,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 0,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "in_progress",
+            "victory_state": 0,
+            "resources": {
+              "food": 5000000,
+              "wood": 5000000,
+              "stone": 5000000,
+              "gold": 5000000,
+              "iron": 5000000,
+              "coal": 5000000
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [
+              {
+                "handle": 539162168,
+                "index": 0,
+                "country_id": 24,
+                "team": 0,
+                "color": 0,
+                "human": true,
+                "enemy": false,
+                "ai": false,
+                "objects": 0,
+                "result": "in_progress"
+              },
+              {
+                "handle": 539162032,
+                "index": 1,
+                "country_id": 24,
+                "team": 0,
+                "color": 1,
+                "human": false,
+                "enemy": true,
+                "ai": false,
+                "objects": 0,
+                "result": "in_progress"
+              }
+            ],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "start_skirmish",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Single-player skirmish launch requested through the game state machine",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": true,
+            "game_time": 5.58962,
+            "player_handle": 539162168,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2137625,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 0,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "accepted_handles": 1,
+            "result_handle": 0
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 0,
+            "player_index": -1,
+            "simulation": {
+              "monotonic_time_ms": 2139687,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 0,
+            "player_index": -1,
+            "simulation": {
+              "monotonic_time_ms": 2141718,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 0,
+            "player_index": -1,
+            "simulation": {
+              "monotonic_time_ms": 2143750,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 0,
+            "player_index": -1,
+            "simulation": {
+              "monotonic_time_ms": 2145781,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2147828,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2149875,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2151906,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2153937,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2155968,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2158000,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2160046,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": false,
+            "error_code": 2,
+            "message": "Open a live single-player/skirmish match",
+            "process_id": 9588,
+            "controller_state": 2,
+            "project_mode": 0,
+            "in_live_match": false,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2162078,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 0,
+            "match_result": "not_in_match",
+            "victory_state": 0,
+            "resources": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "gold": 0,
+              "iron": 0,
+              "coal": 0
+            },
+            "population": {
+              "used": 0,
+              "capacity": 0,
+              "free": 0
+            },
+            "peasants": {
+              "total": 0,
+              "idle": 0,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 0,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": false,
+              "seconds_remaining": 0
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [],
+            "alerts": []
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Live observation captured",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": true,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2164109,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": false,
+              "background_progress": false,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 1,
+            "match_result": "in_progress",
+            "victory_state": 0,
+            "resources": {
+              "food": 5000,
+              "wood": 5000,
+              "stone": 5000,
+              "gold": 5000,
+              "iron": 5000,
+              "coal": 5000
+            },
+            "population": {
+              "used": 18,
+              "capacity": 0,
+              "free": -18
+            },
+            "peasants": {
+              "total": 18,
+              "idle": 18,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 18,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": true,
+              "seconds_remaining": 900
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 1008,
+                "net": -1008
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [
+              {
+                "handle": 963337400,
+                "index": 0,
+                "country_id": 4,
+                "team": 1,
+                "color": 0,
+                "human": true,
+                "enemy": false,
+                "ai": false,
+                "objects": 18,
+                "result": "in_progress"
+              },
+              {
+                "handle": 952930192,
+                "index": 1,
+                "country_id": 8,
+                "team": 2,
+                "color": 1,
+                "human": false,
+                "enemy": true,
+                "ai": true,
+                "objects": 18,
+                "result": "in_progress"
+              }
+            ],
+            "alerts": [
+              "peace_time_active_check_territory_before_crossing_or_attacking",
+              "reassign_idle_peasants"
+            ]
+          }
+        },
+        {
+          "tool": "set_simulation_control",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Simulation control applied",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": true,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2164515,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": true,
+              "background_progress": true,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "accepted_handles": 1,
+            "result_handle": 0
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Live observation captured",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": true,
+            "game_time": 0,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2164796,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 0,
+              "efficiency": 0,
+              "control_active": true,
+              "background_progress": true,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 1,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 1,
+            "match_result": "in_progress",
+            "victory_state": 0,
+            "resources": {
+              "food": 5000,
+              "wood": 5000,
+              "stone": 5000,
+              "gold": 5000,
+              "iron": 5000,
+              "coal": 5000
+            },
+            "population": {
+              "used": 18,
+              "capacity": 0,
+              "free": -18
+            },
+            "peasants": {
+              "total": 18,
+              "idle": 18,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 18,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": true,
+              "seconds_remaining": 900
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 1008,
+                "net": -1008
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [
+              {
+                "handle": 963337400,
+                "index": 0,
+                "country_id": 4,
+                "team": 1,
+                "color": 0,
+                "human": true,
+                "enemy": false,
+                "ai": false,
+                "objects": 18,
+                "result": "in_progress"
+              },
+              {
+                "handle": 952930192,
+                "index": 1,
+                "country_id": 8,
+                "team": 2,
+                "color": 1,
+                "human": false,
+                "enemy": true,
+                "ai": true,
+                "objects": 18,
+                "result": "in_progress"
+              }
+            ],
+            "alerts": [
+              "peace_time_active_check_territory_before_crossing_or_attacking",
+              "reassign_idle_peasants"
+            ]
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Live observation captured",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": true,
+            "game_time": 1.234,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2165187,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 4.166,
+              "efficiency": 4.166,
+              "control_active": true,
+              "background_progress": true,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 0,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 1,
+            "match_result": "in_progress",
+            "victory_state": 0,
+            "resources": {
+              "food": 5000,
+              "wood": 5000,
+              "stone": 5000,
+              "gold": 5000,
+              "iron": 5000,
+              "coal": 5000
+            },
+            "population": {
+              "used": 18,
+              "capacity": 0,
+              "free": -18
+            },
+            "peasants": {
+              "total": 18,
+              "idle": 18,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 18,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": true,
+              "seconds_remaining": 898.766
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 1008,
+                "net": -1008
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [
+              {
+                "handle": 963337400,
+                "index": 0,
+                "country_id": 4,
+                "team": 1,
+                "color": 0,
+                "human": true,
+                "enemy": false,
+                "ai": false,
+                "objects": 18,
+                "result": "in_progress"
+              },
+              {
+                "handle": 952930192,
+                "index": 1,
+                "country_id": 8,
+                "team": 2,
+                "color": 1,
+                "human": false,
+                "enemy": true,
+                "ai": true,
+                "objects": 18,
+                "result": "in_progress"
+              }
+            ],
+            "alerts": [
+              "peace_time_active_check_territory_before_crossing_or_attacking",
+              "reassign_idle_peasants"
+            ]
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Live observation captured",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": true,
+            "game_time": 1.534,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2165500,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 3.39,
+              "efficiency": 3.39,
+              "control_active": true,
+              "background_progress": true,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 0,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 1,
+            "match_result": "in_progress",
+            "victory_state": 0,
+            "resources": {
+              "food": 5000,
+              "wood": 5000,
+              "stone": 5000,
+              "gold": 5000,
+              "iron": 5000,
+              "coal": 5000
+            },
+            "population": {
+              "used": 18,
+              "capacity": 0,
+              "free": -18
+            },
+            "peasants": {
+              "total": 18,
+              "idle": 18,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 18,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": true,
+              "seconds_remaining": 898.466
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 1008,
+                "net": -1008
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [
+              {
+                "handle": 963337400,
+                "index": 0,
+                "country_id": 4,
+                "team": 1,
+                "color": 0,
+                "human": true,
+                "enemy": false,
+                "ai": false,
+                "objects": 18,
+                "result": "in_progress"
+              },
+              {
+                "handle": 952930192,
+                "index": 1,
+                "country_id": 8,
+                "team": 2,
+                "color": 1,
+                "human": false,
+                "enemy": true,
+                "ai": true,
+                "objects": 18,
+                "result": "in_progress"
+              }
+            ],
+            "alerts": [
+              "peace_time_active_check_territory_before_crossing_or_attacking",
+              "reassign_idle_peasants"
+            ]
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Live observation captured",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": true,
+            "game_time": 1.856,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2165812,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 2.351,
+              "efficiency": 2.351,
+              "control_active": true,
+              "background_progress": true,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 0,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 1,
+            "match_result": "in_progress",
+            "victory_state": 0,
+            "resources": {
+              "food": 4999,
+              "wood": 5000,
+              "stone": 5000,
+              "gold": 5000,
+              "iron": 5000,
+              "coal": 5000
+            },
+            "population": {
+              "used": 18,
+              "capacity": 0,
+              "free": -18
+            },
+            "peasants": {
+              "total": 18,
+              "idle": 18,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 18,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": true,
+              "seconds_remaining": 898.144
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 1008,
+                "net": -1008
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [
+              {
+                "handle": 963337400,
+                "index": 0,
+                "country_id": 4,
+                "team": 1,
+                "color": 0,
+                "human": true,
+                "enemy": false,
+                "ai": false,
+                "objects": 18,
+                "result": "in_progress"
+              },
+              {
+                "handle": 952930192,
+                "index": 1,
+                "country_id": 8,
+                "team": 2,
+                "color": 1,
+                "human": false,
+                "enemy": true,
+                "ai": true,
+                "objects": 18,
+                "result": "in_progress"
+              }
+            ],
+            "alerts": [
+              "peace_time_active_check_territory_before_crossing_or_attacking",
+              "reassign_idle_peasants"
+            ]
+          }
+        },
+        {
+          "tool": "session_state",
+          "observation": {
+            "ok": true,
+            "error_code": 0,
+            "message": "Live observation captured",
+            "process_id": 9588,
+            "controller_state": 1,
+            "project_mode": 2,
+            "in_live_match": true,
+            "game_time": 2.14,
+            "player_handle": 963337400,
+            "player_index": 0,
+            "simulation": {
+              "monotonic_time_ms": 2166125,
+              "engine_speed_multiplier": 1,
+              "requested_speed_multiplier": 1,
+              "achieved_speed_multiplier": 2.009,
+              "efficiency": 2.009,
+              "control_active": true,
+              "background_progress": true,
+              "paused": false,
+              "cadencer_active": true,
+              "cadencer_progress_depth": 0,
+              "window_minimized": false,
+              "background_progress_stalled": false,
+              "background_stall_duration_ms": 0,
+              "window_foreground": false
+            },
+            "game_mode": 1,
+            "match_result": "in_progress",
+            "victory_state": 0,
+            "resources": {
+              "food": 4999,
+              "wood": 5000,
+              "stone": 5000,
+              "gold": 5000,
+              "iron": 5000,
+              "coal": 5000
+            },
+            "population": {
+              "used": 18,
+              "capacity": 0,
+              "free": -18
+            },
+            "peasants": {
+              "total": 18,
+              "idle": 18,
+              "gathering_or_entering_mine": 0,
+              "building_or_repairing": 0,
+              "gather_orders_by_resource": {
+                "food": 0,
+                "wood": 0,
+                "stone": 0,
+                "gold": 0,
+                "iron": 0,
+                "coal": 0
+              }
+            },
+            "forces": {
+              "own_units": 18,
+              "own_buildings": 0,
+              "visible_enemy_units": 0,
+              "visible_enemy_buildings": 0
+            },
+            "mines": {
+              "count": 0,
+              "workers_inside": 0,
+              "capacity": 0,
+              "free_slots": 0
+            },
+            "hazards": {
+              "famine": false,
+              "mercenary_rebellion": false,
+              "under_attack": false,
+              "asset_loss_or_capture": false
+            },
+            "recent_asset_loss": {
+              "peasants": 0,
+              "buildings": 0,
+              "mines": 0,
+              "cause": "capture_or_destruction_requires_observation"
+            },
+            "peace": {
+              "active": true,
+              "seconds_remaining": 897.86
+            },
+            "resource_flow": {
+              "food": {
+                "income": 0,
+                "consumption": 1008,
+                "net": -1008
+              },
+              "wood": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "stone": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "gold": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "iron": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              },
+              "coal": {
+                "income": 0,
+                "consumption": 0,
+                "net": 0
+              }
+            },
+            "players": [
+              {
+                "handle": 963337400,
+                "index": 0,
+                "country_id": 4,
+                "team": 1,
+                "color": 0,
+                "human": true,
+                "enemy": false,
+                "ai": false,
+                "objects": 18,
+                "result": "in_progress"
+              },
+              {
+                "handle": 952930192,
+                "index": 1,
+                "country_id": 8,
+                "team": 2,
+                "color": 1,
+                "human": false,
+                "enemy": true,
+                "ai": true,
+                "objects": 18,
+                "result": "in_progress"
+              }
+            ],
+            "alerts": [
+              "peace_time_active_check_territory_before_crossing_or_attacking",
+              "reassign_idle_peasants"
+            ]
+          }
+        }
+      ],
+      "map_state": {
+        "ok": true,
+        "error_code": 0,
+        "message": "Live observation captured",
+        "process_id": 9588,
+        "controller_state": 1,
+        "project_mode": 2,
+        "in_live_match": true,
+        "game_time": 0,
+        "player_handle": 963337400,
+        "player_index": 0,
+        "simulation": {
+          "monotonic_time_ms": 2164109,
+          "engine_speed_multiplier": 1,
+          "requested_speed_multiplier": 1,
+          "achieved_speed_multiplier": 0,
+          "efficiency": 0,
+          "control_active": false,
+          "background_progress": false,
+          "paused": false,
+          "cadencer_active": true,
+          "cadencer_progress_depth": 1,
+          "window_minimized": false,
+          "background_progress_stalled": false,
+          "background_stall_duration_ms": 0,
+          "window_foreground": false
+        },
+        "game_mode": 1,
+        "match_result": "in_progress",
+        "victory_state": 0,
+        "resources": {
+          "food": 5000,
+          "wood": 5000,
+          "stone": 5000,
+          "gold": 5000,
+          "iron": 5000,
+          "coal": 5000
+        },
+        "population": {
+          "used": 18,
+          "capacity": 0,
+          "free": -18
+        },
+        "peasants": {
+          "total": 18,
+          "idle": 18,
+          "gathering_or_entering_mine": 0,
+          "building_or_repairing": 0,
+          "gather_orders_by_resource": {
+            "food": 0,
+            "wood": 0,
+            "stone": 0,
+            "gold": 0,
+            "iron": 0,
+            "coal": 0
+          }
+        },
+        "forces": {
+          "own_units": 18,
+          "own_buildings": 0,
+          "visible_enemy_units": 0,
+          "visible_enemy_buildings": 0
+        },
+        "mines": {
+          "count": 0,
+          "workers_inside": 0,
+          "capacity": 0,
+          "free_slots": 0
+        },
+        "hazards": {
+          "famine": false,
+          "mercenary_rebellion": false,
+          "under_attack": false,
+          "asset_loss_or_capture": false
+        },
+        "recent_asset_loss": {
+          "peasants": 0,
+          "buildings": 0,
+          "mines": 0,
+          "cause": "capture_or_destruction_requires_observation"
+        },
+        "peace": {
+          "active": true,
+          "seconds_remaining": 900
+        },
+        "resource_flow": {
+          "food": {
+            "income": 0,
+            "consumption": 1008,
+            "net": -1008
+          },
+          "wood": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          },
+          "stone": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          },
+          "gold": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          },
+          "iron": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          },
+          "coal": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          }
+        },
+        "players": [
+          {
+            "handle": 963337400,
+            "index": 0,
+            "country_id": 4,
+            "team": 1,
+            "color": 0,
+            "human": true,
+            "enemy": false,
+            "ai": false,
+            "objects": 18,
+            "result": "in_progress"
+          },
+          {
+            "handle": 952930192,
+            "index": 1,
+            "country_id": 8,
+            "team": 2,
+            "color": 1,
+            "human": false,
+            "enemy": true,
+            "ai": true,
+            "objects": 18,
+            "result": "in_progress"
+          }
+        ],
+        "alerts": [
+          "peace_time_active_check_territory_before_crossing_or_attacking",
+          "reassign_idle_peasants"
+        ]
+      },
+      "advancing_map_state": {
+        "ok": true,
+        "error_code": 0,
+        "message": "Live observation captured",
+        "process_id": 9588,
+        "controller_state": 1,
+        "project_mode": 2,
+        "in_live_match": true,
+        "game_time": 2.14,
+        "player_handle": 963337400,
+        "player_index": 0,
+        "simulation": {
+          "monotonic_time_ms": 2166125,
+          "engine_speed_multiplier": 1,
+          "requested_speed_multiplier": 1,
+          "achieved_speed_multiplier": 2.009,
+          "efficiency": 2.009,
+          "control_active": true,
+          "background_progress": true,
+          "paused": false,
+          "cadencer_active": true,
+          "cadencer_progress_depth": 0,
+          "window_minimized": false,
+          "background_progress_stalled": false,
+          "background_stall_duration_ms": 0,
+          "window_foreground": false
+        },
+        "game_mode": 1,
+        "match_result": "in_progress",
+        "victory_state": 0,
+        "resources": {
+          "food": 4999,
+          "wood": 5000,
+          "stone": 5000,
+          "gold": 5000,
+          "iron": 5000,
+          "coal": 5000
+        },
+        "population": {
+          "used": 18,
+          "capacity": 0,
+          "free": -18
+        },
+        "peasants": {
+          "total": 18,
+          "idle": 18,
+          "gathering_or_entering_mine": 0,
+          "building_or_repairing": 0,
+          "gather_orders_by_resource": {
+            "food": 0,
+            "wood": 0,
+            "stone": 0,
+            "gold": 0,
+            "iron": 0,
+            "coal": 0
+          }
+        },
+        "forces": {
+          "own_units": 18,
+          "own_buildings": 0,
+          "visible_enemy_units": 0,
+          "visible_enemy_buildings": 0
+        },
+        "mines": {
+          "count": 0,
+          "workers_inside": 0,
+          "capacity": 0,
+          "free_slots": 0
+        },
+        "hazards": {
+          "famine": false,
+          "mercenary_rebellion": false,
+          "under_attack": false,
+          "asset_loss_or_capture": false
+        },
+        "recent_asset_loss": {
+          "peasants": 0,
+          "buildings": 0,
+          "mines": 0,
+          "cause": "capture_or_destruction_requires_observation"
+        },
+        "peace": {
+          "active": true,
+          "seconds_remaining": 897.86
+        },
+        "resource_flow": {
+          "food": {
+            "income": 0,
+            "consumption": 1008,
+            "net": -1008
+          },
+          "wood": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          },
+          "stone": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          },
+          "gold": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          },
+          "iron": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          },
+          "coal": {
+            "income": 0,
+            "consumption": 0,
+            "net": 0
+          }
+        },
+        "players": [
+          {
+            "handle": 963337400,
+            "index": 0,
+            "country_id": 4,
+            "team": 1,
+            "color": 0,
+            "human": true,
+            "enemy": false,
+            "ai": false,
+            "objects": 18,
+            "result": "in_progress"
+          },
+          {
+            "handle": 952930192,
+            "index": 1,
+            "country_id": 8,
+            "team": 2,
+            "color": 1,
+            "human": false,
+            "enemy": true,
+            "ai": true,
+            "objects": 18,
+            "result": "in_progress"
+          }
+        ],
+        "alerts": [
+          "peace_time_active_check_territory_before_crossing_or_attacking",
+          "reassign_idle_peasants"
+        ]
+      },
+      "camera_observation": {
+        "pid": 9588,
+        "worker_thread": 17604,
+        "engine_thread": 19576,
+        "error": 0,
+        "ready": 1,
+        "count_before": 1,
+        "count_after": 1,
+        "before_x": 43.7880325,
+        "requested_x": 171.788025,
+        "destination_x": 171.788025,
+        "duration_ms": 600,
+        "explicit_delta_ms": 100,
+        "natural": [
+          {
+            "elapsed": 0,
+            "smooth_x": 43.7880325,
+            "transform_x": 43.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.0465851016,
+            "smooth_x": 45.6824989,
+            "transform_x": 45.6824989,
+            "moving": 1,
+            "ms": 2166328
+          },
+          {
+            "elapsed": 0.101461805,
+            "smooth_x": 52.6089554,
+            "transform_x": 52.6089554,
+            "moving": 1,
+            "ms": 2166390
+          },
+          {
+            "elapsed": 0.156078994,
+            "smooth_x": 63.9963188,
+            "transform_x": 63.9963188,
+            "moving": 1,
+            "ms": 2166437
+          },
+          {
+            "elapsed": 0.2102689,
+            "smooth_x": 78.8129578,
+            "transform_x": 78.8129578,
+            "moving": 1,
+            "ms": 2166500
+          },
+          {
+            "elapsed": 0.266031921,
+            "smooth_x": 96.4651337,
+            "transform_x": 96.4651337,
+            "moving": 1,
+            "ms": 2166562
+          },
+          {
+            "elapsed": 0.322537839,
+            "smooth_x": 115.323013,
+            "transform_x": 115.323013,
+            "moving": 1,
+            "ms": 2166609
+          },
+          {
+            "elapsed": 0.360394806,
+            "smooth_x": 127.690895,
+            "transform_x": 127.690895,
+            "moving": 1,
+            "ms": 2166671
+          },
+          {
+            "elapsed": 0.432820708,
+            "smooth_x": 148.794693,
+            "transform_x": 148.794693,
+            "moving": 1,
+            "ms": 2166718
+          },
+          {
+            "elapsed": 0.481062442,
+            "smooth_x": 159.773575,
+            "transform_x": 159.773575,
+            "moving": 1,
+            "ms": 2166765
+          },
+          {
+            "elapsed": 0.534397125,
+            "smooth_x": 168.049347,
+            "transform_x": 168.049347,
+            "moving": 1,
+            "ms": 2166828
+          },
+          {
+            "elapsed": 0.587610364,
+            "smooth_x": 171.653412,
+            "transform_x": 171.653412,
+            "moving": 1,
+            "ms": 2166875
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 116.693092,
+            "transform_x": 116.693092,
+            "moving": 0,
+            "ms": 2166921
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 115.361916,
+            "transform_x": 115.361916,
+            "moving": 0,
+            "ms": 2166984
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 114.059822,
+            "transform_x": 114.059822,
+            "moving": 0,
+            "ms": 2167031
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 112.736084,
+            "transform_x": 112.736084,
+            "moving": 0,
+            "ms": 2167093
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 111.394478,
+            "transform_x": 111.394478,
+            "moving": 0,
+            "ms": 2167140
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 110.030701,
+            "transform_x": 110.030701,
+            "moving": 0,
+            "ms": 2167203
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 108.642082,
+            "transform_x": 108.642082,
+            "moving": 0,
+            "ms": 2167250
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 107.300316,
+            "transform_x": 107.300316,
+            "moving": 0,
+            "ms": 2167312
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 105.905159,
+            "transform_x": 105.905159,
+            "moving": 0,
+            "ms": 2167359
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 104.526192,
+            "transform_x": 104.526192,
+            "moving": 0,
+            "ms": 2167421
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 103.118515,
+            "transform_x": 103.118515,
+            "moving": 0,
+            "ms": 2167484
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 101.704407,
+            "transform_x": 101.704407,
+            "moving": 0,
+            "ms": 2167531
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 100.466011,
+            "transform_x": 100.466011,
+            "moving": 0,
+            "ms": 2167578
+          }
+        ],
+        "manual": [
+          {
+            "elapsed": 0,
+            "smooth_x": 43.7880325,
+            "transform_x": 43.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.100000001,
+            "smooth_x": 52.3624077,
+            "transform_x": 43.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.200000003,
+            "smooth_x": 75.7880325,
+            "transform_x": 43.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.300000012,
+            "smooth_x": 107.788033,
+            "transform_x": 43.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.400000006,
+            "smooth_x": 139.788025,
+            "transform_x": 43.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.5,
+            "smooth_x": 163.213654,
+            "transform_x": 43.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 171.788025,
+            "transform_x": 43.7880325,
+            "moving": 0,
+            "ms": 2166281
+          }
+        ],
+        "frame": [
+          {
+            "elapsed": 0,
+            "smooth_x": 43.7880325,
+            "transform_x": 43.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.100000001,
+            "smooth_x": 52.3624077,
+            "transform_x": 52.3624077,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.200000003,
+            "smooth_x": 75.7880325,
+            "transform_x": 75.7880325,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.300000012,
+            "smooth_x": 107.788033,
+            "transform_x": 107.788033,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.400000006,
+            "smooth_x": 139.788025,
+            "transform_x": 139.788025,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.5,
+            "smooth_x": 163.213654,
+            "transform_x": 163.213654,
+            "moving": 1,
+            "ms": 2166281
+          },
+          {
+            "elapsed": 0.600000024,
+            "smooth_x": 171.788025,
+            "transform_x": 171.788025,
+            "moving": 0,
+            "ms": 2166281
+          }
+        ]
+      },
+      "owned_process_stopped": true
+    }
+  },
+  "scope": "Owned mod-free assets/profile/PIDs. Explicit manual/full callback checks; natural timer samples only after native map readiness. No rendered-image claim.",
+  "probe_source_sha256": "cc00c4dc0896f96f33a131779fd5ef61c5674c93525236a816b61c5eaa9cab59",
+  "agent_sha256": "cb4d5fa2b686ed36636fc4d463ae4dfa6d31c6cf8078f00ad193781a348f988e",
+  "probe_dll_sha256": "09e797b557169c1a42a226dd5a78e27f5314c7a586c65d282214ba3c8128d791",
+  "guard_probe_dll_sha256": "ff463d12443e25996595f0512e407c5765e7f4500993fe7f381872777e92a361",
+  "error": "Unexpected natural smoothing curve"
+}
