@@ -196,6 +196,20 @@ lock всей камеры не требуется. Локальный build/job
 
 ## Native runtime — отдельный уровень
 
+Перед правкой камеры проверьте реальные типы и зависимости:
+
+```powershell
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/toolchain/c3/camera_contract.py
+```
+
+Этот fresh verifier компилирует текущие три camera units, проверяет 105 размеров/
+смещений/ширин, выдаёт 18 `stdcall` API и классифицирует bindings по установленным
+Pascal VA и секциям EXE. Сохраняются DPR/EXE/MAP/log. Его можно передать в
+`validate --proof-script`; он не запускает игру и не доказывает поведение.
+`CameraMotion.TCameraPreset` — borrowed view на 117 байт,
+`CameraPresets.TCameraPreset` — owning-record на 120 байт. Прежде чем менять
+managed-данные или lifetime, сверяйтесь с [полным контрактом](decomp/recovered/CAMERA.md).
+
 После установки нового мода наблюдался script-compile modal; причинная связь,
 точный виновный мод/строка не подтверждены. Старые пакеты разделяли mods/scripts с установкой, и игра сама
 перезаписывала общий mods.ini. Не восстанавливайте его поверх нового выбора

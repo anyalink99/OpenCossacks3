@@ -50,7 +50,8 @@ nil-safe bootstrap. `CameraInfoSaveFromCurrentView` и `CameraInfoLoadToCurrentV
 | Данные | Контракт |
 | --- | --- |
 | `PLiveCamera`, `PCamera`, `PCameraFrame` | Заимствованные представления одного engine-owned объекта; каждый слой описывает нужные ему поля. Не выделять/освобождать объект через эти records и не менять offsets/packing |
-| `TCameraPreset` / `PCameraPreset` | Имя `string[20]`, Target и RelativePosition, остальные параметры и две `AnsiString`. `PresetAdd` выделяет пресет, `PresetDeleteIndex` освобождает его; полученный указатель принадлежит менеджеру и не живёт после удаления |
+| `CameraPresets.TCameraPreset` / `PCameraPreset` | Owning-record размером 120 байт: имя `string[20]`, векторы, параметры и две `AnsiString`. `PresetAdd` выделяет пресет, `PresetDeleteIndex` освобождает его; полученный указатель принадлежит менеджеру и не живёт после удаления |
+| `CameraMotion.TCameraPreset` | Заимствованный префикс размером 117 байт с теми же нужными движению полями до `Flag74`. Он не заменяет owning-record размером 120 байт для `New`, `Dispose`, полного присваивания или RTTI/managed lifetime |
 | `Fallback`, `Previous` | Встроенные значения `TPresetManager`. `PresetByName/Index` при промахе возвращают адрес Fallback, а не nil; проверять индекс до изменения именованного пресета |
 | `PropertyA`, `PropertyB` | Managed `AnsiString` с Delphi RTL. Использовать доказанные операции присваивания/удаления, не копировать весь record через сырой `Move` и не обнулять живую память |
 | Transform, Bounds, TargetObject, MarkedObject | Заимствованные engine-owned указатели. Их lifetime и scene/container операции остаются native-границами |
@@ -61,6 +62,40 @@ nil-safe bootstrap. `CameraInfoSaveFromCurrentView` и `CameraInfoLoadToCurrentV
 представлением объекта: сохраняйте квалификацию имени при работе с несколькими
 слоями. `ValueXXX`, `FactorXXX` и `ModeXXX` фиксируют наблюдаемое смещение,
 а не полностью установленную семантику. `TCameraFrame` имеет 980 байт.
+
+Контракт можно проверить без запуска игры:
+
+```powershell
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/toolchain/c3/camera_contract.py
+```
+
+Проверка импортирует **реальные исходники** трёх слоёв в отдельную console-программу
+и закреплённым Delphi проверяет 105 размеров, смещений и ширин полей девяти
+представлений. В частности, общие поля borrowed camera views и manager smoothing
+должны перекрываться в тех же местах, обе `AnsiString` пресета — лежать по
+`$6C/$70`, а строки живой камеры — по `$1E4/$1E8`. Это проверка ABI, не
+разрешение выделять engine-owned объекты через частичные records. Отрицательная
+проверка действительно вставляет поле перед `SmoothRelative`, обновляет
+interface hash и компилирует: независимый контроль native offsets всё равно
+отвергает сдвиг. `Mode1C8` с одинаковой шириной Byte/Boolean не получает новой
+семантики от проверки раскладки.
+
+Результат — `decomp/.local/camera-contract-verification.json` и каталог
+`camera-contract-verification-probe/` с DPR/EXE/MAP/compiler log. В JSON также
+перечислены декларации всех 18 установленных `stdcall` API и **все** bindings
+каждого слоя с native VA, установленным Pascal-владельцем и использующими этот
+адрес принятыми телами. `GetCameraInfoManager` разрешается в уже установленный
+`C3NativePrimitives.sub_00710270` (`00710270`); `BoundedTarget` — в
+`TCameraFrameView.ComputeBoundedTarget`. Aliases не увеличивают число тел.
+Внешние bindings классифицируются по секции EXE: VMT `UnitClass` находится
+в исполняемой секции, поэтому этот признак сам по себе не объявляет адрес
+невосстановленной функцией. Это перечень объявленных возможностей и статических
+ссылок proof, не трасса вызовов и не счётчик оставшихся функций.
+
+Для своей копии можно передать `--project decomp/.local/my-camera`; у этой
+отдельной команды пути отсчитываются от текущего каталога. Её можно использовать
+как `validate --proof-script decomp/toolchain/c3/camera_contract.py`.
+[Свежая проверка и сохранённые артефакты](../experiments/camera-completion-20261025/contract-report.json).
 
 Из корня репозитория:
 

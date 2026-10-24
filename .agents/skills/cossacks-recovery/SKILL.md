@@ -34,6 +34,11 @@ this workflow; no permission or publication authority is inferred from this file
    subsystem. Do not leave useful accepted code only in an experiment.
    Behavior tests state whether they cover fixtures, explicit callbacks, natural
    frames or rendered output. These are different claims.
+   For camera edits also run decomp/toolchain/c3/camera_contract.py under the guarded
+   workflow. Its real-source Delphi probe checks native layouts; its binding
+   inventory resolves exact installed Pascal entries without treating all CODE
+   addresses as functions. Partial borrowed views are not owning allocation or
+   managed-copy types (Motion preset 117 bytes, owning Presets record 120 bytes).
 6. Update both README progress axes and the accepted ledger; commit reviewable work.
    Use guarded validate/publish. A stale base must be integrated and revalidated;
    no reset/stash/force-push shortcuts. Release abandoned claims explicitly.
