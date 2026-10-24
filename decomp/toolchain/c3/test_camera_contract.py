@@ -14,6 +14,7 @@ from address_link import load_pe
 class CameraContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        (ROOT/'.local').mkdir(exist_ok=True)
         cls.manifest = json.loads((ROOT/'recovered/project.json').read_text(encoding='utf-8'))
         cls.native = load_pe((ROOT/'game/cossacks.exe').read_bytes())
 
