@@ -103,8 +103,9 @@ python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/cam
 сохраняет два owned процесса: baseline PID 21228 и cubic PID 4276; оба загрузили
 карты с 18 units и продвигающимся игровым временем. Отдельные явные motion/full
 frame callbacks прошли шаги 0..600 мс по 100 мс. Затем **естественный таймер**
-выполнил переход на 8 единиц за 600 мс: 25 наблюдений каждого процесса
-подтвердили cosine/cubic кривые по реальному elapsed, применение к transform
+выполнил переход на 8 единиц за 600 мс игрового elapsed: 12 phase-наблюдений
+baseline и 13 cubic (609/640 мс wall clock до остановки) подтвердили разные
+кривые по реальному elapsed, применение к transform
 и завершение движения. Cubic EXE имеет SHA-256
 `c27908ee3a8cf5a4274c04683c48467b5299305df7468f9ecf625193521a08d0`;
 это изменение движения, а не managed-рецепт выше.
