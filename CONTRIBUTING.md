@@ -237,3 +237,12 @@ mods и INI копируются отдельно; собственный про
 естественных кадров он не дошёл. Повтор не запускался, guard не ослаблялся.
 См. [точные результаты и границы](decomp/experiments/camera-editability-20261023/README.md).
 Fixtures и прежние A/B-SHA сохраняют свои отдельные границы.
+
+25 октября новый harness `decomp/experiments/camera-runtime-20261025/native_runtime.py`
+устранил first-run configuration blocker копированием `--hardware-info` в
+owned-профиль без изменения исходного профиля или guard. Baseline/cubic загрузили
+собственные карты; явные и естественные переходы 0..600 мс подтвердили разные
+кривые и настоящий transform. Natural-сценарий сохранял `Bounded=0`, высоту
+включённой и временно выключал/восстанавливал `Flag26C`. Активные границы,
+обычный idle/input, rendering и native-исполнение нового managed-рецепта остаются
+отдельными проверками. [Отчёт и команда воспроизведения](decomp/recovered/CAMERA.md).
