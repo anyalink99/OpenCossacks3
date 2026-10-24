@@ -1,12 +1,13 @@
 {
   "status": "passed",
   "command": "python tools/recovery.py run --claim a37b2a52-d4c8-41e9-87f3-de8d8d81bbab -- python -m unittest discover -s decomp/toolchain/c3 -p test_camera_contract.py -v",
-  "tests": 4,
+  "tests": 5,
   "controls": [
     "Compile an actual inserted byte before SmoothRelative after updating interface hash: native field offset and size mismatch rejects",
     "Out-of-image native binding rejects",
     "CODE-resident UnitClass VMT is section-classified without claiming it is an unrecovered function",
-    "BoundedTarget method alias and pre-existing GetCameraInfoManager resolve to installed Pascal at exact native VAs"
+    "BoundedTarget method alias and pre-existing GetCameraInfoManager resolve to installed Pascal at exact native VAs",
+    "Archived DPR/EXE/MAP/compiler log retain exact frozen report hashes, including line endings"
   ],
   "runtime_tested": false
 }

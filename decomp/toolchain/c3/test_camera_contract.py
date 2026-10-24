@@ -45,6 +45,13 @@ class CameraContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'outside native image'):
             contract.boundary_inventory(manifest, self.native)
 
+    def test_archived_compiler_artifacts_retain_frozen_bytes(self):
+        archive = ROOT/'experiments/camera-completion-20261025'
+        report = json.loads((archive/'contract-report.json').read_text(encoding='utf-8'))
+        for name, expected in report['probe_artifacts'].items():
+            with self.subTest(artifact=name):
+                self.assertEqual(digest((archive/'contract-report-probe'/name).read_bytes()), expected)
+
     def test_actual_compiler_detects_shift_even_after_interface_hash_updated(self):
         # Give the mutated interface its own declared hash. A hash-only check
         # would pass; native offsets must still reject the compiler's result.

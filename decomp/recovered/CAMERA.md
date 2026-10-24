@@ -234,11 +234,47 @@ python decomp/decomp.py mixed build --project .local/my-camera --allow-changes -
 
 Изменённый SEH/finally, новые managed данные, косвенные вызовы/переходы,
 запись по абсолютным адресам и новые необъявленные helper-вызовы отвергаются.
-Поэтому весь модуль не обещает произвольного редактирования любой функции:
-пресеты с managed lifetime требуют отдельного расширения backend. Типовые
+Для managed-пресетов поддержан один ограниченный рецепт ниже; произвольное
+изменение lifetime или любой функции модуля пока не поддерживается. Типовые
 алгоритмические правки движения/нормализации/ограничений проходят тот же строгий
 путь сборки; конкретный пример, доказанный A/B, — cubic-интерполяция выше.
 Compiler-only тела не заменяют нативные зависимости.
+
+### Ограниченная правка managed-пресета
+
+В собственной baseline-копии `pascal-camera-presets/CameraPresets.pas` можно
+заменить только присваивание сглаженной целевой фокусной длины в `PresetApply`:
+
+```pascal
+A^.Camera^.TargetFocalLength:=Value^.FocalLength*(0.5);
+```
+
+Исходная строка заканчивается `:=Value^.FocalLength;`. Backend принимает decimal
+multiplier от **0.125 до 8**; вся остальная единица `CameraPresets` должна точно
+совпадать с закреплённым canonical source. Одновременно менять другие выражения
+этой единицы нельзя. Затем используйте обычные `camera inspect` и `camera build`
+в своей копии. Изменение относится только к сглаженному пути; мгновенное
+применение, порядок managed-копирования, прежняя фокусная длина, `Previous` и
+`Fallback` сохраняют прежние операции.
+
+Размещение разрешает только прежний 120-байтный RTTI-slot `TCameraPreset` и
+неизменённую структуру record/string lifetime, read-only scalar literal и
+loader fixups. Это не поддержка новых строк, RTTI, SEH или общих managed edits.
+Свежий полный baseline совпал с исходным EXE; коэффициент 0.5 увеличил
+`PresetApply` **594 → 601 байт**, остальные 57 тел трёх camera-слоёв повторно
+доказаны. Скомпилированные Delphi-фикстуры прошли по 702 проверки baseline и
+правки: target focal 80 → 40, сто циклов копирования/присваивания обеих настоящих
+`AnsiString`, независимость копий, сохранение Previous/Fallback и мгновенного
+пути. Шесть engine helpers здесь заменены явно обозначенными fixture-функциями;
+это **не проверка изменённого EXE в игровом процессе**.
+
+Fresh verifier:
+
+```powershell
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/camera-managed-20261025/verify.py
+```
+
+[Полные доказательства размещения и фикстур](../experiments/camera-managed-20261025/verification-report.json).
 
 | Оставшаяся граница | Примеры явных bindings | Что это ограничивает |
 | --- | --- | --- |
