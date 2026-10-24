@@ -1,0 +1,4041 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "native_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "sources": [
+    {
+      "path": "pascal-camera-presets/CameraPresets.pas",
+      "sha256": "1fbc66d44e92acf05c87ec3a59f7bf8d87cb97e46b61e60feaf092a4675a9a6e"
+    },
+    {
+      "path": "pascal-camera-motion/CameraMotion.pas",
+      "sha256": "162b4c44b89b725838047226b18c6e8d34969de2e814f478a5933ef298a1b1cb"
+    },
+    {
+      "path": "pascal-camera-frame/CameraFrame.pas",
+      "sha256": "c4e8cfec7636a5ede568f1b0e508d6f371252d3df07e01d65c1dc7d34a1c78be"
+    }
+  ],
+  "layout": {
+    "checks": 105,
+    "observed": {
+      "CameraPresets.TLiveCamera": "864",
+      "CameraPresets.TLiveCamera.Transform": "68:4",
+      "CameraPresets.TLiveCamera.Direction": "72:4",
+      "CameraPresets.TLiveCamera.Up": "76:4",
+      "CameraPresets.TLiveCamera.FocalLength": "160:4",
+      "CameraPresets.TLiveCamera.DepthOfView": "164:4",
+      "CameraPresets.TLiveCamera.TargetObject": "180:4",
+      "CameraPresets.TLiveCamera.RelativeDestination": "332:12",
+      "CameraPresets.TLiveCamera.TargetDestination": "344:12",
+      "CameraPresets.TLiveCamera.Moving": "356:1",
+      "CameraPresets.TLiveCamera.Factor1C0": "448:4",
+      "CameraPresets.TLiveCamera.Step1C4": "452:4",
+      "CameraPresets.TLiveCamera.Mode1C9": "457:1",
+      "CameraPresets.TLiveCamera.Mode1CA": "458:1",
+      "CameraPresets.TLiveCamera.Mode1CB": "459:1",
+      "CameraPresets.TLiveCamera.PropertyA": "484:4",
+      "CameraPresets.TLiveCamera.PropertyB": "488:4",
+      "CameraMotion.TCamera": "948",
+      "CameraMotion.TCamera.Transform": "68:4",
+      "CameraMotion.TCamera.Direction": "72:4",
+      "CameraMotion.TCamera.Up": "76:4",
+      "CameraMotion.TCamera.FocalLength": "160:4",
+      "CameraMotion.TCamera.DepthOfView": "164:4",
+      "CameraMotion.TCamera.TargetObject": "180:4",
+      "CameraMotion.TCamera.RelativeDestination": "332:12",
+      "CameraMotion.TCamera.TargetDestination": "344:12",
+      "CameraMotion.TCamera.Moving": "356:1",
+      "CameraMotion.TCamera.Factor1C0": "448:4",
+      "CameraMotion.TCamera.Step1C4": "452:4",
+      "CameraMotion.TCamera.Mode1C9": "457:1",
+      "CameraMotion.TCamera.Mode1CA": "458:1",
+      "CameraMotion.TCamera.Mode1CB": "459:1",
+      "CameraMotion.TCamera.PropertyA": "484:4",
+      "CameraMotion.TCamera.PropertyB": "488:4",
+      "CameraMotion.TCamera.Presets": "232:4",
+      "CameraMotion.TCamera.Name": "236:21",
+      "CameraMotion.TCamera.Elapsed": "304:4",
+      "CameraMotion.TCamera.SmoothRelative": "768:12",
+      "CameraMotion.TCamera.SmoothTarget": "780:12",
+      "CameraMotion.TCamera.Bounded": "796:1",
+      "CameraMotion.TCamera.Elastic": "799:1",
+      "CameraMotion.TCamera.Bounds": "820:4",
+      "CameraMotion.TCamera.BoundInset": "836:4",
+      "CameraFrame.TCameraFrame": "980",
+      "CameraFrame.TCameraFrame.Transform": "68:4",
+      "CameraFrame.TCameraFrame.Direction": "72:4",
+      "CameraFrame.TCameraFrame.Up": "76:4",
+      "CameraFrame.TCameraFrame.FocalLength": "160:4",
+      "CameraFrame.TCameraFrame.DepthOfView": "164:4",
+      "CameraFrame.TCameraFrame.TargetObject": "180:4",
+      "CameraFrame.TCameraFrame.RelativeDestination": "332:12",
+      "CameraFrame.TCameraFrame.TargetDestination": "344:12",
+      "CameraFrame.TCameraFrame.Moving": "356:1",
+      "CameraFrame.TCameraFrame.Factor1C0": "448:4",
+      "CameraFrame.TCameraFrame.Step1C4": "452:4",
+      "CameraFrame.TCameraFrame.Mode1C9": "457:1",
+      "CameraFrame.TCameraFrame.Mode1CA": "458:1",
+      "CameraFrame.TCameraFrame.Mode1CB": "459:1",
+      "CameraFrame.TCameraFrame.PropertyA": "484:4",
+      "CameraFrame.TCameraFrame.PropertyB": "488:4",
+      "CameraFrame.TCameraFrame.Presets": "232:4",
+      "CameraFrame.TCameraFrame.Name": "236:21",
+      "CameraFrame.TCameraFrame.Elapsed": "304:4",
+      "CameraFrame.TCameraFrame.SmoothRelative": "768:12",
+      "CameraFrame.TCameraFrame.SmoothTarget": "780:12",
+      "CameraFrame.TCameraFrame.Bounded": "796:1",
+      "CameraFrame.TCameraFrame.Elastic": "799:1",
+      "CameraFrame.TCameraFrame.Bounds": "820:4",
+      "CameraFrame.TCameraFrame.BoundInset": "836:4",
+      "CameraFrame.TCameraFrame.Timer2E8": "744:8",
+      "CameraFrame.TCameraFrame.SkipHeight": "797:1",
+      "CameraFrame.TCameraFrame.ProgressEnabled": "798:1",
+      "CameraFrame.TCameraFrame.FollowTime": "552:4",
+      "CameraPresets.TCameraPreset": "120",
+      "CameraPresets.TCameraPreset.Name": "0:21",
+      "CameraPresets.TCameraPreset.Target": "24:12",
+      "CameraPresets.TCameraPreset.RelativePosition": "36:12",
+      "CameraPresets.TCameraPreset.PropertyA": "108:4",
+      "CameraPresets.TCameraPreset.PropertyB": "112:4",
+      "CameraPresets.TCameraPreset.Flag74": "116:1",
+      "CameraMotion.TCameraPreset": "117",
+      "CameraMotion.TCameraPreset.Name": "0:21",
+      "CameraMotion.TCameraPreset.Target": "24:12",
+      "CameraMotion.TCameraPreset.RelativePosition": "36:12",
+      "CameraMotion.TCameraPreset.PropertyA": "108:4",
+      "CameraMotion.TCameraPreset.PropertyB": "112:4",
+      "CameraMotion.TCameraPreset.Flag74": "116:1",
+      "CameraPresets.TPresetManager": "288",
+      "CameraPresets.TPresetManager.Items": "4:4",
+      "CameraPresets.TPresetManager.Count": "8:4",
+      "CameraPresets.TPresetManager.Capacity": "12:4",
+      "CameraPresets.TPresetManager.Fallback": "20:120",
+      "CameraPresets.TPresetManager.Previous": "140:120",
+      "CameraPresets.TPresetManager.Smoothing": "272:1",
+      "CameraPresets.TPresetManager.SmoothingTime": "276:4",
+      "CameraPresets.TPresetManager.Camera": "284:4",
+      "CameraMotion.TPresetManager": "280",
+      "CameraMotion.TPresetManager.SmoothingTime": "276:4",
+      "CameraFrame.TMotionManager": "280",
+      "CameraFrame.TMotionManager.Context": "268:4",
+      "CameraFrame.TMotionManager.Smoothing": "272:1",
+      "CameraFrame.TMotionManager.SmoothingTime": "276:4",
+      "CameraFrame.TProgressTime": "16",
+      "CameraFrame.TProgressTime.DeltaTime": "0:8",
+      "CameraFrame.TProgressTime.NewTime": "8:8"
+    }
+  },
+  "probe_sha256": "ec09dff050bb5c7e30925edb65658c490c68fd9766dbcf135b032c01ebb1079e",
+  "probe_artifacts": {
+    "CameraLayout.dpr": "cf72a9f51fed1bb37b7026ca2f55be43b5944a3da7d384cc4f3bd107ae145a5a",
+    "CameraLayout.exe": "ec09dff050bb5c7e30925edb65658c490c68fd9766dbcf135b032c01ebb1079e",
+    "CameraLayout.map": "84a6d59d74ad05a33c54c44dd0ab140b1b04fce10a20101c1ecbf494696b259c",
+    "compiler.log": "81d57739658edd6d3e496661d3de40750f303aed568cfc4de4f15f6631a0cbb6"
+  },
+  "script_api": [
+    {
+      "name": "AddCameraInfo",
+      "declaration": "procedure AddCameraInfo(const Name: AnsiString); stdcall;",
+      "native_va": 6291008
+    },
+    {
+      "name": "DeleteCameraInfo",
+      "declaration": "procedure DeleteCameraInfo(const Name: AnsiString); stdcall;",
+      "native_va": 6292744
+    },
+    {
+      "name": "GetCameraInfoCount",
+      "declaration": "function GetCameraInfoCount: Integer; stdcall;",
+      "native_va": 6291068
+    },
+    {
+      "name": "GetCameraInfoNameByIndex",
+      "declaration": "function GetCameraInfoNameByIndex(Index: Integer): AnsiString; stdcall;",
+      "native_va": 6291088
+    },
+    {
+      "name": "SetCameraInfoSmoothingChange",
+      "declaration": "procedure SetCameraInfoSmoothingChange(Value: Boolean); stdcall;",
+      "native_va": 6292920
+    },
+    {
+      "name": "GetCameraInfoSmoothingChange",
+      "declaration": "function GetCameraInfoSmoothingChange: Boolean; stdcall;",
+      "native_va": 6292980
+    },
+    {
+      "name": "SetCameraInfoSmoothingTime",
+      "declaration": "procedure SetCameraInfoSmoothingTime(Value: Single); stdcall;",
+      "native_va": 6292864
+    },
+    {
+      "name": "GetCameraInfoSmoothingTime",
+      "declaration": "function GetCameraInfoSmoothingTime: Single; stdcall;",
+      "native_va": 6292952
+    },
+    {
+      "name": "CameraInfoAssignFromCamera",
+      "declaration": "procedure CameraInfoAssignFromCamera(const Name, FromName: AnsiString); stdcall;",
+      "native_va": 6292560
+    },
+    {
+      "name": "CameraInfoSaveFromCurrentView",
+      "declaration": "procedure CameraInfoSaveFromCurrentView(const Name: AnsiString); stdcall;",
+      "native_va": 6291168
+    },
+    {
+      "name": "CameraInfoLoadToCurrentView",
+      "declaration": "procedure CameraInfoLoadToCurrentView(const Name: AnsiString); stdcall;",
+      "native_va": 6292368
+    },
+    {
+      "name": "CameraInfoNormalizeToElastic",
+      "declaration": "procedure CameraInfoNormalizeToElastic(const Name: AnsiString); stdcall;",
+      "native_va": 6291372
+    },
+    {
+      "name": "CameraInfoNormalizeToFreeRotation",
+      "declaration": "procedure CameraInfoNormalizeToFreeRotation(const Name: AnsiString); stdcall;",
+      "native_va": 6291488
+    },
+    {
+      "name": "CameraInfoReadDepthOfView",
+      "declaration": "function CameraInfoReadDepthOfView(const Name: AnsiString): Single; stdcall;",
+      "native_va": 6293744
+    },
+    {
+      "name": "CameraInfoWriteDepthOfView",
+      "declaration": "procedure CameraInfoWriteDepthOfView(const Name: AnsiString; const Value: Single); stdcall;",
+      "native_va": 6293872
+    },
+    {
+      "name": "CameraInfoReadProperties",
+      "declaration": "function CameraInfoReadProperties(const Name: AnsiString; var TX,TY,TZ,CX,CY,CZ: Single): Boolean; stdcall;",
+      "native_va": 6292188
+    },
+    {
+      "name": "CameraInfoLoadWithProperties",
+      "declaration": "function CameraInfoLoadWithProperties(TX,TY,TZ,CX,CY,CZ:Single):Boolean;stdcall;",
+      "native_va": 6291604
+    },
+    {
+      "name": "CameraInfoSaveWithProperties",
+      "declaration": "function CameraInfoSaveWithProperties(const Name:AnsiString;TX,TY,TZ,CX,CY,CZ:Single):Boolean;stdcall;",
+      "native_va": 6291936
+    }
+  ],
+  "layers": [
+    {
+      "unit": "CameraPresets",
+      "installed_functions": [
+        {
+          "name": "TNativePresetManager.IndexOf",
+          "va": 8036420,
+          "size": 165
+        },
+        {
+          "name": "TNativePresetManager.DeleteIndex",
+          "va": 8036668,
+          "size": 57
+        },
+        {
+          "name": "TNativeLiveCamera.Capture",
+          "va": 8033768,
+          "size": 295
+        },
+        {
+          "name": "InitPreset",
+          "va": 8036056,
+          "size": 175
+        },
+        {
+          "name": "GetCameraManager",
+          "va": 7406208,
+          "size": 18
+        },
+        {
+          "name": "PresetAdd",
+          "va": 8036588,
+          "size": 79
+        },
+        {
+          "name": "PresetDeleteName",
+          "va": 8036728,
+          "size": 32
+        },
+        {
+          "name": "PresetByName",
+          "va": 8036760,
+          "size": 31
+        },
+        {
+          "name": "PresetByIndex",
+          "va": 8036792,
+          "size": 19
+        },
+        {
+          "name": "PresetAssign",
+          "va": 8036812,
+          "size": 66
+        },
+        {
+          "name": "PresetApply",
+          "va": 8036924,
+          "size": 594
+        },
+        {
+          "name": "AddCameraInfo",
+          "va": 6291008,
+          "size": 60
+        },
+        {
+          "name": "GetCameraInfoCount",
+          "va": 6291068,
+          "size": 17
+        },
+        {
+          "name": "GetCameraInfoNameByIndex",
+          "va": 6291088,
+          "size": 77
+        },
+        {
+          "name": "CameraInfoSaveFromCurrentView",
+          "va": 6291168,
+          "size": 202
+        },
+        {
+          "name": "CameraInfoNormalizeToElastic",
+          "va": 6291372,
+          "size": 114
+        },
+        {
+          "name": "CameraInfoNormalizeToFreeRotation",
+          "va": 6291488,
+          "size": 114
+        },
+        {
+          "name": "CameraInfoLoadWithProperties",
+          "va": 6291604,
+          "size": 331
+        },
+        {
+          "name": "CameraInfoSaveWithProperties",
+          "va": 6291936,
+          "size": 250
+        },
+        {
+          "name": "CameraInfoReadProperties",
+          "va": 6292188,
+          "size": 180
+        },
+        {
+          "name": "CameraInfoLoadToCurrentView",
+          "va": 6292368,
+          "size": 192
+        },
+        {
+          "name": "CameraInfoAssignFromCamera",
+          "va": 6292560,
+          "size": 183
+        },
+        {
+          "name": "DeleteCameraInfo",
+          "va": 6292744,
+          "size": 119
+        },
+        {
+          "name": "SetCameraInfoSmoothingTime",
+          "va": 6292864,
+          "size": 51
+        },
+        {
+          "name": "SetCameraInfoSmoothingChange",
+          "va": 6292920,
+          "size": 29
+        },
+        {
+          "name": "GetCameraInfoSmoothingTime",
+          "va": 6292952,
+          "size": 28
+        },
+        {
+          "name": "GetCameraInfoSmoothingChange",
+          "va": 6292980,
+          "size": 20
+        },
+        {
+          "name": "CameraInfoReadDepthOfView",
+          "va": 6293744,
+          "size": 126
+        },
+        {
+          "name": "CameraInfoWriteDepthOfView",
+          "va": 6293872,
+          "size": 118
+        }
+      ],
+      "binding_counts": {
+        "native_executable_section": 65,
+        "installed_pascal": 55
+      },
+      "bindings": [
+        {
+          "symbol": "System.GetCmdShow",
+          "native_va": 4199520,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.GetSpace",
+          "native_va": 4200236,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.GetSpaceAt",
+          "native_va": 4200336,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.InternalFreeMem",
+          "native_va": 4202424,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.FillAfterGap",
+          "native_va": 4202460,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.FillAfterGap",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.FreeCurAlloc",
+          "native_va": 4203120,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MergeCommit",
+          "native_va": 4203196,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NewCommit",
+          "native_va": 4203336,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NewCommitAt",
+          "native_va": 4203380,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@GetMem",
+          "native_va": 4206204,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@FreeMem",
+          "native_va": 4206252,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.ErrorAt",
+          "native_va": 4206616,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.Move",
+          "native_va": 4206852,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.Move",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@Close",
+          "native_va": 4208712,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@PStrNCpy",
+          "native_va": 4208860,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetAdd",
+            "PresetAssign"
+          ]
+        },
+        {
+          "symbol": "System.@ValLong",
+          "native_va": 4209792,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@ValLong",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@isNECWindows",
+          "native_va": 4211632,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.TObject.Free",
+          "native_va": 4212084,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.TObject.Free",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyReRaise",
+          "native_va": 4213092,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyNonDelphiException",
+          "native_va": 4213120,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyExcept",
+          "native_va": 4213156,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.CheckJmp",
+          "native_va": 4213220,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.CheckJmp",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyExceptFinally",
+          "native_va": 4213252,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyTerminate",
+          "native_va": 4213292,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyUnhandled",
+          "native_va": 4213320,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@HandleAnyException",
+          "native_va": 4213352,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@HandleFinally",
+          "native_va": 4214044,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@HandleFinally",
+            "unit": "System"
+          },
+          "accepted_body_callers": [
+            "TNativePresetManager.IndexOf",
+            "DeleteCameraInfo"
+          ]
+        },
+        {
+          "symbol": "System.@RaiseAgain",
+          "native_va": 4214140,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@DoneExcept",
+          "native_va": 4214224,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@TryFinallyExit",
+          "native_va": 4214272,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@TryFinallyExit",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MapToRunError",
+          "native_va": 4214296,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@ExceptionHandler",
+          "native_va": 4214456,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.SetExceptionHandler",
+          "native_va": 4214616,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.UnsetExceptionHandler",
+          "native_va": 4214648,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MakeErrorMessage",
+          "native_va": 4215116,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.ExitDll",
+          "native_va": 4215208,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.WriteErrorMessage",
+          "native_va": 4215256,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrClr",
+          "native_va": 4215808,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrClr",
+            "unit": "System"
+          },
+          "accepted_body_callers": [
+            "InitPreset",
+            "GetCameraInfoNameByIndex",
+            "DeleteCameraInfo"
+          ]
+        },
+        {
+          "symbol": "System.@LStrArrayClr",
+          "native_va": 4215844,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrArrayClr",
+            "unit": "System"
+          },
+          "accepted_body_callers": [
+            "TNativePresetManager.IndexOf"
+          ]
+        },
+        {
+          "symbol": "System.@LStrAsg",
+          "native_va": 4215892,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrAsg",
+            "unit": "System"
+          },
+          "accepted_body_callers": [
+            "TNativeLiveCamera.Capture"
+          ]
+        },
+        {
+          "symbol": "System.@LStrLAsg",
+          "native_va": 4215960,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrLAsg",
+            "unit": "System"
+          },
+          "accepted_body_callers": [
+            "DeleteCameraInfo"
+          ]
+        },
+        {
+          "symbol": "System.@NewAnsiString",
+          "native_va": 4216004,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrFromPCharLen",
+          "native_va": 4216048,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrFromPCharLen",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrFromString",
+          "native_va": 4216420,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TNativePresetManager.IndexOf",
+            "GetCameraInfoNameByIndex"
+          ]
+        },
+        {
+          "symbol": "System.@LStrFromArray",
+          "native_va": 4216432,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrFromArray",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrToString",
+          "native_va": 4216476,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrToString",
+            "unit": "System"
+          },
+          "accepted_body_callers": [
+            "AddCameraInfo",
+            "CameraInfoSaveFromCurrentView",
+            "CameraInfoNormalizeToElastic",
+            "CameraInfoNormalizeToFreeRotation",
+            "CameraInfoSaveWithProperties",
+            "CameraInfoReadProperties",
+            "CameraInfoLoadToCurrentView",
+            "CameraInfoAssignFromCamera",
+            "DeleteCameraInfo",
+            "CameraInfoReadDepthOfView",
+            "CameraInfoWriteDepthOfView"
+          ]
+        },
+        {
+          "symbol": "System.@WStrClr",
+          "native_va": 4217672,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@WStrArrayClr",
+          "native_va": 4217696,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@WStrAsg",
+          "native_va": 4217732,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@InitializeArray",
+          "native_va": 4219268,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@Initialize",
+          "native_va": 4219416,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@FinalizeRecord",
+          "native_va": 4219428,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@FinalizeArray",
+          "native_va": 4219504,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@Finalize",
+          "native_va": 4219740,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@CopyRecord",
+          "native_va": 4220040,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetAssign",
+            "PresetApply"
+          ]
+        },
+        {
+          "symbol": "System.@CopyArray",
+          "native_va": 4220324,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@New",
+          "native_va": 4220568,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetAdd"
+          ]
+        },
+        {
+          "symbol": "System.@Dispose",
+          "native_va": 4220588,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TNativePresetManager.DeleteIndex"
+          ]
+        },
+        {
+          "symbol": "System.@DynArrayClear",
+          "native_va": 4222588,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@DynArrayAsg",
+          "native_va": 4222648,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyModuleUnload",
+          "native_va": 4224300,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@IntfClear",
+          "native_va": 4224540,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@IntfClear",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@IntfCopy",
+          "native_va": 4224564,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@IntfCopy",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.LCIDToCodePage",
+          "native_va": 4225848,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.Finalization",
+          "native_va": 4225964,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.System",
+          "native_va": 4226048,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "SysInit.InitThreadTLS",
+          "native_va": 4226312,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "SysInit.@GetTls",
+          "native_va": 4226380,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.GetAbsolutePosition",
+          "native_va": 5022760,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetApply"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.SetAbsolutePosition",
+          "native_va": 5022788,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetApply"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.SetTransformVector",
+          "native_va": 8981712,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetApply"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.SetFocalLength",
+          "native_va": 5040316,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetApply"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.Vector4To3",
+          "native_va": 4858204,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "AffineVectorFromVector",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "PresetApply"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.ApplyCameraView",
+          "native_va": 8033280,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "ApplyCameraView",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "PresetApply"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.MakeVector",
+          "native_va": 4858248,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetApply",
+            "CameraInfoLoadWithProperties",
+            "CameraInfoSaveWithProperties"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.SubtractVector",
+          "native_va": 4859140,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorSubtract3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "CameraInfoLoadWithProperties",
+            "CameraInfoSaveWithProperties"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.SetTransformPosition",
+          "native_va": 8981760,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "CameraInfoLoadWithProperties"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.StartCameraMovement",
+          "native_va": 8019268,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "StartCameraMovement",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "PresetApply",
+            "CameraInfoLoadWithProperties"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.NamesEqual",
+          "native_va": 4242992,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TNativePresetManager.IndexOf"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.ListAdd",
+          "native_va": 4344740,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PresetAdd"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.ListDelete",
+          "native_va": 4344816,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TNativePresetManager.DeleteIndex"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.InitPreset",
+          "native_va": 8036056,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "InitPreset",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "PresetAdd"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.GetDMScriptRoot",
+          "native_va": 7362884,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "AddCameraInfo",
+            "GetCameraInfoCount",
+            "GetCameraInfoNameByIndex",
+            "CameraInfoSaveFromCurrentView",
+            "CameraInfoNormalizeToElastic",
+            "CameraInfoNormalizeToFreeRotation",
+            "CameraInfoLoadWithProperties",
+            "CameraInfoSaveWithProperties",
+            "CameraInfoReadProperties",
+            "CameraInfoLoadToCurrentView",
+            "CameraInfoAssignFromCamera",
+            "DeleteCameraInfo",
+            "SetCameraInfoSmoothingTime",
+            "SetCameraInfoSmoothingChange",
+            "GetCameraInfoSmoothingTime",
+            "GetCameraInfoSmoothingChange",
+            "CameraInfoReadDepthOfView",
+            "CameraInfoWriteDepthOfView"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.ListGetItem",
+          "native_va": 4345168,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TNativePresetManager.IndexOf",
+            "TNativePresetManager.DeleteIndex",
+            "PresetByName",
+            "PresetByIndex"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.PresetIndexOf",
+          "native_va": 8036420,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TNativePresetManager.IndexOf",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "PresetAdd",
+            "PresetDeleteName",
+            "PresetByName",
+            "CameraInfoSaveFromCurrentView",
+            "CameraInfoNormalizeToElastic",
+            "CameraInfoNormalizeToFreeRotation",
+            "CameraInfoSaveWithProperties",
+            "CameraInfoReadProperties",
+            "CameraInfoLoadToCurrentView",
+            "CameraInfoAssignFromCamera",
+            "CameraInfoReadDepthOfView",
+            "CameraInfoWriteDepthOfView"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.TNativePresetManager.GetItem",
+          "native_va": 4345168,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TNativePresetManager.IndexOf",
+            "TNativePresetManager.DeleteIndex",
+            "PresetByName",
+            "PresetByIndex"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.TNativePresetManager.DeleteItem",
+          "native_va": 4344816,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TNativePresetManager.DeleteIndex"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.TNativePresetManager.IndexOf",
+          "native_va": 8036420,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TNativePresetManager.IndexOf",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "PresetAdd",
+            "PresetDeleteName",
+            "PresetByName",
+            "CameraInfoSaveFromCurrentView",
+            "CameraInfoNormalizeToElastic",
+            "CameraInfoNormalizeToFreeRotation",
+            "CameraInfoSaveWithProperties",
+            "CameraInfoReadProperties",
+            "CameraInfoLoadToCurrentView",
+            "CameraInfoAssignFromCamera",
+            "CameraInfoReadDepthOfView",
+            "CameraInfoWriteDepthOfView"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.PresetAdd",
+          "native_va": 8036588,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PresetAdd",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "AddCameraInfo"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.PresetDeleteIndex",
+          "native_va": 8036668,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TNativePresetManager.DeleteIndex",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "PresetDeleteName"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.TNativePresetManager.DeleteIndex",
+          "native_va": 8036668,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TNativePresetManager.DeleteIndex",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "PresetDeleteName"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.PresetAssign",
+          "native_va": 8036812,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PresetAssign",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "PresetApply",
+            "CameraInfoAssignFromCamera"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.PresetApply",
+          "native_va": 8036924,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PresetApply",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "CameraInfoLoadToCurrentView"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.CaptureCameraView",
+          "native_va": 8033768,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TNativeLiveCamera.Capture",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "CameraInfoSaveFromCurrentView",
+            "CameraInfoSaveWithProperties"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.TNativeLiveCamera.Capture",
+          "native_va": 8033768,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TNativeLiveCamera.Capture",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "CameraInfoSaveFromCurrentView",
+            "CameraInfoSaveWithProperties"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.NormalizeElastic",
+          "native_va": 8055704,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "NormalizePresetElastic",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "CameraInfoNormalizeToElastic"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.NormalizeFreeRotation",
+          "native_va": 8056316,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "NormalizePresetFree",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "CameraInfoNormalizeToFreeRotation"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.GetCameraInfoManager",
+          "native_va": 7406192,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "sub_00710270",
+            "unit": "C3NativePrimitives"
+          },
+          "accepted_body_callers": [
+            "GetCameraManager",
+            "AddCameraInfo",
+            "GetCameraInfoCount",
+            "GetCameraInfoNameByIndex",
+            "CameraInfoSaveFromCurrentView",
+            "CameraInfoNormalizeToElastic",
+            "CameraInfoNormalizeToFreeRotation",
+            "CameraInfoLoadWithProperties",
+            "CameraInfoSaveWithProperties",
+            "CameraInfoReadProperties",
+            "CameraInfoLoadToCurrentView",
+            "CameraInfoAssignFromCamera",
+            "DeleteCameraInfo",
+            "SetCameraInfoSmoothingTime",
+            "SetCameraInfoSmoothingChange",
+            "GetCameraInfoSmoothingTime",
+            "GetCameraInfoSmoothingChange",
+            "CameraInfoReadDepthOfView",
+            "CameraInfoWriteDepthOfView"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.GetCameraManager",
+          "native_va": 7406208,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "GetCameraManager",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "CameraInfoLoadWithProperties"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.PresetByIndex",
+          "native_va": 8036792,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PresetByIndex",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "GetCameraInfoNameByIndex",
+            "CameraInfoSaveFromCurrentView",
+            "CameraInfoNormalizeToElastic",
+            "CameraInfoNormalizeToFreeRotation",
+            "CameraInfoLoadToCurrentView",
+            "CameraInfoAssignFromCamera"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.PresetByName",
+          "native_va": 8036760,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PresetByName",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "CameraInfoSaveWithProperties",
+            "CameraInfoReadProperties",
+            "CameraInfoReadDepthOfView",
+            "CameraInfoWriteDepthOfView"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.PresetDeleteName",
+          "native_va": 8036728,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PresetDeleteName",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": [
+            "DeleteCameraInfo"
+          ]
+        },
+        {
+          "symbol": "CameraPresets.AddCameraInfo",
+          "native_va": 6291008,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "AddCameraInfo",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.DeleteCameraInfo",
+          "native_va": 6292744,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "DeleteCameraInfo",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.GetCameraInfoCount",
+          "native_va": 6291068,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "GetCameraInfoCount",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.GetCameraInfoNameByIndex",
+          "native_va": 6291088,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "GetCameraInfoNameByIndex",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.SetCameraInfoSmoothingChange",
+          "native_va": 6292920,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SetCameraInfoSmoothingChange",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.GetCameraInfoSmoothingChange",
+          "native_va": 6292980,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "GetCameraInfoSmoothingChange",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.SetCameraInfoSmoothingTime",
+          "native_va": 6292864,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SetCameraInfoSmoothingTime",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.GetCameraInfoSmoothingTime",
+          "native_va": 6292952,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "GetCameraInfoSmoothingTime",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoAssignFromCamera",
+          "native_va": 6292560,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoAssignFromCamera",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoSaveFromCurrentView",
+          "native_va": 6291168,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoSaveFromCurrentView",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoLoadToCurrentView",
+          "native_va": 6292368,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoLoadToCurrentView",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoNormalizeToElastic",
+          "native_va": 6291372,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoNormalizeToElastic",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoNormalizeToFreeRotation",
+          "native_va": 6291488,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoNormalizeToFreeRotation",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoReadDepthOfView",
+          "native_va": 6293744,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoReadDepthOfView",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoWriteDepthOfView",
+          "native_va": 6293872,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoWriteDepthOfView",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoReadProperties",
+          "native_va": 6292188,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoReadProperties",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoLoadWithProperties",
+          "native_va": 6291604,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoLoadWithProperties",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraPresets.CameraInfoSaveWithProperties",
+          "native_va": 6291936,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraInfoSaveWithProperties",
+            "unit": "CameraPresets"
+          },
+          "accepted_body_callers": []
+        }
+      ]
+    },
+    {
+      "unit": "CameraMotion",
+      "installed_functions": [
+        {
+          "name": "StartCameraMovement",
+          "va": 8019268,
+          "size": 862
+        },
+        {
+          "name": "ApplyCameraView",
+          "va": 8033280,
+          "size": 486
+        },
+        {
+          "name": "UpdateCameraMovement",
+          "va": 8021712,
+          "size": 488
+        },
+        {
+          "name": "SetMode1C9",
+          "va": 8031252,
+          "size": 37
+        },
+        {
+          "name": "SetMode1CA",
+          "va": 8031596,
+          "size": 37
+        },
+        {
+          "name": "SetMode1CB",
+          "va": 8031636,
+          "size": 37
+        },
+        {
+          "name": "NormalizeRelative",
+          "va": 8053412,
+          "size": 122
+        },
+        {
+          "name": "PrepareInterpolation",
+          "va": 8051828,
+          "size": 1281
+        },
+        {
+          "name": "BoundDestination",
+          "va": 8050136,
+          "size": 518
+        }
+      ],
+      "binding_counts": {
+        "native_executable_section": 53,
+        "installed_pascal": 33
+      },
+      "bindings": [
+        {
+          "symbol": "System.GetCmdShow",
+          "native_va": 4199520,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.GetSpace",
+          "native_va": 4200236,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.GetSpaceAt",
+          "native_va": 4200336,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.InternalFreeMem",
+          "native_va": 4202424,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.FillAfterGap",
+          "native_va": 4202460,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.FillAfterGap",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.FreeCurAlloc",
+          "native_va": 4203120,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MergeCommit",
+          "native_va": 4203196,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NewCommit",
+          "native_va": 4203336,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NewCommitAt",
+          "native_va": 4203380,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@FreeMem",
+          "native_va": 4206252,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.ErrorAt",
+          "native_va": 4206616,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.Move",
+          "native_va": 4206852,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.Move",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@COS",
+          "native_va": 4207620,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateCameraMovement"
+          ]
+        },
+        {
+          "symbol": "System.@Close",
+          "native_va": 4208712,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@PStrNCpy",
+          "native_va": 4208860,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "System.@ValLong",
+          "native_va": 4209792,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@ValLong",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@isNECWindows",
+          "native_va": 4211632,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.TObject.Free",
+          "native_va": 4212084,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.TObject.Free",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyReRaise",
+          "native_va": 4213092,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyNonDelphiException",
+          "native_va": 4213120,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyExcept",
+          "native_va": 4213156,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.CheckJmp",
+          "native_va": 4213220,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.CheckJmp",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyExceptFinally",
+          "native_va": 4213252,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyTerminate",
+          "native_va": 4213292,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyUnhandled",
+          "native_va": 4213320,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@HandleAnyException",
+          "native_va": 4213352,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@HandleFinally",
+          "native_va": 4214044,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@HandleFinally",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@RaiseAgain",
+          "native_va": 4214140,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@DoneExcept",
+          "native_va": 4214224,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@TryFinallyExit",
+          "native_va": 4214272,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@TryFinallyExit",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MapToRunError",
+          "native_va": 4214296,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@ExceptionHandler",
+          "native_va": 4214456,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.SetExceptionHandler",
+          "native_va": 4214616,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.UnsetExceptionHandler",
+          "native_va": 4214648,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MakeErrorMessage",
+          "native_va": 4215116,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.ExitDll",
+          "native_va": 4215208,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.WriteErrorMessage",
+          "native_va": 4215256,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrClr",
+          "native_va": 4215808,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrClr",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrAsg",
+          "native_va": 4215892,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrAsg",
+            "unit": "System"
+          },
+          "accepted_body_callers": [
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "System.@NewAnsiString",
+          "native_va": 4216004,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrFromPCharLen",
+          "native_va": 4216048,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrFromPCharLen",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrFromArray",
+          "native_va": 4216432,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrFromArray",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyModuleUnload",
+          "native_va": 4224300,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.LCIDToCodePage",
+          "native_va": 4225848,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.Finalization",
+          "native_va": 4225964,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.System",
+          "native_va": 4226048,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "SysInit.InitThreadTLS",
+          "native_va": 4226312,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "SysInit.@GetTls",
+          "native_va": 4226380,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraMotion.ReadBoundVector",
+          "native_va": 4890008,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.InsideBounds",
+          "native_va": 5311048,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.IntersectSegments",
+          "native_va": 5300216,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetVector",
+          "native_va": 4858224,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.RotateVector",
+          "native_va": 4864924,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.ScaledVector",
+          "native_va": 4863628,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorScale3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.ClosestPoints",
+          "native_va": 4872972,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SegmentSegmentClosestPoint",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.PointLineDistance",
+          "native_va": 4872916,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PointSegmentDistance",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.GetPosition",
+          "native_va": 8981800,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "StartCameraMovement",
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetCoordinate",
+          "native_va": 8981812,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetFocalLength",
+          "native_va": 5040316,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetDepthOfView",
+          "native_va": 5040272,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetFactor1CC",
+          "native_va": 8031676,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetMode1C8",
+          "native_va": 8031244,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "sub_007A8C0C",
+            "unit": "C3NativePrimitives"
+          },
+          "accepted_body_callers": [
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.StartOtherMovement",
+          "native_va": 8020152,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "StartOtherMovement",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "SetMode1C9",
+            "SetMode1CA",
+            "SetMode1CB"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.VectorDistance",
+          "native_va": 4864272,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorDistance3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.DistanceXZ",
+          "native_va": 5309408,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "StartCameraMovement"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.TerrainHeight",
+          "native_va": 8058124,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TerrainHeight",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement",
+            "PrepareInterpolation"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.RelativeHeight",
+          "native_va": 8044956,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "RelativeCameraHeight",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.CameraHeight",
+          "native_va": 8045852,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraHeight",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "UpdateCameraMovement"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.NormalizeVector",
+          "native_va": 4862604,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "NormalizeVector3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement",
+            "NormalizeRelative"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.ScaleVector",
+          "native_va": 4863444,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "ScaleVectorScalar",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement",
+            "NormalizeRelative"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.AddVector",
+          "native_va": 4858680,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorAdd3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "NormalizeRelative",
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SubtractVector",
+          "native_va": 4859140,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorSubtract3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "NormalizeRelative",
+            "BoundDestination"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.LerpVector",
+          "native_va": 4860928,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateCameraMovement"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.VectorsNear",
+          "native_va": 5307656,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateCameraMovement"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.Clamp",
+          "native_va": 4877924,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PrepareInterpolation"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.Shape",
+          "native_va": 4875280,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PrepareInterpolation"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.Lerp",
+          "native_va": 4860780,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "PrepareInterpolation"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetMode1C9",
+          "native_va": 8031252,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SetMode1C9",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement",
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetMode1CA",
+          "native_va": 8031596,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SetMode1CA",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement",
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.SetMode1CB",
+          "native_va": 8031636,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SetMode1CB",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement",
+            "ApplyCameraView"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.ApplyCameraView",
+          "native_va": 8033280,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "ApplyCameraView",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraMotion.StartCameraMovement",
+          "native_va": 8019268,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "StartCameraMovement",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "UpdateCameraMovement",
+            "SetMode1C9",
+            "SetMode1CA",
+            "SetMode1CB"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.UpdateCameraMovement",
+          "native_va": 8021712,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "UpdateCameraMovement",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraMotion.NormalizeRelative",
+          "native_va": 8053412,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "NormalizeRelative",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.PrepareInterpolation",
+          "native_va": 8051828,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PrepareInterpolation",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement"
+          ]
+        },
+        {
+          "symbol": "CameraMotion.BoundDestination",
+          "native_va": 8050136,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "BoundDestination",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartCameraMovement",
+            "UpdateCameraMovement"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "CameraFrame",
+      "installed_functions": [
+        {
+          "name": "ProgressCamera",
+          "va": 8021040,
+          "size": 664
+        },
+        {
+          "name": "StartOtherMovement",
+          "va": 8020152,
+          "size": 387
+        },
+        {
+          "name": "RelativeCameraHeight",
+          "va": 8044956,
+          "size": 70
+        },
+        {
+          "name": "CameraHeight",
+          "va": 8045852,
+          "size": 121
+        },
+        {
+          "name": "ClampHeight",
+          "va": 8020592,
+          "size": 436
+        },
+        {
+          "name": "ApplyFocalAndFactors",
+          "va": 8051124,
+          "size": 702
+        },
+        {
+          "name": "InterpolateFactors",
+          "va": 8050688,
+          "size": 421
+        },
+        {
+          "name": "NormalizePresetElastic",
+          "va": 8055704,
+          "size": 608
+        },
+        {
+          "name": "NormalizePresetFree",
+          "va": 8056316,
+          "size": 325
+        },
+        {
+          "name": "UpdateDynModes",
+          "va": 8022236,
+          "size": 1350
+        },
+        {
+          "name": "UpdateMarked",
+          "va": 8023592,
+          "size": 413
+        },
+        {
+          "name": "UpdateFree",
+          "va": 8024136,
+          "size": 2037
+        },
+        {
+          "name": "FreeStep",
+          "va": 8024020,
+          "size": 102
+        },
+        {
+          "name": "UpdateElastic",
+          "va": 8029064,
+          "size": 2130
+        },
+        {
+          "name": "ElasticStep",
+          "va": 8028948,
+          "size": 102
+        },
+        {
+          "name": "TerrainHeight",
+          "va": 8058124,
+          "size": 164
+        },
+        {
+          "name": "TCameraFrameView.ComputeBoundedTarget",
+          "va": 8049592,
+          "size": 538
+        },
+        {
+          "name": "RebuildBounds",
+          "va": 8046336,
+          "size": 988
+        },
+        {
+          "name": "UpdateOtherMovement",
+          "va": 8026552,
+          "size": 1865
+        },
+        {
+          "name": "RebuildVisibleBounds",
+          "va": 8047348,
+          "size": 2223
+        }
+      ],
+      "binding_counts": {
+        "native_executable_section": 96,
+        "installed_pascal": 51,
+        "native_nonexecutable_section": 4
+      },
+      "bindings": [
+        {
+          "symbol": "System.GetCmdShow",
+          "native_va": 4199520,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.GetSpace",
+          "native_va": 4200236,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.GetSpaceAt",
+          "native_va": 4200336,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.InternalFreeMem",
+          "native_va": 4202424,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.FillAfterGap",
+          "native_va": 4202460,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.FillAfterGap",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.FreeCurAlloc",
+          "native_va": 4203120,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MergeCommit",
+          "native_va": 4203196,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NewCommit",
+          "native_va": 4203336,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NewCommitAt",
+          "native_va": 4203380,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@FreeMem",
+          "native_va": 4206252,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.ErrorAt",
+          "native_va": 4206616,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.Move",
+          "native_va": 4206852,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.Move",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@COS",
+          "native_va": 4207620,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "System.@SIN",
+          "native_va": 4207660,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RelativeCameraHeight",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "System.@Close",
+          "native_va": 4208712,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@ValLong",
+          "native_va": 4209792,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@ValLong",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@isNECWindows",
+          "native_va": 4211632,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.TObject.Free",
+          "native_va": 4212084,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.TObject.Free",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyReRaise",
+          "native_va": 4213092,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyNonDelphiException",
+          "native_va": 4213120,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyExcept",
+          "native_va": 4213156,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.CheckJmp",
+          "native_va": 4213220,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.CheckJmp",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyExceptFinally",
+          "native_va": 4213252,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyTerminate",
+          "native_va": 4213292,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyUnhandled",
+          "native_va": 4213320,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@HandleAnyException",
+          "native_va": 4213352,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@HandleFinally",
+          "native_va": 4214044,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@HandleFinally",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@RaiseAgain",
+          "native_va": 4214140,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@DoneExcept",
+          "native_va": 4214224,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@TryFinallyExit",
+          "native_va": 4214272,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@TryFinallyExit",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MapToRunError",
+          "native_va": 4214296,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@ExceptionHandler",
+          "native_va": 4214456,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.SetExceptionHandler",
+          "native_va": 4214616,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.UnsetExceptionHandler",
+          "native_va": 4214648,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.MakeErrorMessage",
+          "native_va": 4215116,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.ExitDll",
+          "native_va": 4215208,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.WriteErrorMessage",
+          "native_va": 4215256,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrClr",
+          "native_va": 4215808,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrClr",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@NewAnsiString",
+          "native_va": 4216004,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrFromPCharLen",
+          "native_va": 4216048,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrFromPCharLen",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.@LStrFromArray",
+          "native_va": 4216432,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@LStrFromArray",
+            "unit": "System"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.NotifyModuleUnload",
+          "native_va": 4224300,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.LCIDToCodePage",
+          "native_va": 4225848,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.Finalization",
+          "native_va": 4225964,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "System.System",
+          "native_va": 4226048,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "SysInit.InitThreadTLS",
+          "native_va": 4226312,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "SysInit.@GetTls",
+          "native_va": 4226380,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraFrame.WeightedVector",
+          "native_va": 4859856,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.TurnXZ",
+          "native_va": 4860368,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorDot3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.IntersectLines",
+          "native_va": 5300812,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.DeleteBounds",
+          "native_va": 4888360,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.BoundDestination",
+          "native_va": 8050136,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "BoundDestination",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SignedValue",
+          "native_va": 4877048,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.AngleFromAxes",
+          "native_va": 8026212,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.WrapRadians",
+          "native_va": 4875568,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.LerpAngle",
+          "native_va": 4860808,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.MakeVector4",
+          "native_va": 4858460,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ClearBounds",
+          "native_va": 4888260,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildBounds",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.AddBound",
+          "native_va": 4889616,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildBounds",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SceneDescendantCount",
+          "native_va": 7924592,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "sub_0078EB70",
+            "unit": "C3NativePrimitives"
+          },
+          "accepted_body_callers": [
+            "RebuildBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SceneDescendant",
+          "native_va": 7922560,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ZoneCount",
+          "native_va": 4349404,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "Classes.TCollection.GetCount",
+            "unit": "Classes"
+          },
+          "accepted_body_callers": [
+            "RebuildBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ZoneAt",
+          "native_va": 8126704,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.RefreshZone",
+          "native_va": 8076328,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ReadBound",
+          "native_va": 4890008,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TCameraFrameView.ComputeBoundedTarget",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.AddVectorInPlace",
+          "native_va": 4858872,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "AddVector3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "TCameraFrameView.ComputeBoundedTarget"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ScaleInPlace",
+          "native_va": 4863444,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "ScaleVectorScalar",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "TCameraFrameView.ComputeBoundedTarget"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.InsideBounds",
+          "native_va": 5311048,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TCameraFrameView.ComputeBoundedTarget"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ClosestPoint",
+          "native_va": 4872736,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PointSegmentClosestPoint",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "TCameraFrameView.ComputeBoundedTarget"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.BaseTerrainHeight",
+          "native_va": 8454112,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TerrainHeight"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.RoundCoordinate",
+          "native_va": 4876960,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TerrainHeight"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.TerrainCell",
+          "native_va": 8581652,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TerrainHeight"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.CellHeight",
+          "native_va": 8721244,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TerrainHeight"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.RotateAxisInPlace",
+          "native_va": 4864644,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.Degrees",
+          "native_va": 4875508,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ApplyElasticAngles",
+          "native_va": 8045676,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.Maximum",
+          "native_va": 4877292,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UpdateElasticTarget",
+          "native_va": 8028452,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.FloorValue",
+          "native_va": 4876684,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "FreeStep",
+            "ElasticStep"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SlerpVector",
+          "native_va": 4861560,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateFree",
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.NormalizeInPlace",
+          "native_va": 4862604,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "NormalizeVector3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "UpdateFree",
+            "UpdateElastic",
+            "UpdateOtherMovement",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.RotateInPlace",
+          "native_va": 4864924,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateFree",
+            "UpdateElastic",
+            "TCameraFrameView.ComputeBoundedTarget"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.BoundedTarget",
+          "native_va": 8049592,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TCameraFrameView.ComputeBoundedTarget",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "UpdateFree",
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.TCameraFrameView.ComputeBoundedTarget",
+          "native_va": 8049592,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TCameraFrameView.ComputeBoundedTarget",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "UpdateFree",
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.DistanceVector",
+          "native_va": 5309408,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateFree",
+            "UpdateElastic",
+            "TCameraFrameView.ComputeBoundedTarget",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.MakeVector3",
+          "native_va": 4858248,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.TrackedObject",
+          "native_va": 8031892,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.IsClassInstance",
+          "native_va": 4212492,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "System.@IsClass",
+            "unit": "System"
+          },
+          "accepted_body_callers": [
+            "UpdateDynModes"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UnitDirection",
+          "native_va": 8176732,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.NegateVector",
+          "native_va": 4863332,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.NormalizeVector",
+          "native_va": 4862728,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "RebuildBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.RotateVector",
+          "native_va": 4865072,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ScaleVector",
+          "native_va": 4863628,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorScale3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "UpdateFree",
+            "UpdateElastic",
+            "TCameraFrameView.ComputeBoundedTarget",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.AddVector",
+          "native_va": 4858680,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorAdd3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "UpdateFree",
+            "UpdateElastic",
+            "TCameraFrameView.ComputeBoundedTarget",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.CrossVector",
+          "native_va": 4860512,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.DotVector",
+          "native_va": 4863272,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "RebuildBounds",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.EqualVector",
+          "native_va": 5307724,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "UpdateMarked",
+            "RebuildBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.GetAbsolute",
+          "native_va": 5022760,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SetAbsolute",
+          "native_va": 5022788,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ApplyCameraRotation",
+          "native_va": 8018608,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.FollowUnitActive",
+          "native_va": 8158892,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateMarked"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.LerpVector",
+          "native_va": 4860928,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateMarked"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SetMode1C9",
+          "native_va": 8031252,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SetMode1C9",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SetMode1CA",
+          "native_va": 8031596,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SetMode1CA",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SetMode1CB",
+          "native_va": 8031636,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "SetMode1CB",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.Vector3",
+          "native_va": 4858180,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "AffineVectorMake",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "StartOtherMovement",
+            "ApplyFocalAndFactors",
+            "NormalizePresetElastic",
+            "NormalizePresetFree"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.PrepareInterpolation",
+          "native_va": 8051828,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "PrepareInterpolation",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "StartOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.TerrainHeight",
+          "native_va": 8058124,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "TerrainHeight",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "StartOtherMovement",
+            "CameraHeight",
+            "ClampHeight",
+            "ApplyFocalAndFactors",
+            "NormalizePresetElastic",
+            "NormalizePresetFree",
+            "UpdateFree",
+            "UpdateElastic",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SetElasticHeight",
+          "native_va": 8041836,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "StartOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.VectorLength2",
+          "native_va": 4862408,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RelativeCameraHeight",
+            "UpdateFree"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.Clamp",
+          "native_va": 4877924,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "CameraHeight",
+            "ApplyFocalAndFactors",
+            "InterpolateFactors",
+            "UpdateDynModes",
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.Shape",
+          "native_va": 4875280,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ApplyFocalAndFactors",
+            "InterpolateFactors",
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.Lerp",
+          "native_va": 4860780,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ApplyFocalAndFactors",
+            "InterpolateFactors",
+            "UpdateFree",
+            "UpdateElastic",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SetFocalLength",
+          "native_va": 5040316,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ApplyFocalAndFactors",
+            "InterpolateFactors"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.InterpolateFactors",
+          "native_va": 8050688,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "InterpolateFactors",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ApplyFocalAndFactors"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.GetTerrain",
+          "native_va": 7406072,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "sub_007101F8",
+            "unit": "C3NativePrimitives"
+          },
+          "accepted_body_callers": [
+            "ClampHeight",
+            "TerrainHeight"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SubtractVector",
+          "native_va": 4859140,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "VectorSubtract3",
+            "unit": "OSWGeometry"
+          },
+          "accepted_body_callers": [
+            "InterpolateFactors",
+            "UpdateDynModes",
+            "UpdateFree",
+            "UpdateElastic",
+            "TCameraFrameView.ComputeBoundedTarget",
+            "RebuildBounds",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.VectorLength",
+          "native_va": 4862460,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "InterpolateFactors",
+            "UpdateDynModes",
+            "RebuildBounds",
+            "UpdateOtherMovement",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.NormalizeRelative",
+          "native_va": 8053412,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "NormalizeRelative",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "NormalizePresetFree"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.GroundProbe",
+          "native_va": 8057776,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "NormalizePresetElastic",
+            "UpdateFree",
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.BaseProgress",
+          "native_va": 5028612,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.GetPosition",
+          "native_va": 8981800,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera",
+            "ClampHeight",
+            "UpdateDynModes",
+            "UpdateMarked"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.SetPosition",
+          "native_va": 8981760,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.GetScaleManager",
+          "native_va": 7406104,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.GetSceneScale",
+          "native_va": 8859068,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.RebuildBounds",
+          "native_va": 8046336,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "RebuildBounds",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.RebuildVisibleBounds",
+          "native_va": 8047348,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "RebuildVisibleBounds",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.Fraction",
+          "native_va": 4876796,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UpdateOtherMovement",
+          "native_va": 8026552,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "UpdateOtherMovement",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UpdateFrameMotion",
+          "native_va": 8021712,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "UpdateCameraMovement",
+            "unit": "CameraMotion"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UpdateDynModes",
+          "native_va": 8022236,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "UpdateDynModes",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ElasticStep",
+          "native_va": 8028948,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "ElasticStep",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "UpdateElastic"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UpdateElastic",
+          "native_va": 8029064,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "UpdateElastic",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.FreeStep",
+          "native_va": 8024020,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "FreeStep",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "UpdateFree"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UpdateFree",
+          "native_va": 8024136,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "UpdateFree",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ResetElastic",
+          "native_va": 8042224,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ResetFree",
+          "native_va": 8042172,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UpdateMarked",
+          "native_va": 8023592,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "UpdateMarked",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera",
+            "UpdateFree"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ClampHeight",
+          "native_va": 8020592,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "ClampHeight",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ApplyFocalAndFactors",
+          "native_va": 8051124,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "ApplyFocalAndFactors",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ProgressCamera",
+          "native_va": 8021040,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "ProgressCamera",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraFrame.StartOtherMovement",
+          "native_va": 8020152,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "StartOtherMovement",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "UpdateFree",
+            "UpdateElastic",
+            "UpdateOtherMovement"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.RelativeCameraHeight",
+          "native_va": 8044956,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "RelativeCameraHeight",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": [
+            "NormalizePresetElastic",
+            "UpdateFree"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.CameraHeight",
+          "native_va": 8045852,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "CameraHeight",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraFrame.NormalizePresetElastic",
+          "native_va": 8055704,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "NormalizePresetElastic",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraFrame.NormalizePresetFree",
+          "native_va": 8056316,
+          "kind": "installed_pascal",
+          "installed": {
+            "name": "NormalizePresetFree",
+            "unit": "CameraFrame"
+          },
+          "accepted_body_callers": []
+        },
+        {
+          "symbol": "CameraFrame.ScriptRootSlot",
+          "native_va": 9421844,
+          "kind": "native_nonexecutable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "ProgressCamera"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.UnitClass",
+          "native_va": 8139104,
+          "kind": "native_executable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "UpdateDynModes"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.ZeroVector",
+          "native_va": 9421576,
+          "kind": "native_nonexecutable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "TCameraFrameView.ComputeBoundedTarget",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.AxisX",
+          "native_va": 9421656,
+          "kind": "native_nonexecutable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildBounds",
+            "RebuildVisibleBounds"
+          ]
+        },
+        {
+          "symbol": "CameraFrame.AxisZ",
+          "native_va": 9422900,
+          "kind": "native_nonexecutable_section",
+          "installed": null,
+          "accepted_body_callers": [
+            "RebuildBounds",
+            "RebuildVisibleBounds"
+          ]
+        }
+      ]
+    }
+  ],
+  "ownership": {
+    "camera_views": "Borrowed engine-owned storage; never allocate/free/copy whole view records.",
+    "preset_owner": "CameraPresets.TCameraPreset only: manager-owned 120-byte allocation; delete invalidates borrowed pointers.",
+    "motion_preset": "117-byte borrowed prefix view; not interchangeable with the owning 120-byte record.",
+    "managed_fields": "PropertyA/PropertyB are Delphi AnsiString, requiring compiler/RTL lifetime operations.",
+    "fallback": "PresetByName/Index misses return embedded Fallback; not nil and not a named allocated item.",
+    "time": "SmoothingTime milliseconds; DeltaTime and NewTime seconds."
+  },
+  "runtime_tested": false,
+  "claim": "Real-source compiler layout and manifest dependency inventory; no game behavior or new recovery credit. Bindings are declared capabilities, not a runtime call trace."
+}
