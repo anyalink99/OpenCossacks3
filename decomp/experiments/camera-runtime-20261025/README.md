@@ -82,3 +82,9 @@ proof script; it never launches or attaches to a game. Seven observation-control
 tests and nine owned-environment tests passed. Observation controls reject missing
 intermediate frames, wrong endpoints, stalled transforms, nonfinite values,
 incomplete stops and post-transition waiting used to fake transition duration.
+
+`archive-sha256.json` pins the successful report, both raw camera observations
+and the final probe source. The report's probe-source digest must match that
+source pin; both working files and committed Git blobs are checked. Scoped
+`-text` attributes preserve those exact proven bytes across checkouts. Earlier
+attempts used earlier probe versions and are not attributed to the final source.

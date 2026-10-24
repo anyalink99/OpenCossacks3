@@ -1,5 +1,7 @@
 """Verify archived owned runtime evidence; never launches or attaches to a game."""
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 from native_runtime import check_samples
 
@@ -8,6 +10,17 @@ PINNED='1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040'
 CUBIC='c27908ee3a8cf5a4274c04683c48467b5299305df7468f9ecf625193521a08d0'
 
 def main():
+    pins=json.loads((OUT/'archive-sha256.json').read_text())
+    expected={'native_probe.cpp','run-1792883467752425500/report.json',
+              'run-1792883467752425500/baseline-camera.json',
+              'run-1792883467752425500/cubic-camera.json'}
+    assert pins['schema']==1 and set(pins['sha256'])==expected
+    repository=OUT.parents[2]
+    for relative,pinned in pins['sha256'].items():
+        path=OUT/relative
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==pinned,relative+' working bytes changed'
+        committed=subprocess.check_output(['git','show','HEAD:'+path.relative_to(repository).as_posix()],cwd=repository)
+        assert hashlib.sha256(committed).hexdigest()==pinned,relative+' Git blob bytes changed'
     diagnostic=json.loads((OUT/'run-1792882845455906300/report.json').read_text())
     observation=diagnostic['runs']['baseline']['guard_observation']
     assert observation['engine_thread']==0 and observation['stage']==0
@@ -18,6 +31,7 @@ def main():
         assert report['status']=='failed'
         assert all(row['owned_process_stopped'] and not row['natural_frames_verified'] for row in report['runs'].values())
     report=json.loads((OUT/'run-1792883467752425500/report.json').read_text())
+    assert report['probe_source_sha256']==pins['sha256']['native_probe.cpp']
     assert report['status']=='passed' and set(report['runs'])=={'baseline','cubic'}
     source_pins=set()
     for name,expected in (('baseline',PINNED),('cubic',CUBIC)):
@@ -35,6 +49,7 @@ def main():
         assert environment['asset_verification']['files']==17160
         source_pins.add(row['profile_bootstrap']['sha256'])
         camera=row['camera_observation']
+        assert json.loads((OUT/'run-1792883467752425500'/f'{name}-camera.json').read_text())==camera
         assert camera['pid']==row['pid']
         check_samples(camera,name)
     assert len(source_pins)==1

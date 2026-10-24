@@ -1,0 +1,4 @@
+native_probe.cpp -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+run-1792883467752425500/report.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+run-1792883467752425500/baseline-camera.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+run-1792883467752425500/cubic-camera.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
