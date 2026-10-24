@@ -1,5 +1,5 @@
 """The scalar PresetApply recipe preserves the complete managed source body."""
-import json,tempfile,unittest
+import importlib.util,json,shutil,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 from address_link import Field,LinkFailure,load_pe
@@ -69,5 +69,17 @@ class ManagedCameraTests(unittest.TestCase):
         for code in (b'\x26\xa5\xc3',b'\x64\xa1\0\0\0\0\xc3'):
             with patch.object(camera,'bounded_body',return_value=(code,[])):
                 with self.assertRaises(LinkFailure):camera.edited_body(pe,0x401000,0x401010,{1:2})
+    def test_frozen_archive_bytes_and_fixture_source_identity_are_checked(self):
+        archive=ROOT/'experiments/camera-managed-20261025'
+        spec=importlib.util.spec_from_file_location('camera_managed_verify',archive/'verify.py')
+        verifier=importlib.util.module_from_spec(spec);spec.loader.exec_module(verifier)
+        self.assertEqual(verifier.archive_integrity()['files'],5)
+        with tempfile.TemporaryDirectory()as temporary:
+            folder=Path(temporary)/'archive';shutil.copytree(archive,folder)
+            source=folder/'evidence/CameraPresets.pas';source.write_bytes(source.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'archive hash changed'):verifier.archive_integrity(folder)
+            hashes=folder/'evidence/sha256.json';values=json.loads(hashes.read_text())
+            values['CameraPresets.pas']=camera.sha(source.read_bytes());hashes.write_text(json.dumps(values))
+            with self.assertRaisesRegex(ValueError,'verified fixture source'):verifier.archive_integrity(folder)
 
 if __name__=='__main__':unittest.main()

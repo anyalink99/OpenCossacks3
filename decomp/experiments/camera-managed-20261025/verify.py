@@ -13,6 +13,19 @@ import ghidra_rpc_pilot as pilot
 SOURCE='pascal-camera-presets/CameraPresets.pas'
 OLD='A^.Camera^.TargetFocalLength:=Value^.FocalLength;'
 NEW='A^.Camera^.TargetFocalLength:=Value^.FocalLength*(0.5);'
+ARCHIVE_FILES=('CameraPresets.pas','Pilot.dll','Pilot.map','compiler.log','camera-edit-report.json')
+
+def archive_integrity(folder=OUT):
+    """Check byte-pinned archived inputs before spending time on fresh builds."""
+    evidence=folder/'evidence'
+    hashes=json.loads((evidence/'sha256.json').read_text())
+    if set(hashes)!=set(ARCHIVE_FILES):raise ValueError('Managed archive file set changed')
+    for name,expected in hashes.items():
+        if sha((evidence/name).read_bytes())!=expected:raise ValueError('Managed archive hash changed: '+name)
+    report=json.loads((folder/'verification-report.json').read_text())
+    if hashes['CameraPresets.pas']!=report['fixtures']['weighted']['source_sha256']:
+        raise ValueError('Managed archive source does not match the verified fixture source')
+    return {'status':'passed','files':len(hashes)}
 
 def fixture(project,folder,expected):
     source=(project/SOURCE).read_text(encoding='utf-8')
@@ -49,6 +62,7 @@ def main():
     parser.add_argument('--archive',action='store_true',help='Create the initial reviewed evidence archive once')
     options=parser.parse_args()
     if options.archive and (OUT/'evidence').exists():raise ValueError('Existing evidence is frozen; use default fresh verification')
+    if not options.archive:archive_integrity()
     local=ROOT/'.local';local.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='camera-managed-',dir=local)as temporary:
         folder=Path(temporary);baseline=folder/'baseline';edited=folder/'weighted'
@@ -71,14 +85,17 @@ def main():
             evidence=OUT/'evidence';evidence.mkdir()
             for name in ('Pilot.dll','Pilot.map','compiler.log'):
                 candidate=edited/'pascal-camera-presets/build'/name
-                if candidate.exists():shutil.copyfile(candidate,evidence/name)
+                shutil.copyfile(candidate,evidence/name)
             shutil.copyfile(path,evidence/'CameraPresets.pas')
             write_json(evidence/'camera-edit-report.json',placement)
         report={'status':'passed','baseline_sha256':original['sha256'],'weighted_sha256':changed['sha256'],
                 'changed_bodies':changed['changed_bodies'],'unchanged_bodies':changed['unchanged_bodies'],
                 'managed_edit_contract':transaction,'fixtures':fixtures,'runtime_tested':False,
                 'scope':'Full mixed EXEs plus compiled owned Pascal fixtures with real Delphi string/record lifetime; no game process or natural frames.'}
-        if options.archive:write_json(OUT/'verification-report.json',report)
+        if options.archive:
+            write_json(OUT/'verification-report.json',report)
+            write_json(evidence/'sha256.json',{name:sha((evidence/name).read_bytes())for name in ARCHIVE_FILES})
+            archive_integrity()
         elif (OUT/'verification-report.json').exists():
             expected=json.loads((OUT/'verification-report.json').read_text())
             for key in ('baseline_sha256','weighted_sha256','changed_bodies','unchanged_bodies','managed_edit_contract'):

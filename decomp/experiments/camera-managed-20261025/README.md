@@ -71,6 +71,13 @@ Weighted EXE SHA-256:
 
 `verification-report.json` and `evidence/` contain the initial reviewed results,
 complete placement/unchanged proofs, and the compiled Pascal/MAP carrier.
+The carrier was freshly recompiled for the archive with its actual
+`compiler.log`; its placed body hash and all MAP addresses remain the same
+(Delphi's temporary bound-resource filename varies between compilations).
+`evidence/.gitattributes` preserves the archived bytes, including Pascal/MAP
+newlines. Before compiling, the verifier checks all five evidence hashes from
+`sha256.json` and independently requires the archived Pascal source hash to
+equal the weighted fixture source hash in `verification-report.json`.
 Normal verifier runs write fresh results only under `decomp/.local`; they compare
 the stable full-image facts against the frozen report. `--archive` is only for
 initial creation and refuses an existing archive. Unit negatives exercise
