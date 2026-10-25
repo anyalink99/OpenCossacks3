@@ -28,8 +28,8 @@ https://github.com/cutec-chris/GLScene at commit
 `Source/base/glvectorgeometry.pas`, `Source/base/glpersistentclasses.pas`).
 Names and collection/scene/vector/persistence patterns are useful clues,
 not proof of the game's exact revision. The inspected code differs from the
-game in parent classes, layouts and nil handling. No whole GLScene unit is
-vendored: reconstructed Pascal and per-instruction assembly implementations are
+game in parent classes, layouts and nil handling. The initial recovery did not
+vendor whole GLScene units: reconstructed Pascal and per-instruction assembly implementations are
 checked against game bytes, including reference operands and constant contents.
 The geometry source records semantic names where exact original spellings or
 unit ownership are not proved. The native 3DNow instruction path is preserved
@@ -41,6 +41,18 @@ at offset 4 (not an invented instance field), no GUID and five method adapters;
 reconstructed source and generated interface ABI are compared separately. Stock
 TStringStream is imported from the D7 DCU after a link-time probe establishes
 its native class layout identity; this does not recover its RTL source.
+
+The authorized GLScene math batch of 25 October additionally preserves historical
+0.9.1 Geometry/VectorTypes and 1.0.0.0714 VectorGeometry/VectorTypes as hash-pinned
+compiler carriers under `recovered/pascal-glscene-math`. Original upstream notices
+remain in those files. Only the forty independently proved Pascal-only roots in
+the installation whitelist are counted/installed; other functions, inline ASM
+and initialization are not recovered source credit. One documented `{$C-}`
+carrier directive removes path-dependent assertion metadata from uninstalled
+helpers; no selected routine contains Assert. See the module guide and
+`experiments/glscene-math-batch-20261025/carrier-adapters.json` for exact source
+hashes, boundary contracts and limits. This does not identify the game's exact
+GLScene revision or install an upstream renderer.
 # NASM для смешанной сборки
 
 `mixed setup` использует официальный portable NASM 3.01:

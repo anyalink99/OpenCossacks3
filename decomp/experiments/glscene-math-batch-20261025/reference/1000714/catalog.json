@@ -1,0 +1,309 @@
+{
+  "probe_sha256": "1035d49ffe167ed1da4beb6ea4fb27d5dcf802e711a796d9854eaeafdfc23bd5",
+  "map_sha256": "fefb48523017012e396f0716a24f2540f886a6f292e4ed1b90a40237ce35a02e",
+  "symbols": [
+    {
+      "key": [
+        1,
+        "VectorGeometry.VectorCombine",
+        0
+      ],
+      "address": 4229016
+    },
+    {
+      "key": [
+        1,
+        "VectorGeometry.VectorDotProduct",
+        0
+      ],
+      "address": 4230172
+    },
+    {
+      "key": [
+        1,
+        "VectorGeometry.VectorReflect",
+        0
+      ],
+      "address": 4234040
+    },
+    {
+      "key": [
+        1,
+        "VectorGeometry.CreateRotationMatrix",
+        0
+      ],
+      "address": 4235512
+    },
+    {
+      "key": [
+        1,
+        "VectorGeometry.CreateRotationMatrix",
+        1
+      ],
+      "address": 4235780
+    },
+    {
+      "key": [
+        1,
+        "VectorGeometry.FastArcTan2",
+        0
+      ],
+      "address": 4247848
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.XVector",
+        0
+      ],
+      "address": 4264624
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.YVector",
+        0
+      ],
+      "address": 4264636
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.ZVector",
+        0
+      ],
+      "address": 4264648
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.XHmgVector",
+        0
+      ],
+      "address": 4264660
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.WHmgVector",
+        0
+      ],
+      "address": 4264676
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.IdentityMatrix",
+        0
+      ],
+      "address": 4264692
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.IdentityHmgMatrix",
+        0
+      ],
+      "address": 4264728
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.EmptyHmgMatrix",
+        0
+      ],
+      "address": 4264792
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.IdentityQuaternion",
+        0
+      ],
+      "address": 4264856
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.EPSILON",
+        0
+      ],
+      "address": 4264872
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.EPSILON2",
+        0
+      ],
+      "address": 4264876
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cPIdiv180",
+        0
+      ],
+      "address": 4264880
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c180divPI",
+        0
+      ],
+      "address": 4264884
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c2PI",
+        0
+      ],
+      "address": 4264888
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cPIdiv4",
+        0
+      ],
+      "address": 4264892
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c3PIdiv4",
+        0
+      ],
+      "address": 4264896
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cInv2PI",
+        0
+      ],
+      "address": 4264900
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cInv360",
+        0
+      ],
+      "address": 4264904
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c180",
+        0
+      ],
+      "address": 4264908
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c360",
+        0
+      ],
+      "address": 4264912
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.vSIMD",
+        0
+      ],
+      "address": 4264916
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cwChop",
+        0
+      ],
+      "address": 4264920
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cZero",
+        0
+      ],
+      "address": 4264924
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cOne",
+        0
+      ],
+      "address": 4264928
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cOneDotFive",
+        0
+      ],
+      "address": 4264932
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cEpsilon",
+        0
+      ],
+      "address": 4264956
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cFact",
+        0
+      ],
+      "address": 4264960
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cFact",
+        1
+      ],
+      "address": 4264964
+    }
+  ],
+  "field_targets": {
+    "4234040": [
+      4230172,
+      4234092,
+      4229016
+    ],
+    "4235780": [
+      4235512
+    ],
+    "4247848": [
+      4264956,
+      4248048,
+      4247961,
+      4248048,
+      4247929,
+      4264892,
+      4264892,
+      4248037,
+      4264892,
+      4264896,
+      4248037,
+      4248048,
+      4248007,
+      4264892,
+      4264892,
+      4248037,
+      4264892,
+      4264896
+    ]
+  },
+  "scope": "Survey attribution only. Complete fresh compiler/native byte, CFG, metadata and relocation proofs are still required."
+}
