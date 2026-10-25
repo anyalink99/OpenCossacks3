@@ -65,3 +65,13 @@ https://www.nasm.us/pub/nasm/releasebuilds/3.01/win64/nasm-3.01-win64.zip
 DDisasm, GTIRB, petool, pcrecomp и rev.ng в него не импортированы. Они были
 исследованы как альтернативы. Первый реализованный путь использует уже
 проверенный native index и сохраняет адреса без зависимости от Linux/WSL.
+
+The subsequent authorized 127-candidate GLScene stage vendors source-pinned
+0.9.1, SVN 2003-12-31 / 2004-06-30, and 1.0.0.0714 dependency carriers under
+recovered/pascal-glscene-scene. Original notices are retained. Only 93 explicitly
+proved Pascal bodies are installed/credited. See module API/ownership contract,
+experiments/glscene-scene-batch-20261025/selection.json and archived upstream
+download/hash manifests. Flat includes and uninstalled C- assertion metadata are
+documented adaptations. GetMappingTCoordinates uses YHmgVector rather than the
+historical XHmgVector; the complete native vector and caller bytes prove it.
+The native fork is named OSW in RTTI; no exact upstream revision is asserted.

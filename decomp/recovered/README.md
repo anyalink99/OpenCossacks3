@@ -16,13 +16,15 @@ python decomp/decomp.py mixed build --project recovered
 Исходники: `pascal/`, `pascal-primitives*/`, `asm/`. Какие тела действительно
 используются, определяет `project.json`; неуспешные кандидаты не устанавливаются.
 
-967 Pascal-тел / 49 592 полных байта (48 898 внутри индекса), отдельно
+1 060 Pascal-тел / 53 531 полный байт (52 837 внутри индекса), отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.
 [Математические преобразования](pascal-math-transform/README.md) добавляют
 полные Pascal-тела декомпозиции матрицы, интерполяции кватернионов и извлечения frustum.
 [Дополнительный GLScene math](pascal-glscene-math/README.md) устанавливает
 40 новых Pascal-тел из двух исторических carriers с явным whitelist.
+[Сцена, списки, текстуры, GLState и connectivity](pascal-glscene-scene/README.md)
+добавляют 93 полных тела / 3 939 байт с native-границами и CPU fixtures.
 Остальное — ASM и закреплённые opaque-блоки, не полный исходный Delphi игры.
 Итоговый EXE совпадает с эталоном побайтно; отчёт: `build/report.json`.
 

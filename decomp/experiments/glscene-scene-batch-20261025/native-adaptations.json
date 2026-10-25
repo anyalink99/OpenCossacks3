@@ -1,0 +1,11 @@
+{
+  "method": "GLTexture.TGLTexture.GetMappingTCoordinates",
+  "source_revision": "svn-2003-12-31",
+  "change": "XHmgVector -> YHmgVector",
+  "native_pointer_cell": 9420848,
+  "native_vector_va": 9390772,
+  "native_vector_hex": "000000000000803f0000000000000000",
+  "negative_evidence": "pass06 in earlier-rounds.zip rejects the original X vector despite a structurally equal caller",
+  "proof": "pass08/report.json",
+  "scope": "One identifier in one selected Pascal method; full global value and full caller byte proof."
+}

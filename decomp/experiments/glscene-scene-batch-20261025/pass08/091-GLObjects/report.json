@@ -1,0 +1,124 @@
+{
+  "functions": [
+    {
+      "name": "AbsoluteUp_004CA3B8",
+      "symbol": "GLScene.TGLBaseSceneObject.AbsoluteUp",
+      "va": 5022648,
+      "size": 26,
+      "source_definition": {
+        "line_start": 2690,
+        "line_end": 2697,
+        "prototype": "function TGLBaseSceneObject.AbsoluteUp : TVector;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.AbsoluteUp",
+        0
+      ],
+      "compiled_va": 4647440,
+      "baseline_sha256": "5c6080f57379084b24d694d299f1208e3e9954fb9ad985f0eac50e6f747a9964",
+      "status": "address_resolved_exact",
+      "compiled_size": 26,
+      "compiled_sha256": "78fe8b960ba240bdcb1abfaeb7950f3670239d4c954df5786a5bf2725c4841dc",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        3,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4647028,
+          "native_target": 5022036,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8ffdffff",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4336816,
+          "native_target": 4863136,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d190fdff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLBaseSceneObject.AbsoluteMatrixAsAddress",
+          "overload_ordinal": 0,
+          "compiled_va": 4647028,
+          "native_va": 5022036,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Geometry.VectorNormalize",
+          "overload_ordinal": 1,
+          "compiled_va": 4336816,
+          "native_va": 4863136,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 12
+    },
+    {
+      "name": "Get_004A9D98",
+      "symbol": "VectorLists.TAffineVectorList.Get",
+      "va": 4890008,
+      "size": 30,
+      "source_definition": {
+        "line_start": 1051,
+        "line_end": 1061,
+        "prototype": "function TAffineVectorList.Get(Index: Integer): TAffineVector;"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TAffineVectorList.Get",
+        0
+      ],
+      "compiled_va": 4356236,
+      "baseline_sha256": "fac471a977350cec32a7d161c71e531d6593f2a52a879860ba2e397088ba1850",
+      "status": "literal_exact",
+      "compiled_size": 30,
+      "compiled_sha256": "fac471a977350cec32a7d161c71e531d6593f2a52a879860ba2e397088ba1850",
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        2,
+        4,
+        3,
+        4,
+        3,
+        1,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 12
+    }
+  ]
+}

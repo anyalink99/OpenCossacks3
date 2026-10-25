@@ -1,0 +1,905 @@
+{
+  "probe_sha256": "c4b520a491621b3df94c648f724a52ca175c22d801442d98b0b46907d4216e32",
+  "map_sha256": "78098aa98a2b67f2ef06ac0b8b34a181536493ad3624a422c04da82b1fccbf9a",
+  "symbols": [
+    {
+      "key": [
+        1,
+        "Classes.TCollection.GetCount",
+        0
+      ],
+      "address": 4296904
+    },
+    {
+      "key": [
+        1,
+        "OpenGL1x.glLoadIdentity",
+        0
+      ],
+      "address": 4340752
+    },
+    {
+      "key": [
+        1,
+        "OpenGL1x.glLoadMatrixf",
+        0
+      ],
+      "address": 4340760
+    },
+    {
+      "key": [
+        1,
+        "OpenGL1x.glMatrixMode",
+        0
+      ],
+      "address": 4340792
+    },
+    {
+      "key": [
+        1,
+        "OpenGL1x.glPopMatrix",
+        0
+      ],
+      "address": 4340848
+    },
+    {
+      "key": [
+        1,
+        "OpenGL1x.glPushMatrix",
+        0
+      ],
+      "address": 4340872
+    },
+    {
+      "key": [
+        1,
+        "GLScene.TGLSceneBuffer.CopyToTexture",
+        0
+      ],
+      "address": 4625108
+    },
+    {
+      "key": [
+        1,
+        "GLScene.TGLNonVisualViewer.CopyToTexture",
+        1
+      ],
+      "address": 4628444
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.SetDisabled",
+        0
+      ],
+      "address": 4645736
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.SetEnabled",
+        0
+      ],
+      "address": 4645864
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.GetEnabled",
+        0
+      ],
+      "address": 4645876
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.Apply",
+        0
+      ],
+      "address": 4647068
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.UnApply",
+        0
+      ],
+      "address": 4647716
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.ApplyAsTexture2",
+        0
+      ],
+      "address": 4647816
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.UnApplyAsTexture2",
+        0
+      ],
+      "address": 4647832
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.ApplyAsTextureN",
+        0
+      ],
+      "address": 4647848
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTexture.UnApplyAsTextureN",
+        0
+      ],
+      "address": 4648232
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTextureExItem.NotifyChange",
+        0
+      ],
+      "address": 4650596
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTextureExItem.Apply",
+        0
+      ],
+      "address": 4650612
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTextureExItem.UnApply",
+        0
+      ],
+      "address": 4650784
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTextureExItem.NotifyTexMapChange",
+        0
+      ],
+      "address": 4650980
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTextureEx.NotifyChange",
+        0
+      ],
+      "address": 4651276
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTextureEx.GetItems",
+        0
+      ],
+      "address": 4651604
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLTextureEx.IsTextureEnabled",
+        0
+      ],
+      "address": 4651624
+    },
+    {
+      "key": [
+        1,
+        "GLTexture.TGLMaterial.NotifyTexMapChange",
+        0
+      ],
+      "address": 4653888
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.XVector",
+        0
+      ],
+      "address": 4666572
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.YVector",
+        0
+      ],
+      "address": 4666584
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.NullVector",
+        0
+      ],
+      "address": 4666596
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.XHmgVector",
+        0
+      ],
+      "address": 4666608
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.YHmgVector",
+        0
+      ],
+      "address": 4666624
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.ZHmgVector",
+        0
+      ],
+      "address": 4666640
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.WHmgVector",
+        0
+      ],
+      "address": 4666656
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.XYZHmgVector",
+        0
+      ],
+      "address": 4666672
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.NullHmgVector",
+        0
+      ],
+      "address": 4666688
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.WHmgPoint",
+        0
+      ],
+      "address": 4666704
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.NullHmgPoint",
+        0
+      ],
+      "address": 4666720
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.IdentityHmgMatrix",
+        0
+      ],
+      "address": 4666736
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.EPSILON",
+        0
+      ],
+      "address": 4666800
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cPIdiv180",
+        0
+      ],
+      "address": 4666804
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cInv360",
+        0
+      ],
+      "address": 4666808
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c180",
+        0
+      ],
+      "address": 4666812
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c360",
+        0
+      ],
+      "address": 4666816
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.vSIMD",
+        0
+      ],
+      "address": 4666820
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cwChop",
+        0
+      ],
+      "address": 4666824
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cZero",
+        0
+      ],
+      "address": 4666828
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cOne",
+        0
+      ],
+      "address": 4666832
+    },
+    {
+      "key": [
+        2,
+        "ApplicationFileIO.vAFIOCreateFileStream",
+        0
+      ],
+      "address": 4666836
+    },
+    {
+      "key": [
+        2,
+        "ApplicationFileIO.vAFIOFileStreamExists",
+        0
+      ],
+      "address": 4666840
+    },
+    {
+      "key": [
+        2,
+        "ApplicationFileIO.vAFIO",
+        0
+      ],
+      "address": 4666844
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.MaximumUCS2",
+        0
+      ],
+      "address": 4667128
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.MaximumUCS4",
+        0
+      ],
+      "address": 4667132
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.ReplacementCharacter",
+        0
+      ],
+      "address": 4667136
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfShift",
+        0
+      ],
+      "address": 4667140
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfBase",
+        0
+      ],
+      "address": 4667144
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfMask",
+        0
+      ],
+      "address": 4667148
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.SurrogateHighStart",
+        0
+      ],
+      "address": 4667152
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.SurrogateLowStart",
+        0
+      ],
+      "address": 4667156
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.buf",
+        0
+      ],
+      "address": 4667164
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.buf",
+        1
+      ],
+      "address": 4667168
+    },
+    {
+      "key": [
+        2,
+        "VectorLists.cBigValue",
+        0
+      ],
+      "address": 4667172
+    },
+    {
+      "key": [
+        2,
+        "VectorLists.cSmallValue",
+        0
+      ],
+      "address": 4667176
+    },
+    {
+      "key": [
+        2,
+        "GLMisc.vUseDefaultSets",
+        0
+      ],
+      "address": 4667180
+    },
+    {
+      "key": [
+        2,
+        "GLContext.vIgnoreOpenGLErrors",
+        0
+      ],
+      "address": 4669524
+    },
+    {
+      "key": [
+        2,
+        "GLContext.vContextClasses",
+        0
+      ],
+      "address": 4669528
+    },
+    {
+      "key": [
+        2,
+        "GLContext.vIgnoreContextActivationFailures",
+        0
+      ],
+      "address": 4669532
+    },
+    {
+      "key": [
+        2,
+        "GLState.clrBlack",
+        0
+      ],
+      "address": 4669624
+    },
+    {
+      "key": [
+        2,
+        "GLState.clrGray20",
+        0
+      ],
+      "address": 4669640
+    },
+    {
+      "key": [
+        2,
+        "GLState.clrGray80",
+        0
+      ],
+      "address": 4669656
+    },
+    {
+      "key": [
+        2,
+        "GLScene.OptSaveGLStack",
+        0
+      ],
+      "address": 4669672
+    },
+    {
+      "key": [
+        2,
+        "GLScene.cEpsilon",
+        0
+      ],
+      "address": 4669676
+    },
+    {
+      "key": [
+        2,
+        "GLScene.vImplemDependantFogDistanceDefault",
+        0
+      ],
+      "address": 4669680
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrScrollBar",
+        0
+      ],
+      "address": 4669724
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBackground",
+        0
+      ],
+      "address": 4669740
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrActiveCaption",
+        0
+      ],
+      "address": 4669756
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInactiveCaption",
+        0
+      ],
+      "address": 4669772
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrMenu",
+        0
+      ],
+      "address": 4669788
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrWindow",
+        0
+      ],
+      "address": 4669804
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrWindowFrame",
+        0
+      ],
+      "address": 4669820
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrMenuText",
+        0
+      ],
+      "address": 4669836
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrWindowText",
+        0
+      ],
+      "address": 4669852
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrCaptionText",
+        0
+      ],
+      "address": 4669868
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrActiveBorder",
+        0
+      ],
+      "address": 4669884
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInactiveBorder",
+        0
+      ],
+      "address": 4669900
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrAppWorkSpace",
+        0
+      ],
+      "address": 4669916
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrHighlight",
+        0
+      ],
+      "address": 4669932
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrHighlightText",
+        0
+      ],
+      "address": 4669948
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBtnFace",
+        0
+      ],
+      "address": 4669964
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBtnShadow",
+        0
+      ],
+      "address": 4669980
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrGrayText",
+        0
+      ],
+      "address": 4669996
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBtnText",
+        0
+      ],
+      "address": 4670012
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInactiveCaptionText",
+        0
+      ],
+      "address": 4670028
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBtnHighlight",
+        0
+      ],
+      "address": 4670044
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clr3DDkShadow",
+        0
+      ],
+      "address": 4670060
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clr3DLight",
+        0
+      ],
+      "address": 4670076
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInfoText",
+        0
+      ],
+      "address": 4670092
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInfoBk",
+        0
+      ],
+      "address": 4670108
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrTransparent",
+        0
+      ],
+      "address": 4670124
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBlack",
+        0
+      ],
+      "address": 4670140
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrGray20",
+        0
+      ],
+      "address": 4670156
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrGray80",
+        0
+      ],
+      "address": 4670172
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrWhite",
+        0
+      ],
+      "address": 4670188
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.vDefaultTextureFormat",
+        0
+      ],
+      "address": 4670204
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.vDefaultTextureCompression",
+        0
+      ],
+      "address": 4670208
+    },
+    {
+      "key": [
+        2,
+        "GLCrossPlatform.glsAllFilter",
+        0
+      ],
+      "address": 4670444
+    }
+  ],
+  "field_targets": {
+    "4628444": [
+      4625108
+    ],
+    "4645864": [
+      4645736
+    ],
+    "4650596": [
+      4650610,
+      4651276
+    ],
+    "4650612": [
+      4645876,
+      4650779,
+      4671368,
+      4340792,
+      4340872,
+      4650684,
+      4340752,
+      4650693,
+      4340760,
+      4340792,
+      4671368,
+      4650736,
+      4647068,
+      4650775,
+      4650755,
+      4647816,
+      4650775,
+      4650775,
+      4647848
+    ],
+    "4650784": [
+      4650908,
+      4650810,
+      4647716,
+      4650847,
+      4650827,
+      4647832,
+      4650847,
+      4650847,
+      4648232,
+      4671368,
+      4340792,
+      4340848,
+      4340792,
+      4671368
+    ],
+    "4650980": [
+      4650997,
+      4653888
+    ],
+    "4651624": [
+      4651711,
+      4296904,
+      4651711,
+      4651604,
+      4651707,
+      4651703,
+      4651604,
+      4645876,
+      4651703,
+      4651705,
+      4651657
+    ]
+  },
+  "scope": "Survey attribution only. Complete fresh compiler/native byte, CFG, metadata and relocation proofs are still required."
+}
