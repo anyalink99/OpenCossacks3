@@ -45,3 +45,31 @@ python tools/recovery.py run --claim CLAIM_UUID -- python decomp/decomp.py mixed
 idempotent. The parent integration task merges other layers and updates the shared
 manifest, ledger and progress documentation. The fixed incomplete denominator
 2,997,258 and previous 694 outside-index bytes are unchanged.
+
+## Second bounded batch: UTF-16 pointer utilities
+
+Claim `531690c1-16b1-49e8-b597-c944714668b6` adds two independent source bodies:
+FindWideSubstring at `0053E360` (87 bytes), CopyWideLimited at `0053E3B8` (43).
+Both are complete strict native matches; they use no external dependencies.
+Together the data lane now delivers **26 new bodies / 1,157 indexed bytes**.
+
+`text-evidence.json` retains saved-Ghidra/CFG, indexed native bytes and preflight;
+`text01`..`text05` retain the bounded source attempts. Final `text05`, the full
+`text-production-proof/` carrier and `layer-text.json` are separately frozen by
+`archive-text.json`; the first batch archive remains unchanged.
+
+The compiled `text-fixture/` passed **33,850 checks** in 1,000 deterministic random
+cases, with an independent indexed search reference, prefix-copy comparisons,
+sentinels, nil/empty cases and UTF-16 surrogate code units. No mocks or game run.
+Fresh verify recompiled/reproved both complete bodies and reran all fixtures.
+With both layers integrated, the entire mixed EXE again matched the original
+SHA-256; `integration-baseline-text.json` records 880 production Pascal bodies.
+
+```powershell
+python decomp/experiments/coverage-data-20261025/integrate_text.py
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/coverage-data-20261025/verify_text.py
+```
+
+This second idempotent integration script adds only the nested
+`pascal-coverage-data/text` source layer. It neither replaces the list layer nor
+edits the shared ledger. API/ownership/preconditions are in that module's README.

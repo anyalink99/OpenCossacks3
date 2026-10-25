@@ -1,0 +1,533 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "efa1e1a2f6f72166b437fa1aa65c8d7a222a0a9548e4bdb18bff40ed786fcddc",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8044f87b32cf13fb1fcc326fd6cf0fe13104ad17f0257329fd9f2f7cb92c5dac",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "functions": [
+    {
+      "va": 5497696,
+      "size": 87,
+      "sha256": "70109aab528385ba7b944a0ec11a648f57b1158df9d37e1913e0ebc10a3859b4",
+      "preflight": {
+        "va": 5497696,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "70109aab528385ba7b944a0ec11a648f57b1158df9d37e1913e0ebc10a3859b4",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      },
+      "asm": [
+        "push ebx",
+        "push esi",
+        "push edi",
+        "xor edi, edi",
+        "test edx, edx",
+        "je 0x53e3b1",
+        "cmp word ptr [edx], 0",
+        "je 0x53e3b1",
+        "test eax, eax",
+        "je 0x53e3b1",
+        "cmp word ptr [eax], 0",
+        "je 0x53e3b1",
+        "jmp 0x53e3a9",
+        "cmp cx, word ptr [eax]",
+        "jne 0x53e3a6",
+        "mov esi, edx",
+        "mov ecx, eax",
+        "jmp 0x53e39c",
+        "add edx, 2",
+        "add ecx, 2",
+        "cmp word ptr [ecx], 0",
+        "jne 0x53e396",
+        "mov edi, esi",
+        "jmp 0x53e3b1",
+        "cmp word ptr [edx], 0",
+        "je 0x53e3b1",
+        "mov bx, word ptr [edx]",
+        "cmp bx, word ptr [ecx]",
+        "je 0x53e386",
+        "mov edx, esi",
+        "add edx, 2",
+        "mov cx, word ptr [edx]",
+        "test cx, cx",
+        "jne 0x53e37b",
+        "mov eax, edi",
+        "pop edi",
+        "pop esi",
+        "pop ebx",
+        "ret "
+      ],
+      "decompile": {
+        "seconds": 0.21271040000010544,
+        "returncode": 0,
+        "response": {
+          "id": "6e496309-7857-43ec-9f99-e78bac859669",
+          "ok": true,
+          "result": {
+            "name": "FUN_0053e360",
+            "address": "0053e360",
+            "signature": "short * FUN_0053e360(short *param_1,short *param_2);",
+            "c_code": "\r\nshort * FUN_0053e360(short *param_1,short *param_2)\r\n\r\n{\r\n  short *psVar1;\r\n  short *psVar2;\r\n  \r\n  if ((((param_2 != (short *)0x0) && (*param_2 != 0)) && (param_1 != (short *)0x0)) &&\r\n     (*param_1 != 0)) {\r\n    for (; *param_2 != 0; param_2 = param_2 + 1) {\r\n      psVar1 = param_1;\r\n      psVar2 = param_2;\r\n      if (*param_2 == *param_1) {\r\n        while (*psVar2 == *psVar1) {\r\n          psVar2 = psVar2 + 1;\r\n          if (psVar1[1] == 0) {\r\n            return param_2;\r\n          }\r\n          psVar1 = psVar1 + 1;\r\n          if (*psVar2 == 0) {\r\n            return (short *)0x0;\r\n          }\r\n        }\r\n      }\r\n    }\r\n  }\r\n  return (short *)0x0;\r\n}\r\n\r\n"
+          }
+        }
+      },
+      "cfg": {
+        "seconds": 0.20132160000048316,
+        "returncode": 0,
+        "response": {
+          "id": "f890c387-f818-4b42-9c20-0d445c2ddee6",
+          "ok": true,
+          "result": {
+            "name": "FUN_0053e360",
+            "address": "0053e360",
+            "blocks": [
+              {
+                "start": "0053e360",
+                "end": "0053e368",
+                "size": 9,
+                "instructions": 6,
+                "successors": [
+                  {
+                    "address": "0053e3b1",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e369",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e067",
+                  "0053e000"
+                ]
+              },
+              {
+                "start": "0053e369",
+                "end": "0053e36e",
+                "size": 6,
+                "instructions": 2,
+                "successors": [
+                  {
+                    "address": "0053e3b1",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e36f",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e360"
+                ]
+              },
+              {
+                "start": "0053e36f",
+                "end": "0053e372",
+                "size": 4,
+                "instructions": 2,
+                "successors": [
+                  {
+                    "address": "0053e3b1",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e373",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e369"
+                ]
+              },
+              {
+                "start": "0053e373",
+                "end": "0053e378",
+                "size": 6,
+                "instructions": 2,
+                "successors": [
+                  {
+                    "address": "0053e3b1",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e379",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e36f"
+                ]
+              },
+              {
+                "start": "0053e379",
+                "end": "0053e37a",
+                "size": 2,
+                "instructions": 1,
+                "successors": [
+                  {
+                    "address": "0053e3a9",
+                    "type": "UNCONDITIONAL_JUMP"
+                  }
+                ],
+                "predecessors": [
+                  "0053e373"
+                ]
+              },
+              {
+                "start": "0053e37b",
+                "end": "0053e37f",
+                "size": 5,
+                "instructions": 2,
+                "successors": [
+                  {
+                    "address": "0053e3a6",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e380",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e3a9"
+                ]
+              },
+              {
+                "start": "0053e380",
+                "end": "0053e385",
+                "size": 6,
+                "instructions": 3,
+                "successors": [
+                  {
+                    "address": "0053e39c",
+                    "type": "UNCONDITIONAL_JUMP"
+                  }
+                ],
+                "predecessors": [
+                  "0053e37b"
+                ]
+              },
+              {
+                "start": "0053e386",
+                "end": "0053e391",
+                "size": 12,
+                "instructions": 4,
+                "successors": [
+                  {
+                    "address": "0053e396",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e392",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e39c"
+                ]
+              },
+              {
+                "start": "0053e392",
+                "end": "0053e395",
+                "size": 4,
+                "instructions": 2,
+                "successors": [
+                  {
+                    "address": "0053e3b1",
+                    "type": "UNCONDITIONAL_JUMP"
+                  }
+                ],
+                "predecessors": [
+                  "0053e386"
+                ]
+              },
+              {
+                "start": "0053e396",
+                "end": "0053e39b",
+                "size": 6,
+                "instructions": 2,
+                "successors": [
+                  {
+                    "address": "0053e3b1",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e39c",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e386"
+                ]
+              },
+              {
+                "start": "0053e39c",
+                "end": "0053e3a3",
+                "size": 8,
+                "instructions": 3,
+                "successors": [
+                  {
+                    "address": "0053e386",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e3a4",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e380",
+                  "0053e396"
+                ]
+              },
+              {
+                "start": "0053e3a4",
+                "end": "0053e3a5",
+                "size": 2,
+                "instructions": 1,
+                "successors": [
+                  {
+                    "address": "0053e3a6",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e39c"
+                ]
+              },
+              {
+                "start": "0053e3a6",
+                "end": "0053e3a8",
+                "size": 3,
+                "instructions": 1,
+                "successors": [
+                  {
+                    "address": "0053e3a9",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e37b",
+                  "0053e3a4"
+                ]
+              },
+              {
+                "start": "0053e3a9",
+                "end": "0053e3b0",
+                "size": 8,
+                "instructions": 3,
+                "successors": [
+                  {
+                    "address": "0053e37b",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e3b1",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e379",
+                  "0053e3a6"
+                ]
+              },
+              {
+                "start": "0053e3b1",
+                "end": "0053e3b6",
+                "size": 6,
+                "instructions": 5,
+                "successors": [],
+                "predecessors": [
+                  "0053e360",
+                  "0053e369",
+                  "0053e36f",
+                  "0053e373",
+                  "0053e392",
+                  "0053e396",
+                  "0053e3a9"
+                ]
+              }
+            ],
+            "num_blocks": 15,
+            "edges": 23
+          }
+        }
+      }
+    },
+    {
+      "va": 5497784,
+      "size": 43,
+      "sha256": "42d94b58bb39f560474d2baaaf26735099a3b4b022609df997c6673ad71cb6b2",
+      "preflight": {
+        "va": 5497784,
+        "stage": "native_preflight",
+        "claim": "Capability gate only; not a body or ABI proof",
+        "status": "supported",
+        "native_sha256": "42d94b58bb39f560474d2baaaf26735099a3b4b022609df997c6673ad71cb6b2",
+        "abi": {
+          "ret_stack_bytes": [
+            0
+          ],
+          "frame_stack_offsets": [],
+          "signed_division": false,
+          "x87_instructions": [],
+          "indirect_calls": [],
+          "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+        },
+        "address_fields_requiring_proof": []
+      },
+      "asm": [
+        "push ebx",
+        "push esi",
+        "push edi",
+        "mov edi, edx",
+        "xor esi, esi",
+        "jmp 0x53e3ce",
+        "mov bx, word ptr [eax]",
+        "mov word ptr [edx], bx",
+        "add eax, 2",
+        "add edx, 2",
+        "inc esi",
+        "cmp ecx, esi",
+        "jbe 0x53e3d8",
+        "cmp word ptr [eax], 0",
+        "jne 0x53e3c1",
+        "mov word ptr [edx], 0",
+        "mov eax, edi",
+        "pop edi",
+        "pop esi",
+        "pop ebx",
+        "ret "
+      ],
+      "decompile": {
+        "seconds": 0.19198529999994207,
+        "returncode": 0,
+        "response": {
+          "id": "b20ed171-cc13-4120-ab8a-0f35c1601b97",
+          "ok": true,
+          "result": {
+            "name": "FUN_0053e3b8",
+            "address": "0053e3b8",
+            "signature": "short * FUN_0053e3b8(short *param_1,short *param_2,uint param_3);",
+            "c_code": "\r\nshort * FUN_0053e3b8(short *param_1,short *param_2,uint param_3)\r\n\r\n{\r\n  short *psVar1;\r\n  uint uVar2;\r\n  \r\n  uVar2 = 0;\r\n  psVar1 = param_2;\r\n  for (; (uVar2 < param_3 && (*param_1 != 0)); param_1 = param_1 + 1) {\r\n    *psVar1 = *param_1;\r\n    psVar1 = psVar1 + 1;\r\n    uVar2 = uVar2 + 1;\r\n  }\r\n  *psVar1 = 0;\r\n  return param_2;\r\n}\r\n\r\n"
+          }
+        }
+      },
+      "cfg": {
+        "seconds": 0.19134370000028866,
+        "returncode": 0,
+        "response": {
+          "id": "fbdd7096-7aeb-4bbd-bdcc-a45700042578",
+          "ok": true,
+          "result": {
+            "name": "FUN_0053e3b8",
+            "address": "0053e3b8",
+            "blocks": [
+              {
+                "start": "0053e3b8",
+                "end": "0053e3c0",
+                "size": 9,
+                "instructions": 6,
+                "successors": [
+                  {
+                    "address": "0053e3ce",
+                    "type": "UNCONDITIONAL_JUMP"
+                  }
+                ],
+                "predecessors": [
+                  "0053e0c0"
+                ]
+              },
+              {
+                "start": "0053e3c1",
+                "end": "0053e3cd",
+                "size": 13,
+                "instructions": 5,
+                "successors": [
+                  {
+                    "address": "0053e3ce",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e3d2"
+                ]
+              },
+              {
+                "start": "0053e3ce",
+                "end": "0053e3d1",
+                "size": 4,
+                "instructions": 2,
+                "successors": [
+                  {
+                    "address": "0053e3d8",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e3d2",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e3b8",
+                  "0053e3c1"
+                ]
+              },
+              {
+                "start": "0053e3d2",
+                "end": "0053e3d7",
+                "size": 6,
+                "instructions": 2,
+                "successors": [
+                  {
+                    "address": "0053e3c1",
+                    "type": "CONDITIONAL_JUMP"
+                  },
+                  {
+                    "address": "0053e3d8",
+                    "type": "FALL_THROUGH"
+                  }
+                ],
+                "predecessors": [
+                  "0053e3ce"
+                ]
+              },
+              {
+                "start": "0053e3d8",
+                "end": "0053e3e2",
+                "size": 11,
+                "instructions": 6,
+                "successors": [],
+                "predecessors": [
+                  "0053e3ce",
+                  "0053e3d2"
+                ]
+              }
+            ],
+            "num_blocks": 5,
+            "edges": 6
+          }
+        }
+      }
+    }
+  ]
+}
