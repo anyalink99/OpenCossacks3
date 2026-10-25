@@ -1,0 +1,86 @@
+{
+  "decompile": {
+    "seconds": 0.27868260000013834,
+    "returncode": 0,
+    "response": {
+      "id": "9e5819be-500b-4dfb-ad61-03255c437fd3",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089ddbc",
+        "address": "0089ddbc",
+        "signature": "void FUN_0089ddbc(TCollection_Internal *param_1,int param_2);",
+        "c_code": "\r\nvoid FUN_0089ddbc(TCollection_Internal *param_1,int param_2)\r\n\r\n{\r\n  int new_capacity;\r\n  \r\n  new_capacity = param_2 + param_1->count;\r\n  if (param_1->capacity < new_capacity) {\r\n    _Collection_SetCapacity(param_1,new_capacity);\r\n  }\r\n  _System_FillMem(param_1->items + param_1->count,param_2 << 2,0);\r\n  param_1->count = param_1->count + param_2;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.3784322000001339,
+    "returncode": 0,
+    "response": {
+      "id": "87f23b3c-2d34-4183-9d63-f3dff00a7689",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089ddbc",
+        "address": "0089ddbc",
+        "blocks": [
+          {
+            "start": "0089ddbc",
+            "end": "0089ddce",
+            "size": 19,
+            "instructions": 10,
+            "successors": [
+              {
+                "address": "0089ddd8",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089ddcf",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "006c36f0"
+            ]
+          },
+          {
+            "start": "0089ddcf",
+            "end": "0089ddd7",
+            "size": 9,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0089e0c8",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089ddd8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089ddbc"
+            ]
+          },
+          {
+            "start": "0089ddd8",
+            "end": "0089ddf3",
+            "size": 28,
+            "instructions": 12,
+            "successors": [
+              {
+                "address": "004039ec",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "0089ddbc",
+              "0089ddcf"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 5
+      }
+    }
+  }
+}

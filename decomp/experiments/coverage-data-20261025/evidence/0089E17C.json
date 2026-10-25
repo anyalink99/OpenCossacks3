@@ -1,0 +1,121 @@
+{
+  "decompile": {
+    "seconds": 0.30555920000006154,
+    "returncode": 0,
+    "response": {
+      "id": "d2adb65e-a9a2-42d1-8a47-d06ac168d3fd",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e17c",
+        "address": "0089e17c",
+        "signature": "void FUN_0089e17c(int param_1);",
+        "c_code": "\r\nvoid FUN_0089e17c(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  \r\n  iVar1 = *(int *)(param_1 + 0xc);\r\n  while (iVar1 = iVar1 + -1, -1 < iVar1) {\r\n    if (iVar1 < *(int *)(param_1 + 0xc)) {\r\n      _TObject_Free(*(undefined **)(*(int *)(param_1 + 8) + iVar1 * 4));\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2955502000004344,
+    "returncode": 0,
+    "response": {
+      "id": "809446b7-af6d-45c7-840b-f06922ff6265",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e17c",
+        "address": "0089e17c",
+        "blocks": [
+          {
+            "start": "0089e17c",
+            "end": "0089e187",
+            "size": 12,
+            "instructions": 7,
+            "successors": [
+              {
+                "address": "0089e19d",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e188",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e1a0"
+            ]
+          },
+          {
+            "start": "0089e188",
+            "end": "0089e18c",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "0089e198",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e18d",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e198",
+              "0089e17c"
+            ]
+          },
+          {
+            "start": "0089e18d",
+            "end": "0089e197",
+            "size": 11,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "00404574",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089e198",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e188"
+            ]
+          },
+          {
+            "start": "0089e198",
+            "end": "0089e19c",
+            "size": 5,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0089e188",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e19d",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e188",
+              "0089e18d"
+            ]
+          },
+          {
+            "start": "0089e19d",
+            "end": "0089e19f",
+            "size": 3,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "0089e17c",
+              "0089e198"
+            ]
+          }
+        ],
+        "num_blocks": 5,
+        "edges": 8
+      }
+    }
+  }
+}

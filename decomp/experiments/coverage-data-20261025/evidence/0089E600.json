@@ -1,0 +1,81 @@
+{
+  "decompile": {
+    "seconds": 0.20679930000005697,
+    "returncode": 0,
+    "response": {
+      "id": "4153d067-b25f-4ea9-a25d-dc24d8363738",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e600",
+        "address": "0089e600",
+        "signature": "void FUN_0089e600(int param_1,undefined4 param_2);",
+        "c_code": "\r\nvoid FUN_0089e600(int param_1,undefined4 param_2)\r\n\r\n{\r\n  if (1 < *(int *)(param_1 + 0xc)) {\r\n    FUN_0089e57c(*(undefined4 *)(param_1 + 8),0,*(int *)(param_1 + 0xc) + -1,param_2);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.19789359999958833,
+    "returncode": 0,
+    "response": {
+      "id": "4ebd3680-dd88-49fc-a96d-fb8361369eb4",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e600",
+        "address": "0089e600",
+        "blocks": [
+          {
+            "start": "0089e600",
+            "end": "0089e607",
+            "size": 8,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0089e614",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e608",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00509174"
+            ]
+          },
+          {
+            "start": "0089e608",
+            "end": "0089e613",
+            "size": 12,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "0089e57c",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089e614",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e600"
+            ]
+          },
+          {
+            "start": "0089e614",
+            "end": "0089e614",
+            "size": 1,
+            "instructions": 1,
+            "successors": [],
+            "predecessors": [
+              "0089e600",
+              "0089e608"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 4
+      }
+    }
+  }
+}

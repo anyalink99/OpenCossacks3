@@ -1,0 +1,132 @@
+{
+  "decompile": {
+    "seconds": 0.22091079999972862,
+    "returncode": 0,
+    "response": {
+      "id": "95c73233-a316-43c9-a3f7-c63d04ca3c67",
+      "ok": true,
+      "result": {
+        "name": "_Collection_SetCapacity",
+        "address": "0089e0c8",
+        "signature": "void _Collection_SetCapacity(TCollection_Internal *self,int new_capacity);",
+        "c_code": "\r\n/* anonymous-named: Resize the items buffer of a _Collection: realloc to N*4 bytes, update +0x10\r\n   capacity, truncate +0xc count if it exceeded N. Called from _Collection_Add when count ==\r\n   capacity to grow. */\r\n\r\nvoid _Collection_SetCapacity(TCollection_Internal *self,int new_capacity)\r\n\r\n{\r\n  if (new_capacity != self->capacity) {\r\n    if (new_capacity < self->count) {\r\n      self->count = new_capacity;\r\n    }\r\n    FUN_00402ecc(&self->items,new_capacity << 2);\r\n    self->capacity = new_capacity;\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2436197999995784,
+    "returncode": 0,
+    "response": {
+      "id": "69df3f0f-e182-40f7-a0b5-4c7e66459653",
+      "ok": true,
+      "result": {
+        "name": "_Collection_SetCapacity",
+        "address": "0089e0c8",
+        "blocks": [
+          {
+            "start": "0089e0c8",
+            "end": "0089e0d2",
+            "size": 11,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "0089e0eb",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e0d3",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089dda1",
+              "0089df91",
+              "0089de48",
+              "0089e0fb",
+              "0078efe3",
+              "008286f3",
+              "0089ddcf",
+              "00882c62",
+              "0077404a",
+              "0089dd61",
+              "00822922",
+              "00822922",
+              "0089e1e6",
+              "005158d5",
+              "005159d5",
+              "00731eae",
+              "00731eae"
+            ]
+          },
+          {
+            "start": "0089e0d3",
+            "end": "0089e0d7",
+            "size": 5,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "0089e0db",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e0d8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e0c8"
+            ]
+          },
+          {
+            "start": "0089e0d8",
+            "end": "0089e0da",
+            "size": 3,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "0089e0db",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e0d3"
+            ]
+          },
+          {
+            "start": "0089e0db",
+            "end": "0089e0ea",
+            "size": 16,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "00402ecc",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089e0eb",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e0d3",
+              "0089e0d8"
+            ]
+          },
+          {
+            "start": "0089e0eb",
+            "end": "0089e0ed",
+            "size": 3,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "0089e0c8",
+              "0089e0db"
+            ]
+          }
+        ],
+        "num_blocks": 5,
+        "edges": 7
+      }
+    }
+  }
+}

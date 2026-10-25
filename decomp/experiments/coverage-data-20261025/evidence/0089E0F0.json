@@ -1,0 +1,174 @@
+{
+  "decompile": {
+    "seconds": 0.24847999999929016,
+    "returncode": 0,
+    "response": {
+      "id": "a82bdda3-c15c-44ee-a5c0-355e85173b82",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e0f0",
+        "address": "0089e0f0",
+        "signature": "void FUN_0089e0f0(TCollection_Internal *param_1,int param_2);",
+        "c_code": "\r\nvoid FUN_0089e0f0(TCollection_Internal *param_1,int param_2)\r\n\r\n{\r\n  int iVar1;\r\n  \r\n  if (param_1->capacity < param_2) {\r\n    _Collection_SetCapacity(param_1,param_2);\r\n  }\r\n  iVar1 = param_1->count;\r\n  if (iVar1 < param_2) {\r\n    _System_FillMem(param_1->items + iVar1,(param_2 - iVar1) * 4,0);\r\n  }\r\n  param_1->count = param_2;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2638769000004686,
+    "returncode": 0,
+    "response": {
+      "id": "1dc16321-3f4a-432e-96b2-9d265c665f77",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e0f0",
+        "address": "0089e0f0",
+        "blocks": [
+          {
+            "start": "0089e0f0",
+            "end": "0089e0fa",
+            "size": 11,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "0089e104",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e0fb",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089de39",
+              "0054088a",
+              "0054089a",
+              "0054166c",
+              "0054705f",
+              "00574a6f",
+              "005d98f4",
+              "004cfb9e",
+              "00869645",
+              "008286fe",
+              "0073fa8b",
+              "0082340c",
+              "0089ddff",
+              "00823aa3",
+              "006c36c4",
+              "00568509",
+              "00716687",
+              "0081ad3a",
+              "00822f68",
+              "008242d1",
+              "008247a1",
+              "00824a41",
+              "007f027b",
+              "00826329",
+              "008264c6",
+              "008265ed",
+              "00826671",
+              "00826a57",
+              "00826a6b",
+              "00545d18",
+              "008260f0",
+              "0082705e",
+              "008270f3",
+              "00827172",
+              "008274f7",
+              "00826c36",
+              "0055b948",
+              "00827782",
+              "0089e0a2",
+              "0089e0b7",
+              "0089dd61",
+              "00823200",
+              "008235cd",
+              "00825d38",
+              "00826f88",
+              "00827efc",
+              "00828099",
+              "008280ad",
+              "008280c1",
+              "00828109",
+              "0089e1e6",
+              "00552bd2",
+              "00552cfc",
+              "007757bd",
+              "007757e1"
+            ]
+          },
+          {
+            "start": "0089e0fb",
+            "end": "0089e103",
+            "size": 9,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0089e0c8",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089e104",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e0f0"
+            ]
+          },
+          {
+            "start": "0089e104",
+            "end": "0089e10a",
+            "size": 7,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0089e122",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e10b",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e0f0",
+              "0089e0fb"
+            ]
+          },
+          {
+            "start": "0089e10b",
+            "end": "0089e121",
+            "size": 23,
+            "instructions": 9,
+            "successors": [
+              {
+                "address": "004039ec",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089e122",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e104"
+            ]
+          },
+          {
+            "start": "0089e122",
+            "end": "0089e127",
+            "size": 6,
+            "instructions": 4,
+            "successors": [],
+            "predecessors": [
+              "0089e104",
+              "0089e10b"
+            ]
+          }
+        ],
+        "num_blocks": 5,
+        "edges": 8
+      }
+    }
+  }
+}

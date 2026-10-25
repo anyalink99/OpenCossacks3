@@ -1,0 +1,16 @@
+{
+  "result": {
+    "status": "passed",
+    "checks": 54789,
+    "destroyed": 11,
+    "compare_calls": 113
+  },
+  "production_source_sha256": "47d14869c64372edac01411cf960e10989c3dc7798da714b54efa3ec9b222fd8",
+  "fixture_source_sha256": "55a031d153e868b32db19c665d02bd1e5e927d889676fccde6d8c08e5379fbb6",
+  "driver_sha256": "9c7b4c871fbb2f15ff2647d1214773bd6a0e68599f45d6e320f921dd6b081c8b",
+  "executable_sha256": "f75bd2085b9442778ef7837152c29a9dda88fdc473672b4d51a330242f5410d4",
+  "substituted_boundaries": [
+    "TStorageList.IndexOf: explicit linear scan instead of unrecovered native REPNE SCASD"
+  ],
+  "scope": "100 deterministic randomized model rounds; real allocation/move/fill/free/virtual dispatch and reentrant destruction. No game process."
+}

@@ -1,0 +1,102 @@
+{
+  "decompile": {
+    "seconds": 0.2412701000002926,
+    "returncode": 0,
+    "response": {
+      "id": "bb86edaf-5e61-4e8e-9ef1-7c58b85809bf",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089ddf4",
+        "address": "0089ddf4",
+        "signature": "int FUN_0089ddf4(int param_1,int param_2);",
+        "c_code": "\r\nint FUN_0089ddf4(int param_1,int param_2)\r\n\r\n{\r\n  int iVar1;\r\n  \r\n  if (param_2 == 0) {\r\n    iVar1 = 0;\r\n  }\r\n  else {\r\n    iVar1 = *(int *)(param_1 + 0xc);\r\n    FUN_0089e0f0(param_1,*(int *)(param_2 + 0xc) + iVar1);\r\n    _System_MoveMem(*(undefined4 *)(param_2 + 8),*(int *)(param_1 + 8) + iVar1 * 4,\r\n                    *(int *)(param_2 + 0xc) << 2);\r\n  }\r\n  return iVar1;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2903543999991598,
+    "returncode": 0,
+    "response": {
+      "id": "41eb77a0-c5da-4f5b-bec8-b70e93a7a7a2",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089ddf4",
+        "address": "0089ddf4",
+        "blocks": [
+          {
+            "start": "0089ddf4",
+            "end": "0089ddfe",
+            "size": 11,
+            "instructions": 7,
+            "successors": [
+              {
+                "address": "0089de24",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089ddff",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00820c10",
+              "008831e0",
+              "00882797"
+            ]
+          },
+          {
+            "start": "0089ddff",
+            "end": "0089de23",
+            "size": 37,
+            "instructions": 12,
+            "successors": [
+              {
+                "address": "0089e0f0",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00403104",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089de26",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "0089ddf4"
+            ]
+          },
+          {
+            "start": "0089de24",
+            "end": "0089de25",
+            "size": 2,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "0089de26",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089ddf4"
+            ]
+          },
+          {
+            "start": "0089de26",
+            "end": "0089de2b",
+            "size": 6,
+            "instructions": 5,
+            "successors": [],
+            "predecessors": [
+              "0089ddff",
+              "0089de24"
+            ]
+          }
+        ],
+        "num_blocks": 4,
+        "edges": 6
+      }
+    }
+  }
+}

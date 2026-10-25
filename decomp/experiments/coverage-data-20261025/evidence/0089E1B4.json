@@ -1,0 +1,134 @@
+{
+  "decompile": {
+    "seconds": 0.24372849999963364,
+    "returncode": 0,
+    "response": {
+      "id": "24c84f36-5be6-40b7-b3a6-a2c98fa620b2",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e1b4",
+        "address": "0089e1b4",
+        "signature": "void FUN_0089e1b4(int *param_1);",
+        "c_code": "\r\nvoid FUN_0089e1b4(int *param_1)\r\n\r\n{\r\n  if (param_1 != (int *)0x0) {\r\n    (**(code **)(*param_1 + 0x4c))();\r\n    (**(code **)(*param_1 + -4))(param_1,1);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2399277999993501,
+    "returncode": 0,
+    "response": {
+      "id": "9a66a571-7d07-49cc-9d6f-e87681bc2323",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e1b4",
+        "address": "0089e1b4",
+        "blocks": [
+          {
+            "start": "0089e1b4",
+            "end": "0089e1ba",
+            "size": 7,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "0089e1cb",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e1bb",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0062a6e4",
+              "007d6eb5",
+              "00537b7b",
+              "0053710b",
+              "005415b1",
+              "0051ff98",
+              "0051ff98",
+              "0051ff98",
+              "0051ff98",
+              "0051934c",
+              "0051a962",
+              "0051f7c8",
+              "00520c74",
+              "00522154",
+              "00522548",
+              "0052f30c",
+              "0052f30c",
+              "0052f3dc",
+              "0052f518",
+              "00545c58",
+              "00545ccc",
+              "00545fb8",
+              "005460bc",
+              "005475e0",
+              "0055b6e5",
+              "0055b6e5",
+              "0055de9e",
+              "00596c94",
+              "005b33d0",
+              "005b33d0",
+              "005b51c4",
+              "005bb294",
+              "005d83e4",
+              "005d99fc",
+              "005e2a88",
+              "006ebc98",
+              "00881ab9",
+              "00882da4",
+              "00882da4",
+              "0070eb14",
+              "00731fdc",
+              "00731fdc",
+              "0073c2e8",
+              "00745220",
+              "0076bc54",
+              "0076bc54",
+              "0076bc54",
+              "007743fd",
+              "0078fc84",
+              "00799a2c",
+              "007d740d",
+              "007efff0",
+              "0081a978",
+              "008187ac",
+              "008360b8",
+              "00888e48",
+              "005b4985",
+              "008c3de2"
+            ]
+          },
+          {
+            "start": "0089e1bb",
+            "end": "0089e1ca",
+            "size": 16,
+            "instructions": 7,
+            "successors": [
+              {
+                "address": "0089e1cb",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e1b4"
+            ]
+          },
+          {
+            "start": "0089e1cb",
+            "end": "0089e1cc",
+            "size": 2,
+            "instructions": 2,
+            "successors": [],
+            "predecessors": [
+              "0089e1b4",
+              "0089e1bb"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 3
+      }
+    }
+  }
+}

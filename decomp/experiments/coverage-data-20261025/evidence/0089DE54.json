@@ -1,0 +1,146 @@
+{
+  "decompile": {
+    "seconds": 0.2235796000004484,
+    "returncode": 0,
+    "response": {
+      "id": "f6e7b29a-8c4a-4df4-93c2-d0fea14eba68",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089de54",
+        "address": "0089de54",
+        "signature": "void FUN_0089de54(int param_1,int param_2);",
+        "c_code": "\r\nvoid FUN_0089de54(int param_1,int param_2)\r\n\r\n{\r\n  *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + -1;\r\n  if (param_2 < *(int *)(param_1 + 0xc)) {\r\n    _System_MoveMem(*(int *)(param_1 + 8) + 4 + param_2 * 4,*(int *)(param_1 + 8) + param_2 * 4,\r\n                    (*(int *)(param_1 + 0xc) - param_2) * 4);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21657109999978275,
+    "returncode": 0,
+    "response": {
+      "id": "75593cc9-4926-4236-8549-c2fe24d5e0af",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089de54",
+        "address": "0089de54",
+        "blocks": [
+          {
+            "start": "0089de54",
+            "end": "0089de5f",
+            "size": 12,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "0089de7f",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089de60",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089e049",
+              "004cfe5f",
+              "00516531",
+              "0054441d",
+              "00565637",
+              "0089e166",
+              "008204dd",
+              "008200f5",
+              "008223d8",
+              "005e2b49",
+              "0078e13f",
+              "007b1e44",
+              "00768170",
+              "0080c7fe",
+              "0084d549",
+              "007d9892",
+              "0089e128",
+              "007d5aa1",
+              "006221db",
+              "00622264",
+              "006222a0",
+              "0062220f",
+              "00625093",
+              "0062511c",
+              "00625158",
+              "006250c7",
+              "0085ed94",
+              "00614eac",
+              "0078b8ea",
+              "0078ba32",
+              "0082e54e",
+              "0076808f",
+              "00836253",
+              "006d67cd",
+              "005df681",
+              "0075d181",
+              "00754ed6",
+              "00754f06",
+              "00754f36",
+              "0078ff82",
+              "0075e7f6",
+              "00732193",
+              "00770c87",
+              "0078dc04",
+              "0078dde2",
+              "007bdffa",
+              "00823a3e",
+              "00820be5",
+              "00822447",
+              "0073b983",
+              "00770d24",
+              "00696709",
+              "0069671f",
+              "00821b8b",
+              "006b1bbd",
+              "006c37b0",
+              "008942df",
+              "00881f82",
+              "00882049",
+              "00516372",
+              "005163ad",
+              "00562286",
+              "00797c32",
+              "00797c7d",
+              "0084dfba",
+              "0080c84c"
+            ]
+          },
+          {
+            "start": "0089de60",
+            "end": "0089de7e",
+            "size": 31,
+            "instructions": 11,
+            "successors": [
+              {
+                "address": "00403104",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089de7f",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089de54"
+            ]
+          },
+          {
+            "start": "0089de7f",
+            "end": "0089de81",
+            "size": 3,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "0089de54",
+              "0089de60"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,504 @@
+
+ Start         Length     Name                   Class
+ 0001:00000000 00002A88H .text                   CODE
+ 0002:00000000 000000B0H .data                   DATA
+ 0002:000000B0 00000665H .bss                    BSS
+
+
+Detailed map of segments
+
+ 0001:00000000 000022FB C=CODE     S=.text    G=(none)   M=System   ACBP=A9
+ 0001:000022FC 000001CC C=CODE     S=.text    G=(none)   M=SysInit  ACBP=A9
+ 0001:000024C8 00000558 C=CODE     S=.text    G=(none)   M=StorageList ACBP=A9
+ 0001:00002A20 00000065 C=CODE     S=.text    G=(none)   M=Pilot    ACBP=A9
+ 0002:00000000 00000084 C=DATA     S=.data    G=DGROUP   M=System   ACBP=A9
+ 0002:00000084 0000002C C=DATA     S=.data    G=DGROUP   M=SysInit  ACBP=A9
+ 0002:00001000 0000064C C=BSS      S=.bss     G=DGROUP   M=System   ACBP=A9
+ 0002:0000164C 00000014 C=BSS      S=.bss     G=DGROUP   M=SysInit  ACBP=A9
+ 0002:00001660 00000004 C=BSS      S=.bss     G=DGROUP   M=StorageList ACBP=A9
+
+
+  Address         Publics by Name
+
+ 0002:00001658       .1
+ 0002:00001660       .2
+ 0002:000015A4       .5
+ 0001:0000157C       @Close
+ 0001:0000207C       @DispCallByIDError
+ 0001:00001A84       @DoneExcept
+ 0001:00001B6C       @ExceptionHandler
+ 0001:000015D4       @FillChar
+ 0001:000017C4       @FpuInit
+ 0001:00001700       @FpuMaskInit
+ 0001:00001458       @FreeMem
+ 0001:00001438       @GetMem
+ 0001:000023FC       @GetTls
+ 0001:00001FCC       @Halt
+ 0001:00001EF4       @Halt0
+ 0001:000018CC       @HandleAnyException
+ 0001:000019F8       @HandleFinally
+ 0001:00002448       @InitLib
+ 0001:000016D0       @isNECWindows
+ 0001:00001FE4       @LStrClr
+ 0001:00002064       @LStrFromArray
+ 0001:00002034       @LStrFromPCharLen
+ 0001:00002008       @NewAnsiString
+ 0001:00001A30       @RaiseAgain
+ 0001:00001478       @ReallocMem
+ 0001:00001FD8       @RunError
+ 0001:00001D14       @StartLib
+ 0001:00001AB4       @TryFinallyExit
+ 0001:000015F4       @ValLong
+ 0001:00000144       AddBlockAfter
+ 0002:0000159C       AllocMemCount
+ 0002:000015A0       AllocMemSize
+ 0001:0000232C       AllocTlsBuffer
+ 0001:000028EC       Anchor
+ 0002:000015F4       avail
+ 0002:000015CC       blockDescBlockList
+ 0002:000015D0       blockDescFreeList
+ 0001:00001848       CheckJmp
+ 0002:0000102C       CmdLine
+ 0002:00001028       CmdShow
+ 0001:00000424       Commit
+ 0002:00001610       committedRoot
+ 0002:00001608       curAlloc
+ 0002:00000010       DebugHook
+ 0001:000004B8       Decommit
+ 0001:00000AD4       DecommitFree
+ 0002:000015E4       decommittedRoot
+ 0002:0000000C       Default8087CW
+ 0002:000015A8       DefaultUserCodePage
+ 0001:00000174       DeleteBlock
+ 0001:000000E4       DeleteCriticalSection
+ 0001:0000091C       DeleteFree
+ 0002:00000074       dig
+ 0002:00001000       DispCallByIDProc
+ 0002:00001654       DllProc
+ 0001:000000D4       EnterCriticalSection
+ 0002:0000004C       errCaption
+ 0001:00001520       Error
+ 0002:00000004       ErrorAddr
+ 0001:000014D4       ErrorAt
+ 0002:00001008       ErrorProc
+ 0002:000013D0       ErrOutput
+ 0002:0000100C       ExceptObjProc
+ 0002:00001004       ExceptProc
+ 0002:00000000       ExitCode
+ 0001:00001E38       ExitDll
+ 0002:00001030       ExitProc
+ 0001:00000028       ExitProcess
+ 0002:00001018       ExitProcessProc
+ 0001:000023D8       ExitProcessTLS
+ 0001:000023B0       ExitThreadTLS
+ 0002:00000008       FileMode
+ 0001:00000A04       FillAfterGap
+ 0001:000009B0       FillBeforeGap
+ 0001:00000A9C       FillerSizeAfterGap
+ 0001:00000A2C       FillerSizeBeforeGap
+ 0001:000021D4       Finalization
+ 0001:000029E8       Finalization
+ 0001:00002A20       Finalization
+ 0001:00002490       Finalization
+ 0001:00001C54       FinalizeUnits
+ 0001:00000980       FindCommitted
+ 0001:000006EC       FreeCommitted
+ 0001:00000C0C       FreeCurAlloc
+ 0001:00000038       FreeLibrary
+ 0001:0000036C       FreeSpace
+ 0001:000000EC       GetBlockDesc
+ 0001:00000088       GetCmdShow
+ 0001:00000040       GetCommandLine
+ 0001:00000538       GetCommitted
+ 0001:000005C8       GetCommittedAt
+ 0001:00000078       GetCurrentThreadId
+ 0001:000016C8       GetKeyboardType
+ 0001:00000048       GetLocaleInfo
+ 0001:00000290       GetSpace
+ 0001:000002F4       GetSpaceAt
+ 0001:00000050       GetStartupInfo
+ 0001:00000000       GetStdHandle
+ 0001:00000058       GetThreadLocale
+ 0001:00002338       GetTlsSize
+ 0001:00000080       GetVersion
+ 0002:000015B0       heapErrorCode
+ 0002:000015B4       heapLock
+ 0002:00001650       HInstance
+ 0001:00000778       InitAllocator
+ 0002:00001620       InitContext
+ 0001:000000CC       InitializeCriticalSection
+ 0002:000015AC       initialized
+ 0001:0000243C       InitializeModule
+ 0001:00002384       InitProcessTLS
+ 0001:00002340       InitThreadTLS
+ 0001:00001CB4       InitUnits
+ 0002:00001038       Input
+ 0001:00000B84       InsertFree
+ 0001:000009E0       InternalFreeMem
+ 0002:00001034       IsConsole
+ 0002:00001024       IsLibrary
+ 0002:00001035       IsMultiThread
+ 0002:00000014       JITEnable
+ 0001:00002160       LCIDToCodePage
+ 0001:000000DC       LeaveCriticalSection
+ 0002:0000001C       LibModuleList
+ 0001:000000AC       LocalAlloc
+ 0001:000022FC       LocalAlloc
+ 0001:000000B4       LocalFree
+ 0001:00002304       LocalFree
+ 0002:0000101C       MainInstance
+ 0002:00001020       MainThreadID
+ 0001:0000013C       MakeEmpty
+ 0001:00001DDC       MakeErrorMessage
+ 0001:00001ACC       MapToRunError
+ 0002:00000024       MemoryManager
+ 0001:0000018C       MergeBlockAfter
+ 0001:00000C58       MergeCommit
+ 0001:00000030       MessageBox
+ 0002:00000088       Module
+ 0002:0000164C       ModuleIsLib
+ 0002:00000020       ModuleUnloadList
+ 0001:0000153C       Move
+ 0001:00000CE4       NewCommit
+ 0001:00000D10       NewCommitAt
+ 0002:00000018       NoErrMsg
+ 0001:00001834       NotifyAnyExcept
+ 0001:0000181C       NotifyExcept
+ 0001:00001868       NotifyExceptFinally
+ 0001:00002084       NotifyModuleUnload
+ 0001:000017F8       NotifyNonDelphiException
+ 0001:000017DC       NotifyReRaise
+ 0001:00001890       NotifyTerminate
+ 0001:000018AC       NotifyUnhandled
+ 0002:00001204       Output
+ 0001:00002A70       Pilot
+ 0001:00002850       QuickSort
+ 0001:00000008       RaiseException
+ 0002:00001010       RaiseExceptionProc
+ 0001:00000060       RegCloseKey
+ 0001:000020E0       RegisterModule
+ 0001:00000068       RegOpenKeyEx
+ 0001:00000070       RegQueryValueEx
+ 0002:00000030       reMap
+ 0002:00001604       remBytes
+ 0001:000001FC       RemoveBlock
+ 0001:00001198       ResizeInPlace
+ 0002:00001600       rover
+ 0001:00000010       RtlUnwind
+ 0002:00001014       RTLUnwindProc
+ 0002:00000054       runErrMsg
+ 0001:000014C8       RunErrorAt
+ 0001:00000D44       SearchSmallBlocks
+ 0001:00001C0C       SetExceptionHandler
+ 0001:0000152C       SetInOutRes
+ 0002:0000160C       smallTab
+ 0002:000015D4       spaceRoot
+ 0001:00002A18       StorageList
+ 0001:00000FF4       SysFreeMem
+ 0001:00000E64       SysGetMem
+ 0001:000024C0       SysInit
+ 0001:00001374       SysReallocMem
+ 0001:00002228       System
+ 0002:00001036       Test8086
+ 0001:0000230C       TlsAlloc
+ 0002:0000165C       tlsBuffer
+ 0001:00002314       TlsFree
+ 0001:0000231C       TlsGetValue
+ 0002:00000084       TlsIndex
+ 0002:FFBFC008       TlsLast
+ 0002:000000A0       TlsProc
+ 0001:00002324       TlsSetValue
+ 0001:000017D0       TObject.Free
+ 0001:00000D70       TryHarder
+ 0001:000024CC       TStorageList.Add
+ 0001:0000252C       TStorageList.AddList
+ 0001:000024F8       TStorageList.AddNulls
+ 0001:00002810       TStorageList.CleanAndDestroy
+ 0001:00002568       TStorageList.Delete
+ 0001:00002798       TStorageList.DeleteAndFree
+ 0001:00002598       TStorageList.DeleteRange
+ 0001:000025D4       TStorageList.Exchange
+ 0001:000027EC       TStorageList.FreeItems
+ 0001:000025E8       TStorageList.Get
+ 0001:000024C8       TStorageList.IndexOf
+ 0001:000025F0       TStorageList.Insert
+ 0001:0000263C       TStorageList.Last
+ 0001:00002648       TStorageList.MoveItem
+ 0001:000026C8       TStorageList.Pack
+ 0001:00002834       TStorageList.Pop
+ 0001:0000282C       TStorageList.Push
+ 0001:000026A0       TStorageList.Put
+ 0001:000026A8       TStorageList.Remove
+ 0001:000027C0       TStorageList.RemoveAndFree
+ 0001:00002738       TStorageList.SetCapacity
+ 0001:00002760       TStorageList.SetCount
+ 0001:000028D4       TStorageList.Sort
+ 0001:00000018       UnhandledExceptionFilter
+ 0001:0000083C       UninitAllocator
+ 0001:000020F0       UnregisterModule
+ 0001:00001C2C       UnsetExceptionHandler
+ 0001:000000BC       VirtualAlloc
+ 0001:000000C4       VirtualFree
+ 0001:00001E68       WriteErrorMessage
+ 0001:00000020       WriteFile
+
+
+  Address         Publics by Value
+
+ 0002:FFBFC008       TlsLast
+ 0001:00000000       GetStdHandle
+ 0001:00000008       RaiseException
+ 0001:00000010       RtlUnwind
+ 0001:00000018       UnhandledExceptionFilter
+ 0001:00000020       WriteFile
+ 0001:00000028       ExitProcess
+ 0001:00000030       MessageBox
+ 0001:00000038       FreeLibrary
+ 0001:00000040       GetCommandLine
+ 0001:00000048       GetLocaleInfo
+ 0001:00000050       GetStartupInfo
+ 0001:00000058       GetThreadLocale
+ 0001:00000060       RegCloseKey
+ 0001:00000068       RegOpenKeyEx
+ 0001:00000070       RegQueryValueEx
+ 0001:00000078       GetCurrentThreadId
+ 0001:00000080       GetVersion
+ 0001:00000088       GetCmdShow
+ 0001:000000AC       LocalAlloc
+ 0001:000000B4       LocalFree
+ 0001:000000BC       VirtualAlloc
+ 0001:000000C4       VirtualFree
+ 0001:000000CC       InitializeCriticalSection
+ 0001:000000D4       EnterCriticalSection
+ 0001:000000DC       LeaveCriticalSection
+ 0001:000000E4       DeleteCriticalSection
+ 0001:000000EC       GetBlockDesc
+ 0001:0000013C       MakeEmpty
+ 0001:00000144       AddBlockAfter
+ 0001:00000174       DeleteBlock
+ 0001:0000018C       MergeBlockAfter
+ 0001:000001FC       RemoveBlock
+ 0001:00000290       GetSpace
+ 0001:000002F4       GetSpaceAt
+ 0001:0000036C       FreeSpace
+ 0001:00000424       Commit
+ 0001:000004B8       Decommit
+ 0001:00000538       GetCommitted
+ 0001:000005C8       GetCommittedAt
+ 0001:000006EC       FreeCommitted
+ 0001:00000778       InitAllocator
+ 0001:0000083C       UninitAllocator
+ 0001:0000091C       DeleteFree
+ 0001:00000980       FindCommitted
+ 0001:000009B0       FillBeforeGap
+ 0001:000009E0       InternalFreeMem
+ 0001:00000A04       FillAfterGap
+ 0001:00000A2C       FillerSizeBeforeGap
+ 0001:00000A9C       FillerSizeAfterGap
+ 0001:00000AD4       DecommitFree
+ 0001:00000B84       InsertFree
+ 0001:00000C0C       FreeCurAlloc
+ 0001:00000C58       MergeCommit
+ 0001:00000CE4       NewCommit
+ 0001:00000D10       NewCommitAt
+ 0001:00000D44       SearchSmallBlocks
+ 0001:00000D70       TryHarder
+ 0001:00000E64       SysGetMem
+ 0001:00000FF4       SysFreeMem
+ 0001:00001198       ResizeInPlace
+ 0001:00001374       SysReallocMem
+ 0001:00001438       @GetMem
+ 0001:00001458       @FreeMem
+ 0001:00001478       @ReallocMem
+ 0001:000014C8       RunErrorAt
+ 0001:000014D4       ErrorAt
+ 0001:00001520       Error
+ 0001:0000152C       SetInOutRes
+ 0001:0000153C       Move
+ 0001:0000157C       @Close
+ 0001:000015D4       @FillChar
+ 0001:000015F4       @ValLong
+ 0001:000016C8       GetKeyboardType
+ 0001:000016D0       @isNECWindows
+ 0001:00001700       @FpuMaskInit
+ 0001:000017C4       @FpuInit
+ 0001:000017D0       TObject.Free
+ 0001:000017DC       NotifyReRaise
+ 0001:000017F8       NotifyNonDelphiException
+ 0001:0000181C       NotifyExcept
+ 0001:00001834       NotifyAnyExcept
+ 0001:00001848       CheckJmp
+ 0001:00001868       NotifyExceptFinally
+ 0001:00001890       NotifyTerminate
+ 0001:000018AC       NotifyUnhandled
+ 0001:000018CC       @HandleAnyException
+ 0001:000019F8       @HandleFinally
+ 0001:00001A30       @RaiseAgain
+ 0001:00001A84       @DoneExcept
+ 0001:00001AB4       @TryFinallyExit
+ 0001:00001ACC       MapToRunError
+ 0001:00001B6C       @ExceptionHandler
+ 0001:00001C0C       SetExceptionHandler
+ 0001:00001C2C       UnsetExceptionHandler
+ 0001:00001C54       FinalizeUnits
+ 0001:00001CB4       InitUnits
+ 0001:00001D14       @StartLib
+ 0001:00001DDC       MakeErrorMessage
+ 0001:00001E38       ExitDll
+ 0001:00001E68       WriteErrorMessage
+ 0001:00001EF4       @Halt0
+ 0001:00001FCC       @Halt
+ 0001:00001FD8       @RunError
+ 0001:00001FE4       @LStrClr
+ 0001:00002008       @NewAnsiString
+ 0001:00002034       @LStrFromPCharLen
+ 0001:00002064       @LStrFromArray
+ 0001:0000207C       @DispCallByIDError
+ 0001:00002084       NotifyModuleUnload
+ 0001:000020E0       RegisterModule
+ 0001:000020F0       UnregisterModule
+ 0001:00002160       LCIDToCodePage
+ 0001:000021D4       Finalization
+ 0001:00002228       System
+ 0001:000022FC       LocalAlloc
+ 0001:00002304       LocalFree
+ 0001:0000230C       TlsAlloc
+ 0001:00002314       TlsFree
+ 0001:0000231C       TlsGetValue
+ 0001:00002324       TlsSetValue
+ 0001:0000232C       AllocTlsBuffer
+ 0001:00002338       GetTlsSize
+ 0001:00002340       InitThreadTLS
+ 0001:00002384       InitProcessTLS
+ 0001:000023B0       ExitThreadTLS
+ 0001:000023D8       ExitProcessTLS
+ 0001:000023FC       @GetTls
+ 0001:0000243C       InitializeModule
+ 0001:00002448       @InitLib
+ 0001:00002490       Finalization
+ 0001:000024C0       SysInit
+ 0001:000024C8       TStorageList.IndexOf
+ 0001:000024CC       TStorageList.Add
+ 0001:000024F8       TStorageList.AddNulls
+ 0001:0000252C       TStorageList.AddList
+ 0001:00002568       TStorageList.Delete
+ 0001:00002598       TStorageList.DeleteRange
+ 0001:000025D4       TStorageList.Exchange
+ 0001:000025E8       TStorageList.Get
+ 0001:000025F0       TStorageList.Insert
+ 0001:0000263C       TStorageList.Last
+ 0001:00002648       TStorageList.MoveItem
+ 0001:000026A0       TStorageList.Put
+ 0001:000026A8       TStorageList.Remove
+ 0001:000026C8       TStorageList.Pack
+ 0001:00002738       TStorageList.SetCapacity
+ 0001:00002760       TStorageList.SetCount
+ 0001:00002798       TStorageList.DeleteAndFree
+ 0001:000027C0       TStorageList.RemoveAndFree
+ 0001:000027EC       TStorageList.FreeItems
+ 0001:00002810       TStorageList.CleanAndDestroy
+ 0001:0000282C       TStorageList.Push
+ 0001:00002834       TStorageList.Pop
+ 0001:00002850       QuickSort
+ 0001:000028D4       TStorageList.Sort
+ 0001:000028EC       Anchor
+ 0001:000029E8       Finalization
+ 0001:00002A18       StorageList
+ 0001:00002A20       Finalization
+ 0001:00002A70       Pilot
+ 0002:00000000       ExitCode
+ 0002:00000004       ErrorAddr
+ 0002:00000008       FileMode
+ 0002:0000000C       Default8087CW
+ 0002:00000010       DebugHook
+ 0002:00000014       JITEnable
+ 0002:00000018       NoErrMsg
+ 0002:0000001C       LibModuleList
+ 0002:00000020       ModuleUnloadList
+ 0002:00000024       MemoryManager
+ 0002:00000030       reMap
+ 0002:0000004C       errCaption
+ 0002:00000054       runErrMsg
+ 0002:00000074       dig
+ 0002:00000084       TlsIndex
+ 0002:00000088       Module
+ 0002:000000A0       TlsProc
+ 0002:00001000       DispCallByIDProc
+ 0002:00001004       ExceptProc
+ 0002:00001008       ErrorProc
+ 0002:0000100C       ExceptObjProc
+ 0002:00001010       RaiseExceptionProc
+ 0002:00001014       RTLUnwindProc
+ 0002:00001018       ExitProcessProc
+ 0002:0000101C       MainInstance
+ 0002:00001020       MainThreadID
+ 0002:00001024       IsLibrary
+ 0002:00001028       CmdShow
+ 0002:0000102C       CmdLine
+ 0002:00001030       ExitProc
+ 0002:00001034       IsConsole
+ 0002:00001035       IsMultiThread
+ 0002:00001036       Test8086
+ 0002:00001038       Input
+ 0002:00001204       Output
+ 0002:000013D0       ErrOutput
+ 0002:0000159C       AllocMemCount
+ 0002:000015A0       AllocMemSize
+ 0002:000015A4       .5
+ 0002:000015A8       DefaultUserCodePage
+ 0002:000015AC       initialized
+ 0002:000015B0       heapErrorCode
+ 0002:000015B4       heapLock
+ 0002:000015CC       blockDescBlockList
+ 0002:000015D0       blockDescFreeList
+ 0002:000015D4       spaceRoot
+ 0002:000015E4       decommittedRoot
+ 0002:000015F4       avail
+ 0002:00001600       rover
+ 0002:00001604       remBytes
+ 0002:00001608       curAlloc
+ 0002:0000160C       smallTab
+ 0002:00001610       committedRoot
+ 0002:00001620       InitContext
+ 0002:0000164C       ModuleIsLib
+ 0002:00001650       HInstance
+ 0002:00001654       DllProc
+ 0002:00001658       .1
+ 0002:0000165C       tlsBuffer
+ 0002:00001660       .2
+
+
+Line numbers for StorageList(StorageList.pas) segment .text
+
+    59 0001:000024C8    59 0001:000024CB    61 0001:000024CC    62 0001:000024E9
+    62 0001:000024F4    65 0001:000024F8    66 0001:00002511    66 0001:00002529
+    68 0001:0000252C    69 0001:00002548    69 0001:00002562    73 0001:00002568
+    73 0001:00002593    75 0001:00002598    76 0001:000025A3    77 0001:000025CA
+    77 0001:000025CD    80 0001:000025D4    80 0001:000025E5    81 0001:000025E8
+    81 0001:000025EE    83 0001:000025F0    84 0001:0000260D    85 0001:0000262D
+    85 0001:00002636    86 0001:0000263C    86 0001:00002646    89 0001:00002648
+    90 0001:0000265A    91 0001:0000267C    92 0001:00002695    92 0001:0000269B
+    93 0001:000026A0    93 0001:000026A6    95 0001:000026A8    95 0001:000026C4
+    98 0001:000026C8    99 0001:000026DD   100 0001:000026E8   101 0001:000026F7
+   102 0001:000026FA   103 0001:00002712   100 0001:00002724   104 0001:00002727
+   104 0001:00002732   106 0001:00002738   107 0001:0000274B   107 0001:0000275B
+   109 0001:00002760   110 0001:00002774   110 0001:00002795   113 0001:00002798
+   113 0001:000027BA   115 0001:000027C0   115 0001:000027E8   118 0001:000027EC
+   118 0001:0000280D   120 0001:00002810   120 0001:00002827   121 0001:0000282C
+   121 0001:00002831   123 0001:00002834   123 0001:0000284C   126 0001:00002850
+   127 0001:00002877   128 0001:00002895   129 0001:000028A7   129 0001:000028C8
+   131 0001:000028D4   131 0001:000028E8   133 0001:000028EC   134 0001:00002958
+   135 0001:0000296A   136 0001:0000297C   137 0001:0000298E   138 0001:000029A0
+   139 0001:000029B2   140 0001:000029C4   141 0001:000029D6   141 0001:000029E4
+   142 0001:00002A18   142 0001:00002A1F
+
+Line numbers for Pilot(Pilot.dpr) segment .text
+
+     1 0001:00002A70     1 0001:00002A80
+
+Bound resource files
+
+C:\Users\stasi\AppData\Local\Temp\dtfF233.tmp
+
+
+Program entry point at 0001:00002A70

@@ -1,0 +1,81 @@
+{
+  "decompile": {
+    "seconds": 0.2178622000001269,
+    "returncode": 0,
+    "response": {
+      "id": "8abdc52a-a121-470e-bbac-41277a0990d2",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e560",
+        "address": "0089e560",
+        "signature": "undefined4 FUN_0089e560(int param_1);",
+        "c_code": "\r\nundefined4 FUN_0089e560(int param_1)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  \r\n  if (0 < *(int *)(param_1 + 0xc)) {\r\n    uVar1 = *(undefined4 *)(*(int *)(param_1 + 8) + -4 + *(int *)(param_1 + 0xc) * 4);\r\n    *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + -1;\r\n    return uVar1;\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21167380000042613,
+    "returncode": 0,
+    "response": {
+      "id": "fc5bf84a-ea6d-46b1-b304-880f02365c2e",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e560",
+        "address": "0089e560",
+        "blocks": [
+          {
+            "start": "0089e560",
+            "end": "0089e566",
+            "size": 7,
+            "instructions": 3,
+            "successors": [
+              {
+                "address": "0089e574",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089e567",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004c9a85",
+              "00530688",
+              "00534c64",
+              "005b3d20",
+              "007d08eb",
+              "00741eec",
+              "0078e9a8",
+              "0078ea38",
+              "00883214",
+              "0065428c",
+              "006c35f8"
+            ]
+          },
+          {
+            "start": "0089e567",
+            "end": "0089e573",
+            "size": 13,
+            "instructions": 5,
+            "successors": [],
+            "predecessors": [
+              "0089e560"
+            ]
+          },
+          {
+            "start": "0089e574",
+            "end": "0089e578",
+            "size": 5,
+            "instructions": 3,
+            "successors": [],
+            "predecessors": [
+              "0089e560"
+            ]
+          }
+        ],
+        "num_blocks": 3,
+        "edges": 2
+      }
+    }
+  }
+}

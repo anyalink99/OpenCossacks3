@@ -1,0 +1,78 @@
+{
+  "decompile": {
+    "seconds": 0.3241232000000309,
+    "returncode": 0,
+    "response": {
+      "id": "d2967b9f-1de7-49d2-8d13-a619845e0919",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e128",
+        "address": "0089e128",
+        "signature": "void FUN_0089e128(TCollection_Internal *param_1,int param_2);",
+        "c_code": "\r\nvoid FUN_0089e128(TCollection_Internal *param_1,int param_2)\r\n\r\n{\r\n  undefined *obj;\r\n  \r\n  obj = _Collection_GetItem(param_1,param_2);\r\n  FUN_0089de54(param_1,param_2);\r\n  _TObject_Free(obj);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.288289099999929,
+    "returncode": 0,
+    "response": {
+      "id": "49cbeee4-1a78-4863-84ae-7f2568053ae8",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e128",
+        "address": "0089e128",
+        "blocks": [
+          {
+            "start": "0089e128",
+            "end": "0089e14d",
+            "size": 38,
+            "instructions": 18,
+            "successors": [
+              {
+                "address": "0089df30",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089de54",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "00404574",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "00743e7d",
+              "005de0b0",
+              "00836260",
+              "00709de8",
+              "005e2648",
+              "005e18f4",
+              "00743ebb",
+              "007711e5",
+              "007b5201",
+              "0077037f",
+              "005f615d",
+              "00771086",
+              "007e4ae4",
+              "0078a304",
+              "00748187",
+              "006ebd7f",
+              "0079aed8",
+              "00617e68",
+              "00629d15",
+              "00629d6d",
+              "0062b635",
+              "0062b6a4",
+              "006d2b44",
+              "0079ac74"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 3
+      }
+    }
+  }
+}

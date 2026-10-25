@@ -1,0 +1,136 @@
+{
+  "decompile": {
+    "seconds": 0.25127400000019406,
+    "returncode": 0,
+    "response": {
+      "id": "f82e35d7-55d4-48fe-9ae5-cb691787d4d4",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089dfd8",
+        "address": "0089dfd8",
+        "signature": "void FUN_0089dfd8(int param_1,int param_2,int param_3);",
+        "c_code": "\r\nvoid FUN_0089dfd8(int param_1,int param_2,int param_3)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  \r\n  if (param_3 != param_2) {\r\n    uVar1 = *(undefined4 *)(*(int *)(param_1 + 8) + param_2 * 4);\r\n    if (param_2 < param_3) {\r\n      _System_MoveMem(*(int *)(param_1 + 8) + 4 + param_2 * 4,*(int *)(param_1 + 8) + param_2 * 4,\r\n                      (param_3 - param_2) * 4);\r\n    }\r\n    else {\r\n      _System_MoveMem(*(int *)(param_1 + 8) + param_3 * 4,*(int *)(param_1 + 8) + 4 + param_3 * 4,\r\n                      (param_2 - param_3) * 4);\r\n    }\r\n    *(undefined4 *)(*(int *)(param_1 + 8) + param_3 * 4) = uVar1;\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.22027600000001257,
+    "returncode": 0,
+    "response": {
+      "id": "c40a74f1-c218-46a4-bff8-b233a3ea9611",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089dfd8",
+        "address": "0089dfd8",
+        "blocks": [
+          {
+            "start": "0089dfd8",
+            "end": "0089dfe3",
+            "size": 12,
+            "instructions": 8,
+            "successors": [
+              {
+                "address": "0089e02b",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089dfe4",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "007c0fb9",
+              "007c0fce"
+            ]
+          },
+          {
+            "start": "0089dfe4",
+            "end": "0089dfed",
+            "size": 10,
+            "instructions": 4,
+            "successors": [
+              {
+                "address": "0089e00c",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "0089dfee",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089dfd8"
+            ]
+          },
+          {
+            "start": "0089dfee",
+            "end": "0089e00b",
+            "size": 30,
+            "instructions": 10,
+            "successors": [
+              {
+                "address": "00403104",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089e025",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "0089dfe4"
+            ]
+          },
+          {
+            "start": "0089e00c",
+            "end": "0089e024",
+            "size": 25,
+            "instructions": 8,
+            "successors": [
+              {
+                "address": "00403104",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "0089e025",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089dfe4"
+            ]
+          },
+          {
+            "start": "0089e025",
+            "end": "0089e02a",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "0089e02b",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "0089dfee",
+              "0089e00c"
+            ]
+          },
+          {
+            "start": "0089e02b",
+            "end": "0089e02f",
+            "size": 5,
+            "instructions": 5,
+            "successors": [],
+            "predecessors": [
+              "0089dfd8",
+              "0089e025"
+            ]
+          }
+        ],
+        "num_blocks": 6,
+        "edges": 9
+      }
+    }
+  }
+}

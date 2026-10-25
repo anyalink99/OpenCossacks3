@@ -1,0 +1,70 @@
+{
+  "decompile": {
+    "seconds": 0.2337705999998434,
+    "returncode": 0,
+    "response": {
+      "id": "2865898b-9902-4b09-b5f3-41ab3d1a63ed",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e558",
+        "address": "0089e558",
+        "signature": "void FUN_0089e558(TCollection_Internal *param_1,undefined *param_2);",
+        "c_code": "\r\nvoid FUN_0089e558(TCollection_Internal *param_1,undefined *param_2)\r\n\r\n{\r\n  _Collection_Add(param_1,param_2);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21479720000024827,
+    "returncode": 0,
+    "response": {
+      "id": "674ee4a0-ee5b-450a-8fa0-91efbcb466e1",
+      "ok": true,
+      "result": {
+        "name": "FUN_0089e558",
+        "address": "0089e558",
+        "blocks": [
+          {
+            "start": "0089e558",
+            "end": "0089e55d",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "0089dd90",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "005b3d3c",
+              "007b516c",
+              "0088322b",
+              "00748500",
+              "007c113a",
+              "00770bcf",
+              "007c0ac4",
+              "007c2a4e",
+              "007c2ba2",
+              "00741e8c",
+              "006c35e0",
+              "0082867c",
+              "00735d03",
+              "00735e42",
+              "00884109",
+              "0064bcec",
+              "006541e2",
+              "005f606c",
+              "00770c1f",
+              "00748151",
+              "0074816b",
+              "00822922",
+              "008831d4",
+              "00735e68"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 1
+      }
+    }
+  }
+}
