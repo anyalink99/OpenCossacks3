@@ -1,0 +1,15 @@
+library Pilot;uses CoverageMath;exports
+Lerp3,
+RotateYInPlace,
+RotateY3,
+RotateY4View,
+RotateZ3,
+RotateX3,
+AddScaledDirection,
+AddScaledPoint,
+LerpMatrix,
+EqualMatrix,
+Cross3,
+Cross4View,
+Weighted3,
+NativeSinCos;begin end.

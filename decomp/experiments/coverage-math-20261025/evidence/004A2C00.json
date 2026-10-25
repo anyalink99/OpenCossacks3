@@ -1,0 +1,106 @@
+{
+  "decompile": {
+    "seconds": 0.20100389999970503,
+    "returncode": 0,
+    "response": {
+      "id": "2acc564a-352a-451a-84af-665afdbfb6ef",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a2c00",
+        "address": "004a2c00",
+        "signature": "void FUN_004a2c00(float *param_1,float *param_2,float *param_3,float param_4);",
+        "c_code": "\r\nvoid FUN_004a2c00(float *param_1,float *param_2,float *param_3,float param_4)\r\n\r\n{\r\n  *param_3 = (*param_2 - *param_1) * param_4 + *param_1;\r\n  param_3[1] = (param_2[1] - param_1[1]) * param_4 + param_1[1];\r\n  param_3[2] = (param_2[2] - param_1[2]) * param_4 + param_1[2];\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21078690000013012,
+    "returncode": 0,
+    "response": {
+      "id": "0f3b3808-392e-4bf4-95aa-41d68faa70fa",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a2c00",
+        "address": "004a2c00",
+        "blocks": [
+          {
+            "start": "004a2c00",
+            "end": "004a2c32",
+            "size": 51,
+            "instructions": 22,
+            "successors": [],
+            "predecessors": [
+              "004fa14a",
+              "004fa25d",
+              "00552eba",
+              "00553024",
+              "0059a5fc",
+              "005d4266",
+              "005d9370",
+              "005d9370",
+              "007b95d3",
+              "007b98a3",
+              "007ba59b",
+              "007ba5f6",
+              "007bae8e",
+              "007ba62d",
+              "007ba688",
+              "007bb275",
+              "007bb2c4",
+              "007bb3dd",
+              "007bb3dd",
+              "007bc402",
+              "007bc451",
+              "007bcb89",
+              "007bcc27",
+              "007bcc76",
+              "007b54f2",
+              "007b5573",
+              "007b574e",
+              "007b592c",
+              "007b77f4",
+              "007b7840",
+              "007b40c4",
+              "007b4218",
+              "006d1da0",
+              "006d1da0",
+              "00765e2c",
+              "0078d56b",
+              "0078d56b",
+              "007b5b14",
+              "007b5bb9",
+              "007b5c39",
+              "007b5c75",
+              "007b64f0",
+              "0078d4d3",
+              "0078d4d3",
+              "007a6731",
+              "007a67b9",
+              "007a6eac",
+              "007a6f4a",
+              "007a81ee",
+              "007a8259",
+              "008771c6",
+              "00877268",
+              "0087610c",
+              "00876291",
+              "00881e8f",
+              "0088221c",
+              "00598ce8",
+              "0059908e",
+              "005d4686",
+              "005d4b7f",
+              "005d51e9",
+              "00628591",
+              "00628662",
+              "007ee5a9",
+              "007ee752"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 0
+      }
+    }
+  }
+}

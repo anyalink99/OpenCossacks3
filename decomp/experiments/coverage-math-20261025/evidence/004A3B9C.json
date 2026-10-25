@@ -1,0 +1,75 @@
+{
+  "decompile": {
+    "seconds": 0.1990005999996356,
+    "returncode": 0,
+    "response": {
+      "id": "3ad354c0-b6e0-4446-a8aa-aac56fdd2254",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3b9c",
+        "address": "004a3b9c",
+        "signature": "void FUN_004a3b9c(float *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);",
+        "c_code": "\r\nvoid FUN_004a3b9c(float *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  float fVar1;\r\n  float local_c;\r\n  float local_8;\r\n  \r\n  FUN_004a6634(&local_c,&local_8,param_3,param_4);\r\n  fVar1 = *param_1;\r\n  *param_1 = local_c * param_1[2] + local_8 * fVar1;\r\n  param_1[2] = local_8 * param_1[2] - local_c * fVar1;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.20833920000040962,
+    "returncode": 0,
+    "response": {
+      "id": "439db6a9-8ac2-4c91-aae1-1ebfddc000b1",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3b9c",
+        "address": "004a3b9c",
+        "blocks": [
+          {
+            "start": "004a3b9c",
+            "end": "004a3be1",
+            "size": 70,
+            "instructions": 29,
+            "successors": [
+              {
+                "address": "004a6634",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "0082d1ab",
+              "0082d2a7",
+              "007ad688",
+              "00510c60",
+              "00510c60",
+              "00748254",
+              "007ad556",
+              "007924e0",
+              "0072284b",
+              "007229fd",
+              "007268cb",
+              "0072690c",
+              "00726940",
+              "0072697c",
+              "00746528",
+              "00755fee",
+              "00756073",
+              "007a161e",
+              "008088fe",
+              "00808dcd",
+              "00808f98",
+              "0080927c",
+              "00809423",
+              "007e5962",
+              "00885ddd",
+              "00510d6c",
+              "00510d6c",
+              "007a7300",
+              "007a8754"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 1
+      }
+    }
+  }
+}

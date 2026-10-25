@@ -1,0 +1,47 @@
+{
+  "decompile": {
+    "seconds": 0.19878269999935583,
+    "returncode": 0,
+    "response": {
+      "id": "39e8c1f1-fa9c-4011-8490-0e6327ecb444",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3be4",
+        "address": "004a3be4",
+        "signature": "void FUN_004a3be4(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4);",
+        "c_code": "\r\nvoid FUN_004a3be4(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  float local_c;\r\n  float local_8;\r\n  \r\n  FUN_004a6634(&local_c,&local_8,param_3,param_4);\r\n  *param_2 = *param_1;\r\n  param_2[1] = local_c * (float)param_1[2] + local_8 * (float)param_1[1];\r\n  param_2[2] = local_8 * (float)param_1[2] - local_c * (float)param_1[1];\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.2119105000001582,
+    "returncode": 0,
+    "response": {
+      "id": "a7652bfd-3e40-41ad-8687-0d4e6d98f8ad",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3be4",
+        "address": "004a3be4",
+        "blocks": [
+          {
+            "start": "004a3be4",
+            "end": "004a3c2d",
+            "size": 74,
+            "instructions": 33,
+            "successors": [
+              {
+                "address": "004a6634",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "0060e5d8"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 1
+      }
+    }
+  }
+}

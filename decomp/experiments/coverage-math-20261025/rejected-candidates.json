@@ -1,0 +1,38 @@
+{
+  "functions": [
+    {
+      "name": "Hypot2",
+      "va": 4862408,
+      "size": 21,
+      "baseline_sha256": "464340c9f4031083dcde78c5c15a05eabbeb61ff24aaa141796982f26a109117",
+      "map_symbol": "CoverageMath.Hypot2",
+      "compiled_size": 35,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs"
+    },
+    {
+      "name": "Length3",
+      "va": 4862460,
+      "size": 21,
+      "baseline_sha256": "cde44da38ef7f7232c27f2d09b5c6ddd84fe1ab81ba41c052260ed322c602c8f",
+      "map_symbol": "CoverageMath.Length3",
+      "compiled_size": 40,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs"
+    },
+    {
+      "name": "Cosine3",
+      "va": 4863272,
+      "size": 59,
+      "baseline_sha256": "289c168708a921379c21533fb95fe80848455d2ffd8d8335937c66e3a1048052",
+      "map_symbol": "CoverageMath.Cosine3",
+      "compiled_size": 88,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs"
+    }
+  ],
+  "reason": "Source forms with Single/Extended scalar return did not reproduce original ST0-only complete bodies; no source credit."
+}

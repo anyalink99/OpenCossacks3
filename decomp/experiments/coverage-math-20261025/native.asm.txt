@@ -1,0 +1,600 @@
+
+0x4a31c8
+004A31C8 push ebp
+004A31C9 mov ebp, esp
+004A31CB fld dword ptr [ebp + 0xc]
+004A31CE fmul st(0)
+004A31D0 fld dword ptr [ebp + 8]
+004A31D3 fmul st(0)
+004A31D5 faddp st(1)
+004A31D7 fsqrt 
+004A31D9 pop ebp
+004A31DA ret 8
+
+0x4a31fc
+004A31FC fld dword ptr [eax]
+004A31FE fmul st(0)
+004A3200 fld dword ptr [eax + 4]
+004A3203 fmul st(0)
+004A3205 faddp st(1)
+004A3207 fld dword ptr [eax + 8]
+004A320A fmul st(0)
+004A320C faddp st(1)
+004A320E fsqrt 
+004A3210 ret 
+
+0x4a2c00
+004A2C00 push ebp
+004A2C01 mov ebp, esp
+004A2C03 fld dword ptr [edx]
+004A2C05 fsub dword ptr [eax]
+004A2C07 fmul dword ptr [ebp + 8]
+004A2C0A fadd dword ptr [eax]
+004A2C0C fstp dword ptr [ecx]
+004A2C0E wait 
+004A2C0F fld dword ptr [edx + 4]
+004A2C12 fsub dword ptr [eax + 4]
+004A2C15 fmul dword ptr [ebp + 8]
+004A2C18 fadd dword ptr [eax + 4]
+004A2C1B fstp dword ptr [ecx + 4]
+004A2C1E wait 
+004A2C1F fld dword ptr [edx + 8]
+004A2C22 fsub dword ptr [eax + 8]
+004A2C25 fmul dword ptr [ebp + 8]
+004A2C28 fadd dword ptr [eax + 8]
+004A2C2B fstp dword ptr [ecx + 8]
+004A2C2E wait 
+004A2C2F pop ebp
+004A2C30 ret 4
+
+0x4a3b9c
+004A3B9C push ebp
+004A3B9D mov ebp, esp
+004A3B9F add esp, -0xc
+004A3BA2 push ebx
+004A3BA3 mov ebx, eax
+004A3BA5 push dword ptr [ebp + 8]
+004A3BA8 lea edx, [ebp - 4]
+004A3BAB lea eax, [ebp - 8]
+004A3BAE call 0x4a6634
+004A3BB3 mov eax, dword ptr [ebx]
+004A3BB5 mov dword ptr [ebp - 0xc], eax
+004A3BB8 fld dword ptr [ebp - 4]
+004A3BBB fmul dword ptr [ebp - 0xc]
+004A3BBE fld dword ptr [ebp - 8]
+004A3BC1 fmul dword ptr [ebx + 8]
+004A3BC4 faddp st(1)
+004A3BC6 fstp dword ptr [ebx]
+004A3BC8 wait 
+004A3BC9 fld dword ptr [ebp - 4]
+004A3BCC fmul dword ptr [ebx + 8]
+004A3BCF fld dword ptr [ebp - 8]
+004A3BD2 fmul dword ptr [ebp - 0xc]
+004A3BD5 fsubp st(1)
+004A3BD7 fstp dword ptr [ebx + 8]
+004A3BDA wait 
+004A3BDB pop ebx
+004A3BDC mov esp, ebp
+004A3BDE pop ebp
+004A3BDF ret 4
+
+0x4a3c30
+004A3C30 push ebp
+004A3C31 mov ebp, esp
+004A3C33 add esp, -8
+004A3C36 push ebx
+004A3C37 push esi
+004A3C38 mov esi, edx
+004A3C3A mov ebx, eax
+004A3C3C push dword ptr [ebp + 8]
+004A3C3F lea edx, [ebp - 4]
+004A3C42 lea eax, [ebp - 8]
+004A3C45 call 0x4a6634
+004A3C4A mov eax, dword ptr [ebx + 4]
+004A3C4D mov dword ptr [esi + 4], eax
+004A3C50 fld dword ptr [ebp - 4]
+004A3C53 fmul dword ptr [ebx]
+004A3C55 fld dword ptr [ebp - 8]
+004A3C58 fmul dword ptr [ebx + 8]
+004A3C5B faddp st(1)
+004A3C5D fstp dword ptr [esi]
+004A3C5F wait 
+004A3C60 fld dword ptr [ebp - 4]
+004A3C63 fmul dword ptr [ebx + 8]
+004A3C66 fld dword ptr [ebp - 8]
+004A3C69 fmul dword ptr [ebx]
+004A3C6B fsubp st(1)
+004A3C6D fstp dword ptr [esi + 8]
+004A3C70 wait 
+004A3C71 pop esi
+004A3C72 pop ebx
+004A3C73 pop ecx
+004A3C74 pop ecx
+004A3C75 pop ebp
+004A3C76 ret 4
+
+0x4a3c7c
+004A3C7C push ebp
+004A3C7D mov ebp, esp
+004A3C7F add esp, -8
+004A3C82 push ebx
+004A3C83 push esi
+004A3C84 mov esi, edx
+004A3C86 mov ebx, eax
+004A3C88 push dword ptr [ebp + 8]
+004A3C8B lea edx, [ebp - 4]
+004A3C8E lea eax, [ebp - 8]
+004A3C91 call 0x4a6634
+004A3C96 mov eax, dword ptr [ebx + 4]
+004A3C99 mov dword ptr [esi + 4], eax
+004A3C9C fld dword ptr [ebp - 4]
+004A3C9F fmul dword ptr [ebx]
+004A3CA1 fld dword ptr [ebp - 8]
+004A3CA4 fmul dword ptr [ebx + 8]
+004A3CA7 faddp st(1)
+004A3CA9 fstp dword ptr [esi]
+004A3CAB wait 
+004A3CAC fld dword ptr [ebp - 4]
+004A3CAF fmul dword ptr [ebx + 8]
+004A3CB2 fld dword ptr [ebp - 8]
+004A3CB5 fmul dword ptr [ebx]
+004A3CB7 fsubp st(1)
+004A3CB9 fstp dword ptr [esi + 8]
+004A3CBC wait 
+004A3CBD pop esi
+004A3CBE pop ebx
+004A3CBF pop ecx
+004A3CC0 pop ecx
+004A3CC1 pop ebp
+004A3CC2 ret 4
+
+0x4a3cc8
+004A3CC8 push ebp
+004A3CC9 mov ebp, esp
+004A3CCB add esp, -8
+004A3CCE push ebx
+004A3CCF push esi
+004A3CD0 mov esi, edx
+004A3CD2 mov ebx, eax
+004A3CD4 push dword ptr [ebp + 8]
+004A3CD7 lea edx, [ebp - 4]
+004A3CDA lea eax, [ebp - 8]
+004A3CDD call 0x4a6634
+004A3CE2 fld dword ptr [ebp - 4]
+004A3CE5 fmul dword ptr [ebx]
+004A3CE7 fld dword ptr [ebp - 8]
+004A3CEA fmul dword ptr [ebx + 4]
+004A3CED faddp st(1)
+004A3CEF fstp dword ptr [esi]
+004A3CF1 wait 
+004A3CF2 fld dword ptr [ebp - 4]
+004A3CF5 fmul dword ptr [ebx + 4]
+004A3CF8 fld dword ptr [ebp - 8]
+004A3CFB fmul dword ptr [ebx]
+004A3CFD fsubp st(1)
+004A3CFF fstp dword ptr [esi + 4]
+004A3D02 wait 
+004A3D03 mov eax, dword ptr [ebx + 8]
+004A3D06 mov dword ptr [esi + 8], eax
+004A3D09 pop esi
+004A3D0A pop ebx
+004A3D0B pop ecx
+004A3D0C pop ecx
+004A3D0D pop ebp
+004A3D0E ret 4
+
+0x4a3be4
+004A3BE4 push ebp
+004A3BE5 mov ebp, esp
+004A3BE7 add esp, -8
+004A3BEA push ebx
+004A3BEB push esi
+004A3BEC mov esi, edx
+004A3BEE mov ebx, eax
+004A3BF0 push dword ptr [ebp + 8]
+004A3BF3 lea edx, [ebp - 4]
+004A3BF6 lea eax, [ebp - 8]
+004A3BF9 call 0x4a6634
+004A3BFE mov eax, dword ptr [ebx]
+004A3C00 mov dword ptr [esi], eax
+004A3C02 fld dword ptr [ebp - 4]
+004A3C05 fmul dword ptr [ebx + 4]
+004A3C08 fld dword ptr [ebp - 8]
+004A3C0B fmul dword ptr [ebx + 8]
+004A3C0E faddp st(1)
+004A3C10 fstp dword ptr [esi + 4]
+004A3C13 wait 
+004A3C14 fld dword ptr [ebp - 4]
+004A3C17 fmul dword ptr [ebx + 8]
+004A3C1A fld dword ptr [ebp - 8]
+004A3C1D fmul dword ptr [ebx + 4]
+004A3C20 fsubp st(1)
+004A3C22 fstp dword ptr [esi + 8]
+004A3C25 wait 
+004A3C26 pop esi
+004A3C27 pop ebx
+004A3C28 pop ecx
+004A3C29 pop ecx
+004A3C2A pop ebp
+004A3C2B ret 4
+
+0x4a26b4
+004A26B4 push ebp
+004A26B5 mov ebp, esp
+004A26B7 fld dword ptr [edx]
+004A26B9 fmul dword ptr [ecx]
+004A26BB fld dword ptr [edx + 4]
+004A26BE fmul dword ptr [ecx + 0x10]
+004A26C1 faddp st(1)
+004A26C3 fld dword ptr [edx + 8]
+004A26C6 fmul dword ptr [ecx + 0x20]
+004A26C9 faddp st(1)
+004A26CB fmul dword ptr [ebp + 8]
+004A26CE fadd dword ptr [eax]
+004A26D0 fstp dword ptr [eax]
+004A26D2 wait 
+004A26D3 fld dword ptr [edx]
+004A26D5 fmul dword ptr [ecx + 4]
+004A26D8 fld dword ptr [edx + 4]
+004A26DB fmul dword ptr [ecx + 0x14]
+004A26DE faddp st(1)
+004A26E0 fld dword ptr [edx + 8]
+004A26E3 fmul dword ptr [ecx + 0x24]
+004A26E6 faddp st(1)
+004A26E8 fmul dword ptr [ebp + 8]
+004A26EB fadd dword ptr [eax + 4]
+004A26EE fstp dword ptr [eax + 4]
+004A26F1 wait 
+004A26F2 fld dword ptr [edx]
+004A26F4 fmul dword ptr [ecx + 8]
+004A26F7 fld dword ptr [edx + 4]
+004A26FA fmul dword ptr [ecx + 0x18]
+004A26FD faddp st(1)
+004A26FF fld dword ptr [edx + 8]
+004A2702 fmul dword ptr [ecx + 0x28]
+004A2705 faddp st(1)
+004A2707 fmul dword ptr [ebp + 8]
+004A270A fadd dword ptr [eax + 8]
+004A270D fstp dword ptr [eax + 8]
+004A2710 wait 
+004A2711 pop ebp
+004A2712 ret 4
+
+0x4a2718
+004A2718 push ebp
+004A2719 mov ebp, esp
+004A271B fld dword ptr [edx]
+004A271D fmul dword ptr [ecx]
+004A271F fld dword ptr [edx + 4]
+004A2722 fmul dword ptr [ecx + 0x10]
+004A2725 faddp st(1)
+004A2727 fld dword ptr [edx + 8]
+004A272A fmul dword ptr [ecx + 0x20]
+004A272D faddp st(1)
+004A272F fadd dword ptr [ecx + 0x30]
+004A2732 fmul dword ptr [ebp + 8]
+004A2735 fadd dword ptr [eax]
+004A2737 fstp dword ptr [eax]
+004A2739 wait 
+004A273A fld dword ptr [edx]
+004A273C fmul dword ptr [ecx + 4]
+004A273F fld dword ptr [edx + 4]
+004A2742 fmul dword ptr [ecx + 0x14]
+004A2745 faddp st(1)
+004A2747 fld dword ptr [edx + 8]
+004A274A fmul dword ptr [ecx + 0x24]
+004A274D faddp st(1)
+004A274F fadd dword ptr [ecx + 0x34]
+004A2752 fmul dword ptr [ebp + 8]
+004A2755 fadd dword ptr [eax + 4]
+004A2758 fstp dword ptr [eax + 4]
+004A275B wait 
+004A275C fld dword ptr [edx]
+004A275E fmul dword ptr [ecx + 8]
+004A2761 fld dword ptr [edx + 4]
+004A2764 fmul dword ptr [ecx + 0x18]
+004A2767 faddp st(1)
+004A2769 fld dword ptr [edx + 8]
+004A276C fmul dword ptr [ecx + 0x28]
+004A276F faddp st(1)
+004A2771 fadd dword ptr [ecx + 0x38]
+004A2774 fmul dword ptr [ebp + 8]
+004A2777 fadd dword ptr [eax + 8]
+004A277A fstp dword ptr [eax + 8]
+004A277D wait 
+004A277E pop ebp
+004A277F ret 4
+
+0x4a2c34
+004A2C34 push ebp
+004A2C35 mov ebp, esp
+004A2C37 fld dword ptr [edx]
+004A2C39 fsub dword ptr [eax]
+004A2C3B fmul dword ptr [ebp + 8]
+004A2C3E fadd dword ptr [eax]
+004A2C40 fstp dword ptr [ecx]
+004A2C42 wait 
+004A2C43 fld dword ptr [edx + 0x10]
+004A2C46 fsub dword ptr [eax + 0x10]
+004A2C49 fmul dword ptr [ebp + 8]
+004A2C4C fadd dword ptr [eax + 0x10]
+004A2C4F fstp dword ptr [ecx + 0x10]
+004A2C52 wait 
+004A2C53 fld dword ptr [edx + 0x20]
+004A2C56 fsub dword ptr [eax + 0x20]
+004A2C59 fmul dword ptr [ebp + 8]
+004A2C5C fadd dword ptr [eax + 0x20]
+004A2C5F fstp dword ptr [ecx + 0x20]
+004A2C62 wait 
+004A2C63 fld dword ptr [edx + 0x30]
+004A2C66 fsub dword ptr [eax + 0x30]
+004A2C69 fmul dword ptr [ebp + 8]
+004A2C6C fadd dword ptr [eax + 0x30]
+004A2C6F fstp dword ptr [ecx + 0x30]
+004A2C72 wait 
+004A2C73 fld dword ptr [edx + 4]
+004A2C76 fsub dword ptr [eax + 4]
+004A2C79 fmul dword ptr [ebp + 8]
+004A2C7C fadd dword ptr [eax + 4]
+004A2C7F fstp dword ptr [ecx + 4]
+004A2C82 wait 
+004A2C83 fld dword ptr [edx + 0x14]
+004A2C86 fsub dword ptr [eax + 0x14]
+004A2C89 fmul dword ptr [ebp + 8]
+004A2C8C fadd dword ptr [eax + 0x14]
+004A2C8F fstp dword ptr [ecx + 0x14]
+004A2C92 wait 
+004A2C93 fld dword ptr [edx + 0x24]
+004A2C96 fsub dword ptr [eax + 0x24]
+004A2C99 fmul dword ptr [ebp + 8]
+004A2C9C fadd dword ptr [eax + 0x24]
+004A2C9F fstp dword ptr [ecx + 0x24]
+004A2CA2 wait 
+004A2CA3 fld dword ptr [edx + 0x34]
+004A2CA6 fsub dword ptr [eax + 0x34]
+004A2CA9 fmul dword ptr [ebp + 8]
+004A2CAC fadd dword ptr [eax + 0x34]
+004A2CAF fstp dword ptr [ecx + 0x34]
+004A2CB2 wait 
+004A2CB3 fld dword ptr [edx + 8]
+004A2CB6 fsub dword ptr [eax + 8]
+004A2CB9 fmul dword ptr [ebp + 8]
+004A2CBC fadd dword ptr [eax + 8]
+004A2CBF fstp dword ptr [ecx + 8]
+004A2CC2 wait 
+004A2CC3 fld dword ptr [edx + 0x18]
+004A2CC6 fsub dword ptr [eax + 0x18]
+004A2CC9 fmul dword ptr [ebp + 8]
+004A2CCC fadd dword ptr [eax + 0x18]
+004A2CCF fstp dword ptr [ecx + 0x18]
+004A2CD2 wait 
+004A2CD3 fld dword ptr [edx + 0x28]
+004A2CD6 fsub dword ptr [eax + 0x28]
+004A2CD9 fmul dword ptr [ebp + 8]
+004A2CDC fadd dword ptr [eax + 0x28]
+004A2CDF fstp dword ptr [ecx + 0x28]
+004A2CE2 wait 
+004A2CE3 fld dword ptr [edx + 0x38]
+004A2CE6 fsub dword ptr [eax + 0x38]
+004A2CE9 fmul dword ptr [ebp + 8]
+004A2CEC fadd dword ptr [eax + 0x38]
+004A2CEF fstp dword ptr [ecx + 0x38]
+004A2CF2 wait 
+004A2CF3 fld dword ptr [edx + 0xc]
+004A2CF6 fsub dword ptr [eax + 0xc]
+004A2CF9 fmul dword ptr [ebp + 8]
+004A2CFC fadd dword ptr [eax + 0xc]
+004A2CFF fstp dword ptr [ecx + 0xc]
+004A2D02 wait 
+004A2D03 fld dword ptr [edx + 0x1c]
+004A2D06 fsub dword ptr [eax + 0x1c]
+004A2D09 fmul dword ptr [ebp + 8]
+004A2D0C fadd dword ptr [eax + 0x1c]
+004A2D0F fstp dword ptr [ecx + 0x1c]
+004A2D12 wait 
+004A2D13 fld dword ptr [edx + 0x2c]
+004A2D16 fsub dword ptr [eax + 0x2c]
+004A2D19 fmul dword ptr [ebp + 8]
+004A2D1C fadd dword ptr [eax + 0x2c]
+004A2D1F fstp dword ptr [ecx + 0x2c]
+004A2D22 wait 
+004A2D23 fld dword ptr [edx + 0x3c]
+004A2D26 fsub dword ptr [eax + 0x3c]
+004A2D29 fmul dword ptr [ebp + 8]
+004A2D2C fadd dword ptr [eax + 0x3c]
+004A2D2F fstp dword ptr [ecx + 0x3c]
+004A2D32 wait 
+004A2D33 pop ebp
+004A2D34 ret 4
+
+0x4a3768
+004A3768 mov ecx, eax
+004A376A fld dword ptr [ecx]
+004A376C fcomp dword ptr [edx]
+004A376E fnstsw ax
+004A3770 sahf 
+004A3771 jne 0x4a3828
+004A3777 fld dword ptr [ecx + 0x10]
+004A377A fcomp dword ptr [edx + 0x10]
+004A377D fnstsw ax
+004A377F sahf 
+004A3780 jne 0x4a3828
+004A3786 fld dword ptr [ecx + 0x20]
+004A3789 fcomp dword ptr [edx + 0x20]
+004A378C fnstsw ax
+004A378E sahf 
+004A378F jne 0x4a3828
+004A3795 fld dword ptr [ecx + 0x30]
+004A3798 fcomp dword ptr [edx + 0x30]
+004A379B fnstsw ax
+004A379D sahf 
+004A379E jne 0x4a3828
+004A37A4 fld dword ptr [ecx + 4]
+004A37A7 fcomp dword ptr [edx + 4]
+004A37AA fnstsw ax
+004A37AC sahf 
+004A37AD jne 0x4a3828
+004A37AF fld dword ptr [ecx + 0x14]
+004A37B2 fcomp dword ptr [edx + 0x14]
+004A37B5 fnstsw ax
+004A37B7 sahf 
+004A37B8 jne 0x4a3828
+004A37BA fld dword ptr [ecx + 0x24]
+004A37BD fcomp dword ptr [edx + 0x24]
+004A37C0 fnstsw ax
+004A37C2 sahf 
+004A37C3 jne 0x4a3828
+004A37C5 fld dword ptr [ecx + 0x34]
+004A37C8 fcomp dword ptr [edx + 0x34]
+004A37CB fnstsw ax
+004A37CD sahf 
+004A37CE jne 0x4a3828
+004A37D0 fld dword ptr [ecx + 8]
+004A37D3 fcomp dword ptr [edx + 8]
+004A37D6 fnstsw ax
+004A37D8 sahf 
+004A37D9 jne 0x4a3828
+004A37DB fld dword ptr [ecx + 0x18]
+004A37DE fcomp dword ptr [edx + 0x18]
+004A37E1 fnstsw ax
+004A37E3 sahf 
+004A37E4 jne 0x4a3828
+004A37E6 fld dword ptr [ecx + 0x28]
+004A37E9 fcomp dword ptr [edx + 0x28]
+004A37EC fnstsw ax
+004A37EE sahf 
+004A37EF jne 0x4a3828
+004A37F1 fld dword ptr [ecx + 0x38]
+004A37F4 fcomp dword ptr [edx + 0x38]
+004A37F7 fnstsw ax
+004A37F9 sahf 
+004A37FA jne 0x4a3828
+004A37FC fld dword ptr [ecx + 0xc]
+004A37FF fcomp dword ptr [edx + 0xc]
+004A3802 fnstsw ax
+004A3804 sahf 
+004A3805 jne 0x4a3828
+004A3807 fld dword ptr [ecx + 0x1c]
+004A380A fcomp dword ptr [edx + 0x1c]
+004A380D fnstsw ax
+004A380F sahf 
+004A3810 jne 0x4a3828
+004A3812 fld dword ptr [ecx + 0x2c]
+004A3815 fcomp dword ptr [edx + 0x2c]
+004A3818 fnstsw ax
+004A381A sahf 
+004A381B jne 0x4a3828
+004A381D fld dword ptr [ecx + 0x3c]
+004A3820 fcomp dword ptr [edx + 0x3c]
+004A3823 fnstsw ax
+004A3825 sahf 
+004A3826 je 0x4a382b
+004A3828 xor eax, eax
+004A382A ret 
+004A382B mov al, 1
+004A382D ret 
+
+0x4a3528
+004A3528 fld dword ptr [eax]
+004A352A fld st(0)
+004A352C fmul st(0)
+004A352E fld dword ptr [edx]
+004A3530 fmul st(2), st(0)
+004A3532 fmul st(0)
+004A3534 fld dword ptr [eax + 4]
+004A3537 fld st(0)
+004A3539 fmul st(0)
+004A353B faddp st(3)
+004A353D fld dword ptr [edx + 4]
+004A3540 fmul st(1), st(0)
+004A3542 fmul st(0)
+004A3544 faddp st(2)
+004A3546 faddp st(3)
+004A3548 fld dword ptr [eax + 8]
+004A354B fld st(0)
+004A354D fmul st(0)
+004A354F faddp st(3)
+004A3551 fld dword ptr [edx + 8]
+004A3554 fmul st(1), st(0)
+004A3556 fmul st(0)
+004A3558 faddp st(2)
+004A355A faddp st(3)
+004A355C fmulp st(1)
+004A355E fsqrt 
+004A3560 fdivp st(1)
+004A3562 ret 
+
+0x4a2a60
+004A2A60 fld dword ptr [eax + 4]
+004A2A63 fmul dword ptr [edx + 8]
+004A2A66 fld dword ptr [eax + 8]
+004A2A69 fmul dword ptr [edx + 4]
+004A2A6C fsubp st(1)
+004A2A6E fstp dword ptr [ecx]
+004A2A70 wait 
+004A2A71 fld dword ptr [eax + 8]
+004A2A74 fmul dword ptr [edx]
+004A2A76 fld dword ptr [eax]
+004A2A78 fmul dword ptr [edx + 8]
+004A2A7B fsubp st(1)
+004A2A7D fstp dword ptr [ecx + 4]
+004A2A80 wait 
+004A2A81 fld dword ptr [eax]
+004A2A83 fmul dword ptr [edx + 4]
+004A2A86 fld dword ptr [eax + 4]
+004A2A89 fmul dword ptr [edx]
+004A2A8B fsubp st(1)
+004A2A8D fstp dword ptr [ecx + 8]
+004A2A90 wait 
+004A2A91 ret 
+
+0x4a2b38
+004A2B38 fld dword ptr [eax + 4]
+004A2B3B fmul dword ptr [edx + 8]
+004A2B3E fld dword ptr [eax + 8]
+004A2B41 fmul dword ptr [edx + 4]
+004A2B44 fsubp st(1)
+004A2B46 fstp dword ptr [ecx]
+004A2B48 wait 
+004A2B49 fld dword ptr [eax + 8]
+004A2B4C fmul dword ptr [edx]
+004A2B4E fld dword ptr [eax]
+004A2B50 fmul dword ptr [edx + 8]
+004A2B53 fsubp st(1)
+004A2B55 fstp dword ptr [ecx + 4]
+004A2B58 wait 
+004A2B59 fld dword ptr [eax]
+004A2B5B fmul dword ptr [edx + 4]
+004A2B5E fld dword ptr [eax + 4]
+004A2B61 fmul dword ptr [edx]
+004A2B63 fsubp st(1)
+004A2B65 fstp dword ptr [ecx + 8]
+004A2B68 wait 
+004A2B69 ret 
+
+0x4a27d0
+004A27D0 push ebp
+004A27D1 mov ebp, esp
+004A27D3 fld dword ptr [ebp + 0xc]
+004A27D6 fmul dword ptr [eax]
+004A27D8 fld dword ptr [ebp + 8]
+004A27DB fmul dword ptr [edx]
+004A27DD faddp st(1)
+004A27DF fstp dword ptr [ecx]
+004A27E1 wait 
+004A27E2 fld dword ptr [ebp + 0xc]
+004A27E5 fmul dword ptr [eax + 4]
+004A27E8 fld dword ptr [ebp + 8]
+004A27EB fmul dword ptr [edx + 4]
+004A27EE faddp st(1)
+004A27F0 fstp dword ptr [ecx + 4]
+004A27F3 wait 
+004A27F4 fld dword ptr [ebp + 0xc]
+004A27F7 fmul dword ptr [eax + 8]
+004A27FA fld dword ptr [ebp + 8]
+004A27FD fmul dword ptr [edx + 8]
+004A2800 faddp st(1)
+004A2802 fstp dword ptr [ecx + 8]
+004A2805 wait 
+004A2806 pop ebp
+004A2807 ret 8
