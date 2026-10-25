@@ -1,0 +1,122 @@
+{
+  "va": 8981436,
+  "owned_chunks": [
+    {
+      "start": 8981436,
+      "end": 8981467
+    }
+  ],
+  "native_bytes": 31,
+  "preflight": {
+    "va": 8981436,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "9b267f2a637faf5524d304b629f293f7c3dc1c211606f77c8b1d744ac3a66b92",
+    "abi": {
+      "ret_stack_bytes": [
+        4
+      ],
+      "frame_stack_offsets": [
+        8
+      ],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [
+        {
+          "address": 8981459,
+          "operand": "dword ptr [ecx + 0x10]",
+          "target_set": "unresolved"
+        }
+      ],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 8981436,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "va": 8981437,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "va": 8981439,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "va": 8981440,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "va": 8981442,
+      "bytes": "ff7508",
+      "text": "push dword ptr [ebp + 8]"
+    },
+    {
+      "va": 8981445,
+      "bytes": "8d431c",
+      "text": "lea eax, [ebx + 0x1c]"
+    },
+    {
+      "va": 8981448,
+      "bytes": "e8072ac1ff",
+      "text": "call 0x4a35d4"
+    },
+    {
+      "va": 8981453,
+      "bytes": "8bd3",
+      "text": "mov edx, ebx"
+    },
+    {
+      "va": 8981455,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 8981457,
+      "bytes": "8b08",
+      "text": "mov ecx, dword ptr [eax]"
+    },
+    {
+      "va": 8981459,
+      "bytes": "ff5110",
+      "text": "call dword ptr [ecx + 0x10]"
+    },
+    {
+      "va": 8981462,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 8981463,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "va": 8981464,
+      "bytes": "c20400",
+      "text": "ret 4"
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.2052284999999756,
+    "returncode": 0,
+    "response": {
+      "id": "b40c9261-0a4b-45b9-854d-2d25853f4dfe",
+      "ok": true,
+      "result": {
+        "name": "FUN_00890bbc",
+        "address": "00890bbc",
+        "signature": "void FUN_00890bbc(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);",
+        "c_code": "\r\nvoid FUN_00890bbc(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  FUN_004a35d4(param_1 + 7,param_2,param_3,param_4);\r\n  (**(code **)(*param_1 + 0x10))(param_1,param_1);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

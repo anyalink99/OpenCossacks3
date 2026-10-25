@@ -1,0 +1,143 @@
+{
+  "va": 8981316,
+  "owned_chunks": [
+    {
+      "start": 8981316,
+      "end": 8981355
+    }
+  ],
+  "native_bytes": 39,
+  "preflight": {
+    "va": 8981316,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "efdcc83c7e6d94a2c7ac7ccfde920c31b1bd4a110c74cc779c2be7a58e560bed",
+    "abi": {
+      "ret_stack_bytes": [
+        4
+      ],
+      "frame_stack_offsets": [
+        -4,
+        8
+      ],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [
+        {
+          "address": 8981346,
+          "operand": "dword ptr [ecx + 0x10]",
+          "target_set": "unresolved"
+        }
+      ],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 8981316,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "va": 8981317,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "va": 8981319,
+      "bytes": "51",
+      "text": "push ecx"
+    },
+    {
+      "va": 8981320,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "va": 8981321,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "va": 8981323,
+      "bytes": "8b4508",
+      "text": "mov eax, dword ptr [ebp + 8]"
+    },
+    {
+      "va": 8981326,
+      "bytes": "8945fc",
+      "text": "mov dword ptr [ebp - 4], eax"
+    },
+    {
+      "va": 8981329,
+      "bytes": "8d4dfc",
+      "text": "lea ecx, [ebp - 4]"
+    },
+    {
+      "va": 8981332,
+      "bytes": "8d431c",
+      "text": "lea eax, [ebx + 0x1c]"
+    },
+    {
+      "va": 8981335,
+      "bytes": "e80c1dc1ff",
+      "text": "call 0x4a2868"
+    },
+    {
+      "va": 8981340,
+      "bytes": "8bd3",
+      "text": "mov edx, ebx"
+    },
+    {
+      "va": 8981342,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 8981344,
+      "bytes": "8b08",
+      "text": "mov ecx, dword ptr [eax]"
+    },
+    {
+      "va": 8981346,
+      "bytes": "ff5110",
+      "text": "call dword ptr [ecx + 0x10]"
+    },
+    {
+      "va": 8981349,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 8981350,
+      "bytes": "59",
+      "text": "pop ecx"
+    },
+    {
+      "va": 8981351,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "va": 8981352,
+      "bytes": "c20400",
+      "text": "ret 4"
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.225286199999573,
+    "returncode": 0,
+    "response": {
+      "id": "e13ee2ea-0c4f-4630-a8b7-25186e5b4e48",
+      "ok": true,
+      "result": {
+        "name": "FUN_00890b44",
+        "address": "00890b44",
+        "signature": "void FUN_00890b44(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);",
+        "c_code": "\r\nvoid FUN_00890b44(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  undefined4 local_8;\r\n  \r\n  local_8 = param_4;\r\n  FUN_004a2868(param_1 + 7,param_2,&local_8);\r\n  (**(code **)(*param_1 + 0x10))(param_1,param_1);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

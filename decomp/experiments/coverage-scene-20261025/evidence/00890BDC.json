@@ -1,0 +1,88 @@
+{
+  "va": 8981468,
+  "owned_chunks": [
+    {
+      "start": 8981468,
+      "end": 8981486
+    }
+  ],
+  "native_bytes": 18,
+  "preflight": {
+    "va": 8981468,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "403d4d4774376f1e09d2f46c05a0b69aaf3e3a2565e7db84128799724eacd8ed",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [
+        "fstp",
+        "wait",
+        "fld"
+      ],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 8981468,
+      "bytes": "51",
+      "text": "push ecx"
+    },
+    {
+      "va": 8981469,
+      "bytes": "83c01c",
+      "text": "add eax, 0x1c"
+    },
+    {
+      "va": 8981472,
+      "bytes": "e83f26c1ff",
+      "text": "call 0x4a3224"
+    },
+    {
+      "va": 8981477,
+      "bytes": "d91c24",
+      "text": "fstp dword ptr [esp]"
+    },
+    {
+      "va": 8981480,
+      "bytes": "9b",
+      "text": "wait "
+    },
+    {
+      "va": 8981481,
+      "bytes": "d90424",
+      "text": "fld dword ptr [esp]"
+    },
+    {
+      "va": 8981484,
+      "bytes": "5a",
+      "text": "pop edx"
+    },
+    {
+      "va": 8981485,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.21346360000006825,
+    "returncode": 0,
+    "response": {
+      "id": "84449198-072c-4ef0-ab84-5152fdb33cc2",
+      "ok": true,
+      "result": {
+        "name": "FUN_00890bdc",
+        "address": "00890bdc",
+        "signature": "void FUN_00890bdc(int param_1,undefined4 param_2,undefined4 param_3);",
+        "c_code": "\r\nvoid FUN_00890bdc(int param_1,undefined4 param_2,undefined4 param_3)\r\n\r\n{\r\n  FUN_004a3224(param_1 + 0x1c,param_2,param_3,param_3);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

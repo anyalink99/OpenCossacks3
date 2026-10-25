@@ -1,0 +1,1 @@
+library Pilot;uses ScenePrimitives;exports RetainMethods,AddScaledVector,SubtractScaledVector,VectorRotate,VectorNormalize,VectorNegate,VectorScale,VectorLength,VectorMetric,WriteXYZW,WritePoint,CopyPoint,CopyDirection,CopyXYZ;begin end.

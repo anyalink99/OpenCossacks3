@@ -1,0 +1,640 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "3e7cbde64d2f4edc6d870c123cc95d13e84ded37a30a15eae5fe635b9d785fcb",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8044f87b32cf13fb1fcc326fd6cf0fe13104ad17f0257329fd9f2f7cb92c5dac",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "source_sha256": "61bab4308757164e35d4afbc134e42efed51a45c014b8e94b8fb5a0fee64c783",
+  "compiler_image_sha256": "2f0c0a06fa7483b466dbe23114a61735fa4b327afa33a8503f29ffb162fe4aa0",
+  "functions": [
+    {
+      "name": "TTransformView.Translate",
+      "va": 8981196,
+      "native_bytes": 37,
+      "indexed_bytes": 37,
+      "native_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+      "compiled_va": 4207788,
+      "compiled_bytes": 37,
+      "compiled_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+      "patches": [],
+      "status": "literal_exact"
+    },
+    {
+      "name": "TTransformView.TranslateAffine",
+      "va": 8981236,
+      "native_bytes": 37,
+      "indexed_bytes": 37,
+      "native_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+      "compiled_va": 4207828,
+      "compiled_bytes": 37,
+      "compiled_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+      "patches": [],
+      "status": "literal_exact"
+    },
+    {
+      "name": "TTransformView.AddScaled",
+      "va": 8981276,
+      "native_bytes": 39,
+      "indexed_bytes": 39,
+      "native_sha256": "87b4d917b605cf961f517c3568a037e9befdaf3e72cf0f24104f4fa6b53a2dae",
+      "compiled_va": 4207868,
+      "compiled_bytes": 39,
+      "compiled_sha256": "8417dad0264a8ed05f9bfc70947e877a5acdc2a0e6ed26d2a8f72a6d4800b447",
+      "patches": [
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 4859916,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d81cc1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.SubtractScaled",
+      "va": 8981316,
+      "native_bytes": 39,
+      "indexed_bytes": 39,
+      "native_sha256": "efdcc83c7e6d94a2c7ac7ccfde920c31b1bd4a110c74cc779c2be7a58e560bed",
+      "compiled_va": 4207908,
+      "compiled_bytes": 39,
+      "compiled_sha256": "053a3619254db68020d5d2f029a887d7f7b6bea86c8903fb39d43042343c1eca",
+      "patches": [
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207708,
+          "native_target": 4860008,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0c1dc1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.Rotate",
+      "va": 8981356,
+      "native_bytes": 31,
+      "indexed_bytes": 31,
+      "native_sha256": "722779cc2462d18006f33ded8d058db9d229bca7ca2f96d4cb00cdef8a971078",
+      "compiled_va": 4207948,
+      "compiled_bytes": 31,
+      "compiled_sha256": "4e9641721580d1aeaad7059fa5f46c7e4ed1a0523b84f9ed6c06420954d3ffd1",
+      "status": "rejected",
+      "reason": "non_address_bytes_differ",
+      "detail": "non_address_bytes_differ"
+    },
+    {
+      "name": "TTransformView.Normalize",
+      "va": 8981388,
+      "native_bytes": 22,
+      "indexed_bytes": 22,
+      "native_sha256": "251f0f795d24583044653d6fb488f4194b33370b0d3a8ae469fd1b93633faf24",
+      "compiled_va": 4207980,
+      "compiled_bytes": 22,
+      "compiled_sha256": "dd201dcc9a44d9cd92e1f990615e3b3577d5c149b92e05668cde7bb713c2f0a8",
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207720,
+          "native_target": 4863000,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8128c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.Negate",
+      "va": 8981412,
+      "native_bytes": 22,
+      "indexed_bytes": 22,
+      "native_sha256": "8bf3721d8eb7eac1685634fac35312119d2f363c7f2d0b47bcdd8f8d71285de1",
+      "compiled_va": 4208004,
+      "compiled_bytes": 22,
+      "compiled_sha256": "81bd78f7a0f5f615ecbb4ee57ba66cbfed073bc80bee30870183f7cffc0d4f4f",
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207724,
+          "native_target": 4863412,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "052ac1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.Scale",
+      "va": 8981436,
+      "native_bytes": 31,
+      "indexed_bytes": 31,
+      "native_sha256": "9b267f2a637faf5524d304b629f293f7c3dc1c211606f77c8b1d744ac3a66b92",
+      "compiled_va": 4208028,
+      "compiled_bytes": 31,
+      "compiled_sha256": "3bc92872ca3f75e260fe5049d8eb11e20f597ff19fd62bc6f48a094177762c3c",
+      "patches": [
+        {
+          "offset": 13,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207728,
+          "native_target": 4863444,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "072ac1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.LengthValue",
+      "va": 8981468,
+      "native_bytes": 18,
+      "indexed_bytes": 18,
+      "native_sha256": "403d4d4774376f1e09d2f46c05a0b69aaf3e3a2565e7db84128799724eacd8ed",
+      "compiled_va": 4208060,
+      "compiled_bytes": 18,
+      "compiled_sha256": "dce3b89e316387bab1b0ee5f51675fe42445a9956f605ec0a543b57eeb02dcc4",
+      "patches": [
+        {
+          "offset": 5,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207736,
+          "native_target": 4862500,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3f26c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.MaxComponent",
+      "va": 8981488,
+      "native_bytes": 18,
+      "indexed_bytes": 18,
+      "native_sha256": "6a9e424489b1f76eb7106422d1bb4d8b6e4f7aa62951235831a213af7937d1b7",
+      "compiled_va": 4208080,
+      "compiled_bytes": 18,
+      "compiled_sha256": "d8488d82d6ec59de71429e26eeefe3e8a034077da36c02337d3e730ad0072f63",
+      "patches": [
+        {
+          "offset": 5,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207748,
+          "native_target": 4877692,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8361c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.SetXYZZeroW",
+      "va": 8981520,
+      "native_bytes": 39,
+      "indexed_bytes": 39,
+      "native_sha256": "a76a6b9498aee608edd6e9611edc56e5a6a83f4b1eb7b5bc3fb2ebc5f2c064bd",
+      "compiled_va": 4208100,
+      "compiled_bytes": 39,
+      "compiled_sha256": "da628202ea40539fa306cf431a3d4ba51eb8a39d52422f17209f647f7e2be084",
+      "patches": [
+        {
+          "offset": 21,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207760,
+          "native_target": 4858460,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3316c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.SetXYZW",
+      "va": 8981560,
+      "native_bytes": 40,
+      "indexed_bytes": 40,
+      "native_sha256": "6c39cce2e27d4ff5afcf5a670dcef8fb0e9ec76c063896c03ade6d1294349206",
+      "compiled_va": 4208140,
+      "compiled_bytes": 40,
+      "compiled_sha256": "dfdbe2f91e92ded4d2294dbb940f6c7c8887527f528de1a1754fddea7e55c1a8",
+      "patches": [
+        {
+          "offset": 22,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207760,
+          "native_target": 4858460,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0a16c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.SetXYZWWithoutNotification",
+      "va": 8981600,
+      "native_bytes": 27,
+      "indexed_bytes": 27,
+      "native_sha256": "16363b65819a1790c8ce15260116533b2d069d35dbf5c433feee3978e6325173",
+      "compiled_va": 4208180,
+      "compiled_bytes": 27,
+      "compiled_sha256": "5361a905377b2a8b8343e58ee13ff2901816e59c97acbbd488c51c33e104091f",
+      "patches": [
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207760,
+          "native_target": 4858460,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "e515c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.SetAffineWithoutNotification",
+      "va": 8981628,
+      "native_bytes": 26,
+      "indexed_bytes": 26,
+      "native_sha256": "7d6fcef4533860e8792bb50e28a9c6eb255367d710753efd802b2b20e41b9879",
+      "compiled_va": 4208208,
+      "compiled_bytes": 26,
+      "compiled_sha256": "bb219b6db1463610df259c8a0b1104c844507dd6edbb329046c55cec7c01c82e",
+      "patches": [
+        {
+          "offset": 7,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4208225,
+          "native_target": 8981645,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "09",
+          "dependency": null
+        },
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207776,
+          "native_target": 4858584,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4c16c1ff",
+          "dependency": null
+        },
+        {
+          "offset": 21,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207780,
+          "native_target": 4858636,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7716c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.ReadXYZWithoutNotification",
+      "va": 8981656,
+      "native_bytes": 10,
+      "indexed_bytes": 10,
+      "native_sha256": "2cd21d598fd9f9fb38d6009b6d2cbb4aae4013f8826ce1bf928ebb0ba95b726a",
+      "compiled_va": 4208236,
+      "compiled_bytes": 10,
+      "compiled_sha256": "22b4e0fd74187c8109b1fbc6499207fe76acc1467f84c56bff64cc83c61d58c0",
+      "patches": [
+        {
+          "offset": 5,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207784,
+          "native_target": 4858272,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ff14c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.SetPoint",
+      "va": 8981668,
+      "native_bytes": 37,
+      "indexed_bytes": 37,
+      "native_sha256": "7e264532dad85279263378fbc7808fdc758f439de85afabbcd16450ae5377840",
+      "compiled_va": 4208248,
+      "compiled_bytes": 37,
+      "compiled_sha256": "c60e501eff1b6607ccdb84f39683d5b0dabcd5b8c4f1f3d2ecd8c7a10fbff2fc",
+      "patches": [
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207768,
+          "native_target": 4858548,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f915c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.AssignVector",
+      "va": 8981712,
+      "native_bytes": 47,
+      "indexed_bytes": 47,
+      "native_sha256": "329dd7d7e98444ddca03d967833e9f77af19d3969b9345d8029688ca0bef9084",
+      "compiled_va": 4208288,
+      "compiled_bytes": 47,
+      "compiled_sha256": "329dd7d7e98444ddca03d967833e9f77af19d3969b9345d8029688ca0bef9084",
+      "patches": [
+        {
+          "offset": 18,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4208311,
+          "native_target": 8981735,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "04",
+          "dependency": null
+        },
+        {
+          "offset": 20,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4208320,
+          "native_target": 8981744,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "dependency": null
+        },
+        {
+          "offset": 22,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4208325,
+          "native_target": 8981749,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "dependency": null
+        },
+        {
+          "offset": 31,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4208325,
+          "native_target": 8981749,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "05",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.SetAffine",
+      "va": 8981760,
+      "native_bytes": 39,
+      "indexed_bytes": 39,
+      "native_sha256": "fe5310e02b5ae04d47b65ee08bf7e37098c582a97930a5683c6d0f0124181c38",
+      "compiled_va": 4208336,
+      "compiled_bytes": 39,
+      "compiled_sha256": "381008d26284274bb0a326e35b7e1ac2d308d90a05439e5c5c237f552eeb8d5d",
+      "patches": [
+        {
+          "offset": 9,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4208356,
+          "native_target": 8981780,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "dependency": null
+        },
+        {
+          "offset": 14,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207776,
+          "native_target": 4858584,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c615c1ff",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4208364,
+          "native_target": 8981788,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 24,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207780,
+          "native_target": 4858636,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f015c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.ReadXYZ",
+      "va": 8981800,
+      "native_bytes": 10,
+      "indexed_bytes": 10,
+      "native_sha256": "ae5ca9d3a49b9d361e9bbab29c0588613c2369b77a572bcac76e995ca38d218c",
+      "compiled_va": 4208376,
+      "compiled_bytes": 10,
+      "compiled_sha256": "aebe75ff339bff9a9bc96d03cc6d180d2e8456ad0e6933cf9d6ab6e09148f5c5",
+      "patches": [
+        {
+          "offset": 5,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207784,
+          "native_target": 4858272,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "6f14c1ff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact"
+    },
+    {
+      "name": "TTransformView.SetComponent",
+      "va": 8981812,
+      "native_bytes": 21,
+      "indexed_bytes": 21,
+      "native_sha256": "28eb7c82f1720846566cfd7c7c6ce9eea63928f1a1ecb11e681390c49ab8fc56",
+      "compiled_va": 4208388,
+      "compiled_bytes": 21,
+      "compiled_sha256": "28eb7c82f1720846566cfd7c7c6ce9eea63928f1a1ecb11e681390c49ab8fc56",
+      "patches": [],
+      "status": "literal_exact"
+    }
+  ],
+  "bindings": {
+    "4207704": 4859916,
+    "4207708": 4860008,
+    "4207712": 4864708,
+    "4207720": 4863000,
+    "4207724": 4863412,
+    "4207728": 4863444,
+    "4207736": 4862500,
+    "4207748": 4877692,
+    "4207760": 4858460,
+    "4207768": 4858548,
+    "4207776": 4858584,
+    "4207780": 4858636,
+    "4207784": 4858272,
+    "4204936": 4214044,
+    "4207788": 8981196,
+    "4207828": 8981236,
+    "4207868": 8981276,
+    "4207908": 8981316,
+    "4207948": 8981356,
+    "4207980": 8981388,
+    "4208004": 8981412,
+    "4208028": 8981436,
+    "4208060": 8981468,
+    "4208080": 8981488,
+    "4208100": 8981520,
+    "4208140": 8981560,
+    "4208180": 8981600,
+    "4208208": 8981628,
+    "4208236": 8981656,
+    "4208248": 8981668,
+    "4208288": 8981712,
+    "4208336": 8981760,
+    "4208376": 8981800,
+    "4208388": 8981812
+  },
+  "external_boundaries": {
+    "AddScaledVector": 4859916,
+    "SubtractScaledVector": 4860008,
+    "VectorRotate": 4864708,
+    "VectorNormalize": 4863000,
+    "VectorNegate": 4863412,
+    "VectorScale": 4863444,
+    "VectorLength": 4862500,
+    "VectorMaximum": 4877692,
+    "WriteXYZW": 4858460,
+    "WritePoint": 4858548,
+    "CopyPoint": 4858584,
+    "CopyDirection": 4858636,
+    "CopyXYZ": 4858272
+  },
+  "claim": "Complete Pascal bodies; virtual dispatch unchanged, placeholder/helper bodies and carrier VMT excluded from installation."
+}

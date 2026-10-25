@@ -1,0 +1,64 @@
+{
+  "va": 8981800,
+  "owned_chunks": [
+    {
+      "start": 8981800,
+      "end": 8981810
+    }
+  ],
+  "native_bytes": 10,
+  "preflight": {
+    "va": 8981800,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "ae5ca9d3a49b9d361e9bbab29c0588613c2369b77a572bcac76e995ca38d218c",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 8981800,
+      "bytes": "83c01c",
+      "text": "add eax, 0x1c"
+    },
+    {
+      "va": 8981803,
+      "bytes": "92",
+      "text": "xchg edx, eax"
+    },
+    {
+      "va": 8981804,
+      "bytes": "e86f14c1ff",
+      "text": "call 0x4a21a0"
+    },
+    {
+      "va": 8981809,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.1931337000005442,
+    "returncode": 0,
+    "response": {
+      "id": "02af9d27-b4d8-422f-90c4-bfea7f2a8b8f",
+      "ok": true,
+      "result": {
+        "name": "_TTransform_CopyPositionTo",
+        "address": "00890d28",
+        "signature": "void _TTransform_CopyPositionTo(int param_1,undefined4 param_2);",
+        "c_code": "\r\n/* anonymous-named: Copy position vector from a TTransform (+0x1c..+0x24) to an output 3-vector via\r\n   _Vector_Copy3. 95+ callers \u00e2\u0080\u0094 every place a transform's world position needs to be extracted.\r\n    */\r\n\r\nvoid _TTransform_CopyPositionTo(int param_1,undefined4 param_2)\r\n\r\n{\r\n  _Vector_Copy3(param_2,param_1 + 0x1c);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

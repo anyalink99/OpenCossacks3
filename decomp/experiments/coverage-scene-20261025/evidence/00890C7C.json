@@ -1,0 +1,89 @@
+{
+  "va": 8981628,
+  "owned_chunks": [
+    {
+      "start": 8981628,
+      "end": 8981654
+    }
+  ],
+  "native_bytes": 26,
+  "preflight": {
+    "va": 8981628,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "7d6fcef4533860e8792bb50e28a9c6eb255367d710753efd802b2b20e41b9879",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 8981628,
+      "bytes": "8a4818",
+      "text": "mov cl, byte ptr [eax + 0x18]"
+    },
+    {
+      "va": 8981631,
+      "bytes": "80e901",
+      "text": "sub cl, 1"
+    },
+    {
+      "va": 8981634,
+      "bytes": "7309",
+      "text": "jae 0x890c8d"
+    },
+    {
+      "va": 8981636,
+      "bytes": "83c01c",
+      "text": "add eax, 0x1c"
+    },
+    {
+      "va": 8981639,
+      "bytes": "e84c16c1ff",
+      "text": "call 0x4a22d8"
+    },
+    {
+      "va": 8981644,
+      "bytes": "c3",
+      "text": "ret "
+    },
+    {
+      "va": 8981645,
+      "bytes": "83c01c",
+      "text": "add eax, 0x1c"
+    },
+    {
+      "va": 8981648,
+      "bytes": "e87716c1ff",
+      "text": "call 0x4a230c"
+    },
+    {
+      "va": 8981653,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.1905006000006324,
+    "returncode": 0,
+    "response": {
+      "id": "9401c2af-5d8c-47ef-b109-db8f2a260bca",
+      "ok": true,
+      "result": {
+        "name": "FUN_00890c7c",
+        "address": "00890c7c",
+        "signature": "void FUN_00890c7c(int param_1,undefined4 param_2);",
+        "c_code": "\r\nvoid FUN_00890c7c(int param_1,undefined4 param_2)\r\n\r\n{\r\n  if (*(char *)(param_1 + 0x18) == '\\0') {\r\n    FUN_004a22d8(param_1 + 0x1c);\r\n    return;\r\n  }\r\n  FUN_004a230c(param_1 + 0x1c,param_2,*(char *)(param_1 + 0x18) + -1);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

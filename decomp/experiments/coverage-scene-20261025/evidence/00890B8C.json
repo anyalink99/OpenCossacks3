@@ -1,0 +1,100 @@
+{
+  "va": 8981388,
+  "owned_chunks": [
+    {
+      "start": 8981388,
+      "end": 8981410
+    }
+  ],
+  "native_bytes": 22,
+  "preflight": {
+    "va": 8981388,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "251f0f795d24583044653d6fb488f4194b33370b0d3a8ae469fd1b93633faf24",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [
+        {
+          "address": 8981405,
+          "operand": "dword ptr [ecx + 0x10]",
+          "target_set": "unresolved"
+        }
+      ],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 8981388,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "va": 8981389,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "va": 8981391,
+      "bytes": "8d431c",
+      "text": "lea eax, [ebx + 0x1c]"
+    },
+    {
+      "va": 8981394,
+      "bytes": "e88128c1ff",
+      "text": "call 0x4a3418"
+    },
+    {
+      "va": 8981399,
+      "bytes": "8bd3",
+      "text": "mov edx, ebx"
+    },
+    {
+      "va": 8981401,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 8981403,
+      "bytes": "8b08",
+      "text": "mov ecx, dword ptr [eax]"
+    },
+    {
+      "va": 8981405,
+      "bytes": "ff5110",
+      "text": "call dword ptr [ecx + 0x10]"
+    },
+    {
+      "va": 8981408,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 8981409,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.21249769999940327,
+    "returncode": 0,
+    "response": {
+      "id": "d97f1eba-b5ca-497e-9dc2-6d79eb3dc668",
+      "ok": true,
+      "result": {
+        "name": "FUN_00890b8c",
+        "address": "00890b8c",
+        "signature": "void FUN_00890b8c(int *param_1);",
+        "c_code": "\r\nvoid FUN_00890b8c(int *param_1)\r\n\r\n{\r\n  FUN_004a3418(param_1 + 7);\r\n  (**(code **)(*param_1 + 0x10))(param_1,param_1);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "va": 8981656,
+  "owned_chunks": [
+    {
+      "start": 8981656,
+      "end": 8981666
+    }
+  ],
+  "native_bytes": 10,
+  "preflight": {
+    "va": 8981656,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "2cd21d598fd9f9fb38d6009b6d2cbb4aae4013f8826ce1bf928ebb0ba95b726a",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 8981656,
+      "bytes": "83c01c",
+      "text": "add eax, 0x1c"
+    },
+    {
+      "va": 8981659,
+      "bytes": "92",
+      "text": "xchg edx, eax"
+    },
+    {
+      "va": 8981660,
+      "bytes": "e8ff14c1ff",
+      "text": "call 0x4a21a0"
+    },
+    {
+      "va": 8981665,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.20240990000002057,
+    "returncode": 0,
+    "response": {
+      "id": "6eafd0f3-45ee-41ec-8feb-4345908b6cc1",
+      "ok": true,
+      "result": {
+        "name": "FUN_00890c98",
+        "address": "00890c98",
+        "signature": "void FUN_00890c98(int param_1,undefined4 param_2);",
+        "c_code": "\r\nvoid FUN_00890c98(int param_1,undefined4 param_2)\r\n\r\n{\r\n  _Vector_Copy3(param_2,param_1 + 0x1c);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "va": 8981812,
+  "owned_chunks": [
+    {
+      "start": 8981812,
+      "end": 8981833
+    }
+  ],
+  "native_bytes": 21,
+  "preflight": {
+    "va": 8981812,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "28eb7c82f1720846566cfd7c7c6ce9eea63928f1a1ecb11e681390c49ab8fc56",
+    "abi": {
+      "ret_stack_bytes": [
+        4
+      ],
+      "frame_stack_offsets": [
+        8
+      ],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [
+        {
+          "address": 8981826,
+          "operand": "dword ptr [ecx + 0x10]",
+          "target_set": "unresolved"
+        }
+      ],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 8981812,
+      "bytes": "55",
+      "text": "push ebp"
+    },
+    {
+      "va": 8981813,
+      "bytes": "8bec",
+      "text": "mov ebp, esp"
+    },
+    {
+      "va": 8981815,
+      "bytes": "8b4d08",
+      "text": "mov ecx, dword ptr [ebp + 8]"
+    },
+    {
+      "va": 8981818,
+      "bytes": "894c901c",
+      "text": "mov dword ptr [eax + edx*4 + 0x1c], ecx"
+    },
+    {
+      "va": 8981822,
+      "bytes": "8bd0",
+      "text": "mov edx, eax"
+    },
+    {
+      "va": 8981824,
+      "bytes": "8b08",
+      "text": "mov ecx, dword ptr [eax]"
+    },
+    {
+      "va": 8981826,
+      "bytes": "ff5110",
+      "text": "call dword ptr [ecx + 0x10]"
+    },
+    {
+      "va": 8981829,
+      "bytes": "5d",
+      "text": "pop ebp"
+    },
+    {
+      "va": 8981830,
+      "bytes": "c20400",
+      "text": "ret 4"
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.19065779999982624,
+    "returncode": 0,
+    "response": {
+      "id": "526ddcd1-a86a-4bb6-889c-30a3d8f36637",
+      "ok": true,
+      "result": {
+        "name": "FUN_00890d34",
+        "address": "00890d34",
+        "signature": "void FUN_00890d34(int *param_1,int param_2,undefined4 param_3,int param_4);",
+        "c_code": "\r\nvoid FUN_00890d34(int *param_1,int param_2,undefined4 param_3,int param_4)\r\n\r\n{\r\n  param_1[param_2 + 7] = param_4;\r\n  (**(code **)(*param_1 + 0x10))(param_1,param_1);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}
