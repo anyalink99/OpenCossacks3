@@ -1,0 +1,13 @@
+* whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+pass*/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+pass*/report.json -text
+UPSTREAM-NOTICES.txt whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+UPSTREAM-NOTICES.txt -text
+source-provenance.json -text
+native-evidence.json -text
+layer.json -text
+build.py -text
+fixture_support.py -text
+TransformTests.dpr -text
+archive-sha256.json -text
+coverage-final.json -text

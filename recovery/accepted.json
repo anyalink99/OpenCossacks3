@@ -5,7 +5,12 @@
     "bodies": 22368,
     "indexed_bytes": 2997258
   },
-  "experiments": [],
+  "experiment_verifiers": {
+    "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/math-transform-recovery-20261025/verify.py"
+  },
+  "experiments": [
+    "decomp/experiments/math-transform-recovery-20261025/pass03/report.json"
+  ],
   "functions": [
     {
       "indexed_ranges": [
@@ -1288,6 +1293,25 @@
     {
       "indexed_ranges": [
         [
+          4870680,
+          4871759
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
+        "recovered/project.json:set19"
+      ],
+      "ranges": [
+        [
+          4870680,
+          4871759
+        ]
+      ],
+      "va": 4870680
+    },
+    {
+      "indexed_ranges": [
+        [
           4872208,
           4872234
         ]
@@ -1540,6 +1564,25 @@
     {
       "indexed_ranges": [
         [
+          4878244,
+          4878578
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
+        "recovered/project.json:set19"
+      ],
+      "ranges": [
+        [
+          4878244,
+          4878578
+        ]
+      ],
+      "va": 4878244
+    },
+    {
+      "indexed_ranges": [
+        [
           4879580,
           4879748
         ]
@@ -1608,6 +1651,25 @@
         ]
       ],
       "va": 4881376
+    },
+    {
+      "indexed_ranges": [
+        [
+          4881664,
+          4881957
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
+        "recovered/project.json:set19"
+      ],
+      "ranges": [
+        [
+          4881664,
+          4881957
+        ]
+      ],
+      "va": 4881664
     },
     {
       "indexed_ranges": [
@@ -18153,11 +18215,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 1.6387311335894341,
-    "full_proved_bytes": 49811,
-    "indexed_bytes": 49117,
+    "byte_percentage": 1.6956498239390803,
+    "full_proved_bytes": 51517,
+    "indexed_bytes": 50823,
     "outside_index_bytes": 694,
-    "unique_bodies": 1006,
-    "unique_indexed_bodies": 1005
+    "unique_bodies": 1009,
+    "unique_indexed_bodies": 1008
   }
 }

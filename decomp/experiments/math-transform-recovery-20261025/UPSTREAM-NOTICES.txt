@@ -1,0 +1,227 @@
+GLScene upstream unit headers (unmodified):
+
+//
+// This unit is part of the GLScene Project, http://glscene.org
+//
+{: Geometry<p>
+
+	Base classes and structures for GLScene.<p>
+
+   Most common functions/procedures come in various flavours (using overloads),
+   the naming convention is :<ul>
+   <li>TypeOperation: functions returning a result, or accepting a "var" as last
+      parameter to place result (VectorAdd, VectorCrossProduct...)
+   <li>OperationType : procedures taking as first parameter a "var" that will be
+      used as operand and result (AddVector, CombineVector...)
+   </ul><p>
+   As a general rule, procedures implementations (asm or not) are the fastest
+   (up to 800% faster than function equivalents), due to reduced return value
+   duplication overhead (the exception being the matrix operations).<p>
+
+   For better performance, it is recommended <b>not</b> to use the "Math" unit
+   that comes with Delphi, and only use functions/procedures from this unit
+   (the single-based functions have been optimized and are up to 100% faster,
+   than extended-based ones from "Math").<p>
+
+   3DNow! SIMD instructions are automatically detected and used in *some* of the
+   functions/procedures, typical gains (over FPU implementation) are approx a
+   100% speed increase on K6-2/3, and 20-60% on K7, and sometimes more
+   (f.i. 650% on 4x4 matrix multiplication for the K6, 300% for RSqrt on K7).<p>
+
+   Cyrix, NexGen and other "exotic" CPUs may fault in the 3DNow! detection
+   (initialization section), comment out or replace with your own detection
+   routines if you want to support these. All AMD processors after K5, and
+   all Intel processors after Pentium should be immune to this.<p>
+
+	<b>History : </b><font size=-1><ul>
+      <li>04/07/03 - EG - New VectorCombine overload, some optimizations
+      <li>18/06/03 - MF - Added PointSegmentClosestPoint, PointSegmentDistance,
+                          PointLineClosestPoint and PointLineDistance.
+      <li>26/05/03 - EG - NO_ASM variant creation completed
+      <li>22/05/03 - EG - All vSIMD asm tests should now be under GEOMETRY_NO_ASM control
+      <li>20/05/03 - EG - Added MakeParallelProjectionMatrix
+      <li>13/05/03 - EG - 3DNow! optimization for ClampValue
+      <li>30/04/03 - EG - Hyperbolic trig functions (Aaron Hochwimmer)
+      <li>14/02/03 - EG - Added ScaleAndRound
+      <li>28/01/03 - EG - Affine matrix inversion and related functions (Dan Barlett)
+      <li>29/10/02 - EG - New MinFloat overloads (Bob)
+      <li>04/09/02 - EG - New Abs/Max functions, VectorTransform(affine, hmgMatrix)
+                          now considers the matrix as 4x3 (was 3x3)
+      <li>21/08/02 - EG - Added Pack/UnPackRotationMatrix
+      <li>13/08/02 - EG - Added Area functions
+      <li>20/07/02 - EG - Fixed RayCastTriangleIntersect "backward" hits 
+      <li>05/07/02 - EG - Started adding non-asm variants (GEOMETRY_NO_ASM)
+      <li>22/02/02 - EG - Temporary Quaternion fix for VectorAngleLerp
+      <li>12/02/02 - EG - Added QuaternionFromEuler (Alex Grigny de Castro)
+      <li>11/02/02 - EG - Non-spinned QuaternionSlerp (Alex Grigny de Castro)
+      <li>07/02/02 - EG - Added AnglePreservingMatrixInvert
+      <li>30/01/02 - EG - New Quaternion<->Matrix code (Alex Grigny de Castro)
+      <li>29/01/02 - EG - Fixed AngleLerp, added DistanceBetweenAngles (Alex Grigny de Castro)
+      <li>20/01/02 - EG - Added VectorArrayAdd, ScaleFloatArray, OffsetFloatArray
+      <li>11/01/02 - EG - 3DNow Optim for VectorAdd (hmg)
+      <li>10/01/02 - EG - Fixed VectorEquals ("True" wasn't Pascal compliant "1"),
+                          3DNow optims for vector mormalizations (affine),
+                          Added RSqrt
+      <li>04/01/02 - EG - Updated/fixed RayCastTriangleIntersect
+      <li>13/12/01 - EG - Fixed MakeReflectionMatrix
+      <li>02/11/01 - EG - Faster mode for PrepareSinCosCache (by Nelson Chu)
+      <li>22/08/01 - EG - Some new overloads
+      <li>19/08/01 - EG - Added sphere raycasting functions
+      <li>08/08/01 - EG - Added MaxFloat overloads
+      <li>24/07/01 - EG - VectorAngle renamed to VectorAngleCosine to avoid confusions
+      <li>06/07/01 - EG - Added NormalizeDegAngle
+      <li>04/07/01 - EG - Now uses VectorTypes
+      <li>18/03/01 - EG - Added AngleLerp and NormalizeAngle
+      <li>15/03/01 - EG - Added Int, Ceil and Floor, faster "Frac"
+      <li>06/03/01 - EG - Fix in PointInPolygon by Pavel Vassiliev
+      <li>04/03/01 - EG - Added NormalizeVectorArray
+      <li>03/03/01 - EG - Added MakeReflectionMatrix
+      <li>02/03/01 - EG - New PointInPolygon code by Pavel Vassiliev
+      <li>25/02/01 - EG - Fixed 'VectorSubstract', added VectorArrayLerp and a few minors
+      <li>22/02/01 - EG - Added MinXYZ/MaxXYZ variants and Plane-Line intersection
+      <li>21/02/01 - EG - Added Sign, MinFloat & MaxFloat
+      <li>15/02/01 - EG - Faster Vector Transforms (3DNow! optimizations)
+      <li>14/02/01 - EG - Faster Matrix multiplications (3DNow! & FPU optimizations),
+                          Added support for FPU-only sections
+      <li>05/02/01 - EG - Faster VectorEquals
+      <li>21/01/01 - EG - Fixed MakePoint/Vector affine variants (thx Jacques Tur)
+      <li>17/01/00 - EG - VectoAdd return type fix (thx Jacques Tur),
+                          also added a few new overloads
+      <li>05/11/00 - EG - Added RayCastPlaneIntersect
+      <li>08/10/00 - EG - Added SetMatrix
+      <li>13/08/00 - EG - Added Plane geometry support
+      <li>06/08/00 - EG - Various minor additions
+      <li>16/07/00 - EG - Added some new mixed vector/scalar funcs and new overloads
+      <li>12/07/00 - EG - New overloads and replacements for Power, Trunc, Frac & Round
+      <li>25/06/00 - EG - End of major update
+      <li>13/06/00 - EG - Start of major update
+      <li>09/06/00 - EG - Some additions and fixes in preparation for major changes
+      <li>05/06/00 - EG - Added VectorLength overloads
+      <li>26/05/00 - EG - [0..0] arrays changed to [0..cMaxArray]
+      <li>23/05/00 - EG - Added intersection functions,
+                          Replaced some xxxAffinexxx funcs with overloads
+      <li>22/03/00 - EG - Added MakeShadowMatrix (adapted from "OpenGL SuperBible" book)
+      <li>21/03/00 - EG - Removed PWordArray (was a SysUtils's duplicate)
+      <li>06/02/00 - EG - Added VectorEquals
+      <li>05/02/00 - EG - Added some "const", more still needed,
+                          Added overloads for some of the MakeXXXVector funcs,
+                          Added homogeneous vector consts, VectorSpacing
+   </ul>
+}
+
+//
+// This unit is part of the GLScene Project, http://glscene.org
+//
+{: VectorGeometry<p>
+
+	Base classes and structures for GLScene.<p>
+
+   Most common functions/procedures come in various flavours (using overloads),
+   the naming convention is :<ul>
+   <li>TypeOperation: functions returning a result, or accepting a "var" as last
+      parameter to place result (VectorAdd, VectorCrossProduct...)
+   <li>OperationType : procedures taking as first parameter a "var" that will be
+      used as operand and result (AddVector, CombineVector...)
+   </ul><p>
+   As a general rule, procedures implementations (asm or not) are the fastest
+   (up to 800% faster than function equivalents), due to reduced return value
+   duplication overhead (the exception being the matrix operations).<p>
+
+   For better performance, it is recommended <b>not</b> to use the "Math" unit
+   that comes with Delphi, and only use functions/procedures from this unit
+   (the single-based functions have been optimized and are up to 100% faster,
+   than extended-based ones from "Math").<p>
+
+   3DNow! SIMD instructions are automatically detected and used in *some* of the
+   functions/procedures, typical gains (over FPU implementation) are approx a
+   100% speed increase on K6-2/3, and 20-60% on K7, and sometimes more
+   (f.i. 650% on 4x4 matrix multiplication for the K6, 300% for RSqrt on K7).<p>
+
+   Cyrix, NexGen and other "exotic" CPUs may fault in the 3DNow! detection
+   (initialization section), comment out or replace with your own detection
+   routines if you want to support these. All AMD processors after K5, and
+   all Intel processors after Pentium should be immune to this.<p>
+
+	<b>History : </b><font size=-1><ul>
+      <li>07/04/06 - DB - Fixed VectorArrayLerp_3DNow (affine) for n<=1 (dikoe Kenguru)
+      <li>02/12/04 - MF - Added IsVolumeClipped overload that uses Frustum instead
+                          of rcci
+      <li>08/07/04 - LR - Removed ../ from the GLScene.inc
+      <li>26/10/03 - EG - Renamed from "Geometry.pas" to "VectorGeometry.pas"
+      <li>17/10/03 - EG - Optimized Min/MaxInteger, some of the Min/MaxFloat
+      <li>13/08/03 - SG - Added TQuaternionArray, PQuaternionArray and PQuaternion
+      <li>21/07/03 - EG - Added RoundInt, faster Round/Round64, updated Power
+      <li>04/07/03 - EG - New VectorCombine overload, some optimizations
+      <li>18/06/03 - MF - Added PointSegmentClosestPoint, PointSegmentDistance,
+                          PointLineClosestPoint and PointLineDistance.
+      <li>26/05/03 - EG - NO_ASM variant creation completed
+      <li>22/05/03 - EG - All vSIMD asm tests should now be under GEOMETRY_NO_ASM control
+      <li>20/05/03 - EG - Added MakeParallelProjectionMatrix
+      <li>13/05/03 - EG - 3DNow! optimization for ClampValue
+      <li>30/04/03 - EG - Hyperbolic trig functions (Aaron Hochwimmer)
+      <li>14/02/03 - EG - Added ScaleAndRound
+      <li>28/01/03 - EG - Affine matrix inversion and related functions (Dan Barlett)
+      <li>29/10/02 - EG - New MinFloat overloads (Bob)
+      <li>04/09/02 - EG - New Abs/Max functions, VectorTransform(affine, hmgMatrix)
+                          now considers the matrix as 4x3 (was 3x3)
+      <li>21/08/02 - EG - Added Pack/UnPackRotationMatrix
+      <li>13/08/02 - EG - Added Area functions
+      <li>20/07/02 - EG - Fixed RayCastTriangleIntersect "backward" hits
+      <li>05/07/02 - EG - Started adding non-asm variants (GEOMETRY_NO_ASM)
+      <li>22/02/02 - EG - Temporary Quaternion fix for VectorAngleLerp
+      <li>12/02/02 - EG - Added QuaternionFromEuler (Alex Grigny de Castro)
+      <li>11/02/02 - EG - Non-spinned QuaternionSlerp (Alex Grigny de Castro)
+      <li>07/02/02 - EG - Added AnglePreservingMatrixInvert
+      <li>30/01/02 - EG - New Quaternion<->Matrix code (Alex Grigny de Castro)
+      <li>29/01/02 - EG - Fixed AngleLerp, added DistanceBetweenAngles (Alex Grigny de Castro)
+      <li>20/01/02 - EG - Added VectorArrayAdd, ScaleFloatArray, OffsetFloatArray
+      <li>11/01/02 - EG - 3DNow Optim for VectorAdd (hmg)
+      <li>10/01/02 - EG - Fixed VectorEquals ("True" wasn't Pascal compliant "1"),
+                          3DNow optims for vector mormalizations (affine),
+                          Added RSqrt
+      <li>04/01/02 - EG - Updated/fixed RayCastTriangleIntersect
+      <li>13/12/01 - EG - Fixed MakeReflectionMatrix
+      <li>02/11/01 - EG - Faster mode for PrepareSinCosCache (by Nelson Chu)
+      <li>22/08/01 - EG - Some new overloads
+      <li>19/08/01 - EG - Added sphere raycasting functions
+      <li>08/08/01 - EG - Added MaxFloat overloads
+      <li>24/07/01 - EG - VectorAngle renamed to VectorAngleCosine to avoid confusions
+      <li>06/07/01 - EG - Added NormalizeDegAngle
+      <li>04/07/01 - EG - Now uses VectorTypes
+      <li>18/03/01 - EG - Added AngleLerp and NormalizeAngle
+      <li>15/03/01 - EG - Added Int, Ceil and Floor, faster "Frac"
+      <li>06/03/01 - EG - Fix in PointInPolygon by Pavel Vassiliev
+      <li>04/03/01 - EG - Added NormalizeVectorArray
+      <li>03/03/01 - EG - Added MakeReflectionMatrix
+      <li>02/03/01 - EG - New PointInPolygon code by Pavel Vassiliev
+      <li>25/02/01 - EG - Fixed 'VectorSubstract', added VectorArrayLerp and a few minors
+      <li>22/02/01 - EG - Added MinXYZ/MaxXYZ variants and Plane-Line intersection
+      <li>21/02/01 - EG - Added Sign, MinFloat & MaxFloat
+      <li>15/02/01 - EG - Faster Vector Transforms (3DNow! optimizations)
+      <li>14/02/01 - EG - Faster Matrix multiplications (3DNow! & FPU optimizations),
+                          Added support for FPU-only sections
+      <li>05/02/01 - EG - Faster VectorEquals
+      <li>21/01/01 - EG - Fixed MakePoint/Vector affine variants (thx Jacques Tur)
+      <li>17/01/00 - EG - VectoAdd return type fix (thx Jacques Tur),
+                          also added a few new overloads
+      <li>05/11/00 - EG - Added RayCastPlaneIntersect
+      <li>08/10/00 - EG - Added SetMatrix
+      <li>13/08/00 - EG - Added Plane geometry support
+      <li>06/08/00 - EG - Various minor additions
+      <li>16/07/00 - EG - Added some new mixed vector/scalar funcs and new overloads
+      <li>12/07/00 - EG - New overloads and replacements for Power, Trunc, Frac & Round
+      <li>25/06/00 - EG - End of major update
+      <li>13/06/00 - EG - Start of major update
+      <li>09/06/00 - EG - Some additions and fixes in preparation for major changes
+      <li>05/06/00 - EG - Added VectorLength overloads
+      <li>26/05/00 - EG - [0..0] arrays changed to [0..cMaxArray]
+      <li>23/05/00 - EG - Added intersection functions,
+                          Replaced some xxxAffinexxx funcs with overloads
+      <li>22/03/00 - EG - Added MakeShadowMatrix (adapted from "OpenGL SuperBible" book)
+      <li>21/03/00 - EG - Removed PWordArray (was a SysUtils's duplicate)
+      <li>06/02/00 - EG - Added VectorEquals
+      <li>05/02/00 - EG - Added some "const", more still needed,
+                          Added overloads for some of the MakeXXXVector funcs,
+                          Added homogeneous vector consts, VectorSpacing
+   </ul>
+}

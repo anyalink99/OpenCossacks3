@@ -89,7 +89,7 @@ def bounded_body(pe, address, upper, profile='graph', finally_handlers=()):
     """Walk reachable CFG up to MAP bounds; require contiguous complete bytes."""
     if profile not in ('graph','recovery'):
         raise ValueError('Unknown bounds profile')
-    supported = INTEGER_OPS if profile=='graph' else RECOVERY_INTEGER_OPS | RECOVERY_X87_OPS | {'movsd'}
+    supported = INTEGER_OPS if profile=='graph' else RECOVERY_INTEGER_OPS | RECOVERY_X87_OPS | {'movsd','rep movsd'}
     if not address < upper or upper-address>65536:
         raise LinkFailure('compiled_map_bound_invalid')
     md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
@@ -116,8 +116,12 @@ def bounded_body(pe, address, upper, profile='graph', finally_handlers=()):
             raise LinkFailure('compiled_cfg_gap_or_overlapping_instructions',hex(at))
         if ins.mnemonic not in supported:
             raise LinkFailure('graph_instruction_not_supported',ins.mnemonic)
-        string_copy=profile=='recovery' and ins.mnemonic=='movsd' and bytes(ins.bytes)==b'\xa5'
-        if ins.mnemonic=='movsd' and not string_copy:
+        # Exact recovery may contain D7's unrolled or counted record copies.
+        # Admit only the implicit 32-bit string encodings, never SSE MOVSD,
+        # segment/address/operand overrides or a generic REP instruction class.
+        string_copy=(profile=='recovery' and
+                     (ins.mnemonic,bytes(ins.bytes)) in (('movsd',b'\xa5'),('rep movsd',b'\xf3\xa5')))
+        if ins.mnemonic in ('movsd','rep movsd') and not string_copy:
             raise LinkFailure('recovery_movsd_encoding_not_supported')
         if any(op.type==X86_OP_MEM and op.mem.segment for op in ins.operands):
             if not string_copy and (not seh or at not in seh['fs_instructions']):

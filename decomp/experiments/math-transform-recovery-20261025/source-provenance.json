@@ -1,0 +1,114 @@
+{
+  "inputs": [
+    {
+      "path": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+      "sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e"
+    },
+    {
+      "path": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\1000714\\Source\\Base\\VectorGeometry.pas",
+      "sha256": "1af7ed69714b33d1f2da820095ed35fb642bce5f2a907b255ac497d604e8c98a"
+    }
+  ],
+  "transformation": "Extracted full Pascal routines; renamed explicit native helpers; kept local types/variable order/quirks",
+  "native_functions": {
+    "MatrixDecompose": 4870680,
+    "QuaternionSlerp": 4878244,
+    "ExtractFrustumFromModelViewProjection": 4881664
+  },
+  "external": {
+    "NativeMatrixDeterminant": {
+      "va": 4868988,
+      "prototype": "function NativeMatrixDeterminant(const M:TMatrix):Single;"
+    },
+    "NativeInvertMatrix": {
+      "va": 4870328,
+      "prototype": "procedure NativeInvertMatrix(var M:TMatrix);"
+    },
+    "NativeTransposeMatrix": {
+      "va": 4870216,
+      "prototype": "procedure NativeTransposeMatrix(var M:TMatrix);"
+    },
+    "NativeVectorTransform": {
+      "va": 4868116,
+      "prototype": "function NativeVectorTransform(const V:TVector;const M:TMatrix):TVector;"
+    },
+    "NativeSetVector": {
+      "va": 4858272,
+      "prototype": "procedure NativeSetVector(var V:TAffineVector;const Src:TVector);"
+    },
+    "NativeVectorNorm": {
+      "va": 4862564,
+      "prototype": "function NativeVectorNorm(const V:TAffineVector):Single;"
+    },
+    "NativeRSqrt": {
+      "va": 4876596,
+      "prototype": "function NativeRSqrt(V:Single):Single;"
+    },
+    "NativeVectorScale": {
+      "va": 4863628,
+      "prototype": "function NativeVectorScale(const V:TAffineVector;Factor:Single):TAffineVector;"
+    },
+    "NativeVectorDotProduct": {
+      "va": 4860368,
+      "prototype": "function NativeVectorDotProduct(const A,B:TAffineVector):Single;"
+    },
+    "NativeCombineVector": {
+      "va": 4859540,
+      "prototype": "procedure NativeCombineVector(var V:TAffineVector;const Other:TAffineVector;var Factor:Single);"
+    },
+    "NativeVectorCrossProduct": {
+      "va": 4860512,
+      "prototype": "function NativeVectorCrossProduct(const A,B:TAffineVector):TAffineVector;"
+    },
+    "NativeNegateVector": {
+      "va": 4863388,
+      "prototype": "procedure NativeNegateVector(var V:TAffineVector);"
+    },
+    "NativeArcSin": {
+      "va": 4876244,
+      "prototype": "function NativeArcSin(const X:Extended):Extended;",
+      "abi_evidence": "Native call site reserves 12 bytes and stores x87 Extended; pass02 Single mismatch preserved"
+    },
+    "NativeArcTan2": {
+      "va": 4876344,
+      "prototype": "function NativeArcTan2(const Y,X:Single):Single;"
+    },
+    "NativeArcCos": {
+      "va": 4876156,
+      "prototype": "function NativeArcCos(const X:Extended):Extended;"
+    },
+    "NativeNormalizeQuaternion": {
+      "va": 4873744,
+      "prototype": "procedure NativeNormalizeQuaternion(var Q:TQuaternion);"
+    },
+    "NativeNormalizePlane": {
+      "va": 4872116,
+      "prototype": "procedure NativeNormalizePlane(var P:THmgPlane);"
+    }
+  },
+  "global_bindings": {
+    "EPSILON2": {
+      "va": 9391064,
+      "type": "Single",
+      "initial_value": 1e-30
+    }
+  },
+  "runtime_intrinsics": {
+    "System.@COS": 4207620,
+    "System.@SIN": 4207660
+  },
+  "upstream_archives": [
+    {
+      "name": "091",
+      "url": "https://downloads.sourceforge.net/project/glscene/GLScene/GLScene%20v0.9.1%20Beta/GLScene_v091A2.zip",
+      "sha256": "f4a6bf635dcb42c58391d32d8459ae06280a56a0764f1f6a59ca6bfd6f78e711",
+      "size": 2865254
+    },
+    {
+      "name": "1000714",
+      "url": "https://downloads.sourceforge.net/project/glscene/GLScene/GLScene%20v1.0.0.0714/glscene_v_1000714.zip",
+      "sha256": "195d94adfc27eaf53cdee757645311c01537cd77a3b3afa06d5ca42ad1b154c6",
+      "size": 10249142
+    }
+  ]
+}
