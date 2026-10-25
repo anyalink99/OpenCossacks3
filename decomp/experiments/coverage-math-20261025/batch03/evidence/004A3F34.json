@@ -1,0 +1,65 @@
+{
+  "decompile": {
+    "seconds": 0.21994419999919046,
+    "returncode": 0,
+    "response": {
+      "id": "beee30a3-29f1-4e14-92e3-d6686139b75e",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3f34",
+        "address": "004a3f34",
+        "signature": "void FUN_004a3f34(undefined4 param_1,float *param_2,undefined4 param_3,undefined4 param_4);",
+        "c_code": "\r\nvoid FUN_004a3f34(undefined4 param_1,float *param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  float local_1c;\r\n  float local_18;\r\n  float local_14;\r\n  float local_10;\r\n  float local_c;\r\n  float local_8;\r\n  \r\n  FUN_004a6634(&local_c,&local_8,param_3,param_4);\r\n  local_10 = 1.0 - local_8;\r\n  FUN_004a3308(param_1,&local_1c);\r\n  *param_2 = local_10 * local_1c * local_1c + local_8;\r\n  param_2[1] = local_10 * local_1c * local_18 - local_14 * local_c;\r\n  param_2[2] = local_18 * local_c + local_10 * local_14 * local_1c;\r\n  param_2[3] = 0.0;\r\n  param_2[4] = local_14 * local_c + local_10 * local_1c * local_18;\r\n  param_2[5] = local_10 * local_18 * local_18 + local_8;\r\n  param_2[6] = local_10 * local_18 * local_14 - local_1c * local_c;\r\n  param_2[7] = 0.0;\r\n  param_2[8] = local_10 * local_14 * local_1c - local_18 * local_c;\r\n  param_2[9] = local_1c * local_c + local_10 * local_18 * local_14;\r\n  param_2[10] = local_10 * local_14 * local_14 + local_8;\r\n  param_2[0xb] = 0.0;\r\n  param_2[0xc] = 0.0;\r\n  param_2[0xd] = 0.0;\r\n  param_2[0xe] = 0.0;\r\n  param_2[0xf] = 1.0;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.19687710000016523,
+    "returncode": 0,
+    "response": {
+      "id": "f62cf77d-f3a8-4d2b-8431-3c5704b82742",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3f34",
+        "address": "004a3f34",
+        "blocks": [
+          {
+            "start": "004a3f34",
+            "end": "004a403a",
+            "size": 263,
+            "instructions": 105,
+            "successors": [
+              {
+                "address": "004a6634",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "004a3308",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "004a3ac4",
+              "004a4040",
+              "004caf7a",
+              "004cafe6",
+              "004cb052",
+              "004a3b68",
+              "004a3b00",
+              "004a3a84",
+              "004a3b34",
+              "00744ba0",
+              "004a3a48",
+              "0088cdfe",
+              "00882870",
+              "006260bc",
+              "006261bc"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "3e7cbde64d2f4edc6d870c123cc95d13e84ded37a30a15eae5fe635b9d785fcb",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8044f87b32cf13fb1fcc326fd6cf0fe13104ad17f0257329fd9f2f7cb92c5dac",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "functions": [
+    {
+      "name": "AxisRotation",
+      "va": 4865844,
+      "size": 263,
+      "baseline_sha256": "f9dc15c55b4aae80c43b9c40a9534c58e83e97b68d131395fcd1398e5d627b46",
+      "map_symbol": "CoverageAxis.AxisRotation",
+      "compiled_size": 263,
+      "patches": [
+        {
+          "offset": 26,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 4875828,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "e2260000",
+          "dependency": null
+        },
+        {
+          "offset": 32,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4207984,
+          "native_target": 4866108,
+          "relative": false,
+          "evidence": "readonly_literal_e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "3c404a00",
+          "dependency": {
+            "va": 4207984,
+            "size": 4,
+            "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+          }
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207712,
+          "native_target": 4862728,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a0f3ffff",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact",
+      "compiled_va": 4207720,
+      "compiled_sha256": "518482dc3b97ce71d3d09ec0929999f485167213259f5753ffd01b42574882f4",
+      "instructions": 105
+    },
+    {
+      "name": "RotateAxis3",
+      "va": 4864644,
+      "size": 63,
+      "baseline_sha256": "12f10e5fb9da0bf0a47aea8806187cf97025135e70d5adb8a47ebf016546dcb5",
+      "map_symbol": "CoverageAxis.RotateAxis3",
+      "compiled_size": 63,
+      "patches": [
+        {
+          "offset": 21,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207720,
+          "native_target": 4865844,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "97040000",
+          "dependency": null
+        },
+        {
+          "offset": 34,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207716,
+          "native_target": 4868368,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "660e0000",
+          "dependency": null
+        }
+      ],
+      "status": "address_resolved_exact",
+      "compiled_va": 4207988,
+      "compiled_sha256": "90d7cf4a22cdfa08f908da9e11465ca1ace4a626d89400646d982f591bba0cb7",
+      "instructions": 26
+    }
+  ],
+  "bindings": {
+    "4207720": 4865844,
+    "4207988": 4864644,
+    "4207704": 4875828,
+    "4207712": 4862728,
+    "4207716": 4868368
+  },
+  "external_boundaries": {
+    "NativeSinCos": 4875828,
+    "NativeNormalize": 4862728,
+    "NativeTransform3": 4868368
+  },
+  "source_sha256": "5eaf8f29884808a856cefe88aeb568b92c5e87433404c645ae97853f6362e27a",
+  "image_sha256": "67f46f60d3bf22bf8cdd467881558cfb49a9a9b28cf050e40de19ab01ace4a76"
+}

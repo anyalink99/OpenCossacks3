@@ -1,0 +1,96 @@
+{
+  "decompile": {
+    "seconds": 0.2044514999997773,
+    "returncode": 0,
+    "response": {
+      "id": "581437e1-3534-47d4-9469-23d00cf60b1a",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3a84",
+        "address": "004a3a84",
+        "signature": "void FUN_004a3a84(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);",
+        "c_code": "\r\nvoid FUN_004a3a84(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  undefined4 local_50;\r\n  undefined4 local_4c;\r\n  undefined4 local_48;\r\n  undefined1 local_44 [64];\r\n  \r\n  FUN_004a3f34(param_2,local_44,param_3,param_4);\r\n  FUN_004a4910(param_1,local_44,&local_50);\r\n  *param_1 = local_50;\r\n  param_1[1] = local_4c;\r\n  param_1[2] = local_48;\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.20626009999978123,
+    "returncode": 0,
+    "response": {
+      "id": "68fbf2e3-33ca-4f17-a301-c2f0ed3ebdc2",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3a84",
+        "address": "004a3a84",
+        "blocks": [
+          {
+            "start": "004a3a84",
+            "end": "004a3ac2",
+            "size": 63,
+            "instructions": 26,
+            "successors": [
+              {
+                "address": "004a3f34",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "004a4910",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "00623f84",
+              "007bb4de",
+              "0078bad6",
+              "0078c0eb",
+              "0078c435",
+              "0078d3db",
+              "007ac481",
+              "007ac4da",
+              "007a9301",
+              "007a9301",
+              "0078d07d",
+              "0079e712",
+              "0079dceb",
+              "0079e285",
+              "0079f33a",
+              "007bedc0",
+              "007bedc0",
+              "0078d1d0",
+              "007a8799",
+              "0062006e",
+              "006215cf",
+              "006215cf",
+              "00621d65",
+              "00624ad8",
+              "00624ad8",
+              "00798981",
+              "00798a29",
+              "00798bcb",
+              "00798bf7",
+              "00798c28",
+              "007992ec",
+              "0079e44a",
+              "0079e9dd",
+              "0079eb21",
+              "0079ec66",
+              "0079eeaa",
+              "0079f0f2",
+              "0079f751",
+              "007a07cf",
+              "007a099f",
+              "007a0ada",
+              "007a0b7e",
+              "0079fd94",
+              "007a0011",
+              "007a04b1",
+              "008294cb"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 2
+      }
+    }
+  }
+}

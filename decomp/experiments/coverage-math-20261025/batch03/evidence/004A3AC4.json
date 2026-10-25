@@ -1,0 +1,62 @@
+{
+  "decompile": {
+    "seconds": 0.2018764000004012,
+    "returncode": 0,
+    "response": {
+      "id": "e7edc5cb-37c3-49a1-a835-e31913c04e6a",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3ac4",
+        "address": "004a3ac4",
+        "signature": "void FUN_004a3ac4(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);",
+        "c_code": "\r\n/* WARNING: Type propagation algorithm not settling */\r\n\r\nvoid FUN_004a3ac4(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  undefined4 *puVar1;\r\n  byte bVar2;\r\n  undefined4 auStackY_1830 [1523];\r\n  undefined4 local_54;\r\n  undefined1 local_44 [64];\r\n  \r\n  bVar2 = 0;\r\n  FUN_004a3f34(param_2,local_44,param_3,param_4);\r\n  FUN_004a4814(param_1,local_44,&stack0xffffffac);\r\n  puVar1 = param_1 + (uint)bVar2 * -2 + 1;\r\n  *param_1 = local_54;\r\n  *puVar1 = *(undefined4 *)((int)&stack0xffffffb0 + (uint)bVar2 * 0xfffffffe * 4);\r\n  puVar1[(uint)bVar2 * -2 + 1] =\r\n       *(undefined4 *)(local_44 + (uint)bVar2 * -8 + (uint)bVar2 * -8 + -8);\r\n  (puVar1 + (uint)bVar2 * -2 + 1)[(uint)bVar2 * -2 + 1] =\r\n       *(undefined4 *)\r\n        ((int)(local_44 + (uint)bVar2 * -8 + (uint)bVar2 * -8 + -8) + ((uint)bVar2 * -2 + 1) * 4);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.21120929999960936,
+    "returncode": 0,
+    "response": {
+      "id": "9a23c966-f72b-4a40-aaa5-14b661d11196",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3ac4",
+        "address": "004a3ac4",
+        "blocks": [
+          {
+            "start": "004a3ac4",
+            "end": "004a3afc",
+            "size": 57,
+            "instructions": 28,
+            "successors": [
+              {
+                "address": "004a3f34",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "004a4814",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "00890b6c",
+              "004ce728",
+              "004ce728",
+              "00745d13",
+              "00745fe6",
+              "007457ea",
+              "007ccb10",
+              "007ccb10",
+              "0087e840",
+              "0087e840",
+              "0055fa99",
+              "0055faf3"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 2
+      }
+    }
+  }
+}

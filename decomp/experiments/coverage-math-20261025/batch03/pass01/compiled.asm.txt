@@ -1,0 +1,137 @@
+
+AxisRotation
+00403468 push ebp
+00403469 mov ebp, esp
+0040346B add esp, -0x18
+0040346E push ebx
+0040346F push esi
+00403470 push edi
+00403471 mov ebx, edx
+00403473 mov edi, eax
+00403475 lea esi, [ebp - 0x18]
+00403478 push dword ptr [ebp + 8]
+0040347B lea edx, [ebp - 4]
+0040347E lea eax, [ebp - 8]
+00403481 call 0x403458
+00403486 fld dword ptr [0x403570]
+0040348C fsub dword ptr [ebp - 4]
+0040348F fstp dword ptr [ebp - 0xc]
+00403492 wait 
+00403493 mov edx, esi
+00403495 mov eax, edi
+00403497 call 0x403460
+0040349C fld dword ptr [ebp - 0xc]
+0040349F fmul dword ptr [esi]
+004034A1 fmul dword ptr [esi]
+004034A3 fadd dword ptr [ebp - 4]
+004034A6 fstp dword ptr [ebx]
+004034A8 wait 
+004034A9 fld dword ptr [ebp - 0xc]
+004034AC fmul dword ptr [esi]
+004034AE fmul dword ptr [esi + 4]
+004034B1 fld dword ptr [esi + 8]
+004034B4 fmul dword ptr [ebp - 8]
+004034B7 fsubp st(1)
+004034B9 fstp dword ptr [ebx + 4]
+004034BC wait 
+004034BD fld dword ptr [ebp - 0xc]
+004034C0 fmul dword ptr [esi + 8]
+004034C3 fmul dword ptr [esi]
+004034C5 fld dword ptr [esi + 4]
+004034C8 fmul dword ptr [ebp - 8]
+004034CB faddp st(1)
+004034CD fstp dword ptr [ebx + 8]
+004034D0 wait 
+004034D1 xor eax, eax
+004034D3 mov dword ptr [ebx + 0xc], eax
+004034D6 fld dword ptr [ebp - 0xc]
+004034D9 fmul dword ptr [esi]
+004034DB fmul dword ptr [esi + 4]
+004034DE fld dword ptr [esi + 8]
+004034E1 fmul dword ptr [ebp - 8]
+004034E4 faddp st(1)
+004034E6 fstp dword ptr [ebx + 0x10]
+004034E9 wait 
+004034EA fld dword ptr [ebp - 0xc]
+004034ED fmul dword ptr [esi + 4]
+004034F0 fmul dword ptr [esi + 4]
+004034F3 fadd dword ptr [ebp - 4]
+004034F6 fstp dword ptr [ebx + 0x14]
+004034F9 wait 
+004034FA fld dword ptr [ebp - 0xc]
+004034FD fmul dword ptr [esi + 4]
+00403500 fmul dword ptr [esi + 8]
+00403503 fld dword ptr [esi]
+00403505 fmul dword ptr [ebp - 8]
+00403508 fsubp st(1)
+0040350A fstp dword ptr [ebx + 0x18]
+0040350D wait 
+0040350E xor eax, eax
+00403510 mov dword ptr [ebx + 0x1c], eax
+00403513 fld dword ptr [ebp - 0xc]
+00403516 fmul dword ptr [esi + 8]
+00403519 fmul dword ptr [esi]
+0040351B fld dword ptr [esi + 4]
+0040351E fmul dword ptr [ebp - 8]
+00403521 fsubp st(1)
+00403523 fstp dword ptr [ebx + 0x20]
+00403526 wait 
+00403527 fld dword ptr [ebp - 0xc]
+0040352A fmul dword ptr [esi + 4]
+0040352D fmul dword ptr [esi + 8]
+00403530 fld dword ptr [esi]
+00403532 fmul dword ptr [ebp - 8]
+00403535 faddp st(1)
+00403537 fstp dword ptr [ebx + 0x24]
+0040353A wait 
+0040353B fld dword ptr [ebp - 0xc]
+0040353E fmul dword ptr [esi + 8]
+00403541 fmul dword ptr [esi + 8]
+00403544 fadd dword ptr [ebp - 4]
+00403547 fstp dword ptr [ebx + 0x28]
+0040354A wait 
+0040354B xor eax, eax
+0040354D mov dword ptr [ebx + 0x2c], eax
+00403550 xor eax, eax
+00403552 mov dword ptr [ebx + 0x30], eax
+00403555 xor eax, eax
+00403557 mov dword ptr [ebx + 0x34], eax
+0040355A xor eax, eax
+0040355C mov dword ptr [ebx + 0x38], eax
+0040355F mov dword ptr [ebx + 0x3c], 0x3f800000
+00403566 pop edi
+00403567 pop esi
+00403568 pop ebx
+00403569 mov esp, ebp
+0040356B pop ebp
+0040356C ret 4
+0040356F add byte ptr [eax], al
+
+RotateAxis3
+00403574 push ebp
+00403575 mov ebp, esp
+00403577 add esp, -0x4c
+0040357A push ebx
+0040357B push esi
+0040357C mov esi, edx
+0040357E mov ebx, eax
+00403580 push dword ptr [ebp + 8]
+00403583 lea edx, [ebp - 0x40]
+00403586 mov eax, esi
+00403588 call 0x403468
+0040358D lea ecx, [ebp - 0x4c]
+00403590 lea edx, [ebp - 0x40]
+00403593 mov eax, ebx
+00403595 call 0x403464
+0040359A mov eax, dword ptr [ebp - 0x4c]
+0040359D mov dword ptr [ebx], eax
+0040359F mov eax, dword ptr [ebp - 0x48]
+004035A2 mov dword ptr [ebx + 4], eax
+004035A5 mov eax, dword ptr [ebp - 0x44]
+004035A8 mov dword ptr [ebx + 8], eax
+004035AB pop esi
+004035AC pop ebx
+004035AD mov esp, ebp
+004035AF pop ebp
+004035B0 ret 4
+004035B3 nop 

@@ -1,0 +1,186 @@
+{
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "3e7cbde64d2f4edc6d870c123cc95d13e84ded37a30a15eae5fe635b9d785fcb",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "8044f87b32cf13fb1fcc326fd6cf0fe13104ad17f0257329fd9f2f7cb92c5dac",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "rows": [
+    {
+      "va": 4865844,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "f9dc15c55b4aae80c43b9c40a9534c58e83e97b68d131395fcd1398e5d627b46",
+      "abi": {
+        "ret_stack_bytes": [
+          4
+        ],
+        "frame_stack_offsets": [
+          -24,
+          -12,
+          -8,
+          -4,
+          8
+        ],
+        "signed_division": false,
+        "x87_instructions": [
+          "fld",
+          "fsub",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fadd",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fld",
+          "fmul",
+          "fsubp",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fld",
+          "fmul",
+          "faddp",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fld",
+          "fmul",
+          "faddp",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fadd",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fld",
+          "fmul",
+          "fsubp",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fld",
+          "fmul",
+          "fsubp",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fld",
+          "fmul",
+          "faddp",
+          "fstp",
+          "wait",
+          "fld",
+          "fmul",
+          "fmul",
+          "fadd",
+          "fstp",
+          "wait"
+        ],
+        "indirect_calls": [],
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "address_fields_requiring_proof": [
+        {
+          "offset": 32,
+          "target": 4866108,
+          "kind": "image_memory"
+        }
+      ]
+    },
+    {
+      "va": 4864584,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "3542e361f4ef65c8969fdb1ad8d818be1d1f5469db305c1560d47ae778931601",
+      "abi": {
+        "ret_stack_bytes": [
+          4
+        ],
+        "frame_stack_offsets": [
+          -80,
+          -64,
+          8
+        ],
+        "signed_division": false,
+        "x87_instructions": [],
+        "indirect_calls": [],
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "address_fields_requiring_proof": []
+    },
+    {
+      "va": 4864644,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "12f10e5fb9da0bf0a47aea8806187cf97025135e70d5adb8a47ebf016546dcb5",
+      "abi": {
+        "ret_stack_bytes": [
+          4
+        ],
+        "frame_stack_offsets": [
+          -76,
+          -72,
+          -68,
+          -64,
+          8
+        ],
+        "signed_division": false,
+        "x87_instructions": [],
+        "indirect_calls": [],
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "address_fields_requiring_proof": []
+    },
+    {
+      "va": 4864708,
+      "stage": "native_preflight",
+      "claim": "Capability gate only; not a body or ABI proof",
+      "status": "supported",
+      "native_sha256": "3fb0c41bb7ef21aa9199d9a7e8bbcfb7deaadb8ffb228d60122a58183fc40bd6",
+      "abi": {
+        "ret_stack_bytes": [
+          4
+        ],
+        "frame_stack_offsets": [
+          -80,
+          -64,
+          8
+        ],
+        "signed_division": false,
+        "x87_instructions": [],
+        "indirect_calls": [],
+        "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+      },
+      "address_fields_requiring_proof": []
+    }
+  ]
+}

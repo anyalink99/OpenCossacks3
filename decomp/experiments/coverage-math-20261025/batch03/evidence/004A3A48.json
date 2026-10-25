@@ -1,0 +1,54 @@
+{
+  "decompile": {
+    "seconds": 0.2168705999993108,
+    "returncode": 0,
+    "response": {
+      "id": "4272f6a1-cff8-447f-84df-047ea4972373",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3a48",
+        "address": "004a3a48",
+        "signature": "void FUN_004a3a48(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);",
+        "c_code": "\r\n/* WARNING: Type propagation algorithm not settling */\r\n\r\nvoid FUN_004a3a48(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  undefined4 *puVar1;\r\n  byte bVar2;\r\n  undefined4 auStackY_1830 [1523];\r\n  undefined4 local_54;\r\n  undefined1 local_44 [64];\r\n  \r\n  bVar2 = 0;\r\n  FUN_004a3f34(param_2,local_44,param_3,param_4);\r\n  FUN_004a4814(param_1,local_44,&stack0xffffffac);\r\n  puVar1 = param_1 + (uint)bVar2 * -2 + 1;\r\n  *param_1 = local_54;\r\n  *puVar1 = *(undefined4 *)((int)&stack0xffffffb0 + (uint)bVar2 * 0xfffffffe * 4);\r\n  puVar1[(uint)bVar2 * -2 + 1] =\r\n       *(undefined4 *)(local_44 + (uint)bVar2 * -8 + (uint)bVar2 * -8 + -8);\r\n  (puVar1 + (uint)bVar2 * -2 + 1)[(uint)bVar2 * -2 + 1] =\r\n       *(undefined4 *)\r\n        ((int)(local_44 + (uint)bVar2 * -8 + (uint)bVar2 * -8 + -8) + ((uint)bVar2 * -2 + 1) * 4);\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.20822779999980412,
+    "returncode": 0,
+    "response": {
+      "id": "8fd3de8c-0290-4c08-99f0-7befdf665c88",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3a48",
+        "address": "004a3a48",
+        "blocks": [
+          {
+            "start": "004a3a48",
+            "end": "004a3a80",
+            "size": 57,
+            "instructions": 28,
+            "successors": [
+              {
+                "address": "004a3f34",
+                "type": "UNCONDITIONAL_CALL"
+              },
+              {
+                "address": "004a4814",
+                "type": "UNCONDITIONAL_CALL"
+              }
+            ],
+            "predecessors": [
+              "008160cb",
+              "008160cb",
+              "00816dd4",
+              "00816dd4"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 2
+      }
+    }
+  }
+}
