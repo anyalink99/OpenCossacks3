@@ -1,0 +1,53 @@
+{
+  "decompile": {
+    "seconds": 0.32604540000011184,
+    "returncode": 0,
+    "response": {
+      "id": "f23a6f6f-1949-4b67-b817-178a74a17050",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3d40",
+        "address": "004a3d40",
+        "signature": "void FUN_004a3d40(double *param_1,float *param_2);",
+        "c_code": "\r\nvoid FUN_004a3d40(double *param_1,float *param_2)\r\n\r\n{\r\n  *param_1 = (double)*param_2;\r\n  param_1[1] = (double)param_2[1];\r\n  param_1[2] = (double)param_2[2];\r\n  param_1[3] = (double)param_2[3];\r\n  param_1[4] = (double)param_2[4];\r\n  param_1[5] = (double)param_2[5];\r\n  param_1[6] = (double)param_2[6];\r\n  param_1[7] = (double)param_2[7];\r\n  param_1[8] = (double)param_2[8];\r\n  param_1[9] = (double)param_2[9];\r\n  param_1[10] = (double)param_2[10];\r\n  param_1[0xb] = (double)param_2[0xb];\r\n  param_1[0xc] = (double)param_2[0xc];\r\n  param_1[0xd] = (double)param_2[0xd];\r\n  param_1[0xe] = (double)param_2[0xe];\r\n  param_1[0xf] = (double)param_2[0xf];\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.3076303999996526,
+    "returncode": 0,
+    "response": {
+      "id": "20c1a405-517a-4b05-ba09-cdc321364d53",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a3d40",
+        "address": "004a3d40",
+        "blocks": [
+          {
+            "start": "004a3d40",
+            "end": "004a3dae",
+            "size": 111,
+            "instructions": 49,
+            "successors": [],
+            "predecessors": [
+              "004d1abc",
+              "004d1abc",
+              "004d1df8",
+              "004d1df8",
+              "0058189c",
+              "0058189c",
+              "00583618",
+              "00583618",
+              "0058125f",
+              "0058125f",
+              "0058298d",
+              "0058298d"
+            ]
+          }
+        ],
+        "num_blocks": 1,
+        "edges": 0
+      }
+    }
+  }
+}

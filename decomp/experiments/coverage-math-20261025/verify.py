@@ -8,6 +8,7 @@ from fixed_image import compile_pascal,write_json
 from build import prove,FUNCTIONS
 
 def main():
+ (ROOT/'.local').mkdir(exist_ok=True)
  hashes=json.loads((OUT/'archive-sha256.json').read_text())
  for name,expected in hashes.items():
   if p.sha((OUT/name).read_bytes())!=expected:raise ValueError('Math evidence changed: '+name)

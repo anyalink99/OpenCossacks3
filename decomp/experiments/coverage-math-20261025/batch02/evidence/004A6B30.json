@@ -1,0 +1,367 @@
+{
+  "decompile": {
+    "seconds": 0.27472490000036487,
+    "returncode": 0,
+    "response": {
+      "id": "8440b0d3-e897-4293-90a5-57f8a16a6a76",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a6b30",
+        "address": "004a6b30",
+        "signature": "undefined4 FUN_004a6b30(undefined4 param_1,undefined4 param_2,undefined4 param_3,float param_4,float param_5,float param_6);",
+        "c_code": "\r\nundefined4\r\nFUN_004a6b30(undefined4 param_1,undefined4 param_2,undefined4 param_3,float param_4,float param_5,\r\n            float param_6)\r\n\r\n{\r\n  undefined2 uVar1;\r\n  \r\n  uVar1 = (undefined2)((uint)param_1 >> 0x10);\r\n  if (param_4 <= param_5) {\r\n    if ((param_4 <= param_6) && (param_6 < param_5 || (param_6 == param_5) != 0)) {\r\n      return CONCAT31((int3)(CONCAT22(uVar1,(ushort)(param_6 < param_5) << 8 |\r\n                                            (ushort)(NAN(param_6) || NAN(param_5)) << 10 |\r\n                                            (ushort)(param_6 == param_5) << 0xe) >> 8),1);\r\n    }\r\n  }\r\n  else if ((param_5 <= param_6) && (param_6 < param_4 || (param_6 == param_4) != 0)) {\r\n    return CONCAT31((int3)(CONCAT22(uVar1,(ushort)(param_6 < param_4) << 8 |\r\n                                          (ushort)(NAN(param_6) || NAN(param_4)) << 10 |\r\n                                          (ushort)(param_6 == param_4) << 0xe) >> 8),1);\r\n  }\r\n  return 0;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.31872350000048755,
+    "returncode": 0,
+    "response": {
+      "id": "aa77be3b-2f92-43c6-abc0-015f0dc321f9",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a6b30",
+        "address": "004a6b30",
+        "blocks": [
+          {
+            "start": "004a6b30",
+            "end": "004a6b3d",
+            "size": 14,
+            "instructions": 7,
+            "successors": [
+              {
+                "address": "004a6b5c",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6b3e",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00847c3b",
+              "005dc0f5",
+              "005dc181",
+              "005dc1f7",
+              "005f3dc6",
+              "005f3e6e",
+              "005f3f19",
+              "005f3fcb",
+              "0084d569",
+              "0084d58b",
+              "007dfe14",
+              "007dfea2",
+              "007dfedf",
+              "007dff17",
+              "007e52a4",
+              "007e52e4",
+              "00662362",
+              "00662391",
+              "00699574",
+              "006b079c",
+              "006b07f8",
+              "006b08e5",
+              "006b0916",
+              "006b0a08",
+              "006b0a64",
+              "006b0b65",
+              "006b0b9a",
+              "006b24e3",
+              "007dd2e8",
+              "006b6de6",
+              "006b6e77",
+              "006b6eb5",
+              "006b7066",
+              "006b717a",
+              "006b71b8",
+              "006b731a",
+              "006b73aa",
+              "006b73e8",
+              "006b758a",
+              "006b7746",
+              "00721c70",
+              "00721c9e",
+              "00721f01",
+              "00721f2f",
+              "007220ae",
+              "007220d8",
+              "00722178",
+              "007221a2",
+              "007223c8",
+              "007223f2",
+              "00724486",
+              "007244bf",
+              "00722c77",
+              "00722cb8",
+              "0072284b",
+              "007228e9",
+              "007229fd",
+              "00722a9b",
+              "00722b5e",
+              "00722b86",
+              "00722bb0",
+              "00722c0f",
+              "007231e4",
+              "0072321b",
+              "007234fd",
+              "0072351a",
+              "0072355f",
+              "00723598",
+              "007235fc",
+              "0072364c",
+              "007236b0",
+              "0072371e",
+              "007258fa",
+              "00725940",
+              "00724e95",
+              "00724ee1",
+              "00726f7a",
+              "00726f9f",
+              "0072770a",
+              "0072773c",
+              "007277e8",
+              "0072781a",
+              "00727a08",
+              "00727a3a",
+              "00727c40",
+              "00727c6e",
+              "00727dac",
+              "00727dd8",
+              "00727f08",
+              "00727f4b",
+              "00726c18",
+              "00726c48",
+              "00726e31",
+              "00726e57",
+              "00727130",
+              "00727159",
+              "00727411",
+              "00727441",
+              "0075b79e",
+              "0075b805",
+              "007d8518",
+              "007d8548",
+              "007d8590",
+              "007d85c9",
+              "007d8845",
+              "007d887a",
+              "00808bea",
+              "0080d133",
+              "0085d6ab",
+              "0085d6fc",
+              "0085d7f0",
+              "0085d8e4",
+              "0085d9de",
+              "0084db00",
+              "0084db26",
+              "007d95e9",
+              "007d960f",
+              "006993c9",
+              "006aff6b",
+              "006affc7",
+              "006b0110",
+              "006b0141",
+              "006b02cc",
+              "006b0328",
+              "006b0418",
+              "006b0449",
+              "006b0530",
+              "006b058c",
+              "006b0679",
+              "006b06aa",
+              "006b0cd5",
+              "006b0d35",
+              "006b0e1a",
+              "006b0e52",
+              "006b1170",
+              "006b11d0",
+              "006b130d",
+              "006b136d",
+              "006b14ed",
+              "006b154d",
+              "006b16ec",
+              "006b174c",
+              "0071b8dc",
+              "0071b913",
+              "006b3227",
+              "006b3283",
+              "006b335a",
+              "006b33b7",
+              "006b34e7",
+              "006b3547",
+              "006b363b",
+              "006b369b",
+              "006b6d3e",
+              "006b6f5a",
+              "006b6fe6",
+              "006b70ea",
+              "006b724e",
+              "006b728c",
+              "006b747e",
+              "006b7502",
+              "006b7642",
+              "006b76c6",
+              "006b77ca",
+              "006b7939",
+              "006b7974",
+              "006b7a1a"
+            ]
+          },
+          {
+            "start": "004a6b3e",
+            "end": "004a6b48",
+            "size": 11,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "004a6b54",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6b49",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6b30"
+            ]
+          },
+          {
+            "start": "004a6b49",
+            "end": "004a6b53",
+            "size": 11,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "004a6b58",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6b54",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6b3e"
+            ]
+          },
+          {
+            "start": "004a6b54",
+            "end": "004a6b57",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004a6b78",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "004a6b3e",
+              "004a6b49"
+            ]
+          },
+          {
+            "start": "004a6b58",
+            "end": "004a6b5b",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004a6b78",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "004a6b49"
+            ]
+          },
+          {
+            "start": "004a6b5c",
+            "end": "004a6b66",
+            "size": 11,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "004a6b72",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6b67",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6b30"
+            ]
+          },
+          {
+            "start": "004a6b67",
+            "end": "004a6b71",
+            "size": 11,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "004a6b76",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6b72",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6b5c"
+            ]
+          },
+          {
+            "start": "004a6b72",
+            "end": "004a6b75",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004a6b78",
+                "type": "UNCONDITIONAL_JUMP"
+              }
+            ],
+            "predecessors": [
+              "004a6b5c",
+              "004a6b67"
+            ]
+          },
+          {
+            "start": "004a6b76",
+            "end": "004a6b77",
+            "size": 2,
+            "instructions": 1,
+            "successors": [
+              {
+                "address": "004a6b78",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6b67"
+            ]
+          },
+          {
+            "start": "004a6b78",
+            "end": "004a6b7b",
+            "size": 4,
+            "instructions": 2,
+            "successors": [],
+            "predecessors": [
+              "004a6b54",
+              "004a6b58",
+              "004a6b72",
+              "004a6b76"
+            ]
+          }
+        ],
+        "num_blocks": 10,
+        "edges": 14
+      }
+    }
+  }
+}

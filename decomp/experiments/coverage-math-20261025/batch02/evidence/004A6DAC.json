@@ -1,0 +1,182 @@
+{
+  "decompile": {
+    "seconds": 0.2823458999991999,
+    "returncode": 0,
+    "response": {
+      "id": "eac95c4c-78cd-475d-8bb7-7952494b61d6",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a6dac",
+        "address": "004a6dac",
+        "signature": "void FUN_004a6dac(float *param_1,float *param_2);",
+        "c_code": "\r\nvoid FUN_004a6dac(float *param_1,float *param_2)\r\n\r\n{\r\n  if (*param_1 < *param_2) {\r\n    *param_1 = *param_2;\r\n  }\r\n  if (param_1[1] < param_2[1]) {\r\n    param_1[1] = param_2[1];\r\n  }\r\n  if (param_1[2] < param_2[2]) {\r\n    param_1[2] = param_2[2];\r\n  }\r\n  if (param_1[3] < param_2[3]) {\r\n    param_1[3] = param_2[3];\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  },
+  "cfg": {
+    "seconds": 0.27255979999972624,
+    "returncode": 0,
+    "response": {
+      "id": "b3470e64-1f38-4118-9600-eda5ec7cb746",
+      "ok": true,
+      "result": {
+        "name": "FUN_004a6dac",
+        "address": "004a6dac",
+        "blocks": [
+          {
+            "start": "004a6dac",
+            "end": "004a6db6",
+            "size": 11,
+            "instructions": 6,
+            "successors": [
+              {
+                "address": "004a6dbb",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6db7",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "00877d5b"
+            ]
+          },
+          {
+            "start": "004a6db7",
+            "end": "004a6dba",
+            "size": 4,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004a6dbb",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6dac"
+            ]
+          },
+          {
+            "start": "004a6dbb",
+            "end": "004a6dc5",
+            "size": 11,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "004a6dcc",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6dc6",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6dac",
+              "004a6db7"
+            ]
+          },
+          {
+            "start": "004a6dc6",
+            "end": "004a6dcb",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004a6dcc",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6dbb"
+            ]
+          },
+          {
+            "start": "004a6dcc",
+            "end": "004a6dd6",
+            "size": 11,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "004a6ddd",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6dd7",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6dbb",
+              "004a6dc6"
+            ]
+          },
+          {
+            "start": "004a6dd7",
+            "end": "004a6ddc",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004a6ddd",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6dcc"
+            ]
+          },
+          {
+            "start": "004a6ddd",
+            "end": "004a6de7",
+            "size": 11,
+            "instructions": 5,
+            "successors": [
+              {
+                "address": "004a6dee",
+                "type": "CONDITIONAL_JUMP"
+              },
+              {
+                "address": "004a6de8",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6dcc",
+              "004a6dd7"
+            ]
+          },
+          {
+            "start": "004a6de8",
+            "end": "004a6ded",
+            "size": 6,
+            "instructions": 2,
+            "successors": [
+              {
+                "address": "004a6dee",
+                "type": "FALL_THROUGH"
+              }
+            ],
+            "predecessors": [
+              "004a6ddd"
+            ]
+          },
+          {
+            "start": "004a6dee",
+            "end": "004a6dee",
+            "size": 1,
+            "instructions": 1,
+            "successors": [],
+            "predecessors": [
+              "004a6ddd",
+              "004a6de8"
+            ]
+          }
+        ],
+        "num_blocks": 9,
+        "edges": 12
+      }
+    }
+  }
+}

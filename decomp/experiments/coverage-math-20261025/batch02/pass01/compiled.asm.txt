@@ -1,0 +1,262 @@
+
+MatrixToDouble
+00403458 fld dword ptr [edx]
+0040345A fstp qword ptr [eax]
+0040345C wait 
+0040345D fld dword ptr [edx + 4]
+00403460 fstp qword ptr [eax + 8]
+00403463 wait 
+00403464 fld dword ptr [edx + 8]
+00403467 fstp qword ptr [eax + 0x10]
+0040346A wait 
+0040346B fld dword ptr [edx + 0xc]
+0040346E fstp qword ptr [eax + 0x18]
+00403471 wait 
+00403472 fld dword ptr [edx + 0x10]
+00403475 fstp qword ptr [eax + 0x20]
+00403478 wait 
+00403479 fld dword ptr [edx + 0x14]
+0040347C fstp qword ptr [eax + 0x28]
+0040347F wait 
+00403480 fld dword ptr [edx + 0x18]
+00403483 fstp qword ptr [eax + 0x30]
+00403486 wait 
+00403487 fld dword ptr [edx + 0x1c]
+0040348A fstp qword ptr [eax + 0x38]
+0040348D wait 
+0040348E fld dword ptr [edx + 0x20]
+00403491 fstp qword ptr [eax + 0x40]
+00403494 wait 
+00403495 fld dword ptr [edx + 0x24]
+00403498 fstp qword ptr [eax + 0x48]
+0040349B wait 
+0040349C fld dword ptr [edx + 0x28]
+0040349F fstp qword ptr [eax + 0x50]
+004034A2 wait 
+004034A3 fld dword ptr [edx + 0x2c]
+004034A6 fstp qword ptr [eax + 0x58]
+004034A9 wait 
+004034AA fld dword ptr [edx + 0x30]
+004034AD fstp qword ptr [eax + 0x60]
+004034B0 wait 
+004034B1 fld dword ptr [edx + 0x34]
+004034B4 fstp qword ptr [eax + 0x68]
+004034B7 wait 
+004034B8 fld dword ptr [edx + 0x38]
+004034BB fstp qword ptr [eax + 0x70]
+004034BE wait 
+004034BF fld dword ptr [edx + 0x3c]
+004034C2 fstp qword ptr [eax + 0x78]
+004034C5 wait 
+004034C6 ret 
+004034C7 nop 
+
+TransformPoint
+00403514 fld dword ptr [edx]
+00403516 fmul dword ptr [ecx]
+00403518 fld dword ptr [edx + 4]
+0040351B fmul dword ptr [ecx + 0x10]
+0040351E faddp st(1)
+00403520 fld dword ptr [edx + 8]
+00403523 fmul dword ptr [ecx + 0x20]
+00403526 faddp st(1)
+00403528 fadd dword ptr [ecx + 0x30]
+0040352B fstp dword ptr [eax]
+0040352D wait 
+0040352E fld dword ptr [edx]
+00403530 fmul dword ptr [ecx + 4]
+00403533 fld dword ptr [edx + 4]
+00403536 fmul dword ptr [ecx + 0x14]
+00403539 faddp st(1)
+0040353B fld dword ptr [edx + 8]
+0040353E fmul dword ptr [ecx + 0x24]
+00403541 faddp st(1)
+00403543 fadd dword ptr [ecx + 0x34]
+00403546 fstp dword ptr [eax + 4]
+00403549 wait 
+0040354A fld dword ptr [edx]
+0040354C fmul dword ptr [ecx + 8]
+0040354F fld dword ptr [edx + 4]
+00403552 fmul dword ptr [ecx + 0x18]
+00403555 faddp st(1)
+00403557 fld dword ptr [edx + 8]
+0040355A fmul dword ptr [ecx + 0x28]
+0040355D faddp st(1)
+0040355F fadd dword ptr [ecx + 0x38]
+00403562 fstp dword ptr [eax + 8]
+00403565 wait 
+00403566 ret 
+00403567 nop 
+
+TransformDirection
+004034C8 fld dword ptr [edx]
+004034CA fmul dword ptr [ecx]
+004034CC fld dword ptr [edx + 4]
+004034CF fmul dword ptr [ecx + 0x10]
+004034D2 faddp st(1)
+004034D4 fld dword ptr [edx + 8]
+004034D7 fmul dword ptr [ecx + 0x20]
+004034DA faddp st(1)
+004034DC fstp dword ptr [eax]
+004034DE wait 
+004034DF fld dword ptr [edx]
+004034E1 fmul dword ptr [ecx + 4]
+004034E4 fld dword ptr [edx + 4]
+004034E7 fmul dword ptr [ecx + 0x14]
+004034EA faddp st(1)
+004034EC fld dword ptr [edx + 8]
+004034EF fmul dword ptr [ecx + 0x24]
+004034F2 faddp st(1)
+004034F4 fstp dword ptr [eax + 4]
+004034F7 wait 
+004034F8 fld dword ptr [edx]
+004034FA fmul dword ptr [ecx + 8]
+004034FD fld dword ptr [edx + 4]
+00403500 fmul dword ptr [ecx + 0x18]
+00403503 faddp st(1)
+00403505 fld dword ptr [edx + 8]
+00403508 fmul dword ptr [ecx + 0x28]
+0040350B faddp st(1)
+0040350D fstp dword ptr [eax + 8]
+00403510 wait 
+00403511 ret 
+00403512 mov eax, eax
+
+MaxVector4
+00403568 mov ecx, eax
+0040356A fld dword ptr [edx]
+0040356C fcomp dword ptr [ecx]
+0040356E fnstsw ax
+00403570 sahf 
+00403571 jbe 0x403577
+00403573 mov eax, dword ptr [edx]
+00403575 mov dword ptr [ecx], eax
+00403577 fld dword ptr [edx + 4]
+0040357A fcomp dword ptr [ecx + 4]
+0040357D fnstsw ax
+0040357F sahf 
+00403580 jbe 0x403588
+00403582 mov eax, dword ptr [edx + 4]
+00403585 mov dword ptr [ecx + 4], eax
+00403588 fld dword ptr [edx + 8]
+0040358B fcomp dword ptr [ecx + 8]
+0040358E fnstsw ax
+00403590 sahf 
+00403591 jbe 0x403599
+00403593 mov eax, dword ptr [edx + 8]
+00403596 mov dword ptr [ecx + 8], eax
+00403599 fld dword ptr [edx + 0xc]
+0040359C fcomp dword ptr [ecx + 0xc]
+0040359F fnstsw ax
+004035A1 sahf 
+004035A2 jbe 0x4035aa
+004035A4 mov eax, dword ptr [edx + 0xc]
+004035A7 mov dword ptr [ecx + 0xc], eax
+004035AA ret 
+004035AB nop 
+
+Between
+004035AC push ebp
+004035AD mov ebp, esp
+004035AF fld dword ptr [ebp + 0xc]
+004035B2 fcomp dword ptr [ebp + 8]
+004035B5 fnstsw ax
+004035B7 sahf 
+004035B8 jae 0x4035d8
+004035BA fld dword ptr [ebp + 0xc]
+004035BD fcomp dword ptr [ebp + 0x10]
+004035C0 fnstsw ax
+004035C2 sahf 
+004035C3 ja 0x4035d0
+004035C5 fld dword ptr [ebp + 0x10]
+004035C8 fcomp dword ptr [ebp + 8]
+004035CB fnstsw ax
+004035CD sahf 
+004035CE jbe 0x4035d4
+004035D0 xor eax, eax
+004035D2 jmp 0x4035f4
+004035D4 mov al, 1
+004035D6 jmp 0x4035f4
+004035D8 fld dword ptr [ebp + 8]
+004035DB fcomp dword ptr [ebp + 0x10]
+004035DE fnstsw ax
+004035E0 sahf 
+004035E1 ja 0x4035ee
+004035E3 fld dword ptr [ebp + 0x10]
+004035E6 fcomp dword ptr [ebp + 0xc]
+004035E9 fnstsw ax
+004035EB sahf 
+004035EC jbe 0x4035f2
+004035EE xor eax, eax
+004035F0 jmp 0x4035f4
+004035F2 mov al, 1
+004035F4 pop ebp
+004035F5 ret 0xc
+
+PointInPolygon
+004035F8 push ebp
+004035F9 mov ebp, esp
+004035FB add esp, -0x10
+004035FE push ebx
+004035FF push esi
+00403600 mov dword ptr [ebp - 4], eax
+00403603 mov byte ptr [ebp - 5], 0
+00403607 cmp edx, dword ptr [ebp + 0x10]
+0040360A jne 0x403685
+0040360C mov esi, edx
+0040360E test edx, edx
+00403610 jl 0x403685
+00403612 inc edx
+00403613 mov dword ptr [ebp - 0x10], edx
+00403616 mov dword ptr [ebp - 0xc], 0
+0040361D mov edx, ecx
+0040361F mov ebx, dword ptr [ebp - 4]
+00403622 fld dword ptr [edx]
+00403624 fcomp dword ptr [ebp + 8]
+00403627 fnstsw ax
+00403629 sahf 
+0040362A ja 0x403637
+0040362C fld dword ptr [ebp + 8]
+0040362F fcomp dword ptr [ecx + esi*4]
+00403632 fnstsw ax
+00403634 sahf 
+00403635 jb 0x40364c
+00403637 fld dword ptr [ecx + esi*4]
+0040363A fcomp dword ptr [ebp + 8]
+0040363D fnstsw ax
+0040363F sahf 
+00403640 ja 0x403674
+00403642 fld dword ptr [ebp + 8]
+00403645 fcomp dword ptr [edx]
+00403647 fnstsw ax
+00403649 sahf 
+0040364A jae 0x403674
+0040364C mov eax, dword ptr [ebp - 4]
+0040364F fld dword ptr [eax + esi*4]
+00403652 fsub dword ptr [ebx]
+00403654 fld dword ptr [ebp + 8]
+00403657 fsub dword ptr [edx]
+00403659 fmulp st(1)
+0040365B fld dword ptr [ecx + esi*4]
+0040365E fsub dword ptr [edx]
+00403660 fdivp st(1)
+00403662 fadd dword ptr [ebx]
+00403664 fcomp dword ptr [ebp + 0xc]
+00403667 fnstsw ax
+00403669 sahf 
+0040366A jbe 0x403674
+0040366C mov al, byte ptr [ebp - 5]
+0040366F xor al, 1
+00403671 mov byte ptr [ebp - 5], al
+00403674 mov esi, dword ptr [ebp - 0xc]
+00403677 inc dword ptr [ebp - 0xc]
+0040367A add ebx, 4
+0040367D add edx, 4
+00403680 dec dword ptr [ebp - 0x10]
+00403683 jne 0x403622
+00403685 mov al, byte ptr [ebp - 5]
+00403688 pop esi
+00403689 pop ebx
+0040368A mov esp, ebp
+0040368C pop ebp
+0040368D ret 0xc
