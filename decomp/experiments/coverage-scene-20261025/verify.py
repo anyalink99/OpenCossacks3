@@ -24,7 +24,8 @@ def main():
  frozen=p.read(OUT/'pass05/report.json');native,_,_,pins=p.inputs()
  assert frozen['pins']['binary_sha256']==pins['binary_sha256'] and frozen['pins']['index_sha256']==pins['index_sha256']
  assert p.sha((OUT/'ScenePrimitives.pas').read_bytes())==frozen['source_sha256']
- replay=prove(OUT/'pass05',write=False);assert replay['functions']==frozen['functions'] and replay['bindings']==frozen['bindings']
+ replay=json.loads(json.dumps(prove(OUT/'pass05',write=False)))
+ assert replay['functions']==frozen['functions'] and replay['bindings']==frozen['bindings']
  scratch=ROOT/'.local'/('scene-proof-'+str(time.time_ns()));scratch.mkdir(parents=True)
  subprocess.run([sys.executable,str(OUT/'build.py'),'--round','fresh','--workspace',str(scratch)],check=True)
  fresh=p.read(scratch/'fresh/report.json')
