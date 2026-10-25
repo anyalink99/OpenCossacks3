@@ -1,0 +1,164 @@
+{
+  "va": 5021168,
+  "name": "SetStateFlag4",
+  "chunks": [
+    {
+      "start": 5021168,
+      "end": 5021231
+    }
+  ],
+  "preflight": {
+    "va": 5021168,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "79f4b7e683b7dafbe0855ddcfa6468344520bf6b7a0c250cfac6d856213099db",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 5021168,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "va": 5021169,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "va": 5021171,
+      "bytes": "84d2",
+      "text": "test dl, dl"
+    },
+    {
+      "va": 5021173,
+      "bytes": "741a",
+      "text": "je 0x4c9e11"
+    },
+    {
+      "va": 5021175,
+      "bytes": "f6433c10",
+      "text": "test byte ptr [ebx + 0x3c], 0x10"
+    },
+    {
+      "va": 5021179,
+      "bytes": "7514",
+      "text": "jne 0x4c9e11"
+    },
+    {
+      "va": 5021181,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 5021183,
+      "bytes": "e89cffffff",
+      "text": "call 0x4c9da0"
+    },
+    {
+      "va": 5021188,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 5021190,
+      "bytes": "e8c9f8ffff",
+      "text": "call 0x4c96d4"
+    },
+    {
+      "va": 5021195,
+      "bytes": "804b3c10",
+      "text": "or byte ptr [ebx + 0x3c], 0x10"
+    },
+    {
+      "va": 5021199,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 5021200,
+      "bytes": "c3",
+      "text": "ret "
+    },
+    {
+      "va": 5021201,
+      "bytes": "84d2",
+      "text": "test dl, dl"
+    },
+    {
+      "va": 5021203,
+      "bytes": "7518",
+      "text": "jne 0x4c9e2d"
+    },
+    {
+      "va": 5021205,
+      "bytes": "f6433c10",
+      "text": "test byte ptr [ebx + 0x3c], 0x10"
+    },
+    {
+      "va": 5021209,
+      "bytes": "7412",
+      "text": "je 0x4c9e2d"
+    },
+    {
+      "va": 5021211,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 5021213,
+      "bytes": "e87effffff",
+      "text": "call 0x4c9da0"
+    },
+    {
+      "va": 5021218,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 5021220,
+      "bytes": "e8abf8ffff",
+      "text": "call 0x4c96d4"
+    },
+    {
+      "va": 5021225,
+      "bytes": "80633cef",
+      "text": "and byte ptr [ebx + 0x3c], 0xef"
+    },
+    {
+      "va": 5021229,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 5021230,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.1959698999999091,
+    "returncode": 0,
+    "response": {
+      "id": "b5dea101-7f66-43e0-857b-fc3948d67361",
+      "ok": true,
+      "result": {
+        "name": "FUN_004c9df0",
+        "address": "004c9df0",
+        "signature": "void FUN_004c9df0(int param_1,char param_2);",
+        "c_code": "\r\nvoid FUN_004c9df0(int param_1,char param_2)\r\n\r\n{\r\n  if ((param_2 != '\\0') && ((*(byte *)(param_1 + 0x3c) & 0x10) == 0)) {\r\n    FUN_004c9da0(param_1);\r\n    FUN_004c96d4(param_1);\r\n    *(byte *)(param_1 + 0x3c) = *(byte *)(param_1 + 0x3c) | 0x10;\r\n    return;\r\n  }\r\n  if ((param_2 == '\\0') && ((*(byte *)(param_1 + 0x3c) & 0x10) != 0)) {\r\n    FUN_004c9da0(param_1);\r\n    FUN_004c96d4(param_1);\r\n    *(byte *)(param_1 + 0x3c) = *(byte *)(param_1 + 0x3c) & 0xef;\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

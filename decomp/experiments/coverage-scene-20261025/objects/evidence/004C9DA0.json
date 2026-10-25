@@ -1,0 +1,205 @@
+{
+  "va": 5021088,
+  "name": "MarkTransformDirty",
+  "chunks": [
+    {
+      "start": 5021088,
+      "end": 5021153
+    }
+  ],
+  "preflight": {
+    "va": 5021088,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "6991c39d6d5d1b906270a490d83fc263a05a83c5bc8d5da69bcfe33ad37a599e",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": [
+      {
+        "offset": 7,
+        "target": 5021156,
+        "kind": "image_memory"
+      }
+    ]
+  },
+  "asm": [
+    {
+      "va": 5021088,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "va": 5021089,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "va": 5021090,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "va": 5021091,
+      "bytes": "8bf0",
+      "text": "mov esi, eax"
+    },
+    {
+      "va": 5021093,
+      "bytes": "8a1de49d4c00",
+      "text": "mov bl, byte ptr [0x4c9de4]"
+    },
+    {
+      "va": 5021099,
+      "bytes": "8a4654",
+      "text": "mov al, byte ptr [esi + 0x54]"
+    },
+    {
+      "va": 5021102,
+      "bytes": "22c3",
+      "text": "and al, bl"
+    },
+    {
+      "va": 5021104,
+      "bytes": "8bd3",
+      "text": "mov edx, ebx"
+    },
+    {
+      "va": 5021106,
+      "bytes": "3ad0",
+      "text": "cmp dl, al"
+    },
+    {
+      "va": 5021108,
+      "bytes": "7406",
+      "text": "je 0x4c9dbc"
+    },
+    {
+      "va": 5021110,
+      "bytes": "0a5e54",
+      "text": "or bl, byte ptr [esi + 0x54]"
+    },
+    {
+      "va": 5021113,
+      "bytes": "885e54",
+      "text": "mov byte ptr [esi + 0x54], bl"
+    },
+    {
+      "va": 5021116,
+      "bytes": "8b4660",
+      "text": "mov eax, dword ptr [esi + 0x60]"
+    },
+    {
+      "va": 5021119,
+      "bytes": "85c0",
+      "text": "test eax, eax"
+    },
+    {
+      "va": 5021121,
+      "bytes": "741a",
+      "text": "je 0x4c9ddd"
+    },
+    {
+      "va": 5021123,
+      "bytes": "8b7808",
+      "text": "mov edi, dword ptr [eax + 8]"
+    },
+    {
+      "va": 5021126,
+      "bytes": "8b580c",
+      "text": "mov ebx, dword ptr [eax + 0xc]"
+    },
+    {
+      "va": 5021129,
+      "bytes": "4b",
+      "text": "dec ebx"
+    },
+    {
+      "va": 5021130,
+      "bytes": "85db",
+      "text": "test ebx, ebx"
+    },
+    {
+      "va": 5021132,
+      "bytes": "7c0f",
+      "text": "jl 0x4c9ddd"
+    },
+    {
+      "va": 5021134,
+      "bytes": "43",
+      "text": "inc ebx"
+    },
+    {
+      "va": 5021135,
+      "bytes": "33f6",
+      "text": "xor esi, esi"
+    },
+    {
+      "va": 5021137,
+      "bytes": "8b04b7",
+      "text": "mov eax, dword ptr [edi + esi*4]"
+    },
+    {
+      "va": 5021140,
+      "bytes": "e8c7ffffff",
+      "text": "call 0x4c9da0"
+    },
+    {
+      "va": 5021145,
+      "bytes": "46",
+      "text": "inc esi"
+    },
+    {
+      "va": 5021146,
+      "bytes": "4b",
+      "text": "dec ebx"
+    },
+    {
+      "va": 5021147,
+      "bytes": "75f4",
+      "text": "jne 0x4c9dd1"
+    },
+    {
+      "va": 5021149,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "va": 5021150,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "va": 5021151,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 5021152,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.20410700000047655,
+    "returncode": 0,
+    "response": {
+      "id": "f985294e-e880-42ce-89f0-10f879b82135",
+      "ok": true,
+      "result": {
+        "name": "FUN_004c9da0",
+        "address": "004c9da0",
+        "signature": "void FUN_004c9da0(int param_1);",
+        "c_code": "\r\nvoid FUN_004c9da0(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  \r\n  if ((*(byte *)(param_1 + 0x54) & 6) != 6) {\r\n    *(byte *)(param_1 + 0x54) = *(byte *)(param_1 + 0x54) | 6;\r\n  }\r\n  iVar2 = *(int *)(param_1 + 0x60);\r\n  if (iVar2 != 0) {\r\n    iVar1 = *(int *)(iVar2 + 8);\r\n    iVar2 = *(int *)(iVar2 + 0xc);\r\n    if (-1 < iVar2 + -1) {\r\n      iVar3 = 0;\r\n      do {\r\n        FUN_004c9da0(*(undefined4 *)(iVar1 + iVar3 * 4));\r\n        iVar3 = iVar3 + 1;\r\n        iVar2 = iVar2 + -1;\r\n      } while (iVar2 != 0);\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

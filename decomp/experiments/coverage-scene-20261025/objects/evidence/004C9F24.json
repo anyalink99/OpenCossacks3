@@ -1,0 +1,234 @@
+{
+  "va": 5021476,
+  "name": "RebuildLocalMatrix",
+  "chunks": [
+    {
+      "start": 5021476,
+      "end": 5021597
+    }
+  ],
+  "preflight": {
+    "va": 5021476,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "448f1a38c8483446c06d78f84e9848bdb1cf987ec1054861711b8a48cc6a3418",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 5021476,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "va": 5021477,
+      "bytes": "83c4f0",
+      "text": "add esp, -0x10"
+    },
+    {
+      "va": 5021480,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "va": 5021482,
+      "bytes": "f6435401",
+      "text": "test byte ptr [ebx + 0x54], 1"
+    },
+    {
+      "va": 5021486,
+      "bytes": "7468",
+      "text": "je 0x4c9f98"
+    },
+    {
+      "va": 5021488,
+      "bytes": "8b4350",
+      "text": "mov eax, dword ptr [ebx + 0x50]"
+    },
+    {
+      "va": 5021491,
+      "bytes": "ff701c",
+      "text": "push dword ptr [eax + 0x1c]"
+    },
+    {
+      "va": 5021494,
+      "bytes": "8d542404",
+      "text": "lea edx, [esp + 4]"
+    },
+    {
+      "va": 5021498,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 5021500,
+      "bytes": "e833060000",
+      "text": "call 0x4ca574"
+    },
+    {
+      "va": 5021505,
+      "bytes": "8d442404",
+      "text": "lea eax, [esp + 4]"
+    },
+    {
+      "va": 5021509,
+      "bytes": "8b5338",
+      "text": "mov edx, dword ptr [ebx + 0x38]"
+    },
+    {
+      "va": 5021512,
+      "bytes": "e8ab97fdff",
+      "text": "call 0x4a36f8"
+    },
+    {
+      "va": 5021517,
+      "bytes": "8b4350",
+      "text": "mov eax, dword ptr [ebx + 0x50]"
+    },
+    {
+      "va": 5021520,
+      "bytes": "ff7020",
+      "text": "push dword ptr [eax + 0x20]"
+    },
+    {
+      "va": 5021523,
+      "bytes": "8b4338",
+      "text": "mov eax, dword ptr [ebx + 0x38]"
+    },
+    {
+      "va": 5021526,
+      "bytes": "8d5010",
+      "text": "lea edx, [eax + 0x10]"
+    },
+    {
+      "va": 5021529,
+      "bytes": "8b434c",
+      "text": "mov eax, dword ptr [ebx + 0x4c]"
+    },
+    {
+      "va": 5021532,
+      "bytes": "83c01c",
+      "text": "add eax, 0x1c"
+    },
+    {
+      "va": 5021535,
+      "bytes": "e89497fdff",
+      "text": "call 0x4a36f8"
+    },
+    {
+      "va": 5021540,
+      "bytes": "8b4350",
+      "text": "mov eax, dword ptr [ebx + 0x50]"
+    },
+    {
+      "va": 5021543,
+      "bytes": "ff7024",
+      "text": "push dword ptr [eax + 0x24]"
+    },
+    {
+      "va": 5021546,
+      "bytes": "8b4338",
+      "text": "mov eax, dword ptr [ebx + 0x38]"
+    },
+    {
+      "va": 5021549,
+      "bytes": "8d5020",
+      "text": "lea edx, [eax + 0x20]"
+    },
+    {
+      "va": 5021552,
+      "bytes": "8b4348",
+      "text": "mov eax, dword ptr [ebx + 0x48]"
+    },
+    {
+      "va": 5021555,
+      "bytes": "83c01c",
+      "text": "add eax, 0x1c"
+    },
+    {
+      "va": 5021558,
+      "bytes": "e87d97fdff",
+      "text": "call 0x4a36f8"
+    },
+    {
+      "va": 5021563,
+      "bytes": "8b4344",
+      "text": "mov eax, dword ptr [ebx + 0x44]"
+    },
+    {
+      "va": 5021566,
+      "bytes": "8d501c",
+      "text": "lea edx, [eax + 0x1c]"
+    },
+    {
+      "va": 5021569,
+      "bytes": "8b4338",
+      "text": "mov eax, dword ptr [ebx + 0x38]"
+    },
+    {
+      "va": 5021572,
+      "bytes": "83c030",
+      "text": "add eax, 0x30"
+    },
+    {
+      "va": 5021575,
+      "bytes": "e81083fdff",
+      "text": "call 0x4a229c"
+    },
+    {
+      "va": 5021580,
+      "bytes": "806354fe",
+      "text": "and byte ptr [ebx + 0x54], 0xfe"
+    },
+    {
+      "va": 5021584,
+      "bytes": "804b5402",
+      "text": "or byte ptr [ebx + 0x54], 2"
+    },
+    {
+      "va": 5021588,
+      "bytes": "804b5404",
+      "text": "or byte ptr [ebx + 0x54], 4"
+    },
+    {
+      "va": 5021592,
+      "bytes": "83c410",
+      "text": "add esp, 0x10"
+    },
+    {
+      "va": 5021595,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 5021596,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.2060537999996086,
+    "returncode": 0,
+    "response": {
+      "id": "3e063ff0-1638-4e9f-919f-42f6c046033f",
+      "ok": true,
+      "result": {
+        "name": "FUN_004c9f24",
+        "address": "004c9f24",
+        "signature": "void FUN_004c9f24(int param_1,undefined4 param_2,undefined4 param_3);",
+        "c_code": "\r\nvoid FUN_004c9f24(int param_1,undefined4 param_2,undefined4 param_3)\r\n\r\n{\r\n  undefined4 extraout_ECX;\r\n  undefined4 extraout_ECX_00;\r\n  undefined4 extraout_ECX_01;\r\n  undefined4 uVar1;\r\n  undefined1 local_14 [16];\r\n  \r\n  if ((*(byte *)(param_1 + 0x54) & 1) != 0) {\r\n    uVar1 = *(undefined4 *)(*(int *)(param_1 + 0x50) + 0x1c);\r\n    FUN_004ca574(param_1,local_14,param_3,uVar1);\r\n    FUN_004a36f8(local_14,*(undefined4 *)(param_1 + 0x38),extraout_ECX,uVar1);\r\n    FUN_004a36f8(*(int *)(param_1 + 0x4c) + 0x1c,*(int *)(param_1 + 0x38) + 0x10,extraout_ECX_00,\r\n                 *(undefined4 *)(*(int *)(param_1 + 0x50) + 0x20));\r\n    FUN_004a36f8(*(int *)(param_1 + 0x48) + 0x1c,*(int *)(param_1 + 0x38) + 0x20,extraout_ECX_01,\r\n                 *(undefined4 *)(*(int *)(param_1 + 0x50) + 0x24));\r\n    FUN_004a229c(*(int *)(param_1 + 0x38) + 0x30,*(int *)(param_1 + 0x44) + 0x1c);\r\n    *(byte *)(param_1 + 0x54) = *(byte *)(param_1 + 0x54) & 0xfe;\r\n    *(byte *)(param_1 + 0x54) = *(byte *)(param_1 + 0x54) | 2;\r\n    *(byte *)(param_1 + 0x54) = *(byte *)(param_1 + 0x54) | 4;\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

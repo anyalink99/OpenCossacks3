@@ -1,0 +1,129 @@
+{
+  "va": 5021040,
+  "name": "ChildByIndex",
+  "chunks": [
+    {
+      "start": 5021040,
+      "end": 5021071
+    }
+  ],
+  "preflight": {
+    "va": 5021040,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "460a2682e67fc4b3d4a85a5d9b1ceb2da1a1b3478a7152915aeb493050c64bad",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 5021040,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "va": 5021041,
+      "bytes": "56",
+      "text": "push esi"
+    },
+    {
+      "va": 5021042,
+      "bytes": "57",
+      "text": "push edi"
+    },
+    {
+      "va": 5021043,
+      "bytes": "8bfa",
+      "text": "mov edi, edx"
+    },
+    {
+      "va": 5021045,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "va": 5021047,
+      "bytes": "8b7360",
+      "text": "mov esi, dword ptr [ebx + 0x60]"
+    },
+    {
+      "va": 5021050,
+      "bytes": "85f6",
+      "text": "test esi, esi"
+    },
+    {
+      "va": 5021052,
+      "bytes": "740b",
+      "text": "je 0x4c9d89"
+    },
+    {
+      "va": 5021054,
+      "bytes": "8bd7",
+      "text": "mov edx, edi"
+    },
+    {
+      "va": 5021056,
+      "bytes": "8bc6",
+      "text": "mov eax, esi"
+    },
+    {
+      "va": 5021058,
+      "bytes": "e8a9413d00",
+      "text": "call 0x89df30"
+    },
+    {
+      "va": 5021063,
+      "bytes": "eb02",
+      "text": "jmp 0x4c9d8b"
+    },
+    {
+      "va": 5021065,
+      "bytes": "33c0",
+      "text": "xor eax, eax"
+    },
+    {
+      "va": 5021067,
+      "bytes": "5f",
+      "text": "pop edi"
+    },
+    {
+      "va": 5021068,
+      "bytes": "5e",
+      "text": "pop esi"
+    },
+    {
+      "va": 5021069,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 5021070,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.21881590000066353,
+    "returncode": 0,
+    "response": {
+      "id": "2176dbbf-2b82-4189-a06b-3f4a263bf6b6",
+      "ok": true,
+      "result": {
+        "name": "_TGameObject_GetChildByIndex",
+        "address": "004c9d70",
+        "signature": "undefined * _TGameObject_GetChildByIndex(int param_1,int param_2);",
+        "c_code": "\r\n/* anonymous-named: Returns child GameObject at index i: if go.+0x60 (children-list) is non-null,\r\n   delegates to _Collection_GetItem. 114+ callers \u00e2\u0080\u0094 TGameObject hierarchy traversal. */\r\n\r\nundefined * _TGameObject_GetChildByIndex(int param_1,int param_2)\r\n\r\n{\r\n  undefined *puVar1;\r\n  \r\n  if (*(TCollection_Internal **)(param_1 + 0x60) == (TCollection_Internal *)0x0) {\r\n    puVar1 = (undefined *)0x0;\r\n  }\r\n  else {\r\n    puVar1 = _Collection_GetItem(*(TCollection_Internal **)(param_1 + 0x60),param_2);\r\n  }\r\n  return puVar1;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}

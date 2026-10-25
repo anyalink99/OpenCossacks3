@@ -1,0 +1,144 @@
+{
+  "va": 5021240,
+  "name": "SetStateFlag5",
+  "chunks": [
+    {
+      "start": 5021240,
+      "end": 5021289
+    }
+  ],
+  "preflight": {
+    "va": 5021240,
+    "stage": "native_preflight",
+    "claim": "Capability gate only; not a body or ABI proof",
+    "status": "supported",
+    "native_sha256": "96be6971eb0424d17eb8b8a1b4ed05602597b0b15c1192ae405a98b8cbba38a0",
+    "abi": {
+      "ret_stack_bytes": [
+        0
+      ],
+      "frame_stack_offsets": [],
+      "signed_division": false,
+      "x87_instructions": [],
+      "indirect_calls": [],
+      "claim": "Observed instructions only; original prototype and parent-frame identity unproved"
+    },
+    "address_fields_requiring_proof": []
+  },
+  "asm": [
+    {
+      "va": 5021240,
+      "bytes": "53",
+      "text": "push ebx"
+    },
+    {
+      "va": 5021241,
+      "bytes": "8bd8",
+      "text": "mov ebx, eax"
+    },
+    {
+      "va": 5021243,
+      "bytes": "84d2",
+      "text": "test dl, dl"
+    },
+    {
+      "va": 5021245,
+      "bytes": "7413",
+      "text": "je 0x4c9e52"
+    },
+    {
+      "va": 5021247,
+      "bytes": "f6433c20",
+      "text": "test byte ptr [ebx + 0x3c], 0x20"
+    },
+    {
+      "va": 5021251,
+      "bytes": "750d",
+      "text": "jne 0x4c9e52"
+    },
+    {
+      "va": 5021253,
+      "bytes": "804b3c20",
+      "text": "or byte ptr [ebx + 0x3c], 0x20"
+    },
+    {
+      "va": 5021257,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 5021259,
+      "bytes": "e850ffffff",
+      "text": "call 0x4c9da0"
+    },
+    {
+      "va": 5021264,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 5021265,
+      "bytes": "c3",
+      "text": "ret "
+    },
+    {
+      "va": 5021266,
+      "bytes": "84d2",
+      "text": "test dl, dl"
+    },
+    {
+      "va": 5021268,
+      "bytes": "7511",
+      "text": "jne 0x4c9e67"
+    },
+    {
+      "va": 5021270,
+      "bytes": "f6433c20",
+      "text": "test byte ptr [ebx + 0x3c], 0x20"
+    },
+    {
+      "va": 5021274,
+      "bytes": "740b",
+      "text": "je 0x4c9e67"
+    },
+    {
+      "va": 5021276,
+      "bytes": "80633cdf",
+      "text": "and byte ptr [ebx + 0x3c], 0xdf"
+    },
+    {
+      "va": 5021280,
+      "bytes": "8bc3",
+      "text": "mov eax, ebx"
+    },
+    {
+      "va": 5021282,
+      "bytes": "e839ffffff",
+      "text": "call 0x4c9da0"
+    },
+    {
+      "va": 5021287,
+      "bytes": "5b",
+      "text": "pop ebx"
+    },
+    {
+      "va": 5021288,
+      "bytes": "c3",
+      "text": "ret "
+    }
+  ],
+  "ghidra": {
+    "seconds": 0.1996263999999428,
+    "returncode": 0,
+    "response": {
+      "id": "27fae9d5-728a-4382-9b3c-b41a00f8e587",
+      "ok": true,
+      "result": {
+        "name": "FUN_004c9e38",
+        "address": "004c9e38",
+        "signature": "void FUN_004c9e38(int param_1,char param_2);",
+        "c_code": "\r\nvoid FUN_004c9e38(int param_1,char param_2)\r\n\r\n{\r\n  if ((param_2 != '\\0') && ((*(byte *)(param_1 + 0x3c) & 0x20) == 0)) {\r\n    *(byte *)(param_1 + 0x3c) = *(byte *)(param_1 + 0x3c) | 0x20;\r\n    FUN_004c9da0(param_1);\r\n    return;\r\n  }\r\n  if ((param_2 == '\\0') && ((*(byte *)(param_1 + 0x3c) & 0x20) != 0)) {\r\n    *(byte *)(param_1 + 0x3c) = *(byte *)(param_1 + 0x3c) & 0xdf;\r\n    FUN_004c9da0(param_1);\r\n  }\r\n  return;\r\n}\r\n\r\n"
+      }
+    }
+  }
+}
