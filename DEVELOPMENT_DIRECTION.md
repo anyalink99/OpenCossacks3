@@ -68,6 +68,11 @@ CPU-фикстуры и явные native-границы описаны в
 Объём интегрирован с явными API/borrowed/native-границами; CPU fixtures дают
 44 820 checks. 34 кандидата не засчитаны, рендер/engine lifetime не проверялись.
 [Доказательства и аудит](decomp/experiments/glscene-scene-batch-20261025/README.md).
+Lifecycle-продолжение приняло все 22 следующих метода: 2 083 indexed bytes и
+43 independently owned finally-tail bytes. Итог 59 768 / 2 997 258 = 1,994089264%.
+Общие checkers и знаменатель сохранены; 6 728 CPU checks и 64 constructor
+unwinds отделены от engine/rendering.
+[Доказательства lifecycle](decomp/experiments/glscene-lifecycle-20261025/README.md).
 Исторические этапы камеры ниже сохраняют свои исходные числители и пороги.
 
 На начало этапа 16 октября 2026: пресеты и движение имеют 39 доказанных тел

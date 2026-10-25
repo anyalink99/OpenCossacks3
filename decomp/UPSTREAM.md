@@ -75,3 +75,12 @@ download/hash manifests. Flat includes and uninstalled C- assertion metadata are
 documented adaptations. GetMappingTCoordinates uses YHmgVector rather than the
 historical XHmgVector; the complete native vector and caller bytes prove it.
 The native fork is named OSW in RTTI; no exact upstream revision is asserted.
+
+The subsequent lifecycle stage preserves four separate source-pinned historical
+carriers under recovered/pascal-glscene-lifecycle with their original notices.
+All 22 new full Pascal methods are whitelisted; separate native ABI callback
+views, RTL/writer identities and retained OpenGL loader code earn no source credit
+and are never installed. The inherited C-/include and T-coordinate adaptations
+remain recorded. One unexecuted export retains ReadExtensions solely for its
+named loader/import proof. NativeCallbacks.pas is a new borrowed ABI view of the
+modified OSW callback layout/dispatch, not a whole native owning class definition.

@@ -1,0 +1,1142 @@
+{
+  "functions": [
+    {
+      "name": "Create_004C5CB4",
+      "symbol": "GLSilhouette.TBaseConnectivity.Create",
+      "va": 5004468,
+      "size": 35,
+      "source_definition": {
+        "line_start": 315,
+        "line_end": 320,
+        "prototype": "constructor TBaseConnectivity.Create(PrecomputeFaceNormal: boolean);"
+      },
+      "map_key": [
+        1,
+        "GLSilhouette.TBaseConnectivity.Create",
+        0
+      ],
+      "compiled_va": 4580516,
+      "baseline_sha256": "01f8a5233bf82b8be04f52e1c58434810f091eb44991196463676f750ff41cd6",
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4580516,
+          "end": 4580551,
+          "classcreate": 4207768,
+          "afterconstruction": 4207856,
+          "fs_unlink": 4580540,
+          "allocation_guard": 4580516,
+          "saved_flag": "84d2",
+          "prologue": ""
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 5004468,
+          "end": 5004503,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 5004492,
+          "allocation_guard": 5004468,
+          "saved_flag": "84d2",
+          "prologue": ""
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207768,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207856,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 35,
+      "indexed_bytes": 35,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "e30339f730fb6f3a3f27329600e8df41e3bf7dded5fc9131cf2bc61ebee4017a",
+      "instruction_sizes": [
+        2,
+        2,
+        3,
+        5,
+        3,
+        2,
+        2,
+        5,
+        7,
+        3,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 3,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4580528,
+          "native_target": 5004480,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 8,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207768,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2cecf3ff",
+          "dependency": null
+        },
+        {
+          "offset": 18,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4580550,
+          "native_target": 5004502,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207856,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "78ecf3ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207768,
+          "native_va": 4212972,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207856,
+          "native_va": 4213060,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 11
+    },
+    {
+      "name": "Create_004C5CE8",
+      "symbol": "GLSilhouette.TConnectivity.Create",
+      "va": 5004520,
+      "size": 163,
+      "source_definition": {
+        "line_start": 341,
+        "line_end": 358,
+        "prototype": "constructor TConnectivity.Create(PrecomputeFaceNormal : boolean);"
+      },
+      "map_key": [
+        1,
+        "GLSilhouette.TConnectivity.Create",
+        0
+      ],
+      "compiled_va": 4580568,
+      "baseline_sha256": "1ed1e3e0765ff8a908af5270e7582899a706d46b550e0f803651116a6d4fb560",
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4580568,
+          "end": 4580731,
+          "classcreate": 4207768,
+          "afterconstruction": 4207856,
+          "fs_unlink": 4580714,
+          "allocation_guard": 4580574,
+          "saved_flag": "807dff00",
+          "prologue": "558bec515356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 5004520,
+          "end": 5004683,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 5004666,
+          "allocation_guard": 5004526,
+          "saved_flag": "807dff00",
+          "prologue": "558bec515356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207768,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207856,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 163,
+      "indexed_bytes": 163,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "54652a8cd2aef30fb85f24f492b658213eec8a3913b349c6a43d4c89e3fccb87",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        5,
+        5,
+        3,
+        2,
+        5,
+        5,
+        3,
+        2,
+        5,
+        5,
+        3,
+        2,
+        5,
+        5,
+        3,
+        2,
+        5,
+        5,
+        3,
+        3,
+        2,
+        5,
+        5,
+        3,
+        2,
+        5,
+        5,
+        3,
+        2,
+        4,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 9,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4580586,
+          "native_target": 5004538,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 14,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207768,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f2ebf3ff",
+          "dependency": null
+        },
+        {
+          "offset": 28,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4351448,
+          "native_target": 4886260,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "f48e4a00",
+          "dependency": null
+        },
+        {
+          "offset": 33,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4354536,
+          "native_target": 4892676,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f74afeff",
+          "dependency": null
+        },
+        {
+          "offset": 43,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4351116,
+          "native_target": 4885852,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "5c8d4a00",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4354028,
+          "native_target": 4891876,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c847feff",
+          "dependency": null
+        },
+        {
+          "offset": 58,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4350580,
+          "native_target": 4884908,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "ac894a00",
+          "dependency": null
+        },
+        {
+          "offset": 63,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4352992,
+          "native_target": 4889476,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "593efeff",
+          "dependency": null
+        },
+        {
+          "offset": 73,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4351116,
+          "native_target": 4885852,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "5c8d4a00",
+          "dependency": null
+        },
+        {
+          "offset": 78,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4354028,
+          "native_target": 4891876,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "aa47feff",
+          "dependency": null
+        },
+        {
+          "offset": 88,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4351116,
+          "native_target": 4885852,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "5c8d4a00",
+          "dependency": null
+        },
+        {
+          "offset": 93,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4354028,
+          "native_target": 4891876,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "9b47feff",
+          "dependency": null
+        },
+        {
+          "offset": 106,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4351116,
+          "native_target": 4885852,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "5c8d4a00",
+          "dependency": null
+        },
+        {
+          "offset": 111,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4354028,
+          "native_target": 4891876,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8947feff",
+          "dependency": null
+        },
+        {
+          "offset": 121,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4350580,
+          "native_target": 4884908,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "ac894a00",
+          "dependency": null
+        },
+        {
+          "offset": 126,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4352992,
+          "native_target": 4889476,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1a3efeff",
+          "dependency": null
+        },
+        {
+          "offset": 140,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4580724,
+          "native_target": 5004676,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 142,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207856,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "caebf3ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207768,
+          "native_va": 4212972,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351448,
+          "native_cell": 4886260,
+          "compiled_class": {
+            "name": "TByteList",
+            "vmt": 4351524,
+            "instance_size": 40,
+            "header_sha256": "671bdb146554b8783b4e42dea19e0b0ff6f53abe37ff7d0b0fb4b190e7a7d6fe"
+          },
+          "native_class": {
+            "name": "TByteList",
+            "vmt": 4886336,
+            "instance_size": 40,
+            "header_sha256": "9a3f29684aaf89384ca08aea8357a23da9c41f72bf600a18e3d0bcf536323e5b"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TByteList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4354536,
+          "native_va": 4892676,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TIntegerList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4354028,
+          "native_va": 4891876,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4350580,
+          "native_cell": 4884908,
+          "compiled_class": {
+            "name": "TAffineVectorList",
+            "vmt": 4350656,
+            "instance_size": 40,
+            "header_sha256": "7bbd39f0f657d442972a6dcf2a97ac7f93a84fe9b60d2adc5b96484c1c31bf57"
+          },
+          "native_class": {
+            "name": "TAffineVectorList",
+            "vmt": 4884984,
+            "instance_size": 40,
+            "header_sha256": "b7c4e4af8cd4859625a3562ad113c396b5f6aff1d6f2c9d633c7d142afc129f3"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4350580,
+          "native_cell": 4884908,
+          "compiled_class": {
+            "name": "TAffineVectorList",
+            "vmt": 4350656,
+            "instance_size": 40,
+            "header_sha256": "7bbd39f0f657d442972a6dcf2a97ac7f93a84fe9b60d2adc5b96484c1c31bf57"
+          },
+          "native_class": {
+            "name": "TAffineVectorList",
+            "vmt": 4884984,
+            "instance_size": 40,
+            "header_sha256": "b7c4e4af8cd4859625a3562ad113c396b5f6aff1d6f2c9d633c7d142afc129f3"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TAffineVectorList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4352992,
+          "native_va": 4889476,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TIntegerList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4354028,
+          "native_va": 4891876,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TIntegerList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4354028,
+          "native_va": 4891876,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4351116,
+          "native_cell": 4885852,
+          "compiled_class": {
+            "name": "TIntegerList",
+            "vmt": 4351192,
+            "instance_size": 40,
+            "header_sha256": "5ee32606d4aa7f1875931435aa50b20a4cd1cdf5df21be139cf5b951de8cb7d0"
+          },
+          "native_class": {
+            "name": "TIntegerList",
+            "vmt": 4885928,
+            "instance_size": 40,
+            "header_sha256": "af58d2802e894c2f937bb6c7e500ded9237e8aeebbd44c1e607b76b3fe52e0cb"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TIntegerList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4354028,
+          "native_va": 4891876,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4350580,
+          "native_cell": 4884908,
+          "compiled_class": {
+            "name": "TAffineVectorList",
+            "vmt": 4350656,
+            "instance_size": 40,
+            "header_sha256": "7bbd39f0f657d442972a6dcf2a97ac7f93a84fe9b60d2adc5b96484c1c31bf57"
+          },
+          "native_class": {
+            "name": "TAffineVectorList",
+            "vmt": 4884984,
+            "instance_size": 40,
+            "header_sha256": "b7c4e4af8cd4859625a3562ad113c396b5f6aff1d6f2c9d633c7d142afc129f3"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4350580,
+          "native_cell": 4884908,
+          "compiled_class": {
+            "name": "TAffineVectorList",
+            "vmt": 4350656,
+            "instance_size": 40,
+            "header_sha256": "7bbd39f0f657d442972a6dcf2a97ac7f93a84fe9b60d2adc5b96484c1c31bf57"
+          },
+          "native_class": {
+            "name": "TAffineVectorList",
+            "vmt": 4884984,
+            "instance_size": 40,
+            "header_sha256": "b7c4e4af8cd4859625a3562ad113c396b5f6aff1d6f2c9d633c7d142afc129f3"
+          },
+          "native_unit": "OSWVectorLists",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TAffineVectorList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4352992,
+          "native_va": 4889476,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207856,
+          "native_va": 4213060,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 53
+    },
+    {
+      "name": "Create_004AA804",
+      "symbol": "VectorLists.TByteList.Create",
+      "va": 4892676,
+      "size": 67,
+      "source_definition": {
+        "line_start": 2390,
+        "line_end": 2399,
+        "prototype": "constructor TByteList.Create;"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TByteList.Create",
+        0
+      ],
+      "compiled_va": 4354536,
+      "baseline_sha256": "d6ca3e884ff0ddbc11f87f7bb101491ed574da3212b72d6e5c2097fc3fde93dd",
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4354536,
+          "end": 4354603,
+          "classcreate": 4207768,
+          "afterconstruction": 4207856,
+          "fs_unlink": 4354588,
+          "allocation_guard": 4354538,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4892676,
+          "end": 4892743,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 4892728,
+          "allocation_guard": 4892678,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207768,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207856,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 67,
+      "indexed_bytes": 67,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "bff0c8ab8a55dfb7189f7fb68424e0a148d618c6f227b576809357c53bf127d1",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        7,
+        2,
+        2,
+        5,
+        7,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 5,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4354550,
+          "native_target": 4892690,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207768,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "daa0f5ff",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4351852,
+          "native_target": 4887612,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "16ecffff",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4354598,
+          "native_target": 4892738,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207856,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0ca1f5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207768,
+          "native_va": 4212972,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4351852,
+          "native_va": 4887612,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207856,
+          "native_va": 4213060,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 23
+    }
+  ]
+}
