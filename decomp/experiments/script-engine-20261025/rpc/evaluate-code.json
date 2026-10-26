@@ -1,0 +1,10 @@
+{
+  "id": "6a46b4cb-8a6e-4952-a1d5-384f63f940a2",
+  "ok": true,
+  "result": {
+    "name": "EvaluateCode",
+    "address": "006c4a0c",
+    "signature": "void __stdcall EvaluateCode(char *code);",
+    "c_code": "\r\n/* DWS-native: procedure EvaluateCode(const code: String) */\r\n\r\nvoid __stdcall EvaluateCode(char *code)\r\n\r\n{\r\n  DMScriptRoot *pDVar1;\r\n  \r\n  pDVar1 = GetDMScriptRoot();\r\n  FUN_0070ac7c(pDVar1,code);\r\n  return;\r\n}\r\n\r\n"
+  }
+}

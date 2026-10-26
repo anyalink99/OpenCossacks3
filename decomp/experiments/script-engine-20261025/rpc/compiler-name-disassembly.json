@@ -1,0 +1,9 @@
+{
+  "id": "b3bce6e0-51ad-4597-a49d-46d6d21885b1",
+  "ok": true,
+  "result": {
+    "address": "0052f598",
+    "count": 35,
+    "listing": "0052f598  5b              POP      EBX\n0052f599  c3              RET\n0052f59a  8b c3           MOV      EAX,EBX\n0052f59c  e8 af ff ff ff  CALL     0x0052f550\n0052f5a1  8b 40 48        MOV      EAX,dword ptr [EAX + 0x48]\n0052f5a4  5b              POP      EBX\n0052f5a5  c3              RET\n0052f5a8  53              PUSH     EBX\n0052f5a9  8b d8           MOV      EBX,EAX\n0052f5ab  8b c3           MOV      EAX,EBX\n0052f5ad  e8 ae ff ff ff  CALL     0x0052f560\n0052f5b2  85 c0           TEST     EAX,EAX\n0052f5b4  74 06           JZ       0x0052f5bc\n0052f5b6  83 7b 20 00     CMP      dword ptr [EBX + 0x20],0x0\n0052f5ba  75 04           JNZ      0x0052f5c0\n0052f5bc  33 c0           XOR      EAX,EAX\n0052f5be  5b              POP      EBX\n0052f5bf  c3              RET\n0052f5c0  b0 01           MOV      AL,0x1\n0052f5c2  5b              POP      EBX\n0052f5c3  c3              RET\n0052f5c4  b0 01           MOV      AL,0x1\n0052f5c6  c3              RET\n0052f5c8  53              PUSH     EBX\n0052f5c9  8b da           MOV      EBX,EDX\n0052f5cb  8b c3           MOV      EAX,EBX\n0052f5cd  ba e4 f5 52 00  MOV      EDX,0x52f5e4\n0052f5d2  e8 7d 5e ed ff  CALL     0x00405454\n0052f5d7  5b              POP      EBX\n0052f5d8  c3              RET\n0052f5f4  53              PUSH     EBX\n0052f5f5  56              PUSH     ESI\n0052f5f6  57              PUSH     EDI\n0052f5f7  8b d8           MOV      EBX,EAX\n0052f5f9  f6 43 10 04     TEST     byte ptr [EBX + 0x10],0x4"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "research_started": "2026-10-25",
+  "reviewed": "2026-10-27",
+  "conclusion": "No original ds/x64 source or attributable vendor/version was located. This is a bounded search result, not a claim that the source is unavailable anywhere.",
+  "exact_web_queries": [
+    "\"dsPasTokenizer\"", "\"TDSCompilerFuncCall\"", "\"TDSCompileProgInfo\"",
+    "\"TX64_LinkerProg\"", "\"TX64_Tokenizer\"", "\"IDSDebugger\"",
+    "\"dsSyntax.pas\"", "\"dsBase.pas\" script", "\"f.load.log210\"",
+    "\"Zero devision\" \"Syntax error\" Pascal"
+  ],
+  "web_query_outcome": "No attributable original source match; unrelated Java DSCompiler, DirectMusic dmscript, and crypto results were discarded. Our almanac and its hosted copies were excluded as circular evidence.",
+  "services": [
+    {
+      "service": "GitHub repository search",
+      "queries": ["delphiscript language:Pascal", "dscript language:Pascal", "DreamScripter", "paxscript language:Pascal"],
+      "outcome": "DelphiScript results were mostly Altium/xEdit scripts, not engine implementations. DScript found adem0x/dscript; pinned source was compared. DreamScripter and paxscript queries returned zero repositories at search time.",
+      "limit": "Repository metadata search, not authenticated global GitHub code search"
+    },
+    {
+      "service": "Sourcegraph",
+      "query": "context:global lang:pascal archived:yes fork:yes (TDSPasTokenizer|TDSCompilerFuncCall|TX64_Mnemonic|IDSDebugger) patterntype:regexp count:50 timeout:20s",
+      "url": "https://sourcegraph.com/search?q=context%3Aglobal+lang%3Apascal+archived%3Ayes+fork%3Ayes+%28TDSPasTokenizer%7CTDSCompilerFuncCall%7CTX64_Mnemonic%7CIDSDebugger%29+patterntype%3Aregexp",
+      "outcome": "Final progress reported done=true, matchCount=0, but also skipped shard-match-limit; therefore not an exhaustive negative result"
+    },
+    {
+      "service": "grep.app",
+      "queries": ["dsPasTokenizer", "TDSCompilerFuncCall"],
+      "outcome": "HTTP 429 checkpoint; no search evidence obtained"
+    },
+    {
+      "service": "Google Code Archive",
+      "url": "https://storage.googleapis.com/google-code-archive/v2/code.google.com/dscript/project.json",
+      "outcome": "Project metadata identifies DScript as Lua-like and licensed MIT; source mirror names are CryScript/uparser/uemitter, with no native ds/x64 marker matches"
+    }
+  ],
+  "other_candidates": [
+    {
+      "name": "Dream Company / Dream Scripter",
+      "primary_url": "https://web.archive.org/web/20010410024220id_/http://dream-com.com/scripter.html",
+      "html_sha256": "db37d7cfb480c51ed450d9d497c73577c9f655746c3f3d75953374d76744d157",
+      "observed": "Archived author page advertises native compilation and source supplied to registered users. This makes it a mechanism-compatible candidate, not an identified dependency.",
+      "unresolved": "No implementation archive obtained or compared. Follow-up language/download/doc pages returned HTTP 429. Do not label it ruled out or identified."
+    },
+    {
+      "name": "Historical paxScript",
+      "primary_url": "https://groups.google.com/g/borland.public.delphi.thirdpartytools.general/c/97lwBgZjPjE",
+      "observed": "Author announcement from 2004 describes an interpreter and TPaxScripter; not a native source match. No source archive compared."
+    },
+    {
+      "name": "RemObjects Pascal Script",
+      "primary_url": "https://website.remobjects.com/ps.aspx",
+      "source_repository": "https://github.com/remobjects/pascalscript",
+      "observed": "Author documentation describes bytecode compiler/runtime separation; downloaded source comparison is recorded separately"
+    }
+  ],
+  "inaccessible_primary_thread": {
+    "url": "https://dou.ua/forums/topic/18580/",
+    "outcome": "HTTP 403 / TLS failures; no original developer statement obtained, so no attribution based on secondary quotes"
+  }
+}

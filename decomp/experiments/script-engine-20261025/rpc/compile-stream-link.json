@@ -1,0 +1,10 @@
+{
+  "id": "211e6b13-8508-42ed-bed5-763129c51ed7",
+  "ok": true,
+  "result": {
+    "name": "FUN_0052e7bc",
+    "address": "0052e7bc",
+    "signature": "void FUN_0052e7bc(int param_1);",
+    "c_code": "\r\nvoid FUN_0052e7bc(int param_1)\r\n\r\n{\r\n  undefined4 *in_FS_OFFSET;\r\n  undefined4 uStack_24;\r\n  undefined1 *puStack_20;\r\n  undefined1 *puStack_1c;\r\n  undefined4 local_14;\r\n  undefined4 local_10;\r\n  undefined *local_c;\r\n  char local_5;\r\n  \r\n  local_5 = '\\0';\r\n  puStack_1c = (undefined1 *)0x52e7d5;\r\n  local_c = (undefined *)FUN_0052d984(&PTR_FUN_0052d954,1);\r\n  puStack_20 = &LAB_0052e87e;\r\n  uStack_24 = *in_FS_OFFSET;\r\n  *in_FS_OFFSET = &uStack_24;\r\n  if (*(int *)(param_1 + 0xc) != 0) {\r\n    puStack_1c = &stack0xfffffffc;\r\n    local_5 = FUN_0052e8cc(param_1,local_c);\r\n    if (local_5 != '\\0') {\r\n      local_5 = FUN_0052e908(param_1,local_c);\r\n    }\r\n    if (local_5 != '\\0') {\r\n      local_5 = FUN_0052e944(param_1);\r\n    }\r\n    if (local_5 != '\\0') {\r\n      local_5 = FUN_0052e890(param_1,local_c);\r\n    }\r\n    if (local_5 != '\\0') {\r\n      local_10 = 0;\r\n      local_5 = FUN_0052e2f0(local_c,&local_10,&local_14);\r\n      if (local_5 == '\\0') {\r\n        FUN_0052e97c(param_1);\r\n      }\r\n      else {\r\n        (**(code **)(**(int **)(param_1 + 0xc) + 0x54))(*(int **)(param_1 + 0xc),local_10,local_14);\r\n      }\r\n    }\r\n  }\r\n  *in_FS_OFFSET = uStack_24;\r\n  puStack_1c = &LAB_0052e885;\r\n  puStack_20 = (undefined1 *)0x52e87d;\r\n  _TObject_Free(local_c);\r\n  return;\r\n}\r\n\r\n"
+  }
+}

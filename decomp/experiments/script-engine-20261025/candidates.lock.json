@@ -1,0 +1,31 @@
+{
+  "scope": "Comparison inputs, not identified game dependencies; ancestry is not excluded by a negative name scan",
+  "candidates": [
+    {
+      "name": "DScript / CryScript",
+      "file": "dscript.zip",
+      "revision": "80db6f1f8eeddbd772b1483ef6f59444d0a56ead",
+      "url": "https://codeload.github.com/adem0x/dscript/zip/80db6f1f8eeddbd772b1483ef6f59444d0a56ead",
+      "sha256": "89869fe380e0da2ab98018579f018236c14a377d827f62657aa30c643f5f17cc",
+      "license_evidence": "Google Code project metadata says MIT; this mirrored tree has no LICENSE file",
+      "project_metadata": "https://storage.googleapis.com/google-code-archive/v2/code.google.com/dscript/project.json"
+    },
+    {
+      "name": "RemObjects Pascal Script",
+      "file": "pascalscript.zip",
+      "revision": "f94aa665559b85f35c9da96c7d3876a1fe7ad8e4",
+      "url": "https://codeload.github.com/remobjects/pascalscript/zip/f94aa665559b85f35c9da96c7d3876a1fe7ad8e4",
+      "sha256": "b03877c2b493ecc803e2e94df8ca6c9d06b6748942a3b445daa722727654315c",
+      "license_evidence": "LICENSE.md: Carlo Kok / RemObjects terms with attribution requirement",
+      "revision_limit": "Modern snapshot from 2026; comparison does not exclude an old extensively modified ancestor"
+    },
+    {
+      "name": "DelphiWebScript II 2.0",
+      "file": "dws2.zip",
+      "revision": "2003-09-07 release",
+      "url": "https://downloads.sourceforge.net/project/dws/DWSII%20-%20Stable/V%202.0/dws2src20-20030907.zip",
+      "sha256": "a05049f7dd4f5321d4b7726cb3b67fda59bcd5ab649a2b8517d406899b2a6796",
+      "license_evidence": "Mozilla Public License 1.1 source headers; original archive also used by library-survey-20261016"
+    }
+  ]
+}

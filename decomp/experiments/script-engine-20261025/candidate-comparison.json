@@ -1,0 +1,1097 @@
+{
+  "scope": "Case-insensitive lexical comparison including comments/forward declarations; no source or binary identity proof",
+  "candidates": [
+    {
+      "name": "DScript / CryScript",
+      "revision": "80db6f1f8eeddbd772b1483ef6f59444d0a56ead",
+      "archive_sha256": "89869fe380e0da2ab98018579f018236c14a377d827f62657aa30c643f5f17cc",
+      "pas_inc_files": [
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/UI/uMain.pas",
+          "sha256": "7613f3c3a5979062eaed4ac6633b110caf02d0b7497bfd65fbe6743559eca2bd"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/mycontnrs.pas",
+          "sha256": "2c38fc22c301e4de6562e095a90c5b593e68f211b6844e96ff715601d587ef16"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uDataStruct.pas",
+          "sha256": "1d536649029d5f7b56a628c22c40294ba3d2c0d2b5087bfd40e8bd6d01c7a895"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uEmitFuncMgr.pas",
+          "sha256": "a27e00c25eeebfc15fc261bca56d40392b1bab329ae527082e1b81c8b98715d8"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uOptimizer.pas",
+          "sha256": "1c7fbd2aa523cd1ccaf57453b7f9c3a8887ba2a5d1cf6d1160f4edff6b5e9bc3"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uconst.pas",
+          "sha256": "8c24fe8fbde70886fdcc355f9fa627261dad2b1c3b2e65a0ae52dc3f023757c6"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/ucorefunc.pas",
+          "sha256": "8eb23388ca682795fe384d3c7998f08d42b19ba37ef3efd6724db6db18b35417"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uemitter.pas",
+          "sha256": "fb35ad8084566dde7bfef8185e377860b492d8d45bfcffc2a6b897118f4c8e04"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uexec.pas",
+          "sha256": "0449a62e59929eab4bcecb91c7ec1fb4a9f46f7ec594519041cf416c63269229"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/ulex.pas",
+          "sha256": "52e9cb3dabc4a02cf0ce58e23551cee3e7bcf7f25bd9b424cd2ed292d9ae06d6"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uobjmgr.pas",
+          "sha256": "448c3e3f08bad18b24611dc6f624670bdb8c1314d3854e6cd5320330d2619509"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uparser.pas",
+          "sha256": "6f99cb1c8c5280c8bb1755c235fc8af86ee0e12c0f5d2464e5f8f5436140b21e"
+        },
+        {
+          "name": "dscript-80db6f1f8eeddbd772b1483ef6f59444d0a56ead/uproptable.pas",
+          "sha256": "30b8af5df5ca8c51582279915313a6c476bc69aab7356f1c1b8a5179870883fb"
+        }
+      ],
+      "declared_class_identifiers": 28,
+      "declared_unit_identifiers": 13,
+      "native_class_name_matches": [],
+      "native_unit_name_matches": [],
+      "rare_marker_matches": []
+    },
+    {
+      "name": "RemObjects Pascal Script",
+      "revision": "f94aa665559b85f35c9da96c7d3876a1fe7ad8e4",
+      "archive_sha256": "b03877c2b493ecc803e2e94df8ca6c9d06b6748942a3b445daa722727654315c",
+      "pas_inc_files": [
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Addon/DataAbstract/DataAbstract_Scripting.pas",
+          "sha256": "a13056931df7a40bf08a8beeef53684083199dd25234bc4bcae28c97fe84f7d6"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Addon/DataAbstract/DataAbstract_Scripting_Reg.pas",
+          "sha256": "78e52813c56c4afaeb05628edea1a1c6a835ff84ad2cac033b1736c9400e6bcb"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Addon/DataAbstract/uDAPSScriptingProvider.pas",
+          "sha256": "818323c63a63f0f0022b064b23341ff72bbfc73b757e6a0b4d3199bc2329632d"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Addon/DataAbstract/uDAPascalScript.pas",
+          "sha256": "c4760d042df751c1a0492ed7e7dff14a4876344723f176853986a55e752c0829"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Addon/RemObjects SDK/PascalScript_RO_Reg.pas",
+          "sha256": "01c18202d532e459ce8033780c056c37ee793c942beaf45e78501c03cbb13949"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Addon/RemObjects SDK/uROPSImports.pas",
+          "sha256": "2b80e21f5c803fc2495f5fb90126080ef50019c1f0abb7f4386481a2ff37a4a1"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Addon/RemObjects SDK/uROPSServerLink.pas",
+          "sha256": "7c5face3a6422bda459244e95ac752d1f55e6917fd1422656c8f64bb2b631f92"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Debug/dlgConfirmReplace.pas",
+          "sha256": "55353485401bc9a7a28e27815670c35b6abdc09cf07ae2d4c5baa18ca9abb665"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Debug/dlgReplaceText.pas",
+          "sha256": "0b6fdf4d138a5fc864866d5bee6aaf97070bf04ead75320981563e34ed7c9810"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Debug/dlgSearchText.pas",
+          "sha256": "13add49e7d08dc9302fe04c978720a10d2d6ca35400eeb3906df13a826e51ca6"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Debug/ide_debugoutput.pas",
+          "sha256": "64746004fde686c4fbfcdad63c75ec4d6a5b51f7db980349693ae0a2149bdaef"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Debug/ide_editor.pas",
+          "sha256": "bf5b1bb780ab705c2690a52bb78e7e99c6bfd65a9344a34fdff296d0309976fa"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Debug/uFrmGotoLine.pas",
+          "sha256": "0492b60cda9370ce5911fa94f97f3f4a057713d98d0cb552d24aa325ecf2893a"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/IDE/dlgConfirmReplace.pas",
+          "sha256": "55353485401bc9a7a28e27815670c35b6abdc09cf07ae2d4c5baa18ca9abb665"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/IDE/dlgReplaceText.pas",
+          "sha256": "0b6fdf4d138a5fc864866d5bee6aaf97070bf04ead75320981563e34ed7c9810"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/IDE/dlgSearchText.pas",
+          "sha256": "13add49e7d08dc9302fe04c978720a10d2d6ca35400eeb3906df13a826e51ca6"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/IDE/ide_debugoutput.pas",
+          "sha256": "64746004fde686c4fbfcdad63c75ec4d6a5b51f7db980349693ae0a2149bdaef"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/IDE/ide_editor.pas",
+          "sha256": "727cceba897b887b3bab0dec1e9501c5890c759f64cae87ab8af4b7e050947a8"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/IDE/uFrmGotoLine.pas",
+          "sha256": "0492b60cda9370ce5911fa94f97f3f4a057713d98d0cb552d24aa325ecf2893a"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Import/fDwin.pas",
+          "sha256": "21caf91d91756f369b7861cf6c753ed8796e8a3e4ba55f6ac88ebbfe8964f1ba"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Import/fMain.pas",
+          "sha256": "91fe55b8caabdab661eae2492aa04524de0c6fcb3f539b4ab1cced353d987917"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Kylix/fDwin.pas",
+          "sha256": "282c45de20124f27a3723fa2d2f3d9cfb822a68b8ecc1a8373a31beedf643981"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/Kylix/fMain.pas",
+          "sha256": "19931b61c4a7c6378955ef4bf06603c622adee746a997da141b6bed54de4721f"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/RemObjects SDK Client/fMain.pas",
+          "sha256": "8fdd6c1d070778c395f7c0d8cff281a7d900b23288593edae1bfe2e5263ba7c5"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Samples/TestApp/fMain.pas",
+          "sha256": "8e47412c1f2dbaf673ea12536dc8e3c1621b24fe451abd3e4f4d4b655f9d1180"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/InvokeCall.inc",
+          "sha256": "20c8504020d59b5f77b76276600aa5b4496ecae32e9732f4cdca7bcb5d479cd8"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/PascalScript.inc",
+          "sha256": "0c0f07e708949d5973cf959fa740559873c47a0d6192e5c91a08d6db22a3f3a7"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/PascalScriptFPC.inc",
+          "sha256": "a48f0431b42e86bbc3b33134e3580bbf4aac3c3afbad79e0f97b0fed385a4d3b"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/PascalScript_Core_Ext_Reg.pas",
+          "sha256": "2c876492e175fcc736ddcb3c36a49ba34e7219a2a458b1d7edfe270aa0158711"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/PascalScript_Core_Reg.pas",
+          "sha256": "ea0267f29ed3ba249941d93c6b2eb1d27e775ef143522f4670cd89ad88486fc7"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/PascalScript_Core_Reg_noDB.pas",
+          "sha256": "e255cf6cc721ab596555177e58db85c8d5ab31a294281ba704c04887dcf5fde8"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/ThirdParty/uPSI_Dialogs.pas",
+          "sha256": "07f62a8d9934cb82282422de5df54f197f14c47575dd4e79893f341ba89cfabe"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/ThirdParty/uPSI_IBX.pas",
+          "sha256": "8431e9a2713661fcfc4857e60d06dce71f2a5da96d00edd960705ee94522e883"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/ThirdParty/uPSI_JvMail.pas",
+          "sha256": "4dfb493feaba7c2f6757f89d9fe194c5e25aaab6743637c0275937758f8e3d0e"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/ThirdParty/uPSI_Mask.pas",
+          "sha256": "e9f2bdec9005bd4cf91ae7022a199592b0df8e3723d958f506eaee92545a3ef7"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/ThirdParty/uPSI_Registry.pas",
+          "sha256": "493f62590e76ab2189ba5243b21a467565f33bf9aa28ca4db5dd1ef2fb74c6c6"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/ThirdParty/uPS_ExtReg.pas",
+          "sha256": "49ddf49276f0c540fb21d21f3c84ab627298a728088e7734802958203ce5c546"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/arm.inc",
+          "sha256": "571d0769e6af8134df060dc9141bd5527a080371ead360983d6092037187033e"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/arm64.inc",
+          "sha256": "eb5601d3dd843c13240ba90dcaf1d16355b9564abb5873e76febf4a28d1c67d0"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/eDefines.inc",
+          "sha256": "75b4ec9c38ba283c391cff67fe892e0516112fd9948f78c7d39cdb54280fa8aa"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/pascalscript.pas",
+          "sha256": "b66c7764bee362ef14418bdd27999ff14eb2217d7eda394a54892594b570dc65"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/powerpc.inc",
+          "sha256": "0cbe5a83488857043c988c0be30d1050ae6227a565a5327a4a968029f630da72"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_DB.pas",
+          "sha256": "33509c1e6ee6eabb7448fe4dfe55b89b6090d2b9bdfa423b54b189f9f9ad8e21"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_buttons.pas",
+          "sha256": "08de3cc8079d30b6d6b3e47dd2e92e2ea78e1898304b6abdb1221544f694339e"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_classes.pas",
+          "sha256": "450a49e1fbe80b3ab063686314205af0da9dba79705a1777a56fb386fc5a8446"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_comobj.pas",
+          "sha256": "50024e58966581d455eb7fc90240e4d7265389ed631793e63accd3152dc82ee2"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_controls.pas",
+          "sha256": "5b6c95f9c4dbf209d82bcceb54260d02beedba6e6ac729bd960685c9fc52ddd7"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_dateutils.pas",
+          "sha256": "fca566d883326ee3e4ba798e81561116284feb8a697476028ae2298acb16b20c"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_dll.pas",
+          "sha256": "6f50b2d10c31bd53d083fd029050bef6f19740a0cd8586ceaaa65c25ba7303ae"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_extctrls.pas",
+          "sha256": "6cd619439c851a73b54e3dbd7a33f1799ff3f2a56ba1500f1464367869e91b45"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_forms.pas",
+          "sha256": "742748ce220b32d473b8e5799ba6268f35066b157a79caeec6cb54ef43039c0a"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_graphics.pas",
+          "sha256": "c626c36e5d70797ee0f656a86d30b2652e3bb3d851438e93613e77c2f2014212"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_menus.pas",
+          "sha256": "b349a1c3bf9b8d18570a33aa58a3e4b6d9f8d75ba18c88cc3b1e9e1bdb321f96"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_std.pas",
+          "sha256": "9fa08931a2500fdec4b94890b7e72bcfea71643ca643cae579efdd51e9bd6adb"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSC_stdctrls.pas",
+          "sha256": "e36c2038b139b37e7c3670f951c240e3a2ced2a5e063cf3485b378e25acd1843"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSCompiler.pas",
+          "sha256": "9f5e753c5941806b19969c78dcd8fffd1966f4d002b173337d7e95bd3af9df9e"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSComponent.pas",
+          "sha256": "2eb35a380ad38f5f96e2af6707537b1188a59a1fa3b7074dcb7146b82adea8fa"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSComponentExt.pas",
+          "sha256": "62a0b0cacc48fb5c24a67cb1676e7a9fe9513c2db5e0dc70cd103c530e4c8c51"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSComponent_COM.pas",
+          "sha256": "f5743fdcff6fbb0a792027a5cc573762686bdbdfab17867bf7ecd7d7e3752800"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSComponent_Controls.pas",
+          "sha256": "8dc80a0cdde112b8a92bb60981163fe56134f52cc009a5a3cf7f51823520b16c"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSComponent_DB.pas",
+          "sha256": "4ea549d91073b254858bdeb8d09903c68a84febf0dca4328215a9a31f1664f51"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSComponent_Default.pas",
+          "sha256": "ff23706e887ad8c9abd907173f530c8f11142c0885910d946796dda3b24b1120"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSComponent_Forms.pas",
+          "sha256": "dd9956b4be17e2dd4a75da90e4f55e98c26fda3fe502089f30c7d43b354c25b0"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSComponent_StdCtrls.pas",
+          "sha256": "6eba0f55b00af6dee7ccdc7d213feb998f1a23bd7e26da4d2127f6513876c081"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSDebugger.pas",
+          "sha256": "729d7a0d1b736748830c916f9cb6e1de6fccd4976603da62e14d5b10d6de203c"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSDisassembly.pas",
+          "sha256": "c2f45947930d22e568ae6abee12ac21ea9bae56e589854dba4a33694628504ab"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSPreProcessor.pas",
+          "sha256": "3f5e8be642e4a9a86294d27538462977c25266a48d53ac7b278f8aeec5e56685"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_DB.pas",
+          "sha256": "48a81dba4ac00481f446e3e8406c4b58619097288ac184cfd5242234fc8dc29e"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_buttons.pas",
+          "sha256": "590440b59f84732a6a17acc4d6d0a7ef6b0d4321e766427b8e12e5152c871fe4"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_classes.pas",
+          "sha256": "0aa2c286e19b950463d9dbbae42e2b1ec30c83ad1a2615324873715822b6d911"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_comobj.pas",
+          "sha256": "cdd56f0b05beab994b146a5b3e8512af73879608d67aa27db379bc3f29706dd3"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_controls.pas",
+          "sha256": "49ac4cbc909884c965236ee9fa5c966a42b3d6e4490d23e9fecf66f8908b8ae3"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_dateutils.pas",
+          "sha256": "285e829ff13171413cc3320567078c4232908d9372a94fa92350ba403cbc05b0"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_dll.pas",
+          "sha256": "9853b4d3f81e408e317ac5f651e2d93866f1d82ce80b4701672722ade54177ab"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_extctrls.pas",
+          "sha256": "7ffaa107c07ce594bea2bc32bfe76d92947f844089c829ce70d692b50e1d94d3"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_forms.pas",
+          "sha256": "b622c86857fce6169653e85a951ce8d1fd1114b64b337a549456052d02a5d0c2"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_graphics.pas",
+          "sha256": "89df42fcad209ac78d7ab1f9d56f9d77b50488957e13f6dde5afbcd524e5e13f"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_menus.pas",
+          "sha256": "731c62b6424573f5d6eebaea6d81258d1fed5ff6ba0548cb17304a07513efaf6"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_std.pas",
+          "sha256": "5c655421e42de094ffd90fc4ee6052b6670cea9265d1f0319f96988031123c14"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSR_stdctrls.pas",
+          "sha256": "ba384ca63d1391ed42b8ba54acef2104008b28f5eb3928c7bbcd0f5c0408a8d1"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSRuntime.pas",
+          "sha256": "96434bdccd83a6035d7c55b4383c28cee3ee9ae4091f6e7eb7f80f871c834cf0"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/uPSUtils.pas",
+          "sha256": "f334450e2336302d514ec78bae5498fc9a7f17c7c664d13edf81660d38a9ee92"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/x64.inc",
+          "sha256": "1fc018ede59b96ad84bf6078d9df4909a649db80acef617d7733d8dc1e7f9bea"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/Source/x86.inc",
+          "sha256": "919d0658d0f179f3f3d87af223290d329403cc75799801daed28d5a735c2837a"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/dunit/CompileTestExtended.pas",
+          "sha256": "39b06302c6bc93c405d2735f26fce78de51a67bcc78c7b12cd1e394bb299c2d7"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/dunit/CompilerTestBase.pas",
+          "sha256": "818a35c95c2ef09d388ec9195928925053277e3e66024ec05f119737f836333e"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/dunit/CompilerTestFunctions.pas",
+          "sha256": "28e7cb7665e525aa7be2824d18f6f358a1858c2b30d9136ec322b0789693f9fd"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/dunit/CompilerTestSimple.pas",
+          "sha256": "4ca492d1f66cef3a0f68c01e7e6b644bd0a916fd82ea4948eff05b3f7124fad5"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/FormSettings.pas",
+          "sha256": "424f9f28fd939f95ad8034fb5dea266ecce1125b3ef7ebd2e6fb1775564461c2"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/Extendedreg.pas",
+          "sha256": "ebd72056b98d3dfd50aa34c502012cc7ea4e2e66b8106758d53d5816428e3a61"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSIR_Dialogs.pas",
+          "sha256": "dbbace9295e187ff813b291c2d0975584d48515f5a1516fac45a7c273a166fb3"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_BigIni.pas",
+          "sha256": "8ec961bdff87dfb9ff232f65eef916146e7540d6de27e33db7be75f6426d0d89"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_Dialogs.pas",
+          "sha256": "d23e836d2392ca42add3540c17afcd9ad1f3f94a2b28a2c66f2bb098ea4e8680"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_IBCustomDataSet.pas",
+          "sha256": "1cd59a2d9e707e86f6cdf8548abc4539786dac783975bec3d6e1f1f17a33b9dc"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_IBDatabase.pas",
+          "sha256": "9e227b93a2c49a5f58b22b79de9dbe6927136f4e8eb3ec808a0083dc65faa897"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_IBQuery.pas",
+          "sha256": "87a349f01615c3ca7f572562eb0566480f33a5fdee670a1494a852353ca52de9"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_IBSQL.pas",
+          "sha256": "585347e5faf73bf67be2ceb22696e7920cffc60ec690f9fc673e1befb16b953d"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_IBTable.pas",
+          "sha256": "80a028fb513d627e617563f7d8da62be421d24131facc3fc8200c5c9b5608a3e"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_IBX.pas",
+          "sha256": "2969a26905d8edcef1cee639b3af3829c25c7dfa04e6effb8a6680488a6bb502"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_IBXreg.pas",
+          "sha256": "2bc9e1182b32c920fd111b3b316772edb0a6566542426acf37aac9a92daadef2"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_IniFiles.pas",
+          "sha256": "9480168bea8d8963e3ac27a4a16439ce164d8c91582bf71008eb4d132d5d8a7c"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_JvMail.pas",
+          "sha256": "3cd63e72e7de08f3d2d2543815db3bd2077e2b36a23708a407b6406658e19070"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Import/IFSI_Registry.pas",
+          "sha256": "483fe4522702f68746698b52be3e3f4911e1e6a85afdf2cd93367f2e63baf725"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/Main.pas",
+          "sha256": "d0bfe338fc0f9ba9c4d0e7171c4eec5d4277d582ddc4141efbadbaa9fb8fd139"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/ParserU.pas",
+          "sha256": "74a1569c56222c5889aff42b4f67d5ac585424b1d4ea38ea657a67d733464c0d"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/ParserUtils.pas",
+          "sha256": "bbe75fd3f924eb5a00eb8b27c36e5b8dec8da7e94bd9fb0bdfa146b55a8b32c8"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/UFrmGotoLine.pas",
+          "sha256": "0492b60cda9370ce5911fa94f97f3f4a057713d98d0cb552d24aa325ecf2893a"
+        },
+        {
+          "name": "pascalscript-f94aa665559b85f35c9da96c7d3876a1fe7ad8e4/unit-importing/bigini.pas",
+          "sha256": "6633906da3a63033810145f6ee36628de04b1ba6c51d731310b9717c11b558eb"
+        }
+      ],
+      "declared_class_identifiers": 298,
+      "declared_unit_identifiers": 84,
+      "native_class_name_matches": [],
+      "native_unit_name_matches": [],
+      "rare_marker_matches": []
+    },
+    {
+      "name": "DelphiWebScript II 2.0",
+      "revision": "2003-09-07 release",
+      "archive_sha256": "a05049f7dd4f5321d4b7726cb3b67fda59bcd5ab649a2b8517d406899b2a6796",
+      "pas_inc_files": [
+        {
+          "name": "dws2rel/Delphi5/dws2Register.pas",
+          "sha256": "7c66ab66d6a5dff50484a8affc8e8069f3f7f1a78e7e013637b53a91fd763223"
+        },
+        {
+          "name": "dws2rel/Delphi6/dws2Register.pas",
+          "sha256": "fe1d95f30e9dd01cd19d9b822517fb297639a3a9f1075275e1cf8c5bf459b9f4"
+        },
+        {
+          "name": "dws2rel/Delphi7/dws2Register.pas",
+          "sha256": "fe1d95f30e9dd01cd19d9b822517fb297639a3a9f1075275e1cf8c5bf459b9f4"
+        },
+        {
+          "name": "dws2rel/Demos/Basics/DwsDemoTest.pas",
+          "sha256": "512082d4bdf382c0b1fd162a42d12c5c3a5e7389a223b045c2e953e914a6d661"
+        },
+        {
+          "name": "dws2rel/Demos/Basics/DwsDemoWin.pas",
+          "sha256": "40f39050c36457a35e80a6853325b47c67d21d10b3af4b33ec6b5ff6abf8fcc6"
+        },
+        {
+          "name": "dws2rel/Demos/Basics/mwPasToRtf.pas",
+          "sha256": "a714294a70b91a82c6bbccf8180dd6be11193ec80a83cafdbe1b2acdb3245a39"
+        },
+        {
+          "name": "dws2rel/Demos/Call/CallWin.pas",
+          "sha256": "f9b0ae02d9197fe373a073325a70ceacf108629927ccdb025c9b5b63ad209430"
+        },
+        {
+          "name": "dws2rel/Demos/DynamicClassRegistration/Advanced-SynEdit/frmMain.pas",
+          "sha256": "91ba879f27ceba2930c40174d2ce3cc304454361bdf1a5158b6bff260c47d3b4"
+        },
+        {
+          "name": "dws2rel/Demos/DynamicClassRegistration/Simple/frmMain.pas",
+          "sha256": "9440e0bb151c3b2e093e8aba38529414f543e66a9405f20c258e0824b87ba96b"
+        },
+        {
+          "name": "dws2rel/Demos/Events/EventsMain.pas",
+          "sha256": "2c05b86b4cc267656a09e4831245fa2c470fc0e8ffd24205ca99ec18e269eba7"
+        },
+        {
+          "name": "dws2rel/Demos/IDEDemos/ClassCompletion/MainForm.pas",
+          "sha256": "450395721f3078f60f51c22c26cf9ed19c1b8a92141eb890ec911ff45aa56021"
+        },
+        {
+          "name": "dws2rel/Demos/IDEDemos/CodeInsight/AdvancedForm.pas",
+          "sha256": "7666779b7ca68337a47287823db8371228ed5c31d16822f5d4c9f547d480b6d6"
+        },
+        {
+          "name": "dws2rel/Demos/IDEDemos/CodeInsight/OptimizedForm.pas",
+          "sha256": "9b2c09ff821ab9dc51b871da8483ea7d580d46916a9f0d008d2a589b24974ebf"
+        },
+        {
+          "name": "dws2rel/Demos/IDEDemos/CodeInsight/SimpleForm.pas",
+          "sha256": "e1b12d5d0f562e71fc6dfb0cdfc1c0aecbf8323048380e7890ca20ed34ae1910"
+        },
+        {
+          "name": "dws2rel/Demos/IDEDemos/CodeTreeView/TreeMain.pas",
+          "sha256": "b602ca2c543fd014dd17b25a766961f643c499593ed1a89326e8e0912b007dad"
+        },
+        {
+          "name": "dws2rel/Demos/Isapi/dws2Module.pas",
+          "sha256": "72b7724cbee01c338bd8f387f04cdf15f796a24ccf5a307b8cabdb77c2f49a94"
+        },
+        {
+          "name": "dws2rel/Demos/Plugin/BrowserFrm.pas",
+          "sha256": "062fb5bed2a26a55701d75ce168f620492dfe6caa06b3bb7b0938acb9d873101"
+        },
+        {
+          "name": "dws2rel/Demos/Plugin/in1.pas",
+          "sha256": "ed865445a0b8cf2770a34043f68feafc2ce78ab1b49b5c57596caf44415d02f9"
+        },
+        {
+          "name": "dws2rel/Demos/Plugin/in1Register.pas",
+          "sha256": "9724482e8893e5f55c81765c06f49ca87fd6ae96edd7c0e67f2a7033bf708289"
+        },
+        {
+          "name": "dws2rel/Demos/Plugin/plgMainForm.pas",
+          "sha256": "7b42a32a35cd9119f2aa59f7d8c629e74aaf3751486e8a768572909fbbd28fab"
+        },
+        {
+          "name": "dws2rel/Demos/RunProgram/RunProgramMain.pas",
+          "sha256": "47ff19e49736b41b47f2cd3f60ece4a9eb8c223e2fd38f9cc63c9f0175f8035a"
+        },
+        {
+          "name": "dws2rel/Demos/Simple/SimpleDemoWin.pas",
+          "sha256": "2f5d1c7d09938e2b237ba007b98bee4f3e42e39652fbe727d8b2322278b0b7bc"
+        },
+        {
+          "name": "dws2rel/Demos/StaticSymbols/FormStaticSymbols.pas",
+          "sha256": "96f7f77942d65618a6ab947a2c37e82c1d3877e616740f0b767bfe97d20dd8e6"
+        },
+        {
+          "name": "dws2rel/Demos/SymDictContextMap/SymDictContextForm.pas",
+          "sha256": "48512057ffcf1a21a89f83e9f03cc875705dcc4227ef67c85a16f4a543880ffa"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Demo/Main.pas",
+          "sha256": "7ca87fdf49fc76d3a9cfa0bc278949e1198a849f29416fe707dc0450d0aa76bc"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Demo/uDmClasses.pas",
+          "sha256": "6ff6a6eda0ed322104a75b8e1688e2e8cac3525622b231dced445e848df4ba69"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/dws2IdeDialog.pas",
+          "sha256": "59207c4223cde7e4136027e7f50dfb15dc808a1519b6187e981d63679649222e"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/dws2IdeDialogRegister.pas",
+          "sha256": "c4fbb3e5d52f4a963002ca0e0cd37be567932e5aade2420da2bc61370b8c18bb"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/dws2ThreadedDebugger.pas",
+          "sha256": "d28039d7efa6117d05fc39c8f161f9dc9c1dfa9295483bf06b401fb18eb1c388"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/dwsIdeTypes.pas",
+          "sha256": "9c59c20194f58ec9bd789b7cbf9405d1638eb30ad5f032645562c067eadc89f5"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/Fibers.pas",
+          "sha256": "196476b67c77abcbd5371c7a13583f82d6fdd7e5274686de0f7c6e9f4aa50408"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/frm_Editor.pas",
+          "sha256": "ba9d671e0cf5d3f1bec3cc2de26954458fe893d5d407b27fdaa0e15a5e7bf347"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/frm_EditorCallStack.pas",
+          "sha256": "5f111af0aa54cefa807b39c78f835d8fcc36ec50ef5cb1b2004e7a5f061847a3"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/frm_EditorCodeExplorer.pas",
+          "sha256": "eb30b6378442423c461cadaed9e845605963f8a94d186a5d85c2b21c980f1a20"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/frm_EditorConfirmReplace.pas",
+          "sha256": "1ce59ca2f085d2ab53da95e02bf476f8eb5e087f1fd4ffee2e680d62c5a604ab"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/frm_EditorEvaluate.pas",
+          "sha256": "75618fb4840fb962f70a7fd3c9dacb821d84385c5a8564d4ce76eb1358125b26"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/frm_EditorOutput.pas",
+          "sha256": "4fdf7f6c994586d502eaa2b907f0ca6dffff7d652ad93e4ed771b737e10d26e9"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/frm_EditorReplace.pas",
+          "sha256": "5eb19205d92af14db76457cbb0eae53749a82875f6d47b598a906262bec1bec7"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/IdeDialog/Source/frm_EditorSearch.pas",
+          "sha256": "d19975f5b42e07ad6b26db0d21cbe0500e78a2c09bf1dac5cf7534fdbf7e130d"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/OpenToolsAPI/Source/OTASourceTreeUtil.pas",
+          "sha256": "711fe0048e99de6299818fc87a107bb91a753e9dce5428d11b59fe5918525d4e"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalGeneration/Source/dws2PasGenerator.pas",
+          "sha256": "217f5ae050a1d4a4c3ade9443453a792eb7a51c02e03ff44d846a26be74bddce"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalGeneration/Source/dws2PasGenRegister.pas",
+          "sha256": "acd8822816497d050c30e5cc2adb91cc2e4c23e215710610a373ad5c1f35109d"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalParsing/Source/dws_mwDirectiveLex.pas",
+          "sha256": "da7c01f68067f33d1575c80ec38c8ba680f86c16afa8d59a59ccf2002999a83f"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalParsing/Source/dws_mwPasLex.pas",
+          "sha256": "dc4999dae97b8af3269f4a608fba284137879ccf23a66b8cf7c09caf90fb6238"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalParsing/Source/dws_mwPasLexTypes.pas",
+          "sha256": "26b57581ef0d697797e48e40b81a69ccf19a2ccc0b2789b62c80f5af49e3d81c"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalParsing/Source/dws_mwPasToRtf.pas",
+          "sha256": "81d5ce33278f64f5af8574a6ec64919f9402414dedb4ca21088434384bc0b4a2"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalParsing/Source/dws_mwSimplePasPar.pas",
+          "sha256": "a6b6a80f7e498b41dc6b9fe4bddda9eafcecded7dfff5044394e533fc58d48c1"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalParsing/Source/dws_mwSimplePasParTypes.pas",
+          "sha256": "6b937d9a1d7f2fcc193eac1214e812630eb9b82b290a43447a51bd9c3d2a198d"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalParsing/Source/dws_mwTreeList.pas",
+          "sha256": "3f7d1acb9395088b829af8f6881f88d28af5548fd1c6ff5ce35ab95964b50220"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/PascalParsing/Source/SourceParserTree.pas",
+          "sha256": "ade11bfba830b841a749ebe8aca89f161138f8b7178d24fea1768d2c7de13de5"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/CreateDWSEval.pas",
+          "sha256": "e9d099156830166feca2cdb1415907e08815b60a2541fc441d511e3b19d944d9"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/dlgConfirmReplace.pas",
+          "sha256": "9a0520dc72fbfd3d9a32b65f48b9ac725ceee6d5628934e874f543569260ba70"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/dlgReplaceText.pas",
+          "sha256": "2754140b5199254aac310fe9cc345d42f2e298a189355fa451bec15117f53b98"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/dlgSearchText.pas",
+          "sha256": "5233e9e5b697e2ad7e2548110b4ddf1d58661eee5f2c411be0172aa81ffa0c3e"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/dwsUnitEditorBaseForm.pas",
+          "sha256": "919cf284622840e7eb074e8c795d500c1388bc9f9bb89cac5ec9fee525474b6f"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/dwsUnitEditorRichEditForm.pas",
+          "sha256": "623f1e267c57f62cf2791e082827991aab48d086bb06450586dc2cb41c086953"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/dwsUnitEditorSynEditForm.pas",
+          "sha256": "648a6ebd66481df68aa3c1e491a19efa3244ec293ae53cd5454be9dfe98a3e2c"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/DWS_UnitEditor.pas",
+          "sha256": "2ac4c227692cefd811add5ef6c3e1f7921554dfe72f75b012ad72ba29fd43729"
+        },
+        {
+          "name": "dws2rel/Dws2Tools/UnitCompEditor/Source/GenDelphiCodeForm.pas",
+          "sha256": "71221a0c2f361f45170e74e6a109146bd68fde9b58dd233f59e46bde9c40500b"
+        },
+        {
+          "name": "dws2rel/Libraries/ADODBLib/dws2ADOModule.pas",
+          "sha256": "78cc82430f1310d95d7dcf926147ee19e340384de9dc2e9af72de9eb34a0a07c"
+        },
+        {
+          "name": "dws2rel/Libraries/ClassesLib/dws2Classes.pas",
+          "sha256": "50242ac9b1e6104314bb14f840f395294cd1bd42c50877cae3d8f0130ae305bf"
+        },
+        {
+          "name": "dws2rel/Libraries/ClassesLib/dws2ClassesLibModule.pas",
+          "sha256": "c52baa0ff8f9aac0acb124b7876d2178a735023d5a198a769e2a1cb4edd110d7"
+        },
+        {
+          "name": "dws2rel/Libraries/ClassesLib/dws2Hashtables.pas",
+          "sha256": "69e63424d64ca3adac6ba108d91f4ddb6f14fddef47137866ceda034f9e970e2"
+        },
+        {
+          "name": "dws2rel/Libraries/DbIsamLib/dws2DbIsamLibModule.pas",
+          "sha256": "546c519de4ce0a1a50009e08479c454baf7832f544dd9bb611ade861c80c1c31"
+        },
+        {
+          "name": "dws2rel/Libraries/DbLib/dws2DbLibModule.pas",
+          "sha256": "3bd0d5412a7e5709a9c96d3ed843e16f792c3f3a52499741e0f51d8792d4a012"
+        },
+        {
+          "name": "dws2rel/Libraries/FiberLib/demo/Unit1.pas",
+          "sha256": "fd4a9726a3bafe6169ba7ad3d2514ca942fd2aa94e8344468f4728d458fd0ef6"
+        },
+        {
+          "name": "dws2rel/Libraries/FiberLib/DWSII_FiberLibrary.pas",
+          "sha256": "c3d41e728c129c0042f08196fceacd3fbdeba1e1bd5a7f7210b83f78fdcc15b1"
+        },
+        {
+          "name": "dws2rel/Libraries/FiberLib/FiberLibrary.pas",
+          "sha256": "24e8f108d7019de3a9b0eefcdbb267fdb422cddae61fd145ac9ca190a0c27f81"
+        },
+        {
+          "name": "dws2rel/Libraries/FTPLib/dws2FTPModule.pas",
+          "sha256": "b7f55888206b1836d9bda242446d926062989ba8ec07d3ae3ccad3060fd0a1db"
+        },
+        {
+          "name": "dws2rel/Libraries/FTPLib/ftpobjunit.pas",
+          "sha256": "c90d9ebecfe419786df536bd2e62d33be7ee9ad7879d9b8d58464e9c1d2a238f"
+        },
+        {
+          "name": "dws2rel/Libraries/IboLib/dws2IboDataSrc.pas",
+          "sha256": "1f46f2bac7aa141bb2061fec2d4f0db4ab73ddc1ba62df63af706b9d45d1d58c"
+        },
+        {
+          "name": "dws2rel/Libraries/IboLib/dws2IboModule.pas",
+          "sha256": "0450018dc08afc22aa61b176612850e08a16a9a8385a7922765ee37ca9c17cb0"
+        },
+        {
+          "name": "dws2rel/Libraries/IbxLib/dws2IbxDataSrc.pas",
+          "sha256": "898642307fd975fdfb07e983a1d055c29b1442af8344f49885045a2cbd385a4f"
+        },
+        {
+          "name": "dws2rel/Libraries/IbxLib/dws2IbxModule.pas",
+          "sha256": "93fe1a09fbbf5aa577bf99457790436ffecafd600f9c5636f48f266ff3f8b614"
+        },
+        {
+          "name": "dws2rel/Libraries/IniLib/dws2IniModule.pas",
+          "sha256": "3cbf55076b8f2544edbad43585f39806ef285a43eef8a4c2276b143ba0c30174"
+        },
+        {
+          "name": "dws2rel/Libraries/Lib/dws2LibModule.pas",
+          "sha256": "d949800b5d3e8757959ce48751fa609594f2ea4e3bbe749706330e36e6b8c4c1"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/Demo/mwPasToRtf.pas",
+          "sha256": "a714294a70b91a82c6bbccf8180dd6be11193ec80a83cafdbe1b2acdb3245a39"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/Demo/ScriptDemoTest.pas",
+          "sha256": "72804475be0ca61991dd37881b98527509eb0b42e7741b001ffd7d650f3165a1"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/Demo/ScriptDemoWin.pas",
+          "sha256": "501bf7736f7f9e5c8d504bc587f018a848f339aee507da1f1740d9a8d73c174e"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/dws2MFLibFuncs.pas",
+          "sha256": "8219697f6e4c8435f1df8cfb08908810d95bbadacceffcc1901a2c4093d3a1e3"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/dws2MFLibModule.pas",
+          "sha256": "09dbf09247369c3f7ec7ba9a78369377f124a1288b8e0085d70e058b36691e06"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/dws2MFLibUtils.pas",
+          "sha256": "767b525ccd3710f793b2426a83ca0d6c01b7e50413a7212eb5e18a42ca5b4b54"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/dws2MFLoader.pas",
+          "sha256": "16dba7a95059cef9204c9c36006f66ac88510828bdf1d71ead432912c042a507"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/dws2MFZipLibModule.pas",
+          "sha256": "cd26440b9b31d9bf58ab458d219d641235c3edd821aa29a20c1e680765a3f2a0"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/ProcessViewer.pas",
+          "sha256": "0f504bbe73386f9542e61a39266cb32b3daffcbacb176b1b28515eca900c7251"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/RegExpr.pas",
+          "sha256": "868f45e0833be913d8827852d0c5967c89aac4d195f15b7b4701c0da74488f3b"
+        },
+        {
+          "name": "dws2rel/Libraries/MFLib/ZipUnzip.pas",
+          "sha256": "913622cf6d1e5e4370c8f6f0a37df4027644dfd12ef41f2dbb6b78b9626ed83d"
+        },
+        {
+          "name": "dws2rel/Libraries/SmtpLib/dws2SMTPmodule.pas",
+          "sha256": "731d2b5566548c21cac27dcf2a6f2e5be02e95d76e618504a6ba21a6579ffb35"
+        },
+        {
+          "name": "dws2rel/Libraries/SmtpLib/dwsSMTPLib.pas",
+          "sha256": "00f15d4f585d62d17e05e84816ddfd07f3a2bb52770c58c94f059379a4be29a8"
+        },
+        {
+          "name": "dws2rel/Libraries/SymbolsLib/dws2SymbolsLibModule.pas",
+          "sha256": "e0640b6c104e1e53659a1aaefdf2db95b3546846c59da8e7f47b2aa3f8851409"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2Pageloader.pas",
+          "sha256": "ca877590ce98f06e2490b123c24d128c8897fa50a1e8c0b0e02bbdb6d27e2c01"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2PageloaderModule.pas",
+          "sha256": "f04e58c4f23b48bcc907301f002a2aa4f6c160431e2f40f520cf0c27ce28d4b3"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2PageProducer.pas",
+          "sha256": "03c2be6d2ab919a7386cc1b3f2f30c14e1611c9136500e97c05df38d4148f272"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2SessionBasics.pas",
+          "sha256": "13de96868f7d56105883ec6c7857d1c6aafb6823dfaf46b6e31869d337e82a32"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2SessionGlobals.pas",
+          "sha256": "cd031301244baf02b78445ca7583896eb24e914ac55f1a79de65f6f535930d0b"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2SessionLibModule.pas",
+          "sha256": "8069df64d7830bbb703f1918bf74c81d37ecf89f45b134ed1097b2a69a666f46"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2SessionServerClient.pas",
+          "sha256": "cf08eed5399129d956afb0335e5fc695389c6d45f1dbe8e1e76654e8bbd24509"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2WebBasics.pas",
+          "sha256": "7f534ea9c69a287fec61a33e9ca7fbf95705516ee487cf7a276c0e62992c7987"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/dws2WebLibModule.pas",
+          "sha256": "fb47975ad27ab87ed50fd4c1860dae948dd902a7de26c701ddd97f377ae96c5c"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/MatlusMultipartParser.pas",
+          "sha256": "716eac52af7f3f95fbfc57bb1c7d5e6422d1527ebd2074fc20679970dfae4746"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/SimpleSessionServer/loSessionTrackingDM.pas",
+          "sha256": "77a93078360104a85387f3399eb7f53144a708101c9f762ebd253c916e4494d0"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/SimpleSessionServer/loTrackerClient.pas",
+          "sha256": "b439991e1133f4f64f8e6a1a7485e8338ecc10fa7745c7108ff2ec0ca0b26197"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/SimpleSessionServer/loTrackerClientMain.pas",
+          "sha256": "c3d61ff1ee8f65b4ac5d58d393efdf82917fca5341a4cedb21a3100b60f17a8b"
+        },
+        {
+          "name": "dws2rel/Libraries/WebLib/SimpleSessionServer/SessServer.pas",
+          "sha256": "731793d483685b41a98e812f38e8d1690dd5b8d1bcb9b9d30d82f50929a989b9"
+        },
+        {
+          "name": "dws2rel/Source/dws2.inc",
+          "sha256": "87a9ba97b7f2b1819aa18bf62f10f46870559ff93f15cf1be81a210bcce13232"
+        },
+        {
+          "name": "dws2rel/Source/dws2CLXGUIFunctions.pas",
+          "sha256": "e5d92c0d8fb86b5e222b591cacd502ff1c2df8032bdc129cb60a4b2268e43603"
+        },
+        {
+          "name": "dws2rel/Source/dws2CLXIDEUtils.pas",
+          "sha256": "6da0d4ea45ce7318c3cffa3f449ec582ec8b6069c9e03a8fa48311d019d65e5b"
+        },
+        {
+          "name": "dws2rel/Source/dws2CLXSymbolsToTree.pas",
+          "sha256": "7be43b69d8152361f703ce5b4b54654938de7c9258ce967ac3bde477cddb57c5"
+        },
+        {
+          "name": "dws2rel/Source/dws2ComConnector.pas",
+          "sha256": "5b3de388362b8f2c25e3912660180d567d9f7afa87ebc9082c121d8040008298"
+        },
+        {
+          "name": "dws2rel/Source/dws2Comp.pas",
+          "sha256": "8c33e8ea939861a9441f24718ee74e105785f9e81297037b8db944327040cf95"
+        },
+        {
+          "name": "dws2rel/Source/dws2Compiler.pas",
+          "sha256": "89685724bafe844f3f6976e39cbd8586d7d09b9017363b52e4b5bea0923211e0"
+        },
+        {
+          "name": "dws2rel/Source/dws2CompilerConfiguration.pas",
+          "sha256": "1d23459276b2dc34e7b0c25de9f4f7fdb2b2b9cc47e3b2ea021de41574921472"
+        },
+        {
+          "name": "dws2rel/Source/dws2CompStrings.pas",
+          "sha256": "6dff4147138a70cd4f62a84eca3c0100fbb0f178df7c5e48366c8bc1e7821707"
+        },
+        {
+          "name": "dws2rel/Source/dws2Connectors.pas",
+          "sha256": "0e8f98986745a35d10a39f9f163b80c06611d1c26c825b6c6ad956ed24634c0b"
+        },
+        {
+          "name": "dws2rel/Source/dws2ConsoleAdapter.pas",
+          "sha256": "9bcb28baad7b54fcb21a4606d7ec48d70cd610d38ac1f696259cc46e99bb98e4"
+        },
+        {
+          "name": "dws2rel/Source/dws2Debugger.pas",
+          "sha256": "e8722d233ea54469f722212f8c12738e367838e351a8542e033ac9faa55ee057"
+        },
+        {
+          "name": "dws2rel/Source/dws2Errors.pas",
+          "sha256": "2898676c406a51bf13f5a805c0494d30d5a7e09d0aabebeaaf21634588855094"
+        },
+        {
+          "name": "dws2rel/Source/dws2Experts.pas",
+          "sha256": "1ddfbf6081c32cbe9e5162570fa07b367b941936897991302e673c166fa57c6a"
+        },
+        {
+          "name": "dws2rel/Source/dws2Exprs.pas",
+          "sha256": "455bc5eb3690c0d1abc44edec17953945b66095ef216d20d5b22d9d90ddd8c50"
+        },
+        {
+          "name": "dws2rel/Source/dws2FileFunctions.pas",
+          "sha256": "d53a0bc2be97a6dcb4e039f28beee2e825b08cbc424c89469d671c5833f92f37"
+        },
+        {
+          "name": "dws2rel/Source/dws2Functions.pas",
+          "sha256": "f14d02d4c90bc6b6d443fe67dd41b7db03b5d94627443f5013f9ef3474964053"
+        },
+        {
+          "name": "dws2rel/Source/dws2GlobalVarsFunctions.pas",
+          "sha256": "4bcd2acade028ee9165843d042ba370725f1c3c9ec08024cc7a7b799fea7debe"
+        },
+        {
+          "name": "dws2rel/Source/dws2HtmlFilter.pas",
+          "sha256": "4ba59144dc4ac91b37e12cd7483227bc902e9a5107ba4b4fa5f93a4e8b0ff2f9"
+        },
+        {
+          "name": "dws2rel/Source/dws2IDEUtils.pas",
+          "sha256": "f9a3da3c2ddf9a96d3d37aea0f111631b134d2bb0315e9c4c441d876b07d89dc"
+        },
+        {
+          "name": "dws2rel/Source/dws2MathFunctions.pas",
+          "sha256": "792cb5c1c71b6b21d5abedbebf94dbde10b08c908856f9356c34eb49dadd0121"
+        },
+        {
+          "name": "dws2rel/Source/dws2Stack.pas",
+          "sha256": "ef38d7912c65b2541ad43012791f5d247922a9190022c7861ac83a4a1841169d"
+        },
+        {
+          "name": "dws2rel/Source/dws2StringFunctions.pas",
+          "sha256": "eaa9a36b9bd2416fec917cd65743f73686957fb74be982f72c202b46a19672a5"
+        },
+        {
+          "name": "dws2rel/Source/dws2StringResult.pas",
+          "sha256": "7de6620d46f83471a38a3984fbb9f592c27134306c847024dfc361280dbf42e1"
+        },
+        {
+          "name": "dws2rel/Source/dws2Strings.pas",
+          "sha256": "0e860e89959cf9ba196e2ee3bd379e7b59412aa2c450b92ce575aea4a1219a87"
+        },
+        {
+          "name": "dws2rel/Source/dws2Symbols.pas",
+          "sha256": "c3fc06262b1f5be63313921d33ac06a0e4d888002ca658bc6ac7ef5f1fb2c65f"
+        },
+        {
+          "name": "dws2rel/Source/dws2SynEditUtils.pas",
+          "sha256": "cab7984426f976e0eb114d0d89ebc17d261a4de37fab058293f7b612650ead60"
+        },
+        {
+          "name": "dws2rel/Source/dws2TimeFunctions.pas",
+          "sha256": "764c692b34ce3514a5f2a93d9ccc6e553103bdee49e58841f654af8d790142ad"
+        },
+        {
+          "name": "dws2rel/Source/dws2Tokenizer.pas",
+          "sha256": "cc1e6522b335d143c8f3a38aaa52a5fbbc0b96e23266e37663793a4cee1fae7e"
+        },
+        {
+          "name": "dws2rel/Source/dws2UnitUtils.pas",
+          "sha256": "e4dc54ef877d766e9bcb713ea70e7c7db98fc88743a2f229fe2e90313154ffd4"
+        },
+        {
+          "name": "dws2rel/Source/dws2VariantFunctions.pas",
+          "sha256": "90705a5dd0ea363d3d4e452ecc94e67368f7749ec45b469c07c00273be84d17c"
+        },
+        {
+          "name": "dws2rel/Source/dws2VclClxIdeUtils.inc",
+          "sha256": "f1adf0b5e458bc7dc3ac367716ac5e5a02bb3e9581e6b902faa4bc4db3671233"
+        },
+        {
+          "name": "dws2rel/Source/dws2VclClxSymbolsToTree.inc",
+          "sha256": "ec6022c3093c6e9a3142f54720c17922e36071ef3b6a72dc50a9bf51c60d14f1"
+        },
+        {
+          "name": "dws2rel/Source/dws2VCLGUIFunctions.pas",
+          "sha256": "667fd9f9778fc73ad760efb9a527ccbbd2f282c9580f93232ae1eaa4f50efd54"
+        },
+        {
+          "name": "dws2rel/Source/dws2VCLIDEUtils.pas",
+          "sha256": "2b21cf8c85a0054b08d44f139137a2a7390ccc623858a2e5c8d5dfd2a00f7156"
+        },
+        {
+          "name": "dws2rel/Source/dws2VCLSymbolsToTree.pas",
+          "sha256": "3f777170299224f1b9f001c67d86ce00cbb5fcb6859b9f13f3e9092167c3f02e"
+        },
+        {
+          "name": "dws2rel/Source/dws_CLXmwPasToRtf.pas",
+          "sha256": "3b13c9f834664743a767eac84a93eeed1fe9faeecff88528a018cb093afa9fda"
+        },
+        {
+          "name": "dws2rel/Source/dws_VclClxmwPasToRtf.inc",
+          "sha256": "921f10c3991a8deacf185206574e1e3e883a9ba69c5ad3ce691af7a43e482b2b"
+        },
+        {
+          "name": "dws2rel/Source/dws_VCLmwPasToRtf.pas",
+          "sha256": "963f8096dd54fa8dd72d981c22585abbd93959b39cb715481292f1e4ab4e8180"
+        }
+      ],
+      "declared_class_identifiers": 646,
+      "declared_unit_identifiers": 134,
+      "native_class_name_matches": [],
+      "native_unit_name_matches": [],
+      "rare_marker_matches": []
+    }
+  ]
+}

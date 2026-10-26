@@ -1,0 +1,10 @@
+{
+  "id": "a35a01e8-3202-49e5-ac1b-97f1998874ca",
+  "ok": true,
+  "result": {
+    "name": "FUN_0051d720",
+    "address": "0051d720",
+    "signature": "void FUN_0051d720(void);",
+    "c_code": "\r\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\r\n\r\nvoid FUN_0051d720(void)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  undefined4 *in_FS_OFFSET;\r\n  undefined1 auStack_10 [12];\r\n  \r\n  uVar1 = *in_FS_OFFSET;\r\n  *in_FS_OFFSET = auStack_10;\r\n  _DAT_00902f68 = _DAT_00902f68 + 1;\r\n  *in_FS_OFFSET = uVar1;\r\n  return;\r\n}\r\n\r\n"
+  }
+}
