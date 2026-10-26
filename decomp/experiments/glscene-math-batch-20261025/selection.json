@@ -1,0 +1,3568 @@
+{
+  "groups": [
+    {
+      "revision": "091",
+      "unit": "Geometry",
+      "label": "2003",
+      "source_directory": "pascal-glscene-math/2003",
+      "inputs": [
+        {
+          "name": "Geometry.pas",
+          "sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e"
+        },
+        {
+          "name": "VectorTypes.pas",
+          "sha256": "4878f52398909e1f0280246cc019f6a070a67fd77ced61af49ad36fbee53ad27"
+        },
+        {
+          "name": "GLScene.inc",
+          "sha256": "acc43c6afa3d467666ef1afb0ef9efb0c049b4e0e37e2b8b408f3be4719b07fa"
+        }
+      ],
+      "roots": [
+        {
+          "va": 4858404,
+          "size": 31,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.PointMake",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "PointMake",
+            "line_start": 1475,
+            "line_end": 1485,
+            "pascal_only": true,
+            "prototype": "function PointMake(const x, y, z: Single) : TVector; overload;"
+          },
+          "finding": {
+            "symbol": "Geometry.PointMake",
+            "probe_address": 4227216,
+            "size": 31,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4858404,
+                "size": 31,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4858404,
+            "size": 31,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4858436,
+          "size": 24,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.PointMake",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "PointMake",
+            "line_start": 1485,
+            "line_end": 1495,
+            "pascal_only": true,
+            "prototype": "function PointMake(const v : TAffineVector) : TVector; overload;"
+          },
+          "finding": {
+            "symbol": "Geometry.PointMake",
+            "probe_address": 4227248,
+            "size": 24,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4858436,
+                "size": 24,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4858436,
+            "size": 24,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4858492,
+          "size": 29,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.SetVector",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "SetVector",
+            "line_start": 1505,
+            "line_end": 1515,
+            "pascal_only": true,
+            "prototype": "procedure SetVector(var v : TVector; const av : TAffineVector; w : Single = 0);"
+          },
+          "finding": {
+            "symbol": "Geometry.SetVector",
+            "probe_address": 4227304,
+            "size": 29,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4858492,
+                "size": 29,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4858492,
+            "size": 29,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4858524,
+          "size": 23,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.SetVector",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "SetVector",
+            "line_start": 1515,
+            "line_end": 1526,
+            "pascal_only": true,
+            "prototype": "procedure SetVector(var v : TVector; const vSrc : TVector);"
+          },
+          "finding": {
+            "symbol": "Geometry.SetVector",
+            "probe_address": 4227336,
+            "size": 23,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4858524,
+                "size": 23,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4858524,
+            "size": 23,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4858548,
+          "size": 33,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.MakePoint",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "MakePoint",
+            "line_start": 1526,
+            "line_end": 1536,
+            "pascal_only": true,
+            "prototype": "procedure MakePoint(var v : TVector; const x, y, z: Single);"
+          },
+          "finding": {
+            "symbol": "Geometry.MakePoint",
+            "probe_address": 4227360,
+            "size": 33,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 22,
+                "operand_width": 4,
+                "target": 4264920
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4858548,
+                "size": 33,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 22,
+                    "operand_width": 4,
+                    "target": 9391124
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4858548,
+            "size": 33,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 22,
+                "operand_width": 4,
+                "target": 9391124
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4859000,
+          "size": 35,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.AddVector",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "AddVector",
+            "line_start": 1897,
+            "line_end": 1906,
+            "pascal_only": true,
+            "prototype": "procedure AddVector(var v : TAffineVector; const f : Single);"
+          },
+          "finding": {
+            "symbol": "Geometry.AddVector",
+            "probe_address": 4228036,
+            "size": 35,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4859000,
+                "size": 35,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4859000,
+            "size": 35,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4860780,
+          "size": 28,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.Lerp",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "Lerp",
+            "line_start": 2952,
+            "line_end": 2959,
+            "pascal_only": true,
+            "prototype": "function Lerp(const start, stop, t : Single) : Single;"
+          },
+          "finding": {
+            "symbol": "Geometry.Lerp",
+            "probe_address": 4230436,
+            "size": 28,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4860780,
+                "size": 28,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4860780,
+            "size": 28,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4861360,
+          "size": 68,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.VectorLerp",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "VectorLerp",
+            "line_start": 3049,
+            "line_end": 3062,
+            "pascal_only": true,
+            "prototype": "function VectorLerp(const V1, V2: TVector; t: Single): TVector;"
+          },
+          "finding": {
+            "symbol": "Geometry.VectorLerp",
+            "probe_address": 4230904,
+            "size": 68,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4861360,
+                "size": 68,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4861360,
+            "size": 68,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4861560,
+          "size": 237,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.VectorAngleLerp",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "VectorAngleLerp",
+            "line_start": 3106,
+            "line_end": 3128,
+            "pascal_only": true,
+            "prototype": "function VectorAngleLerp(const v1, v2 : TAffineVector; t : Single) : TAffineVector;"
+          },
+          "finding": {
+            "symbol": "Geometry.VectorAngleLerp",
+            "probe_address": 4231108,
+            "size": 237,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4233524
+              },
+              {
+                "kind": "direct_call",
+                "offset": 55,
+                "operand_width": 4,
+                "target": 4246460
+              },
+              {
+                "kind": "direct_call",
+                "offset": 70,
+                "operand_width": 4,
+                "target": 4246460
+              },
+              {
+                "kind": "direct_call",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4246460
+              },
+              {
+                "kind": "direct_call",
+                "offset": 102,
+                "operand_width": 4,
+                "target": 4245192
+              },
+              {
+                "kind": "direct_call",
+                "offset": 109,
+                "operand_width": 4,
+                "target": 4246460
+              },
+              {
+                "kind": "direct_call",
+                "offset": 124,
+                "operand_width": 4,
+                "target": 4246460
+              },
+              {
+                "kind": "direct_call",
+                "offset": 139,
+                "operand_width": 4,
+                "target": 4246460
+              },
+              {
+                "kind": "direct_call",
+                "offset": 156,
+                "operand_width": 4,
+                "target": 4245192
+              },
+              {
+                "kind": "direct_call",
+                "offset": 173,
+                "operand_width": 4,
+                "target": 4253648
+              },
+              {
+                "kind": "direct_call",
+                "offset": 184,
+                "operand_width": 4,
+                "target": 4244008
+              },
+              {
+                "kind": "direct_call",
+                "offset": 198,
+                "operand_width": 4,
+                "target": 4240248
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4861560,
+                "size": 237,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 23,
+                    "operand_width": 4,
+                    "target": 4864088
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 55,
+                    "operand_width": 4,
+                    "target": 4875552
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 70,
+                    "operand_width": 4,
+                    "target": 4875552
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 85,
+                    "operand_width": 4,
+                    "target": 4875552
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 102,
+                    "operand_width": 4,
+                    "target": 4874696
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 109,
+                    "operand_width": 4,
+                    "target": 4875552
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 124,
+                    "operand_width": 4,
+                    "target": 4875552
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 139,
+                    "operand_width": 4,
+                    "target": 4875552
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 156,
+                    "operand_width": 4,
+                    "target": 4874696
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 173,
+                    "operand_width": 4,
+                    "target": 4878244
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 184,
+                    "operand_width": 4,
+                    "target": 4873992
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 198,
+                    "operand_width": 4,
+                    "target": 4870680
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4861560,
+            "size": 237,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4864088
+              },
+              {
+                "kind": "direct_call",
+                "offset": 55,
+                "operand_width": 4,
+                "target": 4875552
+              },
+              {
+                "kind": "direct_call",
+                "offset": 70,
+                "operand_width": 4,
+                "target": 4875552
+              },
+              {
+                "kind": "direct_call",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4875552
+              },
+              {
+                "kind": "direct_call",
+                "offset": 102,
+                "operand_width": 4,
+                "target": 4874696
+              },
+              {
+                "kind": "direct_call",
+                "offset": 109,
+                "operand_width": 4,
+                "target": 4875552
+              },
+              {
+                "kind": "direct_call",
+                "offset": 124,
+                "operand_width": 4,
+                "target": 4875552
+              },
+              {
+                "kind": "direct_call",
+                "offset": 139,
+                "operand_width": 4,
+                "target": 4875552
+              },
+              {
+                "kind": "direct_call",
+                "offset": 156,
+                "operand_width": 4,
+                "target": 4874696
+              },
+              {
+                "kind": "direct_call",
+                "offset": 173,
+                "operand_width": 4,
+                "target": 4878244
+              },
+              {
+                "kind": "direct_call",
+                "offset": 184,
+                "operand_width": 4,
+                "target": 4873992
+              },
+              {
+                "kind": "direct_call",
+                "offset": 198,
+                "operand_width": 4,
+                "target": 4870680
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4861916,
+          "size": 166,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.VectorArrayLerp",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "VectorArrayLerp",
+            "line_start": 3188,
+            "line_end": 3207,
+            "pascal_only": true,
+            "prototype": "procedure VectorArrayLerp(const src1, src2 : PVectorArray; t : Single; n : Integer; dest : PVectorArray);"
+          },
+          "finding": {
+            "symbol": "Geometry.VectorArrayLerp",
+            "probe_address": 4231504,
+            "size": 166,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 10,
+                "operand_width": 1,
+                "target": 4264908
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4231388
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4861916,
+                "size": 166,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 10,
+                    "operand_width": 1,
+                    "target": 9391112
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 28,
+                    "operand_width": 4,
+                    "target": 4861800
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4861916,
+            "size": 166,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 10,
+                "operand_width": 1,
+                "target": 9391112
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4861800
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4862272,
+          "size": 135,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.VectorArrayLerp",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "VectorArrayLerp",
+            "line_start": 3269,
+            "line_end": 3287,
+            "pascal_only": true,
+            "prototype": "procedure VectorArrayLerp(const src1, src2 : PAffineVectorArray; t : Single; n : Integer; dest : PAffineVectorArray);"
+          },
+          "finding": {
+            "symbol": "Geometry.VectorArrayLerp",
+            "probe_address": 4231860,
+            "size": 135,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 10,
+                "operand_width": 1,
+                "target": 4264908
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4231672
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4862272,
+                "size": 135,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 10,
+                    "operand_width": 1,
+                    "target": 9391112
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 28,
+                    "operand_width": 4,
+                    "target": 4862084
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4862272,
+            "size": 135,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 10,
+                "operand_width": 1,
+                "target": 9391112
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4862084
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4862524,
+          "size": 38,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.VectorNorm",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "VectorNorm",
+            "line_start": 3395,
+            "line_end": 3402,
+            "pascal_only": true,
+            "prototype": "function VectorNorm(const x, y : Single) : Single;"
+          },
+          "finding": {
+            "symbol": "Geometry.VectorNorm",
+            "probe_address": 4232120,
+            "size": 38,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4862524,
+                "size": 38,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4862524,
+            "size": 38,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4863588,
+          "size": 38,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.ScaleVector",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "ScaleVector",
+            "line_start": 4046,
+            "line_end": 4056,
+            "pascal_only": true,
+            "prototype": "procedure ScaleVector(var v : TVector; const factor : TVector);"
+          },
+          "finding": {
+            "symbol": "Geometry.ScaleVector",
+            "probe_address": 4233220,
+            "size": 38,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4863588,
+                "size": 38,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4863588,
+            "size": 38,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4864464,
+          "size": 64,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.VectorPerpendicular",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "VectorPerpendicular",
+            "line_start": 4436,
+            "line_end": 4448,
+            "pascal_only": true,
+            "prototype": "function VectorPerpendicular(const V, N : TAffineVector) : TAffineVector;"
+          },
+          "finding": {
+            "symbol": "Geometry.VectorPerpendicular",
+            "probe_address": 4233876,
+            "size": 64,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4229968
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4864464,
+                "size": 64,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 15,
+                    "operand_width": 4,
+                    "target": 4860368
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4864464,
+            "size": 64,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4860368
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4865300,
+          "size": 43,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.VectorAbs",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "VectorAbs",
+            "line_start": 4554,
+            "line_end": 4564,
+            "pascal_only": true,
+            "prototype": "function VectorAbs(const v : TVector) : TVector;"
+          },
+          "finding": {
+            "symbol": "Geometry.VectorAbs",
+            "probe_address": 4234564,
+            "size": 43,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4865300,
+                "size": 43,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4865300,
+            "size": 43,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4865512,
+          "size": 35,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.CreateScaleMatrix",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "CreateScaleMatrix",
+            "line_start": 4597,
+            "line_end": 4607,
+            "pascal_only": true,
+            "prototype": "function CreateScaleMatrix(const V: TAffineVector): TMatrix; register;"
+          },
+          "finding": {
+            "symbol": "Geometry.CreateScaleMatrix",
+            "probe_address": 4234808,
+            "size": 35,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 5,
+                "operand_width": 4,
+                "target": 4264728
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4865512,
+                "size": 35,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 5,
+                    "operand_width": 4,
+                    "target": 9390916
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4865512,
+            "size": 35,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 5,
+                "operand_width": 4,
+                "target": 9390916
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4865548,
+          "size": 36,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.CreateTranslationMatrix",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "CreateTranslationMatrix",
+            "line_start": 4617,
+            "line_end": 4627,
+            "pascal_only": true,
+            "prototype": "function CreateTranslationMatrix(const V: TAffineVector): TMatrix; register;"
+          },
+          "finding": {
+            "symbol": "Geometry.CreateTranslationMatrix",
+            "probe_address": 4234880,
+            "size": 36,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 5,
+                "operand_width": 4,
+                "target": 4264728
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4865548,
+                "size": 36,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 5,
+                    "operand_width": 4,
+                    "target": 9390916
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4865548,
+            "size": 36,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 5,
+                "operand_width": 4,
+                "target": 9390916
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4865584,
+          "size": 56,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.CreateScaleAndTranslationMatrix",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "CreateScaleAndTranslationMatrix",
+            "line_start": 4637,
+            "line_end": 4647,
+            "pascal_only": true,
+            "prototype": "function CreateScaleAndTranslationMatrix(const scale, offset : TVector): TMatrix; register;"
+          },
+          "finding": {
+            "symbol": "Geometry.CreateScaleAndTranslationMatrix",
+            "probe_address": 4234952,
+            "size": 56,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 4264728
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4865584,
+                "size": 56,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 8,
+                    "operand_width": 4,
+                    "target": 9390916
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4865584,
+            "size": 56,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 9390916
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4865640,
+          "size": 65,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.CreateRotationMatrixX",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "CreateRotationMatrixX",
+            "line_start": 4647,
+            "line_end": 4660,
+            "pascal_only": true,
+            "prototype": "function CreateRotationMatrixX(const sine, cosine: Single) : TMatrix; register;"
+          },
+          "finding": {
+            "symbol": "Geometry.CreateRotationMatrixX",
+            "probe_address": 4235008,
+            "size": 65,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 4264792
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4865640,
+                "size": 65,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 8,
+                    "operand_width": 4,
+                    "target": 9390980
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4865640,
+            "size": 65,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 9390980
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4865708,
+          "size": 65,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.CreateRotationMatrixY",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "CreateRotationMatrixY",
+            "line_start": 4670,
+            "line_end": 4683,
+            "pascal_only": true,
+            "prototype": "function CreateRotationMatrixY(const sine, cosine: Single): TMatrix; register;"
+          },
+          "finding": {
+            "symbol": "Geometry.CreateRotationMatrixY",
+            "probe_address": 4235120,
+            "size": 65,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 4264792
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4865708,
+                "size": 65,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 8,
+                    "operand_width": 4,
+                    "target": 9390980
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4865708,
+            "size": 65,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 9390980
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4865776,
+          "size": 65,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.CreateRotationMatrixZ",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "CreateRotationMatrixZ",
+            "line_start": 4693,
+            "line_end": 4706,
+            "pascal_only": true,
+            "prototype": "function CreateRotationMatrixZ(const sine, cosine: Single): TMatrix; register;"
+          },
+          "finding": {
+            "symbol": "Geometry.CreateRotationMatrixZ",
+            "probe_address": 4235232,
+            "size": 65,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 4264792
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4865776,
+                "size": 65,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 8,
+                    "operand_width": 4,
+                    "target": 9390980
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4865776,
+            "size": 65,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 9390980
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4871836,
+          "size": 69,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.CalcPlaneNormal",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "CalcPlaneNormal",
+            "line_start": 5553,
+            "line_end": 5565,
+            "pascal_only": true,
+            "prototype": "procedure CalcPlaneNormal(const p1, p2, p3 : TAffineVector; var vr : TAffineVector);"
+          },
+          "finding": {
+            "symbol": "Geometry.CalcPlaneNormal",
+            "probe_address": 4241404,
+            "size": 69,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4228432
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4228432
+              },
+              {
+                "kind": "direct_call",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4230384
+              },
+              {
+                "kind": "direct_call",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4232216
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": true,
+            "matches": [
+              {
+                "address": 4871764,
+                "size": 69,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 24,
+                    "operand_width": 4,
+                    "target": 4859168
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 37,
+                    "operand_width": 4,
+                    "target": 4859168
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 50,
+                    "operand_width": 4,
+                    "target": 4860728
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 57,
+                    "operand_width": 4,
+                    "target": 4862604
+                  }
+                ],
+                "already_accepted": false
+              },
+              {
+                "address": 4871836,
+                "size": 69,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 24,
+                    "operand_width": 4,
+                    "target": 4859168
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 37,
+                    "operand_width": 4,
+                    "target": 4859168
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 50,
+                    "operand_width": 4,
+                    "target": 4860728
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 57,
+                    "operand_width": 4,
+                    "target": 4862604
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4871836,
+            "size": 69,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4859168
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4859168
+              },
+              {
+                "kind": "direct_call",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4860728
+              },
+              {
+                "kind": "direct_call",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4862604
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4871908,
+          "size": 69,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.CalcPlaneNormal",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "CalcPlaneNormal",
+            "line_start": 5565,
+            "line_end": 5577,
+            "pascal_only": true,
+            "prototype": "procedure CalcPlaneNormal(const p1, p2, p3 : TVector; var vr : TAffineVector); overload;"
+          },
+          "finding": {
+            "symbol": "Geometry.CalcPlaneNormal",
+            "probe_address": 4241476,
+            "size": 69,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4228596
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4228596
+              },
+              {
+                "kind": "direct_call",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4230332
+              },
+              {
+                "kind": "direct_call",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4232216
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4871908,
+                "size": 69,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 24,
+                    "operand_width": 4,
+                    "target": 4859332
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 37,
+                    "operand_width": 4,
+                    "target": 4859332
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 50,
+                    "operand_width": 4,
+                    "target": 4860676
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 57,
+                    "operand_width": 4,
+                    "target": 4862604
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4871908,
+            "size": 69,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4859332
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4859332
+              },
+              {
+                "kind": "direct_call",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4860676
+              },
+              {
+                "kind": "direct_call",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4862604
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4872068,
+          "size": 47,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.PlaneMake",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "PlaneMake",
+            "line_start": 5593,
+            "line_end": 5601,
+            "pascal_only": true,
+            "prototype": "function PlaneMake(const p1, p2, p3 : TAffineVector) : THmgPlane;"
+          },
+          "finding": {
+            "symbol": "Geometry.PlaneMake",
+            "probe_address": 4241636,
+            "size": 47,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4241404
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4229968
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4872068,
+                "size": 47,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 21,
+                    "operand_width": 4,
+                    "target": 4871836
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 30,
+                    "operand_width": 4,
+                    "target": 4860368
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4872068,
+            "size": 47,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4871836
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4860368
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4874396,
+          "size": 107,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.QuaternionFromAngleAxis",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "QuaternionFromAngleAxis",
+            "line_start": 6065,
+            "line_end": 6079,
+            "pascal_only": true,
+            "prototype": "function QuaternionFromAngleAxis(const angle  : Single; const axis : TAffineVector) : TQuaternion;"
+          },
+          "finding": {
+            "symbol": "Geometry.QuaternionFromAngleAxis",
+            "probe_address": 4244780,
+            "size": 107,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 17,
+                "operand_width": 4,
+                "target": 4244888
+              },
+              {
+                "kind": "direct_call",
+                "offset": 29,
+                "operand_width": 4,
+                "target": 4246356
+              },
+              {
+                "kind": "direct_call",
+                "offset": 47,
+                "operand_width": 4,
+                "target": 4246752
+              },
+              {
+                "kind": "direct_call",
+                "offset": 60,
+                "operand_width": 4,
+                "target": 4232072
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4874396,
+                "size": 107,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 17,
+                    "operand_width": 4,
+                    "target": 4874504
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 29,
+                    "operand_width": 4,
+                    "target": 4875448
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 47,
+                    "operand_width": 4,
+                    "target": 4875828
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 60,
+                    "operand_width": 4,
+                    "target": 4862460
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4874396,
+            "size": 107,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 17,
+                "operand_width": 4,
+                "target": 4874504
+              },
+              {
+                "kind": "direct_call",
+                "offset": 29,
+                "operand_width": 4,
+                "target": 4875448
+              },
+              {
+                "kind": "direct_call",
+                "offset": 47,
+                "operand_width": 4,
+                "target": 4875828
+              },
+              {
+                "kind": "direct_call",
+                "offset": 60,
+                "operand_width": 4,
+                "target": 4862460
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4875448,
+          "size": 30,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.DegToRad",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "DegToRad",
+            "line_start": 6321,
+            "line_end": 6328,
+            "pascal_only": true,
+            "prototype": "function DegToRad(const Degrees: Extended): Extended;"
+          },
+          "finding": {
+            "symbol": "Geometry.DegToRad",
+            "probe_address": 4246356,
+            "size": 30,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 11,
+                "operand_width": 10,
+                "target": 4246388
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": true,
+            "matches": [
+              {
+                "address": 4431648,
+                "size": 30,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 11,
+                    "operand_width": 10,
+                    "target": 4431680
+                  }
+                ],
+                "already_accepted": false
+              },
+              {
+                "address": 4431692,
+                "size": 30,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 11,
+                    "operand_width": 10,
+                    "target": 4431724
+                  }
+                ],
+                "already_accepted": false
+              },
+              {
+                "address": 4875448,
+                "size": 30,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 11,
+                    "operand_width": 10,
+                    "target": 4875480
+                  }
+                ],
+                "already_accepted": false
+              },
+              {
+                "address": 4875508,
+                "size": 30,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 11,
+                    "operand_width": 10,
+                    "target": 4875540
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4875448,
+            "size": 30,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 11,
+                "operand_width": 10,
+                "target": 4875480
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4875568,
+          "size": 102,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.NormalizeAngle",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "NormalizeAngle",
+            "line_start": 6367,
+            "line_end": 6378,
+            "pascal_only": true,
+            "prototype": "function NormalizeAngle(angle : Single) : Single;"
+          },
+          "finding": {
+            "symbol": "Geometry.NormalizeAngle",
+            "probe_address": 4246476,
+            "size": 102,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 9,
+                "operand_width": 4,
+                "target": 4264892
+              },
+              {
+                "kind": "direct_call",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4248080
+              },
+              {
+                "kind": "image_memory",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 4264888
+              },
+              {
+                "kind": "image_memory",
+                "offset": 40,
+                "operand_width": 10,
+                "target": 4246580
+              },
+              {
+                "kind": "image_memory",
+                "offset": 54,
+                "operand_width": 10,
+                "target": 4246592
+              },
+              {
+                "kind": "image_memory",
+                "offset": 69,
+                "operand_width": 10,
+                "target": 4246604
+              },
+              {
+                "kind": "image_memory",
+                "offset": 83,
+                "operand_width": 10,
+                "target": 4246592
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4875568,
+                "size": 102,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 9,
+                    "operand_width": 4,
+                    "target": 9391096
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 21,
+                    "operand_width": 4,
+                    "target": 4876716
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 27,
+                    "operand_width": 4,
+                    "target": 9391080
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 40,
+                    "operand_width": 10,
+                    "target": 4875672
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 54,
+                    "operand_width": 10,
+                    "target": 4875684
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 69,
+                    "operand_width": 10,
+                    "target": 4875696
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 83,
+                    "operand_width": 10,
+                    "target": 4875684
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4875568,
+            "size": 102,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 9,
+                "operand_width": 4,
+                "target": 9391096
+              },
+              {
+                "kind": "direct_call",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4876716
+              },
+              {
+                "kind": "image_memory",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 9391080
+              },
+              {
+                "kind": "image_memory",
+                "offset": 40,
+                "operand_width": 10,
+                "target": 4875672
+              },
+              {
+                "kind": "image_memory",
+                "offset": 54,
+                "operand_width": 10,
+                "target": 4875684
+              },
+              {
+                "kind": "image_memory",
+                "offset": 69,
+                "operand_width": 10,
+                "target": 4875696
+              },
+              {
+                "kind": "image_memory",
+                "offset": 83,
+                "operand_width": 10,
+                "target": 4875684
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4875708,
+          "size": 104,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.NormalizeDegAngle",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "NormalizeDegAngle",
+            "line_start": 6378,
+            "line_end": 6389,
+            "pascal_only": true,
+            "prototype": "function NormalizeDegAngle(angle : Single) : Single;"
+          },
+          "finding": {
+            "symbol": "Geometry.NormalizeDegAngle",
+            "probe_address": 4246616,
+            "size": 104,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 9,
+                "operand_width": 4,
+                "target": 4264896
+              },
+              {
+                "kind": "direct_call",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4248080
+              },
+              {
+                "kind": "image_memory",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 4264904
+              },
+              {
+                "kind": "image_memory",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4264900
+              },
+              {
+                "kind": "image_memory",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4264904
+              },
+              {
+                "kind": "image_memory",
+                "offset": 69,
+                "operand_width": 4,
+                "target": 4264900
+              },
+              {
+                "kind": "image_memory",
+                "offset": 88,
+                "operand_width": 4,
+                "target": 4264904
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4875708,
+                "size": 104,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 9,
+                    "operand_width": 4,
+                    "target": 9391100
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 21,
+                    "operand_width": 4,
+                    "target": 4876716
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 27,
+                    "operand_width": 4,
+                    "target": 9391108
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 43,
+                    "operand_width": 4,
+                    "target": 9391104
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 57,
+                    "operand_width": 4,
+                    "target": 9391108
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 69,
+                    "operand_width": 4,
+                    "target": 9391104
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 88,
+                    "operand_width": 4,
+                    "target": 9391108
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4875708,
+            "size": 104,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 9,
+                "operand_width": 4,
+                "target": 9391100
+              },
+              {
+                "kind": "direct_call",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4876716
+              },
+              {
+                "kind": "image_memory",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 9391108
+              },
+              {
+                "kind": "image_memory",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 9391104
+              },
+              {
+                "kind": "image_memory",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 9391108
+              },
+              {
+                "kind": "image_memory",
+                "offset": 69,
+                "operand_width": 4,
+                "target": 9391104
+              },
+              {
+                "kind": "image_memory",
+                "offset": 88,
+                "operand_width": 4,
+                "target": 9391108
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4876156,
+          "size": 55,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.ArcCos",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "ArcCos",
+            "line_start": 6551,
+            "line_end": 6558,
+            "pascal_only": true,
+            "prototype": "function ArcCos(const x : Extended): Extended;"
+          },
+          "finding": {
+            "symbol": "Geometry.ArcCos",
+            "probe_address": 4247276,
+            "size": 55,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 13,
+                "operand_width": 4,
+                "target": 4247332
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 4247448
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4876156,
+                "size": 55,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 13,
+                    "operand_width": 4,
+                    "target": 4876212
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 38,
+                    "operand_width": 4,
+                    "target": 4876328
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4876156,
+            "size": 55,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 13,
+                "operand_width": 4,
+                "target": 4876212
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 4876328
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4876244,
+          "size": 55,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.ArcSin",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "ArcSin",
+            "line_start": 6576,
+            "line_end": 6583,
+            "pascal_only": true,
+            "prototype": "function ArcSin(const x : Extended) : Extended;"
+          },
+          "finding": {
+            "symbol": "Geometry.ArcSin",
+            "probe_address": 4247364,
+            "size": 55,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4247420
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 4247448
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4876244,
+                "size": 55,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 24,
+                    "operand_width": 4,
+                    "target": 4876300
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 38,
+                    "operand_width": 4,
+                    "target": 4876328
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4876244,
+            "size": 55,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4876300
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 4876328
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4877048,
+          "size": 49,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.Sign",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "Sign",
+            "line_start": 7099,
+            "line_end": 7110,
+            "pascal_only": true,
+            "prototype": "function Sign(x : Single) : Integer;"
+          },
+          "finding": {
+            "symbol": "Geometry.Sign",
+            "probe_address": 4248552,
+            "size": 49,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 4248604
+              },
+              {
+                "kind": "image_memory",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 4248604
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4877048,
+                "size": 49,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 8,
+                    "operand_width": 4,
+                    "target": 4877100
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 27,
+                    "operand_width": 4,
+                    "target": 4877100
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4877048,
+            "size": 49,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 4877100
+              },
+              {
+                "kind": "image_memory",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 4877100
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4877404,
+          "size": 113,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.MaxFloat",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "MaxFloat",
+            "line_start": 7371,
+            "line_end": 7388,
+            "pascal_only": true,
+            "prototype": "function MaxFloat(const v1, v2, v3 : Single) : Single;"
+          },
+          "finding": {
+            "symbol": "Geometry.MaxFloat",
+            "probe_address": 4250368,
+            "size": 113,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4877404,
+                "size": 113,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4877404,
+            "size": 113,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4877600,
+          "size": 86,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.TriangleArea",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "TriangleArea",
+            "line_start": 7422,
+            "line_end": 7430,
+            "pascal_only": true,
+            "prototype": "function TriangleArea(const p1, p2, p3 : TAffineVector) : Single;"
+          },
+          "finding": {
+            "symbol": "Geometry.TriangleArea",
+            "probe_address": 4250852,
+            "size": 86,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4228404
+              },
+              {
+                "kind": "direct_call",
+                "offset": 39,
+                "operand_width": 4,
+                "target": 4228404
+              },
+              {
+                "kind": "direct_call",
+                "offset": 53,
+                "operand_width": 4,
+                "target": 4230112
+              },
+              {
+                "kind": "direct_call",
+                "offset": 62,
+                "operand_width": 4,
+                "target": 4232072
+              },
+              {
+                "kind": "image_memory",
+                "offset": 68,
+                "operand_width": 4,
+                "target": 4250940
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4877600,
+                "size": 86,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 21,
+                    "operand_width": 4,
+                    "target": 4859140
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 39,
+                    "operand_width": 4,
+                    "target": 4859140
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 53,
+                    "operand_width": 4,
+                    "target": 4860512
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 62,
+                    "operand_width": 4,
+                    "target": 4862460
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 68,
+                    "operand_width": 4,
+                    "target": 4877688
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4877600,
+            "size": 86,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4859140
+              },
+              {
+                "kind": "direct_call",
+                "offset": 39,
+                "operand_width": 4,
+                "target": 4859140
+              },
+              {
+                "kind": "direct_call",
+                "offset": 53,
+                "operand_width": 4,
+                "target": 4860512
+              },
+              {
+                "kind": "direct_call",
+                "offset": 62,
+                "operand_width": 4,
+                "target": 4862460
+              },
+              {
+                "kind": "image_memory",
+                "offset": 68,
+                "operand_width": 4,
+                "target": 4877688
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4878024,
+          "size": 37,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.ClampValue",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "ClampValue",
+            "line_start": 7784,
+            "line_end": 7793,
+            "pascal_only": true,
+            "prototype": "function ClampValue(const aValue, aMin : Single) : Single; overload;"
+          },
+          "finding": {
+            "symbol": "Geometry.ClampValue",
+            "probe_address": 4252348,
+            "size": 37,
+            "probe_references": [],
+            "kind": "literal",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4878024,
+                "size": 37,
+                "references": [],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4878024,
+            "size": 37,
+            "references": [],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4881280,
+          "size": 89,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.SphereVisibleRadius",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "SphereVisibleRadius",
+            "line_start": 8344,
+            "line_end": 8365,
+            "pascal_only": true,
+            "prototype": "function SphereVisibleRadius(distance, radius : Single) : Single;"
+          },
+          "finding": {
+            "symbol": "Geometry.SphereVisibleRadius",
+            "probe_address": 4255520,
+            "size": 89,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 53,
+                "operand_width": 4,
+                "target": 4255612
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4881280,
+                "size": 89,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 53,
+                    "operand_width": 4,
+                    "target": 4881372
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4881280,
+            "size": 89,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 53,
+                "operand_width": 4,
+                "target": 4881372
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4883528,
+          "size": 83,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.IsVolumeClipped",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "IsVolumeClipped",
+            "line_start": 8420,
+            "line_end": 8430,
+            "pascal_only": true,
+            "prototype": "function IsVolumeClipped(const min, max : TAffineVector;"
+          },
+          "finding": {
+            "symbol": "Geometry.IsVolumeClipped",
+            "probe_address": 4255972,
+            "size": 83,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 17,
+                "operand_width": 4,
+                "target": 4233756
+              },
+              {
+                "kind": "image_memory",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4256056
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4227596
+              },
+              {
+                "kind": "direct_call",
+                "offset": 61,
+                "operand_width": 4,
+                "target": 4233260
+              },
+              {
+                "kind": "direct_call",
+                "offset": 72,
+                "operand_width": 4,
+                "target": 4255772
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4883528,
+                "size": 83,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 17,
+                    "operand_width": 4,
+                    "target": 4864272
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 23,
+                    "operand_width": 4,
+                    "target": 4883612
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 48,
+                    "operand_width": 4,
+                    "target": 4858680
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 61,
+                    "operand_width": 4,
+                    "target": 4863628
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 72,
+                    "operand_width": 4,
+                    "target": 4883036
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4883528,
+            "size": 83,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 17,
+                "operand_width": 4,
+                "target": 4864272
+              },
+              {
+                "kind": "image_memory",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4883612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4858680
+              },
+              {
+                "kind": "direct_call",
+                "offset": 61,
+                "operand_width": 4,
+                "target": 4863628
+              },
+              {
+                "kind": "direct_call",
+                "offset": 72,
+                "operand_width": 4,
+                "target": 4883036
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        },
+        {
+          "va": 4883616,
+          "size": 238,
+          "revision": "091",
+          "unit": "Geometry",
+          "symbol": "Geometry.MakeReflectionMatrix",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\091\\Source\\Base\\Geometry.pas",
+          "source_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+          "source_definition": {
+            "name": "MakeReflectionMatrix",
+            "line_start": 8505,
+            "line_end": 8535,
+            "pascal_only": true,
+            "prototype": "function MakeReflectionMatrix(const planePoint, planeNormal : TAffineVector) : TMatrix;"
+          },
+          "finding": {
+            "symbol": "Geometry.MakeReflectionMatrix",
+            "probe_address": 4256656,
+            "size": 238,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4229968
+              },
+              {
+                "kind": "image_memory",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4256896
+              },
+              {
+                "kind": "image_memory",
+                "offset": 35,
+                "operand_width": 4,
+                "target": 4256896
+              },
+              {
+                "kind": "image_memory",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4256900
+              },
+              {
+                "kind": "image_memory",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4256904
+              },
+              {
+                "kind": "image_memory",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4256904
+              },
+              {
+                "kind": "image_memory",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4256904
+              },
+              {
+                "kind": "image_memory",
+                "offset": 105,
+                "operand_width": 4,
+                "target": 4256896
+              },
+              {
+                "kind": "image_memory",
+                "offset": 111,
+                "operand_width": 4,
+                "target": 4256900
+              },
+              {
+                "kind": "image_memory",
+                "offset": 121,
+                "operand_width": 4,
+                "target": 4256904
+              },
+              {
+                "kind": "image_memory",
+                "offset": 142,
+                "operand_width": 4,
+                "target": 4256904
+              },
+              {
+                "kind": "image_memory",
+                "offset": 157,
+                "operand_width": 4,
+                "target": 4256904
+              },
+              {
+                "kind": "image_memory",
+                "offset": 178,
+                "operand_width": 4,
+                "target": 4256896
+              },
+              {
+                "kind": "image_memory",
+                "offset": 184,
+                "operand_width": 4,
+                "target": 4256900
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4883616,
+                "size": 238,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 15,
+                    "operand_width": 4,
+                    "target": 4860368
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 21,
+                    "operand_width": 4,
+                    "target": 4883856
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 35,
+                    "operand_width": 4,
+                    "target": 4883856
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 41,
+                    "operand_width": 4,
+                    "target": 4883860
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 50,
+                    "operand_width": 4,
+                    "target": 4883864
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 65,
+                    "operand_width": 4,
+                    "target": 4883864
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 85,
+                    "operand_width": 4,
+                    "target": 4883864
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 105,
+                    "operand_width": 4,
+                    "target": 4883856
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 111,
+                    "operand_width": 4,
+                    "target": 4883860
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 121,
+                    "operand_width": 4,
+                    "target": 4883864
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 142,
+                    "operand_width": 4,
+                    "target": 4883864
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 157,
+                    "operand_width": 4,
+                    "target": 4883864
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 178,
+                    "operand_width": 4,
+                    "target": 4883856
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 184,
+                    "operand_width": 4,
+                    "target": 4883860
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4883616,
+            "size": 238,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4860368
+              },
+              {
+                "kind": "image_memory",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4883856
+              },
+              {
+                "kind": "image_memory",
+                "offset": 35,
+                "operand_width": 4,
+                "target": 4883856
+              },
+              {
+                "kind": "image_memory",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4883860
+              },
+              {
+                "kind": "image_memory",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4883864
+              },
+              {
+                "kind": "image_memory",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4883864
+              },
+              {
+                "kind": "image_memory",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4883864
+              },
+              {
+                "kind": "image_memory",
+                "offset": 105,
+                "operand_width": 4,
+                "target": 4883856
+              },
+              {
+                "kind": "image_memory",
+                "offset": 111,
+                "operand_width": 4,
+                "target": 4883860
+              },
+              {
+                "kind": "image_memory",
+                "offset": 121,
+                "operand_width": 4,
+                "target": 4883864
+              },
+              {
+                "kind": "image_memory",
+                "offset": 142,
+                "operand_width": 4,
+                "target": 4883864
+              },
+              {
+                "kind": "image_memory",
+                "offset": 157,
+                "operand_width": 4,
+                "target": 4883864
+              },
+              {
+                "kind": "image_memory",
+                "offset": 178,
+                "operand_width": 4,
+                "target": 4883856
+              },
+              {
+                "kind": "image_memory",
+                "offset": 184,
+                "operand_width": 4,
+                "target": 4883860
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\091\\Geometry"
+        }
+      ],
+      "installation": "Only listed Pascal-only roots. All other upstream functions/initialization and inline ASM remain compiler-only and earn no source credit."
+    },
+    {
+      "revision": "1000714",
+      "unit": "VectorGeometry",
+      "label": "2006",
+      "source_directory": "pascal-glscene-math/2006",
+      "inputs": [
+        {
+          "name": "VectorGeometry.pas",
+          "sha256": "1af7ed69714b33d1f2da820095ed35fb642bce5f2a907b255ac497d604e8c98a"
+        },
+        {
+          "name": "VectorTypes.pas",
+          "sha256": "a860daa09e8f6d399b665ecee7d86f30437d0b4b3032c6fb8751677edd39b2e4"
+        },
+        {
+          "name": "GLScene.inc",
+          "sha256": "83053bda3fef24df728c7e2f90aeb8acc7f989b9cf01fae40bc15e09f748b43c"
+        }
+      ],
+      "roots": [
+        {
+          "va": 4864528,
+          "size": 51,
+          "revision": "1000714",
+          "unit": "VectorGeometry",
+          "symbol": "VectorGeometry.VectorReflect",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\1000714\\Source\\Base\\VectorGeometry.pas",
+          "source_sha256": "1af7ed69714b33d1f2da820095ed35fb642bce5f2a907b255ac497d604e8c98a",
+          "source_definition": {
+            "name": "VectorReflect",
+            "line_start": 4593,
+            "line_end": 4600,
+            "pascal_only": true,
+            "prototype": "function VectorReflect(const V, N: TAffineVector): TAffineVector;"
+          },
+          "finding": {
+            "symbol": "VectorGeometry.VectorReflect",
+            "probe_address": 4234040,
+            "size": 51,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4230172
+              },
+              {
+                "kind": "image_memory",
+                "offset": 25,
+                "operand_width": 4,
+                "target": 4234092
+              },
+              {
+                "kind": "direct_call",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4229016
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4864528,
+                "size": 51,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 19,
+                    "operand_width": 4,
+                    "target": 4860368
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 25,
+                    "operand_width": 4,
+                    "target": 4864580
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 43,
+                    "operand_width": 4,
+                    "target": 4859856
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4864528,
+            "size": 51,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4860368
+              },
+              {
+                "kind": "image_memory",
+                "offset": 25,
+                "operand_width": 4,
+                "target": 4864580
+              },
+              {
+                "kind": "direct_call",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4859856
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\1000714\\VectorGeometry"
+        },
+        {
+          "va": 4866112,
+          "size": 27,
+          "revision": "1000714",
+          "unit": "VectorGeometry",
+          "symbol": "VectorGeometry.CreateRotationMatrix",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\1000714\\Source\\Base\\VectorGeometry.pas",
+          "source_sha256": "1af7ed69714b33d1f2da820095ed35fb642bce5f2a907b255ac497d604e8c98a",
+          "source_definition": {
+            "name": "CreateRotationMatrix",
+            "line_start": 4912,
+            "line_end": 4919,
+            "pascal_only": true,
+            "prototype": "function CreateRotationMatrix(const anAxis : TVector; angle : Single) : TMatrix;"
+          },
+          "finding": {
+            "symbol": "VectorGeometry.CreateRotationMatrix",
+            "probe_address": 4235780,
+            "size": 27,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 17,
+                "operand_width": 4,
+                "target": 4235512
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4866112,
+                "size": 27,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 17,
+                    "operand_width": 4,
+                    "target": 4865844
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4866112,
+            "size": 27,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 17,
+                "operand_width": 4,
+                "target": 4865844
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\1000714\\VectorGeometry"
+        },
+        {
+          "va": 4876360,
+          "size": 198,
+          "revision": "1000714",
+          "unit": "VectorGeometry",
+          "symbol": "VectorGeometry.FastArcTan2",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\1000714\\Source\\Base\\VectorGeometry.pas",
+          "source_sha256": "1af7ed69714b33d1f2da820095ed35fb642bce5f2a907b255ac497d604e8c98a",
+          "source_definition": {
+            "name": "FastArcTan2",
+            "line_start": 6843,
+            "line_end": 6864,
+            "pascal_only": true,
+            "prototype": "function FastArcTan2(y, x : Single) : Single;"
+          },
+          "finding": {
+            "symbol": "VectorGeometry.FastArcTan2",
+            "probe_address": 4247848,
+            "size": 198,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 13,
+                "operand_width": 4,
+                "target": 4264956
+              },
+              {
+                "kind": "image_memory",
+                "offset": 26,
+                "operand_width": 4,
+                "target": 4248048
+              },
+              {
+                "kind": "image_memory",
+                "offset": 40,
+                "operand_width": 4,
+                "target": 4248048
+              },
+              {
+                "kind": "image_memory",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4264892
+              },
+              {
+                "kind": "image_memory",
+                "offset": 71,
+                "operand_width": 4,
+                "target": 4264892
+              },
+              {
+                "kind": "image_memory",
+                "offset": 89,
+                "operand_width": 4,
+                "target": 4264892
+              },
+              {
+                "kind": "image_memory",
+                "offset": 103,
+                "operand_width": 4,
+                "target": 4264896
+              },
+              {
+                "kind": "image_memory",
+                "offset": 118,
+                "operand_width": 4,
+                "target": 4248048
+              },
+              {
+                "kind": "image_memory",
+                "offset": 135,
+                "operand_width": 4,
+                "target": 4264892
+              },
+              {
+                "kind": "image_memory",
+                "offset": 149,
+                "operand_width": 4,
+                "target": 4264892
+              },
+              {
+                "kind": "image_memory",
+                "offset": 167,
+                "operand_width": 4,
+                "target": 4264892
+              },
+              {
+                "kind": "image_memory",
+                "offset": 181,
+                "operand_width": 4,
+                "target": 4264896
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4876360,
+                "size": 198,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 13,
+                    "operand_width": 4,
+                    "target": 9391148
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 26,
+                    "operand_width": 4,
+                    "target": 4876560
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 40,
+                    "operand_width": 4,
+                    "target": 4876560
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 57,
+                    "operand_width": 4,
+                    "target": 9391088
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 71,
+                    "operand_width": 4,
+                    "target": 9391088
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 89,
+                    "operand_width": 4,
+                    "target": 9391088
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 103,
+                    "operand_width": 4,
+                    "target": 9391092
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 118,
+                    "operand_width": 4,
+                    "target": 4876560
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 135,
+                    "operand_width": 4,
+                    "target": 9391088
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 149,
+                    "operand_width": 4,
+                    "target": 9391088
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 167,
+                    "operand_width": 4,
+                    "target": 9391088
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 181,
+                    "operand_width": 4,
+                    "target": 9391092
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4876360,
+            "size": 198,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 13,
+                "operand_width": 4,
+                "target": 9391148
+              },
+              {
+                "kind": "image_memory",
+                "offset": 26,
+                "operand_width": 4,
+                "target": 4876560
+              },
+              {
+                "kind": "image_memory",
+                "offset": 40,
+                "operand_width": 4,
+                "target": 4876560
+              },
+              {
+                "kind": "image_memory",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 9391088
+              },
+              {
+                "kind": "image_memory",
+                "offset": 71,
+                "operand_width": 4,
+                "target": 9391088
+              },
+              {
+                "kind": "image_memory",
+                "offset": 89,
+                "operand_width": 4,
+                "target": 9391088
+              },
+              {
+                "kind": "image_memory",
+                "offset": 103,
+                "operand_width": 4,
+                "target": 9391092
+              },
+              {
+                "kind": "image_memory",
+                "offset": 118,
+                "operand_width": 4,
+                "target": 4876560
+              },
+              {
+                "kind": "image_memory",
+                "offset": 135,
+                "operand_width": 4,
+                "target": 9391088
+              },
+              {
+                "kind": "image_memory",
+                "offset": 149,
+                "operand_width": 4,
+                "target": 9391088
+              },
+              {
+                "kind": "image_memory",
+                "offset": 167,
+                "operand_width": 4,
+                "target": 9391088
+              },
+              {
+                "kind": "image_memory",
+                "offset": 181,
+                "operand_width": 4,
+                "target": 9391092
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build\\1000714\\VectorGeometry"
+        }
+      ],
+      "installation": "Only listed Pascal-only roots. All other upstream functions/initialization and inline ASM remain compiler-only and earn no source credit."
+    }
+  ],
+  "selected_count": 40,
+  "selected_bytes": 2923,
+  "parent_commit": "a0df874c104adaf33f26d86cff457beeb9a2982f",
+  "scope": "Pure Pascal full-body source recovery; native ownership by pinned index and source ownership by detailed MAP line tables. No source credit for uninstalled upstream carrier functions or ASM."
+}

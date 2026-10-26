@@ -1,0 +1,774 @@
+[
+  {
+    "status": "selection_excluded",
+    "va": 4655572,
+    "reason": "Class ownership not established: shared VCL callback at 004709D4, unrelated destructor callee at 00506364, attenuation-like setters outside OSWScene without owner evidence. Byte similarity is not class identity."
+  },
+  {
+    "va": 4886908,
+    "status": "accepted",
+    "symbol": "VectorLists.QuickSortLists",
+    "bytes": 215
+  },
+  {
+    "va": 4887820,
+    "status": "accepted",
+    "symbol": "VectorLists.TBaseList.WriteToFiler",
+    "bytes": 70
+  },
+  {
+    "va": 4888060,
+    "status": "accepted",
+    "symbol": "VectorLists.TBaseList.SetCapacity",
+    "bytes": 46
+  },
+  {
+    "va": 4888200,
+    "status": "accepted",
+    "symbol": "VectorLists.TBaseList.BufferItem",
+    "bytes": 25
+  },
+  {
+    "va": 4888248,
+    "status": "accepted",
+    "symbol": "VectorLists.TBaseList.Flush",
+    "bytes": 12
+  },
+  {
+    "va": 4888908,
+    "status": "accepted",
+    "symbol": "VectorLists.TBaseVectorList.Normalize",
+    "bytes": 38
+  },
+  {
+    "va": 4889464,
+    "status": "accepted",
+    "symbol": "VectorLists.TBaseVectorList.GetItemAddress",
+    "bytes": 10
+  },
+  {
+    "va": 4889476,
+    "status": "proof_rejected",
+    "symbol": "VectorLists.TAffineVectorList.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 4890008,
+    "status": "accepted",
+    "symbol": "VectorLists.TAffineVectorList.Get",
+    "bytes": 30
+  },
+  {
+    "va": 4890144,
+    "status": "accepted",
+    "symbol": "VectorLists.TAffineVectorList.IndexOf",
+    "bytes": 65
+  },
+  {
+    "va": 4890336,
+    "status": "accepted",
+    "symbol": "VectorLists.TAffineVectorList.Translate",
+    "bytes": 14
+  },
+  {
+    "va": 4890604,
+    "status": "accepted",
+    "symbol": "VectorLists.TAffineVectorList.Normalize",
+    "bytes": 12
+  },
+  {
+    "va": 4891040,
+    "status": "accepted",
+    "symbol": "VectorLists.TVectorList.Add",
+    "bytes": 43
+  },
+  {
+    "va": 4891132,
+    "status": "accepted",
+    "symbol": "VectorLists.TVectorList.AddPoint",
+    "bytes": 33
+  },
+  {
+    "va": 4891640,
+    "status": "proof_rejected",
+    "symbol": "VectorLists.TTexPointList.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 4892184,
+    "status": "accepted",
+    "symbol": "VectorLists.TIntegerList.Get",
+    "bytes": 7
+  },
+  {
+    "va": 4892260,
+    "status": "accepted",
+    "symbol": "VectorLists.TIntegerList.Put",
+    "bytes": 7
+  },
+  {
+    "va": 4892676,
+    "status": "proof_rejected",
+    "symbol": "VectorLists.TByteList.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 4892852,
+    "status": "accepted",
+    "symbol": "VectorLists.TByteList.Put",
+    "bytes": 7
+  },
+  {
+    "status": "selection_excluded",
+    "va": 4893360,
+    "reason": "No assertion-free Pascal implementation with complete MAP source ownership in surveyed revisions"
+  },
+  {
+    "va": 5004272,
+    "status": "proof_rejected",
+    "symbol": "GLSilhouette.TGLSilhouette.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5004436,
+    "status": "accepted",
+    "symbol": "GLSilhouette.TGLSilhouette.Flush",
+    "bytes": 29
+  },
+  {
+    "va": 5004468,
+    "status": "proof_rejected",
+    "symbol": "GLSilhouette.TBaseConnectivity.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5004520,
+    "status": "proof_rejected",
+    "symbol": "GLSilhouette.TConnectivity.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5004684,
+    "status": "accepted",
+    "symbol": "GLSilhouette.TConnectivity.Destroy",
+    "bytes": 104
+  },
+  {
+    "va": 5004788,
+    "status": "accepted",
+    "symbol": "GLSilhouette.TConnectivity.Clear",
+    "bytes": 65
+  },
+  {
+    "va": 5005504,
+    "status": "accepted",
+    "symbol": "GLSilhouette.TConnectivity.ReuseOrFindVertexID",
+    "bytes": 127
+  },
+  {
+    "va": 5005632,
+    "status": "accepted",
+    "symbol": "GLSilhouette.TConnectivity.AddIndexedEdge",
+    "bytes": 149
+  },
+  {
+    "va": 5005784,
+    "status": "accepted",
+    "symbol": "GLSilhouette.TConnectivity.AddIndexedFace",
+    "bytes": 164
+  },
+  {
+    "status": "selection_excluded",
+    "va": 5019944,
+    "reason": "No assertion-free Pascal implementation with complete MAP source ownership in surveyed revisions"
+  },
+  {
+    "va": 5020072,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.DestroyHandle",
+    "bytes": 15
+  },
+  {
+    "va": 5020260,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.DeleteChildren",
+    "bytes": 62
+  },
+  {
+    "va": 5021040,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.Get",
+    "bytes": 31
+  },
+  {
+    "va": 5021072,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.GetCount",
+    "bytes": 14
+  },
+  {
+    "va": 5022560,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.GetAbsoluteDirection",
+    "bytes": 26
+  },
+  {
+    "va": 5022648,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.AbsoluteUp",
+    "bytes": 26
+  },
+  {
+    "va": 5022760,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.GetAbsolutePosition",
+    "bytes": 27
+  },
+  {
+    "va": 5023708,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.BoundingSphereRadius",
+    "bytes": 38
+  },
+  {
+    "va": 5024932,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.HasParent",
+    "bytes": 8
+  },
+  {
+    "va": 5027300,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.GetTurnAngle",
+    "bytes": 15
+  },
+  {
+    "va": 5027316,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.GetRollAngle",
+    "bytes": 15
+  },
+  {
+    "va": 5027632,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.GetIndex",
+    "bytes": 21
+  },
+  {
+    "va": 5027972,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.ClearStructureChanged",
+    "bytes": 9
+  },
+  {
+    "va": 5030472,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.NotifyChange",
+    "bytes": 32
+  },
+  {
+    "va": 5030504,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.GetMatrix",
+    "bytes": 32
+  },
+  {
+    "va": 5030536,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.MatrixAsAddress",
+    "bytes": 15
+  },
+  {
+    "va": 5031024,
+    "status": "accepted",
+    "symbol": "GLScene.TGLBaseSceneObject.SetScene",
+    "bytes": 71
+  },
+  {
+    "va": 5041796,
+    "status": "proof_rejected",
+    "symbol": "GLScene.TGLDirectOpenGL.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5046004,
+    "status": "accepted",
+    "symbol": "GLScene.TGLScene.BeginUpdate",
+    "bytes": 4
+  },
+  {
+    "va": 5046080,
+    "status": "proof_rejected",
+    "symbol": "GLScene.TGLScene.ReadState",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5049092,
+    "status": "proof_rejected",
+    "symbol": "GLScene.TGLFogEnvironment.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "status": "selection_excluded",
+    "va": 5051292,
+    "reason": "No assertion-free Pascal implementation with complete MAP source ownership in surveyed revisions"
+  },
+  {
+    "va": 5052752,
+    "status": "proof_rejected",
+    "symbol": "GLScene.TGLSceneBuffer.PushModelViewMatrix",
+    "reason": "unresolved_address_identity",
+    "detail": "unresolved_address_identity: 004619f8 -> 004c8b14 (image_memory)"
+  },
+  {
+    "va": 5056824,
+    "status": "accepted",
+    "symbol": "GLScene.TGLSceneBuffer.DoStructuralChange",
+    "bytes": 29
+  },
+  {
+    "va": 5057088,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.Destroy",
+    "bytes": 45
+  },
+  {
+    "va": 5057136,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.Notification",
+    "bytes": 49
+  },
+  {
+    "va": 5057188,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.CopyToTexture",
+    "bytes": 22
+  },
+  {
+    "va": 5057212,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.CopyToTexture",
+    "bytes": 41
+  },
+  {
+    "va": 5057256,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.SetBeforeRender",
+    "bytes": 28
+  },
+  {
+    "va": 5057284,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.GetBeforeRender",
+    "bytes": 21
+  },
+  {
+    "va": 5057308,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.SetPostRender",
+    "bytes": 28
+  },
+  {
+    "va": 5057336,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.GetPostRender",
+    "bytes": 21
+  },
+  {
+    "va": 5057360,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.SetAfterRender",
+    "bytes": 28
+  },
+  {
+    "va": 5057388,
+    "status": "accepted",
+    "symbol": "GLScene.TGLNonVisualViewer.GetAfterRender",
+    "bytes": 21
+  },
+  {
+    "va": 5150868,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.FindGLTextureImageClass",
+    "reason": "body_size_differs",
+    "detail": "body_size_differs"
+  },
+  {
+    "va": 5151036,
+    "status": "accepted",
+    "symbol": "GLTexture.IncludeTrailingBackslash",
+    "bytes": 61
+  },
+  {
+    "va": 5151112,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLColor.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5151180,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLColor.CreateInitialized",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5151320,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLColor.Initialize",
+    "bytes": 55
+  },
+  {
+    "va": 5151540,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLColor.DefineProperties",
+    "reason": "unresolved_address_identity",
+    "detail": "unresolved_address_identity: 004681dc -> 004e9b8c (image_immediate)"
+  },
+  {
+    "va": 5152888,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLTextureImage.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5155060,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLPictureImage.GetPicture",
+    "reason": "unresolved_address_identity",
+    "detail": "unresolved_address_identity: 00468b58 -> 004ea8ec (image_immediate)"
+  },
+  {
+    "va": 5156320,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLPicFileImage.SaveToFile",
+    "bytes": 10
+  },
+  {
+    "status": "selection_excluded",
+    "va": 5156956,
+    "reason": "Generic property/callback implementation has no independently established GLTexture class ownership at this address; no class identity inferred from equal instructions."
+  },
+  {
+    "va": 5158240,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLCubeMapImage.SetPicture",
+    "bytes": 24
+  },
+  {
+    "va": 5158272,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLShader.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5158372,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLShader.Destroy",
+    "bytes": 110
+  },
+  {
+    "va": 5158928,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLShader.RegisterUser",
+    "bytes": 33
+  },
+  {
+    "va": 5158964,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLShader.UnRegisterUser",
+    "bytes": 15
+  },
+  {
+    "va": 5160736,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLTexture.SetImage",
+    "reason": "unresolved_address_identity",
+    "detail": "unresolved_address_identity: 0046a834 -> 004ed95c (image_immediate)"
+  },
+  {
+    "va": 5160860,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLTexture.SetImageClassName",
+    "reason": "body_size_differs",
+    "detail": "body_size_differs"
+  },
+  {
+    "va": 5161024,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.GetImageClassName",
+    "bytes": 42
+  },
+  {
+    "va": 5161068,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetImageAlpha",
+    "bytes": 14
+  },
+  {
+    "va": 5161084,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetImageBrightness",
+    "bytes": 33
+  },
+  {
+    "va": 5161144,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetImageGamma",
+    "bytes": 33
+  },
+  {
+    "va": 5161220,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetMagFilter",
+    "bytes": 14
+  },
+  {
+    "va": 5161236,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetTextureMode",
+    "bytes": 14
+  },
+  {
+    "va": 5161368,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetEnabled",
+    "bytes": 9
+  },
+  {
+    "va": 5161488,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetTextureWrap",
+    "bytes": 14
+  },
+  {
+    "va": 5161504,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetMinFilter",
+    "bytes": 14
+  },
+  {
+    "va": 5161520,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.SetFilteringQuality",
+    "bytes": 14
+  },
+  {
+    "va": 5161632,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.GetMappingSCoordinates",
+    "bytes": 39
+  },
+  {
+    "va": 5161696,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.GetMappingTCoordinates",
+    "bytes": 39
+  },
+  {
+    "va": 5165376,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTexture.IsHandleAllocated",
+    "bytes": 11
+  },
+  {
+    "va": 5170288,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTextureExItem.NotifyChange",
+    "bytes": 15
+  },
+  {
+    "va": 5170304,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLTextureExItem.Apply",
+    "reason": "unresolved_address_identity",
+    "detail": "unresolved_address_identity: 00472784 -> 008fc87c (image_memory)"
+  },
+  {
+    "va": 5170476,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLTextureExItem.UnApply",
+    "reason": "unresolved_address_identity",
+    "detail": "unresolved_address_identity: 00472784 -> 008fc87c (image_memory)"
+  },
+  {
+    "va": 5170672,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTextureExItem.NotifyTexMapChange",
+    "bytes": 18
+  },
+  {
+    "va": 5171228,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLTextureEx.IsTextureEnabled",
+    "bytes": 95
+  },
+  {
+    "va": 5176464,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLMaterial.NotifyChange",
+    "bytes": 66
+  },
+  {
+    "va": 5179192,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLLibMaterial.GetDisplayName",
+    "bytes": 19
+  },
+  {
+    "status": "selection_excluded",
+    "va": 5179244,
+    "reason": "No assertion-free Pascal implementation with complete MAP source ownership in surveyed revisions"
+  },
+  {
+    "va": 5179472,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLLibMaterial.SetTextureOffset",
+    "bytes": 25
+  },
+  {
+    "va": 5179500,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLLibMaterial.SetTextureScale",
+    "bytes": 25
+  },
+  {
+    "va": 5179528,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLLibMaterial.SetTexture2Name",
+    "bytes": 57
+  },
+  {
+    "va": 5179588,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLLibMaterial.SetShader",
+    "bytes": 50
+  },
+  {
+    "va": 5179816,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLLibMaterial.CalculateTextureMatrix",
+    "bytes": 99
+  },
+  {
+    "va": 5180916,
+    "status": "proof_rejected",
+    "symbol": "GLTexture.TGLMaterialLibrary.Create",
+    "reason": "graph_segment_or_seh_reference",
+    "detail": "graph_segment_or_seh_reference"
+  },
+  {
+    "va": 5181064,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLMaterialLibrary.Loaded",
+    "bytes": 20
+  },
+  {
+    "va": 5181140,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLMaterialLibrary.SetMaterials",
+    "bytes": 13
+  },
+  {
+    "va": 5185628,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLMaterialLibrary.AddTextureMaterial",
+    "bytes": 88
+  },
+  {
+    "va": 5185716,
+    "status": "accepted",
+    "symbol": "GLTexture.TGLMaterialLibrary.LibMaterialByName",
+    "bytes": 16
+  },
+  {
+    "va": 5185732,
+    "status": "accepted",
+    "symbol": "GLTexture.ConvertWinColor",
+    "bytes": 104
+  },
+  {
+    "status": "selection_excluded",
+    "va": 5268324,
+    "reason": "Class ownership not established: shared VCL callback at 004709D4, unrelated destructor callee at 00506364, attenuation-like setters outside OSWScene without owner evidence. Byte similarity is not class identity."
+  },
+  {
+    "status": "selection_excluded",
+    "va": 5328436,
+    "reason": "Generic property/callback implementation has no independently established GLTexture class ownership at this address; no class identity inferred from equal instructions."
+  },
+  {
+    "status": "selection_excluded",
+    "va": 5632860,
+    "reason": "Class ownership not established: shared VCL callback at 004709D4, unrelated destructor callee at 00506364, attenuation-like setters outside OSWScene without owner evidence. Byte similarity is not class identity."
+  },
+  {
+    "status": "selection_excluded",
+    "va": 8644392,
+    "reason": "Generic property/callback implementation has no independently established GLTexture class ownership at this address; no class identity inferred from equal instructions."
+  },
+  {
+    "status": "selection_excluded",
+    "va": 8966012,
+    "reason": "Class ownership not established: shared VCL callback at 004709D4, unrelated destructor callee at 00506364, attenuation-like setters outside OSWScene without owner evidence. Byte similarity is not class identity."
+  },
+  {
+    "va": 8975196,
+    "status": "accepted",
+    "symbol": "GLState.TGLStateCache.SetGLPolygonMode",
+    "bytes": 104
+  },
+  {
+    "va": 8975336,
+    "status": "accepted",
+    "symbol": "GLState.TGLStateCache.SetGLMaterialColors",
+    "bytes": 258
+  },
+  {
+    "va": 8976096,
+    "status": "accepted",
+    "symbol": "GLState.TGLStateCache.SetGLMaterialAlphaChannel",
+    "bytes": 61
+  },
+  {
+    "va": 8976704,
+    "status": "accepted",
+    "symbol": "GLState.TGLStateCache.ResetGLTextureMatrix",
+    "bytes": 46
+  },
+  {
+    "va": 8976752,
+    "status": "accepted",
+    "symbol": "GLState.TGLStateCache.InvertGLFrontFace",
+    "bytes": 41
+  },
+  {
+    "va": 8976796,
+    "status": "accepted",
+    "symbol": "GLState.TGLStateCache.ResetGLFrontFace",
+    "bytes": 22
+  },
+  {
+    "va": 8976892,
+    "status": "accepted",
+    "symbol": "GLState.TGLStateCache.ResetAll",
+    "bytes": 33
+  },
+  {
+    "status": "selection_excluded",
+    "va": 9242396,
+    "reason": "Generic property/callback implementation has no independently established GLTexture class ownership at this address; no class identity inferred from equal instructions."
+  }
+]

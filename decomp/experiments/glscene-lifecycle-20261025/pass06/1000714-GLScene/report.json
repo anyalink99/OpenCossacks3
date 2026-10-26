@@ -1,0 +1,982 @@
+{
+  "functions": [
+    {
+      "name": "Apply_004EE480",
+      "symbol": "GLTexture.TGLTextureExItem.Apply",
+      "va": 5170304,
+      "size": 170,
+      "source_definition": {
+        "line_start": 4087,
+        "line_end": 4110,
+        "prototype": "procedure TGLTextureExItem.Apply(var rci : TRenderContextInfo);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTextureExItem.Apply",
+        0
+      ],
+      "compiled_va": 4655704,
+      "baseline_sha256": "eade898779c7fd6c875b4c5891abc8c2ee12f801eca93fae17eb5f4965f36379",
+      "compiled_size": 170,
+      "indexed_bytes": 170,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "51d678e8e4435e654623595deed5dfff5a6400102f8e8c91c138f62e4205a8da",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        3,
+        5,
+        2,
+        6,
+        3,
+        5,
+        1,
+        5,
+        2,
+        2,
+        5,
+        5,
+        5,
+        4,
+        2,
+        5,
+        2,
+        3,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        5,
+        4,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 14,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4651564,
+          "native_target": 5161380,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "12ddffff",
+          "dependency": null
+        },
+        {
+          "offset": 22,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4655871,
+          "native_target": 5170471,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8d000000",
+          "dependency": null
+        },
+        {
+          "offset": 36,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4675460,
+          "native_target": 9422972,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "7cc88f00",
+          "dependency": null
+        },
+        {
+          "offset": 50,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340760,
+          "native_target": 4914548,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "be18fcff",
+          "dependency": null
+        },
+        {
+          "offset": 55,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340840,
+          "native_target": 4914636,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1119fcff",
+          "dependency": null
+        },
+        {
+          "offset": 64,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655776,
+          "native_target": 5170376,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 66,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340720,
+          "native_target": 4914508,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8618fcff",
+          "dependency": null
+        },
+        {
+          "offset": 71,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655785,
+          "native_target": 5170385,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "09",
+          "dependency": null
+        },
+        {
+          "offset": 77,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340728,
+          "native_target": 4914516,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8318fcff",
+          "dependency": null
+        },
+        {
+          "offset": 87,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340760,
+          "native_target": 4914548,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "9918fcff",
+          "dependency": null
+        },
+        {
+          "offset": 97,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4675460,
+          "native_target": 9422972,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "7cc88f00",
+          "dependency": null
+        },
+        {
+          "offset": 111,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655828,
+          "native_target": 5170428,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "dependency": null
+        },
+        {
+          "offset": 118,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4652608,
+          "native_target": 5162900,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "9ae2ffff",
+          "dependency": null
+        },
+        {
+          "offset": 123,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655867,
+          "native_target": 5170467,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "27",
+          "dependency": null
+        },
+        {
+          "offset": 128,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655847,
+          "native_target": 5170447,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "dependency": null
+        },
+        {
+          "offset": 137,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4653356,
+          "native_target": 5163960,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "abe6ffff",
+          "dependency": null
+        },
+        {
+          "offset": 142,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655867,
+          "native_target": 5170467,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "14",
+          "dependency": null
+        },
+        {
+          "offset": 147,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655867,
+          "native_target": 5170467,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 159,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4653388,
+          "native_target": 5163992,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "b5e6ffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.GetEnabled",
+          "overload_ordinal": 0,
+          "compiled_va": 4651564,
+          "native_va": 5161380,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "named_opengl_procedure_slot",
+          "name": "glActiveTextureARB",
+          "compiled_cell": 4675460,
+          "native_cell": 9422972,
+          "abi": "procedure(target: GLenum); stdcall; 32-bit unsigned enum",
+          "compiled_loader": {
+            "assignment": 4342491,
+            "name_literal": 4348612,
+            "slot": 4680168,
+            "bytes_sha256": "10d65c87013aed30d313d8542a2e5c43b4f78d185152b70244bc403badb79f9f",
+            "wrapper": {
+              "address": 4341088,
+              "sha256": "180b51bde616ecce94efb12a77a1edc52243fb23bcb082766634b3f786d5fdfb",
+              "import_thunk": 4341080,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "native_loader": {
+            "assignment": 4921006,
+            "name_literal": 4939312,
+            "slot": 9445744,
+            "bytes_sha256": "baca240c7f8ce77b172913193d0294bb04d5941072fea170a436f8e0266fc071",
+            "wrapper": {
+              "address": 4915964,
+              "sha256": "385ec30f67aa18fd7baf36ab8cb4fc436fd5e773a91d4c33e5900d6b2ff79da6",
+              "import_thunk": 4915004,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "ownership": "Engine procedure slot populated by its original wglGetProcAddress(\"glActiveTextureARB\") assignment. No slot content or OpenGL context is replaced."
+        },
+        {
+          "kind": "named_opengl_procedure_slot",
+          "name": "glActiveTextureARB",
+          "compiled_cell": 4675460,
+          "native_cell": 9422972,
+          "abi": "procedure(target: GLenum); stdcall; 32-bit unsigned enum",
+          "compiled_loader": {
+            "assignment": 4342491,
+            "name_literal": 4348612,
+            "slot": 4680168,
+            "bytes_sha256": "10d65c87013aed30d313d8542a2e5c43b4f78d185152b70244bc403badb79f9f",
+            "wrapper": {
+              "address": 4341088,
+              "sha256": "180b51bde616ecce94efb12a77a1edc52243fb23bcb082766634b3f786d5fdfb",
+              "import_thunk": 4341080,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "native_loader": {
+            "assignment": 4921006,
+            "name_literal": 4939312,
+            "slot": 9445744,
+            "bytes_sha256": "baca240c7f8ce77b172913193d0294bb04d5941072fea170a436f8e0266fc071",
+            "wrapper": {
+              "address": 4915964,
+              "sha256": "385ec30f67aa18fd7baf36ab8cb4fc436fd5e773a91d4c33e5900d6b2ff79da6",
+              "import_thunk": 4915004,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "ownership": "Engine procedure slot populated by its original wglGetProcAddress(\"glActiveTextureARB\") assignment. No slot content or OpenGL context is replaced."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "OpenGL1x.glMatrixMode",
+          "overload_ordinal": 0,
+          "compiled_va": 4340760,
+          "native_va": 4914548,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "OpenGL1x.glPushMatrix",
+          "overload_ordinal": 0,
+          "compiled_va": 4340840,
+          "native_va": 4914636,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "OpenGL1x.glLoadIdentity",
+          "overload_ordinal": 0,
+          "compiled_va": 4340720,
+          "native_va": 4914508,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "OpenGL1x.glLoadMatrixf",
+          "overload_ordinal": 0,
+          "compiled_va": 4340728,
+          "native_va": 4914516,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "OpenGL1x.glMatrixMode",
+          "overload_ordinal": 0,
+          "compiled_va": 4340760,
+          "native_va": 4914548,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "named_opengl_procedure_slot",
+          "name": "glActiveTextureARB",
+          "compiled_cell": 4675460,
+          "native_cell": 9422972,
+          "abi": "procedure(target: GLenum); stdcall; 32-bit unsigned enum",
+          "compiled_loader": {
+            "assignment": 4342491,
+            "name_literal": 4348612,
+            "slot": 4680168,
+            "bytes_sha256": "10d65c87013aed30d313d8542a2e5c43b4f78d185152b70244bc403badb79f9f",
+            "wrapper": {
+              "address": 4341088,
+              "sha256": "180b51bde616ecce94efb12a77a1edc52243fb23bcb082766634b3f786d5fdfb",
+              "import_thunk": 4341080,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "native_loader": {
+            "assignment": 4921006,
+            "name_literal": 4939312,
+            "slot": 9445744,
+            "bytes_sha256": "baca240c7f8ce77b172913193d0294bb04d5941072fea170a436f8e0266fc071",
+            "wrapper": {
+              "address": 4915964,
+              "sha256": "385ec30f67aa18fd7baf36ab8cb4fc436fd5e773a91d4c33e5900d6b2ff79da6",
+              "import_thunk": 4915004,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "ownership": "Engine procedure slot populated by its original wglGetProcAddress(\"glActiveTextureARB\") assignment. No slot content or OpenGL context is replaced."
+        },
+        {
+          "kind": "named_opengl_procedure_slot",
+          "name": "glActiveTextureARB",
+          "compiled_cell": 4675460,
+          "native_cell": 9422972,
+          "abi": "procedure(target: GLenum); stdcall; 32-bit unsigned enum",
+          "compiled_loader": {
+            "assignment": 4342491,
+            "name_literal": 4348612,
+            "slot": 4680168,
+            "bytes_sha256": "10d65c87013aed30d313d8542a2e5c43b4f78d185152b70244bc403badb79f9f",
+            "wrapper": {
+              "address": 4341088,
+              "sha256": "180b51bde616ecce94efb12a77a1edc52243fb23bcb082766634b3f786d5fdfb",
+              "import_thunk": 4341080,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "native_loader": {
+            "assignment": 4921006,
+            "name_literal": 4939312,
+            "slot": 9445744,
+            "bytes_sha256": "baca240c7f8ce77b172913193d0294bb04d5941072fea170a436f8e0266fc071",
+            "wrapper": {
+              "address": 4915964,
+              "sha256": "385ec30f67aa18fd7baf36ab8cb4fc436fd5e773a91d4c33e5900d6b2ff79da6",
+              "import_thunk": 4915004,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "ownership": "Engine procedure slot populated by its original wglGetProcAddress(\"glActiveTextureARB\") assignment. No slot content or OpenGL context is replaced."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.Apply",
+          "overload_ordinal": 0,
+          "compiled_va": 4652608,
+          "native_va": 5162900,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.ApplyAsTexture2",
+          "overload_ordinal": 0,
+          "compiled_va": 4653356,
+          "native_va": 5163960,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.ApplyAsTextureN",
+          "overload_ordinal": 0,
+          "compiled_va": 4653388,
+          "native_va": 5163992,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 57
+    },
+    {
+      "name": "UnApply_004EE52C",
+      "symbol": "GLTexture.TGLTextureExItem.UnApply",
+      "va": 5170476,
+      "size": 126,
+      "source_definition": {
+        "line_start": 4110,
+        "line_end": 4130,
+        "prototype": "procedure TGLTextureExItem.UnApply(var rci : TRenderContextInfo);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTextureExItem.UnApply",
+        0
+      ],
+      "compiled_va": 4655876,
+      "baseline_sha256": "c4767439606044678469448403a0ecaac810889bfcf5a1855bc702d7ba8c8c29",
+      "compiled_size": 126,
+      "indexed_bytes": 126,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "3dfa473724cb5b146479b4585da4ccb23ced2ffe297d550f982fd53cc95bba4c",
+      "instruction_sizes": [
+        1,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        5,
+        3,
+        5,
+        1,
+        5,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        4,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4656000,
+          "native_target": 5170600,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "73",
+          "dependency": null
+        },
+        {
+          "offset": 15,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655902,
+          "native_target": 5170502,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "dependency": null
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4653256,
+          "native_target": 5163812,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "e0e5ffff",
+          "dependency": null
+        },
+        {
+          "offset": 25,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655939,
+          "native_target": 5170539,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "25",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655919,
+          "native_target": 5170519,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "dependency": null
+        },
+        {
+          "offset": 37,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4653372,
+          "native_target": 5163976,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "73e6ffff",
+          "dependency": null
+        },
+        {
+          "offset": 42,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655939,
+          "native_target": 5170539,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "14",
+          "dependency": null
+        },
+        {
+          "offset": 47,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4655939,
+          "native_target": 5170539,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 59,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4653772,
+          "native_target": 5165096,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "bdeaffff",
+          "dependency": null
+        },
+        {
+          "offset": 73,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4675460,
+          "native_target": 9422972,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "7cc88f00",
+          "dependency": null
+        },
+        {
+          "offset": 87,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340760,
+          "native_target": 4914548,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ed17fcff",
+          "dependency": null
+        },
+        {
+          "offset": 92,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340816,
+          "native_target": 4914620,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3018fcff",
+          "dependency": null
+        },
+        {
+          "offset": 102,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340760,
+          "native_target": 4914548,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "de17fcff",
+          "dependency": null
+        },
+        {
+          "offset": 112,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4675460,
+          "native_target": 9422972,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "7cc88f00",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.UnApply",
+          "overload_ordinal": 0,
+          "compiled_va": 4653256,
+          "native_va": 5163812,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.UnApplyAsTexture2",
+          "overload_ordinal": 0,
+          "compiled_va": 4653372,
+          "native_va": 5163976,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.UnApplyAsTextureN",
+          "overload_ordinal": 0,
+          "compiled_va": 4653772,
+          "native_va": 5165096,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "named_opengl_procedure_slot",
+          "name": "glActiveTextureARB",
+          "compiled_cell": 4675460,
+          "native_cell": 9422972,
+          "abi": "procedure(target: GLenum); stdcall; 32-bit unsigned enum",
+          "compiled_loader": {
+            "assignment": 4342491,
+            "name_literal": 4348612,
+            "slot": 4680168,
+            "bytes_sha256": "10d65c87013aed30d313d8542a2e5c43b4f78d185152b70244bc403badb79f9f",
+            "wrapper": {
+              "address": 4341088,
+              "sha256": "180b51bde616ecce94efb12a77a1edc52243fb23bcb082766634b3f786d5fdfb",
+              "import_thunk": 4341080,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "native_loader": {
+            "assignment": 4921006,
+            "name_literal": 4939312,
+            "slot": 9445744,
+            "bytes_sha256": "baca240c7f8ce77b172913193d0294bb04d5941072fea170a436f8e0266fc071",
+            "wrapper": {
+              "address": 4915964,
+              "sha256": "385ec30f67aa18fd7baf36ab8cb4fc436fd5e773a91d4c33e5900d6b2ff79da6",
+              "import_thunk": 4915004,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "ownership": "Engine procedure slot populated by its original wglGetProcAddress(\"glActiveTextureARB\") assignment. No slot content or OpenGL context is replaced."
+        },
+        {
+          "kind": "named_opengl_procedure_slot",
+          "name": "glActiveTextureARB",
+          "compiled_cell": 4675460,
+          "native_cell": 9422972,
+          "abi": "procedure(target: GLenum); stdcall; 32-bit unsigned enum",
+          "compiled_loader": {
+            "assignment": 4342491,
+            "name_literal": 4348612,
+            "slot": 4680168,
+            "bytes_sha256": "10d65c87013aed30d313d8542a2e5c43b4f78d185152b70244bc403badb79f9f",
+            "wrapper": {
+              "address": 4341088,
+              "sha256": "180b51bde616ecce94efb12a77a1edc52243fb23bcb082766634b3f786d5fdfb",
+              "import_thunk": 4341080,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "native_loader": {
+            "assignment": 4921006,
+            "name_literal": 4939312,
+            "slot": 9445744,
+            "bytes_sha256": "baca240c7f8ce77b172913193d0294bb04d5941072fea170a436f8e0266fc071",
+            "wrapper": {
+              "address": 4915964,
+              "sha256": "385ec30f67aa18fd7baf36ab8cb4fc436fd5e773a91d4c33e5900d6b2ff79da6",
+              "import_thunk": 4915004,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "ownership": "Engine procedure slot populated by its original wglGetProcAddress(\"glActiveTextureARB\") assignment. No slot content or OpenGL context is replaced."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "OpenGL1x.glMatrixMode",
+          "overload_ordinal": 0,
+          "compiled_va": 4340760,
+          "native_va": 4914548,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "OpenGL1x.glPopMatrix",
+          "overload_ordinal": 0,
+          "compiled_va": 4340816,
+          "native_va": 4914620,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "OpenGL1x.glMatrixMode",
+          "overload_ordinal": 0,
+          "compiled_va": 4340760,
+          "native_va": 4914548,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "named_opengl_procedure_slot",
+          "name": "glActiveTextureARB",
+          "compiled_cell": 4675460,
+          "native_cell": 9422972,
+          "abi": "procedure(target: GLenum); stdcall; 32-bit unsigned enum",
+          "compiled_loader": {
+            "assignment": 4342491,
+            "name_literal": 4348612,
+            "slot": 4680168,
+            "bytes_sha256": "10d65c87013aed30d313d8542a2e5c43b4f78d185152b70244bc403badb79f9f",
+            "wrapper": {
+              "address": 4341088,
+              "sha256": "180b51bde616ecce94efb12a77a1edc52243fb23bcb082766634b3f786d5fdfb",
+              "import_thunk": 4341080,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "native_loader": {
+            "assignment": 4921006,
+            "name_literal": 4939312,
+            "slot": 9445744,
+            "bytes_sha256": "baca240c7f8ce77b172913193d0294bb04d5941072fea170a436f8e0266fc071",
+            "wrapper": {
+              "address": 4915964,
+              "sha256": "385ec30f67aa18fd7baf36ab8cb4fc436fd5e773a91d4c33e5900d6b2ff79da6",
+              "import_thunk": 4915004,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "ownership": "Engine procedure slot populated by its original wglGetProcAddress(\"glActiveTextureARB\") assignment. No slot content or OpenGL context is replaced."
+        },
+        {
+          "kind": "named_opengl_procedure_slot",
+          "name": "glActiveTextureARB",
+          "compiled_cell": 4675460,
+          "native_cell": 9422972,
+          "abi": "procedure(target: GLenum); stdcall; 32-bit unsigned enum",
+          "compiled_loader": {
+            "assignment": 4342491,
+            "name_literal": 4348612,
+            "slot": 4680168,
+            "bytes_sha256": "10d65c87013aed30d313d8542a2e5c43b4f78d185152b70244bc403badb79f9f",
+            "wrapper": {
+              "address": 4341088,
+              "sha256": "180b51bde616ecce94efb12a77a1edc52243fb23bcb082766634b3f786d5fdfb",
+              "import_thunk": 4341080,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "native_loader": {
+            "assignment": 4921006,
+            "name_literal": 4939312,
+            "slot": 9445744,
+            "bytes_sha256": "baca240c7f8ce77b172913193d0294bb04d5941072fea170a436f8e0266fc071",
+            "wrapper": {
+              "address": 4915964,
+              "sha256": "385ec30f67aa18fd7baf36ab8cb4fc436fd5e773a91d4c33e5900d6b2ff79da6",
+              "import_thunk": 4915004,
+              "dll": "opengl32.dll",
+              "symbol": "wglGetProcAddress"
+            }
+          },
+          "ownership": "Engine procedure slot populated by its original wglGetProcAddress(\"glActiveTextureARB\") assignment. No slot content or OpenGL context is replaced."
+        }
+      ],
+      "instructions": 42
+    }
+  ]
+}

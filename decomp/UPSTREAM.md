@@ -28,8 +28,8 @@ https://github.com/cutec-chris/GLScene at commit
 `Source/base/glvectorgeometry.pas`, `Source/base/glpersistentclasses.pas`).
 Names and collection/scene/vector/persistence patterns are useful clues,
 not proof of the game's exact revision. The inspected code differs from the
-game in parent classes, layouts and nil handling. No whole GLScene unit is
-vendored: reconstructed Pascal and per-instruction assembly implementations are
+game in parent classes, layouts and nil handling. The initial recovery did not
+vendor whole GLScene units: reconstructed Pascal and per-instruction assembly implementations are
 checked against game bytes, including reference operands and constant contents.
 The geometry source records semantic names where exact original spellings or
 unit ownership are not proved. The native 3DNow instruction path is preserved
@@ -41,6 +41,18 @@ at offset 4 (not an invented instance field), no GUID and five method adapters;
 reconstructed source and generated interface ABI are compared separately. Stock
 TStringStream is imported from the D7 DCU after a link-time probe establishes
 its native class layout identity; this does not recover its RTL source.
+
+The authorized GLScene math batch of 25 October additionally preserves historical
+0.9.1 Geometry/VectorTypes and 1.0.0.0714 VectorGeometry/VectorTypes as hash-pinned
+compiler carriers under `recovered/pascal-glscene-math`. Original upstream notices
+remain in those files. Only the forty independently proved Pascal-only roots in
+the installation whitelist are counted/installed; other functions, inline ASM
+and initialization are not recovered source credit. One documented `{$C-}`
+carrier directive removes path-dependent assertion metadata from uninstalled
+helpers; no selected routine contains Assert. See the module guide and
+`experiments/glscene-math-batch-20261025/carrier-adapters.json` for exact source
+hashes, boundary contracts and limits. This does not identify the game's exact
+GLScene revision or install an upstream renderer.
 # NASM для смешанной сборки
 
 `mixed setup` использует официальный portable NASM 3.01:
@@ -53,3 +65,22 @@ https://www.nasm.us/pub/nasm/releasebuilds/3.01/win64/nasm-3.01-win64.zip
 DDisasm, GTIRB, petool, pcrecomp и rev.ng в него не импортированы. Они были
 исследованы как альтернативы. Первый реализованный путь использует уже
 проверенный native index и сохраняет адреса без зависимости от Linux/WSL.
+
+The subsequent authorized 127-candidate GLScene stage vendors source-pinned
+0.9.1, SVN 2003-12-31 / 2004-06-30, and 1.0.0.0714 dependency carriers under
+recovered/pascal-glscene-scene. Original notices are retained. Only 93 explicitly
+proved Pascal bodies are installed/credited. See module API/ownership contract,
+experiments/glscene-scene-batch-20261025/selection.json and archived upstream
+download/hash manifests. Flat includes and uninstalled C- assertion metadata are
+documented adaptations. GetMappingTCoordinates uses YHmgVector rather than the
+historical XHmgVector; the complete native vector and caller bytes prove it.
+The native fork is named OSW in RTTI; no exact upstream revision is asserted.
+
+The subsequent lifecycle stage preserves four separate source-pinned historical
+carriers under recovered/pascal-glscene-lifecycle with their original notices.
+All 22 new full Pascal methods are whitelisted; separate native ABI callback
+views, RTL/writer identities and retained OpenGL loader code earn no source credit
+and are never installed. The inherited C-/include and T-coordinate adaptations
+remain recorded. One unexecuted export retains ReadExtensions solely for its
+named loader/import proof. NativeCallbacks.pas is a new borrowed ABI view of the
+modified OSW callback layout/dispatch, not a whole native owning class definition.

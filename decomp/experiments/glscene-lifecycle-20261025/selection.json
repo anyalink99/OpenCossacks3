@@ -1,0 +1,3913 @@
+{
+  "groups": [
+    {
+      "revision": "svn-2003-12-31-winpaths",
+      "label": "svn-2003-12-31-GLScene",
+      "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+      "search": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source",
+      "roots": [
+        {
+          "va": 4889476,
+          "size": 67,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TAffineVectorList.Create",
+          "source_definition": {
+            "line_start": 1058,
+            "line_end": 1067,
+            "prototype": "constructor TAffineVectorList.Create;"
+          },
+          "finding": {
+            "symbol": "VectorLists.TAffineVectorList.Create",
+            "probe_address": 4350944,
+            "size": 67,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4349096
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4889476,
+                "size": 67,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 10,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 30,
+                    "operand_width": 4,
+                    "target": 4887612
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 48,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4889476,
+            "size": 67,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4887612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\Base\\VectorLists.pas"
+        },
+        {
+          "va": 4891640,
+          "size": 67,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TTexPointList.Create",
+          "source_definition": {
+            "line_start": 1611,
+            "line_end": 1620,
+            "prototype": "constructor TTexPointList.Create;"
+          },
+          "finding": {
+            "symbol": "VectorLists.TTexPointList.Create",
+            "probe_address": 4351916,
+            "size": 67,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4349096
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4891640,
+                "size": 67,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 10,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 30,
+                    "operand_width": 4,
+                    "target": 4887612
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 48,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4891640,
+            "size": 67,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4887612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\Base\\VectorLists.pas"
+        },
+        {
+          "va": 5004272,
+          "size": 98,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLSilhouette",
+          "symbol": "GLSilhouette.TGLSilhouette.Create",
+          "source_definition": {
+            "line_start": 168,
+            "line_end": 178,
+            "prototype": "constructor TGLSilhouette.Create;"
+          },
+          "finding": {
+            "symbol": "GLSilhouette.TGLSilhouette.Create",
+            "probe_address": 4579940,
+            "size": 98,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4206852
+              },
+              {
+                "kind": "image_memory",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4348180
+              },
+              {
+                "kind": "direct_call",
+                "offset": 35,
+                "operand_width": 4,
+                "target": 4351400
+              },
+              {
+                "kind": "image_memory",
+                "offset": 45,
+                "operand_width": 4,
+                "target": 4348520
+              },
+              {
+                "kind": "direct_call",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4352072
+              },
+              {
+                "kind": "image_memory",
+                "offset": 60,
+                "operand_width": 4,
+                "target": 4348520
+              },
+              {
+                "kind": "direct_call",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4352072
+              },
+              {
+                "kind": "direct_call",
+                "offset": 79,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5004272,
+                "size": 98,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 10,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 23,
+                    "operand_width": 4,
+                    "target": 4212036
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 30,
+                    "operand_width": 4,
+                    "target": 4885164
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 35,
+                    "operand_width": 4,
+                    "target": 4890848
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 45,
+                    "operand_width": 4,
+                    "target": 4885852
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 50,
+                    "operand_width": 4,
+                    "target": 4891876
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 60,
+                    "operand_width": 4,
+                    "target": 4885852
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 65,
+                    "operand_width": 4,
+                    "target": 4891876
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 79,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5004272,
+            "size": 98,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4212036
+              },
+              {
+                "kind": "image_memory",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4885164
+              },
+              {
+                "kind": "direct_call",
+                "offset": 35,
+                "operand_width": 4,
+                "target": 4890848
+              },
+              {
+                "kind": "image_memory",
+                "offset": 45,
+                "operand_width": 4,
+                "target": 4885852
+              },
+              {
+                "kind": "direct_call",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4891876
+              },
+              {
+                "kind": "image_memory",
+                "offset": 60,
+                "operand_width": 4,
+                "target": 4885852
+              },
+              {
+                "kind": "direct_call",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4891876
+              },
+              {
+                "kind": "direct_call",
+                "offset": 79,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLSilhouette.pas"
+        },
+        {
+          "va": 5041796,
+          "size": 65,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLScene",
+          "symbol": "GLScene.TGLDirectOpenGL.Create",
+          "source_definition": {
+            "line_start": 5013,
+            "line_end": 5021,
+            "prototype": "constructor TGLDirectOpenGL.Create(AOwner: TComponent);"
+          },
+          "finding": {
+            "symbol": "GLScene.TGLDirectOpenGL.Create",
+            "probe_address": 4609276,
+            "size": 65,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4606120
+              },
+              {
+                "kind": "image_memory",
+                "offset": 32,
+                "operand_width": 1,
+                "target": 4609344
+              },
+              {
+                "kind": "direct_call",
+                "offset": 46,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5041796,
+                "size": 65,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 10,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 23,
+                    "operand_width": 4,
+                    "target": 5033992
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 32,
+                    "operand_width": 1,
+                    "target": 5041864
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 46,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5041796,
+            "size": 65,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 5033992
+              },
+              {
+                "kind": "image_memory",
+                "offset": 32,
+                "operand_width": 1,
+                "target": 5041864
+              },
+              {
+                "kind": "direct_call",
+                "offset": 46,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLScene.pas"
+        },
+        {
+          "va": 5046080,
+          "size": 97,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLScene",
+          "symbol": "GLScene.TGLScene.ReadState",
+          "source_definition": {
+            "line_start": 5600,
+            "line_end": 5615,
+            "prototype": "procedure TGLScene.ReadState(Reader: TReader);"
+          },
+          "finding": {
+            "symbol": "GLScene.TGLScene.ReadState",
+            "probe_address": 4612508,
+            "size": 85,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 25,
+                "operand_width": 4,
+                "target": 4612593
+              },
+              {
+                "kind": "direct_call",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4328608
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 70,
+                "operand_width": 4,
+                "target": 4612600
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5046080,
+                "size": 85,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 25,
+                    "operand_width": 4,
+                    "target": 5046165
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 57,
+                    "operand_width": 4,
+                    "target": 4384800
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 70,
+                    "operand_width": 4,
+                    "target": 5046172
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5046080,
+            "size": 85,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 25,
+                "operand_width": 4,
+                "target": 5046165
+              },
+              {
+                "kind": "direct_call",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4384800
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 70,
+                "operand_width": 4,
+                "target": 5046172
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLScene.pas",
+          "indexed_size": 85,
+          "tail_ownership": {
+            "va": 5046080,
+            "indexed_end": 5046165,
+            "end": 5046177,
+            "upper_next_entry": 5046180,
+            "tail_sha256": "d145d58b7ed321436d187e13bb84a140d47adc03486c765ac8038691b0ecb5ee",
+            "layout": {
+              "kind": "d7_edx_zeroed_readstate_finally",
+              "entry": 5046080,
+              "end": 5046177,
+              "handler": 5046165,
+              "runtime": 4214044,
+              "cleanup": 5046154,
+              "continuation": 5046172,
+              "registration": 5046101,
+              "unlink": 5046141,
+              "fs_instructions": [
+                5046109,
+                5046112,
+                5046146
+              ]
+            },
+            "basis": "Native TOSWScene VMT slot 5 identifies entry. Exact relocated EDX registration, EAX unlink and HandleFinally cleanup/continuation independently bound complete tail; no indexed chunk owns it."
+          }
+        },
+        {
+          "va": 5049092,
+          "size": 124,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLScene",
+          "symbol": "GLScene.TGLFogEnvironment.Create",
+          "source_definition": {
+            "line_start": 5955,
+            "line_end": 5968,
+            "prototype": "constructor TGLFogEnvironment.Create(Owner : TPersistent);"
+          },
+          "finding": {
+            "symbol": "GLScene.TGLFogEnvironment.Create",
+            "probe_address": 4614224,
+            "size": 124,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4648844
+              },
+              {
+                "kind": "image_memory",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 4593144
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4207332
+              },
+              {
+                "kind": "image_memory",
+                "offset": 49,
+                "operand_width": 4,
+                "target": 4658976
+              },
+              {
+                "kind": "image_memory",
+                "offset": 63,
+                "operand_width": 4,
+                "target": 4620552
+              },
+              {
+                "kind": "direct_call",
+                "offset": 68,
+                "operand_width": 4,
+                "target": 4626948
+              },
+              {
+                "kind": "direct_call",
+                "offset": 104,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5049092,
+                "size": 124,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 11,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 28,
+                    "operand_width": 4,
+                    "target": 8980352
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 36,
+                    "operand_width": 4,
+                    "target": 5016412
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 41,
+                    "operand_width": 4,
+                    "target": 4212528
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 49,
+                    "operand_width": 4,
+                    "target": 9423324
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 63,
+                    "operand_width": 4,
+                    "target": 5139620
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 68,
+                    "operand_width": 4,
+                    "target": 5151180
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 104,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5049092,
+            "size": 124,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 8980352
+              },
+              {
+                "kind": "image_memory",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 5016412
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4212528
+              },
+              {
+                "kind": "image_memory",
+                "offset": 49,
+                "operand_width": 4,
+                "target": 9423324
+              },
+              {
+                "kind": "image_memory",
+                "offset": 63,
+                "operand_width": 4,
+                "target": 5139620
+              },
+              {
+                "kind": "direct_call",
+                "offset": 68,
+                "operand_width": 4,
+                "target": 5151180
+              },
+              {
+                "kind": "direct_call",
+                "offset": 104,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLScene.pas"
+        },
+        {
+          "va": 5150868,
+          "size": 166,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.FindGLTextureImageClass",
+          "source_definition": {
+            "line_start": 1544,
+            "line_end": 1563,
+            "prototype": "function FindGLTextureImageClass(const className : String) : TGLTextureImageClass;"
+          },
+          "finding": {
+            "symbol": "GLTexture.FindGLTextureImageClass",
+            "probe_address": 4626636,
+            "size": 149,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4626785
+              },
+              {
+                "kind": "image_memory",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4664960
+              },
+              {
+                "kind": "image_memory",
+                "offset": 49,
+                "operand_width": 4,
+                "target": 4664960
+              },
+              {
+                "kind": "image_memory",
+                "offset": 67,
+                "operand_width": 4,
+                "target": 4664960
+              },
+              {
+                "kind": "direct_call",
+                "offset": 72,
+                "operand_width": 4,
+                "target": 4293536
+              },
+              {
+                "kind": "direct_call",
+                "offset": 87,
+                "operand_width": 4,
+                "target": 4206724
+              },
+              {
+                "kind": "direct_call",
+                "offset": 101,
+                "operand_width": 4,
+                "target": 4211152
+              },
+              {
+                "kind": "direct_call",
+                "offset": 112,
+                "operand_width": 4,
+                "target": 4211576
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 136,
+                "operand_width": 4,
+                "target": 4626792
+              },
+              {
+                "kind": "direct_call",
+                "offset": 144,
+                "operand_width": 4,
+                "target": 4210540
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5150868,
+                "size": 149,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 24,
+                    "operand_width": 4,
+                    "target": 5151017
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 41,
+                    "operand_width": 4,
+                    "target": 9449148
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 49,
+                    "operand_width": 4,
+                    "target": 9449148
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 67,
+                    "operand_width": 4,
+                    "target": 9449148
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 72,
+                    "operand_width": 4,
+                    "target": 4345168
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 87,
+                    "operand_width": 4,
+                    "target": 4211908
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 101,
+                    "operand_width": 4,
+                    "target": 4216420
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 112,
+                    "operand_width": 4,
+                    "target": 4216844
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 136,
+                    "operand_width": 4,
+                    "target": 5151024
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 144,
+                    "operand_width": 4,
+                    "target": 4215808
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5150868,
+            "size": 149,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 5151017
+              },
+              {
+                "kind": "image_memory",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 9449148
+              },
+              {
+                "kind": "image_memory",
+                "offset": 49,
+                "operand_width": 4,
+                "target": 9449148
+              },
+              {
+                "kind": "image_memory",
+                "offset": 67,
+                "operand_width": 4,
+                "target": 9449148
+              },
+              {
+                "kind": "direct_call",
+                "offset": 72,
+                "operand_width": 4,
+                "target": 4345168
+              },
+              {
+                "kind": "direct_call",
+                "offset": 87,
+                "operand_width": 4,
+                "target": 4211908
+              },
+              {
+                "kind": "direct_call",
+                "offset": 101,
+                "operand_width": 4,
+                "target": 4216420
+              },
+              {
+                "kind": "direct_call",
+                "offset": 112,
+                "operand_width": 4,
+                "target": 4216844
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 136,
+                "operand_width": 4,
+                "target": 5151024
+              },
+              {
+                "kind": "direct_call",
+                "offset": 144,
+                "operand_width": 4,
+                "target": 4215808
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas",
+          "indexed_size": 149,
+          "tail_ownership": {
+            "va": 5150868,
+            "indexed_end": 5151017,
+            "end": 5151034,
+            "upper_next_entry": 5151036,
+            "tail_sha256": "f1a911e2a4db5bac922f71380b5752813da9090ada5479a50c28b46a908dbc5c",
+            "basis": "Existing strict native finally_layout + relocated handler/continuation + exact HandleFinally identity; next indexed function bounds tail and no indexed chunk owns it."
+          }
+        },
+        {
+          "va": 5151112,
+          "size": 65,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLColor.Create",
+          "source_definition": {
+            "line_start": 1621,
+            "line_end": 1629,
+            "prototype": "constructor TGLColor.Create(AOwner: TPersistent);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLColor.Create",
+            "probe_address": 4626880,
+            "size": 65,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4648844
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4657800
+              },
+              {
+                "kind": "direct_call",
+                "offset": 35,
+                "operand_width": 4,
+                "target": 4627088
+              },
+              {
+                "kind": "direct_call",
+                "offset": 46,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5151112,
+                "size": 65,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 10,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 23,
+                    "operand_width": 4,
+                    "target": 8980352
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 28,
+                    "operand_width": 4,
+                    "target": 9394380
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 35,
+                    "operand_width": 4,
+                    "target": 5151320
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 46,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5151112,
+            "size": 65,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 8980352
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 9394380
+              },
+              {
+                "kind": "direct_call",
+                "offset": 35,
+                "operand_width": 4,
+                "target": 5151320
+              },
+              {
+                "kind": "direct_call",
+                "offset": 46,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas"
+        },
+        {
+          "va": 5151180,
+          "size": 86,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLColor.CreateInitialized",
+          "source_definition": {
+            "line_start": 1629,
+            "line_end": 1639,
+            "prototype": "constructor TGLColor.CreateInitialized(AOwner : TPersistent; const color : TColorVector;\n                                       changeEvent : TNotifyEvent = nil);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLColor.CreateInitialized",
+            "probe_address": 4626948,
+            "size": 86,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 4627088
+              },
+              {
+                "kind": "direct_call",
+                "offset": 63,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5151180,
+                "size": 86,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 14,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 38,
+                    "operand_width": 4,
+                    "target": 5151320
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 63,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5151180,
+            "size": 86,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 5151320
+              },
+              {
+                "kind": "direct_call",
+                "offset": 63,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas"
+        },
+        {
+          "va": 5151540,
+          "size": 71,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLColor.DefineProperties",
+          "source_definition": {
+            "line_start": 1701,
+            "line_end": 1710,
+            "prototype": "procedure TGLColor.DefineProperties(Filer: TFiler);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLColor.DefineProperties",
+            "probe_address": 4627272,
+            "size": 71,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 12,
+                "operand_width": 4,
+                "target": 4295304
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 18,
+                "operand_width": 4,
+                "target": 4627360
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4627380
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4335088
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 56,
+                "operand_width": 4,
+                "target": 4627352
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5151540,
+                "size": 71,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 12,
+                    "operand_width": 4,
+                    "target": 4347780
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 18,
+                    "operand_width": 4,
+                    "target": 5151628
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 24,
+                    "operand_width": 4,
+                    "target": 5151648
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 41,
+                    "operand_width": 4,
+                    "target": 4864048
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 56,
+                    "operand_width": 4,
+                    "target": 5151620
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5151540,
+            "size": 71,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 12,
+                "operand_width": 4,
+                "target": 4347780
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 18,
+                "operand_width": 4,
+                "target": 5151628
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 5151648
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4864048
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 56,
+                "operand_width": 4,
+                "target": 5151620
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas"
+        },
+        {
+          "va": 5152888,
+          "size": 75,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLTextureImage.Create",
+          "source_definition": {
+            "line_start": 1963,
+            "line_end": 1971,
+            "prototype": "constructor TGLTextureImage.Create(AOwner: TPersistent);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLTextureImage.Create",
+            "probe_address": 4628056,
+            "size": 75,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4648844
+              },
+              {
+                "kind": "image_memory",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 4623408
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4207332
+              },
+              {
+                "kind": "direct_call",
+                "offset": 55,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5152888,
+                "size": 75,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 11,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 28,
+                    "operand_width": 4,
+                    "target": 8980352
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 36,
+                    "operand_width": 4,
+                    "target": 5144156
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 41,
+                    "operand_width": 4,
+                    "target": 4212528
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 55,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5152888,
+            "size": 75,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 8980352
+              },
+              {
+                "kind": "image_memory",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 5144156
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4212528
+              },
+              {
+                "kind": "direct_call",
+                "offset": 55,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas"
+        },
+        {
+          "va": 5155060,
+          "size": 43,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLPictureImage.GetPicture",
+          "source_definition": {
+            "line_start": 2284,
+            "line_end": 2295,
+            "prototype": "function TGLPictureImage.GetPicture : TGLPicture;"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLPictureImage.GetPicture",
+            "probe_address": 4629980,
+            "size": 43,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 13,
+                "operand_width": 4,
+                "target": 4357096
+              },
+              {
+                "kind": "direct_call",
+                "offset": 18,
+                "operand_width": 4,
+                "target": 4373216
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 33,
+                "operand_width": 4,
+                "target": 4629968
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5155060,
+                "size": 43,
+                "references": [
+                  {
+                    "kind": "image_memory",
+                    "offset": 13,
+                    "operand_width": 4,
+                    "target": 4392400
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 18,
+                    "operand_width": 4,
+                    "target": 4410712
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 33,
+                    "operand_width": 4,
+                    "target": 5155052
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5155060,
+            "size": 43,
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 13,
+                "operand_width": 4,
+                "target": 4392400
+              },
+              {
+                "kind": "direct_call",
+                "offset": 18,
+                "operand_width": 4,
+                "target": 4410712
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 33,
+                "operand_width": 4,
+                "target": 5155052
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas"
+        },
+        {
+          "va": 5158272,
+          "size": 97,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLShader.Create",
+          "source_definition": {
+            "line_start": 2683,
+            "line_end": 2694,
+            "prototype": "constructor TGLShader.Create(AOwner : TComponent);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLShader.Create",
+            "probe_address": 4632820,
+            "size": 97,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "image_memory",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4283056
+              },
+              {
+                "kind": "direct_call",
+                "offset": 29,
+                "operand_width": 4,
+                "target": 4206852
+              },
+              {
+                "kind": "image_memory",
+                "offset": 39,
+                "operand_width": 4,
+                "target": 4571760
+              },
+              {
+                "kind": "direct_call",
+                "offset": 44,
+                "operand_width": 4,
+                "target": 4574808
+              },
+              {
+                "kind": "direct_call",
+                "offset": 66,
+                "operand_width": 4,
+                "target": 4327488
+              },
+              {
+                "kind": "direct_call",
+                "offset": 77,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5158272,
+                "size": 97,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 11,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 24,
+                    "operand_width": 4,
+                    "target": 4334420
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 29,
+                    "operand_width": 4,
+                    "target": 4212036
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 39,
+                    "operand_width": 4,
+                    "target": 4977356
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 44,
+                    "operand_width": 4,
+                    "target": 4982180
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 66,
+                    "operand_width": 4,
+                    "target": 4383680
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 77,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5158272,
+            "size": 97,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "image_memory",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4334420
+              },
+              {
+                "kind": "direct_call",
+                "offset": 29,
+                "operand_width": 4,
+                "target": 4212036
+              },
+              {
+                "kind": "image_memory",
+                "offset": 39,
+                "operand_width": 4,
+                "target": 4977356
+              },
+              {
+                "kind": "direct_call",
+                "offset": 44,
+                "operand_width": 4,
+                "target": 4982180
+              },
+              {
+                "kind": "direct_call",
+                "offset": 66,
+                "operand_width": 4,
+                "target": 4383680
+              },
+              {
+                "kind": "direct_call",
+                "offset": 77,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas"
+        },
+        {
+          "va": 5160736,
+          "size": 122,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLTexture.SetImage",
+          "source_definition": {
+            "line_start": 2949,
+            "line_end": 2967,
+            "prototype": "procedure TGLTexture.SetImage(AValue: TGLTextureImage);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLTexture.SetImage",
+            "probe_address": 4634572,
+            "size": 122,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4206716
+              },
+              {
+                "kind": "direct_call",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4206716
+              },
+              {
+                "kind": "direct_call",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 4206900
+              },
+              {
+                "kind": "direct_call",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4206716
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4639108
+              },
+              {
+                "kind": "direct_call",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4206900
+              },
+              {
+                "kind": "image_memory",
+                "offset": 94,
+                "operand_width": 4,
+                "target": 4621772
+              },
+              {
+                "kind": "direct_call",
+                "offset": 99,
+                "operand_width": 4,
+                "target": 4630048
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 114,
+                "operand_width": 4,
+                "target": 4639108
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5160736,
+                "size": 122,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 15,
+                    "operand_width": 4,
+                    "target": 4211896
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 24,
+                    "operand_width": 4,
+                    "target": 4211896
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 36,
+                    "operand_width": 4,
+                    "target": 4212084
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 43,
+                    "operand_width": 4,
+                    "target": 4211896
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 65,
+                    "operand_width": 4,
+                    "target": 5167452
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 85,
+                    "operand_width": 4,
+                    "target": 4212084
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 94,
+                    "operand_width": 4,
+                    "target": 5141240
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 99,
+                    "operand_width": 4,
+                    "target": 5155128
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 114,
+                    "operand_width": 4,
+                    "target": 5167452
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5160736,
+            "size": 122,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4211896
+              },
+              {
+                "kind": "direct_call",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4211896
+              },
+              {
+                "kind": "direct_call",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 4212084
+              },
+              {
+                "kind": "direct_call",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4211896
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 5167452
+              },
+              {
+                "kind": "direct_call",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4212084
+              },
+              {
+                "kind": "image_memory",
+                "offset": 94,
+                "operand_width": 4,
+                "target": 5141240
+              },
+              {
+                "kind": "direct_call",
+                "offset": 99,
+                "operand_width": 4,
+                "target": 5155128
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 114,
+                "operand_width": 4,
+                "target": 5167452
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas"
+        },
+        {
+          "va": 5160860,
+          "size": 161,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLTexture.SetImageClassName",
+          "source_definition": {
+            "line_start": 2967,
+            "line_end": 2979,
+            "prototype": "procedure TGLTexture.SetImageClassName(const val : String);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLTexture.SetImageClassName",
+            "probe_address": 4634696,
+            "size": 147,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 25,
+                "operand_width": 4,
+                "target": 4634843
+              },
+              {
+                "kind": "direct_call",
+                "offset": 51,
+                "operand_width": 4,
+                "target": 4206724
+              },
+              {
+                "kind": "direct_call",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4211152
+              },
+              {
+                "kind": "direct_call",
+                "offset": 75,
+                "operand_width": 4,
+                "target": 4211576
+              },
+              {
+                "kind": "direct_call",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4206900
+              },
+              {
+                "kind": "direct_call",
+                "offset": 92,
+                "operand_width": 4,
+                "target": 4626636
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 114,
+                "operand_width": 4,
+                "target": 4639108
+              },
+              {
+                "kind": "direct_call",
+                "offset": 121,
+                "operand_width": 4,
+                "target": 4634552
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 134,
+                "operand_width": 4,
+                "target": 4634850
+              },
+              {
+                "kind": "direct_call",
+                "offset": 142,
+                "operand_width": 4,
+                "target": 4210540
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5160860,
+                "size": 147,
+                "references": [
+                  {
+                    "kind": "image_immediate",
+                    "offset": 25,
+                    "operand_width": 4,
+                    "target": 5161007
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 51,
+                    "operand_width": 4,
+                    "target": 4211908
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 65,
+                    "operand_width": 4,
+                    "target": 4216420
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 75,
+                    "operand_width": 4,
+                    "target": 4216844
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 85,
+                    "operand_width": 4,
+                    "target": 4212084
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 92,
+                    "operand_width": 4,
+                    "target": 5150868
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 114,
+                    "operand_width": 4,
+                    "target": 5167452
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 121,
+                    "operand_width": 4,
+                    "target": 5160276
+                  },
+                  {
+                    "kind": "image_immediate",
+                    "offset": 134,
+                    "operand_width": 4,
+                    "target": 5161014
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 142,
+                    "operand_width": 4,
+                    "target": 4215808
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5160860,
+            "size": 147,
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 25,
+                "operand_width": 4,
+                "target": 5161007
+              },
+              {
+                "kind": "direct_call",
+                "offset": 51,
+                "operand_width": 4,
+                "target": 4211908
+              },
+              {
+                "kind": "direct_call",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4216420
+              },
+              {
+                "kind": "direct_call",
+                "offset": 75,
+                "operand_width": 4,
+                "target": 4216844
+              },
+              {
+                "kind": "direct_call",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4212084
+              },
+              {
+                "kind": "direct_call",
+                "offset": 92,
+                "operand_width": 4,
+                "target": 5150868
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 114,
+                "operand_width": 4,
+                "target": 5167452
+              },
+              {
+                "kind": "direct_call",
+                "offset": 121,
+                "operand_width": 4,
+                "target": 5160276
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 134,
+                "operand_width": 4,
+                "target": 5161014
+              },
+              {
+                "kind": "direct_call",
+                "offset": 142,
+                "operand_width": 4,
+                "target": 4215808
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLTexture.pas",
+          "indexed_size": 147,
+          "tail_ownership": {
+            "va": 5160860,
+            "indexed_end": 5161007,
+            "end": 5161021,
+            "upper_next_entry": 5161024,
+            "tail_sha256": "779958549ba2c56143f829ca3e54b6bf01cc4e2a1382dbb2b38459d3d6b51840",
+            "basis": "Existing strict native finally_layout + relocated handler/continuation + exact HandleFinally identity; next indexed function bounds tail and no indexed chunk owns it."
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "file": "ApplicationFileIO.pas",
+          "original_sha256": "2ea5637a04b395c98c5065ddddf787e7f0ff7cb8d7d460f046fffaa3abdc8e22",
+          "adapted_sha256": "ee8422e6a24daf25035ebc89c919c0285795c8c68b89010f7949eab6170e6f53"
+        },
+        {
+          "file": "GeometryBB.pas",
+          "original_sha256": "6053489b04392315fe4943e509a93a7c70d47589774b6d3cea520707a93623a0",
+          "adapted_sha256": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260"
+        },
+        {
+          "file": "GLContext.pas",
+          "original_sha256": "c4124e757c66efc67d72c260d38a06a6fd4db03f81f583ca5052dbb79c802a14",
+          "adapted_sha256": "4c7d8e57c411a258529e9a09864f55d3166fc8c39314f16c99a4053cb215baed"
+        },
+        {
+          "file": "GLCrossPlatform.pas",
+          "original_sha256": "2d7b5e760600e82716a0af0f8bad37334dadb24128e050c36bcbcf3fdc4ca938",
+          "adapted_sha256": "626ab512b62aac33841d89dd3191e7d91cb7c8d3a426605d5a6d344c8fad7863"
+        },
+        {
+          "file": "GLGraphics.pas",
+          "original_sha256": "90560d4cfed36f3147b501cbd66f1cb24f93bf2c62b9192fa548de34134266b0",
+          "adapted_sha256": "de1c6a9c4d833cc209cee4ea9c341b7f1a050955323f98b48c05d9657fbead54"
+        },
+        {
+          "file": "GLMisc.pas",
+          "original_sha256": "49750262fde88226cb0ec082a4844b468029c732e8da503c2b4b7d9e9cbfb15a",
+          "adapted_sha256": "f2846a83c0fa2dc3d579fd15dfab49a59b7ff95f7c8c2a234e820f38b97d2e33"
+        },
+        {
+          "file": "GLScene.pas",
+          "original_sha256": "26dae2daf820d137bb1db5e4faa6a45f42eaa1204a5acbb6e5179ce64428f16d",
+          "adapted_sha256": "8d9c7a10ae6dc0517e9fe25c81f56c751c952599460433d88e694e1c11ed88bd"
+        },
+        {
+          "file": "GLSilhouette.pas",
+          "original_sha256": "044e181ac659bcb85424bdd74a379a4b9a993d3d547827bd212cc6bc264a4413",
+          "adapted_sha256": "c13e213eab65ebfdfcb0a60e07979c5e8b896c9926649b48a8027168ba7cd051"
+        },
+        {
+          "file": "GLState.pas",
+          "original_sha256": "b5e071994793a69d56bc61cf9c42244182589254afeadf19b4fd60962620e292",
+          "adapted_sha256": "657c764830f98f75c86087aa09ccf5f2fb91ec85c47a9bdd49d58712807b8684"
+        },
+        {
+          "file": "GLStrings.pas",
+          "original_sha256": "036db3711a45e28d3a01fc3aee4b2437cb7c812476c9fa67821156642128162c",
+          "adapted_sha256": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5"
+        },
+        {
+          "file": "GLTexture.pas",
+          "original_sha256": "be4f3b6f591eb06ace05ab9507a36c598880df84c1320ef46ef41acba826a36d",
+          "adapted_sha256": "71e21b536a3b075800a8131ce2aa082db2d1db480f2f5feef7348f2e20520efb",
+          "native_adaptation": "GetMappingTCoordinates: XHmgVector -> YHmgVector, independently checked against full native vector bytes and full caller body."
+        },
+        {
+          "file": "GLUtils.pas",
+          "original_sha256": "832a53a799447b95b1f9a0b5a26215153a2bec35307008a512c47aaece5984c4",
+          "adapted_sha256": "00ea9ae6e38dccfd5fd2d82ec97ac319de103ffe231ab48adea192553b59adbf"
+        },
+        {
+          "file": "OpenGL1x.pas",
+          "original_sha256": "17bd3654b6d392d36974f2d2fc174df81aa37cc4c4f048446d95bd25355a3f06",
+          "adapted_sha256": "ea8db7133cba34d031b10c61c68b1a87d062fdc6eaf99054230aae5a08d78584"
+        },
+        {
+          "file": "PersistentClasses.pas",
+          "original_sha256": "8da2de6ac744b28ca98844a822bb648a0f16f0020d4a6e89768f96907e361c3c",
+          "adapted_sha256": "d6b107b70156560553b87823c530b516d85fa5cedc17846a3283a78070c2a2e9"
+        },
+        {
+          "file": "Spline.pas",
+          "original_sha256": "69a82d304e38e386289137e4116fa7e2726419cd5a7f59c750fccaef425c6543",
+          "adapted_sha256": "7b67c81848e5f668e0750483433e2c1b005252f803fcd892d122aa03f3b0a15e"
+        },
+        {
+          "file": "VectorGeometry.pas",
+          "original_sha256": "4b81a132680db8f2f1326c9c07473ee1eb926d528e9392289c34301656d21370",
+          "adapted_sha256": "9833a14c599cafad329a193b27cd739081ccc2868ce33ffe2b1896915ef2ddaf"
+        },
+        {
+          "file": "VectorLists.pas",
+          "original_sha256": "6859f8dabc84171e19f50374d82d91504be3fba72d4f80df95980ed043e6d081",
+          "adapted_sha256": "9c60acbd6b7fd2e144fa1e9205ce94d93601448da285ead7bde3d059fdb6c0d3"
+        },
+        {
+          "file": "VectorTypes.pas",
+          "original_sha256": "b26a80044c25fc19ac6870b1e2ce9aa3bcabcdf3f752dae8a7437079cea86221",
+          "adapted_sha256": "9498154fd39eed3078e6575f94b07f5952b3bf83354b54dce5f8fd24c497af7d"
+        },
+        {
+          "file": "XCollection.pas",
+          "original_sha256": "d68a950d89969362a8827aa9140796b1e516456c10918f41650fd36544ff69c2",
+          "adapted_sha256": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c"
+        },
+        {
+          "file": "XOpenGL.pas",
+          "original_sha256": "e0c7746fb714a1e59a69a02e891f21bbd42371b0f3c942adb19e09fe668e99b5",
+          "adapted_sha256": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+        },
+        {
+          "file": "BUTTONS.RES",
+          "original_sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+          "adapted_sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "file": "CONTROLS.RES",
+          "original_sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+          "adapted_sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "file": "EXTDLGS.RES",
+          "original_sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+          "adapted_sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "file": "GLScene.inc",
+          "original_sha256": "b63f3da3c25b9d684bba3708b8912195271f29fe8dff326b500830b9d67095d6",
+          "adapted_sha256": "b63f3da3c25b9d684bba3708b8912195271f29fe8dff326b500830b9d67095d6"
+        },
+        {
+          "file": "GeometryCatalogProbe.dpr",
+          "original_sha256": "2c6d93cfb134eba4e245ba06a9e2a9baaaada7865242ee079d94a4e26096e17b",
+          "adapted_sha256": "2c6d93cfb134eba4e245ba06a9e2a9baaaada7865242ee079d94a4e26096e17b"
+        }
+      ],
+      "source_directory": "pascal-glscene-lifecycle/svn-2003-12-31-GLScene",
+      "units": [
+        "GLScene",
+        "GLSilhouette",
+        "GLTexture",
+        "VectorLists"
+      ],
+      "historical_source_directory": "pascal-glscene-scene/svn-2003-12-31-GLScene"
+    },
+    {
+      "revision": "svn-2003-12-31-winpaths",
+      "label": "svn-2003-12-31-GLObjects",
+      "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLObjects",
+      "search": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source",
+      "roots": [
+        {
+          "va": 4892676,
+          "size": 67,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TByteList.Create",
+          "source_definition": {
+            "line_start": 2390,
+            "line_end": 2399,
+            "prototype": "constructor TByteList.Create;"
+          },
+          "finding": {
+            "symbol": "VectorLists.TByteList.Create",
+            "probe_address": 4355804,
+            "size": 67,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4352056
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 4892676,
+                "size": 67,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 10,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 30,
+                    "operand_width": 4,
+                    "target": 4887612
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 48,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 4892676,
+            "size": 67,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4887612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLObjects",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\Base\\VectorLists.pas"
+        },
+        {
+          "va": 5004468,
+          "size": 35,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLSilhouette",
+          "symbol": "GLSilhouette.TBaseConnectivity.Create",
+          "source_definition": {
+            "line_start": 315,
+            "line_end": 320,
+            "prototype": "constructor TBaseConnectivity.Create(PrecomputeFaceNormal: boolean);"
+          },
+          "finding": {
+            "symbol": "GLSilhouette.TBaseConnectivity.Create",
+            "probe_address": 4583912,
+            "size": 35,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 20,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5004468,
+                "size": 35,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 8,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 20,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5004468,
+            "size": 35,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 8,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 20,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLObjects",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLSilhouette.pas"
+        },
+        {
+          "va": 5004520,
+          "size": 163,
+          "revision": "svn-2003-12-31-winpaths",
+          "unit": "GLSilhouette",
+          "symbol": "GLSilhouette.TConnectivity.Create",
+          "source_definition": {
+            "line_start": 341,
+            "line_end": 358,
+            "prototype": "constructor TConnectivity.Create(PrecomputeFaceNormal : boolean);"
+          },
+          "finding": {
+            "symbol": "GLSilhouette.TConnectivity.Create",
+            "probe_address": 4583964,
+            "size": 163,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "image_memory",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4351652
+              },
+              {
+                "kind": "direct_call",
+                "offset": 33,
+                "operand_width": 4,
+                "target": 4355804
+              },
+              {
+                "kind": "image_memory",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4351320
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4355296
+              },
+              {
+                "kind": "image_memory",
+                "offset": 58,
+                "operand_width": 4,
+                "target": 4350784
+              },
+              {
+                "kind": "direct_call",
+                "offset": 63,
+                "operand_width": 4,
+                "target": 4353916
+              },
+              {
+                "kind": "image_memory",
+                "offset": 73,
+                "operand_width": 4,
+                "target": 4351320
+              },
+              {
+                "kind": "direct_call",
+                "offset": 78,
+                "operand_width": 4,
+                "target": 4355296
+              },
+              {
+                "kind": "image_memory",
+                "offset": 88,
+                "operand_width": 4,
+                "target": 4351320
+              },
+              {
+                "kind": "direct_call",
+                "offset": 93,
+                "operand_width": 4,
+                "target": 4355296
+              },
+              {
+                "kind": "image_memory",
+                "offset": 106,
+                "operand_width": 4,
+                "target": 4351320
+              },
+              {
+                "kind": "direct_call",
+                "offset": 111,
+                "operand_width": 4,
+                "target": 4355296
+              },
+              {
+                "kind": "image_memory",
+                "offset": 121,
+                "operand_width": 4,
+                "target": 4350784
+              },
+              {
+                "kind": "direct_call",
+                "offset": 126,
+                "operand_width": 4,
+                "target": 4353916
+              },
+              {
+                "kind": "direct_call",
+                "offset": 142,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5004520,
+                "size": 163,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 14,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 28,
+                    "operand_width": 4,
+                    "target": 4886260
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 33,
+                    "operand_width": 4,
+                    "target": 4892676
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 43,
+                    "operand_width": 4,
+                    "target": 4885852
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 48,
+                    "operand_width": 4,
+                    "target": 4891876
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 58,
+                    "operand_width": 4,
+                    "target": 4884908
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 63,
+                    "operand_width": 4,
+                    "target": 4889476
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 73,
+                    "operand_width": 4,
+                    "target": 4885852
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 78,
+                    "operand_width": 4,
+                    "target": 4891876
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 88,
+                    "operand_width": 4,
+                    "target": 4885852
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 93,
+                    "operand_width": 4,
+                    "target": 4891876
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 106,
+                    "operand_width": 4,
+                    "target": 4885852
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 111,
+                    "operand_width": 4,
+                    "target": 4891876
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 121,
+                    "operand_width": 4,
+                    "target": 4884908
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 126,
+                    "operand_width": 4,
+                    "target": 4889476
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 142,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5004520,
+            "size": 163,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "image_memory",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4886260
+              },
+              {
+                "kind": "direct_call",
+                "offset": 33,
+                "operand_width": 4,
+                "target": 4892676
+              },
+              {
+                "kind": "image_memory",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4885852
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4891876
+              },
+              {
+                "kind": "image_memory",
+                "offset": 58,
+                "operand_width": 4,
+                "target": 4884908
+              },
+              {
+                "kind": "direct_call",
+                "offset": 63,
+                "operand_width": 4,
+                "target": 4889476
+              },
+              {
+                "kind": "image_memory",
+                "offset": 73,
+                "operand_width": 4,
+                "target": 4885852
+              },
+              {
+                "kind": "direct_call",
+                "offset": 78,
+                "operand_width": 4,
+                "target": 4891876
+              },
+              {
+                "kind": "image_memory",
+                "offset": 88,
+                "operand_width": 4,
+                "target": 4885852
+              },
+              {
+                "kind": "direct_call",
+                "offset": 93,
+                "operand_width": 4,
+                "target": 4891876
+              },
+              {
+                "kind": "image_memory",
+                "offset": 106,
+                "operand_width": 4,
+                "target": 4885852
+              },
+              {
+                "kind": "direct_call",
+                "offset": 111,
+                "operand_width": 4,
+                "target": 4891876
+              },
+              {
+                "kind": "image_memory",
+                "offset": 121,
+                "operand_width": 4,
+                "target": 4884908
+              },
+              {
+                "kind": "direct_call",
+                "offset": 126,
+                "operand_width": 4,
+                "target": 4889476
+              },
+              {
+                "kind": "direct_call",
+                "offset": 142,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-final\\svn-2003-12-31-winpaths\\GLObjects",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2003-12-31-winpaths\\trunk\\Source\\GLSilhouette.pas"
+        }
+      ],
+      "inputs": [
+        {
+          "file": "ApplicationFileIO.pas",
+          "original_sha256": "2ea5637a04b395c98c5065ddddf787e7f0ff7cb8d7d460f046fffaa3abdc8e22",
+          "adapted_sha256": "ee8422e6a24daf25035ebc89c919c0285795c8c68b89010f7949eab6170e6f53"
+        },
+        {
+          "file": "GeometryBB.pas",
+          "original_sha256": "6053489b04392315fe4943e509a93a7c70d47589774b6d3cea520707a93623a0",
+          "adapted_sha256": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260"
+        },
+        {
+          "file": "GLContext.pas",
+          "original_sha256": "c4124e757c66efc67d72c260d38a06a6fd4db03f81f583ca5052dbb79c802a14",
+          "adapted_sha256": "4c7d8e57c411a258529e9a09864f55d3166fc8c39314f16c99a4053cb215baed"
+        },
+        {
+          "file": "GLCrossPlatform.pas",
+          "original_sha256": "2d7b5e760600e82716a0af0f8bad37334dadb24128e050c36bcbcf3fdc4ca938",
+          "adapted_sha256": "626ab512b62aac33841d89dd3191e7d91cb7c8d3a426605d5a6d344c8fad7863"
+        },
+        {
+          "file": "GLGraphics.pas",
+          "original_sha256": "90560d4cfed36f3147b501cbd66f1cb24f93bf2c62b9192fa548de34134266b0",
+          "adapted_sha256": "de1c6a9c4d833cc209cee4ea9c341b7f1a050955323f98b48c05d9657fbead54"
+        },
+        {
+          "file": "GLMisc.pas",
+          "original_sha256": "49750262fde88226cb0ec082a4844b468029c732e8da503c2b4b7d9e9cbfb15a",
+          "adapted_sha256": "f2846a83c0fa2dc3d579fd15dfab49a59b7ff95f7c8c2a234e820f38b97d2e33"
+        },
+        {
+          "file": "GLObjects.pas",
+          "original_sha256": "a9747450e79356a099a9efc91fcfb2e44b107fe7d4e47b98d1db21116d828ec3",
+          "adapted_sha256": "4a6ba2c6da7aff2e9df16e8ad7e72e729dfb2a8e578b57416c84eba38798168e"
+        },
+        {
+          "file": "GLScene.pas",
+          "original_sha256": "26dae2daf820d137bb1db5e4faa6a45f42eaa1204a5acbb6e5179ce64428f16d",
+          "adapted_sha256": "8d9c7a10ae6dc0517e9fe25c81f56c751c952599460433d88e694e1c11ed88bd"
+        },
+        {
+          "file": "GLSilhouette.pas",
+          "original_sha256": "044e181ac659bcb85424bdd74a379a4b9a993d3d547827bd212cc6bc264a4413",
+          "adapted_sha256": "c13e213eab65ebfdfcb0a60e07979c5e8b896c9926649b48a8027168ba7cd051"
+        },
+        {
+          "file": "GLState.pas",
+          "original_sha256": "b5e071994793a69d56bc61cf9c42244182589254afeadf19b4fd60962620e292",
+          "adapted_sha256": "657c764830f98f75c86087aa09ccf5f2fb91ec85c47a9bdd49d58712807b8684"
+        },
+        {
+          "file": "GLStrings.pas",
+          "original_sha256": "036db3711a45e28d3a01fc3aee4b2437cb7c812476c9fa67821156642128162c",
+          "adapted_sha256": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5"
+        },
+        {
+          "file": "GLTexture.pas",
+          "original_sha256": "be4f3b6f591eb06ace05ab9507a36c598880df84c1320ef46ef41acba826a36d",
+          "adapted_sha256": "311460048085718eddd4da750019aea90963b974b6241ebdc9518f0739f00403"
+        },
+        {
+          "file": "GLUtils.pas",
+          "original_sha256": "832a53a799447b95b1f9a0b5a26215153a2bec35307008a512c47aaece5984c4",
+          "adapted_sha256": "00ea9ae6e38dccfd5fd2d82ec97ac319de103ffe231ab48adea192553b59adbf"
+        },
+        {
+          "file": "OpenGL1x.pas",
+          "original_sha256": "17bd3654b6d392d36974f2d2fc174df81aa37cc4c4f048446d95bd25355a3f06",
+          "adapted_sha256": "ea8db7133cba34d031b10c61c68b1a87d062fdc6eaf99054230aae5a08d78584"
+        },
+        {
+          "file": "PersistentClasses.pas",
+          "original_sha256": "8da2de6ac744b28ca98844a822bb648a0f16f0020d4a6e89768f96907e361c3c",
+          "adapted_sha256": "d6b107b70156560553b87823c530b516d85fa5cedc17846a3283a78070c2a2e9"
+        },
+        {
+          "file": "Spline.pas",
+          "original_sha256": "69a82d304e38e386289137e4116fa7e2726419cd5a7f59c750fccaef425c6543",
+          "adapted_sha256": "7b67c81848e5f668e0750483433e2c1b005252f803fcd892d122aa03f3b0a15e"
+        },
+        {
+          "file": "VectorGeometry.pas",
+          "original_sha256": "4b81a132680db8f2f1326c9c07473ee1eb926d528e9392289c34301656d21370",
+          "adapted_sha256": "9833a14c599cafad329a193b27cd739081ccc2868ce33ffe2b1896915ef2ddaf"
+        },
+        {
+          "file": "VectorLists.pas",
+          "original_sha256": "6859f8dabc84171e19f50374d82d91504be3fba72d4f80df95980ed043e6d081",
+          "adapted_sha256": "9c60acbd6b7fd2e144fa1e9205ce94d93601448da285ead7bde3d059fdb6c0d3"
+        },
+        {
+          "file": "VectorTypes.pas",
+          "original_sha256": "b26a80044c25fc19ac6870b1e2ce9aa3bcabcdf3f752dae8a7437079cea86221",
+          "adapted_sha256": "9498154fd39eed3078e6575f94b07f5952b3bf83354b54dce5f8fd24c497af7d"
+        },
+        {
+          "file": "XCollection.pas",
+          "original_sha256": "d68a950d89969362a8827aa9140796b1e516456c10918f41650fd36544ff69c2",
+          "adapted_sha256": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c"
+        },
+        {
+          "file": "XOpenGL.pas",
+          "original_sha256": "e0c7746fb714a1e59a69a02e891f21bbd42371b0f3c942adb19e09fe668e99b5",
+          "adapted_sha256": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+        },
+        {
+          "file": "BUTTONS.RES",
+          "original_sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+          "adapted_sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "file": "CONTROLS.RES",
+          "original_sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+          "adapted_sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "file": "EXTDLGS.RES",
+          "original_sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+          "adapted_sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "file": "GLScene.inc",
+          "original_sha256": "b63f3da3c25b9d684bba3708b8912195271f29fe8dff326b500830b9d67095d6",
+          "adapted_sha256": "b63f3da3c25b9d684bba3708b8912195271f29fe8dff326b500830b9d67095d6"
+        },
+        {
+          "file": "GeometryCatalogProbe.dpr",
+          "original_sha256": "c063bc0303a6e4a0d9c379820bebf720620bc6abbf8711509030c4b135295083",
+          "adapted_sha256": "c063bc0303a6e4a0d9c379820bebf720620bc6abbf8711509030c4b135295083"
+        }
+      ],
+      "source_directory": "pascal-glscene-lifecycle/svn-2003-12-31-GLObjects",
+      "units": [
+        "GLSilhouette",
+        "VectorLists"
+      ],
+      "historical_source_directory": "pascal-glscene-scene/svn-2003-12-31-GLObjects"
+    },
+    {
+      "revision": "svn-2004-06-30-winpaths",
+      "label": "svn-2004-06-30-GLScene",
+      "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-vcl\\svn-2004-06-30-winpaths\\GLScene",
+      "search": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2004-06-30-winpaths\\trunk\\Source",
+      "roots": [
+        {
+          "va": 5052752,
+          "size": 91,
+          "revision": "svn-2004-06-30-winpaths",
+          "unit": "GLScene",
+          "symbol": "GLScene.TGLSceneBuffer.PushModelViewMatrix",
+          "source_definition": {
+            "line_start": 7050,
+            "line_end": 7062,
+            "prototype": "procedure TGLSceneBuffer.PushModelViewMatrix(const newMatrix : TMatrix);"
+          },
+          "finding": {
+            "symbol": "GLScene.TGLSceneBuffer.PushModelViewMatrix",
+            "probe_address": 4624016,
+            "size": 91,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4214676
+              },
+              {
+                "kind": "image_memory",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4599136
+              },
+              {
+                "kind": "direct_call",
+                "offset": 42,
+                "operand_width": 4,
+                "target": 4215120
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5052752,
+                "size": 91,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 14,
+                    "operand_width": 4,
+                    "target": 4221812
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 37,
+                    "operand_width": 4,
+                    "target": 5016340
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 42,
+                    "operand_width": 4,
+                    "target": 4222288
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5052752,
+            "size": 91,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4221812
+              },
+              {
+                "kind": "image_memory",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 5016340
+              },
+              {
+                "kind": "direct_call",
+                "offset": 42,
+                "operand_width": 4,
+                "target": 4222288
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-vcl\\svn-2004-06-30-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2004-06-30-winpaths\\trunk\\Source\\GLScene.pas"
+        },
+        {
+          "va": 5180916,
+          "size": 70,
+          "revision": "svn-2004-06-30-winpaths",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLMaterialLibrary.Create",
+          "source_definition": {
+            "line_start": 4747,
+            "line_end": 4755,
+            "prototype": "constructor TGLMaterialLibrary.Create(AOwner : TComponent);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLMaterialLibrary.Create",
+            "probe_address": 4653004,
+            "size": 70,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4327464
+              },
+              {
+                "kind": "image_memory",
+                "offset": 32,
+                "operand_width": 4,
+                "target": 4633444
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4652632
+              },
+              {
+                "kind": "direct_call",
+                "offset": 51,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5180916,
+                "size": 70,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 10,
+                    "operand_width": 4,
+                    "target": 4212972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 23,
+                    "operand_width": 4,
+                    "target": 4383680
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 32,
+                    "operand_width": 4,
+                    "target": 5148588
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 37,
+                    "operand_width": 4,
+                    "target": 5180276
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 51,
+                    "operand_width": 4,
+                    "target": 4213060
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5180916,
+            "size": 70,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4383680
+              },
+              {
+                "kind": "image_memory",
+                "offset": 32,
+                "operand_width": 4,
+                "target": 5148588
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 5180276
+              },
+              {
+                "kind": "direct_call",
+                "offset": 51,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-vcl\\svn-2004-06-30-winpaths\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\svn-2004-06-30-winpaths\\trunk\\Source\\GLTexture.pas"
+        }
+      ],
+      "inputs": [
+        {
+          "file": "ApplicationFileIO.pas",
+          "original_sha256": "26329c71079670e32a9636ea8e1e2d6cbd60090800d7ca89b3cdf284cf24b73a",
+          "adapted_sha256": "01b2e921f0269b0b90e9655a5b80e6e867adf458f78ca7742e3bb4938cfb7044"
+        },
+        {
+          "file": "GeometryBB.pas",
+          "original_sha256": "6053489b04392315fe4943e509a93a7c70d47589774b6d3cea520707a93623a0",
+          "adapted_sha256": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260"
+        },
+        {
+          "file": "GLContext.pas",
+          "original_sha256": "e0f282d229b46d5bd16739a419630b4fde6a0722b33657ef4e706ad504c060d4",
+          "adapted_sha256": "9454a5b6fea6cc2a0539a2e3cfb95694ff44c4a1a8c7838a7086f59b92c4a4d7"
+        },
+        {
+          "file": "GLCrossPlatform.pas",
+          "original_sha256": "02a391bc6ed06e0687ced121a237a642357d800618a96ff8ba14df4ff0cbcdb5",
+          "adapted_sha256": "5ebc8fa687be55881568342d1b81639811b076fad1530e41c7ab0b20b3ce146a"
+        },
+        {
+          "file": "GLGraphics.pas",
+          "original_sha256": "581f60188d456fb3e4832079a082bdf9c83e140015ee5c423e5af8d0abd3a396",
+          "adapted_sha256": "74cb654ab5a9af929c685064eca8e854410b27e82b55576e7584b683a8317f44"
+        },
+        {
+          "file": "GLMisc.pas",
+          "original_sha256": "8abb638df15a05f964c229d2597fbee0dfafd1aae19477f37061c1b187498141",
+          "adapted_sha256": "1a004d56523740ff7894d173704ef033574391d79cc62f13bdcbf16f43c77878"
+        },
+        {
+          "file": "GLScene.pas",
+          "original_sha256": "d771ed59efe330a2ed68236b2fc4a924a72a71012b13fb0729e5d708fb47d99b",
+          "adapted_sha256": "726d44610d75ac3ffba002993bc6c9fe3ee649bb291c271d37c6f4363f0a0e36"
+        },
+        {
+          "file": "GLSilhouette.pas",
+          "original_sha256": "2fde2a5352524adea6fe22d5dfef83d960992dc30cbbc8eb7c162417024b0010",
+          "adapted_sha256": "34987fc81d6b5ebf74e1cefa36e4bb3f05622ea053d2196306a1fff7208f6c4e"
+        },
+        {
+          "file": "GLState.pas",
+          "original_sha256": "61da3d1d4a04afa58b6e2a1e1f8e3c8de9a60adeaa7bfd2ce62b37b8079ac79a",
+          "adapted_sha256": "7f63db2f37667c6e41c4116242cdf0a61fc1ed6e2bb0deab412478bd45cf2b39"
+        },
+        {
+          "file": "GLStrings.pas",
+          "original_sha256": "036db3711a45e28d3a01fc3aee4b2437cb7c812476c9fa67821156642128162c",
+          "adapted_sha256": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5"
+        },
+        {
+          "file": "GLTexture.pas",
+          "original_sha256": "4cee6d914fc3d68a9a184bb17c8df9e914aa2403a2580fcf2aae48cc96056d17",
+          "adapted_sha256": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6"
+        },
+        {
+          "file": "GLUtils.pas",
+          "original_sha256": "52da268b009ac110ded0c072bfaaa0622acb4998d2d82b907763eb410d21fe72",
+          "adapted_sha256": "ce91b07b2ec0928e3418ae1a550f159b33c15a7dee28c0c5f45ffe823b03038b"
+        },
+        {
+          "file": "OpenGL1x.pas",
+          "original_sha256": "b9fa5d0d3bf53d02b057cdf3c77b0289afd859692f9e9fdf17987aea09e7ef81",
+          "adapted_sha256": "c32f584f8d11639a0669339bbc500089ffa9aed5e8f73c34a730a3a5a64a8491"
+        },
+        {
+          "file": "PersistentClasses.pas",
+          "original_sha256": "cd769823023b073f845dbc61049f559655dee5ca170d1eaea3e3f6f75bf07991",
+          "adapted_sha256": "41872aece8ab68b951efaa87d2d66672e4e9be23860571a5511ad12546405492"
+        },
+        {
+          "file": "Spline.pas",
+          "original_sha256": "b11fa42b150dfd841829273a693b2acf897f01795dd922dccc3afaa0c0585420",
+          "adapted_sha256": "48f9fe9906fc0a0436e82d9dd1c4b8269df388dac175e8fbdacfcf74b3ee03b6"
+        },
+        {
+          "file": "VectorGeometry.pas",
+          "original_sha256": "231ee85a097ceada3ec00d6ff9809707a02349406c8325c375fa9af5ab70c986",
+          "adapted_sha256": "04760a880c375ad5097f826de5f13ad0afb7463a6bd4733565a44f8216931b20"
+        },
+        {
+          "file": "VectorLists.pas",
+          "original_sha256": "c8d5ec39c7443f21ad1994db2237e03c18ffb7ab8ae32e66de81ba544ac45f8e",
+          "adapted_sha256": "e0d5771f2cfe742a1d6014503833c101bed72c51e3886539fdfe5e0b2be0eaec"
+        },
+        {
+          "file": "VectorTypes.pas",
+          "original_sha256": "f8d0166da84881e44171c6a3e0f285b14a098024d4de10ae4e014cf7daee8805",
+          "adapted_sha256": "151ad147c238f769aa317d5d6642d15db4bf97cae53d019cb9020b03591f760b"
+        },
+        {
+          "file": "XCollection.pas",
+          "original_sha256": "d68a950d89969362a8827aa9140796b1e516456c10918f41650fd36544ff69c2",
+          "adapted_sha256": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c"
+        },
+        {
+          "file": "XOpenGL.pas",
+          "original_sha256": "e0c7746fb714a1e59a69a02e891f21bbd42371b0f3c942adb19e09fe668e99b5",
+          "adapted_sha256": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+        },
+        {
+          "file": "BUTTONS.RES",
+          "original_sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+          "adapted_sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "file": "CONTROLS.RES",
+          "original_sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+          "adapted_sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "file": "EXTDLGS.RES",
+          "original_sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+          "adapted_sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "file": "GLScene.inc",
+          "original_sha256": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2",
+          "adapted_sha256": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2"
+        },
+        {
+          "file": "GeometryCatalogProbe.dpr",
+          "original_sha256": "16037fc9be9008f2a872c11a3a0af7fe952c37dee7e35b7ab11c38c4b4c6fcb0",
+          "adapted_sha256": "16037fc9be9008f2a872c11a3a0af7fe952c37dee7e35b7ab11c38c4b4c6fcb0"
+        }
+      ],
+      "source_directory": "pascal-glscene-lifecycle/svn-2004-06-30-GLScene",
+      "units": [
+        "GLScene",
+        "GLTexture"
+      ],
+      "historical_source_directory": "pascal-glscene-scene/svn-2004-06-30-GLScene"
+    },
+    {
+      "revision": "1000714",
+      "label": "1000714-GLScene",
+      "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-vcl\\1000714\\GLScene",
+      "search": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\1000714\\Source",
+      "roots": [
+        {
+          "va": 5170304,
+          "size": 170,
+          "revision": "1000714",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLTextureExItem.Apply",
+          "source_definition": {
+            "line_start": 4087,
+            "line_end": 4110,
+            "prototype": "procedure TGLTextureExItem.Apply(var rci : TRenderContextInfo);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLTextureExItem.Apply",
+            "probe_address": 4650612,
+            "size": 170,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4645876
+              },
+              {
+                "kind": "image_memory",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 4671368
+              },
+              {
+                "kind": "direct_call",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4340792
+              },
+              {
+                "kind": "direct_call",
+                "offset": 55,
+                "operand_width": 4,
+                "target": 4340872
+              },
+              {
+                "kind": "direct_call",
+                "offset": 66,
+                "operand_width": 4,
+                "target": 4340752
+              },
+              {
+                "kind": "direct_call",
+                "offset": 77,
+                "operand_width": 4,
+                "target": 4340760
+              },
+              {
+                "kind": "direct_call",
+                "offset": 87,
+                "operand_width": 4,
+                "target": 4340792
+              },
+              {
+                "kind": "image_memory",
+                "offset": 97,
+                "operand_width": 4,
+                "target": 4671368
+              },
+              {
+                "kind": "direct_call",
+                "offset": 118,
+                "operand_width": 4,
+                "target": 4647068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 137,
+                "operand_width": 4,
+                "target": 4647816
+              },
+              {
+                "kind": "direct_call",
+                "offset": 159,
+                "operand_width": 4,
+                "target": 4647848
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5170304,
+                "size": 170,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 14,
+                    "operand_width": 4,
+                    "target": 5161380
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 36,
+                    "operand_width": 4,
+                    "target": 9422972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 50,
+                    "operand_width": 4,
+                    "target": 4914548
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 55,
+                    "operand_width": 4,
+                    "target": 4914636
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 66,
+                    "operand_width": 4,
+                    "target": 4914508
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 77,
+                    "operand_width": 4,
+                    "target": 4914516
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 87,
+                    "operand_width": 4,
+                    "target": 4914548
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 97,
+                    "operand_width": 4,
+                    "target": 9422972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 118,
+                    "operand_width": 4,
+                    "target": 5162900
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 137,
+                    "operand_width": 4,
+                    "target": 5163960
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 159,
+                    "operand_width": 4,
+                    "target": 5163992
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5170304,
+            "size": 170,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 5161380
+              },
+              {
+                "kind": "image_memory",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 9422972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 50,
+                "operand_width": 4,
+                "target": 4914548
+              },
+              {
+                "kind": "direct_call",
+                "offset": 55,
+                "operand_width": 4,
+                "target": 4914636
+              },
+              {
+                "kind": "direct_call",
+                "offset": 66,
+                "operand_width": 4,
+                "target": 4914508
+              },
+              {
+                "kind": "direct_call",
+                "offset": 77,
+                "operand_width": 4,
+                "target": 4914516
+              },
+              {
+                "kind": "direct_call",
+                "offset": 87,
+                "operand_width": 4,
+                "target": 4914548
+              },
+              {
+                "kind": "image_memory",
+                "offset": 97,
+                "operand_width": 4,
+                "target": 9422972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 118,
+                "operand_width": 4,
+                "target": 5162900
+              },
+              {
+                "kind": "direct_call",
+                "offset": 137,
+                "operand_width": 4,
+                "target": 5163960
+              },
+              {
+                "kind": "direct_call",
+                "offset": 159,
+                "operand_width": 4,
+                "target": 5163992
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-vcl\\1000714\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\1000714\\Source\\GLTexture.pas"
+        },
+        {
+          "va": 5170476,
+          "size": 126,
+          "revision": "1000714",
+          "unit": "GLTexture",
+          "symbol": "GLTexture.TGLTextureExItem.UnApply",
+          "source_definition": {
+            "line_start": 4110,
+            "line_end": 4130,
+            "prototype": "procedure TGLTextureExItem.UnApply(var rci : TRenderContextInfo);"
+          },
+          "finding": {
+            "symbol": "GLTexture.TGLTextureExItem.UnApply",
+            "probe_address": 4650784,
+            "size": 126,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 20,
+                "operand_width": 4,
+                "target": 4647716
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4647832
+              },
+              {
+                "kind": "direct_call",
+                "offset": 59,
+                "operand_width": 4,
+                "target": 4648232
+              },
+              {
+                "kind": "image_memory",
+                "offset": 73,
+                "operand_width": 4,
+                "target": 4671368
+              },
+              {
+                "kind": "direct_call",
+                "offset": 87,
+                "operand_width": 4,
+                "target": 4340792
+              },
+              {
+                "kind": "direct_call",
+                "offset": 92,
+                "operand_width": 4,
+                "target": 4340848
+              },
+              {
+                "kind": "direct_call",
+                "offset": 102,
+                "operand_width": 4,
+                "target": 4340792
+              },
+              {
+                "kind": "image_memory",
+                "offset": 112,
+                "operand_width": 4,
+                "target": 4671368
+              }
+            ],
+            "kind": "structural_unresolved",
+            "ambiguous": false,
+            "matches": [
+              {
+                "address": 5170476,
+                "size": 126,
+                "references": [
+                  {
+                    "kind": "direct_call",
+                    "offset": 20,
+                    "operand_width": 4,
+                    "target": 5163812
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 37,
+                    "operand_width": 4,
+                    "target": 5163976
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 59,
+                    "operand_width": 4,
+                    "target": 5165096
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 73,
+                    "operand_width": 4,
+                    "target": 9422972
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 87,
+                    "operand_width": 4,
+                    "target": 4914548
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 92,
+                    "operand_width": 4,
+                    "target": 4914620
+                  },
+                  {
+                    "kind": "direct_call",
+                    "offset": 102,
+                    "operand_width": 4,
+                    "target": 4914548
+                  },
+                  {
+                    "kind": "image_memory",
+                    "offset": 112,
+                    "operand_width": 4,
+                    "target": 9422972
+                  }
+                ],
+                "already_accepted": false
+              }
+            ]
+          },
+          "native": {
+            "address": 5170476,
+            "size": 126,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 20,
+                "operand_width": 4,
+                "target": 5163812
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 5163976
+              },
+              {
+                "kind": "direct_call",
+                "offset": 59,
+                "operand_width": 4,
+                "target": 5165096
+              },
+              {
+                "kind": "image_memory",
+                "offset": 73,
+                "operand_width": 4,
+                "target": 9422972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 87,
+                "operand_width": 4,
+                "target": 4914548
+              },
+              {
+                "kind": "direct_call",
+                "offset": 92,
+                "operand_width": 4,
+                "target": 4914620
+              },
+              {
+                "kind": "direct_call",
+                "offset": 102,
+                "operand_width": 4,
+                "target": 4914548
+              },
+              {
+                "kind": "image_memory",
+                "offset": 112,
+                "operand_width": 4,
+                "target": 9422972
+              }
+            ],
+            "already_accepted": false
+          },
+          "probe_directory": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\build-vcl\\1000714\\GLScene",
+          "source": "C:\\cossacks-deep\\.local\\glscene-survey-20261025\\sources\\1000714\\Source\\GLTexture.pas"
+        }
+      ],
+      "inputs": [
+        {
+          "file": "ApplicationFileIO.pas",
+          "original_sha256": "ebc701e10bfcc2227362e3bec466e273055b3cd3da76a05503deb66977130dfd",
+          "adapted_sha256": "0fc579e055eb7265b5bfc7ef451c24b55cda683a7845b5bacb9e012579b11f95"
+        },
+        {
+          "file": "GeometryBB.pas",
+          "original_sha256": "cd54cf4935eefd717e0489fa7b04063f314dad1f2dbc71e721078605fe064dc3",
+          "adapted_sha256": "75565acebe0d3ffb0e43c590d123e26086b47cdb328ee26174768809a556f74e"
+        },
+        {
+          "file": "GLContext.pas",
+          "original_sha256": "26386e02ef0211271c546a553438d41f7c9a5d74acf3256e32651a9cb8dd24cb",
+          "adapted_sha256": "a1658eca317378d4d1dd84f63a7198923ee2b0016ec0f4b53449933e3f23000a"
+        },
+        {
+          "file": "GLCrossPlatform.pas",
+          "original_sha256": "c3689217e1a1d6b4af25e6145d677275fb80bb4690582fb085ce93da29ad93e1",
+          "adapted_sha256": "8f7c6891753975e9e69c7a5ea84f35d4ee15d2f3e223b971b1b4b0ae4ee085ed"
+        },
+        {
+          "file": "GLGraphics.pas",
+          "original_sha256": "2831968d8b2e3975c0e774a7a1715910836f255533100f77dbc03ec0e81f2540",
+          "adapted_sha256": "81fd57d3c0e8dcf9769749ba0c443b70a3f8618b49b73411f07c78460e9c8a28"
+        },
+        {
+          "file": "GLMisc.pas",
+          "original_sha256": "9342c91ec05b6b689f360e447973487bacb7178767d95dde434f806005138bd1",
+          "adapted_sha256": "50864fea547ac5ccd6ca7413dc90d5443f78af14282bfc80c33664a31d95af90"
+        },
+        {
+          "file": "GLScene.pas",
+          "original_sha256": "b77c03be3b33c7ab68a9e0c2b75530f48b1d097ef1e213f7d9e9fdec7fed767f",
+          "adapted_sha256": "d9ed7b216146575792f45e09005baa532e308d75422e61ba42a79f5186e78899"
+        },
+        {
+          "file": "GLSilhouette.pas",
+          "original_sha256": "b0f491339591174c5356ce96d3a01e12ad4719a0f9c78b2a525ae9343d5a81cc",
+          "adapted_sha256": "a142c63f0f6d0b694e7d8d0f23d08128544e63e9c44df19a00c7490da9c2ff29"
+        },
+        {
+          "file": "GLState.pas",
+          "original_sha256": "29041dd0d2b2ddf748f28e031602164dc36430b66c1d2a70036d70c42f33805c",
+          "adapted_sha256": "877576ea6141a40333ae71ee9fe55d930ca0ede68bacaa8dbbe2fff9a9e0da40"
+        },
+        {
+          "file": "GLStrings.pas",
+          "original_sha256": "ee067625fe3c3a908c593df46543c41c53e55fcadf83f7c6af653be5e687f4f3",
+          "adapted_sha256": "b2202f56e58dba7fe91251fc987e29404935073737309b48c81ff93551f01b6a"
+        },
+        {
+          "file": "GLTexture.pas",
+          "original_sha256": "1927d3122269b32500025079edec3cf80624a3b17898f2e8f6c8952540eb998f",
+          "adapted_sha256": "db9fe8252fc1d9dca224ddf395c502ad458b459ed5b56f1fdc46f8ce0369d91d"
+        },
+        {
+          "file": "GLUtils.pas",
+          "original_sha256": "8763b5f7c1560431fdd9598756f57123ad928b795170d6e3524e344cca6844ae",
+          "adapted_sha256": "12306e2321175ccc10f43393ab2ab3456e3f0b406120c12e2cdd3c9d4d3ed9ad"
+        },
+        {
+          "file": "OpenGL1x.pas",
+          "original_sha256": "8b4bcb4dff02c051dd439bd1721b470cfabddbbf7938562bab7e8ed5958dd32b",
+          "adapted_sha256": "40f415371e401d6240fe2b7155a71c85b2498f89bb438e5893b16075eb73a69f"
+        },
+        {
+          "file": "PersistentClasses.pas",
+          "original_sha256": "73aea41b33b4b428ce18e348e5ecbc98131692abb3c48f7db9a3ce0fa8b9c9da",
+          "adapted_sha256": "49415467fcf4773c3158a8e8f87bd77e273d945c3ca6090adc8be7db716d0483"
+        },
+        {
+          "file": "PictureRegisteredFormats.pas",
+          "original_sha256": "2ad2692a0f43934ac94c47640ae28b79d23517dbade078760ac84f0f02d2c1cf",
+          "adapted_sha256": "a24fe5e1f54f697b3106153cce217c93775edff1cda39c55631f7e793daaf428"
+        },
+        {
+          "file": "Spline.pas",
+          "original_sha256": "a4bebe7707b65fd677f28fa0493f60090b646ba8256f46a8e8555757820837be",
+          "adapted_sha256": "07189bec4417a75eb1630c8720ea88148c141d65770a00e5cd31829cdd672952"
+        },
+        {
+          "file": "VectorGeometry.pas",
+          "original_sha256": "1af7ed69714b33d1f2da820095ed35fb642bce5f2a907b255ac497d604e8c98a",
+          "adapted_sha256": "60fbc218362e2ee2bfb7caedb08bcf0b1f2c02ee91862872660731ea5abb5f11"
+        },
+        {
+          "file": "VectorLists.pas",
+          "original_sha256": "9aa06052b787972c96ad5e2390e916e353cf6a531f5fa4420926a90563e5e63b",
+          "adapted_sha256": "c8c68abdd5dc1ee69da25163a237d0239c62254deb32b0317025a066669aa45c"
+        },
+        {
+          "file": "VectorTypes.pas",
+          "original_sha256": "a860daa09e8f6d399b665ecee7d86f30437d0b4b3032c6fb8751677edd39b2e4",
+          "adapted_sha256": "1e291dfcd8fc2d1551fca3313753e565e7ab57ed0c33257ba3489fe721e9fd5f"
+        },
+        {
+          "file": "XCollection.pas",
+          "original_sha256": "e321cb66c34ff6160810c92be1f13d32f0f74ea016df45b8b97a7c77f02c3381",
+          "adapted_sha256": "08dc9fdc4148b73cd659cf70b9b9ed9a8aab721458059a688f17030bbe306c01"
+        },
+        {
+          "file": "XOpenGL.pas",
+          "original_sha256": "b1ca29a7a392c706482ea9e715ab47e4df3c3a8ffd372fab5a585e7143313874",
+          "adapted_sha256": "a6c1ece027bc40cb9d8c3b90ee481677bd153275c75d28fa0bb7c238de573512"
+        },
+        {
+          "file": "BUTTONS.RES",
+          "original_sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+          "adapted_sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "file": "CONTROLS.RES",
+          "original_sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+          "adapted_sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "file": "EXTDLGS.RES",
+          "original_sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+          "adapted_sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "file": "GLScene.inc",
+          "original_sha256": "83053bda3fef24df728c7e2f90aeb8acc7f989b9cf01fae40bc15e09f748b43c",
+          "adapted_sha256": "83053bda3fef24df728c7e2f90aeb8acc7f989b9cf01fae40bc15e09f748b43c"
+        },
+        {
+          "file": "GeometryCatalogProbe.dpr",
+          "original_sha256": "16037fc9be9008f2a872c11a3a0af7fe952c37dee7e35b7ab11c38c4b4c6fcb0",
+          "adapted_sha256": "d52ba00c8fd2a9b6c963190a5f0ae8dc734436d136e355577940ba8e5e0bb7f8",
+          "retention_adaptation": "Export an unexecuted RetainGLLoader referencing ReadExtensions so the compiler keeps the independently audited wglGetProcAddress assignment. No loader/startup code installed."
+        }
+      ],
+      "source_directory": "pascal-glscene-lifecycle/1000714-GLScene",
+      "units": [
+        "GLTexture"
+      ],
+      "historical_source_directory": "pascal-glscene-scene/1000714-GLScene"
+    }
+  ],
+  "scope": "The 22 previously rejected full-proof candidates; prior 93 remain installed and unchanged."
+}

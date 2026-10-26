@@ -1,0 +1,4468 @@
+{
+  "functions": [
+    {
+      "name": "DestroyHandle_004C99A8",
+      "symbol": "GLScene.TGLBaseSceneObject.DestroyHandle",
+      "va": 5020072,
+      "size": 15,
+      "source_definition": {
+        "line_start": 2310,
+        "line_end": 2318,
+        "prototype": "procedure TGLBaseSceneObject.DestroyHandle;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.DestroyHandle",
+        0
+      ],
+      "compiled_va": 4591816,
+      "baseline_sha256": "26b6c6a72193af688e0f72ce0d33e3dc38c1af7dfaa971fab42254020ec7d8f8",
+      "status": "address_resolved_exact",
+      "compiled_size": 15,
+      "compiled_sha256": "abb5ce4c54ffeefca1d04ca70b3345b7c78a9dd88b08b40463dd1eab980de871",
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        2,
+        5,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4591830,
+          "native_target": 5020086,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4572392,
+          "native_target": 4982544,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "5a6dffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLContext.TGLContextHandle.DestroyHandle",
+          "overload_ordinal": 0,
+          "compiled_va": 4572392,
+          "native_va": 4982544,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 6
+    },
+    {
+      "name": "DeleteChildren_004C9A64",
+      "symbol": "GLScene.TGLBaseSceneObject.DeleteChildren",
+      "va": 5020260,
+      "size": 62,
+      "source_definition": {
+        "line_start": 2378,
+        "line_end": 2394,
+        "prototype": "procedure TGLBaseSceneObject.DeleteChildren;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.DeleteChildren",
+        0
+      ],
+      "compiled_va": 4592008,
+      "baseline_sha256": "c7f9fee5ed6fd9f0a95224e1e8b0e9472e5344941f2e29ff545e43755b4703ed",
+      "status": "address_resolved_exact",
+      "compiled_size": 62,
+      "compiled_sha256": "6acf7708214fd5b11238e691bba4626d5329ca9302faac8808f88cb5afb42c48",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        2,
+        2,
+        2,
+        5,
+        4,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        5,
+        3,
+        4,
+        2,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4591924,
+          "native_target": 5020176,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a1ffffff",
+          "dependency": null
+        },
+        {
+          "offset": 17,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4592033,
+          "native_target": 5020285,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 21,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4605984,
+          "native_target": 5045628,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ff620000",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4592067,
+          "native_target": 5020319,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1c",
+          "dependency": null
+        },
+        {
+          "offset": 32,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4592058,
+          "native_target": 5020310,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "11",
+          "dependency": null
+        },
+        {
+          "offset": 36,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4346384,
+          "native_target": 9037152,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d44a3d00",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4206900,
+          "native_target": 4212084,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "deaaf3ff",
+          "dependency": null
+        },
+        {
+          "offset": 58,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4592041,
+          "native_target": 5020293,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "e6",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLBaseSceneObject.DeleteChildCameras",
+          "overload_ordinal": 0,
+          "compiled_va": 4591924,
+          "native_va": 5020176,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLScene.RemoveLights",
+          "overload_ordinal": 0,
+          "compiled_va": 4605984,
+          "native_va": 5045628,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "PersistentClasses.TPersistentObjectList.Pop",
+          "overload_ordinal": 0,
+          "compiled_va": 4346384,
+          "native_va": 9037152,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.TObject.Free",
+          "overload_ordinal": 0,
+          "compiled_va": 4206900,
+          "native_va": 4212084,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 24
+    },
+    {
+      "name": "Get_004C9D70",
+      "symbol": "GLScene.TGLBaseSceneObject.Get",
+      "va": 5021040,
+      "size": 31,
+      "source_definition": {
+        "line_start": 2528,
+        "line_end": 2537,
+        "prototype": "function TGLBaseSceneObject.Get(Index: Integer): TGLBaseSceneObject;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.Get",
+        0
+      ],
+      "compiled_va": 4592756,
+      "baseline_sha256": "460a2682e67fc4b3d4a85a5d9b1ceb2da1a1b3478a7152915aeb493050c64bad",
+      "status": "address_resolved_exact",
+      "compiled_size": 31,
+      "compiled_sha256": "fd66ae29314f65b669fa543331ee30361580342fbf7dbfa0a1f2cd0b20add7eb",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 13,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4592781,
+          "native_target": 5021065,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4345180,
+          "native_target": 9035568,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a9413d00",
+          "dependency": null
+        },
+        {
+          "offset": 24,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4592783,
+          "native_target": 5021067,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "02",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "PersistentClasses.TPersistentObjectList.Get",
+          "overload_ordinal": 0,
+          "compiled_va": 4345180,
+          "native_va": 9035568,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 17
+    },
+    {
+      "name": "GetCount_004C9D90",
+      "symbol": "GLScene.TGLBaseSceneObject.GetCount",
+      "va": 5021072,
+      "size": 14,
+      "source_definition": {
+        "line_start": 2537,
+        "line_end": 2546,
+        "prototype": "function TGLBaseSceneObject.GetCount: Integer;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.GetCount",
+        0
+      ],
+      "compiled_va": 4592788,
+      "baseline_sha256": "733dad7b15801c3a5e5d0aadae13575586b455c75fc5dda5d9772d807a54832a",
+      "status": "address_resolved_exact",
+      "compiled_size": 14,
+      "compiled_sha256": "733dad7b15801c3a5e5d0aadae13575586b455c75fc5dda5d9772d807a54832a",
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4592799,
+          "native_target": 5021083,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "04",
+          "dependency": null
+        }
+      ],
+      "boundaries": [],
+      "instructions": 7
+    },
+    {
+      "name": "GetAbsolutePosition_004CA428",
+      "symbol": "GLScene.TGLBaseSceneObject.GetAbsolutePosition",
+      "va": 5022760,
+      "size": 27,
+      "source_definition": {
+        "line_start": 2728,
+        "line_end": 2735,
+        "prototype": "function TGLBaseSceneObject.GetAbsolutePosition : TVector;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.GetAbsolutePosition",
+        0
+      ],
+      "compiled_va": 4593472,
+      "baseline_sha256": "1c6be5e9ec1ad81e0111d85afef0f5a777eeb96200e486322f442928438aa058",
+      "status": "address_resolved_exact",
+      "compiled_size": 27,
+      "compiled_sha256": "f7eddf27e0a32dd144d9991cb6d04bbb684c9b314f51145b0086266cea0f954c",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4593112,
+          "native_target": 5022036,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1efdffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLBaseSceneObject.AbsoluteMatrixAsAddress",
+          "overload_ordinal": 0,
+          "compiled_va": 4593112,
+          "native_va": 5022036,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 17
+    },
+    {
+      "name": "BoundingSphereRadius_004CA7DC",
+      "symbol": "GLScene.TGLBaseSceneObject.BoundingSphereRadius",
+      "va": 5023708,
+      "size": 38,
+      "source_definition": {
+        "line_start": 2938,
+        "line_end": 2945,
+        "prototype": "function TGLBaseSceneObject.BoundingSphereRadius : Single;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.BoundingSphereRadius",
+        0
+      ],
+      "compiled_va": 4594020,
+      "baseline_sha256": "adbff933bf59bd220dcc324cf5012267726aaa931e1e73c07f889b984c9c458b",
+      "status": "address_resolved_exact",
+      "compiled_size": 38,
+      "compiled_sha256": "211c713c2cc8b4aa15c33f30abaadb9b496791d0bc377867813bfefd7e6da0da",
+      "instruction_sizes": [
+        1,
+        3,
+        2,
+        4,
+        2,
+        5,
+        4,
+        5,
+        3,
+        1,
+        3,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 13,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4593692,
+          "native_target": 5023332,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "77feffff",
+          "dependency": null
+        },
+        {
+          "offset": 22,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4334116,
+          "native_target": 4862500,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2e8afdff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLBaseSceneObject.AxisAlignedDimensions",
+          "overload_ordinal": 0,
+          "compiled_va": 4593692,
+          "native_va": 5023332,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.VectorLength",
+          "overload_ordinal": 2,
+          "compiled_va": 4334116,
+          "native_va": 4862500,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 14
+    },
+    {
+      "name": "HasParent_004CACA4",
+      "symbol": "GLScene.TGLBaseSceneObject.HasParent",
+      "va": 5024932,
+      "size": 8,
+      "source_definition": {
+        "line_start": 3097,
+        "line_end": 3104,
+        "prototype": "function TGLBaseSceneObject.HasParent: Boolean;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.HasParent",
+        0
+      ],
+      "compiled_va": 4595128,
+      "baseline_sha256": "963c5557484b64204ff8ab164e5317694f2aadbbcb227d024a3f82617363b489",
+      "status": "literal_exact",
+      "compiled_size": 8,
+      "compiled_sha256": "963c5557484b64204ff8ab164e5317694f2aadbbcb227d024a3f82617363b489",
+      "instruction_sizes": [
+        4,
+        3,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 3
+    },
+    {
+      "name": "GetTurnAngle_004CB5E4",
+      "symbol": "GLScene.TGLBaseSceneObject.GetTurnAngle",
+      "va": 5027300,
+      "size": 15,
+      "source_definition": {
+        "line_start": 3389,
+        "line_end": 3396,
+        "prototype": "function TGLBaseSceneObject.GetTurnAngle : Single;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.GetTurnAngle",
+        0
+      ],
+      "compiled_va": 4595928,
+      "baseline_sha256": "c33d0258ba1dd10994cc338ff4cbd15c04ced316c64c01b119f4752307017f74",
+      "status": "literal_exact",
+      "compiled_size": 15,
+      "compiled_sha256": "c33d0258ba1dd10994cc338ff4cbd15c04ced316c64c01b119f4752307017f74",
+      "instruction_sizes": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 7
+    },
+    {
+      "name": "GetRollAngle_004CB5F4",
+      "symbol": "GLScene.TGLBaseSceneObject.GetRollAngle",
+      "va": 5027316,
+      "size": 15,
+      "source_definition": {
+        "line_start": 3396,
+        "line_end": 3403,
+        "prototype": "function TGLBaseSceneObject.GetRollAngle : Single;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.GetRollAngle",
+        0
+      ],
+      "compiled_va": 4595944,
+      "baseline_sha256": "1ee03b2a4fe36d6f7c6c8622bb47a838c5b6a61a7d6fba463046d80ee7e89e94",
+      "status": "literal_exact",
+      "compiled_size": 15,
+      "compiled_sha256": "1ee03b2a4fe36d6f7c6c8622bb47a838c5b6a61a7d6fba463046d80ee7e89e94",
+      "instruction_sizes": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 7
+    },
+    {
+      "name": "GetIndex_004CB730",
+      "symbol": "GLScene.TGLBaseSceneObject.GetIndex",
+      "va": 5027632,
+      "size": 21,
+      "source_definition": {
+        "line_start": 3469,
+        "line_end": 3478,
+        "prototype": "function TGLBaseSceneObject.GetIndex : Integer;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.GetIndex",
+        0
+      ],
+      "compiled_va": 4596060,
+      "baseline_sha256": "5757b0112c6002ae1d183b7d43ada699f408aaff5fb55a86306906234c3e8fc3",
+      "status": "address_resolved_exact",
+      "compiled_size": 21,
+      "compiled_sha256": "a4670f56e29c35706a81a352c17ef3c1cb213375849270213adb921d9926f378",
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        3,
+        1,
+        5,
+        1,
+        3,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4596077,
+          "native_target": 5027649,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "dependency": null
+        },
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4345188,
+          "native_target": 9035576,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f8273d00",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "PersistentClasses.TPersistentObjectList.IndexOf",
+          "overload_ordinal": 0,
+          "compiled_va": 4345188,
+          "native_va": 9035576,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 9
+    },
+    {
+      "name": "ClearStructureChanged_004CB884",
+      "symbol": "GLScene.TGLBaseSceneObject.ClearStructureChanged",
+      "va": 5027972,
+      "size": 9,
+      "source_definition": {
+        "line_start": 3543,
+        "line_end": 3550,
+        "prototype": "procedure TGLBaseSceneObject.ClearStructureChanged;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.ClearStructureChanged",
+        0
+      ],
+      "compiled_va": 4596424,
+      "baseline_sha256": "f02938815fd209bff46a21c0e09ddce638a71e666d2b49eda111115073a9b417",
+      "status": "literal_exact",
+      "compiled_size": 9,
+      "compiled_sha256": "f02938815fd209bff46a21c0e09ddce638a71e666d2b49eda111115073a9b417",
+      "instruction_sizes": [
+        1,
+        2,
+        4,
+        1,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 5
+    },
+    {
+      "name": "NotifyChange_004CC248",
+      "symbol": "GLScene.TGLBaseSceneObject.NotifyChange",
+      "va": 5030472,
+      "size": 32,
+      "source_definition": {
+        "line_start": 3999,
+        "line_end": 4007,
+        "prototype": "procedure TGLBaseSceneObject.NotifyChange(Sender : TObject);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.NotifyChange",
+        0
+      ],
+      "compiled_va": 4598892,
+      "baseline_sha256": "79f87f235b422357582505cd7749189e81d2f5b858ed3b0fa6cc693a12e0ea7b",
+      "status": "address_resolved_exact",
+      "compiled_size": 32,
+      "compiled_sha256": "7a16d264bcfdda44312a6938c0aefaf326ed93fa3774d92df1ebd97e352981c4",
+      "instruction_sizes": [
+        1,
+        2,
+        4,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4598922,
+          "native_target": 5030502,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "15",
+          "dependency": null
+        },
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4595104,
+          "native_target": 5024920,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "40eaffff",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4598922,
+          "native_target": 5030502,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLBaseSceneObject.IsUpdating",
+          "overload_ordinal": 0,
+          "compiled_va": 4595104,
+          "native_va": 5024920,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 14
+    },
+    {
+      "name": "GetMatrix_004CC268",
+      "symbol": "GLScene.TGLBaseSceneObject.GetMatrix",
+      "va": 5030504,
+      "size": 32,
+      "source_definition": {
+        "line_start": 4007,
+        "line_end": 4015,
+        "prototype": "function TGLBaseSceneObject.GetMatrix : TMatrix;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.GetMatrix",
+        0
+      ],
+      "compiled_va": 4598924,
+      "baseline_sha256": "8ff25fc61293da5975dea9d5e36700857bed3b4d00d09d5c63fab9e66e3041c7",
+      "status": "address_resolved_exact",
+      "compiled_size": 32,
+      "compiled_sha256": "73ea22524fbc57276089dbafa165e68e93757f415f689266417af8da11fd5aee",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        3,
+        2,
+        2,
+        5,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4592956,
+          "native_target": 5021476,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "aedcffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLBaseSceneObject.RebuildMatrix",
+          "overload_ordinal": 0,
+          "compiled_va": 4592956,
+          "native_va": 5021476,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 16
+    },
+    {
+      "name": "MatrixAsAddress_004CC288",
+      "symbol": "GLScene.TGLBaseSceneObject.MatrixAsAddress",
+      "va": 5030536,
+      "size": 15,
+      "source_definition": {
+        "line_start": 4015,
+        "line_end": 4023,
+        "prototype": "function TGLBaseSceneObject.MatrixAsAddress : PMatrix;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLBaseSceneObject.MatrixAsAddress",
+        0
+      ],
+      "compiled_va": 4598956,
+      "baseline_sha256": "2c288a874637f4e405cec3dc07ac6f44f78fe8e1e2d193c08f504e7c2d02fa44",
+      "status": "address_resolved_exact",
+      "compiled_size": 15,
+      "compiled_sha256": "7bebb857d09a95acea4d65838e59bca4ce822beb8c1f2f3d29de1203643bfbd8",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4592956,
+          "native_target": 5021476,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "92dcffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLBaseSceneObject.RebuildMatrix",
+          "overload_ordinal": 0,
+          "compiled_va": 4592956,
+          "native_va": 5021476,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 7
+    },
+    {
+      "name": "Create_004CEE84",
+      "symbol": "GLScene.TGLDirectOpenGL.Create",
+      "va": 5041796,
+      "size": 65,
+      "source_definition": {
+        "line_start": 5013,
+        "line_end": 5021,
+        "prototype": "constructor TGLDirectOpenGL.Create(AOwner: TComponent);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLDirectOpenGL.Create",
+        0
+      ],
+      "compiled_va": 4603384,
+      "baseline_sha256": "596a8e7267c8236ade5cb3da40ced974d5235d78c2f9121f9ffb7e7acb74658a",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "BeginUpdate_004CFEF4",
+      "symbol": "GLScene.TGLScene.BeginUpdate",
+      "va": 5046004,
+      "size": 4,
+      "source_definition": {
+        "line_start": 5560,
+        "line_end": 5567,
+        "prototype": "procedure TGLScene.BeginUpdate;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLScene.BeginUpdate",
+        0
+      ],
+      "compiled_va": 4606352,
+      "baseline_sha256": "c419f7c3718b2a9cfc216277076f1a546d39bacdb59b34799039688d91418394",
+      "status": "literal_exact",
+      "compiled_size": 4,
+      "compiled_sha256": "c419f7c3718b2a9cfc216277076f1a546d39bacdb59b34799039688d91418394",
+      "instruction_sizes": [
+        3,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 2
+    },
+    {
+      "name": "ReadState_004CFF40",
+      "symbol": "GLScene.TGLScene.ReadState",
+      "va": 5046080,
+      "size": 85,
+      "source_definition": {
+        "line_start": 5600,
+        "line_end": 5615,
+        "prototype": "procedure TGLScene.ReadState(Reader: TReader);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLScene.ReadState",
+        0
+      ],
+      "compiled_va": 4606440,
+      "baseline_sha256": "db9cd4998a2c437b88d24bb6f6844540002962c480e4673bc6d0612457f03252",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "Create_004D0B04",
+      "symbol": "GLScene.TGLFogEnvironment.Create",
+      "va": 5049092,
+      "size": 124,
+      "source_definition": {
+        "line_start": 5955,
+        "line_end": 5968,
+        "prototype": "constructor TGLFogEnvironment.Create(Owner : TPersistent);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLFogEnvironment.Create",
+        0
+      ],
+      "compiled_va": 4608156,
+      "baseline_sha256": "64c4ffc1a3bb7c621e8e707d3be6a5d80d1dc9311aff9f9f7f9763d67f249fe6",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "DoStructuralChange_004D2938",
+      "symbol": "GLScene.TGLSceneBuffer.DoStructuralChange",
+      "va": 5056824,
+      "size": 29,
+      "source_definition": {
+        "line_start": 7428,
+        "line_end": 7440,
+        "prototype": "procedure TGLSceneBuffer.DoStructuralChange;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLSceneBuffer.DoStructuralChange",
+        0
+      ],
+      "compiled_va": 4612420,
+      "baseline_sha256": "cb38d2965b669d0e0a3b83a6f569b00ea874bcb262ef5147a64a45d023c06fa2",
+      "status": "address_resolved_exact",
+      "compiled_size": 29,
+      "compiled_sha256": "cb38d2965b669d0e0a3b83a6f569b00ea874bcb262ef5147a64a45d023c06fa2",
+      "instruction_sizes": [
+        1,
+        8,
+        2,
+        2,
+        2,
+        6,
+        6,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 10,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4612447,
+          "native_target": 5056851,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "10",
+          "dependency": null
+        }
+      ],
+      "boundaries": [],
+      "instructions": 9
+    },
+    {
+      "name": "Destroy_004D2A40",
+      "symbol": "GLScene.TGLNonVisualViewer.Destroy",
+      "va": 5057088,
+      "size": 45,
+      "source_definition": {
+        "line_start": 7453,
+        "line_end": 7461,
+        "prototype": "destructor TGLNonVisualViewer.Destroy;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.Destroy",
+        0
+      ],
+      "compiled_va": 4612600,
+      "baseline_sha256": "4fd2d523cea10fdba0cfc83a3f94733b643e1f93bf1aa505903821dd48ec9074",
+      "status": "address_resolved_exact",
+      "compiled_size": 45,
+      "compiled_sha256": "4d55bb9fd8b1e36a3c84f5211e78e81f3d44ccd7891a7f72fe6e57e16b79b147",
+      "instruction_sizes": [
+        1,
+        1,
+        5,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 3,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213076,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0d1ff3ff",
+          "dependency": null
+        },
+        {
+          "offset": 15,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4206900,
+          "native_target": 4212084,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "211bf3ff",
+          "dependency": null
+        },
+        {
+          "offset": 27,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4327532,
+          "native_target": 4383756,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "adb9f5ff",
+          "dependency": null
+        },
+        {
+          "offset": 34,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4612642,
+          "native_target": 5057130,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 38,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207848,
+          "native_target": 4213052,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d21ef3ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@BeforeDestruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213076,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.TObject.Free",
+          "overload_ordinal": 0,
+          "compiled_va": 4206900,
+          "native_va": 4212084,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TComponent.Destroy",
+          "overload_ordinal": 0,
+          "compiled_va": 4327532,
+          "native_va": 4383756,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassDestroy",
+          "overload_ordinal": 0,
+          "compiled_va": 4207848,
+          "native_va": 4213052,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 18
+    },
+    {
+      "name": "Notification_004D2A70",
+      "symbol": "GLScene.TGLNonVisualViewer.Notification",
+      "va": 5057136,
+      "size": 49,
+      "source_definition": {
+        "line_start": 7461,
+        "line_end": 7470,
+        "prototype": "procedure TGLNonVisualViewer.Notification(AComponent: TComponent; Operation: TOperation);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.Notification",
+        0
+      ],
+      "compiled_va": 4612648,
+      "baseline_sha256": "53d91c58644fb45a87c7f5e93a5a5cf7d7dad912bc50952e88c588caff34b8b4",
+      "status": "address_resolved_exact",
+      "compiled_size": 49,
+      "compiled_sha256": "a0f7e3cea1b455311e1829f9b96710639b7fc4035955046c1cf4eb40c4eb0212",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 13,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4612682,
+          "native_target": 5057170,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "14",
+          "dependency": null
+        },
+        {
+          "offset": 17,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4613384,
+          "native_target": 5057424,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0b010000",
+          "dependency": null
+        },
+        {
+          "offset": 24,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4612682,
+          "native_target": 5057170,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "09",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4613372,
+          "native_target": 5057412,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f2000000",
+          "dependency": null
+        },
+        {
+          "offset": 41,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4328252,
+          "native_target": 4384476,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3fbcf5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLNonVisualViewer.GetCamera",
+          "overload_ordinal": 0,
+          "compiled_va": 4613384,
+          "native_va": 5057424,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLNonVisualViewer.SetCamera",
+          "overload_ordinal": 0,
+          "compiled_va": 4613372,
+          "native_va": 5057412,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TComponent.Notification",
+          "overload_ordinal": 0,
+          "compiled_va": 4328252,
+          "native_va": 4384476,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 23
+    },
+    {
+      "name": "CopyToTexture_004D2AA4",
+      "symbol": "GLScene.TGLNonVisualViewer.CopyToTexture",
+      "va": 5057188,
+      "size": 22,
+      "source_definition": {
+        "line_start": 7470,
+        "line_end": 7477,
+        "prototype": "procedure TGLNonVisualViewer.CopyToTexture(aTexture : TGLTexture);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.CopyToTexture",
+        0
+      ],
+      "compiled_va": 4612700,
+      "baseline_sha256": "80080f05a310b3de7e22e582703bc69a4c3866d363d38a8f4fea0b725a70f903",
+      "status": "address_resolved_exact",
+      "compiled_size": 22,
+      "compiled_sha256": "80080f05a310b3de7e22e582703bc69a4c3866d363d38a8f4fea0b725a70f903",
+      "instruction_sizes": [
+        2,
+        3,
+        1,
+        3,
+        1,
+        2,
+        2,
+        2,
+        5,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 17,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4612724,
+          "native_target": 5057212,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "03000000",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLScene.TGLNonVisualViewer.CopyToTexture",
+          "overload_ordinal": 1,
+          "compiled_va": 4612724,
+          "native_va": 5057212,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 10
+    },
+    {
+      "name": "SetBeforeRender_004D2AE8",
+      "symbol": "GLScene.TGLNonVisualViewer.SetBeforeRender",
+      "va": 5057256,
+      "size": 28,
+      "source_definition": {
+        "line_start": 7589,
+        "line_end": 7596,
+        "prototype": "procedure TGLNonVisualViewer.SetBeforeRender(const val : TNotifyEvent);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.SetBeforeRender",
+        0
+      ],
+      "compiled_va": 4613216,
+      "baseline_sha256": "2fb4e2fc9bb5c0580b773c1079fb396012dcbdb3ccafbfb097cb3e7e30ed6ad1",
+      "status": "literal_exact",
+      "compiled_size": 28,
+      "compiled_sha256": "2fb4e2fc9bb5c0580b773c1079fb396012dcbdb3ccafbfb097cb3e7e30ed6ad1",
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        3,
+        6,
+        3,
+        6,
+        1,
+        3
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 9
+    },
+    {
+      "name": "GetBeforeRender_004D2B04",
+      "symbol": "GLScene.TGLNonVisualViewer.GetBeforeRender",
+      "va": 5057284,
+      "size": 21,
+      "source_definition": {
+        "line_start": 7596,
+        "line_end": 7603,
+        "prototype": "function TGLNonVisualViewer.GetBeforeRender : TNotifyEvent;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.GetBeforeRender",
+        0
+      ],
+      "compiled_va": 4613244,
+      "baseline_sha256": "e430b699fca5866388636e326b5bb2fd8b6fb2e41d9a315b6b6e1a90fca775dd",
+      "status": "literal_exact",
+      "compiled_size": 21,
+      "compiled_sha256": "e430b699fca5866388636e326b5bb2fd8b6fb2e41d9a315b6b6e1a90fca775dd",
+      "instruction_sizes": [
+        3,
+        6,
+        2,
+        6,
+        3,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 6
+    },
+    {
+      "name": "SetPostRender_004D2B1C",
+      "symbol": "GLScene.TGLNonVisualViewer.SetPostRender",
+      "va": 5057308,
+      "size": 28,
+      "source_definition": {
+        "line_start": 7603,
+        "line_end": 7610,
+        "prototype": "procedure TGLNonVisualViewer.SetPostRender(const val : TNotifyEvent);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.SetPostRender",
+        0
+      ],
+      "compiled_va": 4613268,
+      "baseline_sha256": "9e4a743dc7f0775be1ca9bcd1378bac53b05610031379d426f656ba9da2e242a",
+      "status": "literal_exact",
+      "compiled_size": 28,
+      "compiled_sha256": "9e4a743dc7f0775be1ca9bcd1378bac53b05610031379d426f656ba9da2e242a",
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        3,
+        6,
+        3,
+        6,
+        1,
+        3
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 9
+    },
+    {
+      "name": "GetPostRender_004D2B38",
+      "symbol": "GLScene.TGLNonVisualViewer.GetPostRender",
+      "va": 5057336,
+      "size": 21,
+      "source_definition": {
+        "line_start": 7610,
+        "line_end": 7617,
+        "prototype": "function TGLNonVisualViewer.GetPostRender : TNotifyEvent;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.GetPostRender",
+        0
+      ],
+      "compiled_va": 4613296,
+      "baseline_sha256": "90f7a81a53ad7859135a42eb1dd192fe5c44b5fde855fb3aab8cba16ce80a80e",
+      "status": "literal_exact",
+      "compiled_size": 21,
+      "compiled_sha256": "90f7a81a53ad7859135a42eb1dd192fe5c44b5fde855fb3aab8cba16ce80a80e",
+      "instruction_sizes": [
+        3,
+        6,
+        2,
+        6,
+        3,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 6
+    },
+    {
+      "name": "SetAfterRender_004D2B50",
+      "symbol": "GLScene.TGLNonVisualViewer.SetAfterRender",
+      "va": 5057360,
+      "size": 28,
+      "source_definition": {
+        "line_start": 7617,
+        "line_end": 7624,
+        "prototype": "procedure TGLNonVisualViewer.SetAfterRender(const val : TNotifyEvent);"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.SetAfterRender",
+        0
+      ],
+      "compiled_va": 4613320,
+      "baseline_sha256": "db8c8524a18bbe5142534613f97cb050223773dbce33f1158fac5987358fc867",
+      "status": "literal_exact",
+      "compiled_size": 28,
+      "compiled_sha256": "db8c8524a18bbe5142534613f97cb050223773dbce33f1158fac5987358fc867",
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        3,
+        6,
+        3,
+        6,
+        1,
+        3
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 9
+    },
+    {
+      "name": "GetAfterRender_004D2B6C",
+      "symbol": "GLScene.TGLNonVisualViewer.GetAfterRender",
+      "va": 5057388,
+      "size": 21,
+      "source_definition": {
+        "line_start": 7624,
+        "line_end": 7631,
+        "prototype": "function TGLNonVisualViewer.GetAfterRender : TNotifyEvent;"
+      },
+      "map_key": [
+        1,
+        "GLScene.TGLNonVisualViewer.GetAfterRender",
+        0
+      ],
+      "compiled_va": 4613348,
+      "baseline_sha256": "889f0f325613f1889e7edfd50d215765cbde3f8de78a8c97c06e38fe816eba9b",
+      "status": "literal_exact",
+      "compiled_size": 21,
+      "compiled_sha256": "889f0f325613f1889e7edfd50d215765cbde3f8de78a8c97c06e38fe816eba9b",
+      "instruction_sizes": [
+        3,
+        6,
+        2,
+        6,
+        3,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 6
+    },
+    {
+      "name": "Create_004C5BF0",
+      "symbol": "GLSilhouette.TGLSilhouette.Create",
+      "va": 5004272,
+      "size": 98,
+      "source_definition": {
+        "line_start": 168,
+        "line_end": 178,
+        "prototype": "constructor TGLSilhouette.Create;"
+      },
+      "map_key": [
+        1,
+        "GLSilhouette.TGLSilhouette.Create",
+        0
+      ],
+      "compiled_va": 4576716,
+      "baseline_sha256": "05849b4e23270c59f7d8dd3a62f0533401428e97b50807f3aee729a2222f8a51",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "FindGLTextureImageClass_004E9894",
+      "symbol": "GLTexture.FindGLTextureImageClass",
+      "va": 5150868,
+      "size": 149,
+      "source_definition": {
+        "line_start": 1544,
+        "line_end": 1563,
+        "prototype": "function FindGLTextureImageClass(const className : String) : TGLTextureImageClass;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.FindGLTextureImageClass",
+        0
+      ],
+      "compiled_va": 4620040,
+      "baseline_sha256": "52b38afaeec64a77b0e0683f022fc4adf9671b84135345fa76444885fc64a192",
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs"
+    },
+    {
+      "name": "Create_004E9988",
+      "symbol": "GLTexture.TGLColor.Create",
+      "va": 5151112,
+      "size": 65,
+      "source_definition": {
+        "line_start": 1621,
+        "line_end": 1629,
+        "prototype": "constructor TGLColor.Create(AOwner: TPersistent);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLColor.Create",
+        0
+      ],
+      "compiled_va": 4620284,
+      "baseline_sha256": "09096a6763d1f7ac588985194811b85d1f764c4dda9f92e872cb0a320c3db772",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "CreateInitialized_004E99CC",
+      "symbol": "GLTexture.TGLColor.CreateInitialized",
+      "va": 5151180,
+      "size": 86,
+      "source_definition": {
+        "line_start": 1629,
+        "line_end": 1639,
+        "prototype": "constructor TGLColor.CreateInitialized(AOwner : TPersistent; const color : TColorVector;\n                                       changeEvent : TNotifyEvent = nil);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLColor.CreateInitialized",
+        0
+      ],
+      "compiled_va": 4620352,
+      "baseline_sha256": "2813e7f14523ad9da13be236ebcb659bba59d57d514c4c3440bf7b42e58e202d",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "Initialize_004E9A58",
+      "symbol": "GLTexture.TGLColor.Initialize",
+      "va": 5151320,
+      "size": 55,
+      "source_definition": {
+        "line_start": 1647,
+        "line_end": 1658,
+        "prototype": "procedure TGLColor.Initialize(const color : TColorVector);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLColor.Initialize",
+        0
+      ],
+      "compiled_va": 4620492,
+      "baseline_sha256": "ee224b95b9be61e8820d2f7632ec986309f60e0e91bfc563916d542e1feb400d",
+      "status": "address_resolved_exact",
+      "compiled_size": 55,
+      "compiled_sha256": "e869867e8f3c0afd05cbcd5741a053b3538153483d3abd5ec118c3cdec9c540a",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5,
+        5,
+        3,
+        2,
+        5,
+        5,
+        2,
+        3,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 13,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4332640,
+          "native_target": 4858524,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3388fbff",
+          "dependency": null
+        },
+        {
+          "offset": 18,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4650816,
+          "native_target": 9423476,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "74ca8f00",
+          "dependency": null
+        },
+        {
+          "offset": 26,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4620543,
+          "native_target": 5151371,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "18",
+          "dependency": null
+        },
+        {
+          "offset": 33,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204268,
+          "native_target": 4206204,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ff93f1ff",
+          "dependency": null
+        },
+        {
+          "offset": 47,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4332640,
+          "native_target": 4858524,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1188fbff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.SetVector",
+          "overload_ordinal": 3,
+          "compiled_va": 4332640,
+          "native_va": 4858524,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "typed_global_reference_cell",
+          "symbol": "GLMisc.vUseDefaultSets",
+          "type": "Boolean",
+          "size": 1,
+          "compiled_cell": 4650816,
+          "native_cell": 9423476,
+          "compiled_storage": 4649876,
+          "native_storage": 9417336,
+          "initial_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@GetMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204268,
+          "native_va": 4206204,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.SetVector",
+          "overload_ordinal": 3,
+          "compiled_va": 4332640,
+          "native_va": 4858524,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 22
+    },
+    {
+      "name": "DefineProperties_004E9B34",
+      "symbol": "GLTexture.TGLColor.DefineProperties",
+      "va": 5151540,
+      "size": 71,
+      "source_definition": {
+        "line_start": 1701,
+        "line_end": 1710,
+        "prototype": "procedure TGLColor.DefineProperties(Filer: TFiler);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLColor.DefineProperties",
+        0
+      ],
+      "compiled_va": 4620676,
+      "baseline_sha256": "3ee6bc539ae885c944439bc9b89192f3d40bbb1925330dca2ebceda2dc018684",
+      "status": "rejected",
+      "reason": "unresolved_address_identity",
+      "detail": "unresolved_address_identity: 004681dc -> 004e9b8c (image_immediate)"
+    },
+    {
+      "name": "Create_004EA078",
+      "symbol": "GLTexture.TGLTextureImage.Create",
+      "va": 5152888,
+      "size": 75,
+      "source_definition": {
+        "line_start": 1963,
+        "line_end": 1971,
+        "prototype": "constructor TGLTextureImage.Create(AOwner: TPersistent);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTextureImage.Create",
+        0
+      ],
+      "compiled_va": 4621460,
+      "baseline_sha256": "20ffa28f2f0caa7be38cb2b98e0684e11ad8dd45edb3b295c747561319389126",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "GetPicture_004EA8F4",
+      "symbol": "GLTexture.TGLPictureImage.GetPicture",
+      "va": 5155060,
+      "size": 43,
+      "source_definition": {
+        "line_start": 2284,
+        "line_end": 2295,
+        "prototype": "function TGLPictureImage.GetPicture : TGLPicture;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLPictureImage.GetPicture",
+        0
+      ],
+      "compiled_va": 4623204,
+      "baseline_sha256": "a441f71dc9303790f3321c30026f9d07a56006c551a33c8b26b46fb10a6f3ac2",
+      "status": "rejected",
+      "reason": "unresolved_address_identity",
+      "detail": "unresolved_address_identity: 00468b58 -> 004ea8ec (image_immediate)"
+    },
+    {
+      "name": "SaveToFile_004EADE0",
+      "symbol": "GLTexture.TGLPicFileImage.SaveToFile",
+      "va": 5156320,
+      "size": 10,
+      "source_definition": {
+        "line_start": 2437,
+        "line_end": 2444,
+        "prototype": "procedure TGLPicFileImage.SaveToFile(const fileName : String);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLPicFileImage.SaveToFile",
+        0
+      ],
+      "compiled_va": 4624420,
+      "baseline_sha256": "1cf1412d9b90f8481b51d08e48c0bfb9cf5e92496a8325ab605b07c16ac574c6",
+      "status": "address_resolved_exact",
+      "compiled_size": 10,
+      "compiled_sha256": "af50c7212e0d60585742303d00375c809b6d2cf34936ed4bbf5e51a9d901615c",
+      "instruction_sizes": [
+        3,
+        1,
+        5,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 5,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4566000,
+          "native_target": 9021188,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1bf93a00",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLUtils.SaveStringToFile",
+          "overload_ordinal": 0,
+          "compiled_va": 4566000,
+          "native_va": 9021188,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 4
+    },
+    {
+      "name": "SetPicture_004EB560",
+      "symbol": "GLTexture.TGLCubeMapImage.SetPicture",
+      "va": 5158240,
+      "size": 24,
+      "source_definition": {
+        "line_start": 2665,
+        "line_end": 2672,
+        "prototype": "procedure TGLCubeMapImage.SetPicture(index : TGLCubeMapTarget; const val : TGLPicture);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLCubeMapImage.SetPicture",
+        0
+      ],
+      "compiled_va": 4625648,
+      "baseline_sha256": "29383dc4a744c3f152016eadc73c45814414979e6427da206c4b0164adbb6712",
+      "status": "literal_exact",
+      "compiled_size": 24,
+      "compiled_sha256": "29383dc4a744c3f152016eadc73c45814414979e6427da206c4b0164adbb6712",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 13
+    },
+    {
+      "name": "Create_004EB580",
+      "symbol": "GLTexture.TGLShader.Create",
+      "va": 5158272,
+      "size": 97,
+      "source_definition": {
+        "line_start": 2683,
+        "line_end": 2694,
+        "prototype": "constructor TGLShader.Create(AOwner : TComponent);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLShader.Create",
+        0
+      ],
+      "compiled_va": 4625680,
+      "baseline_sha256": "1184d813e86f25347fb0e5dc14df7cb1bd3960ed6dca6e247b17b815119abf8a",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "Destroy_004EB5E4",
+      "symbol": "GLTexture.TGLShader.Destroy",
+      "va": 5158372,
+      "size": 110,
+      "source_definition": {
+        "line_start": 2694,
+        "line_end": 2712,
+        "prototype": "destructor TGLShader.Destroy;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLShader.Destroy",
+        0
+      ],
+      "compiled_va": 4625780,
+      "baseline_sha256": "ff6c8a067a256b932123ad0e88e0a3208e985cf05e00be7ffdcb81daaf6bb4c4",
+      "status": "address_resolved_exact",
+      "compiled_size": 110,
+      "compiled_sha256": "c1df6f588bfdf7932535bac8c9bb6b30403b6773b40d77b18d478cac464d8df2",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        2,
+        2,
+        3,
+        5,
+        2,
+        5,
+        2,
+        3,
+        2,
+        5,
+        3,
+        2,
+        3,
+        3,
+        1,
+        3,
+        2,
+        2,
+        2,
+        5,
+        2,
+        5,
+        1,
+        3,
+        2,
+        2,
+        5,
+        3,
+        5,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 5,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213076,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "6793f1ff",
+          "dependency": null
+        },
+        {
+          "offset": 17,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4572392,
+          "native_target": 4982544,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1751fdff",
+          "dependency": null
+        },
+        {
+          "offset": 24,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4626032,
+          "native_target": 5158600,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c8000000",
+          "dependency": null
+        },
+        {
+          "offset": 36,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4327532,
+          "native_target": 4383756,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "002ef4ff",
+          "dependency": null
+        },
+        {
+          "offset": 56,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4625859,
+          "native_target": 5158451,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "16",
+          "dependency": null
+        },
+        {
+          "offset": 62,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4293504,
+          "native_target": 4345168,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2a97f3ff",
+          "dependency": null
+        },
+        {
+          "offset": 69,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4634260,
+          "native_target": 5179588,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "97520000",
+          "dependency": null
+        },
+        {
+          "offset": 78,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4625837,
+          "native_target": 5158429,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ea",
+          "dependency": null
+        },
+        {
+          "offset": 82,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4206900,
+          "native_target": 4212084,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3a8ff1ff",
+          "dependency": null
+        },
+        {
+          "offset": 90,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4206900,
+          "native_target": 4212084,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "328ff1ff",
+          "dependency": null
+        },
+        {
+          "offset": 97,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4625885,
+          "native_target": 5158477,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 101,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207848,
+          "native_target": 4213052,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ef92f1ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@BeforeDestruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213076,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLContext.TGLContextHandle.DestroyHandle",
+          "overload_ordinal": 0,
+          "compiled_va": 4572392,
+          "native_va": 4982544,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLShader.FinalizeShader",
+          "overload_ordinal": 0,
+          "compiled_va": 4626032,
+          "native_va": 5158600,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TComponent.Destroy",
+          "overload_ordinal": 0,
+          "compiled_va": 4327532,
+          "native_va": 4383756,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TList.Get",
+          "overload_ordinal": 0,
+          "compiled_va": 4293504,
+          "native_va": 4345168,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLLibMaterial.SetShader",
+          "overload_ordinal": 0,
+          "compiled_va": 4634260,
+          "native_va": 5179588,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.TObject.Free",
+          "overload_ordinal": 0,
+          "compiled_va": 4206900,
+          "native_va": 4212084,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.TObject.Free",
+          "overload_ordinal": 0,
+          "compiled_va": 4206900,
+          "native_va": 4212084,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassDestroy",
+          "overload_ordinal": 0,
+          "compiled_va": 4207848,
+          "native_va": 4213052,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 43
+    },
+    {
+      "name": "RegisterUser_004EB810",
+      "symbol": "GLTexture.TGLShader.RegisterUser",
+      "va": 5158928,
+      "size": 33,
+      "source_definition": {
+        "line_start": 2853,
+        "line_end": 2864,
+        "prototype": "procedure TGLShader.RegisterUser(libMat : TGLLibMaterial);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLShader.RegisterUser",
+        0
+      ],
+      "compiled_va": 4626316,
+      "baseline_sha256": "23db0d6dadb400ec3bbe1d1039c3654ddead012bae4e9894a59258b562f9af1a",
+      "status": "address_resolved_exact",
+      "compiled_size": 33,
+      "compiled_sha256": "90be2d364b11704e55fd69372b2a82efcacec3d0ee034fd00f9abdaefab84161",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        3,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4293596,
+          "native_target": 4345260,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8c95f3ff",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4626346,
+          "native_target": 5158958,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "dependency": null
+        },
+        {
+          "offset": 26,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4293156,
+          "native_target": 4344740,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7693f3ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TList.IndexOf",
+          "overload_ordinal": 0,
+          "compiled_va": 4293596,
+          "native_va": 4345260,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TList.Add",
+          "overload_ordinal": 0,
+          "compiled_va": 4293156,
+          "native_va": 4344740,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 15
+    },
+    {
+      "name": "UnRegisterUser_004EB834",
+      "symbol": "GLTexture.TGLShader.UnRegisterUser",
+      "va": 5158964,
+      "size": 15,
+      "source_definition": {
+        "line_start": 2864,
+        "line_end": 2876,
+        "prototype": "procedure TGLShader.UnRegisterUser(libMat : TGLLibMaterial);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLShader.UnRegisterUser",
+        0
+      ],
+      "compiled_va": 4626352,
+      "baseline_sha256": "4fb9e97c39527a6cca88a6f18e8ccd3681f88401e6b1ca43232f5f0b2b4fc986",
+      "status": "address_resolved_exact",
+      "compiled_size": 15,
+      "compiled_sha256": "f709ce1e14b819547f2c61f5f2fdfc7f2cc5fffd013d2b70d3657dac112d9190",
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        2,
+        5,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4626366,
+          "native_target": 5158978,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4293916,
+          "native_target": 4345580,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "aa96f3ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TList.Remove",
+          "overload_ordinal": 0,
+          "compiled_va": 4293916,
+          "native_va": 4345580,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 6
+    },
+    {
+      "name": "SetImage_004EBF20",
+      "symbol": "GLTexture.TGLTexture.SetImage",
+      "va": 5160736,
+      "size": 122,
+      "source_definition": {
+        "line_start": 2949,
+        "line_end": 2967,
+        "prototype": "procedure TGLTexture.SetImage(AValue: TGLTextureImage);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.SetImage",
+        0
+      ],
+      "compiled_va": 4626888,
+      "baseline_sha256": "62a087f18a62d4ea5756f3982190c7a2d1b91ea0735be6099a7ad2de19fc9d02",
+      "status": "rejected",
+      "reason": "unresolved_address_identity",
+      "detail": "unresolved_address_identity: 0046a834 -> 004ed95c (image_immediate)"
+    },
+    {
+      "name": "SetImageClassName_004EBF9C",
+      "symbol": "GLTexture.TGLTexture.SetImageClassName",
+      "va": 5160860,
+      "size": 147,
+      "source_definition": {
+        "line_start": 2967,
+        "line_end": 2979,
+        "prototype": "procedure TGLTexture.SetImageClassName(const val : String);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.SetImageClassName",
+        0
+      ],
+      "compiled_va": 4627012,
+      "baseline_sha256": "3510c6b475d1122c09d66581d8ea2ffbe7b9e8cc7daf87a880d9ed072707e9d6",
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs"
+    },
+    {
+      "name": "GetImageClassName_004EC040",
+      "symbol": "GLTexture.TGLTexture.GetImageClassName",
+      "va": 5161024,
+      "size": 42,
+      "source_definition": {
+        "line_start": 2979,
+        "line_end": 2986,
+        "prototype": "function TGLTexture.GetImageClassName : String;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.GetImageClassName",
+        0
+      ],
+      "compiled_va": 4627176,
+      "baseline_sha256": "c3dddc9b1f99c270abcd77c7f664877780fcb0d3b785c59a3b93e9e32c941512",
+      "status": "address_resolved_exact",
+      "compiled_size": 42,
+      "compiled_sha256": "701c7529c1765caff21385ea22d63e4b8a7c46ad44ba83838c88142a1b862447",
+      "instruction_sizes": [
+        1,
+        1,
+        6,
+        2,
+        2,
+        2,
+        3,
+        2,
+        5,
+        2,
+        2,
+        5,
+        6,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4206724,
+          "native_target": 4211908,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "6c84f1ff",
+          "dependency": null
+        },
+        {
+          "offset": 29,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4211120,
+          "native_target": 4216420,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0396f1ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.TObject.ClassName",
+          "overload_ordinal": 0,
+          "compiled_va": 4206724,
+          "native_va": 4211908,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@LStrFromString",
+          "overload_ordinal": 0,
+          "compiled_va": 4211120,
+          "native_va": 4216420,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 16
+    },
+    {
+      "name": "SetImageAlpha_004EC06C",
+      "symbol": "GLTexture.TGLTexture.SetImageAlpha",
+      "va": 5161068,
+      "size": 14,
+      "source_definition": {
+        "line_start": 3007,
+        "line_end": 3017,
+        "prototype": "procedure TGLTexture.SetImageAlpha(const val : TGLTextureImageAlpha);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.SetImageAlpha",
+        0
+      ],
+      "compiled_va": 4627220,
+      "baseline_sha256": "dd0014a58b479f3bf413062ee13c83e8e3c105b88575c7fcd5c415d29d162307",
+      "status": "address_resolved_exact",
+      "compiled_size": 14,
+      "compiled_sha256": "ce488639eff1ad6a87ac7fa153cdb547edc5d891fc440a35d9ab8fa1944f225b",
+      "instruction_sizes": [
+        3,
+        2,
+        3,
+        5,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 4,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4627233,
+          "native_target": 5161081,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4626868,
+          "native_target": 5160276,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "dbfcffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.NotifyImageChange",
+          "overload_ordinal": 0,
+          "compiled_va": 4626868,
+          "native_va": 5160276,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "name": "SetImageBrightness_004EC07C",
+      "symbol": "GLTexture.TGLTexture.SetImageBrightness",
+      "va": 5161084,
+      "size": 33,
+      "source_definition": {
+        "line_start": 3017,
+        "line_end": 3027,
+        "prototype": "procedure TGLTexture.SetImageBrightness(const val : Single);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.SetImageBrightness",
+        0
+      ],
+      "compiled_va": 4627236,
+      "baseline_sha256": "7403a5158a0e744f8a6a34c14d564425c9bb7b798792df3bd1fb9de2cb0b0b3b",
+      "status": "address_resolved_exact",
+      "compiled_size": 33,
+      "compiled_sha256": "8b1d16cf07622115dbab958b56e5ade6f09314b0e8093a08686f456960862028",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        2,
+        3,
+        3,
+        2,
+        5,
+        1,
+        3
+      ],
+      "patches": [
+        {
+          "offset": 15,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4627265,
+          "native_target": 5161113,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "dependency": null
+        },
+        {
+          "offset": 25,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4626868,
+          "native_target": 5160276,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "bbfcffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.NotifyImageChange",
+          "overload_ordinal": 0,
+          "compiled_va": 4626868,
+          "native_va": 5160276,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 14
+    },
+    {
+      "name": "SetImageGamma_004EC0B8",
+      "symbol": "GLTexture.TGLTexture.SetImageGamma",
+      "va": 5161144,
+      "size": 33,
+      "source_definition": {
+        "line_start": 3034,
+        "line_end": 3044,
+        "prototype": "procedure TGLTexture.SetImageGamma(const val : Single);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.SetImageGamma",
+        0
+      ],
+      "compiled_va": 4627296,
+      "baseline_sha256": "5a9167c1bc3b3c2cad0a414e2bbc985f388af895efefabfc5cde2f92f55150a5",
+      "status": "address_resolved_exact",
+      "compiled_size": 33,
+      "compiled_sha256": "1b08c04f53a6d2f7debfa7a78b64557d38d92388b172422473ad34bb6b72b3b5",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        2,
+        3,
+        3,
+        2,
+        5,
+        1,
+        3
+      ],
+      "patches": [
+        {
+          "offset": 15,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4627325,
+          "native_target": 5161173,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "dependency": null
+        },
+        {
+          "offset": 25,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4626868,
+          "native_target": 5160276,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7ffcffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLTexture.NotifyImageChange",
+          "overload_ordinal": 0,
+          "compiled_va": 4626868,
+          "native_va": 5160276,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 14
+    },
+    {
+      "name": "GetMappingSCoordinates_004EC2A0",
+      "symbol": "GLTexture.TGLTexture.GetMappingSCoordinates",
+      "va": 5161632,
+      "size": 39,
+      "source_definition": {
+        "line_start": 3180,
+        "line_end": 3189,
+        "prototype": "function TGLTexture.GetMappingSCoordinates : TGLCoordinates4;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.GetMappingSCoordinates",
+        0
+      ],
+      "compiled_va": 4627736,
+      "baseline_sha256": "47b88edbac2c69f9b51f99b61ab9828718dd39a50efe8f1d4d0babcaa86918b7",
+      "status": "address_resolved_exact",
+      "compiled_size": 39,
+      "compiled_sha256": "b77d0408bd4c305b1ec4242ac017cee1a806bbe12154b5dcf4ccd3a07c4611d0",
+      "instruction_sizes": [
+        1,
+        2,
+        4,
+        2,
+        5,
+        1,
+        2,
+        2,
+        2,
+        5,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4627770,
+          "native_target": 5161666,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "19",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4650340,
+          "native_target": 9421240,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "b8c18f00",
+          "dependency": null
+        },
+        {
+          "offset": 22,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4638916,
+          "native_target": 8979460,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "04048900",
+          "dependency": null
+        },
+        {
+          "offset": 27,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4639308,
+          "native_target": 8980616,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c9453a00",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "typed_global_reference_cell",
+          "symbol": "VectorGeometry.XHmgVector",
+          "type": "THomogeneousVector",
+          "size": 16,
+          "compiled_cell": 4650340,
+          "native_cell": 9421240,
+          "compiled_storage": 4646128,
+          "native_storage": 9390756,
+          "initial_sha256": "ccaf6f183579497e8bfcd71045c04286fd3c2e60f3641e3eea164b761a4494b7"
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4638916,
+          "native_cell": 8979460,
+          "compiled_class": {
+            "name": "TGLCoordinates4",
+            "vmt": 4638992,
+            "instance_size": 48,
+            "header_sha256": "ba6195dc6bad188e12ef9e1f5cef0be1cb5e37cfc85cf810d3500171233bd960"
+          },
+          "native_class": {
+            "name": "TOSWCoordinates4",
+            "vmt": 8979536,
+            "instance_size": 48,
+            "header_sha256": "d162d8d184c61e648408e2bf3f7fb34a183051f4f22aee91b847fbab998ca9aa"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLMisc.TGLCoordinates.CreateInitialized",
+          "overload_ordinal": 0,
+          "compiled_va": 4639308,
+          "native_va": 8980616,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 15
+    },
+    {
+      "name": "GetMappingTCoordinates_004EC2E0",
+      "symbol": "GLTexture.TGLTexture.GetMappingTCoordinates",
+      "va": 5161696,
+      "size": 39,
+      "source_definition": {
+        "line_start": 3196,
+        "line_end": 3205,
+        "prototype": "function TGLTexture.GetMappingTCoordinates : TGLCoordinates4;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.GetMappingTCoordinates",
+        0
+      ],
+      "compiled_va": 4627800,
+      "baseline_sha256": "0fe111afa0da0359269dd4e144b60626d2799e3ed3ab6d37e81af2117c6f70de",
+      "status": "address_resolved_exact",
+      "compiled_size": 39,
+      "compiled_sha256": "1872e7dd4bbd9bb677dc7a48c7e351c7d0c2b10b5f397ad3fa48762822b99751",
+      "instruction_sizes": [
+        1,
+        2,
+        4,
+        2,
+        5,
+        1,
+        2,
+        2,
+        2,
+        5,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4627834,
+          "native_target": 5161730,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "19",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4650232,
+          "native_target": 9420848,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "30c08f00",
+          "dependency": null
+        },
+        {
+          "offset": 22,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4638916,
+          "native_target": 8979460,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "04048900",
+          "dependency": null
+        },
+        {
+          "offset": 27,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4639308,
+          "native_target": 8980616,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "89453a00",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "typed_global_reference_cell",
+          "symbol": "VectorGeometry.YHmgVector",
+          "type": "THomogeneousVector",
+          "size": 16,
+          "compiled_cell": 4650232,
+          "native_cell": 9420848,
+          "compiled_storage": 4646144,
+          "native_storage": 9390772,
+          "initial_sha256": "6855960ee428276148fc8745625c44bde7ae835a9e2fa181cc917af9bcad0d6a"
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4638916,
+          "native_cell": 8979460,
+          "compiled_class": {
+            "name": "TGLCoordinates4",
+            "vmt": 4638992,
+            "instance_size": 48,
+            "header_sha256": "ba6195dc6bad188e12ef9e1f5cef0be1cb5e37cfc85cf810d3500171233bd960"
+          },
+          "native_class": {
+            "name": "TOSWCoordinates4",
+            "vmt": 8979536,
+            "instance_size": 48,
+            "header_sha256": "d162d8d184c61e648408e2bf3f7fb34a183051f4f22aee91b847fbab998ca9aa"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLMisc.TGLCoordinates.CreateInitialized",
+          "overload_ordinal": 0,
+          "compiled_va": 4639308,
+          "native_va": 8980616,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 15
+    },
+    {
+      "name": "IsHandleAllocated_004ED140",
+      "symbol": "GLTexture.TGLTexture.IsHandleAllocated",
+      "va": 5165376,
+      "size": 11,
+      "source_definition": {
+        "line_start": 3445,
+        "line_end": 3452,
+        "prototype": "function TGLTexture.IsHandleAllocated : Boolean;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLTexture.IsHandleAllocated",
+        0
+      ],
+      "compiled_va": 4629552,
+      "baseline_sha256": "6fd65a03869388620941046c3b5ca5f0f64a8600c736d2e8760016f169cf5884",
+      "status": "literal_exact",
+      "compiled_size": 11,
+      "compiled_sha256": "6fd65a03869388620941046c3b5ca5f0f64a8600c736d2e8760016f169cf5884",
+      "instruction_sizes": [
+        3,
+        4,
+        3,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 4
+    },
+    {
+      "name": "NotifyChange_004EFC90",
+      "symbol": "GLTexture.TGLMaterial.NotifyChange",
+      "va": 5176464,
+      "size": 66,
+      "source_definition": {
+        "line_start": 3957,
+        "line_end": 3968,
+        "prototype": "procedure TGLMaterial.NotifyChange(Sender : TObject);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLMaterial.NotifyChange",
+        0
+      ],
+      "compiled_va": 4631960,
+      "baseline_sha256": "38da362545ff11c56fe6a62bcd25ae337d70c8500adc6f82a14605577b23def2",
+      "status": "address_resolved_exact",
+      "compiled_size": 66,
+      "compiled_sha256": "acdb46f0a092a0ba6987bf1be4f1de591f9a5521e11e3708f45e1278829b16d0",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 10,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4632023,
+          "native_target": 5176527,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "34",
+          "dependency": null
+        },
+        {
+          "offset": 15,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4581532,
+          "native_target": 5006672,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "50654c00",
+          "dependency": null
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207296,
+          "native_target": 4212492,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "644af1ff",
+          "dependency": null
+        },
+        {
+          "offset": 27,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4631999,
+          "native_target": 5176503,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "dependency": null
+        },
+        {
+          "offset": 38,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4632023,
+          "native_target": 5176527,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "18",
+          "dependency": null
+        },
+        {
+          "offset": 43,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4618840,
+          "native_target": 5148032,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "808d4e00",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207296,
+          "native_target": 4212492,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "484af1ff",
+          "dependency": null
+        },
+        {
+          "offset": 55,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4632023,
+          "native_target": 5176527,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 59,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4633396,
+          "native_target": 5178700,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7d080000",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4581532,
+          "native_cell": 5006672,
+          "compiled_class": {
+            "name": "TGLBaseSceneObject",
+            "vmt": 4581608,
+            "instance_size": 144,
+            "header_sha256": "e583fa9da50902e844da9dbe95537a1acbf8bfa8ba8b66ec8b54c137991fef8b"
+          },
+          "native_class": {
+            "name": "TOSWBaseSceneObject",
+            "vmt": 5006748,
+            "instance_size": 160,
+            "header_sha256": "3852ef662cae25fa40d2de854069f083deb290d2cee3429bc7e008018b047bc7"
+          },
+          "native_unit": "OSWScene",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@IsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207296,
+          "native_va": 4212492,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4618840,
+          "native_cell": 5148032,
+          "compiled_class": {
+            "name": "TGLLibMaterial",
+            "vmt": 4618916,
+            "instance_size": 124,
+            "header_sha256": "9d159c133d15a70f1b3cfd3a788124e9fcb30028599aff86df14308ccc78752e"
+          },
+          "native_class": {
+            "name": "TOSWLibMaterial",
+            "vmt": 5148108,
+            "instance_size": 132,
+            "header_sha256": "e323e3be1aa3bd15c213b20f6a2433d91864d20cb9c18f7eb025763c4815fb62"
+          },
+          "native_unit": "OSWTexture",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@IsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207296,
+          "native_va": 4212492,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLLibMaterial.NotifyUsers",
+          "overload_ordinal": 0,
+          "compiled_va": 4633396,
+          "native_va": 5178700,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 26
+    },
+    {
+      "name": "GetDisplayName_004F0738",
+      "symbol": "GLTexture.TGLLibMaterial.GetDisplayName",
+      "va": 5179192,
+      "size": 19,
+      "source_definition": {
+        "line_start": 4272,
+        "line_end": 4279,
+        "prototype": "function TGLLibMaterial.GetDisplayName : String;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLLibMaterial.GetDisplayName",
+        0
+      ],
+      "compiled_va": 4633888,
+      "baseline_sha256": "b94e69567d1388ccbffc4c26acf8be181c627efbcaf48386c0aba1eec0103f30",
+      "status": "address_resolved_exact",
+      "compiled_size": 19,
+      "compiled_sha256": "f0cca15ddb387b2107eef54d360a9f25a9768d50aa9c628596ba6e74b01bc1a0",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4210592,
+          "native_target": 4215892,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0c4df1ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@LStrAsg",
+          "overload_ordinal": 0,
+          "compiled_va": 4210592,
+          "native_va": 4215892,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 10
+    },
+    {
+      "name": "SetTexture2Name_004F0888",
+      "symbol": "GLTexture.TGLLibMaterial.SetTexture2Name",
+      "va": 5179528,
+      "size": 57,
+      "source_definition": {
+        "line_start": 4335,
+        "line_end": 4349,
+        "prototype": "procedure TGLLibMaterial.SetTexture2Name(const val : TGLLibMaterialName);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLLibMaterial.SetTexture2Name",
+        0
+      ],
+      "compiled_va": 4634200,
+      "baseline_sha256": "96c259309a72bdbce463a0fb3b173431d648a6b171992c7707cd7fdd93a3714e",
+      "status": "address_resolved_exact",
+      "compiled_size": 57,
+      "compiled_sha256": "3d9046b5754af0499789c78e8c2df65c8a2d4c2cfd1d5d9629f0f3b3c51a3045",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        3,
+        2,
+        5,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4211544,
+          "native_target": 4216844,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "744ff1ff",
+          "dependency": null
+        },
+        {
+          "offset": 17,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4634254,
+          "native_target": 5179582,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "24",
+          "dependency": null
+        },
+        {
+          "offset": 24,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4634237,
+          "native_target": 5179565,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "dependency": null
+        },
+        {
+          "offset": 28,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4633384,
+          "native_target": 5178688,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "98fcffff",
+          "dependency": null
+        },
+        {
+          "offset": 43,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4210592,
+          "native_target": 4215892,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "9d4bf1ff",
+          "dependency": null
+        },
+        {
+          "offset": 50,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4633396,
+          "native_target": 5178700,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8efcffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@LStrCmp",
+          "overload_ordinal": 0,
+          "compiled_va": 4211544,
+          "native_va": 4216844,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLLibMaterial.UnregisterUser",
+          "overload_ordinal": 1,
+          "compiled_va": 4633384,
+          "native_va": 5178688,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@LStrAsg",
+          "overload_ordinal": 0,
+          "compiled_va": 4210592,
+          "native_va": 4215892,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLLibMaterial.NotifyUsers",
+          "overload_ordinal": 0,
+          "compiled_va": 4633396,
+          "native_va": 5178700,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 23
+    },
+    {
+      "name": "SetShader_004F08C4",
+      "symbol": "GLTexture.TGLLibMaterial.SetShader",
+      "va": 5179588,
+      "size": 50,
+      "source_definition": {
+        "line_start": 4349,
+        "line_end": 4363,
+        "prototype": "procedure TGLLibMaterial.SetShader(const val : TGLShader);"
+      },
+      "map_key": [
+        1,
+        "GLTexture.TGLLibMaterial.SetShader",
+        0
+      ],
+      "compiled_va": 4634260,
+      "baseline_sha256": "0b371afe79dc4b8557a2c6f32cde4892efccb09c7d565bc553af9574c01d0b3b",
+      "status": "address_resolved_exact",
+      "compiled_size": 50,
+      "compiled_sha256": "3857a848a2107d062fa330b21005757904e1d9d17b687b15c9285020371ff197",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 12,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4634307,
+          "native_target": 5179635,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "22",
+          "dependency": null
+        },
+        {
+          "offset": 16,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4634284,
+          "native_target": 5179612,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4626352,
+          "native_target": 5158964,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "58afffff",
+          "dependency": null
+        },
+        {
+          "offset": 32,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4634300,
+          "native_target": 5179628,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 36,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4626316,
+          "native_target": 5158928,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "24afffff",
+          "dependency": null
+        },
+        {
+          "offset": 43,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4633396,
+          "native_target": 5178700,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "59fcffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLShader.UnRegisterUser",
+          "overload_ordinal": 0,
+          "compiled_va": 4626352,
+          "native_va": 5158964,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLShader.RegisterUser",
+          "overload_ordinal": 0,
+          "compiled_va": 4626316,
+          "native_va": 5158928,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLTexture.TGLLibMaterial.NotifyUsers",
+          "overload_ordinal": 0,
+          "compiled_va": 4633396,
+          "native_va": 5178700,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 22
+    },
+    {
+      "name": "ConvertWinColor_004F20C4",
+      "symbol": "GLTexture.ConvertWinColor",
+      "va": 5185732,
+      "size": 104,
+      "source_definition": {
+        "line_start": 5173,
+        "line_end": 5188,
+        "prototype": "function ConvertWinColor(aColor : TColor; alpha : Single = 1) : TColorVector;"
+      },
+      "map_key": [
+        1,
+        "GLTexture.ConvertWinColor",
+        0
+      ],
+      "compiled_va": 4636828,
+      "baseline_sha256": "071b367abca3d60da5dca0128c427af905f3427f65927a33958de8d6e14a2988",
+      "status": "address_resolved_exact",
+      "compiled_size": 104,
+      "compiled_sha256": "0f0b6322ac4a4db8f2227ef8c1df84fb27fb2f5875d56c04f25be7a8993b61b5",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        5,
+        2,
+        6,
+        3,
+        3,
+        6,
+        2,
+        2,
+        1,
+        2,
+        3,
+        6,
+        3,
+        3,
+        6,
+        2,
+        3,
+        1,
+        3,
+        5,
+        3,
+        3,
+        6,
+        2,
+        3,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        3
+      ],
+      "patches": [
+        {
+          "offset": 8,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4359480,
+          "native_target": 8983316,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "44f23900",
+          "dependency": null
+        },
+        {
+          "offset": 28,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4636932,
+          "native_target": 5185836,
+          "relative": false,
+          "evidence": "readonly_literal_ff6e9d45fe048649204e1a298cf7d8d2652e91b05b458217ddb04d611b5ffeca",
+          "access_width": 10,
+          "literal_read": true,
+          "native_field_hex": "2c214f00",
+          "dependency": {
+            "va": 4636932,
+            "size": 10,
+            "sha256": "ff6e9d45fe048649204e1a298cf7d8d2652e91b05b458217ddb04d611b5ffeca"
+          }
+        },
+        {
+          "offset": 56,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4636932,
+          "native_target": 5185836,
+          "relative": false,
+          "evidence": "readonly_literal_ff6e9d45fe048649204e1a298cf7d8d2652e91b05b458217ddb04d611b5ffeca",
+          "access_width": 10,
+          "literal_read": true,
+          "native_field_hex": "2c214f00",
+          "dependency": {
+            "va": 4636932,
+            "size": 10,
+            "sha256": "ff6e9d45fe048649204e1a298cf7d8d2652e91b05b458217ddb04d611b5ffeca"
+          }
+        },
+        {
+          "offset": 82,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4636932,
+          "native_target": 5185836,
+          "relative": false,
+          "evidence": "readonly_literal_ff6e9d45fe048649204e1a298cf7d8d2652e91b05b458217ddb04d611b5ffeca",
+          "access_width": 10,
+          "literal_read": true,
+          "native_field_hex": "2c214f00",
+          "dependency": {
+            "va": 4636932,
+            "size": 10,
+            "sha256": "ff6e9d45fe048649204e1a298cf7d8d2652e91b05b458217ddb04d611b5ffeca"
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Graphics.ColorToRGB",
+          "overload_ordinal": 0,
+          "compiled_va": 4359480,
+          "native_va": 8983316,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 37
+    },
+    {
+      "name": "WriteToFiler_004A950C",
+      "symbol": "VectorLists.TBaseList.WriteToFiler",
+      "va": 4887820,
+      "size": 70,
+      "source_definition": {
+        "line_start": 673,
+        "line_end": 687,
+        "prototype": "procedure TBaseList.WriteToFiler(writer : TVirtualWriter);"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TBaseList.WriteToFiler",
+        0
+      ],
+      "compiled_va": 4349252,
+      "baseline_sha256": "3fd9b8ac3531d61c17d7deda6616e270a11e32943157e0c5aed7c92a6b6c1d44",
+      "status": "address_resolved_exact",
+      "compiled_size": 70,
+      "compiled_sha256": "931a5d409c998323bb4ae192082fa72b69b5e505934c0c81ee7a62cbe9510eec",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        4,
+        3,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4343664,
+          "native_target": 9033832,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4d433f00",
+          "dependency": null
+        },
+        {
+          "offset": 50,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4349319,
+          "native_target": 4887887,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "10",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "PersistentClasses.TPersistentObject.WriteToFiler",
+          "overload_ordinal": 0,
+          "compiled_va": 4343664,
+          "native_va": 9033832,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 31
+    },
+    {
+      "name": "SetCapacity_004A95FC",
+      "symbol": "VectorLists.TBaseList.SetCapacity",
+      "va": 4888060,
+      "size": 46,
+      "source_definition": {
+        "line_start": 716,
+        "line_end": 730,
+        "prototype": "procedure TBaseList.SetCapacity(newCapacity: Integer);"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TBaseList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4349492,
+      "baseline_sha256": "332fcf4ca597aaf5bf3f89e054f564f6e5489ea89e4053da400a96b413a74a62",
+      "status": "address_resolved_exact",
+      "compiled_size": 46,
+      "compiled_sha256": "8c05206a5ee39558ef6830e5241bdfda34d503368fb3efb495669a40b5fb3db5",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        4,
+        2,
+        4,
+        2,
+        3,
+        2,
+        4,
+        3,
+        5,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 10,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4349535,
+          "native_target": 4888103,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "20",
+          "dependency": null
+        },
+        {
+          "offset": 16,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4349518,
+          "native_target": 4888086,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "09",
+          "dependency": null
+        },
+        {
+          "offset": 36,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204332,
+          "native_target": 4206284,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a898f5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ReallocMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204332,
+          "native_va": 4206284,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 19
+    },
+    {
+      "name": "Normalize_004A994C",
+      "symbol": "VectorLists.TBaseVectorList.Normalize",
+      "va": 4888908,
+      "size": 38,
+      "source_definition": {
+        "line_start": 956,
+        "line_end": 966,
+        "prototype": "procedure TBaseVectorList.Normalize;"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TBaseVectorList.Normalize",
+        0
+      ],
+      "compiled_va": 4349884,
+      "baseline_sha256": "f16aa0a7b71a9e4bfbf82312c575b941f1d53cb0c26b0218935c9b77e1bce1ad",
+      "status": "address_resolved_exact",
+      "compiled_size": 38,
+      "compiled_sha256": "4398a5e38ff78e7175942bd766c3026ebe1d1c969889495b50e5798d15320461",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        5,
+        5,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 12,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4349918,
+          "native_target": 4888942,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "15",
+          "dependency": null
+        },
+        {
+          "offset": 21,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350180,
+          "native_target": 4889464,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "13020000",
+          "dependency": null
+        },
+        {
+          "offset": 26,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4334160,
+          "native_target": 4862604,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2299ffff",
+          "dependency": null
+        },
+        {
+          "offset": 33,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4349900,
+          "native_target": 4888924,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ee",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseVectorList.GetItemAddress",
+          "overload_ordinal": 0,
+          "compiled_va": 4350180,
+          "native_va": 4889464,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.NormalizeVector",
+          "overload_ordinal": 0,
+          "compiled_va": 4334160,
+          "native_va": 4862604,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 21
+    },
+    {
+      "name": "GetItemAddress_004A9B78",
+      "symbol": "VectorLists.TBaseVectorList.GetItemAddress",
+      "va": 4889464,
+      "size": 10,
+      "source_definition": {
+        "line_start": 1044,
+        "line_end": 1058,
+        "prototype": "function TBaseVectorList.GetItemAddress(index : Integer) : PFloatArray;"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TBaseVectorList.GetItemAddress",
+        0
+      ],
+      "compiled_va": 4350180,
+      "baseline_sha256": "0f0a752f967e384b5daf321d0938d16b45ec8f9d48822288add0cda9f0df11bd",
+      "status": "literal_exact",
+      "compiled_size": 10,
+      "compiled_sha256": "0f0a752f967e384b5daf321d0938d16b45ec8f9d48822288add0cda9f0df11bd",
+      "instruction_sizes": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "patches": [],
+      "boundaries": [],
+      "instructions": 4
+    },
+    {
+      "name": "Create_004A9B84",
+      "symbol": "VectorLists.TAffineVectorList.Create",
+      "va": 4889476,
+      "size": 67,
+      "source_definition": {
+        "line_start": 1058,
+        "line_end": 1067,
+        "prototype": "constructor TAffineVectorList.Create;"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TAffineVectorList.Create",
+        0
+      ],
+      "compiled_va": 4350192,
+      "baseline_sha256": "d1c3d8fd49e0b38bcdd6f1aa5a77ea2af19c5a7fc5827019e487cd59761eac31",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    },
+    {
+      "name": "Translate_004A9EE0",
+      "symbol": "VectorLists.TAffineVectorList.Translate",
+      "va": 4890336,
+      "size": 14,
+      "source_definition": {
+        "line_start": 1311,
+        "line_end": 1318,
+        "prototype": "procedure TAffineVectorList.Translate(const delta : TAffineVector);"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TAffineVectorList.Translate",
+        0
+      ],
+      "compiled_va": 4350352,
+      "baseline_sha256": "72134ab7e64de7b39280f530f98bb7bc752a40995b024378357eaecd4af13def",
+      "status": "address_resolved_exact",
+      "compiled_size": 14,
+      "compiled_sha256": "fd520f443082db790b27d92dd81c9ba6b7bc04bebb51892174ffff76083eba5f",
+      "instruction_sizes": [
+        3,
+        1,
+        3,
+        1,
+        5,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4332756,
+          "native_target": 4859036,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "af85ffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.VectorArrayAdd",
+          "overload_ordinal": 0,
+          "compiled_va": 4332756,
+          "native_va": 4859036,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 6
+    },
+    {
+      "name": "Normalize_004A9FEC",
+      "symbol": "VectorLists.TAffineVectorList.Normalize",
+      "va": 4890604,
+      "size": 12,
+      "source_definition": {
+        "line_start": 1384,
+        "line_end": 1391,
+        "prototype": "procedure TAffineVectorList.Normalize;"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TAffineVectorList.Normalize",
+        0
+      ],
+      "compiled_va": 4350368,
+      "baseline_sha256": "4c61815d2026d164b26df03264e0928099c3ac9c903616db774d70f20daa85e8",
+      "status": "address_resolved_exact",
+      "compiled_size": 12,
+      "compiled_sha256": "7ece205d6139a72b00fb6b087371130ff3299fa3ef7cadcbcec8c67b0bd88211",
+      "instruction_sizes": [
+        3,
+        3,
+        5,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4334408,
+          "native_target": 4862852,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8d93ffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.NormalizeVectorArray",
+          "overload_ordinal": 0,
+          "compiled_va": 4334408,
+          "native_va": 4862852,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 4
+    },
+    {
+      "name": "AddPoint_004AA1FC",
+      "symbol": "VectorLists.TVectorList.AddPoint",
+      "va": 4891132,
+      "size": 33,
+      "source_definition": {
+        "line_start": 1488,
+        "line_end": 1495,
+        "prototype": "function TVectorList.AddPoint(const item : TAffineVector) : Integer;"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TVectorList.AddPoint",
+        0
+      ],
+      "compiled_va": 4350668,
+      "baseline_sha256": "34dcd7e7e4e4b15966b8fb23cd1d3884e1973d15dc79269339ae2a381f7f3446",
+      "status": "address_resolved_exact",
+      "compiled_size": 33,
+      "compiled_sha256": "87bd0ae26c921cc61788b9728266a925fb45f43fc6fd5422618fa3a8f19ce375",
+      "instruction_sizes": [
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        5,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 14,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4332584,
+          "native_target": 4858436,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3680ffff",
+          "dependency": null
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350612,
+          "native_target": 4890984,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "51ffffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.PointMake",
+          "overload_ordinal": 0,
+          "compiled_va": 4332584,
+          "native_va": 4858436,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TVectorList.Add",
+          "overload_ordinal": 0,
+          "compiled_va": 4350612,
+          "native_va": 4890984,
+          "abi": "Pinned upstream prototype; all caller operand/stack/register bytes independently exact. Callee source is not credited by this boundary."
+        }
+      ],
+      "instructions": 15
+    },
+    {
+      "name": "Create_004AA3F8",
+      "symbol": "VectorLists.TTexPointList.Create",
+      "va": 4891640,
+      "size": 67,
+      "source_definition": {
+        "line_start": 1611,
+        "line_end": 1620,
+        "prototype": "constructor TTexPointList.Create;"
+      },
+      "map_key": [
+        1,
+        "VectorLists.TTexPointList.Create",
+        0
+      ],
+      "compiled_va": 4350820,
+      "baseline_sha256": "2d7d5d494a9109ea8ccb453f908a4c438d8383b34691e4e3ee12bf3356c9d331",
+      "status": "rejected",
+      "reason": "graph_segment_or_seh_reference",
+      "detail": "graph_segment_or_seh_reference"
+    }
+  ]
+}
