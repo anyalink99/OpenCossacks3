@@ -1,0 +1,239 @@
+{
+  "probe_sha256": "a337f00ff61ef845699f45df29a46ec6bdbddc0224b07b24904bc106dd786d04",
+  "map_sha256": "3bbedb40a275ff3d06586621763679c6336d1189b0ec426ab872723fb167dbe7",
+  "symbols": [
+    {
+      "key": [
+        1,
+        "System.@ClassCreate",
+        0
+      ],
+      "address": 4206812
+    },
+    {
+      "key": [
+        1,
+        "System.@AfterConstruction",
+        0
+      ],
+      "address": 4206900
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TBaseList.Create",
+        0
+      ],
+      "address": 4279972
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TQuaternionList.Create",
+        0
+      ],
+      "address": 4283388
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.NullVector",
+        0
+      ],
+      "address": 4289444
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.IdentityQuaternion",
+        0
+      ],
+      "address": 4289456
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.EPSILON2",
+        0
+      ],
+      "address": 4289472
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.vSIMD",
+        0
+      ],
+      "address": 4289476
+    },
+    {
+      "key": [
+        2,
+        "ApplicationFileIO.vAFIOCreateFileStream",
+        0
+      ],
+      "address": 4289480
+    },
+    {
+      "key": [
+        2,
+        "ApplicationFileIO.vAFIO",
+        0
+      ],
+      "address": 4289484
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.MaximumUCS2",
+        0
+      ],
+      "address": 4289768
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.MaximumUCS4",
+        0
+      ],
+      "address": 4289772
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.ReplacementCharacter",
+        0
+      ],
+      "address": 4289776
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfShift",
+        0
+      ],
+      "address": 4289780
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfBase",
+        0
+      ],
+      "address": 4289784
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfMask",
+        0
+      ],
+      "address": 4289788
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.SurrogateHighStart",
+        0
+      ],
+      "address": 4289792
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.SurrogateLowStart",
+        0
+      ],
+      "address": 4289796
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.buf",
+        0
+      ],
+      "address": 4289804
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.buf",
+        1
+      ],
+      "address": 4289808
+    },
+    {
+      "key": [
+        2,
+        "VectorLists.cBigValue",
+        0
+      ],
+      "address": 4289812
+    },
+    {
+      "key": [
+        2,
+        "VectorLists.cSmallValue",
+        0
+      ],
+      "address": 4289816
+    },
+    {
+      "key": [
+        1,
+        "VectorGeometry.QuaternionMultiply",
+        0
+      ],
+      "address": 4271228
+    },
+    {
+      "key": [
+        1,
+        "VectorGeometry.QuaternionSlerp",
+        0
+      ],
+      "address": 4271460
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.CombineQuaternion",
+        0
+      ],
+      "address": 4283912
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TQuaternionList.Get",
+        0
+      ],
+      "address": 4283524
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TQuaternionList.Put",
+        0
+      ],
+      "address": 4283548
+    }
+  ],
+  "field_targets": {
+    "4283388": [
+      4283402,
+      4206812,
+      4279972,
+      4283450,
+      4206900
+    ],
+    "4283912": [
+      4290056,
+      4271460,
+      4271228
+    ],
+    "4283524": [],
+    "4283548": []
+  },
+  "scope": "Survey attribution only. Complete fresh compiler/native byte, CFG, metadata and relocation proofs are still required."
+}

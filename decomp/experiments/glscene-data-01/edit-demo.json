@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "batch": 1,
+  "source": "pascal-glscene-data-01/common/NativeDataLists.pas",
+  "original_source_sha256": "fab3b8547e1eceffb501e2f91dde361a71cf58bb48ebe97a3d3d8e9f627b3d3f",
+  "edited_source_sha256": "d51520e589c9c827dbf3f72b0a5fedfbca9d4e707a5b505ecb09c5939f0acdac",
+  "edit": {
+    "field": "TPtrList.GrowthDelta default",
+    "before": 16,
+    "after": 32
+  },
+  "native_function": 4893524,
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "94a22c78dc22fa20de9a2cf8d327b0992318bdf05e60f64b3b93c74cb11cfb04",
+  "differences": [
+    {
+      "file_offset": 696185,
+      "native_va": 4893561,
+      "before": 16,
+      "after": 32
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture": {
+    "status": "passed",
+    "checks": 6994,
+    "runtime_tested": false
+  },
+  "runtime_tested": false,
+  "scope": "Full edited EXE verified bytewise; edited source behavior runs only in owned historical compiler classes. No native game process or installed assets touched."
+}

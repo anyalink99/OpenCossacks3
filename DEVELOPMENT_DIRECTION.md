@@ -73,6 +73,13 @@ Lifecycle-продолжение приняло все 22 следующих м�
 Общие checkers и знаменатель сохранены; 6 728 CPU checks и 64 constructor
 unwinds отделены от engine/rendering.
 [Доказательства lifecycle](decomp/experiments/glscene-lifecycle-20261025/README.md).
+Первая ограниченная data-пачка 27 октября: проверено 50 адресов, принято
+38 полных тел / 1 968 indexed bytes. Итог 61 736 / 2 997 258 = 2,059749278%.
+Новая VMT-адаптация PersistentClasses изолирована от прежних frozen carriers;
+Matrix/Pointer views сохраняют native lifetime. Полные proofs, owned CPU fixtures
+и путь source edit → full EXE → fixture behavior воспроизводятся без запуска игры.
+12 отказов остаются явными; следующая пачка требует подтверждения пользователя.
+[Контракт data-модуля](decomp/recovered/pascal-glscene-data-01/README.md).
 Исторические этапы камеры ниже сохраняют свои исходные числители и пороги.
 
 На начало этапа 16 октября 2026: пресеты и движение имеют 39 доказанных тел

@@ -1,0 +1,10 @@
+{
+  "PersistentClasses": {
+    "source": "pascal-glscene-scene/svn-2003-12-31-GLScene/PersistentClasses.pas",
+    "original_sha256": "d6b107b70156560553b87823c530b516d85fa5cedc17846a3283a78070c2a2e9",
+    "adapted_sha256": "8af0792c9ef3be3e627918ead9e123040e8967cfb3c4ec769d0388fca7d99c54",
+    "edit": "Replace dynamic method declarations by virtual in original declaration order; no method body or line count changes. Native TPersistentObject has 16 ordinary slots; native TBaseList.SetCapacity is +64, historical source is +28.",
+    "declarations_changed": 11,
+    "scope": "Compiler ABI view only; native object allocation/layout is retained. TPersistentObjectList remains a partial historical layout and receives no allocation/layout compatibility claim."
+  }
+}

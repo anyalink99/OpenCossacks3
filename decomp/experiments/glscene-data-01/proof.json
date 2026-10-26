@@ -1,0 +1,6523 @@
+{
+  "batch": 1,
+  "selected_count": 50,
+  "functions": [
+    {
+      "name": "Spline_TCubicSpline_SplineAffineVector_004AFA90",
+      "symbol": "Spline.TCubicSpline.SplineAffineVector",
+      "va": 4913808,
+      "size": 68,
+      "baseline_sha256": "3b819634a76bf5c721f47d6c2eb7db545ac1c8633fc2a2b56a73b12ca8edc833",
+      "source_path": "pascal-glscene-scene/091-GLObjects/Spline.pas",
+      "source_definition": {
+        "line_start": 335,
+        "line_end": 344,
+        "prototype": "procedure TCubicSpline.SplineAffineVector(const t : single; var vector : TAffineVector);"
+      },
+      "reference": "37a4ae4ff240",
+      "indexed_bytes": 68,
+      "map_key": [
+        1,
+        "Spline.TCubicSpline.SplineAffineVector",
+        0
+      ],
+      "compiled_va": 4347752,
+      "compiled_size": 68,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "3b819634a76bf5c721f47d6c2eb7db545ac1c8633fc2a2b56a73b12ca8edc833",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        5,
+        2,
+        1,
+        3,
+        3,
+        3,
+        5,
+        3,
+        1,
+        3,
+        3,
+        3,
+        5,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "instructions": 28,
+      "patches": [
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4347288,
+          "native_target": 4913344,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "19feffff",
+          "dependency": null
+        },
+        {
+          "offset": 36,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4347288,
+          "native_target": 4913344,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08feffff",
+          "dependency": null
+        },
+        {
+          "offset": 54,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4347288,
+          "native_target": 4913344,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f6fdffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATValeurSpline",
+          "overload_ordinal": 0,
+          "compiled_va": 4347288,
+          "native_va": 4913344,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATValeurSpline",
+          "overload_ordinal": 0,
+          "compiled_va": 4347288,
+          "native_va": 4913344,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATValeurSpline",
+          "overload_ordinal": 0,
+          "compiled_va": 4347288,
+          "native_va": 4913344,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "37a4ae4ff240",
+        "symbol": "Spline.TCubicSpline.SplineAffineVector",
+        "native_entry": 4913808,
+        "compiled_entry": 4347752
+      }
+    },
+    {
+      "name": "GLMisc_TGLCoordinates_DefineProperties_00890A10",
+      "symbol": "GLMisc.TGLCoordinates.DefineProperties",
+      "va": 8981008,
+      "size": 71,
+      "baseline_sha256": "a6d90e8da22f240a07b2d14c8845de8d205d6158581d65216bbf259f3a32cdf1",
+      "source_path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1238,
+        "line_end": 1247,
+        "prototype": "procedure TGLCoordinates.DefineProperties(Filer: TFiler);"
+      },
+      "reference": "0b7b09c296f7",
+      "indexed_bytes": 71,
+      "map_key": [
+        1,
+        "GLMisc.TGLCoordinates.DefineProperties",
+        0
+      ],
+      "compiled_va": 4694016,
+      "compiled_size": 71,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "e9827d5b5f5072922135c5304835af28b90eaa339a016592ebafe6d9bd6aace5",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        5,
+        1,
+        5,
+        1,
+        5,
+        3,
+        2,
+        2,
+        3,
+        2,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "instructions": 31,
+      "patches": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4296396,
+          "native_target": 4347780,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "644db9ff",
+          "dependency": null
+        },
+        {
+          "offset": 18,
+          "width": 4,
+          "kind": "image_immediate",
+          "compiled_target": 4694108,
+          "native_target": 8981100,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "6c0a8900",
+          "dependency": null
+        },
+        {
+          "offset": 24,
+          "width": 4,
+          "kind": "image_immediate",
+          "compiled_target": 4694128,
+          "native_target": 8981120,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "800a8900",
+          "dependency": null
+        },
+        {
+          "offset": 34,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4694069,
+          "native_target": 8981061,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "12",
+          "dependency": null
+        },
+        {
+          "offset": 41,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4336636,
+          "native_target": 4864048,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f32dc1ff",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4694069,
+          "native_target": 8981061,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "04",
+          "dependency": null
+        },
+        {
+          "offset": 52,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4694071,
+          "native_target": 8981063,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "02",
+          "dependency": null
+        },
+        {
+          "offset": 56,
+          "width": 4,
+          "kind": "image_immediate",
+          "compiled_target": 4694096,
+          "native_target": 8981088,
+          "relative": false,
+          "evidence": "immortal_ansi_string_b96d9fff046093dae07bc3283cbbffeb8e3b7fdfbbafd2b5ffc2a839600f1443",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "600a8900",
+          "dependency": {
+            "va": 4694088,
+            "size": 20,
+            "sha256": "b96d9fff046093dae07bc3283cbbffeb8e3b7fdfbbafd2b5ffc2a839600f1443"
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TPersistent.DefineProperties",
+          "overload_ordinal": 0,
+          "compiled_va": 4296396,
+          "native_va": 4347780,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callback_full_body_identity",
+          "symbol": "GLMisc.TGLCoordinates.ReadData",
+          "compiled_va": 4694108,
+          "native_va": 8981100,
+          "size": 17,
+          "compiled_sha256": "158ff84e7533f8d50e3f45a609e9b96a8b8e0f67679c675fe69d53b7f8a8010c",
+          "native_sha256": "158ff84e7533f8d50e3f45a609e9b96a8b8e0f67679c675fe69d53b7f8a8010c",
+          "patches": [],
+          "bounds": {
+            "kind": "full_cfg_below_next_index_entry",
+            "upper": 8981196,
+            "end": 8981117
+          },
+          "named_library_dependencies": [],
+          "library_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+          "source_credit": false,
+          "ownership": "Typed TFiler method-pointer target; complete callback proof only. No callback bytes installed or counted."
+        },
+        {
+          "kind": "native_callback_full_body_identity",
+          "symbol": "GLMisc.TGLCoordinates.WriteData",
+          "compiled_va": 4694128,
+          "native_va": 8981120,
+          "size": 17,
+          "compiled_sha256": "fec5def2b3b00b5fc21e3fd7cd0e4bf3c06909d4e50bbacf94ed7fa63911d35b",
+          "native_sha256": "fec5def2b3b00b5fc21e3fd7cd0e4bf3c06909d4e50bbacf94ed7fa63911d35b",
+          "patches": [],
+          "bounds": {
+            "kind": "full_cfg_below_next_index_entry",
+            "upper": 8981196,
+            "end": 8981137
+          },
+          "named_library_dependencies": [],
+          "library_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+          "source_credit": false,
+          "ownership": "Typed TFiler method-pointer target; complete callback proof only. No callback bytes installed or counted."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Geometry.VectorEquals",
+          "overload_ordinal": 0,
+          "compiled_va": 4336636,
+          "native_va": 4864048,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWCoordinates",
+        "native_vmt": 8979296,
+        "compiled_vmt": 4691888,
+        "instance_size": 48,
+        "offset": 4,
+        "native_entry": 8981008,
+        "compiled_entry": 4694016
+      }
+    },
+    {
+      "name": "GLMisc_TGLCoordinates_CreateInitialized_00890888",
+      "symbol": "GLMisc.TGLCoordinates.CreateInitialized",
+      "va": 8980616,
+      "size": 80,
+      "baseline_sha256": "6da6f9f431d979660d081e8122a8aa59e00622a6da69a9135ba685edfd5ce314",
+      "source_path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1168,
+        "line_end": 1178,
+        "prototype": "constructor TGLCoordinates.CreateInitialized(aOwner : TPersistent; const aValue : TVector;"
+      },
+      "reference": "0b7b09c296f7",
+      "indexed_bytes": 80,
+      "map_key": [
+        1,
+        "GLMisc.TGLCoordinates.CreateInitialized",
+        0
+      ],
+      "compiled_va": 4693768,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4693768,
+          "end": 4693848,
+          "classcreate": 4207836,
+          "afterconstruction": 4207924,
+          "fs_unlink": 4693829,
+          "allocation_guard": 4693774,
+          "saved_flag": "807dff00",
+          "prologue": "558bec515356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 8980616,
+          "end": 8980696,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 8980677,
+          "allocation_guard": 8980622,
+          "saved_flag": "807dff00",
+          "prologue": "558bec515356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207836,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207924,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 80,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "f9ade23b853febaf6b1bb346ae1ceddce223db742d1985fbd6559d4b2a7759b9",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        5,
+        3,
+        3,
+        2,
+        4,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "instructions": 32,
+      "patches": [
+        {
+          "offset": 9,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4693786,
+          "native_target": 8980634,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 14,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207836,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "5240b7ff",
+          "dependency": null
+        },
+        {
+          "offset": 38,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4693904,
+          "native_target": 8980752,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "5e000000",
+          "dependency": null
+        },
+        {
+          "offset": 55,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4693839,
+          "native_target": 8980687,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 57,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207924,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7f40b7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207836,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLMisc.TGLCoordinates.Initialize",
+          "overload_ordinal": 0,
+          "compiled_va": 4693904,
+          "native_va": 8980752,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207924,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "0b7b09c296f7",
+        "symbol": "GLMisc.TGLCoordinates.CreateInitialized",
+        "native_entry": 8980616,
+        "compiled_entry": 4693768
+      }
+    },
+    {
+      "name": "GLMisc_TGLCoordinates_Initialize_00890910",
+      "symbol": "GLMisc.TGLCoordinates.Initialize",
+      "va": 8980752,
+      "size": 57,
+      "baseline_sha256": "86e8fa5fbf864d63e0749ccfb51e919d510d0f9147af310fff47dbc2e12ebd83",
+      "source_path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1187,
+        "line_end": 1199,
+        "prototype": "procedure TGLCoordinates.Initialize(const value : TVector);"
+      },
+      "reference": "0b7b09c296f7",
+      "indexed_bytes": 57,
+      "map_key": [
+        1,
+        "GLMisc.TGLCoordinates.Initialize",
+        0
+      ],
+      "compiled_va": 4693904,
+      "compiled_size": 57,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "c3a22fa3738e6e98ed3bb7ff346acef688e866d3506002ea8a7a3cbb6ee7ca0b",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        7,
+        2,
+        4,
+        2,
+        5,
+        5,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "instructions": 29,
+      "patches": [
+        {
+          "offset": 18,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4703324,
+          "native_target": 9417336,
+          "relative": false,
+          "evidence": "typed_symbol_span_1",
+          "access_width": 1,
+          "literal_read": true,
+          "native_field_hex": "78b28f00",
+          "dependency": null
+        },
+        {
+          "offset": 24,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4693957,
+          "native_target": 8980805,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1c",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4693948,
+          "native_target": 8980796,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "dependency": null
+        },
+        {
+          "offset": 37,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204268,
+          "native_target": 4206204,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4325b7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "typed_global",
+          "symbol": "GLMisc.vUseDefaultSets",
+          "type": "Boolean",
+          "size": 1,
+          "compiled_va": 4703324,
+          "native_va": 9417336,
+          "initial_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@GetMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204268,
+          "native_va": 4206204,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "0b7b09c296f7",
+        "symbol": "GLMisc.TGLCoordinates.Initialize",
+        "native_entry": 8980752,
+        "compiled_entry": 4693904
+      }
+    },
+    {
+      "name": "GLMisc_TGLCoordinates_Equals_00890C04",
+      "symbol": "GLMisc.TGLCoordinates.Equals",
+      "va": 8981508,
+      "size": 9,
+      "baseline_sha256": "d0c942a56c1e8959c2713f5a012a79737bd9d56ef0452249a4f394c417d2e8f0",
+      "source_path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1358,
+        "line_end": 1365,
+        "prototype": "function TGLCoordinates.Equals(const aVector : TVector) : Boolean;"
+      },
+      "reference": "0b7b09c296f7",
+      "indexed_bytes": 9,
+      "map_key": [
+        1,
+        "GLMisc.TGLCoordinates.Equals",
+        0
+      ],
+      "compiled_va": 4694244,
+      "compiled_size": 9,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "45aabfb91a3ab46c311ec7f4fe95d27a24f6e91f28363d14c639eead99bd9496",
+      "instruction_sizes": [
+        3,
+        5,
+        1
+      ],
+      "instructions": 3,
+      "patches": [
+        {
+          "offset": 4,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4336636,
+          "native_target": 4864156,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "902cc1ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Geometry.VectorEquals",
+          "overload_ordinal": 0,
+          "compiled_va": 4336636,
+          "native_va": 4864156,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "prior_accepted_owned_caller",
+        "report": "experiments/glscene-scene-batch-20261025/pass08/report.json",
+        "report_sha256": "10ee846c41531576cfc565ec422aa784ab7d8d4600a8fb31c8726357c1c141d9",
+        "caller_va": 5179816,
+        "symbol": "GLMisc.TGLCoordinates.Equals",
+        "native_va": 8981508,
+        "compiled_entry": 4694244
+      }
+    },
+    {
+      "name": "VectorLists_TQuaternionList_Create_004AA8D0",
+      "symbol": "VectorLists.TQuaternionList.Create",
+      "va": 4892880,
+      "size": 67,
+      "baseline_sha256": "e7c221891d7eaad07d7506d00fb025e03a7af8ec99babd2de1e98094318c8ffc",
+      "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2563,
+        "line_end": 2572,
+        "prototype": "constructor TQuaternionList.Create;"
+      },
+      "reference": "a337f00ff61e",
+      "indexed_bytes": 67,
+      "map_key": [
+        1,
+        "VectorLists.TQuaternionList.Create",
+        0
+      ],
+      "compiled_va": 4352980,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4352980,
+          "end": 4353047,
+          "classcreate": 4207784,
+          "afterconstruction": 4207872,
+          "fs_unlink": 4353032,
+          "allocation_guard": 4352982,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4892880,
+          "end": 4892947,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 4892932,
+          "allocation_guard": 4892882,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207784,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207872,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 67,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "66680651532733c3df42a7b6af0c45a063a367a6acd9d530112713b97f5ab66a",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        7,
+        2,
+        2,
+        5,
+        7,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "instructions": 23,
+      "patches": [
+        {
+          "offset": 5,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4352994,
+          "native_target": 4892894,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207784,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0ea0f5ff",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350520,
+          "native_target": 4887612,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4aebffff",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4353042,
+          "native_target": 4892942,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "40a0f5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207784,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4350520,
+          "native_va": 4887612,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TQuaternionList",
+        "native_vmt": 4886536,
+        "compiled_vmt": 4350128,
+        "instance_size": 40,
+        "offset": 12,
+        "native_entry": 4892880,
+        "compiled_entry": 4352980
+      }
+    },
+    {
+      "name": "PersistentClasses_TBinaryReader_ReadWideString_0089E7E0",
+      "symbol": "PersistentClasses.TBinaryReader.ReadWideString",
+      "va": 9037792,
+      "size": 188,
+      "baseline_sha256": "caae29f411a7523623172a005b30da57ec37e85e6799afc9651f14543153c9b2",
+      "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+      "source_definition": {
+        "line_start": 1383,
+        "line_end": 1406,
+        "prototype": "function TBinaryReader.ReadWideString(vType : TValueType) : WideString;"
+      },
+      "reference": "c4b520a49162",
+      "indexed_bytes": 188,
+      "map_key": [
+        1,
+        "PersistentClasses.TBinaryReader.ReadWideString",
+        0
+      ],
+      "compiled_va": 4347828,
+      "compiled_size": 186,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs"
+    },
+    {
+      "name": "VectorLists_CombineQuaternion_004AAAB0",
+      "symbol": "VectorLists.CombineQuaternion",
+      "va": 4893360,
+      "size": 62,
+      "baseline_sha256": "af382ec7fda096248ab9f05696c43ee85e4bc19bbe3d03ec075511f336610a1b",
+      "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2709,
+        "line_end": 2740,
+        "prototype": "procedure CombineQuaternion(var q1 : TQuaternion; const q2 : TQuaternion; factor : Single);"
+      },
+      "reference": "a337f00ff61e",
+      "indexed_bytes": 62,
+      "status": "rejected",
+      "reason": "ValueError",
+      "detail": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile"
+    },
+    {
+      "name": "VectorLists_TQuaternionList_Get_004AA220",
+      "symbol": "VectorLists.TQuaternionList.Get",
+      "va": 4891168,
+      "size": 23,
+      "baseline_sha256": "b093ad0815108ab2d86140ba91f1fb183319211bdbc33c9cf72dd3f5ca94dea5",
+      "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2607,
+        "line_end": 2617,
+        "prototype": "function TQuaternionList.Get(Index: Integer): TQuaternion;"
+      },
+      "reference": "a337f00ff61e",
+      "indexed_bytes": 23,
+      "status": "rejected",
+      "reason": "ValueError",
+      "detail": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile"
+    },
+    {
+      "name": "VectorLists_TQuaternionList_Put_004AA238",
+      "symbol": "VectorLists.TQuaternionList.Put",
+      "va": 4891192,
+      "size": 23,
+      "baseline_sha256": "ee74689702793ac748aa710663c65f903b2616998a4170ccb047317a044f6a48",
+      "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2632,
+        "line_end": 2642,
+        "prototype": "procedure TQuaternionList.Put(Index: Integer; const Item: TQuaternion);"
+      },
+      "reference": "a337f00ff61e",
+      "indexed_bytes": 23,
+      "status": "rejected",
+      "reason": "ValueError",
+      "detail": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile"
+    },
+    {
+      "name": "VectorLists_TQuaternionList_Get_004AA9D0",
+      "symbol": "VectorLists.TQuaternionList.Get",
+      "va": 4893136,
+      "size": 23,
+      "baseline_sha256": "b093ad0815108ab2d86140ba91f1fb183319211bdbc33c9cf72dd3f5ca94dea5",
+      "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2607,
+        "line_end": 2617,
+        "prototype": "function TQuaternionList.Get(Index: Integer): TQuaternion;"
+      },
+      "reference": "a337f00ff61e",
+      "indexed_bytes": 23,
+      "status": "rejected",
+      "reason": "ValueError",
+      "detail": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile"
+    },
+    {
+      "name": "VectorLists_TQuaternionList_Put_004AA9E8",
+      "symbol": "VectorLists.TQuaternionList.Put",
+      "va": 4893160,
+      "size": 23,
+      "baseline_sha256": "ee74689702793ac748aa710663c65f903b2616998a4170ccb047317a044f6a48",
+      "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2632,
+        "line_end": 2642,
+        "prototype": "procedure TQuaternionList.Put(Index: Integer; const Item: TQuaternion);"
+      },
+      "reference": "a337f00ff61e",
+      "indexed_bytes": 23,
+      "status": "rejected",
+      "reason": "ValueError",
+      "detail": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile"
+    },
+    {
+      "name": "GLMisc_TGLNode_Create_00890D4C",
+      "symbol": "GLMisc.TGLNode.Create",
+      "va": 8981836,
+      "size": 53,
+      "baseline_sha256": "2c80f2d803cddfdf94dd0c4ad7d5bf66f72ebaa5b6abbc4ee3890097b61af6f4",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 918,
+        "line_end": 926,
+        "prototype": "constructor TGLNode.Create(Collection : TCollection);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 53,
+      "map_key": [
+        1,
+        "GLMisc.TGLNode.Create",
+        0
+      ],
+      "compiled_va": 4644960,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4644960,
+          "end": 4645013,
+          "classcreate": 4207768,
+          "afterconstruction": 4207856,
+          "fs_unlink": 4644998,
+          "allocation_guard": 4644962,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 8981836,
+          "end": 8981889,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 8981874,
+          "allocation_guard": 8981838,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207768,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207856,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 53,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "f3ba4a7e89e6775b31bcb25a8dbc2f48fc6166d6922f562888909053c518d301",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "instructions": 21,
+      "patches": [
+        {
+          "offset": 5,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4644974,
+          "native_target": 8981850,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207768,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "923bb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4295892,
+          "native_target": 4348400,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "894cb9ff",
+          "dependency": null
+        },
+        {
+          "offset": 32,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645008,
+          "native_target": 8981884,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 34,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207856,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d23bb7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207768,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollectionItem.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4295892,
+          "native_va": 4348400,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207856,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWNode",
+        "native_vmt": 8979724,
+        "compiled_vmt": 4643704,
+        "instance_size": 28,
+        "offset": 28,
+        "native_entry": 8981836,
+        "compiled_entry": 4644960
+      }
+    },
+    {
+      "name": "GLMisc_TGLNode_Destroy_00890D84",
+      "symbol": "GLMisc.TGLNode.Destroy",
+      "va": 8981892,
+      "size": 37,
+      "baseline_sha256": "cd42ad7ce59b51e4526b8e15cbe243b11d67d9f7a73a59a3a5b2d01a922701a1",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 926,
+        "line_end": 934,
+        "prototype": "destructor TGLNode.Destroy;"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 37,
+      "map_key": [
+        1,
+        "GLMisc.TGLNode.Destroy",
+        0
+      ],
+      "compiled_va": 4645016,
+      "compiled_size": 37,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "06ebc21554c49e24b9efbb83111415c52856d5200e9882808bdbda966d960428",
+      "instruction_sizes": [
+        1,
+        1,
+        5,
+        2,
+        2,
+        2,
+        3,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "instructions": 16,
+      "patches": [
+        {
+          "offset": 3,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213076,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c93bb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4295948,
+          "native_target": 4348456,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8d4cb9ff",
+          "dependency": null
+        },
+        {
+          "offset": 26,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645050,
+          "native_target": 8981926,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207848,
+          "native_target": 4213052,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "963bb7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@BeforeDestruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213076,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollectionItem.Destroy",
+          "overload_ordinal": 0,
+          "compiled_va": 4295948,
+          "native_va": 4348456,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassDestroy",
+          "overload_ordinal": 0,
+          "compiled_va": 4207848,
+          "native_va": 4213052,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWNode",
+        "native_vmt": 8979724,
+        "compiled_vmt": 4643704,
+        "instance_size": 28,
+        "offset": -4,
+        "native_entry": 8981892,
+        "compiled_entry": 4645016
+      }
+    },
+    {
+      "name": "GLMisc_TGLNode_Assign_00890DAC",
+      "symbol": "GLMisc.TGLNode.Assign",
+      "va": 8981932,
+      "size": 49,
+      "baseline_sha256": "03b5c766b95799b813ccd6bb41325f0b9cad16033bf468179dda080b2abdea98",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 934,
+        "line_end": 943,
+        "prototype": "procedure TGLNode.Assign(Source: TPersistent);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 49,
+      "map_key": [
+        1,
+        "GLMisc.TGLNode.Assign",
+        0
+      ],
+      "compiled_va": 4645056,
+      "compiled_size": 49,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "494787e234b25db454637af5462fc6635b6feca64c0d5a9816e769bbd752278d",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "instructions": 24,
+      "patches": [
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4643628,
+          "native_target": 8979648,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "c0048900",
+          "dependency": null
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207296,
+          "native_target": 4212492,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4c39b7ff",
+          "dependency": null
+        },
+        {
+          "offset": 23,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645092,
+          "native_target": 8981968,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "dependency": null
+        },
+        {
+          "offset": 35,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645101,
+          "native_target": 8981977,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "09",
+          "dependency": null
+        },
+        {
+          "offset": 41,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4295036,
+          "native_target": 4347544,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "bf48b9ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4643628,
+          "native_cell": 8979648,
+          "compiled_class": {
+            "name": "TGLNode",
+            "vmt": 4643704,
+            "instance_size": 28,
+            "header_sha256": "5e0c923affbce9218b9567efa5ac221c67d84f9ab3fecd4f147910f6fdc4d353"
+          },
+          "native_class": {
+            "name": "TOSWNode",
+            "vmt": 8979724,
+            "instance_size": 28,
+            "header_sha256": "22b5bb8199fabf4963d466ad31e0c8bf4a021227c1da2d11d2a4c1f0712a76b3"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@IsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207296,
+          "native_va": 4212492,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TPersistent.Assign",
+          "overload_ordinal": 0,
+          "compiled_va": 4295036,
+          "native_va": 4347544,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWNode",
+        "native_vmt": 8979724,
+        "compiled_vmt": 4643704,
+        "instance_size": 28,
+        "offset": 8,
+        "native_entry": 8981932,
+        "compiled_entry": 4645056
+      }
+    },
+    {
+      "name": "GLMisc_TGLNodes_Update_00890F40",
+      "symbol": "GLMisc.TGLNodes.Update",
+      "va": 8982336,
+      "size": 19,
+      "baseline_sha256": "e1b9d8c21c9f1100e4ee64a3b71af836bb653fce17ffc4d6bfd69678e8723991",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1053,
+        "line_end": 1061,
+        "prototype": "procedure TGLNodes.Update(Item: TCollectionItem);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 19,
+      "map_key": [
+        1,
+        "GLMisc.TGLNodes.Update",
+        0
+      ],
+      "compiled_va": 4645420,
+      "compiled_size": 19,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "dad12f0a3df3074d9ddf9e2dde1d00bcb7dca439e72aeff390801aaf46d085a9",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        2,
+        2,
+        3,
+        1,
+        1
+      ],
+      "instructions": 9,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4297600,
+          "native_target": 4350168,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8e51b9ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollection.Update",
+          "overload_ordinal": 0,
+          "compiled_va": 4297600,
+          "native_va": 4350168,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWNodes",
+        "native_vmt": 8979964,
+        "compiled_vmt": 4643936,
+        "instance_size": 28,
+        "offset": 28,
+        "native_entry": 8982336,
+        "compiled_entry": 4645420
+      }
+    },
+    {
+      "name": "GLMisc_TGLNodes_NotifyChange_00890F6C",
+      "symbol": "GLMisc.TGLNodes.NotifyChange",
+      "va": 8982380,
+      "size": 72,
+      "baseline_sha256": "a71a3f887fa799f5eedbd538a026ff88976b636dedc2aca0adde10ff0807c38c",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1075,
+        "line_end": 1083,
+        "prototype": "procedure TGLNodes.NotifyChange;"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 72,
+      "map_key": [
+        1,
+        "GLMisc.TGLNodes.NotifyChange",
+        0
+      ],
+      "compiled_va": 4645440,
+      "compiled_size": 72,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "13d51b93805e0fa35d856c2c2e57c03656227b6a03a4878f27937b6529994bb6",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        4,
+        2,
+        2,
+        4,
+        5,
+        2,
+        2,
+        2,
+        4,
+        5,
+        6,
+        5,
+        2,
+        2,
+        2,
+        4,
+        5,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "instructions": 26,
+      "patches": [
+        {
+          "offset": 9,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645509,
+          "native_target": 8982449,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3b",
+          "dependency": null
+        },
+        {
+          "offset": 17,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207408,
+          "native_target": 4212604,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "fb37b7ff",
+          "dependency": null
+        },
+        {
+          "offset": 24,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645509,
+          "native_target": 8982449,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2c",
+          "dependency": null
+        },
+        {
+          "offset": 32,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207408,
+          "native_target": 4212604,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ec37b7ff",
+          "dependency": null
+        },
+        {
+          "offset": 38,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4643008,
+          "native_target": 8979012,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "44028900",
+          "dependency": null
+        },
+        {
+          "offset": 43,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207296,
+          "native_target": 4212492,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7137b7ff",
+          "dependency": null
+        },
+        {
+          "offset": 50,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645509,
+          "native_target": 8982449,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "12",
+          "dependency": null
+        },
+        {
+          "offset": 58,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207408,
+          "native_target": 4212604,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d237b7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@CallDynaInst",
+          "overload_ordinal": 0,
+          "compiled_va": 4207408,
+          "native_va": 4212604,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@CallDynaInst",
+          "overload_ordinal": 0,
+          "compiled_va": 4207408,
+          "native_va": 4212604,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4643008,
+          "native_cell": 8979012,
+          "compiled_class": {
+            "name": "TGLUpdateAbleComponent",
+            "vmt": 4643084,
+            "instance_size": 48,
+            "header_sha256": "1370247573b786ec04df22051e6db5266abf11c9af6ca2b3055afd54b6fdb521"
+          },
+          "native_class": {
+            "name": "TOSWUpdateAbleComponent",
+            "vmt": 8979088,
+            "instance_size": 48,
+            "header_sha256": "fc7aaa5fff31ed8e08c60160a5fb2eb4a827e2af43273c89d8613465f1d84dfa"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@IsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207296,
+          "native_va": 4212492,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@CallDynaInst",
+          "overload_ordinal": 0,
+          "compiled_va": 4207408,
+          "native_va": 4212604,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWNodes",
+        "native_vmt": 8979964,
+        "compiled_vmt": 4643936,
+        "instance_size": 28,
+        "offset": 40,
+        "native_entry": 8982380,
+        "compiled_entry": 4645440
+      }
+    },
+    {
+      "name": "GLMisc_TGLNodes_EndUpdate_00890FB4",
+      "symbol": "GLMisc.TGLNodes.EndUpdate",
+      "va": 8982452,
+      "size": 25,
+      "baseline_sha256": "715f9287068d8507db8af7173bcd104753ecf85d69136d2867090046ee8a2e65",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1083,
+        "line_end": 1092,
+        "prototype": "procedure TGLNodes.EndUpdate;"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 25,
+      "map_key": [
+        1,
+        "GLMisc.TGLNodes.EndUpdate",
+        0
+      ],
+      "compiled_va": 4645512,
+      "compiled_size": 25,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "f48055d7166180ca3e597fa109fe4bc5765ee1c5c99c34fcd023cd251de05452",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        4,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1
+      ],
+      "instructions": 11,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4296836,
+          "native_target": 4349344,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "e24db9ff",
+          "dependency": null
+        },
+        {
+          "offset": 15,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645535,
+          "native_target": 8982475,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "07",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollection.EndUpdate",
+          "overload_ordinal": 0,
+          "compiled_va": 4296836,
+          "native_va": 4349344,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWNodes",
+        "native_vmt": 8979964,
+        "compiled_vmt": 4643936,
+        "instance_size": 28,
+        "offset": 36,
+        "native_entry": 8982452,
+        "compiled_entry": 4645512
+      }
+    },
+    {
+      "name": "Spline_MATValeurSpline_004AF8C0",
+      "symbol": "Spline.MATValeurSpline",
+      "va": 4913344,
+      "size": 114,
+      "baseline_sha256": "7587216828289cccce04d599b1907e5073123152bb6e9e972ac1df3223480721",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+      "source_definition": {
+        "line_start": 193,
+        "line_end": 214,
+        "prototype": "function MATValeurSpline(const spline : Pointer; const x : Single;"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 114,
+      "map_key": [
+        1,
+        "Spline.MATValeurSpline",
+        0
+      ],
+      "compiled_va": 4343340,
+      "compiled_size": 114,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "c7818eed7344ce9e8aba79689c4ef1346f2e52e3c83eb989a3e670ed6efb9d34",
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        6,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "instructions": 52,
+      "patches": [
+        {
+          "offset": 15,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343438,
+          "native_target": 4913442,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "52",
+          "dependency": null
+        },
+        {
+          "offset": 21,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4343456,
+          "native_target": 4913460,
+          "relative": false,
+          "evidence": "readonly_literal_df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "34f94a00",
+          "dependency": {
+            "va": 4343456,
+            "size": 4,
+            "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          }
+        },
+        {
+          "offset": 29,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343374,
+          "native_target": 4913378,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "04",
+          "dependency": null
+        },
+        {
+          "offset": 33,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343403,
+          "native_target": 4913407,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1d",
+          "dependency": null
+        },
+        {
+          "offset": 50,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343395,
+          "native_target": 4913399,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "04",
+          "dependency": null
+        },
+        {
+          "offset": 54,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343403,
+          "native_target": 4913407,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 59,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4340112,
+          "native_target": 4876684,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8d70ffff",
+          "dependency": null
+        },
+        {
+          "offset": 67,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343409,
+          "native_target": 4913413,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "01",
+          "dependency": null
+        },
+        {
+          "offset": 97,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343443,
+          "native_target": 4913447,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "05",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.Trunc",
+          "overload_ordinal": 0,
+          "compiled_va": 4340112,
+          "native_va": 4876684,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "e2435f1841f1",
+        "symbol": "Spline.MATValeurSpline",
+        "native_entry": 4913344,
+        "compiled_entry": 4343340
+      }
+    },
+    {
+      "name": "Spline_TCubicSpline_Create_004AF938",
+      "symbol": "Spline.TCubicSpline.Create",
+      "va": 4913464,
+      "size": 116,
+      "baseline_sha256": "853bc53d38eaa3f890190cb02c2272a289a53c330e6c4a0ec43d818b1f1714db",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+      "source_definition": {
+        "line_start": 239,
+        "line_end": 250,
+        "prototype": "constructor TCubicSpline.Create(const X, Y, Z, W: PFloatArray; const nb : Integer);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 116,
+      "map_key": [
+        1,
+        "Spline.TCubicSpline.Create",
+        0
+      ],
+      "compiled_va": 4343460,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4343460,
+          "end": 4343576,
+          "classcreate": 4207768,
+          "afterconstruction": 4207856,
+          "fs_unlink": 4343556,
+          "allocation_guard": 4343467,
+          "saved_flag": "807dff00",
+          "prologue": "558bec51535657"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4913464,
+          "end": 4913580,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 4913560,
+          "allocation_guard": 4913471,
+          "saved_flag": "807dff00",
+          "prologue": "558bec51535657"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207768,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207856,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 116,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "0f121d3d3fcacf14434c08b8740cccaac7c2f8354d07d4ac3cd08e8c210b10d6",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        5,
+        3,
+        2,
+        3,
+        5,
+        3,
+        2,
+        3,
+        5,
+        3,
+        2,
+        3,
+        5,
+        3,
+        3,
+        2,
+        4,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "instructions": 44,
+      "patches": [
+        {
+          "offset": 10,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343479,
+          "native_target": 4913483,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 15,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207768,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a14ff5ff",
+          "dependency": null
+        },
+        {
+          "offset": 34,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4342840,
+          "native_target": 4912844,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "6efdffff",
+          "dependency": null
+        },
+        {
+          "offset": 47,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4342840,
+          "native_target": 4912844,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "61fdffff",
+          "dependency": null
+        },
+        {
+          "offset": 60,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4342840,
+          "native_target": 4912844,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "54fdffff",
+          "dependency": null
+        },
+        {
+          "offset": 73,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4342840,
+          "native_target": 4912844,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "47fdffff",
+          "dependency": null
+        },
+        {
+          "offset": 90,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343566,
+          "native_target": 4913570,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 92,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207856,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ac4ff5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207768,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATInterpolationHermite",
+          "overload_ordinal": 0,
+          "compiled_va": 4342840,
+          "native_va": 4912844,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATInterpolationHermite",
+          "overload_ordinal": 0,
+          "compiled_va": 4342840,
+          "native_va": 4912844,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATInterpolationHermite",
+          "overload_ordinal": 0,
+          "compiled_va": 4342840,
+          "native_va": 4912844,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATInterpolationHermite",
+          "overload_ordinal": 0,
+          "compiled_va": 4342840,
+          "native_va": 4912844,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207856,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "e2435f1841f1",
+        "symbol": "Spline.TCubicSpline.Create",
+        "native_entry": 4913464,
+        "compiled_entry": 4343460
+      }
+    },
+    {
+      "name": "Spline_FreeMatrix_004AF9AC",
+      "symbol": "Spline.FreeMatrix",
+      "va": 4913580,
+      "size": 55,
+      "baseline_sha256": "37721bc38d5c4f3aacd8694e735ee5ab361ea38f155291a070580e8eea70698a",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+      "source_definition": {
+        "line_start": 251,
+        "line_end": 273,
+        "prototype": "procedure FreeMatrix(matrix : Pointer);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 55,
+      "map_key": [
+        1,
+        "Spline.FreeMatrix",
+        0
+      ],
+      "compiled_va": 4343576,
+      "compiled_size": 55,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "d7210864bec1f1798c0db9f0ba91364ad918d6981fac6d33c4013a3a3ebae8aa",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        5,
+        1,
+        1,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "instructions": 28,
+      "patches": [
+        {
+          "offset": 11,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343626,
+          "native_target": 4913630,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "26",
+          "dependency": null
+        },
+        {
+          "offset": 27,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343619,
+          "native_target": 4913623,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 35,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204300,
+          "native_target": 4206252,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d934f5ff",
+          "dependency": null
+        },
+        {
+          "offset": 42,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4343607,
+          "native_target": 4913611,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f4",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204300,
+          "native_target": 4206252,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ce34f5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@FreeMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204300,
+          "native_va": 4206252,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@FreeMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204300,
+          "native_va": 4206252,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "e2435f1841f1",
+        "symbol": "Spline.FreeMatrix",
+        "native_entry": 4913580,
+        "compiled_entry": 4343576
+      }
+    },
+    {
+      "name": "Spline_TCubicSpline_SplineXYZ_004AFA44",
+      "symbol": "Spline.TCubicSpline.SplineXYZ",
+      "va": 4913732,
+      "size": 73,
+      "baseline_sha256": "1839dd19025c3f42d450f07121d489cb48a2415e6916bcc4c62dccbb33072948",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+      "source_definition": {
+        "line_start": 309,
+        "line_end": 318,
+        "prototype": "procedure TCubicSpline.SplineXYZ(const t : single; var X, Y, Z : Single);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 73,
+      "map_key": [
+        1,
+        "Spline.TCubicSpline.SplineXYZ",
+        0
+      ],
+      "compiled_va": 4343728,
+      "compiled_size": 73,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "1839dd19025c3f42d450f07121d489cb48a2415e6916bcc4c62dccbb33072948",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        5,
+        2,
+        1,
+        3,
+        3,
+        3,
+        5,
+        2,
+        1,
+        3,
+        3,
+        3,
+        5,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "instructions": 32,
+      "patches": [
+        {
+          "offset": 22,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4343340,
+          "native_target": 4913344,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "62feffff",
+          "dependency": null
+        },
+        {
+          "offset": 39,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4343340,
+          "native_target": 4913344,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "51feffff",
+          "dependency": null
+        },
+        {
+          "offset": 56,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4343340,
+          "native_target": 4913344,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "40feffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATValeurSpline",
+          "overload_ordinal": 0,
+          "compiled_va": 4343340,
+          "native_va": 4913344,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATValeurSpline",
+          "overload_ordinal": 0,
+          "compiled_va": 4343340,
+          "native_va": 4913344,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.MATValeurSpline",
+          "overload_ordinal": 0,
+          "compiled_va": 4343340,
+          "native_va": 4913344,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "e2435f1841f1",
+        "symbol": "Spline.TCubicSpline.SplineXYZ",
+        "native_entry": 4913732,
+        "compiled_entry": 4343728
+      }
+    },
+    {
+      "name": "GLMisc_TGLNodes_Create_00890ED4",
+      "symbol": "GLMisc.TGLNodes.Create",
+      "va": 8982228,
+      "size": 87,
+      "baseline_sha256": "98d66b5e69c2aef8d87d897a1bcbe3eecbe14bd19c7ecb8203f865d73686855b",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 999,
+        "line_end": 1008,
+        "prototype": "constructor TGLNodes.Create(AOwner : TPersistent; ItemClass: TCollectionItemClass = nil);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 87,
+      "map_key": [
+        1,
+        "GLMisc.TGLNodes.Create",
+        0
+      ],
+      "compiled_va": 4645312,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4645312,
+          "end": 4645399,
+          "classcreate": 4207768,
+          "afterconstruction": 4207856,
+          "fs_unlink": 4645381,
+          "allocation_guard": 4645317,
+          "saved_flag": "807dff00",
+          "prologue": "558bec5153"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 8982228,
+          "end": 8982315,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 8982297,
+          "allocation_guard": 8982233,
+          "saved_flag": "807dff00",
+          "prologue": "558bec5153"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207768,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207856,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 87,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "db327f85c00fb997578eeec7d868833d3da3fc0b3040f443a9b69a953c7b3d02",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        3,
+        2,
+        3,
+        2,
+        2,
+        5,
+        1,
+        2,
+        2,
+        5,
+        2,
+        1,
+        2,
+        2,
+        5,
+        2,
+        4,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        3
+      ],
+      "instructions": 34,
+      "patches": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645329,
+          "native_target": 8982245,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 13,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207768,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "073ab7ff",
+          "dependency": null
+        },
+        {
+          "offset": 28,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645358,
+          "native_target": 8982274,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "11",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4643628,
+          "native_target": 8979648,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "c0048900",
+          "dependency": null
+        },
+        {
+          "offset": 40,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4297648,
+          "native_target": 4350276,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4452b9ff",
+          "dependency": null
+        },
+        {
+          "offset": 45,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645368,
+          "native_target": 8982284,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "dependency": null
+        },
+        {
+          "offset": 52,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4297648,
+          "native_target": 4350276,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3852b9ff",
+          "dependency": null
+        },
+        {
+          "offset": 63,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645391,
+          "native_target": 8982307,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 65,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207856,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2b3ab7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207768,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4643628,
+          "native_cell": 8979648,
+          "compiled_class": {
+            "name": "TGLNode",
+            "vmt": 4643704,
+            "instance_size": 28,
+            "header_sha256": "5e0c923affbce9218b9567efa5ac221c67d84f9ab3fecd4f147910f6fdc4d353"
+          },
+          "native_class": {
+            "name": "TOSWNode",
+            "vmt": 8979724,
+            "instance_size": 28,
+            "header_sha256": "22b5bb8199fabf4963d466ad31e0c8bf4a021227c1da2d11d2a4c1f0712a76b3"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TOwnedCollection.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4297648,
+          "native_va": 4350276,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TOwnedCollection.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4297648,
+          "native_va": 4350276,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207856,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "e2435f1841f1",
+        "symbol": "GLMisc.TGLNodes.Create",
+        "native_entry": 8982228,
+        "compiled_entry": 4645312
+      }
+    },
+    {
+      "name": "GLMisc_TGLNodes_CreateNewCubicSpline_00891004",
+      "symbol": "GLMisc.TGLNodes.CreateNewCubicSpline",
+      "va": 8982532,
+      "size": 186,
+      "baseline_sha256": "a4fd396e472fff6d10d1996bbe7493c33c19df8004b43102aed9d5df6a12d853",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1310,
+        "line_end": 1334,
+        "prototype": "function TGLNodes.CreateNewCubicSpline : TCubicSpline;"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 186,
+      "map_key": [
+        1,
+        "GLMisc.TGLNodes.CreateNewCubicSpline",
+        0
+      ],
+      "compiled_va": 4645540,
+      "compiled_size": 186,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "ad7031a43e85e893eb1c138f6c4776694e874365937b9e013d31fc31891f46a9",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        5,
+        3,
+        5,
+        2,
+        2,
+        5,
+        3,
+        5,
+        3,
+        2,
+        5,
+        3,
+        5,
+        4,
+        2,
+        5,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        3,
+        3,
+        1,
+        1,
+        2,
+        3,
+        1,
+        4,
+        1,
+        2,
+        2,
+        5,
+        1,
+        2,
+        2,
+        5,
+        5,
+        2,
+        2,
+        5,
+        3,
+        5,
+        4,
+        5,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "instructions": 70,
+      "patches": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4296896,
+          "native_target": 4349404,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c84db9ff",
+          "dependency": null
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204268,
+          "native_target": 4206204,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "601eb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 29,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4296896,
+          "native_target": 4349404,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "b74db9ff",
+          "dependency": null
+        },
+        {
+          "offset": 37,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204268,
+          "native_target": 4206204,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4f1eb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 47,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4296896,
+          "native_target": 4349404,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a54db9ff",
+          "dependency": null
+        },
+        {
+          "offset": 55,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204268,
+          "native_target": 4206204,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3d1eb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 66,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4296896,
+          "native_target": 4349404,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "924db9ff",
+          "dependency": null
+        },
+        {
+          "offset": 76,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645658,
+          "native_target": 8982650,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "29",
+          "dependency": null
+        },
+        {
+          "offset": 85,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4645400,
+          "native_target": 8982316,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "cffeffff",
+          "dependency": null
+        },
+        {
+          "offset": 117,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4645620,
+          "native_target": 8982612,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "da",
+          "dependency": null
+        },
+        {
+          "offset": 132,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4296896,
+          "native_target": 4349404,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "504db9ff",
+          "dependency": null
+        },
+        {
+          "offset": 142,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4342288,
+          "native_target": 4912292,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "a4f44a00",
+          "dependency": null
+        },
+        {
+          "offset": 147,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4343460,
+          "native_target": 4913464,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "9de8c1ff",
+          "dependency": null
+        },
+        {
+          "offset": 156,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204300,
+          "native_target": 4206252,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "081eb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 164,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204300,
+          "native_target": 4206252,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "001eb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 173,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4204300,
+          "native_target": 4206252,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f71db7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollection.GetCount",
+          "overload_ordinal": 0,
+          "compiled_va": 4296896,
+          "native_va": 4349404,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@GetMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204268,
+          "native_va": 4206204,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollection.GetCount",
+          "overload_ordinal": 0,
+          "compiled_va": 4296896,
+          "native_va": 4349404,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@GetMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204268,
+          "native_va": 4206204,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollection.GetCount",
+          "overload_ordinal": 0,
+          "compiled_va": 4296896,
+          "native_va": 4349404,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@GetMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204268,
+          "native_va": 4206204,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollection.GetCount",
+          "overload_ordinal": 0,
+          "compiled_va": 4296896,
+          "native_va": 4349404,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "GLMisc.TGLNodes.GetItems",
+          "overload_ordinal": 0,
+          "compiled_va": 4645400,
+          "native_va": 8982316,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollection.GetCount",
+          "overload_ordinal": 0,
+          "compiled_va": 4296896,
+          "native_va": 4349404,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4342288,
+          "native_cell": 4912292,
+          "compiled_class": {
+            "name": "TCubicSpline",
+            "vmt": 4342364,
+            "instance_size": 24,
+            "header_sha256": "4fe555214112ddbae51e93c6fcd2e71e612d7354a6b65af24e61e3b877aad214"
+          },
+          "native_class": {
+            "name": "TCubicSpline",
+            "vmt": 4912368,
+            "instance_size": 24,
+            "header_sha256": "040b3605d6b44f812845154630226a0663820fb5865be85e80157988c2874175"
+          },
+          "native_unit": null,
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "Spline.TCubicSpline.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4343460,
+          "native_va": 4913464,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@FreeMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204300,
+          "native_va": 4206252,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@FreeMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204300,
+          "native_va": 4206252,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@FreeMem",
+          "overload_ordinal": 0,
+          "compiled_va": 4204300,
+          "native_va": 4206252,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "unique_survey_candidate_full_proof",
+        "reference": "e2435f1841f1",
+        "symbol": "GLMisc.TGLNodes.CreateNewCubicSpline",
+        "native_entry": 8982532,
+        "compiled_entry": 4645540
+      }
+    },
+    {
+      "name": "GLMisc_TGLNode_GetAsAffineVector_00890E88",
+      "symbol": "GLMisc.TGLNode.GetAsAffineVector",
+      "va": 8982152,
+      "size": 10,
+      "baseline_sha256": "831e55a430989148fdc7e7421c83b90c8c92d2224d5602de079a3e5c8d7569aa",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 973,
+        "line_end": 980,
+        "prototype": "function TGLNode.GetAsAffineVector : TAffineVector;"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 10,
+      "map_key": [
+        1,
+        "GLMisc.TGLNode.GetAsAffineVector",
+        0
+      ],
+      "compiled_va": 4645236,
+      "compiled_size": 10,
+      "status": "rejected",
+      "compiled_sha256": "4fb9c6313c5339aded7270205d42f8e0096b2a6b5201be312fd2467668f96cf1",
+      "instruction_sizes": [
+        3,
+        1,
+        5,
+        1
+      ],
+      "instructions": 4,
+      "patches": [
+        {
+          "offset": 5,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4332532,
+          "native_target": 4858272,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f13c1ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorGeometry.SetVector",
+          "overload_ordinal": 1,
+          "compiled_va": 4332532,
+          "native_va": 4858272,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": null,
+      "reason": "native_class_ownership_missing",
+      "detail": "Equal instructions alone do not establish this class/method identity."
+    },
+    {
+      "name": "GLMisc_TGLNode_SetCoordinate_00890E94",
+      "symbol": "GLMisc.TGLNode.SetCoordinate",
+      "va": 8982164,
+      "size": 37,
+      "baseline_sha256": "0436f0ed22f1cbd7e9e3e076a4580c7e53ee997153f68a324d06ff1731d82486",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 980,
+        "line_end": 988,
+        "prototype": "procedure TGLNode.SetCoordinate(Index: Integer; AValue: TGLFloat);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 37,
+      "map_key": [
+        1,
+        "GLMisc.TGLNode.SetCoordinate",
+        0
+      ],
+      "compiled_va": 4645248,
+      "compiled_size": 37,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "fc1a834c861bf1024dd2d90beb2dbd7bb998691a79810bd94e1617f9b66f8173",
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        2,
+        3,
+        4,
+        3,
+        6,
+        5,
+        2,
+        3,
+        1,
+        1,
+        3
+      ],
+      "instructions": 14,
+      "patches": [
+        {
+          "offset": 18,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4643860,
+          "native_target": 8979888,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "b0058900",
+          "dependency": null
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207332,
+          "native_target": 4212528,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8138b7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4643860,
+          "native_cell": 8979888,
+          "compiled_class": {
+            "name": "TGLNodes",
+            "vmt": 4643936,
+            "instance_size": 28,
+            "header_sha256": "0df4c694e0101310ce73402f10b342c93ba3894d9e505511815309597ef0aee6"
+          },
+          "native_class": {
+            "name": "TOSWNodes",
+            "vmt": 8979964,
+            "instance_size": 28,
+            "header_sha256": "6ab10a4f168832bb3c5d1d6da970a825f4ed28079c0bf1cefbab1ae4e37c4a66"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207332,
+          "native_va": 4212528,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_published_property",
+        "class": "TOSWNode",
+        "native_vmt": 8979724,
+        "compiled_vmt": 4643704,
+        "instance_size": 28,
+        "property": "X",
+        "access": "set",
+        "index": 0,
+        "type": "Single",
+        "native_entry": 8982164,
+        "compiled_entry": 4645248
+      }
+    },
+    {
+      "name": "GLMisc_TGLNodes_GetItems_00890F2C",
+      "symbol": "GLMisc.TGLNodes.GetItems",
+      "va": 8982316,
+      "size": 18,
+      "baseline_sha256": "6bce9fc2c184f1d6936878aece0c8d3cc165901e0858ece3f561109b91bb070e",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+      "source_definition": {
+        "line_start": 1025,
+        "line_end": 1032,
+        "prototype": "function TGLNodes.GetItems(index : Integer) : TGLNode;"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "GLMisc.TGLNodes.GetItems",
+        0
+      ],
+      "compiled_va": 4645400,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "96934e9b9105b07b5e8b9684fe6f036883bda4e8cfb4747afad31a8822053af6",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "instructions": 10,
+      "patches": [
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4296904,
+          "native_target": 4349412,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a94eb9ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "Classes.TCollection.GetItem",
+          "overload_ordinal": 0,
+          "compiled_va": 4296904,
+          "native_va": 4349412,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "full_proved_owned_caller",
+        "caller_va": 8982532,
+        "callee": {
+          "kind": "native_callee",
+          "symbol": "GLMisc.TGLNodes.GetItems",
+          "overload_ordinal": 0,
+          "compiled_va": 4645400,
+          "native_va": 8982316,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      }
+    },
+    {
+      "name": "VectorLists_TVectorList_Create_004AA0E0",
+      "symbol": "VectorLists.TVectorList.Create",
+      "va": 4890848,
+      "size": 67,
+      "baseline_sha256": "565dbfdba16a907b0111f12a346c04b6826a32db5921b5a6397ac324cb2cb1f0",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 1426,
+        "line_end": 1435,
+        "prototype": "constructor TVectorList.Create;"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 67,
+      "map_key": [
+        1,
+        "VectorLists.TVectorList.Create",
+        0
+      ],
+      "compiled_va": 4351800,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4351800,
+          "end": 4351867,
+          "classcreate": 4207784,
+          "afterconstruction": 4207872,
+          "fs_unlink": 4351852,
+          "allocation_guard": 4351802,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4890848,
+          "end": 4890915,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 4890900,
+          "allocation_guard": 4890850,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207784,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207872,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 67,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "0ed7232d0cc20b1d9dcf951c3834207f50eab697250583e5d3d931e061e6c872",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        7,
+        2,
+        2,
+        5,
+        7,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "instructions": 23,
+      "patches": [
+        {
+          "offset": 5,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4351814,
+          "native_target": 4890862,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207784,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "fea7f5ff",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350388,
+          "native_target": 4887612,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3af3ffff",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4351862,
+          "native_target": 4890910,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "30a8f5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207784,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4350388,
+          "native_va": 4887612,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TVectorList",
+        "native_vmt": 4885240,
+        "compiled_vmt": 4348984,
+        "instance_size": 40,
+        "offset": 12,
+        "native_entry": 4890848,
+        "compiled_entry": 4351800
+      }
+    },
+    {
+      "name": "VectorLists_TIntegerList_Create_004AA4E4",
+      "symbol": "VectorLists.TIntegerList.Create",
+      "va": 4891876,
+      "size": 67,
+      "baseline_sha256": "d47643a516d9a8d7c9713b9c79d945557e27ecff6616e1eeed4618762f0789ca",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 1792,
+        "line_end": 1801,
+        "prototype": "constructor TIntegerList.Create;"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 67,
+      "map_key": [
+        1,
+        "VectorLists.TIntegerList.Create",
+        0
+      ],
+      "compiled_va": 4352300,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4352300,
+          "end": 4352367,
+          "classcreate": 4207784,
+          "afterconstruction": 4207872,
+          "fs_unlink": 4352352,
+          "allocation_guard": 4352302,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4891876,
+          "end": 4891943,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 4891928,
+          "allocation_guard": 4891878,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207784,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207872,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 67,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "7d8593b410258f4f0c622766c1805acd2a01b93f413f434db2e9732aad52e74c",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        7,
+        2,
+        2,
+        5,
+        7,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "instructions": 23,
+      "patches": [
+        {
+          "offset": 5,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4352314,
+          "native_target": 4891890,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207784,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "faa3f5ff",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350388,
+          "native_target": 4887612,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "36efffff",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4352362,
+          "native_target": 4891938,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2ca4f5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207784,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4350388,
+          "native_va": 4887612,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TIntegerList",
+        "native_vmt": 4885928,
+        "compiled_vmt": 4349396,
+        "instance_size": 40,
+        "offset": 12,
+        "native_entry": 4891876,
+        "compiled_entry": 4352300
+      }
+    },
+    {
+      "name": "VectorLists_TSingleList_Create_004AA724",
+      "symbol": "VectorLists.TSingleList.Create",
+      "va": 4892452,
+      "size": 67,
+      "baseline_sha256": "75f86ce8182febef876839bffaee3f6fb9e8e95ba4a6aa8d2a37550e70b915c3",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2211,
+        "line_end": 2220,
+        "prototype": "constructor TSingleList.Create;"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 67,
+      "map_key": [
+        1,
+        "VectorLists.TSingleList.Create",
+        0
+      ],
+      "compiled_va": 4352584,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4352584,
+          "end": 4352651,
+          "classcreate": 4207784,
+          "afterconstruction": 4207872,
+          "fs_unlink": 4352636,
+          "allocation_guard": 4352586,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4892452,
+          "end": 4892519,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 4892504,
+          "allocation_guard": 4892454,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207784,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207872,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 67,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "891bc79dadbb256569d0aebbd5361d5118128ad0135e6c304d41933b00680536",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        7,
+        2,
+        2,
+        5,
+        7,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "instructions": 23,
+      "patches": [
+        {
+          "offset": 5,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4352598,
+          "native_target": 4892466,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207784,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "baa1f5ff",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350388,
+          "native_target": 4887612,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f6ecffff",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4352646,
+          "native_target": 4892514,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "eca1f5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207784,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4350388,
+          "native_va": 4887612,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TSingleList",
+        "native_vmt": 4886136,
+        "compiled_vmt": 4349600,
+        "instance_size": 40,
+        "offset": 12,
+        "native_entry": 4892452,
+        "compiled_entry": 4352584
+      }
+    },
+    {
+      "name": "GLMisc_TGLUpdateAbleObject_Create_00890780",
+      "symbol": "GLMisc.TGLUpdateAbleObject.Create",
+      "va": 8980352,
+      "size": 60,
+      "baseline_sha256": "9559a7d0bf38f4b121fae310d68ac0db817e1bc2d3eafa25b6ca2704fa3256f8",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLMisc.pas",
+      "source_definition": {
+        "line_start": 483,
+        "line_end": 491,
+        "prototype": "constructor TGLUpdateAbleObject.Create(AOwner: TPersistent);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 60,
+      "map_key": [
+        1,
+        "GLMisc.TGLUpdateAbleObject.Create",
+        0
+      ],
+      "compiled_va": 4641128,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4641128,
+          "end": 4641188,
+          "classcreate": 4207784,
+          "afterconstruction": 4207872,
+          "fs_unlink": 4641172,
+          "allocation_guard": 4641131,
+          "saved_flag": "84db",
+          "prologue": "535657"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 8980352,
+          "end": 8980412,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 8980396,
+          "allocation_guard": 8980355,
+          "saved_flag": "84db",
+          "prologue": "535657"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207784,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207872,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 60,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "20ab214615897b1a0236f0704362f3dda8097e9444976c7246dbb7f3fe2cfe84",
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        3,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "instructions": 25,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641143,
+          "native_target": 8980367,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207784,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "5d41b7ff",
+          "dependency": null
+        },
+        {
+          "offset": 26,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4206868,
+          "native_target": 4212036,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a63db7ff",
+          "dependency": null
+        },
+        {
+          "offset": 38,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641182,
+          "native_target": 8980406,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 40,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "9841b7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207784,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.TObject.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4206868,
+          "native_va": 4212036,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWUpdateAbleObject",
+        "native_vmt": 8978704,
+        "compiled_vmt": 4640216,
+        "instance_size": 24,
+        "offset": 12,
+        "native_entry": 8980352,
+        "compiled_entry": 4641128
+      }
+    },
+    {
+      "name": "GLMisc_TGLUpdateAbleObject_NotifyChange_008907BC",
+      "symbol": "GLMisc.TGLUpdateAbleObject.NotifyChange",
+      "va": 8980412,
+      "size": 91,
+      "baseline_sha256": "02db4925e7d40720cc67c60eff766017a20d2ac55e35c37cf85476c43a4bb6b3",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLMisc.pas",
+      "source_definition": {
+        "line_start": 491,
+        "line_end": 505,
+        "prototype": "procedure TGLUpdateAbleObject.NotifyChange(Sender : TObject);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 91,
+      "map_key": [
+        1,
+        "GLMisc.TGLUpdateAbleObject.NotifyChange",
+        0
+      ],
+      "compiled_va": 4641188,
+      "compiled_size": 91,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "6ecc091e925cbf5e7f0173bac2ed5cabc3c0a50b05fc8db8dd89afccc185e812",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        4,
+        2,
+        4,
+        2,
+        3,
+        2,
+        6,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "instructions": 35,
+      "patches": [
+        {
+          "offset": 9,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641276,
+          "native_target": 8980500,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4e",
+          "dependency": null
+        },
+        {
+          "offset": 15,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641276,
+          "native_target": 8980500,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "48",
+          "dependency": null
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4640140,
+          "native_target": 8978628,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "c4008900",
+          "dependency": null
+        },
+        {
+          "offset": 28,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207312,
+          "native_target": 4212492,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "303fb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 35,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641235,
+          "native_target": 8980459,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641261,
+          "native_target": 8980485,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1a",
+          "dependency": null
+        },
+        {
+          "offset": 51,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4640508,
+          "native_target": 8979012,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "44028900",
+          "dependency": null
+        },
+        {
+          "offset": 56,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207312,
+          "native_target": 4212492,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "143fb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 63,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641261,
+          "native_target": 8980485,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "09",
+          "dependency": null
+        },
+        {
+          "offset": 79,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641276,
+          "native_target": 8980500,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4640140,
+          "native_cell": 8978628,
+          "compiled_class": {
+            "name": "TGLUpdateAbleObject",
+            "vmt": 4640216,
+            "instance_size": 24,
+            "header_sha256": "28e51386d50af84f395634f8d68d57d3e1f51c5e7b14ca90cc6806691d3d5a5e"
+          },
+          "native_class": {
+            "name": "TOSWUpdateAbleObject",
+            "vmt": 8978704,
+            "instance_size": 24,
+            "header_sha256": "69e7a06500e96d03579174b2f67289c5c255dcfb892d34b1f12a88954c3ddc28"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@IsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207312,
+          "native_va": 4212492,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4640508,
+          "native_cell": 8979012,
+          "compiled_class": {
+            "name": "TGLUpdateAbleComponent",
+            "vmt": 4640584,
+            "instance_size": 48,
+            "header_sha256": "8459103fa3e6306df3cddcd9d7ed8a9a662b71847cf6472dab1be699c6ad11fa"
+          },
+          "native_class": {
+            "name": "TOSWUpdateAbleComponent",
+            "vmt": 8979088,
+            "instance_size": 48,
+            "header_sha256": "fc7aaa5fff31ed8e08c60160a5fb2eb4a827e2af43273c89d8613465f1d84dfa"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@IsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207312,
+          "native_va": 4212492,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWUpdateAbleObject",
+        "native_vmt": 8978704,
+        "compiled_vmt": 4640216,
+        "instance_size": 24,
+        "offset": 16,
+        "native_entry": 8980412,
+        "compiled_entry": 4641188
+      }
+    },
+    {
+      "name": "GLMisc_TGLUpdateAbleComponent_NotifyChange_00890854",
+      "symbol": "GLMisc.TGLUpdateAbleComponent.NotifyChange",
+      "va": 8980564,
+      "size": 51,
+      "baseline_sha256": "243233f21fb6521d75ff30cbd485920f109587c635d2da23277b68a08b4ed0ba",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLMisc.pas",
+      "source_definition": {
+        "line_start": 554,
+        "line_end": 567,
+        "prototype": "procedure TGLUpdateAbleComponent.NotifyChange(Sender : TObject);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 51,
+      "map_key": [
+        1,
+        "GLMisc.TGLUpdateAbleComponent.NotifyChange",
+        0
+      ],
+      "compiled_va": 4641288,
+      "compiled_size": 51,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "ea81faca3eaf537fff0a84dda22c2430bda2f3c011ff492eab419bd61eb69815",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "instructions": 20,
+      "patches": [
+        {
+          "offset": 10,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641336,
+          "native_target": 8980612,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "25",
+          "dependency": null
+        },
+        {
+          "offset": 15,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4640508,
+          "native_target": 8979012,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "44028900",
+          "dependency": null
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207312,
+          "native_target": 4212492,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a03eb7ff",
+          "dependency": null
+        },
+        {
+          "offset": 27,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4641336,
+          "native_target": 8980612,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "14",
+          "dependency": null
+        },
+        {
+          "offset": 32,
+          "width": 4,
+          "kind": "image_memory",
+          "compiled_target": 4640508,
+          "native_target": 8979012,
+          "relative": false,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 4,
+          "literal_read": true,
+          "native_field_hex": "44028900",
+          "dependency": null
+        },
+        {
+          "offset": 37,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207348,
+          "native_target": 4212528,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "b33eb7ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4640508,
+          "native_cell": 8979012,
+          "compiled_class": {
+            "name": "TGLUpdateAbleComponent",
+            "vmt": 4640584,
+            "instance_size": 48,
+            "header_sha256": "8459103fa3e6306df3cddcd9d7ed8a9a662b71847cf6472dab1be699c6ad11fa"
+          },
+          "native_class": {
+            "name": "TOSWUpdateAbleComponent",
+            "vmt": 8979088,
+            "instance_size": 48,
+            "header_sha256": "fc7aaa5fff31ed8e08c60160a5fb2eb4a827e2af43273c89d8613465f1d84dfa"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4640508,
+          "native_cell": 8979012,
+          "compiled_class": {
+            "name": "TGLUpdateAbleComponent",
+            "vmt": 4640584,
+            "instance_size": 48,
+            "header_sha256": "8459103fa3e6306df3cddcd9d7ed8a9a662b71847cf6472dab1be699c6ad11fa"
+          },
+          "native_class": {
+            "name": "TOSWUpdateAbleComponent",
+            "vmt": 8979088,
+            "instance_size": 48,
+            "header_sha256": "fc7aaa5fff31ed8e08c60160a5fb2eb4a827e2af43273c89d8613465f1d84dfa"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@IsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207312,
+          "native_va": 4212492,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4640508,
+          "native_cell": 8979012,
+          "compiled_class": {
+            "name": "TGLUpdateAbleComponent",
+            "vmt": 4640584,
+            "instance_size": 48,
+            "header_sha256": "8459103fa3e6306df3cddcd9d7ed8a9a662b71847cf6472dab1be699c6ad11fa"
+          },
+          "native_class": {
+            "name": "TOSWUpdateAbleComponent",
+            "vmt": 8979088,
+            "instance_size": 48,
+            "header_sha256": "fc7aaa5fff31ed8e08c60160a5fb2eb4a827e2af43273c89d8613465f1d84dfa"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_class_reference_cell",
+          "compiled_cell": 4640508,
+          "native_cell": 8979012,
+          "compiled_class": {
+            "name": "TGLUpdateAbleComponent",
+            "vmt": 4640584,
+            "instance_size": 48,
+            "header_sha256": "8459103fa3e6306df3cddcd9d7ed8a9a662b71847cf6472dab1be699c6ad11fa"
+          },
+          "native_class": {
+            "name": "TOSWUpdateAbleComponent",
+            "vmt": 8979088,
+            "instance_size": 48,
+            "header_sha256": "fc7aaa5fff31ed8e08c60160a5fb2eb4a827e2af43273c89d8613465f1d84dfa"
+          },
+          "native_unit": "OSWMisc",
+          "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AsClass",
+          "overload_ordinal": 0,
+          "compiled_va": 4207348,
+          "native_va": 4212528,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TOSWUpdateAbleComponent",
+        "native_vmt": 8979088,
+        "compiled_vmt": 4640584,
+        "instance_size": 48,
+        "offset": 52,
+        "native_entry": 8980564,
+        "compiled_entry": 4641288
+      }
+    },
+    {
+      "name": "PersistentClasses_TBinaryWriter_WriteBoolean_0089E988",
+      "symbol": "PersistentClasses.TBinaryWriter.WriteBoolean",
+      "va": 9038216,
+      "size": 22,
+      "baseline_sha256": "831204828b0950d5f346dc81bc0b74f672c7eba7a37dc384ab0a12fe598a761c",
+      "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+      "source_definition": {
+        "line_start": 1473,
+        "line_end": 1482,
+        "prototype": "procedure TBinaryWriter.WriteBoolean(aBoolean : Boolean);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 22,
+      "map_key": [
+        1,
+        "PersistentClasses.TBinaryWriter.WriteBoolean",
+        0
+      ],
+      "compiled_va": 4347912,
+      "compiled_size": 22,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "a0b14b84448d56f7950c3cef76536ceb2e6d742a67fd67433c581fe4425a4733",
+      "instruction_sizes": [
+        1,
+        3,
+        6,
+        5,
+        2,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "image_immediate",
+          "compiled_target": 4646676,
+          "native_target": 9417812,
+          "relative": false,
+          "evidence": "typed_symbol_span_2",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "54b48f00",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "typed_enum_array",
+          "symbol": "PersistentClasses.cBoolToType",
+          "element_type": "Classes.TValueType",
+          "element_width": 1,
+          "bounds": [
+            false,
+            true
+          ],
+          "size": 2,
+          "compiled_va": 4646676,
+          "native_va": 9417812,
+          "values": [
+            "vaFalse",
+            "vaTrue"
+          ],
+          "initial_sha256": "73907589101a7e8ab83178e7db2997aab7272cd02d364e8e3ecc2beccda4b631"
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TBinaryWriter",
+        "native_vmt": 9032604,
+        "compiled_vmt": 4343192,
+        "instance_size": 8,
+        "offset": 12,
+        "native_entry": 9038216,
+        "compiled_entry": 4347912
+      }
+    },
+    {
+      "name": "PersistentClasses_TVirtualReader_ReadTypeError_0089D6B8",
+      "symbol": "PersistentClasses.TVirtualReader.ReadTypeError",
+      "va": 9033400,
+      "size": 65,
+      "baseline_sha256": "7e17047d002f3f9938d6fbaa2e276a1ddeb66b281ddd371ea54bf735671bbf7d",
+      "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+      "source_definition": {
+        "line_start": 489,
+        "line_end": 496,
+        "prototype": "procedure TVirtualReader.ReadTypeError;"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 65,
+      "map_key": [
+        1,
+        "PersistentClasses.TVirtualReader.ReadTypeError",
+        0
+      ],
+      "compiled_va": 4343988,
+      "compiled_size": 65,
+      "status": "rejected",
+      "reason": "unresolved_address_identity",
+      "detail": "unresolved_address_identity: 00415710 -> 00421fc4 (image_memory)"
+    },
+    {
+      "name": "PersistentClasses_TPersistentObject_RaiseFilerException_0089D870",
+      "symbol": "PersistentClasses.TPersistentObject.RaiseFilerException",
+      "va": 9033840,
+      "size": 196,
+      "baseline_sha256": "1ab27644a8200b62a148809a2c260c132918ce89883fd84d90d3e29787fb8274",
+      "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+      "source_definition": {
+        "line_start": 632,
+        "line_end": 639,
+        "prototype": "procedure TPersistentObject.RaiseFilerException(const archiveVersion : Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 196,
+      "map_key": [
+        1,
+        "PersistentClasses.TPersistentObject.RaiseFilerException",
+        0
+      ],
+      "compiled_va": 4344428,
+      "compiled_size": 209,
+      "status": "rejected",
+      "reason": "body_size_differs",
+      "detail": "body_size_differs"
+    },
+    {
+      "name": "VectorLists_FastQuickSortLists_004A9254",
+      "symbol": "VectorLists.FastQuickSortLists",
+      "va": 4887124,
+      "size": 241,
+      "baseline_sha256": "b419972ecca90e6f025e049abc123799bb8a84ad7f6a34fa7ded79589e7dac9b",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 596,
+        "line_end": 644,
+        "prototype": "procedure FastQuickSortLists(startIndex, endIndex : Integer;"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 241,
+      "map_key": [
+        1,
+        "VectorLists.FastQuickSortLists",
+        0
+      ],
+      "compiled_va": 4350144,
+      "compiled_size": 241,
+      "status": "rejected",
+      "compiled_sha256": "b419972ecca90e6f025e049abc123799bb8a84ad7f6a34fa7ded79589e7dac9b",
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        3,
+        1,
+        3,
+        2,
+        3,
+        5,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        1,
+        3
+      ],
+      "instructions": 94,
+      "patches": [
+        {
+          "offset": 34,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350304,
+          "native_target": 4887284,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7d",
+          "dependency": null
+        },
+        {
+          "offset": 61,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350207,
+          "native_target": 4887187,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "01",
+          "dependency": null
+        },
+        {
+          "offset": 67,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350206,
+          "native_target": 4887186,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "fa",
+          "dependency": null
+        },
+        {
+          "offset": 69,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350215,
+          "native_target": 4887195,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "01",
+          "dependency": null
+        },
+        {
+          "offset": 75,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350214,
+          "native_target": 4887194,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "fa",
+          "dependency": null
+        },
+        {
+          "offset": 79,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350268,
+          "native_target": 4887248,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2c",
+          "dependency": null
+        },
+        {
+          "offset": 127,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350201,
+          "native_target": 4887181,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "b9",
+          "dependency": null
+        },
+        {
+          "offset": 132,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350294,
+          "native_target": 4887274,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "11",
+          "dependency": null
+        },
+        {
+          "offset": 146,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350144,
+          "native_target": 4887124,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "6affffff",
+          "dependency": null
+        },
+        {
+          "offset": 157,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350179,
+          "native_target": 4887159,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "85",
+          "dependency": null
+        },
+        {
+          "offset": 159,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350377,
+          "native_target": 4887357,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "49",
+          "dependency": null
+        },
+        {
+          "offset": 167,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350377,
+          "native_target": 4887357,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "41",
+          "dependency": null
+        },
+        {
+          "offset": 184,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350377,
+          "native_target": 4887357,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "30",
+          "dependency": null
+        }
+      ],
+      "boundaries": [],
+      "native_ownership": null,
+      "reason": "native_class_ownership_missing",
+      "detail": "Equal instructions alone do not establish this class/method identity."
+    },
+    {
+      "name": "VectorLists_FastQuickSortLists_004A9348",
+      "symbol": "VectorLists.FastQuickSortLists",
+      "va": 4887368,
+      "size": 241,
+      "baseline_sha256": "b419972ecca90e6f025e049abc123799bb8a84ad7f6a34fa7ded79589e7dac9b",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 596,
+        "line_end": 644,
+        "prototype": "procedure FastQuickSortLists(startIndex, endIndex : Integer;"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 241,
+      "map_key": [
+        1,
+        "VectorLists.FastQuickSortLists",
+        0
+      ],
+      "compiled_va": 4350144,
+      "compiled_size": 241,
+      "status": "rejected",
+      "compiled_sha256": "b419972ecca90e6f025e049abc123799bb8a84ad7f6a34fa7ded79589e7dac9b",
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        3,
+        1,
+        3,
+        2,
+        3,
+        5,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        1,
+        3
+      ],
+      "instructions": 94,
+      "patches": [
+        {
+          "offset": 34,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350304,
+          "native_target": 4887528,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7d",
+          "dependency": null
+        },
+        {
+          "offset": 61,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350207,
+          "native_target": 4887431,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "01",
+          "dependency": null
+        },
+        {
+          "offset": 67,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350206,
+          "native_target": 4887430,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "fa",
+          "dependency": null
+        },
+        {
+          "offset": 69,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350215,
+          "native_target": 4887439,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "01",
+          "dependency": null
+        },
+        {
+          "offset": 75,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350214,
+          "native_target": 4887438,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "fa",
+          "dependency": null
+        },
+        {
+          "offset": 79,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350268,
+          "native_target": 4887492,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "2c",
+          "dependency": null
+        },
+        {
+          "offset": 127,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350201,
+          "native_target": 4887425,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "b9",
+          "dependency": null
+        },
+        {
+          "offset": 132,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350294,
+          "native_target": 4887518,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "11",
+          "dependency": null
+        },
+        {
+          "offset": 146,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350144,
+          "native_target": 4887368,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "6affffff",
+          "dependency": null
+        },
+        {
+          "offset": 157,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350179,
+          "native_target": 4887403,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "85",
+          "dependency": null
+        },
+        {
+          "offset": 159,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350377,
+          "native_target": 4887601,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "49",
+          "dependency": null
+        },
+        {
+          "offset": 167,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350377,
+          "native_target": 4887601,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "41",
+          "dependency": null
+        },
+        {
+          "offset": 184,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4350377,
+          "native_target": 4887601,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "30",
+          "dependency": null
+        }
+      ],
+      "boundaries": [],
+      "native_ownership": null,
+      "reason": "native_class_ownership_missing",
+      "detail": "Equal instructions alone do not establish this class/method identity."
+    },
+    {
+      "name": "VectorLists_TBaseVectorList_WriteToFiler_004A9810",
+      "symbol": "VectorLists.TBaseVectorList.WriteToFiler",
+      "va": 4888592,
+      "size": 21,
+      "baseline_sha256": "b1c59c9712a57ec088e2b9dd8fb9d7476dfef1eba28fd50cc921d9198a13906a",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 898,
+        "line_end": 909,
+        "prototype": "procedure TBaseVectorList.WriteToFiler(writer : TVirtualWriter);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 21,
+      "map_key": [
+        1,
+        "VectorLists.TBaseVectorList.WriteToFiler",
+        0
+      ],
+      "compiled_va": 4350892,
+      "compiled_size": 21,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "b91de69a33383369afc02a6d6aa28e394c7ececc597a8987295feb6c11cf4b58",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1
+      ],
+      "instructions": 10,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350576,
+          "native_target": 4887820,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f2fcffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.WriteToFiler",
+          "overload_ordinal": 0,
+          "compiled_va": 4350576,
+          "native_va": 4887820,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TBaseVectorList",
+        "native_vmt": 4884736,
+        "compiled_vmt": 4348492,
+        "instance_size": 36,
+        "offset": 32,
+        "native_entry": 4888592,
+        "compiled_entry": 4350892
+      }
+    },
+    {
+      "name": "VectorLists_TAffineVectorList_SetCapacity_004A9E84",
+      "symbol": "VectorLists.TAffineVectorList.SetCapacity",
+      "va": 4890244,
+      "size": 18,
+      "baseline_sha256": "3f26d7a5290e9e3de0e947bde3da955c1c8d57a0a566319bfe9e00aeda17fee8",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 1286,
+        "line_end": 1294,
+        "prototype": "procedure TAffineVectorList.SetCapacity(NewCapacity: Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "VectorLists.TAffineVectorList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4351656,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "be0b13cdfa3eaa4580b161b90b4348b80c4eaa7b18698c49eb21eef9263e333f",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "6ef7ffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TAffineVectorList",
+        "native_vmt": 4884984,
+        "compiled_vmt": 4348752,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4890244,
+        "compiled_entry": 4351656
+      }
+    },
+    {
+      "name": "VectorLists_TVectorList_SetCapacity_004AA250",
+      "symbol": "VectorLists.TVectorList.SetCapacity",
+      "va": 4891216,
+      "size": 18,
+      "baseline_sha256": "c965dd60d50bafa60a0ac62f76685ed9fdc7115a1345dd15b9d2d527ccbbf324",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 1537,
+        "line_end": 1545,
+        "prototype": "procedure TVectorList.SetCapacity(NewCapacity: Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "VectorLists.TVectorList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4352028,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "f727279d59ae5f4f09ca0245e5bbba22e9bcac6d63a0334342802f2fd411ed26",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a2f3ffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TVectorList",
+        "native_vmt": 4885240,
+        "compiled_vmt": 4348984,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4891216,
+        "compiled_entry": 4352028
+      }
+    },
+    {
+      "name": "NativeDataLists_TMatrixList_SetCapacity_004AA3E4",
+      "symbol": "NativeDataLists.TMatrixList.SetCapacity",
+      "va": 4891620,
+      "size": 18,
+      "baseline_sha256": "9605b67a0b1e9fe06415773cc7c17c3da3728c1be661d67f6a825b481f4d98bf",
+      "source_path": "pascal-glscene-data-01/common/NativeDataLists.pas",
+      "source_definition": {
+        "line_start": 21,
+        "line_end": 26,
+        "prototype": "procedure TMatrixList.SetCapacity(NewCapacity: Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "NativeDataLists.TMatrixList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4642540,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "b761ccdddd4c40417af000e2aa296bc4fbc098a89bf641ca58af08d96cce0761",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0ef2ffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TMatrixList",
+        "native_vmt": 4885480,
+        "compiled_vmt": 4642212,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4891620,
+        "compiled_entry": 4642540
+      }
+    },
+    {
+      "name": "VectorLists_TTexPointList_SetCapacity_004AA4D0",
+      "symbol": "VectorLists.TTexPointList.SetCapacity",
+      "va": 4891856,
+      "size": 18,
+      "baseline_sha256": "e622064ea5d1b63ead251d157b156d4c2c79b10b5b14e51e80e1c4d427ac1430",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 1749,
+        "line_end": 1757,
+        "prototype": "procedure TTexPointList.SetCapacity(NewCapacity: Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "VectorLists.TTexPointList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4352280,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "36944d55eee30fee1a2f649f6887b3e0c7b6c2ac0eb97855ad7683e63016f5b2",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "22f1ffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TTexPointList",
+        "native_vmt": 4885720,
+        "compiled_vmt": 4349192,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4891856,
+        "compiled_entry": 4352280
+      }
+    },
+    {
+      "name": "VectorLists_TIntegerList_SetCapacity_004AA66C",
+      "symbol": "VectorLists.TIntegerList.SetCapacity",
+      "va": 4892268,
+      "size": 18,
+      "baseline_sha256": "53f5f44721c764543feb9124a4879b51e65045f6332d6f75a928336f266e94a1",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 1920,
+        "line_end": 1928,
+        "prototype": "procedure TIntegerList.SetCapacity(NewCapacity: Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "VectorLists.TIntegerList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4352564,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "4ffc44acfcfd01e4d2bc135f1f1f49676e529b4a73d9d9a2e9b8e1d6d74dde39",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "86efffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TIntegerList",
+        "native_vmt": 4885928,
+        "compiled_vmt": 4349396,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4892268,
+        "compiled_entry": 4352564
+      }
+    },
+    {
+      "name": "VectorLists_TSingleList_SetCapacity_004AA7F0",
+      "symbol": "VectorLists.TSingleList.SetCapacity",
+      "va": 4892656,
+      "size": 18,
+      "baseline_sha256": "65e6a24d4dbcb91af457447012074b56dd2e23b26f95344e0d01afced469e05b",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2277,
+        "line_end": 2285,
+        "prototype": "procedure TSingleList.SetCapacity(NewCapacity : Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "VectorLists.TSingleList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4352772,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "f048496b2a7ebf845a62030343b926d1dbcc53d7f0499c66e816fecba13701c1",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "02eeffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TSingleList",
+        "native_vmt": 4886136,
+        "compiled_vmt": 4349600,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4892656,
+        "compiled_entry": 4352772
+      }
+    },
+    {
+      "name": "VectorLists_TByteList_SetCapacity_004AA8BC",
+      "symbol": "VectorLists.TByteList.SetCapacity",
+      "va": 4892860,
+      "size": 18,
+      "baseline_sha256": "484aa7c76630cc8fcfa08a6613268390204631144f63b62da4b7f976e4b0dd67",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2456,
+        "line_end": 2468,
+        "prototype": "procedure TByteList.SetCapacity(NewCapacity : Integer);"
+      },
+      "reference": "e2435f1841f1",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "VectorLists.TByteList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4352924,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "7808cef248290e03d3993f25b94d48db1b5ef108fae9de6419020e286ee2d406",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "36edffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TByteList",
+        "native_vmt": 4886336,
+        "compiled_vmt": 4349800,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4892860,
+        "compiled_entry": 4352924
+      }
+    },
+    {
+      "name": "VectorLists_TQuaternionList_SetCapacity_004AAA00",
+      "symbol": "VectorLists.TQuaternionList.SetCapacity",
+      "va": 4893184,
+      "size": 18,
+      "baseline_sha256": "44051f4c00a790cfa5f269832ef28f67ed4d416fee0db43c472f8f4b6ca60b32",
+      "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "source_definition": {
+        "line_start": 2547,
+        "line_end": 2555,
+        "prototype": "procedure TQuaternionList.SetCapacity(NewCapacity: Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "VectorLists.TQuaternionList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4353128,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "ba1b28935d142dd59a33a748d3b6ecd3a2fc115d68f093e140aaeca5e24de205",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f2ebffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TQuaternionList",
+        "native_vmt": 4886536,
+        "compiled_vmt": 4349996,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4893184,
+        "compiled_entry": 4353128
+      }
+    },
+    {
+      "name": "NativeDataLists_TPtrList_Create_004AAB54",
+      "symbol": "NativeDataLists.TPtrList.Create",
+      "va": 4893524,
+      "size": 67,
+      "baseline_sha256": "6f591604787531aeb9098fbd0a95f69bd584f16ad05c617d73a568695a58be9f",
+      "source_path": "pascal-glscene-data-01/common/NativeDataLists.pas",
+      "source_definition": {
+        "line_start": 26,
+        "line_end": 32,
+        "prototype": "constructor TPtrList.Create;"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 67,
+      "map_key": [
+        1,
+        "NativeDataLists.TPtrList.Create",
+        0
+      ],
+      "compiled_va": 4642560,
+      "constructor_ownership": {
+        "compiled": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4642560,
+          "end": 4642627,
+          "classcreate": 4207784,
+          "afterconstruction": 4207872,
+          "fs_unlink": 4642612,
+          "allocation_guard": 4642562,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "native": {
+          "kind": "d7_conditional_constructor_cleanup",
+          "entry": 4893524,
+          "end": 4893591,
+          "classcreate": 4212972,
+          "afterconstruction": 4213060,
+          "fs_unlink": 4893576,
+          "allocation_guard": 4893526,
+          "saved_flag": "84db",
+          "prologue": "5356"
+        },
+        "runtime_bindings": {
+          "System.@ClassCreate": [
+            4207784,
+            4212972
+          ],
+          "System.@AfterConstruction": [
+            4207872,
+            4213060
+          ]
+        }
+      },
+      "compiled_size": 67,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "55fd7a81a7778fd779337ad7e34e4dc2e6a2490df69d1029a1f30cae3e68d0e3",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        7,
+        2,
+        2,
+        5,
+        7,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "instructions": 23,
+      "patches": [
+        {
+          "offset": 5,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4642574,
+          "native_target": 4893538,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207784,
+          "native_target": 4212972,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8a9df5ff",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350388,
+          "native_target": 4887612,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c6e8ffff",
+          "dependency": null
+        },
+        {
+          "offset": 46,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4642622,
+          "native_target": 4893586,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "dependency": null
+        },
+        {
+          "offset": 48,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207872,
+          "native_target": 4213060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "bc9df5ff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "System.@ClassCreate",
+          "overload_ordinal": 0,
+          "compiled_va": 4207784,
+          "native_va": 4212972,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.Create",
+          "overload_ordinal": 0,
+          "compiled_va": 4350388,
+          "native_va": 4887612,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        },
+        {
+          "kind": "native_callee",
+          "symbol": "System.@AfterConstruction",
+          "overload_ordinal": 0,
+          "compiled_va": 4207872,
+          "native_va": 4213060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TPtrList",
+        "native_vmt": 4886784,
+        "compiled_vmt": 4642416,
+        "instance_size": 40,
+        "offset": 12,
+        "native_entry": 4893524,
+        "compiled_entry": 4642560
+      }
+    },
+    {
+      "name": "NativeDataLists_TPtrList_SetCapacity_004AABDC",
+      "symbol": "NativeDataLists.TPtrList.SetCapacity",
+      "va": 4893660,
+      "size": 18,
+      "baseline_sha256": "87de795cc29de8707ca9cd29fc173ae559c3b492fb93786f2bb3282459b469e8",
+      "source_path": "pascal-glscene-data-01/common/NativeDataLists.pas",
+      "source_definition": {
+        "line_start": 32,
+        "line_end": 38,
+        "prototype": "procedure TPtrList.SetCapacity(NewCapacity: Integer);"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 18,
+      "map_key": [
+        1,
+        "NativeDataLists.TPtrList.SetCapacity",
+        0
+      ],
+      "compiled_va": 4642628,
+      "compiled_size": 18,
+      "status": "address_resolved_exact",
+      "compiled_sha256": "ff5363b7fd9a10c1e67756127456459da34f5893760414e0ced9afdfff6ba9aa",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "instructions": 8,
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4350816,
+          "native_target": 4888060,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "16eaffff",
+          "dependency": null
+        }
+      ],
+      "boundaries": [
+        {
+          "kind": "native_callee",
+          "symbol": "VectorLists.TBaseList.SetCapacity",
+          "overload_ordinal": 0,
+          "compiled_va": 4350816,
+          "native_va": 4888060,
+          "abi": "Pinned source declaration and complete caller operands/stack/register bytes. Callee body is not installed by this boundary."
+        }
+      ],
+      "native_ownership": {
+        "kind": "named_native_vmt_slot",
+        "class": "TPtrList",
+        "native_vmt": 4886784,
+        "compiled_vmt": 4642416,
+        "instance_size": 40,
+        "offset": 64,
+        "native_entry": 4893660,
+        "compiled_entry": 4642628
+      }
+    },
+    {
+      "name": "PersistentClasses_TPersistentObjectList_IndexOf_0089DF38",
+      "symbol": "PersistentClasses.TPersistentObjectList.IndexOf",
+      "va": 9035576,
+      "size": 71,
+      "baseline_sha256": "36e6ab9af26324cc4cc88be3f2cd4e494c38e3f4748e7f37cb880563712f2dd6",
+      "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+      "source_definition": {
+        "line_start": 904,
+        "line_end": 936,
+        "prototype": "function TPersistentObjectList.IndexOf(Item: TObject): Integer;"
+      },
+      "reference": "fd9ea1c127ca",
+      "indexed_bytes": 71,
+      "status": "rejected",
+      "reason": "ValueError",
+      "detail": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile"
+    }
+  ],
+  "accepted_count": 38,
+  "accepted_bytes": 1968,
+  "scope": "First 50 candidates only. Full fresh source/native proofs; unsupported bodies and ambiguous class ownership remain rejected."
+}

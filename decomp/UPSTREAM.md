@@ -84,3 +84,13 @@ and are never installed. The inherited C-/include and T-coordinate adaptations
 remain recorded. One unexecuted export retains ReadExtensions solely for its
 named loader/import proof. NativeCallbacks.pas is a new borrowed ABI view of the
 modified OSW callback layout/dispatch, not a whole native owning class definition.
+
+The first bounded GLScene data batch reuses existing pinned dependency trees
+without source duplication. common/PersistentClasses.pas preserves the original
+2003 source notices and changes only eleven dynamic declarations to virtual,
+matching native ordinary VMT ordering. NativeDataLists.pas is a small new borrowed
+Matrix/Pointer class view with three recovered methods; constructor/SetCapacity
+patterns follow the existing MPL-1.1 VectorLists source. Only the explicit 38
+whole-body whitelist earns source credit. Neither whole units, class descriptors,
+callbacks nor helper identities are installed or credited by this batch. Source
+origins/hashes and the isolated ABI adaptation are recorded in the data experiment.

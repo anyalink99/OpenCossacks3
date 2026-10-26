@@ -1,0 +1,3716 @@
+{
+  "batch": 1,
+  "limit": 50,
+  "selected": 50,
+  "next_batch_requires_user_confirmation": true,
+  "groups": [
+    {
+      "label": "091-GLObjects",
+      "source_directory": "pascal-glscene-data-01/091-GLObjects",
+      "canonical_directory": "pascal-glscene-scene/091-GLObjects",
+      "revision": "091",
+      "roots": [
+        {
+          "va": 4913808,
+          "size": 68,
+          "unit": "Spline",
+          "symbol": "Spline.TCubicSpline.SplineAffineVector",
+          "source_definition": {
+            "line_start": 335,
+            "line_end": 344,
+            "prototype": "procedure TCubicSpline.SplineAffineVector(const t : single; var vector : TAffineVector);"
+          },
+          "source_path": "pascal-glscene-scene/091-GLObjects/Spline.pas",
+          "finding": {
+            "symbol": "Spline.TCubicSpline.SplineAffineVector",
+            "probe_address": 4348072,
+            "size": 68,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347608
+              },
+              {
+                "kind": "direct_call",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 4347608
+              },
+              {
+                "kind": "direct_call",
+                "offset": 54,
+                "operand_width": 4,
+                "target": 4347608
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4913344
+              },
+              {
+                "kind": "direct_call",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 4913344
+              },
+              {
+                "kind": "direct_call",
+                "offset": 54,
+                "operand_width": 4,
+                "target": 4913344
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "37a4ae4ff240"
+        }
+      ],
+      "sources": [
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/ApplicationFileIO.pas",
+          "sha256": "4ab49b4667026ed0152fc3fac314534e78486474257edf91e12a7ef4f8b5577b"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/Geometry.pas",
+          "sha256": "3c38f48e6220e900e05f41dd966e75c771326f49bbaa7300786e709d34c41399"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GeometryBB.pas",
+          "sha256": "ce91c41ac32cf28d05325edd413df6db0004a2cd5aeb4c15bf9d2ed381d4cfc3"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLContext.pas",
+          "sha256": "cd8e2da4f64a675140550d6fc73309ec7b1ce510241013a8e3136e2db72a9fc9"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLCrossPlatform.pas",
+          "sha256": "ddf9a8521b2641f1a2581e4b695df1a8b92cf76c186425cc6ad2189aa96cca00"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLGraphics.pas",
+          "sha256": "76a16bd289b8e27ec9cfe701097630ef4d287153ae9c84efa16222e99d6c6abc"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLMisc.pas",
+          "sha256": "7f08bbbdfa1835a06afc2282780cc2c165185ae2068072dbf751abfa2fdf03c4"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLObjects.pas",
+          "sha256": "1a6fa431f54ca3da2a8a8c51a1aa7a6e4677189084e22f89929a2b5a19b245f9"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLScene.pas",
+          "sha256": "ef8789a792fcbbe57d3d860f4ab91206edc0834b4c244e22682fae3e8fe92890"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLSilhouette.pas",
+          "sha256": "83b66c59ea8e4e76685d9550766c7a0f77908bbfd804be026f751aabca3ca012"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLStrings.pas",
+          "sha256": "01b153b4e5734f3021816f91b2cb696b532669f7ef96404f2ff31b6a956498f2"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLTexture.pas",
+          "sha256": "2d7cc393a6304d5c8087f5c10f3d23da36471d4564146c1d70a803468c88db5e"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/OpenGL12.pas",
+          "sha256": "74d0ec992a7441de19f1704b01be69086dfcbc8c951869ac8b56405858e03120"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/Polynomials.pas",
+          "sha256": "b0b6b902ae17bb89b8fffac5eec556f8ceb842ac4bc05d554f6d25e9da94f4dc"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/Spline.pas",
+          "sha256": "2b954390f9b49ecc6590fb4f47310ecdc93f97ee753c1821b0c6056a14066743"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/VectorLists.pas",
+          "sha256": "8292dd2b9cf44d5939883f9ce08781b14be41014a06026aec008a7116b778fa4"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/VectorTypes.pas",
+          "sha256": "a7d3e5389ff4922c11c734c75b91fea72e874f6b8b87f5379e10438d649549e6"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/XCollection.pas",
+          "sha256": "faa8988f7998909c2cd88c59bd91b3e43431d9dfc0f4d482cd6e090cf24d66fb"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/XOpenGL.pas",
+          "sha256": "592a2ba21f9236f55fb23e5d57188de73cd90081acb1d559327aad444b04a455"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/BUTTONS.RES",
+          "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/CONTROLS.RES",
+          "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/EXTDLGS.RES",
+          "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLObjects/GLScene.inc",
+          "sha256": "acc43c6afa3d467666ef1afb0ef9efb0c049b4e0e37e2b8b408f3be4719b07fa"
+        },
+        {
+          "path": "pascal-glscene-data-01/091-GLObjects/GeometryCatalogProbe.dpr",
+          "sha256": "664769605684368815fd365cc902ba4afaa82dd9bf5d38aaef9c783c790bd590"
+        },
+        {
+          "path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "sha256": "8af0792c9ef3be3e627918ead9e123040e8967cfb3c4ec769d0388fca7d99c54"
+        }
+      ],
+      "unit_directories": [
+        "pascal-glscene-data-01/common",
+        "pascal-glscene-scene/091-GLObjects"
+      ]
+    },
+    {
+      "label": "091-GLScene",
+      "source_directory": "pascal-glscene-data-01/091-GLScene",
+      "canonical_directory": "pascal-glscene-scene/091-GLScene",
+      "revision": "091",
+      "roots": [
+        {
+          "va": 8981008,
+          "size": 71,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLCoordinates.DefineProperties",
+          "source_definition": {
+            "line_start": 1238,
+            "line_end": 1247,
+            "prototype": "procedure TGLCoordinates.DefineProperties(Filer: TFiler);"
+          },
+          "source_path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLCoordinates.DefineProperties",
+            "probe_address": 4701244,
+            "size": 71,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 12,
+                "operand_width": 4,
+                "target": 4296428
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 18,
+                "operand_width": 4,
+                "target": 4701336
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 4701356
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4336668
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 56,
+                "operand_width": 4,
+                "target": 4701324
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 12,
+                "operand_width": 4,
+                "target": 4347780
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 18,
+                "operand_width": 4,
+                "target": 8981100
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 24,
+                "operand_width": 4,
+                "target": 8981120
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4864048
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 56,
+                "operand_width": 4,
+                "target": 8981088
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWCoordinates",
+              "native_vmt": 8979296,
+              "compiled_class_vmt": 4699116,
+              "offset": 4
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "0b7b09c296f7"
+        },
+        {
+          "va": 8980616,
+          "size": 80,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLCoordinates.CreateInitialized",
+          "source_definition": {
+            "line_start": 1168,
+            "line_end": 1178,
+            "prototype": "constructor TGLCoordinates.CreateInitialized(aOwner : TPersistent; const aValue : TVector;"
+          },
+          "source_path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLCoordinates.CreateInitialized",
+            "probe_address": 4700996,
+            "size": 80,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4207836
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 4701132
+              },
+              {
+                "kind": "direct_call",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4207924
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 14,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 8980752
+              },
+              {
+                "kind": "direct_call",
+                "offset": 57,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "0b7b09c296f7"
+        },
+        {
+          "va": 8980752,
+          "size": 57,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLCoordinates.Initialize",
+          "source_definition": {
+            "line_start": 1187,
+            "line_end": 1199,
+            "prototype": "procedure TGLCoordinates.Initialize(const value : TVector);"
+          },
+          "source_path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLCoordinates.Initialize",
+            "probe_address": 4701132,
+            "size": 57,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 18,
+                "operand_width": 1,
+                "target": 4711192
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4204268
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 18,
+                "operand_width": 1,
+                "target": 9417336
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4206204
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "0b7b09c296f7"
+        },
+        {
+          "va": 8981508,
+          "size": 9,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLCoordinates.Equals",
+          "source_definition": {
+            "line_start": 1358,
+            "line_end": 1365,
+            "prototype": "function TGLCoordinates.Equals(const aVector : TVector) : Boolean;"
+          },
+          "source_path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLCoordinates.Equals",
+            "probe_address": 4701472,
+            "size": 9,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 4,
+                "operand_width": 4,
+                "target": 4336668
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 4,
+                "operand_width": 4,
+                "target": 4864156
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "0b7b09c296f7"
+        }
+      ],
+      "sources": [
+        {
+          "path": "pascal-glscene-scene/091-GLScene/ApplicationFileIO.pas",
+          "sha256": "4ab49b4667026ed0152fc3fac314534e78486474257edf91e12a7ef4f8b5577b"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/Geometry.pas",
+          "sha256": "3c38f48e6220e900e05f41dd966e75c771326f49bbaa7300786e709d34c41399"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GeometryBB.pas",
+          "sha256": "ce91c41ac32cf28d05325edd413df6db0004a2cd5aeb4c15bf9d2ed381d4cfc3"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLContext.pas",
+          "sha256": "cd8e2da4f64a675140550d6fc73309ec7b1ce510241013a8e3136e2db72a9fc9"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLCrossPlatform.pas",
+          "sha256": "ddf9a8521b2641f1a2581e4b695df1a8b92cf76c186425cc6ad2189aa96cca00"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLGraphics.pas",
+          "sha256": "76a16bd289b8e27ec9cfe701097630ef4d287153ae9c84efa16222e99d6c6abc"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+          "sha256": "7f08bbbdfa1835a06afc2282780cc2c165185ae2068072dbf751abfa2fdf03c4"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLScene.pas",
+          "sha256": "ef8789a792fcbbe57d3d860f4ab91206edc0834b4c244e22682fae3e8fe92890"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLSilhouette.pas",
+          "sha256": "83b66c59ea8e4e76685d9550766c7a0f77908bbfd804be026f751aabca3ca012"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLStrings.pas",
+          "sha256": "01b153b4e5734f3021816f91b2cb696b532669f7ef96404f2ff31b6a956498f2"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLTexture.pas",
+          "sha256": "2d7cc393a6304d5c8087f5c10f3d23da36471d4564146c1d70a803468c88db5e"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/OpenGL12.pas",
+          "sha256": "74d0ec992a7441de19f1704b01be69086dfcbc8c951869ac8b56405858e03120"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/Spline.pas",
+          "sha256": "2b954390f9b49ecc6590fb4f47310ecdc93f97ee753c1821b0c6056a14066743"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/VectorLists.pas",
+          "sha256": "8292dd2b9cf44d5939883f9ce08781b14be41014a06026aec008a7116b778fa4"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/VectorTypes.pas",
+          "sha256": "a7d3e5389ff4922c11c734c75b91fea72e874f6b8b87f5379e10438d649549e6"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/XCollection.pas",
+          "sha256": "faa8988f7998909c2cd88c59bd91b3e43431d9dfc0f4d482cd6e090cf24d66fb"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/XOpenGL.pas",
+          "sha256": "592a2ba21f9236f55fb23e5d57188de73cd90081acb1d559327aad444b04a455"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/BUTTONS.RES",
+          "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/CONTROLS.RES",
+          "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/EXTDLGS.RES",
+          "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "path": "pascal-glscene-scene/091-GLScene/GLScene.inc",
+          "sha256": "acc43c6afa3d467666ef1afb0ef9efb0c049b4e0e37e2b8b408f3be4719b07fa"
+        },
+        {
+          "path": "pascal-glscene-data-01/091-GLScene/GeometryCatalogProbe.dpr",
+          "sha256": "6f69e4e88e961210ca3f3c9b628c9a4cb1710268e5d22c39e9ab18b1fec35842"
+        },
+        {
+          "path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "sha256": "8af0792c9ef3be3e627918ead9e123040e8967cfb3c4ec769d0388fca7d99c54"
+        }
+      ],
+      "unit_directories": [
+        "pascal-glscene-data-01/common",
+        "pascal-glscene-scene/091-GLScene"
+      ]
+    },
+    {
+      "label": "1000714-GLScene",
+      "source_directory": "pascal-glscene-data-01/1000714-GLScene",
+      "canonical_directory": "pascal-glscene-scene/1000714-GLScene",
+      "revision": "1000714",
+      "roots": [
+        {
+          "va": 4892880,
+          "size": 67,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TQuaternionList.Create",
+          "source_definition": {
+            "line_start": 2563,
+            "line_end": 2572,
+            "prototype": "constructor TQuaternionList.Create;"
+          },
+          "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TQuaternionList.Create",
+            "probe_address": 4283388,
+            "size": 67,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4206812
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4279972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4206900
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4887612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TQuaternionList",
+              "native_vmt": 4886536,
+              "compiled_class_vmt": 4279860,
+              "offset": 12
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "a337f00ff61e"
+        },
+        {
+          "va": 9037792,
+          "size": 188,
+          "unit": "PersistentClasses",
+          "symbol": "PersistentClasses.TBinaryReader.ReadWideString",
+          "source_definition": {
+            "line_start": 1383,
+            "line_end": 1406,
+            "prototype": "function TBinaryReader.ReadWideString(vType : TValueType) : WideString;"
+          },
+          "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "finding": {
+            "symbol": "PersistentClasses.TBinaryReader.ReadWideString",
+            "probe_address": 4347536,
+            "size": 188,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 25,
+                "operand_width": 4,
+                "target": 4347724
+              },
+              {
+                "kind": "direct_call",
+                "offset": 73,
+                "operand_width": 4,
+                "target": 4212884
+              },
+              {
+                "kind": "direct_call",
+                "offset": 89,
+                "operand_width": 4,
+                "target": 4212648
+              },
+              {
+                "kind": "direct_call",
+                "offset": 116,
+                "operand_width": 4,
+                "target": 4212152
+              },
+              {
+                "kind": "direct_call",
+                "offset": 130,
+                "operand_width": 4,
+                "target": 4211844
+              },
+              {
+                "kind": "direct_call",
+                "offset": 153,
+                "operand_width": 4,
+                "target": 4343268
+              },
+              {
+                "kind": "direct_call",
+                "offset": 162,
+                "operand_width": 4,
+                "target": 4343580
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 175,
+                "operand_width": 4,
+                "target": 4347731
+              },
+              {
+                "kind": "direct_call",
+                "offset": 183,
+                "operand_width": 4,
+                "target": 4210540
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 25,
+                "operand_width": 4,
+                "target": 9037980
+              },
+              {
+                "kind": "direct_call",
+                "offset": 73,
+                "operand_width": 4,
+                "target": 4219116
+              },
+              {
+                "kind": "direct_call",
+                "offset": 89,
+                "operand_width": 4,
+                "target": 4218228
+              },
+              {
+                "kind": "direct_call",
+                "offset": 116,
+                "operand_width": 4,
+                "target": 4217420
+              },
+              {
+                "kind": "direct_call",
+                "offset": 130,
+                "operand_width": 4,
+                "target": 4217112
+              },
+              {
+                "kind": "direct_call",
+                "offset": 153,
+                "operand_width": 4,
+                "target": 9033088
+              },
+              {
+                "kind": "direct_call",
+                "offset": 162,
+                "operand_width": 4,
+                "target": 9033400
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 175,
+                "operand_width": 4,
+                "target": 9037987
+              },
+              {
+                "kind": "direct_call",
+                "offset": 183,
+                "operand_width": 4,
+                "target": 4215808
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "c4b520a49162"
+        },
+        {
+          "va": 4893360,
+          "size": 62,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.CombineQuaternion",
+          "source_definition": {
+            "line_start": 2709,
+            "line_end": 2740,
+            "prototype": "procedure CombineQuaternion(var q1 : TQuaternion; const q2 : TQuaternion; factor : Single);"
+          },
+          "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.CombineQuaternion",
+            "probe_address": 4283912,
+            "size": 62,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 22,
+                "operand_width": 4,
+                "target": 4290056
+              },
+              {
+                "kind": "direct_call",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 4271460
+              },
+              {
+                "kind": "direct_call",
+                "offset": 40,
+                "operand_width": 4,
+                "target": 4271228
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 22,
+                "operand_width": 4,
+                "target": 9421700
+              },
+              {
+                "kind": "direct_call",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 4878244
+              },
+              {
+                "kind": "direct_call",
+                "offset": 40,
+                "operand_width": 4,
+                "target": 4873836
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile",
+          "reference": "a337f00ff61e"
+        },
+        {
+          "va": 4891168,
+          "size": 23,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TQuaternionList.Get",
+          "source_definition": {
+            "line_start": 2607,
+            "line_end": 2617,
+            "prototype": "function TQuaternionList.Get(Index: Integer): TQuaternion;"
+          },
+          "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TQuaternionList.Get",
+            "probe_address": 4283524,
+            "size": 23,
+            "probe_references": []
+          },
+          "native": {
+            "references": []
+          },
+          "ownership": [],
+          "selection_refusal": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile",
+          "reference": "a337f00ff61e"
+        },
+        {
+          "va": 4891192,
+          "size": 23,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TQuaternionList.Put",
+          "source_definition": {
+            "line_start": 2632,
+            "line_end": 2642,
+            "prototype": "procedure TQuaternionList.Put(Index: Integer; const Item: TQuaternion);"
+          },
+          "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TQuaternionList.Put",
+            "probe_address": 4283548,
+            "size": 23,
+            "probe_references": []
+          },
+          "native": {
+            "references": []
+          },
+          "ownership": [],
+          "selection_refusal": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile",
+          "reference": "a337f00ff61e"
+        },
+        {
+          "va": 4893136,
+          "size": 23,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TQuaternionList.Get",
+          "source_definition": {
+            "line_start": 2607,
+            "line_end": 2617,
+            "prototype": "function TQuaternionList.Get(Index: Integer): TQuaternion;"
+          },
+          "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TQuaternionList.Get",
+            "probe_address": 4283524,
+            "size": 23,
+            "probe_references": []
+          },
+          "native": {
+            "references": []
+          },
+          "ownership": [],
+          "selection_refusal": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile",
+          "reference": "a337f00ff61e"
+        },
+        {
+          "va": 4893160,
+          "size": 23,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TQuaternionList.Put",
+          "source_definition": {
+            "line_start": 2632,
+            "line_end": 2642,
+            "prototype": "procedure TQuaternionList.Put(Index: Integer; const Item: TQuaternion);"
+          },
+          "source_path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TQuaternionList.Put",
+            "probe_address": 4283548,
+            "size": 23,
+            "probe_references": []
+          },
+          "native": {
+            "references": []
+          },
+          "ownership": [],
+          "selection_refusal": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile",
+          "reference": "a337f00ff61e"
+        }
+      ],
+      "sources": [
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/ApplicationFileIO.pas",
+          "sha256": "0fc579e055eb7265b5bfc7ef451c24b55cda683a7845b5bacb9e012579b11f95"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GeometryBB.pas",
+          "sha256": "75565acebe0d3ffb0e43c590d123e26086b47cdb328ee26174768809a556f74e"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLContext.pas",
+          "sha256": "a1658eca317378d4d1dd84f63a7198923ee2b0016ec0f4b53449933e3f23000a"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLCrossPlatform.pas",
+          "sha256": "8f7c6891753975e9e69c7a5ea84f35d4ee15d2f3e223b971b1b4b0ae4ee085ed"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLGraphics.pas",
+          "sha256": "81fd57d3c0e8dcf9769749ba0c443b70a3f8618b49b73411f07c78460e9c8a28"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLMisc.pas",
+          "sha256": "50864fea547ac5ccd6ca7413dc90d5443f78af14282bfc80c33664a31d95af90"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLScene.pas",
+          "sha256": "d9ed7b216146575792f45e09005baa532e308d75422e61ba42a79f5186e78899"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLSilhouette.pas",
+          "sha256": "a142c63f0f6d0b694e7d8d0f23d08128544e63e9c44df19a00c7490da9c2ff29"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLState.pas",
+          "sha256": "877576ea6141a40333ae71ee9fe55d930ca0ede68bacaa8dbbe2fff9a9e0da40"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLStrings.pas",
+          "sha256": "b2202f56e58dba7fe91251fc987e29404935073737309b48c81ff93551f01b6a"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLTexture.pas",
+          "sha256": "db9fe8252fc1d9dca224ddf395c502ad458b459ed5b56f1fdc46f8ce0369d91d"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLUtils.pas",
+          "sha256": "12306e2321175ccc10f43393ab2ab3456e3f0b406120c12e2cdd3c9d4d3ed9ad"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/OpenGL1x.pas",
+          "sha256": "40f415371e401d6240fe2b7155a71c85b2498f89bb438e5893b16075eb73a69f"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/PictureRegisteredFormats.pas",
+          "sha256": "a24fe5e1f54f697b3106153cce217c93775edff1cda39c55631f7e793daaf428"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/Spline.pas",
+          "sha256": "07189bec4417a75eb1630c8720ea88148c141d65770a00e5cd31829cdd672952"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/VectorGeometry.pas",
+          "sha256": "60fbc218362e2ee2bfb7caedb08bcf0b1f2c02ee91862872660731ea5abb5f11"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/VectorLists.pas",
+          "sha256": "c8c68abdd5dc1ee69da25163a237d0239c62254deb32b0317025a066669aa45c"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/VectorTypes.pas",
+          "sha256": "1e291dfcd8fc2d1551fca3313753e565e7ab57ed0c33257ba3489fe721e9fd5f"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/XCollection.pas",
+          "sha256": "08dc9fdc4148b73cd659cf70b9b9ed9a8aab721458059a688f17030bbe306c01"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/XOpenGL.pas",
+          "sha256": "a6c1ece027bc40cb9d8c3b90ee481677bd153275c75d28fa0bb7c238de573512"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/BUTTONS.RES",
+          "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/CONTROLS.RES",
+          "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/EXTDLGS.RES",
+          "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "path": "pascal-glscene-scene/1000714-GLScene/GLScene.inc",
+          "sha256": "83053bda3fef24df728c7e2f90aeb8acc7f989b9cf01fae40bc15e09f748b43c"
+        },
+        {
+          "path": "pascal-glscene-data-01/1000714-GLScene/GeometryCatalogProbe.dpr",
+          "sha256": "be72c86ea081197796bfb8af740c0b9d1f0d828af117a1c2d367169c2ec72be2"
+        },
+        {
+          "path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "sha256": "8af0792c9ef3be3e627918ead9e123040e8967cfb3c4ec769d0388fca7d99c54"
+        }
+      ],
+      "unit_directories": [
+        "pascal-glscene-data-01/common",
+        "pascal-glscene-scene/1000714-GLScene"
+      ]
+    },
+    {
+      "label": "svn-2003-12-31-GLObjects",
+      "source_directory": "pascal-glscene-data-01/svn-2003-12-31-GLObjects",
+      "canonical_directory": "pascal-glscene-scene/svn-2003-12-31-GLObjects",
+      "revision": "svn-2003-12-31-winpaths",
+      "roots": [
+        {
+          "va": 8981836,
+          "size": 53,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNode.Create",
+          "source_definition": {
+            "line_start": 918,
+            "line_end": 926,
+            "prototype": "constructor TGLNode.Create(Collection : TCollection);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNode.Create",
+            "probe_address": 4655224,
+            "size": 53,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4295924
+              },
+              {
+                "kind": "direct_call",
+                "offset": 34,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4348400
+              },
+              {
+                "kind": "direct_call",
+                "offset": 34,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWNode",
+              "native_vmt": 8979724,
+              "compiled_class_vmt": 4653468,
+              "offset": 28
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8981892,
+          "size": 37,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNode.Destroy",
+          "source_definition": {
+            "line_start": 926,
+            "line_end": 934,
+            "prototype": "destructor TGLNode.Destroy;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNode.Destroy",
+            "probe_address": 4655280,
+            "size": 37,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4207872
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4295980
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4207848
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_destructor_slot",
+              "class": "TOSWNode",
+              "native_vmt": 8979724,
+              "compiled_class_vmt": 4653468,
+              "offset": -4
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8981932,
+          "size": 49,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNode.Assign",
+          "source_definition": {
+            "line_start": 934,
+            "line_end": 943,
+            "prototype": "procedure TGLNode.Assign(Source: TPersistent);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNode.Assign",
+            "probe_address": 4655320,
+            "size": 49,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4653392
+              },
+              {
+                "kind": "direct_call",
+                "offset": 16,
+                "operand_width": 4,
+                "target": 4207296
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4295068
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 8979648
+              },
+              {
+                "kind": "direct_call",
+                "offset": 16,
+                "operand_width": 4,
+                "target": 4212492
+              },
+              {
+                "kind": "direct_call",
+                "offset": 41,
+                "operand_width": 4,
+                "target": 4347544
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWNode",
+              "native_vmt": 8979724,
+              "compiled_class_vmt": 4653468,
+              "offset": 8
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8982336,
+          "size": 19,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNodes.Update",
+          "source_definition": {
+            "line_start": 1053,
+            "line_end": 1061,
+            "prototype": "procedure TGLNodes.Update(Item: TCollectionItem);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNodes.Update",
+            "probe_address": 4655684,
+            "size": 19,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4297632
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4350168
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWNodes",
+              "native_vmt": 8979964,
+              "compiled_class_vmt": 4653700,
+              "offset": 28
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8982380,
+          "size": 72,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNodes.NotifyChange",
+          "source_definition": {
+            "line_start": 1075,
+            "line_end": 1083,
+            "prototype": "procedure TGLNodes.NotifyChange;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNodes.NotifyChange",
+            "probe_address": 4655704,
+            "size": 72,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 17,
+                "operand_width": 4,
+                "target": 4207408
+              },
+              {
+                "kind": "direct_call",
+                "offset": 32,
+                "operand_width": 4,
+                "target": 4207408
+              },
+              {
+                "kind": "image_memory",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 4652772
+              },
+              {
+                "kind": "direct_call",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4207296
+              },
+              {
+                "kind": "direct_call",
+                "offset": 58,
+                "operand_width": 4,
+                "target": 4207408
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 17,
+                "operand_width": 4,
+                "target": 4212604
+              },
+              {
+                "kind": "direct_call",
+                "offset": 32,
+                "operand_width": 4,
+                "target": 4212604
+              },
+              {
+                "kind": "image_memory",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 8979012
+              },
+              {
+                "kind": "direct_call",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4212492
+              },
+              {
+                "kind": "direct_call",
+                "offset": 58,
+                "operand_width": 4,
+                "target": 4212604
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWNodes",
+              "native_vmt": 8979964,
+              "compiled_class_vmt": 4653700,
+              "offset": 40
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8982452,
+          "size": 25,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNodes.EndUpdate",
+          "source_definition": {
+            "line_start": 1083,
+            "line_end": 1092,
+            "prototype": "procedure TGLNodes.EndUpdate;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNodes.EndUpdate",
+            "probe_address": 4655776,
+            "size": 25,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4296868
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349344
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWNodes",
+              "native_vmt": 8979964,
+              "compiled_class_vmt": 4653700,
+              "offset": 36
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 4913344,
+          "size": 114,
+          "unit": "Spline",
+          "symbol": "Spline.MATValeurSpline",
+          "source_definition": {
+            "line_start": 193,
+            "line_end": 214,
+            "prototype": "function MATValeurSpline(const spline : Pointer; const x : Single;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+          "finding": {
+            "symbol": "Spline.MATValeurSpline",
+            "probe_address": 4343544,
+            "size": 114,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4343660
+              },
+              {
+                "kind": "direct_call",
+                "offset": 59,
+                "operand_width": 4,
+                "target": 4340144
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 21,
+                "operand_width": 4,
+                "target": 4913460
+              },
+              {
+                "kind": "direct_call",
+                "offset": 59,
+                "operand_width": 4,
+                "target": 4876684
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 4913464,
+          "size": 116,
+          "unit": "Spline",
+          "symbol": "Spline.TCubicSpline.Create",
+          "source_definition": {
+            "line_start": 239,
+            "line_end": 250,
+            "prototype": "constructor TCubicSpline.Create(const X, Y, Z, W: PFloatArray; const nb : Integer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+          "finding": {
+            "symbol": "Spline.TCubicSpline.Create",
+            "probe_address": 4343664,
+            "size": 116,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 34,
+                "operand_width": 4,
+                "target": 4343044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 47,
+                "operand_width": 4,
+                "target": 4343044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 60,
+                "operand_width": 4,
+                "target": 4343044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 73,
+                "operand_width": 4,
+                "target": 4343044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 92,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 34,
+                "operand_width": 4,
+                "target": 4912844
+              },
+              {
+                "kind": "direct_call",
+                "offset": 47,
+                "operand_width": 4,
+                "target": 4912844
+              },
+              {
+                "kind": "direct_call",
+                "offset": 60,
+                "operand_width": 4,
+                "target": 4912844
+              },
+              {
+                "kind": "direct_call",
+                "offset": 73,
+                "operand_width": 4,
+                "target": 4912844
+              },
+              {
+                "kind": "direct_call",
+                "offset": 92,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 4913580,
+          "size": 55,
+          "unit": "Spline",
+          "symbol": "Spline.FreeMatrix",
+          "source_definition": {
+            "line_start": 251,
+            "line_end": 273,
+            "prototype": "procedure FreeMatrix(matrix : Pointer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+          "finding": {
+            "symbol": "Spline.FreeMatrix",
+            "probe_address": 4343780,
+            "size": 55,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 35,
+                "operand_width": 4,
+                "target": 4204300
+              },
+              {
+                "kind": "direct_call",
+                "offset": 46,
+                "operand_width": 4,
+                "target": 4204300
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 35,
+                "operand_width": 4,
+                "target": 4206252
+              },
+              {
+                "kind": "direct_call",
+                "offset": 46,
+                "operand_width": 4,
+                "target": 4206252
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 4913732,
+          "size": 73,
+          "unit": "Spline",
+          "symbol": "Spline.TCubicSpline.SplineXYZ",
+          "source_definition": {
+            "line_start": 309,
+            "line_end": 318,
+            "prototype": "procedure TCubicSpline.SplineXYZ(const t : single; var X, Y, Z : Single);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+          "finding": {
+            "symbol": "Spline.TCubicSpline.SplineXYZ",
+            "probe_address": 4343932,
+            "size": 73,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 22,
+                "operand_width": 4,
+                "target": 4343544
+              },
+              {
+                "kind": "direct_call",
+                "offset": 39,
+                "operand_width": 4,
+                "target": 4343544
+              },
+              {
+                "kind": "direct_call",
+                "offset": 56,
+                "operand_width": 4,
+                "target": 4343544
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 22,
+                "operand_width": 4,
+                "target": 4913344
+              },
+              {
+                "kind": "direct_call",
+                "offset": 39,
+                "operand_width": 4,
+                "target": 4913344
+              },
+              {
+                "kind": "direct_call",
+                "offset": 56,
+                "operand_width": 4,
+                "target": 4913344
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8982228,
+          "size": 87,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNodes.Create",
+          "source_definition": {
+            "line_start": 999,
+            "line_end": 1008,
+            "prototype": "constructor TGLNodes.Create(AOwner : TPersistent; ItemClass: TCollectionItemClass = nil);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNodes.Create",
+            "probe_address": 4655576,
+            "size": 87,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 13,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "image_memory",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4653392
+              },
+              {
+                "kind": "direct_call",
+                "offset": 40,
+                "operand_width": 4,
+                "target": 4297680
+              },
+              {
+                "kind": "direct_call",
+                "offset": 52,
+                "operand_width": 4,
+                "target": 4297680
+              },
+              {
+                "kind": "direct_call",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 13,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "image_memory",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 8979648
+              },
+              {
+                "kind": "direct_call",
+                "offset": 40,
+                "operand_width": 4,
+                "target": 4350276
+              },
+              {
+                "kind": "direct_call",
+                "offset": 52,
+                "operand_width": 4,
+                "target": 4350276
+              },
+              {
+                "kind": "direct_call",
+                "offset": 65,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8982532,
+          "size": 186,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNodes.CreateNewCubicSpline",
+          "source_definition": {
+            "line_start": 1310,
+            "line_end": 1334,
+            "prototype": "function TGLNodes.CreateNewCubicSpline : TCubicSpline;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNodes.CreateNewCubicSpline",
+            "probe_address": 4655804,
+            "size": 186,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 12,
+                "operand_width": 4,
+                "target": 4296928
+              },
+              {
+                "kind": "direct_call",
+                "offset": 20,
+                "operand_width": 4,
+                "target": 4204268
+              },
+              {
+                "kind": "direct_call",
+                "offset": 29,
+                "operand_width": 4,
+                "target": 4296928
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4204268
+              },
+              {
+                "kind": "direct_call",
+                "offset": 47,
+                "operand_width": 4,
+                "target": 4296928
+              },
+              {
+                "kind": "direct_call",
+                "offset": 55,
+                "operand_width": 4,
+                "target": 4204268
+              },
+              {
+                "kind": "direct_call",
+                "offset": 66,
+                "operand_width": 4,
+                "target": 4296928
+              },
+              {
+                "kind": "direct_call",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 4655664
+              },
+              {
+                "kind": "direct_call",
+                "offset": 132,
+                "operand_width": 4,
+                "target": 4296928
+              },
+              {
+                "kind": "image_memory",
+                "offset": 142,
+                "operand_width": 4,
+                "target": 4342320
+              },
+              {
+                "kind": "direct_call",
+                "offset": 147,
+                "operand_width": 4,
+                "target": 4343664
+              },
+              {
+                "kind": "direct_call",
+                "offset": 156,
+                "operand_width": 4,
+                "target": 4204300
+              },
+              {
+                "kind": "direct_call",
+                "offset": 164,
+                "operand_width": 4,
+                "target": 4204300
+              },
+              {
+                "kind": "direct_call",
+                "offset": 173,
+                "operand_width": 4,
+                "target": 4204300
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 12,
+                "operand_width": 4,
+                "target": 4349404
+              },
+              {
+                "kind": "direct_call",
+                "offset": 20,
+                "operand_width": 4,
+                "target": 4206204
+              },
+              {
+                "kind": "direct_call",
+                "offset": 29,
+                "operand_width": 4,
+                "target": 4349404
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4206204
+              },
+              {
+                "kind": "direct_call",
+                "offset": 47,
+                "operand_width": 4,
+                "target": 4349404
+              },
+              {
+                "kind": "direct_call",
+                "offset": 55,
+                "operand_width": 4,
+                "target": 4206204
+              },
+              {
+                "kind": "direct_call",
+                "offset": 66,
+                "operand_width": 4,
+                "target": 4349404
+              },
+              {
+                "kind": "direct_call",
+                "offset": 85,
+                "operand_width": 4,
+                "target": 8982316
+              },
+              {
+                "kind": "direct_call",
+                "offset": 132,
+                "operand_width": 4,
+                "target": 4349404
+              },
+              {
+                "kind": "image_memory",
+                "offset": 142,
+                "operand_width": 4,
+                "target": 4912292
+              },
+              {
+                "kind": "direct_call",
+                "offset": 147,
+                "operand_width": 4,
+                "target": 4913464
+              },
+              {
+                "kind": "direct_call",
+                "offset": 156,
+                "operand_width": 4,
+                "target": 4206252
+              },
+              {
+                "kind": "direct_call",
+                "offset": 164,
+                "operand_width": 4,
+                "target": 4206252
+              },
+              {
+                "kind": "direct_call",
+                "offset": 173,
+                "operand_width": 4,
+                "target": 4206252
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8982152,
+          "size": 10,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNode.GetAsAffineVector",
+          "source_definition": {
+            "line_start": 973,
+            "line_end": 980,
+            "prototype": "function TGLNode.GetAsAffineVector : TAffineVector;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNode.GetAsAffineVector",
+            "probe_address": 4655500,
+            "size": 10,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 5,
+                "operand_width": 4,
+                "target": 4332564
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 5,
+                "operand_width": 4,
+                "target": 4858272
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8982164,
+          "size": 37,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNode.SetCoordinate",
+          "source_definition": {
+            "line_start": 980,
+            "line_end": 988,
+            "prototype": "procedure TGLNode.SetCoordinate(Index: Integer; AValue: TGLFloat);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNode.SetCoordinate",
+            "probe_address": 4655512,
+            "size": 37,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 18,
+                "operand_width": 4,
+                "target": 4653624
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4207332
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 18,
+                "operand_width": 4,
+                "target": 8979888
+              },
+              {
+                "kind": "direct_call",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4212528
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 8982316,
+          "size": 18,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLNodes.GetItems",
+          "source_definition": {
+            "line_start": 1025,
+            "line_end": 1032,
+            "prototype": "function TGLNodes.GetItems(index : Integer) : TGLNode;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLNodes.GetItems",
+            "probe_address": 4655664,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4296936
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4349412
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        }
+      ],
+      "sources": [
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/ApplicationFileIO.pas",
+          "sha256": "ee8422e6a24daf25035ebc89c919c0285795c8c68b89010f7949eab6170e6f53"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GeometryBB.pas",
+          "sha256": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLContext.pas",
+          "sha256": "4c7d8e57c411a258529e9a09864f55d3166fc8c39314f16c99a4053cb215baed"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLCrossPlatform.pas",
+          "sha256": "626ab512b62aac33841d89dd3191e7d91cb7c8d3a426605d5a6d344c8fad7863"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLGraphics.pas",
+          "sha256": "de1c6a9c4d833cc209cee4ea9c341b7f1a050955323f98b48c05d9657fbead54"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLMisc.pas",
+          "sha256": "f2846a83c0fa2dc3d579fd15dfab49a59b7ff95f7c8c2a234e820f38b97d2e33"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLObjects.pas",
+          "sha256": "4a6ba2c6da7aff2e9df16e8ad7e72e729dfb2a8e578b57416c84eba38798168e"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLScene.pas",
+          "sha256": "8d9c7a10ae6dc0517e9fe25c81f56c751c952599460433d88e694e1c11ed88bd"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLSilhouette.pas",
+          "sha256": "c13e213eab65ebfdfcb0a60e07979c5e8b896c9926649b48a8027168ba7cd051"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLState.pas",
+          "sha256": "657c764830f98f75c86087aa09ccf5f2fb91ec85c47a9bdd49d58712807b8684"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLStrings.pas",
+          "sha256": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLTexture.pas",
+          "sha256": "311460048085718eddd4da750019aea90963b974b6241ebdc9518f0739f00403"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLUtils.pas",
+          "sha256": "00ea9ae6e38dccfd5fd2d82ec97ac319de103ffe231ab48adea192553b59adbf"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/OpenGL1x.pas",
+          "sha256": "ea8db7133cba34d031b10c61c68b1a87d062fdc6eaf99054230aae5a08d78584"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/Spline.pas",
+          "sha256": "7b67c81848e5f668e0750483433e2c1b005252f803fcd892d122aa03f3b0a15e"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/VectorGeometry.pas",
+          "sha256": "9833a14c599cafad329a193b27cd739081ccc2868ce33ffe2b1896915ef2ddaf"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/VectorLists.pas",
+          "sha256": "9c60acbd6b7fd2e144fa1e9205ce94d93601448da285ead7bde3d059fdb6c0d3"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/VectorTypes.pas",
+          "sha256": "9498154fd39eed3078e6575f94b07f5952b3bf83354b54dce5f8fd24c497af7d"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/XCollection.pas",
+          "sha256": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/XOpenGL.pas",
+          "sha256": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/BUTTONS.RES",
+          "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/CONTROLS.RES",
+          "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/EXTDLGS.RES",
+          "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLObjects/GLScene.inc",
+          "sha256": "b63f3da3c25b9d684bba3708b8912195271f29fe8dff326b500830b9d67095d6"
+        },
+        {
+          "path": "pascal-glscene-data-01/svn-2003-12-31-GLObjects/GeometryCatalogProbe.dpr",
+          "sha256": "fb069f92282a901b597323c75efb5278c7248975e25a523cd66d20b236d339ce"
+        },
+        {
+          "path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "sha256": "8af0792c9ef3be3e627918ead9e123040e8967cfb3c4ec769d0388fca7d99c54"
+        }
+      ],
+      "unit_directories": [
+        "pascal-glscene-data-01/common",
+        "pascal-glscene-scene/svn-2003-12-31-GLObjects"
+      ]
+    },
+    {
+      "label": "svn-2003-12-31-GLScene",
+      "source_directory": "pascal-glscene-data-01/svn-2003-12-31-GLScene",
+      "canonical_directory": "pascal-glscene-scene/svn-2003-12-31-GLScene",
+      "revision": "svn-2003-12-31-winpaths",
+      "roots": [
+        {
+          "va": 4890848,
+          "size": 67,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TVectorList.Create",
+          "source_definition": {
+            "line_start": 1426,
+            "line_end": 1435,
+            "prototype": "constructor TVectorList.Create;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TVectorList.Create",
+            "probe_address": 4351400,
+            "size": 67,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4349096
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4887612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TVectorList",
+              "native_vmt": 4885240,
+              "compiled_class_vmt": 4348256,
+              "offset": 12
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4891876,
+          "size": 67,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TIntegerList.Create",
+          "source_definition": {
+            "line_start": 1792,
+            "line_end": 1801,
+            "prototype": "constructor TIntegerList.Create;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TIntegerList.Create",
+            "probe_address": 4352072,
+            "size": 67,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4349096
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4887612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TIntegerList",
+              "native_vmt": 4885928,
+              "compiled_class_vmt": 4348596,
+              "offset": 12
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4892452,
+          "size": 67,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TSingleList.Create",
+          "source_definition": {
+            "line_start": 2211,
+            "line_end": 2220,
+            "prototype": "constructor TSingleList.Create;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TSingleList.Create",
+            "probe_address": 4352356,
+            "size": 67,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4349096
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4887612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TSingleList",
+              "native_vmt": 4886136,
+              "compiled_class_vmt": 4348764,
+              "offset": 12
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 8980352,
+          "size": 60,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLUpdateAbleObject.Create",
+          "source_definition": {
+            "line_start": 483,
+            "line_end": 491,
+            "prototype": "constructor TGLUpdateAbleObject.Create(AOwner: TPersistent);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLUpdateAbleObject.Create",
+            "probe_address": 4648844,
+            "size": 60,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 26,
+                "operand_width": 4,
+                "target": 4206852
+              },
+              {
+                "kind": "direct_call",
+                "offset": 40,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 11,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 26,
+                "operand_width": 4,
+                "target": 4212036
+              },
+              {
+                "kind": "direct_call",
+                "offset": 40,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWUpdateAbleObject",
+              "native_vmt": 8978704,
+              "compiled_class_vmt": 4647932,
+              "offset": 12
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 8980412,
+          "size": 91,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLUpdateAbleObject.NotifyChange",
+          "source_definition": {
+            "line_start": 491,
+            "line_end": 505,
+            "prototype": "procedure TGLUpdateAbleObject.NotifyChange(Sender : TObject);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLUpdateAbleObject.NotifyChange",
+            "probe_address": 4648904,
+            "size": 91,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 4647856
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4207296
+              },
+              {
+                "kind": "image_memory",
+                "offset": 51,
+                "operand_width": 4,
+                "target": 4648224
+              },
+              {
+                "kind": "direct_call",
+                "offset": 56,
+                "operand_width": 4,
+                "target": 4207296
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 23,
+                "operand_width": 4,
+                "target": 8978628
+              },
+              {
+                "kind": "direct_call",
+                "offset": 28,
+                "operand_width": 4,
+                "target": 4212492
+              },
+              {
+                "kind": "image_memory",
+                "offset": 51,
+                "operand_width": 4,
+                "target": 8979012
+              },
+              {
+                "kind": "direct_call",
+                "offset": 56,
+                "operand_width": 4,
+                "target": 4212492
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWUpdateAbleObject",
+              "native_vmt": 8978704,
+              "compiled_class_vmt": 4647932,
+              "offset": 16
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 8980564,
+          "size": 51,
+          "unit": "GLMisc",
+          "symbol": "GLMisc.TGLUpdateAbleComponent.NotifyChange",
+          "source_definition": {
+            "line_start": 554,
+            "line_end": 567,
+            "prototype": "procedure TGLUpdateAbleComponent.NotifyChange(Sender : TObject);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLMisc.pas",
+          "finding": {
+            "symbol": "GLMisc.TGLUpdateAbleComponent.NotifyChange",
+            "probe_address": 4649004,
+            "size": 51,
+            "probe_references": [
+              {
+                "kind": "image_memory",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4648224
+              },
+              {
+                "kind": "direct_call",
+                "offset": 20,
+                "operand_width": 4,
+                "target": 4207296
+              },
+              {
+                "kind": "image_memory",
+                "offset": 32,
+                "operand_width": 4,
+                "target": 4648224
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4207332
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_memory",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 8979012
+              },
+              {
+                "kind": "direct_call",
+                "offset": 20,
+                "operand_width": 4,
+                "target": 4212492
+              },
+              {
+                "kind": "image_memory",
+                "offset": 32,
+                "operand_width": 4,
+                "target": 8979012
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4212528
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TOSWUpdateAbleComponent",
+              "native_vmt": 8979088,
+              "compiled_class_vmt": 4648300,
+              "offset": 52
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 9038216,
+          "size": 22,
+          "unit": "PersistentClasses",
+          "symbol": "PersistentClasses.TBinaryWriter.WriteBoolean",
+          "source_definition": {
+            "line_start": 1473,
+            "line_end": 1482,
+            "prototype": "procedure TBinaryWriter.WriteBoolean(aBoolean : Boolean);"
+          },
+          "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "finding": {
+            "symbol": "PersistentClasses.TBinaryWriter.WriteBoolean",
+            "probe_address": 4347268,
+            "size": 22,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4654848
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 9417812
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TBinaryWriter",
+              "native_vmt": 9032604,
+              "compiled_class_vmt": 4342460,
+              "offset": 12
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 9033400,
+          "size": 65,
+          "unit": "PersistentClasses",
+          "symbol": "PersistentClasses.TVirtualReader.ReadTypeError",
+          "source_definition": {
+            "line_start": 489,
+            "line_end": 496,
+            "prototype": "procedure TVirtualReader.ReadTypeError;"
+          },
+          "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "finding": {
+            "symbol": "PersistentClasses.TVirtualReader.ReadTypeError",
+            "probe_address": 4343256,
+            "size": 65,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 16,
+                "operand_width": 4,
+                "target": 4206724
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 4343332
+              },
+              {
+                "kind": "image_memory",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4282144
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4241032
+              },
+              {
+                "kind": "direct_call",
+                "offset": 53,
+                "operand_width": 4,
+                "target": 4208896
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 16,
+                "operand_width": 4,
+                "target": 4211908
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 36,
+                "operand_width": 4,
+                "target": 9033476
+              },
+              {
+                "kind": "image_memory",
+                "offset": 43,
+                "operand_width": 4,
+                "target": 4333508
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4263440
+              },
+              {
+                "kind": "direct_call",
+                "offset": 53,
+                "operand_width": 4,
+                "target": 4214100
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 9033840,
+          "size": 196,
+          "unit": "PersistentClasses",
+          "symbol": "PersistentClasses.TPersistentObject.RaiseFilerException",
+          "source_definition": {
+            "line_start": 632,
+            "line_end": 639,
+            "prototype": "procedure TPersistentObject.RaiseFilerException(const archiveVersion : Integer);"
+          },
+          "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "finding": {
+            "symbol": "PersistentClasses.TPersistentObject.RaiseFilerException",
+            "probe_address": 4343704,
+            "size": 196,
+            "probe_references": [
+              {
+                "kind": "image_immediate",
+                "offset": 39,
+                "operand_width": 4,
+                "target": 4343900
+              },
+              {
+                "kind": "direct_call",
+                "offset": 58,
+                "operand_width": 4,
+                "target": 4206724
+              },
+              {
+                "kind": "direct_call",
+                "offset": 72,
+                "operand_width": 4,
+                "target": 4211152
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 86,
+                "operand_width": 4,
+                "target": 4342708
+              },
+              {
+                "kind": "direct_call",
+                "offset": 91,
+                "operand_width": 4,
+                "target": 4218084
+              },
+              {
+                "kind": "direct_call",
+                "offset": 110,
+                "operand_width": 4,
+                "target": 4227080
+              },
+              {
+                "kind": "direct_call",
+                "offset": 129,
+                "operand_width": 4,
+                "target": 4211436
+              },
+              {
+                "kind": "image_memory",
+                "offset": 139,
+                "operand_width": 4,
+                "target": 4342608
+              },
+              {
+                "kind": "direct_call",
+                "offset": 144,
+                "operand_width": 4,
+                "target": 4240972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 149,
+                "operand_width": 4,
+                "target": 4208896
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 162,
+                "operand_width": 4,
+                "target": 4343907
+              },
+              {
+                "kind": "direct_call",
+                "offset": 178,
+                "operand_width": 4,
+                "target": 4210576
+              },
+              {
+                "kind": "direct_call",
+                "offset": 191,
+                "operand_width": 4,
+                "target": 4210576
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "image_immediate",
+                "offset": 39,
+                "operand_width": 4,
+                "target": 9034036
+              },
+              {
+                "kind": "direct_call",
+                "offset": 58,
+                "operand_width": 4,
+                "target": 4211908
+              },
+              {
+                "kind": "direct_call",
+                "offset": 72,
+                "operand_width": 4,
+                "target": 4216420
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 86,
+                "operand_width": 4,
+                "target": 9032852
+              },
+              {
+                "kind": "direct_call",
+                "offset": 91,
+                "operand_width": 4,
+                "target": 4225760
+              },
+              {
+                "kind": "direct_call",
+                "offset": 110,
+                "operand_width": 4,
+                "target": 4245336
+              },
+              {
+                "kind": "direct_call",
+                "offset": 129,
+                "operand_width": 4,
+                "target": 4216704
+              },
+              {
+                "kind": "image_memory",
+                "offset": 139,
+                "operand_width": 4,
+                "target": 9032752
+              },
+              {
+                "kind": "direct_call",
+                "offset": 144,
+                "operand_width": 4,
+                "target": 4263380
+              },
+              {
+                "kind": "direct_call",
+                "offset": 149,
+                "operand_width": 4,
+                "target": 4214100
+              },
+              {
+                "kind": "image_immediate",
+                "offset": 162,
+                "operand_width": 4,
+                "target": 9034043
+              },
+              {
+                "kind": "direct_call",
+                "offset": 178,
+                "operand_width": 4,
+                "target": 4215844
+              },
+              {
+                "kind": "direct_call",
+                "offset": 191,
+                "operand_width": 4,
+                "target": 4215844
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4887124,
+          "size": 241,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.FastQuickSortLists",
+          "source_definition": {
+            "line_start": 596,
+            "line_end": 644,
+            "prototype": "procedure FastQuickSortLists(startIndex, endIndex : Integer;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.FastQuickSortLists",
+            "probe_address": 4348852,
+            "size": 241,
+            "probe_references": []
+          },
+          "native": {
+            "references": []
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4887368,
+          "size": 241,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.FastQuickSortLists",
+          "source_definition": {
+            "line_start": 596,
+            "line_end": 644,
+            "prototype": "procedure FastQuickSortLists(startIndex, endIndex : Integer;"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.FastQuickSortLists",
+            "probe_address": 4348852,
+            "size": 241,
+            "probe_references": []
+          },
+          "native": {
+            "references": []
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4888592,
+          "size": 21,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TBaseVectorList.WriteToFiler",
+          "source_definition": {
+            "line_start": 898,
+            "line_end": 909,
+            "prototype": "procedure TBaseVectorList.WriteToFiler(writer : TVirtualWriter);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TBaseVectorList.WriteToFiler",
+            "probe_address": 4349776,
+            "size": 21,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349284
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4887820
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4890244,
+          "size": 18,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TAffineVectorList.SetCapacity",
+          "source_definition": {
+            "line_start": 1286,
+            "line_end": 1294,
+            "prototype": "procedure TAffineVectorList.SetCapacity(NewCapacity: Integer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TAffineVectorList.SetCapacity",
+            "probe_address": 4351084,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349700
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TAffineVectorList",
+              "native_vmt": 4884984,
+              "offset": 64
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4891216,
+          "size": 18,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TVectorList.SetCapacity",
+          "source_definition": {
+            "line_start": 1537,
+            "line_end": 1545,
+            "prototype": "procedure TVectorList.SetCapacity(NewCapacity: Integer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TVectorList.SetCapacity",
+            "probe_address": 4351628,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349700
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TVectorList",
+              "native_vmt": 4885240,
+              "offset": 64
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4891620,
+          "size": 18,
+          "unit": "NativeDataLists",
+          "symbol": "NativeDataLists.TMatrixList.SetCapacity",
+          "source_definition": {
+            "line_start": 21,
+            "line_end": 26,
+            "prototype": "procedure TMatrixList.SetCapacity(NewCapacity: Integer);"
+          },
+          "source_path": "pascal-glscene-data-01/common/NativeDataLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TAffineVectorList.SetCapacity",
+            "probe_address": 4351084,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349700
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca",
+          "compiled_symbol": "NativeDataLists.TMatrixList.SetCapacity",
+          "survey_alias": {
+            "old_symbol": "VectorLists.TAffineVectorList.SetCapacity",
+            "basis": "Independent named native VMT slot and full fresh Pascal/native proof; old survey supplied only operand/reference examples."
+          }
+        },
+        {
+          "va": 4891856,
+          "size": 18,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TTexPointList.SetCapacity",
+          "source_definition": {
+            "line_start": 1749,
+            "line_end": 1757,
+            "prototype": "procedure TTexPointList.SetCapacity(NewCapacity: Integer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TTexPointList.SetCapacity",
+            "probe_address": 4352052,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349700
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TTexPointList",
+              "native_vmt": 4885720,
+              "offset": 64
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4892268,
+          "size": 18,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TIntegerList.SetCapacity",
+          "source_definition": {
+            "line_start": 1920,
+            "line_end": 1928,
+            "prototype": "procedure TIntegerList.SetCapacity(NewCapacity: Integer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TIntegerList.SetCapacity",
+            "probe_address": 4352336,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349700
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TIntegerList",
+              "native_vmt": 4885928,
+              "offset": 64
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4892656,
+          "size": 18,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TSingleList.SetCapacity",
+          "source_definition": {
+            "line_start": 2277,
+            "line_end": 2285,
+            "prototype": "procedure TSingleList.SetCapacity(NewCapacity : Integer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TSingleList.SetCapacity",
+            "probe_address": 4352544,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349700
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TSingleList",
+              "native_vmt": 4886136,
+              "offset": 64
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca"
+        },
+        {
+          "va": 4892860,
+          "size": 18,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TByteList.SetCapacity",
+          "source_definition": {
+            "line_start": 2456,
+            "line_end": 2468,
+            "prototype": "procedure TByteList.SetCapacity(NewCapacity : Integer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TByteList.SetCapacity",
+            "probe_address": 4355988,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4352660
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [
+            {
+              "kind": "named_native_vmt_slot",
+              "class": "TByteList",
+              "native_vmt": 4886336,
+              "offset": 64
+            }
+          ],
+          "selection_refusal": null,
+          "reference": "e2435f1841f1"
+        },
+        {
+          "va": 4893184,
+          "size": 18,
+          "unit": "VectorLists",
+          "symbol": "VectorLists.TQuaternionList.SetCapacity",
+          "source_definition": {
+            "line_start": 2547,
+            "line_end": 2555,
+            "prototype": "procedure TQuaternionList.SetCapacity(NewCapacity: Integer);"
+          },
+          "source_path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TAffineVectorList.SetCapacity",
+            "probe_address": 4351084,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349700
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca",
+          "compiled_symbol": "VectorLists.TQuaternionList.SetCapacity",
+          "survey_alias": {
+            "old_symbol": "VectorLists.TAffineVectorList.SetCapacity",
+            "basis": "Independent named native VMT slot and full fresh Pascal/native proof; old survey supplied only operand/reference examples."
+          }
+        },
+        {
+          "va": 4893524,
+          "size": 67,
+          "unit": "NativeDataLists",
+          "symbol": "NativeDataLists.TPtrList.Create",
+          "source_definition": {
+            "line_start": 26,
+            "line_end": 32,
+            "prototype": "constructor TPtrList.Create;"
+          },
+          "source_path": "pascal-glscene-data-01/common/NativeDataLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TIntegerList.Create",
+            "probe_address": 4352072,
+            "size": 67,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4207768
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4349096
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4207856
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4887612
+              },
+              {
+                "kind": "direct_call",
+                "offset": 48,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca",
+          "compiled_symbol": "NativeDataLists.TPtrList.Create",
+          "survey_alias": {
+            "old_symbol": "VectorLists.TIntegerList.Create",
+            "basis": "Independent named native VMT slot and full fresh Pascal/native proof; old survey supplied only operand/reference examples."
+          }
+        },
+        {
+          "va": 4893660,
+          "size": 18,
+          "unit": "NativeDataLists",
+          "symbol": "NativeDataLists.TPtrList.SetCapacity",
+          "source_definition": {
+            "line_start": 32,
+            "line_end": 38,
+            "prototype": "procedure TPtrList.SetCapacity(NewCapacity: Integer);"
+          },
+          "source_path": "pascal-glscene-data-01/common/NativeDataLists.pas",
+          "finding": {
+            "symbol": "VectorLists.TAffineVectorList.SetCapacity",
+            "probe_address": 4351084,
+            "size": 18,
+            "probe_references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4349700
+              }
+            ]
+          },
+          "native": {
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 6,
+                "operand_width": 4,
+                "target": 4888060
+              }
+            ]
+          },
+          "ownership": [],
+          "selection_refusal": null,
+          "reference": "fd9ea1c127ca",
+          "compiled_symbol": "NativeDataLists.TPtrList.SetCapacity",
+          "survey_alias": {
+            "old_symbol": "VectorLists.TAffineVectorList.SetCapacity",
+            "basis": "Independent named native VMT slot and full fresh Pascal/native proof; old survey supplied only operand/reference examples."
+          }
+        },
+        {
+          "va": 9035576,
+          "size": 71,
+          "unit": "PersistentClasses",
+          "symbol": "PersistentClasses.TPersistentObjectList.IndexOf",
+          "source_definition": {
+            "line_start": 904,
+            "line_end": 936,
+            "prototype": "function TPersistentObjectList.IndexOf(Item: TObject): Integer;"
+          },
+          "source_path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "finding": {
+            "symbol": "PersistentClasses.TPersistentObjectList.IndexOf",
+            "probe_address": 4345220,
+            "size": 71,
+            "probe_references": []
+          },
+          "native": {
+            "references": []
+          },
+          "ownership": [
+            {
+              "kind": "unique_survey_candidate",
+              "scope": "Requires fresh complete native/MAP/CFG proof; no claim based on survey alone."
+            }
+          ],
+          "selection_refusal": "Selected root contains ASM/forward or an assertion; no source credit under this batch profile",
+          "reference": "fd9ea1c127ca"
+        }
+      ],
+      "sources": [
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/ApplicationFileIO.pas",
+          "sha256": "ee8422e6a24daf25035ebc89c919c0285795c8c68b89010f7949eab6170e6f53"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GeometryBB.pas",
+          "sha256": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLContext.pas",
+          "sha256": "4c7d8e57c411a258529e9a09864f55d3166fc8c39314f16c99a4053cb215baed"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLCrossPlatform.pas",
+          "sha256": "626ab512b62aac33841d89dd3191e7d91cb7c8d3a426605d5a6d344c8fad7863"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLGraphics.pas",
+          "sha256": "de1c6a9c4d833cc209cee4ea9c341b7f1a050955323f98b48c05d9657fbead54"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLMisc.pas",
+          "sha256": "f2846a83c0fa2dc3d579fd15dfab49a59b7ff95f7c8c2a234e820f38b97d2e33"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLScene.pas",
+          "sha256": "8d9c7a10ae6dc0517e9fe25c81f56c751c952599460433d88e694e1c11ed88bd"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLSilhouette.pas",
+          "sha256": "c13e213eab65ebfdfcb0a60e07979c5e8b896c9926649b48a8027168ba7cd051"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLState.pas",
+          "sha256": "657c764830f98f75c86087aa09ccf5f2fb91ec85c47a9bdd49d58712807b8684"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLStrings.pas",
+          "sha256": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLTexture.pas",
+          "sha256": "71e21b536a3b075800a8131ce2aa082db2d1db480f2f5feef7348f2e20520efb"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLUtils.pas",
+          "sha256": "00ea9ae6e38dccfd5fd2d82ec97ac319de103ffe231ab48adea192553b59adbf"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/OpenGL1x.pas",
+          "sha256": "ea8db7133cba34d031b10c61c68b1a87d062fdc6eaf99054230aae5a08d78584"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/Spline.pas",
+          "sha256": "7b67c81848e5f668e0750483433e2c1b005252f803fcd892d122aa03f3b0a15e"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorGeometry.pas",
+          "sha256": "9833a14c599cafad329a193b27cd739081ccc2868ce33ffe2b1896915ef2ddaf"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+          "sha256": "9c60acbd6b7fd2e144fa1e9205ce94d93601448da285ead7bde3d059fdb6c0d3"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorTypes.pas",
+          "sha256": "9498154fd39eed3078e6575f94b07f5952b3bf83354b54dce5f8fd24c497af7d"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/XCollection.pas",
+          "sha256": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/XOpenGL.pas",
+          "sha256": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/BUTTONS.RES",
+          "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/CONTROLS.RES",
+          "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/EXTDLGS.RES",
+          "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+        },
+        {
+          "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLScene.inc",
+          "sha256": "b63f3da3c25b9d684bba3708b8912195271f29fe8dff326b500830b9d67095d6"
+        },
+        {
+          "path": "pascal-glscene-data-01/svn-2003-12-31-GLScene/GeometryCatalogProbe.dpr",
+          "sha256": "4c852b89ac6c0abf8e3da11c06d4ea73c3fd767c696b03f764e2de246590b449"
+        },
+        {
+          "path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+          "sha256": "8af0792c9ef3be3e627918ead9e123040e8967cfb3c4ec769d0388fca7d99c54"
+        },
+        {
+          "path": "pascal-glscene-data-01/common/NativeDataLists.pas",
+          "sha256": "fab3b8547e1eceffb501e2f91dde361a71cf58bb48ebe97a3d3d8e9f627b3d3f"
+        }
+      ],
+      "unit_directories": [
+        "pascal-glscene-data-01/common",
+        "pascal-glscene-scene/svn-2003-12-31-GLScene"
+      ]
+    }
+  ]
+}

@@ -27,6 +27,9 @@ python decomp/decomp.py mixed build --project recovered
 добавляют 93 полных тела / 3 939 байт с native-границами и CPU fixtures.
 [Lifecycle и texture boundaries](pascal-glscene-lifecycle/README.md) добавляют ещё
 22 полных тела / 2 083 indexed bytes и 43 отдельно доказанных finally-tail bytes.
+[Первая data-пачка GLScene](pascal-glscene-data-01/README.md): 38 полных тел /
+1 968 indexed bytes из 50 проверенных адресов. Native/borrowed ownership,
+VMT-адаптация и ограничения правок описаны в руководстве модуля.
 Остальное — ASM и закреплённые opaque-блоки, не полный исходный Delphi игры.
 Итоговый EXE совпадает с эталоном побайтно; отчёт: `build/report.json`.
 

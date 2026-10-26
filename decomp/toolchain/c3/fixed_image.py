@@ -391,8 +391,19 @@ def compile_pascal(project, settings):
     if Path(entry).name != entry or Path(output_image).name != output_image:
         raise ValueError('Pascal entry/output must be local filenames')
     (directory / 'build').mkdir(exist_ok=True)
-    flags = ['-B','-Q','-GD','-Ebuild','-Nbuild','-U'+str(dependency(settings['library_directory'])),
+    # Reuse pinned repository source trees without copying whole library units
+    # into each carrier. Extra search directories must stay inside the project;
+    # their files are still covered by the layer's normal source hashes.
+    source_dirs = [inside(project, name) for name in settings.get('unit_directories', [])]
+    if any(not path.is_dir() for path in source_dirs):
+        raise ValueError('Pascal source search directory is missing')
+    library_search = ';'.join([str(dependency(settings['library_directory'])),
+                               *(str(path) for path in source_dirs)])
+    flags = ['-B','-Q','-GD','-Ebuild','-Nbuild','-U'+library_search,
              '-$O+','-$R-','-$Q-','-$B-',entry]
+    if source_dirs:
+        search = ';'.join(str(path) for path in source_dirs)
+        flags[-1:-1] = ['-I'+search, '-R'+search]
     result = subprocess.run([str(compiler), *flags], cwd=directory, capture_output=True,
                             text=True, errors='replace')
     (directory / 'build/compiler.log').write_text(result.stdout + result.stderr, encoding='utf-8')
@@ -482,7 +493,14 @@ def pascal_sets(manifest):
 
 
 def apply_pascal(project, manifest, rebuilt, allow_changes):
-    if allow_changes and any(s.get('module')=='camera' for s in pascal_sets(manifest)):
+    # Only edited camera sources need the camera placement backend. Untouched
+    # camera layers keep their normal pinned replay proofs when another module
+    # is edited; reinterpreting them as camera edits can reject valid SEH bodies.
+    camera_layers = [s for s in pascal_sets(manifest) if s.get('module')=='camera']
+    camera_changed = allow_changes and any(
+        digest(inside(project, source['path']).read_bytes()) != source['sha256']
+        for settings in camera_layers for source in settings['sources'])
+    if camera_changed:
         ordinary={**manifest,'pascal_layers':[s for s in manifest.get('pascal_layers',[])if s.get('module')!='camera']}
         coverage=apply_pascal(project,ordinary,rebuilt,allow_changes)
         from camera_edit import apply_camera
@@ -495,8 +513,9 @@ def apply_pascal(project, manifest, rebuilt, allow_changes):
     owned = []
     layout = pefile.PE(data=bytes(rebuilt), fast_load=True)
     for settings in settings_list:
+        layer_allow_changes = allow_changes and settings.get('module') != 'camera'
         for source in settings['sources']:
-            if not allow_changes and digest(inside(project, source['path']).read_bytes()) != source['sha256']:
+            if not layer_allow_changes and digest(inside(project, source['path']).read_bytes()) != source['sha256']:
                 raise ValueError('Pascal source changed: pass --allow-changes')
         compiled = compile_pascal(project, settings)
         mapped = None
@@ -532,10 +551,10 @@ def apply_pascal(project, manifest, rebuilt, allow_changes):
             code = compiled.get_data(target - compiled.OPTIONAL_HEADER.ImageBase, row['size'])
             if 'link_proof' in row:
                 from address_link import replay_link
-                code = replay_link(code, target, compiled, row['va'], row['link_proof'], allow_changes)
+                code = replay_link(code, target, compiled, row['va'], row['link_proof'], layer_allow_changes)
             elif not reference_free(code, target, compiled):
                 raise ValueError('Pascal edit introduces unproven external references: ' + row['name'])
-            if not allow_changes and digest(code) != row['baseline_sha256']:
+            if not layer_allow_changes and digest(code) != row['baseline_sha256']:
                 raise ValueError('Pascal function differs from verified baseline: ' + row['name'])
             # A fixed-slot edit cannot grow/shrink a function; CFG and reference
             # validation reject overflow or an unproven new dependency.

@@ -1,0 +1,1001 @@
+{
+  "probe_sha256": "fd9ea1c127ca9d0bfce4eca4870f8fc433c0085302638221f7724e0c2d8db1e7",
+  "map_sha256": "32ac68baf88e29d1ca7a38b44fec1f46420f2f3368ffebc8b2cd957b633c51fc",
+  "symbols": [
+    {
+      "key": [
+        1,
+        "System.@ClassCreate",
+        0
+      ],
+      "address": 4207768
+    },
+    {
+      "key": [
+        1,
+        "System.@AfterConstruction",
+        0
+      ],
+      "address": 4207856
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TBaseList.Create",
+        0
+      ],
+      "address": 4349096
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TVectorList.Create",
+        0
+      ],
+      "address": 4351400
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.XVector",
+        0
+      ],
+      "address": 4654284
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.YVector",
+        0
+      ],
+      "address": 4654296
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.NullVector",
+        0
+      ],
+      "address": 4654308
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.XHmgVector",
+        0
+      ],
+      "address": 4654320
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.YHmgVector",
+        0
+      ],
+      "address": 4654336
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.ZHmgVector",
+        0
+      ],
+      "address": 4654352
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.WHmgVector",
+        0
+      ],
+      "address": 4654368
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.XYZHmgVector",
+        0
+      ],
+      "address": 4654384
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.NullHmgVector",
+        0
+      ],
+      "address": 4654400
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.NullHmgPoint",
+        0
+      ],
+      "address": 4654416
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.IdentityHmgMatrix",
+        0
+      ],
+      "address": 4654432
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.EPSILON",
+        0
+      ],
+      "address": 4654496
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cInv360",
+        0
+      ],
+      "address": 4654500
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c180",
+        0
+      ],
+      "address": 4654504
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.c360",
+        0
+      ],
+      "address": 4654508
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.vSIMD",
+        0
+      ],
+      "address": 4654512
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cwChop",
+        0
+      ],
+      "address": 4654516
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cZero",
+        0
+      ],
+      "address": 4654520
+    },
+    {
+      "key": [
+        2,
+        "VectorGeometry.cOne",
+        0
+      ],
+      "address": 4654524
+    },
+    {
+      "key": [
+        2,
+        "ApplicationFileIO.vAFIOCreateFileStream",
+        0
+      ],
+      "address": 4654528
+    },
+    {
+      "key": [
+        2,
+        "ApplicationFileIO.vAFIO",
+        0
+      ],
+      "address": 4654532
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.MaximumUCS2",
+        0
+      ],
+      "address": 4654816
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.MaximumUCS4",
+        0
+      ],
+      "address": 4654820
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.ReplacementCharacter",
+        0
+      ],
+      "address": 4654824
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfShift",
+        0
+      ],
+      "address": 4654828
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfBase",
+        0
+      ],
+      "address": 4654832
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.halfMask",
+        0
+      ],
+      "address": 4654836
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.SurrogateHighStart",
+        0
+      ],
+      "address": 4654840
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.SurrogateLowStart",
+        0
+      ],
+      "address": 4654844
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.buf",
+        0
+      ],
+      "address": 4654852
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.buf",
+        1
+      ],
+      "address": 4654856
+    },
+    {
+      "key": [
+        2,
+        "VectorLists.cBigValue",
+        0
+      ],
+      "address": 4654860
+    },
+    {
+      "key": [
+        2,
+        "VectorLists.cSmallValue",
+        0
+      ],
+      "address": 4654864
+    },
+    {
+      "key": [
+        2,
+        "GLState.clrBlack",
+        0
+      ],
+      "address": 4654952
+    },
+    {
+      "key": [
+        2,
+        "GLState.clrGray20",
+        0
+      ],
+      "address": 4654968
+    },
+    {
+      "key": [
+        2,
+        "GLState.clrGray80",
+        0
+      ],
+      "address": 4654984
+    },
+    {
+      "key": [
+        2,
+        "GLState.vTextureMatrixIsIdenty",
+        0
+      ],
+      "address": 4655000
+    },
+    {
+      "key": [
+        2,
+        "GLState.vFrontFaceCCW",
+        0
+      ],
+      "address": 4655004
+    },
+    {
+      "key": [
+        2,
+        "GLContext.vIgnoreOpenGLErrors",
+        0
+      ],
+      "address": 4657348
+    },
+    {
+      "key": [
+        2,
+        "GLContext.vContextClasses",
+        0
+      ],
+      "address": 4657352
+    },
+    {
+      "key": [
+        2,
+        "GLContext.vIgnoreContextActivationFailures",
+        0
+      ],
+      "address": 4657356
+    },
+    {
+      "key": [
+        2,
+        "GLScene.cEpsilon",
+        0
+      ],
+      "address": 4657360
+    },
+    {
+      "key": [
+        2,
+        "GLScene.vImplemDependantFogDistanceDefault",
+        0
+      ],
+      "address": 4657364
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrScrollBar",
+        0
+      ],
+      "address": 4657400
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBackground",
+        0
+      ],
+      "address": 4657416
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrActiveCaption",
+        0
+      ],
+      "address": 4657432
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInactiveCaption",
+        0
+      ],
+      "address": 4657448
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrMenu",
+        0
+      ],
+      "address": 4657464
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrWindow",
+        0
+      ],
+      "address": 4657480
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrWindowFrame",
+        0
+      ],
+      "address": 4657496
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrMenuText",
+        0
+      ],
+      "address": 4657512
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrWindowText",
+        0
+      ],
+      "address": 4657528
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrCaptionText",
+        0
+      ],
+      "address": 4657544
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrActiveBorder",
+        0
+      ],
+      "address": 4657560
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInactiveBorder",
+        0
+      ],
+      "address": 4657576
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrAppWorkSpace",
+        0
+      ],
+      "address": 4657592
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrHighlight",
+        0
+      ],
+      "address": 4657608
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrHighlightText",
+        0
+      ],
+      "address": 4657624
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBtnFace",
+        0
+      ],
+      "address": 4657640
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBtnShadow",
+        0
+      ],
+      "address": 4657656
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrGrayText",
+        0
+      ],
+      "address": 4657672
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBtnText",
+        0
+      ],
+      "address": 4657688
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInactiveCaptionText",
+        0
+      ],
+      "address": 4657704
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBtnHighlight",
+        0
+      ],
+      "address": 4657720
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clr3DDkShadow",
+        0
+      ],
+      "address": 4657736
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clr3DLight",
+        0
+      ],
+      "address": 4657752
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInfoText",
+        0
+      ],
+      "address": 4657768
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrInfoBk",
+        0
+      ],
+      "address": 4657784
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrBlack",
+        0
+      ],
+      "address": 4657800
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrGray20",
+        0
+      ],
+      "address": 4657816
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrGray80",
+        0
+      ],
+      "address": 4657832
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.clrWhite",
+        0
+      ],
+      "address": 4657848
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.vDefaultTextureFormat",
+        0
+      ],
+      "address": 4657864
+    },
+    {
+      "key": [
+        2,
+        "GLTexture.vDefaultTextureCompression",
+        0
+      ],
+      "address": 4657868
+    },
+    {
+      "key": [
+        2,
+        "GLMisc.vUseDefaultSets",
+        0
+      ],
+      "address": 4658068
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TIntegerList.Create",
+        0
+      ],
+      "address": 4352072
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TSingleList.Create",
+        0
+      ],
+      "address": 4352356
+    },
+    {
+      "key": [
+        1,
+        "System.TObject.Create",
+        0
+      ],
+      "address": 4206852
+    },
+    {
+      "key": [
+        1,
+        "GLMisc.TGLUpdateAbleObject.Create",
+        0
+      ],
+      "address": 4648844
+    },
+    {
+      "key": [
+        1,
+        "System.@IsClass",
+        0
+      ],
+      "address": 4207296
+    },
+    {
+      "key": [
+        1,
+        "GLMisc.TGLUpdateAbleObject.NotifyChange",
+        0
+      ],
+      "address": 4648904
+    },
+    {
+      "key": [
+        1,
+        "System.@AsClass",
+        0
+      ],
+      "address": 4207332
+    },
+    {
+      "key": [
+        1,
+        "GLMisc.TGLUpdateAbleComponent.NotifyChange",
+        0
+      ],
+      "address": 4649004
+    },
+    {
+      "key": [
+        1,
+        "PersistentClasses.TBinaryWriter.WriteBoolean",
+        0
+      ],
+      "address": 4347268
+    },
+    {
+      "key": [
+        2,
+        "PersistentClasses.cBoolToType",
+        0
+      ],
+      "address": 4654848
+    },
+    {
+      "key": [
+        1,
+        "System.TObject.ClassName",
+        0
+      ],
+      "address": 4206724
+    },
+    {
+      "key": [
+        1,
+        "System.@RaiseExcept",
+        0
+      ],
+      "address": 4208896
+    },
+    {
+      "key": [
+        1,
+        "SysUtils.Exception.CreateFmt",
+        0
+      ],
+      "address": 4241032
+    },
+    {
+      "key": [
+        1,
+        "PersistentClasses.TVirtualReader.ReadTypeError",
+        0
+      ],
+      "address": 4343256
+    },
+    {
+      "key": [
+        1,
+        "System.@LStrArrayClr",
+        0
+      ],
+      "address": 4210576
+    },
+    {
+      "key": [
+        1,
+        "System.@LStrFromString",
+        0
+      ],
+      "address": 4211152
+    },
+    {
+      "key": [
+        1,
+        "System.@LStrCatN",
+        0
+      ],
+      "address": 4211436
+    },
+    {
+      "key": [
+        1,
+        "System.LoadResString",
+        0
+      ],
+      "address": 4218084
+    },
+    {
+      "key": [
+        1,
+        "SysUtils.IntToStr",
+        0
+      ],
+      "address": 4227080
+    },
+    {
+      "key": [
+        1,
+        "SysUtils.Exception.Create",
+        0
+      ],
+      "address": 4240972
+    },
+    {
+      "key": [
+        1,
+        "PersistentClasses.TPersistentObject.RaiseFilerException",
+        0
+      ],
+      "address": 4343704
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.FastQuickSortLists",
+        0
+      ],
+      "address": 4348852
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TBaseList.WriteToFiler",
+        0
+      ],
+      "address": 4349284
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TBaseVectorList.WriteToFiler",
+        0
+      ],
+      "address": 4349776
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TBaseList.SetCapacity",
+        0
+      ],
+      "address": 4349700
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TAffineVectorList.SetCapacity",
+        0
+      ],
+      "address": 4351084
+    },
+    {
+      "key": [
+        1,
+        "PersistentClasses.TPersistentObjectList.IndexOf",
+        0
+      ],
+      "address": 4345220
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TVectorList.SetCapacity",
+        0
+      ],
+      "address": 4351628
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TTexPointList.SetCapacity",
+        0
+      ],
+      "address": 4352052
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TIntegerList.SetCapacity",
+        0
+      ],
+      "address": 4352336
+    },
+    {
+      "key": [
+        1,
+        "VectorLists.TSingleList.SetCapacity",
+        0
+      ],
+      "address": 4352544
+    }
+  ],
+  "field_targets": {
+    "4351400": [
+      4351414,
+      4207768,
+      4349096,
+      4351462,
+      4207856
+    ],
+    "4352072": [
+      4352086,
+      4207768,
+      4349096,
+      4352134,
+      4207856
+    ],
+    "4352356": [
+      4352370,
+      4207768,
+      4349096,
+      4352418,
+      4207856
+    ],
+    "4648844": [
+      4648859,
+      4207768,
+      4206852,
+      4648898,
+      4207856
+    ],
+    "4648904": [
+      4648992,
+      4648992,
+      4647856,
+      4207296,
+      4648951,
+      4648977,
+      4648224,
+      4207296,
+      4648977,
+      4648992
+    ],
+    "4649004": [
+      4649052,
+      4648224,
+      4207296,
+      4649052,
+      4648224,
+      4207332
+    ],
+    "4347268": [
+      4654848
+    ],
+    "4343256": [
+      4206724,
+      4343332,
+      4282144,
+      4241032,
+      4208896
+    ],
+    "4343704": [
+      4343900,
+      4206724,
+      4211152,
+      4342708,
+      4218084,
+      4227080,
+      4211436,
+      4342608,
+      4240972,
+      4208896,
+      4343907,
+      4210576,
+      4210576
+    ],
+    "4348852": [
+      4349012,
+      4348915,
+      4348914,
+      4348923,
+      4348922,
+      4348976,
+      4348909,
+      4349002,
+      4348852,
+      4348887,
+      4349085,
+      4349085,
+      4349085
+    ],
+    "4349776": [
+      4349284
+    ],
+    "4351084": [
+      4349700
+    ],
+    "4345220": [
+      4345245,
+      4345284,
+      4345277,
+      4345280
+    ],
+    "4351628": [
+      4349700
+    ],
+    "4352052": [
+      4349700
+    ],
+    "4352336": [
+      4349700
+    ],
+    "4352544": [
+      4349700
+    ]
+  },
+  "scope": "Survey attribution only. Complete fresh compiler/native byte, CFG, metadata and relocation proofs are still required."
+}

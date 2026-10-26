@@ -1,0 +1,28 @@
+library GeometryCatalogProbe;
+uses GLObjects in '..\..\pascal-glscene-scene\091-GLObjects\GLObjects.pas';
+function Keep0: TClass; begin Result := TGLAnnulus; end;
+function Keep1: TClass; begin Result := TGLArrowLine; end;
+function Keep2: TClass; begin Result := TGLCone; end;
+function Keep3: TClass; begin Result := TGLCube; end;
+function Keep4: TClass; begin Result := TGLCylinder; end;
+function Keep5: TClass; begin Result := TGLCylinderBase; end;
+function Keep6: TClass; begin Result := TGLDisk; end;
+function Keep7: TClass; begin Result := TGLDodecahedron; end;
+function Keep8: TClass; begin Result := TGLDummyCube; end;
+function Keep9: TClass; begin Result := TGLFrustrum; end;
+function Keep10: TClass; begin Result := TGLLineBase; end;
+function Keep11: TClass; begin Result := TGLLines; end;
+function Keep12: TClass; begin Result := TGLLinesNode; end;
+function Keep13: TClass; begin Result := TGLLinesNodes; end;
+function Keep14: TClass; begin Result := TGLPlane; end;
+function Keep15: TClass; begin Result := TGLPointParameters; end;
+function Keep16: TClass; begin Result := TGLPoints; end;
+function Keep17: TClass; begin Result := TGLPolygon; end;
+function Keep18: TClass; begin Result := TGLPolygonBase; end;
+function Keep19: TClass; begin Result := TGLQuadricObject; end;
+function Keep20: TClass; begin Result := TGLSphere; end;
+function Keep21: TClass; begin Result := TGLSprite; end;
+function Keep22: TClass; begin Result := TGLTeapot; end;
+function Keep23: TClass; begin Result := TGLTorus; end;
+exports Keep0, Keep1, Keep2, Keep3, Keep4, Keep5, Keep6, Keep7, Keep8, Keep9, Keep10, Keep11, Keep12, Keep13, Keep14, Keep15, Keep16, Keep17, Keep18, Keep19, Keep20, Keep21, Keep22, Keep23;
+begin end.

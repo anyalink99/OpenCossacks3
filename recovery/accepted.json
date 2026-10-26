@@ -6,12 +6,14 @@
     "indexed_bytes": 2997258
   },
   "experiment_verifiers": {
+    "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/glscene-data-01/verify.py",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/glscene-lifecycle-20261025/verify.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/glscene-math-batch-20261025/verify.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/glscene-scene-batch-20261025/verify.py",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/math-transform-recovery-20261025/verify.py"
   },
   "experiments": [
+    "decomp/experiments/glscene-data-01/proof.json",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
@@ -2535,6 +2537,25 @@
     {
       "indexed_ranges": [
         [
+          4888592,
+          4888613
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4888592,
+          4888613
+        ]
+      ],
+      "va": 4888592
+    },
+    {
+      "indexed_ranges": [
+        [
           4888908,
           4888946
         ]
@@ -2630,6 +2651,25 @@
     {
       "indexed_ranges": [
         [
+          4890244,
+          4890262
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4890244,
+          4890262
+        ]
+      ],
+      "va": 4890244
+    },
+    {
+      "indexed_ranges": [
+        [
           4890336,
           4890350
         ]
@@ -2664,6 +2704,25 @@
         ]
       ],
       "va": 4890604
+    },
+    {
+      "indexed_ranges": [
+        [
+          4890848,
+          4890915
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4890848,
+          4890915
+        ]
+      ],
+      "va": 4890848
     },
     {
       "indexed_ranges": [
@@ -2706,6 +2765,44 @@
     {
       "indexed_ranges": [
         [
+          4891216,
+          4891234
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4891216,
+          4891234
+        ]
+      ],
+      "va": 4891216
+    },
+    {
+      "indexed_ranges": [
+        [
+          4891620,
+          4891638
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4891620,
+          4891638
+        ]
+      ],
+      "va": 4891620
+    },
+    {
+      "indexed_ranges": [
+        [
           4891640,
           4891707
         ]
@@ -2721,6 +2818,44 @@
         ]
       ],
       "va": 4891640
+    },
+    {
+      "indexed_ranges": [
+        [
+          4891856,
+          4891874
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4891856,
+          4891874
+        ]
+      ],
+      "va": 4891856
+    },
+    {
+      "indexed_ranges": [
+        [
+          4891876,
+          4891943
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4891876,
+          4891943
+        ]
+      ],
+      "va": 4891876
     },
     {
       "indexed_ranges": [
@@ -2763,6 +2898,63 @@
     {
       "indexed_ranges": [
         [
+          4892268,
+          4892286
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4892268,
+          4892286
+        ]
+      ],
+      "va": 4892268
+    },
+    {
+      "indexed_ranges": [
+        [
+          4892452,
+          4892519
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4892452,
+          4892519
+        ]
+      ],
+      "va": 4892452
+    },
+    {
+      "indexed_ranges": [
+        [
+          4892656,
+          4892674
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4892656,
+          4892674
+        ]
+      ],
+      "va": 4892656
+    },
+    {
+      "indexed_ranges": [
+        [
           4892676,
           4892743
         ]
@@ -2797,6 +2989,196 @@
         ]
       ],
       "va": 4892852
+    },
+    {
+      "indexed_ranges": [
+        [
+          4892860,
+          4892878
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4892860,
+          4892878
+        ]
+      ],
+      "va": 4892860
+    },
+    {
+      "indexed_ranges": [
+        [
+          4892880,
+          4892947
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set35"
+      ],
+      "ranges": [
+        [
+          4892880,
+          4892947
+        ]
+      ],
+      "va": 4892880
+    },
+    {
+      "indexed_ranges": [
+        [
+          4893184,
+          4893202
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4893184,
+          4893202
+        ]
+      ],
+      "va": 4893184
+    },
+    {
+      "indexed_ranges": [
+        [
+          4893524,
+          4893591
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4893524,
+          4893591
+        ]
+      ],
+      "va": 4893524
+    },
+    {
+      "indexed_ranges": [
+        [
+          4893660,
+          4893678
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          4893660,
+          4893678
+        ]
+      ],
+      "va": 4893660
+    },
+    {
+      "indexed_ranges": [
+        [
+          4913344,
+          4913458
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          4913344,
+          4913458
+        ]
+      ],
+      "va": 4913344
+    },
+    {
+      "indexed_ranges": [
+        [
+          4913464,
+          4913580
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          4913464,
+          4913580
+        ]
+      ],
+      "va": 4913464
+    },
+    {
+      "indexed_ranges": [
+        [
+          4913580,
+          4913635
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          4913580,
+          4913635
+        ]
+      ],
+      "va": 4913580
+    },
+    {
+      "indexed_ranges": [
+        [
+          4913732,
+          4913805
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          4913732,
+          4913805
+        ]
+      ],
+      "va": 4913732
+    },
+    {
+      "indexed_ranges": [
+        [
+          4913808,
+          4913876
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set33"
+      ],
+      "ranges": [
+        [
+          4913808,
+          4913876
+        ]
+      ],
+      "va": 4913808
     },
     {
       "indexed_ranges": [
@@ -18393,6 +18775,44 @@
     {
       "indexed_ranges": [
         [
+          8980352,
+          8980412
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          8980352,
+          8980412
+        ]
+      ],
+      "va": 8980352
+    },
+    {
+      "indexed_ranges": [
+        [
+          8980412,
+          8980503
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          8980412,
+          8980503
+        ]
+      ],
+      "va": 8980412
+    },
+    {
+      "indexed_ranges": [
+        [
           8980504,
           8980508
         ]
@@ -18425,6 +18845,82 @@
         ]
       ],
       "va": 8980560
+    },
+    {
+      "indexed_ranges": [
+        [
+          8980564,
+          8980615
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          8980564,
+          8980615
+        ]
+      ],
+      "va": 8980564
+    },
+    {
+      "indexed_ranges": [
+        [
+          8980616,
+          8980696
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set34"
+      ],
+      "ranges": [
+        [
+          8980616,
+          8980696
+        ]
+      ],
+      "va": 8980616
+    },
+    {
+      "indexed_ranges": [
+        [
+          8980752,
+          8980809
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set34"
+      ],
+      "ranges": [
+        [
+          8980752,
+          8980809
+        ]
+      ],
+      "va": 8980752
+    },
+    {
+      "indexed_ranges": [
+        [
+          8981008,
+          8981079
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set34"
+      ],
+      "ranges": [
+        [
+          8981008,
+          8981079
+        ]
+      ],
+      "va": 8981008
     },
     {
       "indexed_ranges": [
@@ -18587,6 +19083,25 @@
         ]
       ],
       "va": 8981488
+    },
+    {
+      "indexed_ranges": [
+        [
+          8981508,
+          8981517
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set34"
+      ],
+      "ranges": [
+        [
+          8981508,
+          8981517
+        ]
+      ],
+      "va": 8981508
     },
     {
       "indexed_ranges": [
@@ -18785,6 +19300,196 @@
         ]
       ],
       "va": 8981812
+    },
+    {
+      "indexed_ranges": [
+        [
+          8981836,
+          8981889
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8981836,
+          8981889
+        ]
+      ],
+      "va": 8981836
+    },
+    {
+      "indexed_ranges": [
+        [
+          8981892,
+          8981929
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8981892,
+          8981929
+        ]
+      ],
+      "va": 8981892
+    },
+    {
+      "indexed_ranges": [
+        [
+          8981932,
+          8981981
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8981932,
+          8981981
+        ]
+      ],
+      "va": 8981932
+    },
+    {
+      "indexed_ranges": [
+        [
+          8982164,
+          8982201
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8982164,
+          8982201
+        ]
+      ],
+      "va": 8982164
+    },
+    {
+      "indexed_ranges": [
+        [
+          8982228,
+          8982315
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8982228,
+          8982315
+        ]
+      ],
+      "va": 8982228
+    },
+    {
+      "indexed_ranges": [
+        [
+          8982316,
+          8982334
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8982316,
+          8982334
+        ]
+      ],
+      "va": 8982316
+    },
+    {
+      "indexed_ranges": [
+        [
+          8982336,
+          8982355
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8982336,
+          8982355
+        ]
+      ],
+      "va": 8982336
+    },
+    {
+      "indexed_ranges": [
+        [
+          8982380,
+          8982452
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8982380,
+          8982452
+        ]
+      ],
+      "va": 8982380
+    },
+    {
+      "indexed_ranges": [
+        [
+          8982452,
+          8982477
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8982452,
+          8982477
+        ]
+      ],
+      "va": 8982452
+    },
+    {
+      "indexed_ranges": [
+        [
+          8982532,
+          8982718
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set36"
+      ],
+      "ranges": [
+        [
+          8982532,
+          8982718
+        ]
+      ],
+      "va": 8982532
     },
     {
       "indexed_ranges": [
@@ -20067,6 +20772,25 @@
     {
       "indexed_ranges": [
         [
+          9038216,
+          9038238
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-data-01/proof.json",
+        "recovered/project.json:set37"
+      ],
+      "ranges": [
+        [
+          9038216,
+          9038238
+        ]
+      ],
+      "va": 9038216
+    },
+    {
+      "indexed_ranges": [
+        [
           9038364,
           9038415
         ]
@@ -21166,11 +21890,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 1.994089264254195,
-    "full_proved_bytes": 60505,
-    "indexed_bytes": 59768,
+    "byte_percentage": 2.0597492775063073,
+    "full_proved_bytes": 62473,
+    "indexed_bytes": 61736,
     "outside_index_bytes": 737,
-    "unique_bodies": 1164,
-    "unique_indexed_bodies": 1163
+    "unique_bodies": 1202,
+    "unique_indexed_bodies": 1201
   }
 }
