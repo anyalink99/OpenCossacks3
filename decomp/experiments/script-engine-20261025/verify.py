@@ -15,6 +15,7 @@ def require(condition, message):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archives', type=Path)
+    parser.add_argument('--dream-directory', type=Path)
     args = parser.parse_args()
     fresh = fingerprint()
     require(fresh == json.loads((OUT / 'fingerprint.json').read_bytes()), 'Fresh fingerprint differs')
@@ -64,9 +65,30 @@ def main():
     if args.archives:
         from compare_candidates import compare
         require(compare(args.archives) == comparison, 'Fresh source archive comparison differs')
+    from inspect_dream import inventory, analyze, UNPACKED_SHA, DEMO_ZIP_SHA
+    independently_parsed = {r['name']: r for r in inventory((ROOT / 'decomp/game/cossacks.exe').read_bytes())}
+    for name, native in classes.items():
+        parsed = independently_parsed[name]
+        require((parsed['vmt'], parsed['size'], parsed['parent_name']) ==
+                (f"{native['vmt']:08X}", native['size'], native['parent_name']),
+                'Independent VMT scanner disagrees: ' + name)
+    dream = json.loads((OUT / 'dream-demo.json').read_bytes())
+    require(dream['unpacked_exe_sha256'] == UNPACKED_SHA and dream['demo_zip_sha256'] == DEMO_ZIP_SHA,
+            'Dream demo input pins differ')
+    require(dream['independent_game_class_crosschecks'] == len(classes) and not dream['demo_executed'],
+            'Unexpected Dream demo evidence scope')
+    require([r['demo']['name'] for r in dream['common_native_names']] == ['TDSUnit'], 'Dream common names changed')
+    common = dream['common_native_names'][0]
+    require((common['demo']['size'], common['demo']['parent_name']) == (40, 'TObject') and
+            (common['game']['size'], common['game']['parent_name']) == (56, 'TDSTypeBase'),
+            'Observed TDSUnit layout mismatch differs')
+    if args.dream_directory:
+        require(analyze(args.dream_directory / 'ScrDemo.unpacked.exe') == dream, 'Fresh Dream demo comparison differs')
     print(json.dumps({'binary_sha256': TARGET, 'native_fingerprint': 'fresh_match',
                       'code_path_edges_checked': sum(map(len, expected_edges.values())),
                       'source_archives_rescanned': bool(args.archives),
+                      'dream_demo_rescanned': bool(args.dream_directory),
+                      'independent_native_class_crosschecks': len(classes),
                       'runtime_tested': False, 'source_coverage_added': 0,
                       'scope': 'Native compiler mechanism confirmed; vendor/version/original source not identified'}, indent=2))
 

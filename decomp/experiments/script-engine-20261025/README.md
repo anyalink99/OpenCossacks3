@@ -81,16 +81,34 @@ snapshot не заменяет поиск исторических выпуск�
 [проба D7](../library-survey-20261016/README.md): 1 037 связанных символов,
 только шаблонные совпадения тел размером 1–10 байт.
 
-**Dream Scripter остаётся открытой гипотезой.** Архивная страница самого Dream
-Company описывает нативную компиляцию; она также говорит о поставке исходников
-зарегистрированным пользователям. Реализация не получена и не сравнена. Следующие
-архивные страницы дали HTTP 429, а не отрицательный результат поиска исходников.
+**Проверена также официальная демоверсия Dream Scripter.** Архивная страница
+самого Dream Company описывает нативную компиляцию и поставку исходников
+зарегистрированным пользователям. 25 октября следующие страницы дали HTTP 429.
+После многодневной паузы 27 октября страница загрузок стала доступна; скачан
+scrdemo.zip из снимка 19 сентября 2000 года. Полные исходники реализации не получены.
+
+ScrDemo.exe упакован UPX 0.94. Отсутствие имён в упакованном EXE не использовалось
+как отрицательное доказательство. Официальным UPX 4.2.4 получен распакованный
+PE32 без запуска демоверсии. Хеши архива, обоих EXE и инструмента закреплены в
+`inspect_dream.py` / `dream-demo.json`; это записанные при загрузке SHA, не заявление
+о проверке отдельной цифровой подписи инструмента.
+
+Независимый сканер VMT распознал 740 классов демо; он также сверил все 37 классов
+исследуемого игрового семейства с прежним metadata parser. В демо есть TDCScripter,
+THalCompiler и TExprParser, но не редкие имена ядра игры. Общее имя только одно:
+
+| Класс | Dream Scripter demo | Cossacks |
+| --- | --- | --- |
+| TDSUnit | 40 байт, родитель TObject | 56 байт, родитель TDSTypeBase |
+
+Это **не прямое совпадение проверенного дистрибутива**. Происхождение от иной
+версии или сильно переработанного Dream Scripter всё ещё не исключено.
 Исторический paxScript по объявлению автора описан как интерпретатор;
 его исходная реализация в этом исследовании не сравнивалась.
 
 Поиск по редким именам, сообщениям об ошибках и источникам зафиксирован в
 `source-search.json`, включая ограничения GitHub metadata search, Sourcegraph,
-HTTP 429 grep.app/Wayback и недоступность первичного обсуждения DOU. Отрицательная
+первоначальный HTTP 429 grep.app/Wayback и недоступность первичного обсуждения DOU. Отрицательная
 выдача не доказывает, что исходников не существует. Наш almanac и его опубликованные
 копии исключены из независимых подтверждений: они повторяют прежнее утверждение DWS.
 
@@ -102,11 +120,17 @@ HTTP 429 grep.app/Wayback и недоступность первичного о�
 python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/script-engine-20261025/verify.py
 python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/script-engine-20261025/compare_candidates.py --archives .local/source-lookup --fetch --verify
 python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/script-engine-20261025/verify.py --archives .local/source-lookup
+python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/script-engine-20261025/inspect_dream.py --directory .local/source-lookup --fetch --verify
+python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/script-engine-20261025/verify.py --archives .local/source-lookup --dream-directory .local/source-lookup
 ```
 
 Первая команда не требует Ghidra или сети: она проверяет свежие байты EXE/метаданные,
-сохранённый отчёт источников и его связь с lockfile. Она **не перечитывает исходные
-архивы**, если нет `--archives`. Вторая/третья проверяют сами архивы.
+сохранённый отчёт источников и его связь с lockfile; дополнительно независимо
+разбирает VMT всех 37 игровых классов. Она **не перечитывает исходные архивы**,
+если нет `--archives`, и **не перечитывает демо**, если нет `--dream-directory`.
+Остальные команды позволяют повторить сравнения на самих входах. inspect_dream
+может загрузить закреплённый UPX, распаковать только архивное демо и сверить его;
+демоверсия не запускается, инструменты и бинарники остаются в ignored .local.
 `collect.py fingerprint` намеренно перегенерирует fingerprint для исследователя;
 `collect.py verify` только сравнивает. Для RPC использовать конфигурацию своего
 окружения и установленный pinned ghidra-rpc через uv run --frozen, например:
@@ -133,8 +157,9 @@ recovered/project.json и игровой EXE не менялись. Игра н�
 скомпилированного скрипта. Сторонние архивы остаются в ignored .local.
 
 Следующий поиск должен опираться на `dsPasTokenizer` + `x64_Linker`, специфические
-мнемоники и диагностику, а не только имя DWS. Для Dream Scripter нужны доступные
-исходники или официальные demo/DCU, позволяющие сравнить семейство классов. Если
+мнемоники и диагностику, а не только имя DWS. Для дальнейшей проверки Dream Scripter
+нужны другие исторические версии или доступные исходники: одно демо 2000 года
+не совпало напрямую. Если
 подходящий архив появится, `compare_candidates.py` даёт воспроизводимый первый фильтр;
 затем нужны нетривиальные полные тела, типы/ABI и связанные константы.
 Если происхождение не установится, самостоятельное восстановление следует начинать
@@ -146,4 +171,5 @@ recovered/project.json и игровой EXE не менялись. Игра н�
 [оригинальные метаданные Google Code](https://storage.googleapis.com/google-code-archive/v2/code.google.com/dscript/project.json),
 [RemObjects source](https://github.com/remobjects/pascalscript),
 [Dream Company, архив 2001](https://web.archive.org/web/20010410024220id_/http://dream-com.com/scripter.html),
+[официальная демоверсия, архив 2000](https://web.archive.org/web/20000919052058id_/http://www.dream-com.com/Download/demos/scrdemo.zip),
 [объявление автора paxScript](https://groups.google.com/g/borland.public.delphi.thirdpartytools.general/c/97lwBgZjPjE).

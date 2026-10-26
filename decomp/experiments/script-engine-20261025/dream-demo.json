@@ -1,0 +1,158 @@
+{
+  "scope": "One archived Dream Scripter demo from 2000, not all historical versions or proof about modified descendants",
+  "demo_url": "https://web.archive.org/web/20000919052058id_/http://www.dream-com.com/Download/demos/scrdemo.zip",
+  "demo_zip_sha256": "320892131e3d19065a384dc0857f3580a5763d68ee2f4e084299baf85c479e4e",
+  "packed_exe_sha256": "40569e6e891fd7ff7f6b20ba0e4678757c691f2fd7ee3596edb12d1469ef7239",
+  "unpacked_exe_sha256": "ce46cb7e92b1cb50cfa3fd280113d59649bc2fd6c962692a84ba0080e48e7a5d",
+  "tool": {
+    "url": "https://github.com/upx/upx/releases/download/v4.2.4/upx-4.2.4-win64.zip",
+    "archive_sha256": "22e9ef20e4c72aad85e32c71cbc9c086436c179456382aa75c0c24868456a671",
+    "exe_sha256": "b84ec2578a0a202aa84d3c41b4549dddb6dded096baa8d732b1c0cb0518c66f8",
+    "version": "4.2.4",
+    "provenance": "Official HTTPS release; hashes recorded at acquisition, not a separately verified signature"
+  },
+  "demo_executed": false,
+  "recognized_demo_vmt_count": 740,
+  "independent_game_class_crosschecks": 37,
+  "common_native_names": [
+    {
+      "demo": {
+        "name": "TDSUnit",
+        "vmt": "004F11E0",
+        "size": 40,
+        "parent_vmt": "00401218",
+        "header_size": 76,
+        "parent_name": "TObject"
+      },
+      "game": {
+        "name": "TDSUnit",
+        "size": 56,
+        "parent_name": "TDSTypeBase"
+      }
+    }
+  ],
+  "related_demo_classes": [
+    {
+      "name": "TDelphiParser",
+      "vmt": "0049D2C4",
+      "size": 128,
+      "parent_vmt": "0049D1B4",
+      "header_size": 76,
+      "parent_name": "TStringsParser"
+    },
+    {
+      "name": "TScriptCodeDesigner",
+      "vmt": "004A0D18",
+      "size": 72,
+      "parent_vmt": "004A0B44",
+      "header_size": 76,
+      "parent_name": "TStringsCodeDesigner"
+    },
+    {
+      "name": "TDelphiCodeDesigner",
+      "vmt": "004A13C0",
+      "size": 72,
+      "parent_vmt": "004A1270",
+      "header_size": 76,
+      "parent_name": "TUnitCodeDesigner"
+    },
+    {
+      "name": "TScriptRunner",
+      "vmt": "004E2A8C",
+      "size": 52,
+      "parent_vmt": "00401218",
+      "header_size": 76,
+      "parent_name": "TObject"
+    },
+    {
+      "name": "TScriptRun",
+      "vmt": "004E3248",
+      "size": 52,
+      "parent_vmt": "00401218",
+      "header_size": 76,
+      "parent_name": "TObject"
+    },
+    {
+      "name": "TDSBreakPoint",
+      "vmt": "004F1040",
+      "size": 36,
+      "parent_vmt": "004ED208",
+      "header_size": 76,
+      "parent_name": "TCustomBreakPoint"
+    },
+    {
+      "name": "TDSProject",
+      "vmt": "004F10E8",
+      "size": 56,
+      "parent_vmt": "00401218",
+      "header_size": 76,
+      "parent_name": "TObject"
+    },
+    {
+      "name": "TDSProjectRun",
+      "vmt": "004F116C",
+      "size": 84,
+      "parent_vmt": "004F10E8",
+      "header_size": 76,
+      "parent_name": "TDSProject"
+    },
+    {
+      "name": "TDSUnit",
+      "vmt": "004F11E0",
+      "size": 40,
+      "parent_vmt": "00401218",
+      "header_size": 76,
+      "parent_name": "TObject"
+    },
+    {
+      "name": "TDSStackItem",
+      "vmt": "004F1248",
+      "size": 12,
+      "parent_vmt": "004ED374",
+      "header_size": 76,
+      "parent_name": "TCustomStackItem"
+    },
+    {
+      "name": "TDelphiRunner",
+      "vmt": "004F2A6C",
+      "size": 84,
+      "parent_vmt": "004E2A8C",
+      "header_size": 76,
+      "parent_name": "TScriptRunner"
+    },
+    {
+      "name": "THalCompiler",
+      "vmt": "004F32E8",
+      "size": 368,
+      "parent_vmt": "00401218",
+      "header_size": 76,
+      "parent_name": "TObject"
+    },
+    {
+      "name": "TDelphiUnitObject",
+      "vmt": "0052F9E0",
+      "size": 96,
+      "parent_vmt": "0052F590",
+      "header_size": 76,
+      "parent_name": "TIDEUnitObject"
+    },
+    {
+      "name": "TScriptMethodProperty",
+      "vmt": "005319BC",
+      "size": 16,
+      "parent_vmt": "00495D48",
+      "header_size": 76,
+      "parent_name": "TStringProperty"
+    },
+    {
+      "name": "TScriptActionMethodProperty",
+      "vmt": "00531B90",
+      "size": 16,
+      "parent_vmt": "005319BC",
+      "header_size": 76,
+      "parent_name": "TScriptMethodProperty"
+    }
+  ],
+  "rare_native_names_in_unpacked_image": [],
+  "conclusion": "The sole common ds/TDS name is TDSUnit with different parent/size; this demo is not a direct class/layout match. Vendor ancestry remains unproved."
+}
