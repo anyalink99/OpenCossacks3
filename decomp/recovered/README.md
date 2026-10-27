@@ -16,7 +16,7 @@ python decomp/decomp.py mixed build --project recovered
 Исходники: `pascal/`, `pascal-primitives*/`, `asm/`. Какие тела действительно
 используются, определяет `project.json`; неуспешные кандидаты не устанавливаются.
 
-1 269 Pascal-тел / 82 807 полных байт (79 957 внутри индекса)  отдельно
+1 290 Pascal-тел / 86 133 полных байт (83 122 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.
 [Математические преобразования](pascal-math-transform/README.md) добавляют
@@ -78,3 +78,8 @@ python decomp/decomp.py batch init --source recovered --project .local/my-work
 
 Только для закрытого репозитория владельца; публичное распространение игры
 или коммерческого компилятора этим снимком не разрешается.
+
+[OSW text readers и двунаправленные преобразования](pascal-osw-codecs/README.md)
+добавляют 21 полное тело / 3 165 indexed + 161 outside-index bytes. 165 owned checks
+проверяют текстовый разбор, типизированное чтение/запись и импорт графа замка;
+бинарные/внешние ссылки, native float helpers и движок остаются отдельными границами.

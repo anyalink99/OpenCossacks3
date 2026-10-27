@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-osw-codecs/C3OSWCodecs.pas",
+  "original_source_sha256": "497232a9107a8060de82873b180055873d69715cd502050d6834f54f82e91a90",
+  "edited_source_sha256": "72a9ad1ff8c4ddbce8b53401fa16277c1c1922387ff009c75a3864f2df75acf2",
+  "edit": {
+    "method": "TOSWDC_Boolean.Decode",
+    "false_token_result_before": false,
+    "false_token_result_after": true
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "c7f9f84872b2adc65a9954c75e82d60371bb565a7d1f3621411fe631c48dfd96",
+  "differences": [
+    {
+      "file_offset": 4829413,
+      "native_va": 9026789,
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 165,
+  "runtime_tested": false,
+  "scope": "Intentional false-token decode result change in an owned copy only. Full EXE compared bytewise; edited routine executed in owned compiler fixtures. Game and installed assets were not launched or changed."
+}
