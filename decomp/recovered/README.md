@@ -16,7 +16,7 @@ python decomp/decomp.py mixed build --project recovered
 Исходники: `pascal/`, `pascal-primitives*/`, `asm/`. Какие тела действительно
 используются, определяет `project.json`; неуспешные кандидаты не устанавливаются.
 
-1 268 Pascal-тел / 81 669 полных байт (78 833 внутри индекса)  отдельно
+1 269 Pascal-тел / 82 807 полных байт (79 957 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.
 [Математические преобразования](pascal-math-transform/README.md) добавляют
@@ -52,6 +52,11 @@ replay splice, TagObject и string/section helpers. 48 258 owned checks покр
 1 980 indexed bytes + 136 вне индекса. 70 owned checks проверяют дерево свойств,
 заимствованные ссылки и файловую обёртку; native lexer/converters остаются явными
 границами. Три не совпавших кандидата сохранены native без зачёта исходников.
+
+[Импортер пресетов](pascal-castle-presets/README.md): полное тело `0074A658` /
+1 124 indexed bytes + 14 вне индекса. 96 owned checks покрывают вложенные блоки,
+Parent-пути, placeholders, повторный импорт и частичные изменения при исключении.
+Два других кандидата пачки остаются native без зачёта исходников.
 
 Итоговый EXE совпадает с эталоном побайтно; отчёт: `build/report.json`.
 

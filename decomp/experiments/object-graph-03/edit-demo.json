@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-castle-presets/C3CastlePresets.pas",
+  "original_source_sha256": "32114c77f79cd4057d23360ccb185f1c83c1653be5d4a2cc737cd650904a70bd",
+  "edited_source_sha256": "4dec574bc83a0e8cb89211b358dad6b09d6aca2f3e3d4a8995031b2eec21a383",
+  "edit": {
+    "method": "TCastleCollectionMethods.ReadCastlePresets",
+    "first_castle_index_before": 0,
+    "first_castle_index_after": 2
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "8e8c2ea97338ff3889718ff10a20072f331686b30a55543f6d63218ab269db9b",
+  "differences": [
+    {
+      "file_offset": 3447513,
+      "native_va": 7644889,
+      "before": 72,
+      "after": 64
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 96,
+  "runtime_tested": false,
+  "scope": "Intentional imported castle logical-index offset change in an owned copy only. Full EXE compared bytewise; edited routine executed in owned compiler fixtures. Game and installed assets were not launched or changed."
+}
