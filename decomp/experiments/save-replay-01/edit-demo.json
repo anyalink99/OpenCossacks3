@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-save-replay/C3ReplayPackages.pas",
+  "original_source_sha256": "e92e9b705ef41d80d1b292d7b18e8435dc5241c636c63b664ec2e6d47bd3363f",
+  "edited_source_sha256": "7e554525636411f5a97659b4c98fa3af6f8853c6a677d3a598d69e93a1e784b2",
+  "edit": {
+    "method": "TXPackageView.WriteInt24",
+    "byte_count_before": 3,
+    "byte_count_after": 2
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "29c3a451b8a942c2e1a2b78b34e8667ef9d4bc1cd471de37b9cf05696d8b6347",
+  "differences": [
+    {
+      "file_offset": 1784719,
+      "native_va": 5982095,
+      "before": 3,
+      "after": 2
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 5,
+  "runtime_tested": false,
+  "scope": "Intentional wire-format change in an owned copy only. Full EXE compared bytewise; edited routine executed in owned compiler fixtures. Game and installed assets were not launched or changed."
+}

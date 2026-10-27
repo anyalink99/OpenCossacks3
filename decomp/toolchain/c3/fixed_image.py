@@ -550,8 +550,14 @@ def apply_pascal(project, manifest, rebuilt, allow_changes):
                     target = row['link_proof']['compiled_va']
             code = compiled.get_data(target - compiled.OPTIONAL_HEADER.ImageBase, row['size'])
             if 'link_proof' in row:
-                from address_link import replay_link
-                code = replay_link(code, target, compiled, row['va'], row['link_proof'], layer_allow_changes)
+                if 'cfg_profile' in row['link_proof']:
+                    from nested_save_link import replay as replay_nested
+                    native_layout=pefile.PE(data=bytes(rebuilt),fast_load=True)
+                    native_layout.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_BASERELOC']])
+                    code = replay_nested(code, target, compiled, row['va'], row['link_proof'], native_layout, layer_allow_changes)
+                else:
+                    from address_link import replay_link
+                    code = replay_link(code, target, compiled, row['va'], row['link_proof'], layer_allow_changes)
             elif not reference_free(code, target, compiled):
                 raise ValueError('Pascal edit introduces unproven external references: ' + row['name'])
             if not layer_allow_changes and digest(code) != row['baseline_sha256']:

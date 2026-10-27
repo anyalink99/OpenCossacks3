@@ -16,7 +16,7 @@ python decomp/decomp.py mixed build --project recovered
 Исходники: `pascal/`, `pascal-primitives*/`, `asm/`. Какие тела действительно
 используются, определяет `project.json`; неуспешные кандидаты не устанавливаются.
 
-1 082 Pascal-тела / 55 657 полных байт (54 920 внутри индекса), отдельно
+1 180 Pascal-тел / 62 340 полных байт (61 431 внутри индекса), отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.
 [Математические преобразования](pascal-math-transform/README.md) добавляют
@@ -31,6 +31,11 @@ python decomp/decomp.py mixed build --project recovered
 1 968 indexed bytes из 50 проверенных адресов. Native/borrowed ownership,
 VMT-адаптация и ограничения правок описаны в руководстве модуля.
 Остальное — ASM и закреплённые opaque-блоки, не полный исходный Delphi игры.
+
+[Повторы, сохранения и карты](pascal-save-replay/README.md): 60 полных тел /
+4 543 indexed bytes + 172 independently owned handler bytes из 66 кандидатов.
+Пакетные примитивы, RecordCustom, пути и две операции контейнера доступны через
+явные borrowed/native-границы; полный граф сохранённой игры ещё не восстановлен.
 Итоговый EXE совпадает с эталоном побайтно; отчёт: `build/report.json`.
 
 Сохранять снимок целиком: `project.json`, Pascal, ASM, `opaque.bin` и

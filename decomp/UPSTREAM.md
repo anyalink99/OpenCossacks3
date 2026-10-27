@@ -94,3 +94,13 @@ patterns follow the existing MPL-1.1 VectorLists source. Only the explicit 38
 whole-body whitelist earns source credit. Neither whole units, class descriptors,
 callbacks nor helper identities are installed or credited by this batch. Source
 origins/hashes and the isolated ABI adaptation are recorded in the data experiment.
+
+The save/replay batch is new Pascal reconstructed from the pinned native image,
+not an imported upstream library. Its 60-entry whitelist includes package IO,
+RecordCustom and profile API, path construction and two container operations.
+Borrowed native prefixes and compiler-only call facades retain the original
+native allocators, object lifetime, callbacks, reader/string implementations,
+compression and remaining serializers. Facade bodies, class descriptors,
+fixture objects and separately verified stock RTL identities are not installed
+or credited. Full proofs and the six deferred candidates are recorded in
+experiments/save-replay-01; generated compiler outputs remain local.

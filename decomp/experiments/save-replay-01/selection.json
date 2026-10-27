@@ -1,0 +1,469 @@
+{
+  "status": "candidate_inventory_only_not_proven_source",
+  "upstream": "cadd949f93bdc414df1e4a2d8b07335f77f21968",
+  "scope": "Replay and savegame container and primitive IO; excludes unrelated GLScene recovery",
+  "functions": [
+    {
+      "va": "0x5b40f4",
+      "name": "_Stream_ReadPackedFloat",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 26
+    },
+    {
+      "va": "0x5b4568",
+      "name": "_Stream_BeginBitfieldWrite",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 11
+    },
+    {
+      "va": "0x5b4574",
+      "name": "_Stream_EndBitfieldWrite",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 31
+    },
+    {
+      "va": "0x5b4620",
+      "name": "_Stream_WriteBytes",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 106
+    },
+    {
+      "va": "0x5b468c",
+      "name": "_Stream_WriteFloat",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 20
+    },
+    {
+      "va": "0x5b46e0",
+      "name": "_Stream_WritePackedFloat",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 116
+    },
+    {
+      "va": "0x5b4760",
+      "name": "_Stream_WriteByteVal",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 18
+    },
+    {
+      "va": "0x5b4774",
+      "name": "_Stream_WriteUint32",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 18
+    },
+    {
+      "va": "0x5b4788",
+      "name": "_Stream_WriteInt24",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 18
+    },
+    {
+      "va": "0x5b4838",
+      "name": "_Stream_WriteByteDirect",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 18
+    },
+    {
+      "va": "0x5b4874",
+      "name": "_Stream_WriteBit",
+      "group": "stream_primitives",
+      "accepted": false,
+      "indexed_bytes": 64
+    },
+    {
+      "va": "0x685c38",
+      "name": "RecordCustomBegin",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 51
+    },
+    {
+      "va": "0x685c6c",
+      "name": "RecordCustomBeginTagObject",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 198
+    },
+    {
+      "va": "0x685d34",
+      "name": "RecordCustomBeginStateMachine",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 62
+    },
+    {
+      "va": "0x685d74",
+      "name": "RecordCustomBeginGUI",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 73
+    },
+    {
+      "va": "0x685dc0",
+      "name": "RecordCustomBeginMap",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 63
+    },
+    {
+      "va": "0x685e00",
+      "name": "RecordCustomEnd",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 17
+    },
+    {
+      "va": "0x685e14",
+      "name": "RecordCustomWriteBeginBitFields",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x685e44",
+      "name": "RecordCustomWriteBit",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 56
+    },
+    {
+      "va": "0x685e7c",
+      "name": "RecordCustomWriteEndBitFields",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x685eac",
+      "name": "RecordCustomWriteString",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 56
+    },
+    {
+      "va": "0x685ee4",
+      "name": "RecordCustomWriteShortString",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 56
+    },
+    {
+      "va": "0x685f1c",
+      "name": "RecordCustomWriteInteger",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 56
+    },
+    {
+      "va": "0x685f54",
+      "name": "RecordCustomWriteInt24",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 56
+    },
+    {
+      "va": "0x685f8c",
+      "name": "RecordCustomWriteSmallInt",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 57
+    },
+    {
+      "va": "0x685fc8",
+      "name": "RecordCustomWriteWord",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 57
+    },
+    {
+      "va": "0x686004",
+      "name": "RecordCustomWriteByte",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 56
+    },
+    {
+      "va": "0x68603c",
+      "name": "RecordCustomWriteBoolean",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 56
+    },
+    {
+      "va": "0x686074",
+      "name": "RecordCustomWriteFloat",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 56
+    },
+    {
+      "va": "0x6860ac",
+      "name": "RecordCustomWritePackedFloat",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 62
+    },
+    {
+      "va": "0x6860ec",
+      "name": "RecordCustomWriteBuffer",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 59
+    },
+    {
+      "va": "0x686128",
+      "name": "RecordCustomBeginReadBitFields",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x686158",
+      "name": "RecordCustomReadBit",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x686188",
+      "name": "RecordCustomEndReadBitFields",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x6861b8",
+      "name": "RecordCustomReadString",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 65
+    },
+    {
+      "va": "0x6861fc",
+      "name": "RecordCustomReadShortString",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 65
+    },
+    {
+      "va": "0x686240",
+      "name": "RecordCustomReadInteger",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x686270",
+      "name": "RecordCustomReadInt24",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x6862a0",
+      "name": "RecordCustomReadSmallInt",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x6862d0",
+      "name": "RecordCustomReadWord",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x686300",
+      "name": "RecordCustomReadByte",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x686330",
+      "name": "RecordCustomReadBoolean",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x686360",
+      "name": "RecordCustomReadFloat",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 59
+    },
+    {
+      "va": "0x68639c",
+      "name": "RecordCustomReadPackedFloat",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 71
+    },
+    {
+      "va": "0x6863e4",
+      "name": "RecordCustomReadBuffer",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 59
+    },
+    {
+      "va": "0x686420",
+      "name": "RecordCustomGetReadPackageSize",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x686450",
+      "name": "RecordCustomGetWritePackageSize",
+      "group": "custom_io",
+      "accepted": false,
+      "indexed_bytes": 46
+    },
+    {
+      "va": "0x6c78cc",
+      "name": "UserProfileLoadMap",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 116
+    },
+    {
+      "va": "0x6c7940",
+      "name": "UserProfileSaveMap",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 199
+    },
+    {
+      "va": "0x6c7a24",
+      "name": "UserProfileSaveMapExt",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 200
+    },
+    {
+      "va": "0x6c7b88",
+      "name": "UserProfileSaveMapIndex",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 29
+    },
+    {
+      "va": "0x6c7ba8",
+      "name": "UserProfileLoadReplay",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 116
+    },
+    {
+      "va": "0x6c7c1c",
+      "name": "UserProfileSaveReplay",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 202
+    },
+    {
+      "va": "0x6c7da0",
+      "name": "UserProfileLoadCustom",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 116
+    },
+    {
+      "va": "0x6c7e14",
+      "name": "UserProfileSaveCustom",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 199
+    },
+    {
+      "va": "0x6c7ef8",
+      "name": "UserProfileSaveCustomExt",
+      "group": "profile_io",
+      "accepted": false,
+      "indexed_bytes": 200
+    },
+    {
+      "va": "0x71228c",
+      "name": "FUN_0071228c",
+      "group": "container_core",
+      "accepted": false,
+      "indexed_bytes": 424
+    },
+    {
+      "va": "0x7128a4",
+      "name": "FUN_007128a4",
+      "group": "container_core",
+      "accepted": false,
+      "indexed_bytes": 1212
+    },
+    {
+      "va": "0x714270",
+      "name": "FUN_00714270",
+      "group": "container_core",
+      "accepted": false,
+      "indexed_bytes": 566
+    },
+    {
+      "va": "0x7145d4",
+      "name": "_Replay_AtomicSaveToFile",
+      "group": "container_core",
+      "accepted": false,
+      "indexed_bytes": 137
+    },
+    {
+      "va": "0x714660",
+      "name": "FUN_00714660",
+      "group": "container_core",
+      "accepted": false,
+      "indexed_bytes": 573
+    },
+    {
+      "va": "0x714940",
+      "name": "FUN_00714940",
+      "group": "container_core",
+      "accepted": false,
+      "indexed_bytes": 3984
+    },
+    {
+      "va": "0x735d44",
+      "name": "FUN_00735d44",
+      "group": "container_core",
+      "accepted": false,
+      "indexed_bytes": 233
+    },
+    {
+      "va": "0x738764",
+      "name": "FUN_00738764",
+      "group": "profile_paths",
+      "accepted": false,
+      "indexed_bytes": 161
+    },
+    {
+      "va": "0x738834",
+      "name": "FUN_00738834",
+      "group": "profile_paths",
+      "accepted": false,
+      "indexed_bytes": 161
+    },
+    {
+      "va": "0x738908",
+      "name": "FUN_00738908",
+      "group": "profile_paths",
+      "accepted": false,
+      "indexed_bytes": 162
+    }
+  ]
+}

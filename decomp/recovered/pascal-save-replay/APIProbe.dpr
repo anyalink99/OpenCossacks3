@@ -1,0 +1,45 @@
+library APIProbe;
+uses C3ReplayAPI, C3ReplayNative;
+procedure KeepFileAPI(Sub: TXReplaySubView; Manager: TXReplayManagerView);
+begin Sub.SaveReplayToFile('', ''); Manager.SaveRecordToStream(nil); end;
+exports
+  UserProfileSaveMap, UserProfileSaveMapExt, UserProfileSaveCustom, UserProfileSaveCustomExt, UserProfileSaveReplay,
+  KeepFileAPI,
+  RecordCustomBegin, RecordCustomBeginGUI, RecordCustomBeginMap, RecordCustomBeginStateMachine, RecordCustomBeginTagObject,
+  RecordCustomWriteBit,
+  RecordCustomWriteBoolean,
+  RecordCustomWriteByte,
+  RecordCustomWriteInteger,
+  RecordCustomWriteInt24,
+  RecordCustomWriteFloat,
+  RecordCustomWriteSmallInt,
+  RecordCustomWriteWord,
+  RecordCustomWriteString,
+  RecordCustomWriteShortString,
+  RecordCustomReadBit,
+  RecordCustomReadBoolean,
+  RecordCustomReadByte,
+  RecordCustomReadInteger,
+  RecordCustomReadInt24,
+  RecordCustomReadFloat,
+  RecordCustomReadSmallInt,
+  RecordCustomReadWord,
+  RecordCustomReadString,
+  RecordCustomReadShortString,
+  RecordCustomWriteBeginBitFields,
+  RecordCustomWriteEndBitFields,
+  RecordCustomBeginReadBitFields,
+  RecordCustomEndReadBitFields,
+  RecordCustomGetReadPackageSize,
+  RecordCustomGetWritePackageSize,
+  RecordCustomReadBuffer,
+  RecordCustomWriteBuffer,
+  RecordCustomReadPackedFloat,
+  RecordCustomWritePackedFloat,
+  RecordCustomEnd,
+  UserProfileLoadMap,
+  UserProfileLoadReplay,
+  UserProfileLoadCustom,
+  UserProfileSaveMapIndex;
+begin
+end.
