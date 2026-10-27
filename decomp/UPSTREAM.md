@@ -104,3 +104,14 @@ compression and remaining serializers. Facade bodies, class descriptors,
 fixture objects and separately verified stock RTL identities are not installed
 or credited. Full proofs and the six deferred candidates are recorded in
 experiments/save-replay-01; generated compiler outputs remain local.
+
+The second map/replay increment is also new Pascal reconstructed from the pinned
+image. Its eleven-body whitelist restores five deferred roots and six directly
+used dependencies. The native LowerCase variant is recovered source, not a stock
+DCU identity. Two independent pointer cursors preserve its original D7 stack
+storage. TagObject's repeated context expressions preserve native register
+allocation and its unassigned result on game/player branches. All native class
+VMTs, facades, message/lookup callbacks and remaining child serializers stay
+retained. Only equal read-only tag bytes are bound to the checked native immortal
+AnsiString literal. No imported library source or old frozen proof was changed.
+See experiments/save-replay-02 and recovered/pascal-map-io for ownership and scope.

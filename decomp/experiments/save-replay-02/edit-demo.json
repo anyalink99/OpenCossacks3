@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-map-io/C3MapIO.pas",
+  "original_source_sha256": "a423a1652f53cf119189c31153ea570e01d6304bc6ef9cd34efe730e42c6d8ba",
+  "edited_source_sha256": "f6d8469746925dd9eae06d66c98e4a3fc526361ff2e9ada9cee6a6e47bad0145",
+  "edit": {
+    "method": "TXMapIOView.WriteReplayContainer",
+    "record_kind_before": 2,
+    "record_kind_after": 1
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "9216c253c0456815e3059cf0fbd23c702d65df9943f6256efa0e9aab87d748bb",
+  "differences": [
+    {
+      "file_offset": 3226629,
+      "native_va": 7424005,
+      "before": 2,
+      "after": 1
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 48258,
+  "runtime_tested": false,
+  "scope": "Intentional wire-format change in an owned copy only. Full EXE compared bytewise; edited routine executed in owned compiler fixtures. Game and installed assets were not launched or changed."
+}
