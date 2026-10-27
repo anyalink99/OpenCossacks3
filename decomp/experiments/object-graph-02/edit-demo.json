@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-castle-import/ParserNodes.inc",
+  "original_source_sha256": "5d974bbf8f019e2713cda5f0690c326398e9829787c23bbb109be06775b1cdec",
+  "edited_source_sha256": "f31f4331748af50df62d87ed4e3b2620360b479116872d033ce01f372ed425df",
+  "edit": {
+    "method": "TOSWParserEx.LoadFile",
+    "share_mode_before": 64,
+    "share_mode_after": 32
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "6fa4f493062b6f29276facfdb42b91c31c392bb402e17cd2722fc515a5700f56",
+  "differences": [
+    {
+      "file_offset": 4818185,
+      "native_va": 9015561,
+      "before": 64,
+      "after": 32
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 70,
+  "runtime_tested": false,
+  "scope": "Intentional parser input file sharing-mode change in an owned copy only. Full EXE compared bytewise; edited routine executed in owned compiler fixtures. Game and installed assets were not launched or changed."
+}

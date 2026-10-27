@@ -16,7 +16,7 @@ python decomp/decomp.py mixed build --project recovered
 Исходники: `pascal/`, `pascal-primitives*/`, `asm/`. Какие тела действительно
 используются, определяет `project.json`; неуспешные кандидаты не устанавливаются.
 
-1 252 Pascal-тела / 79 553 полных байт (76 853 внутри индекса)  отдельно
+1 268 Pascal-тел / 81 669 полных байт (78 833 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.
 [Математические преобразования](pascal-math-transform/README.md) добавляют
@@ -47,6 +47,11 @@ replay splice, TagObject и string/section helpers. 48 258 owned checks покр
 6 881 indexed bytes + 328 вне индекса. Коллекции, paired IO и восстановление ссылок
 проверены на собственных графах; geometry/import и остальная карта остаются native.
 Правка начального имени нового замка проходит полный EXE и fixture golden checks.
+
+[Импорт вариаций и OSW-узлы](pascal-castle-import/README.md): 16 новых тел /
+1 980 indexed bytes + 136 вне индекса. 70 owned checks проверяют дерево свойств,
+заимствованные ссылки и файловую обёртку; native lexer/converters остаются явными
+границами. Три не совпавших кандидата сохранены native без зачёта исходников.
 
 Итоговый EXE совпадает с эталоном побайтно; отчёт: `build/report.json`.
 
