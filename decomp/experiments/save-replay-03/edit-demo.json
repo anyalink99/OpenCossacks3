@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-map-loader/LoadMapStream.inc",
+  "original_source_sha256": "5cc425240bc7beadf9b854f468db61cc89579da0b40ea84840bc4e93e6609943",
+  "edited_source_sha256": "eb5bdd6d60ce5946f9b93396411db6e08ba77ba6df6d582c8949c8a24a481246",
+  "edit": {
+    "method": "TLoadProject.LoadMapStream",
+    "render_context_dpi_before": 96,
+    "render_context_dpi_after": 120
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "bd679e176c6d922a6fb50bb6ea1976bfd1df43c3e4d35392e1bf6cbf65a04e28",
+  "differences": [
+    {
+      "file_offset": 3229961,
+      "native_va": 7427337,
+      "before": 96,
+      "after": 120
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 659,
+  "runtime_tested": false,
+  "scope": "Intentional loading render-context DPI change in an owned copy only. Full EXE compared bytewise; edited routine executed in owned compiler fixtures. Game and installed assets were not launched or changed."
+}
