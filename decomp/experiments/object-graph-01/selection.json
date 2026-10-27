@@ -1,0 +1,309 @@
+{
+  "functions": [
+    {
+      "va": 7639320,
+      "map_symbol": "C3CastleGraph.ParseBlockType",
+      "kind": "function"
+    },
+    {
+      "va": 7639648,
+      "map_symbol": "C3CastleGraph.TXBlockVariationCollection.Create",
+      "kind": "constructor"
+    },
+    {
+      "va": 7639748,
+      "map_symbol": "C3CastleGraph.TXBlockVariationCollection.Item",
+      "kind": "function"
+    },
+    {
+      "va": 7639788,
+      "map_symbol": "C3CastleGraph.TXBlockVariationCollection.Find",
+      "kind": "function"
+    },
+    {
+      "va": 7639924,
+      "map_symbol": "C3CastleGraph.TXWallBlockItem.Create",
+      "kind": "constructor"
+    },
+    {
+      "va": 7640024,
+      "map_symbol": "C3CastleGraph.TXWallBlockItem.Destroy",
+      "kind": "destructor"
+    },
+    {
+      "va": 7640072,
+      "map_symbol": "C3CastleGraph.TXWallBlockItem.Child",
+      "kind": "function"
+    },
+    {
+      "va": 7640116,
+      "map_symbol": "C3CastleGraph.TXWallBlockItem.FindChild",
+      "kind": "function"
+    },
+    {
+      "va": 7640260,
+      "map_symbol": "C3CastleGraph.TXWallBlockItem.WriteToStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7640368,
+      "map_symbol": "C3CastleGraph.TXWallBlockItem.ReadFromStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7640548,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.CreateTyped",
+      "kind": "constructor"
+    },
+    {
+      "va": 7640604,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.Create",
+      "kind": "constructor"
+    },
+    {
+      "va": 7640664,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.Destroy",
+      "kind": "destructor"
+    },
+    {
+      "va": 7640740,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.Item",
+      "kind": "function"
+    },
+    {
+      "va": 7640784,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.Find",
+      "kind": "function"
+    },
+    {
+      "va": 7640920,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.Assign",
+      "kind": "procedure"
+    },
+    {
+      "va": 7641016,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.FindRecursive",
+      "kind": "function"
+    },
+    {
+      "va": 7641168,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.Add",
+      "kind": "function"
+    },
+    {
+      "va": 7641176,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.WriteToStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7641260,
+      "map_symbol": "C3CastleGraph.TXWallBlockCollection.ReadFromStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7641688,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockItem.ClearChildren",
+      "kind": "procedure"
+    },
+    {
+      "va": 7641736,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockItem.WriteMain",
+      "kind": "procedure"
+    },
+    {
+      "va": 7641952,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockItem.ReadMain",
+      "kind": "procedure"
+    },
+    {
+      "va": 7642156,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.Create",
+      "kind": "constructor"
+    },
+    {
+      "va": 7642348,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.MainItem",
+      "kind": "function"
+    },
+    {
+      "va": 7642388,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.FindMain",
+      "kind": "function"
+    },
+    {
+      "va": 7642528,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.FindBase",
+      "kind": "function"
+    },
+    {
+      "va": 7642668,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.FindGameObject",
+      "kind": "function"
+    },
+    {
+      "va": 7642808,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.AddMain",
+      "kind": "function"
+    },
+    {
+      "va": 7642820,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.AddCopy",
+      "kind": "function"
+    },
+    {
+      "va": 7642868,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.WriteMains",
+      "kind": "procedure"
+    },
+    {
+      "va": 7642952,
+      "map_symbol": "C3CastleGraph.TXMainWallBlockCollection.ReadMains",
+      "kind": "procedure"
+    },
+    {
+      "va": 7643144,
+      "map_symbol": "C3CastleGraph.TXCastleItem.Block",
+      "kind": "function"
+    },
+    {
+      "va": 7643184,
+      "map_symbol": "C3CastleGraph.TXCastleItem.FindBlock",
+      "kind": "function"
+    },
+    {
+      "va": 7643344,
+      "map_symbol": "C3CastleGraph.TXCastleItem.CopyIdentity",
+      "kind": "procedure"
+    },
+    {
+      "va": 7643404,
+      "map_symbol": "C3CastleGraph.TXCastleItem.WriteToStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7643472,
+      "map_symbol": "C3CastleGraph.TXCastleItem.ReadFromStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7643668,
+      "map_symbol": "C3CastleGraph.TXCastleItem.LastBlock",
+      "kind": "function"
+    },
+    {
+      "va": 7643696,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.Create",
+      "kind": "constructor"
+    },
+    {
+      "va": 7643756,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.Destroy",
+      "kind": "destructor"
+    },
+    {
+      "va": 7643832,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.Item",
+      "kind": "function"
+    },
+    {
+      "va": 7643876,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.Find",
+      "kind": "function"
+    },
+    {
+      "va": 7644112,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.AddCastle",
+      "kind": "function"
+    },
+    {
+      "va": 7644228,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.FindBlock",
+      "kind": "function"
+    },
+    {
+      "va": 7644424,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.FindGameObject",
+      "kind": "function"
+    },
+    {
+      "va": 7644608,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.LoadPresetsFile",
+      "kind": "procedure"
+    },
+    {
+      "va": 7646132,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.LoadVariationsFile",
+      "kind": "procedure"
+    },
+    {
+      "va": 7647108,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.WriteToStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7647200,
+      "map_symbol": "C3CastleGraph.TXCastleCollection.ReadFromStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7647276,
+      "map_symbol": "C3CastleGraph.TXCastleWall.Create",
+      "kind": "constructor"
+    },
+    {
+      "va": 7647324,
+      "map_symbol": "C3CastleGraph.TXCastleWall.Count",
+      "kind": "function"
+    },
+    {
+      "va": 7647336,
+      "map_symbol": "C3CastleGraph.TXCastleWall.RowCount",
+      "kind": "function"
+    },
+    {
+      "va": 7647368,
+      "map_symbol": "C3CastleGraph.TXCastleWall.Cell",
+      "kind": "function"
+    },
+    {
+      "va": 7624112,
+      "map_symbol": "C3CastleGraph.TXWallConstructor.PresetCastle",
+      "kind": "function"
+    },
+    {
+      "va": 7629572,
+      "map_symbol": "C3CastleGraph.TXWallConstructor.BeforeSave",
+      "kind": "procedure"
+    },
+    {
+      "va": 7630228,
+      "map_symbol": "C3CastleGraph.TXWallConstructor.WriteToStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7630892,
+      "map_symbol": "C3CastleGraph.TXWallConstructor.RestoreReferences",
+      "kind": "procedure"
+    },
+    {
+      "va": 7631252,
+      "map_symbol": "C3CastleGraph.TXWallConstructor.ReadFromStream",
+      "kind": "procedure"
+    },
+    {
+      "va": 7632188,
+      "map_symbol": "C3CastleGraph.TXWallConstructor.BeforeLoad",
+      "kind": "procedure"
+    },
+    {
+      "va": 7632216,
+      "map_symbol": "C3CastleGraph.TXWallConstructor.FindBlock",
+      "kind": "function"
+    }
+  ],
+  "deferred_geometry": [
+    7644760,
+    7646284,
+    7647656
+  ]
+}

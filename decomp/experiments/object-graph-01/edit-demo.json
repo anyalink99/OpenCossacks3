@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-castle-graph/C3CastleGraph.pas",
+  "original_source_sha256": "bd344ce6333e0c884ef438db93f0a680440e782f4d9c15e14cdeb80ad21d52ea",
+  "edited_source_sha256": "913755d12e9a9844e06c5156ff64a948557f1d451b4174af7f7367bbdd847e14",
+  "edit": {
+    "method": "TXCastleCollection.AddCastle",
+    "first_default_name_before": "Castle0",
+    "first_default_name_after": "Castle2"
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "e5af0af115cef36b94bc1577d8995aec3301d5f718980548a4c8aa1ea6f30cf8",
+  "differences": [
+    {
+      "file_offset": 3446775,
+      "native_va": 7644151,
+      "before": 72,
+      "after": 64
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 86,
+  "runtime_tested": false,
+  "scope": "Intentional default castle naming suffix change in an owned copy only. Full EXE compared bytewise; edited routine executed in owned compiler fixtures. Game and installed assets were not launched or changed."
+}
