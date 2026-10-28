@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-osw-graph/C3OSWGraph.pas",
+  "original_source_sha256": "6061d7fc459a35d03d034a398ab799dcca4023e95ed13188caeb97cbf9220343",
+  "edited_source_sha256": "690dea2e883dd4293406bc70d3a7cd11bb5e4b42152193278bd54c4b6f0f216e",
+  "edit": {
+    "method": "TOSWParserEx.Create",
+    "error_line_sentinel_before": -1,
+    "error_line_sentinel_after": -2
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "d97df04c33b8ea90e79ca7386717ac925bdae1a74e7ae28c927e9dee6ea9712e",
+  "differences": [
+    {
+      "file_offset": 4815574,
+      "native_va": 9012950,
+      "before": 255,
+      "after": 254
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 154,
+  "runtime_tested": false,
+  "scope": "Intentional parser initial error-line sentinel change in an owned copy only. Full EXE compared bytewise; edited routine executed in owned compiler fixtures. Game and installed assets were not launched or changed."
+}

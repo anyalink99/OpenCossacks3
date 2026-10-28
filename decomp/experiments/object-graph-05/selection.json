@@ -1,0 +1,170 @@
+{
+  "functions": [
+    {
+      "va": 8998888,
+      "map_symbol": "C3OSWGraph.GetReferenceParser",
+      "kind": "method"
+    },
+    {
+      "va": 8999068,
+      "map_symbol": "C3OSWGraph.ClearReferences",
+      "kind": "method"
+    },
+    {
+      "va": 8999080,
+      "map_symbol": "C3OSWGraph.BeginReferences",
+      "kind": "method"
+    },
+    {
+      "va": 8999088,
+      "map_symbol": "C3OSWGraph.EndReferences",
+      "kind": "method"
+    },
+    {
+      "va": 8999120,
+      "map_symbol": "C3OSWGraph.SplitAssignment",
+      "kind": "method"
+    },
+    {
+      "va": 8999364,
+      "map_symbol": "C3OSWGraph.ParseReference",
+      "kind": "method"
+    },
+    {
+      "va": 8999984,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.FindOrCreate",
+      "kind": "method"
+    },
+    {
+      "va": 9011924,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.WriteBinary",
+      "kind": "method"
+    },
+    {
+      "va": 9012132,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.ReadBinary",
+      "kind": "method"
+    },
+    {
+      "va": 9012336,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.Capacity",
+      "kind": "method"
+    },
+    {
+      "va": 9012348,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.FindValue",
+      "kind": "method"
+    },
+    {
+      "va": 9012604,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.HasReference",
+      "kind": "method"
+    },
+    {
+      "va": 9012640,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.ReferenceKey",
+      "kind": "method"
+    },
+    {
+      "va": 9012680,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.SetReferenceKey",
+      "kind": "method"
+    },
+    {
+      "va": 9012764,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.ReferenceFile",
+      "kind": "method"
+    },
+    {
+      "va": 9012804,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.SetReferenceFile",
+      "kind": "method"
+    },
+    {
+      "va": 9012888,
+      "map_symbol": "C3OSWGraph.TOSWParserEx.Clear",
+      "kind": "method"
+    },
+    {
+      "va": 9012928,
+      "map_symbol": "C3OSWGraph.TOSWParserEx.Create",
+      "kind": "constructor"
+    },
+    {
+      "va": 9013128,
+      "map_symbol": "C3OSWGraph.ResolveReferences",
+      "kind": "method"
+    },
+    {
+      "va": 9018796,
+      "map_symbol": "C3OSWGraph.TOSWParserEx.Remove",
+      "kind": "method"
+    },
+    {
+      "va": 9018812,
+      "map_symbol": "C3OSWGraph.TOSWParserEx.AttachRoot",
+      "kind": "method"
+    },
+    {
+      "va": 9019132,
+      "map_symbol": "C3OSWGraph.TOSWParserEx.ReadBinary",
+      "kind": "method"
+    },
+    {
+      "va": 8998708,
+      "map_symbol": "C3OSWGraph.TReferParser.Create",
+      "kind": "constructor"
+    },
+    {
+      "va": 9014312,
+      "map_symbol": "C3OSWGraph.OSWChild",
+      "kind": "method"
+    },
+    {
+      "va": 8998840,
+      "map_symbol": "C3OSWGraph.TReferParser.Destroy",
+      "kind": "method"
+    },
+    {
+      "va": 9001284,
+      "map_symbol": "C3OSWGraph.TOSWParserStruct.Destroy",
+      "kind": "method"
+    },
+    {
+      "va": 9013012,
+      "map_symbol": "C3OSWGraph.TOSWParserEx.Destroy",
+      "kind": "method"
+    }
+  ],
+  "deferred": [
+    {
+      "va": 8999912,
+      "reason": "Register allocation differs"
+    },
+    {
+      "va": 9011824,
+      "reason": "Register allocation differs"
+    },
+    {
+      "va": 9019020,
+      "reason": "Full compiler/native body differs"
+    },
+    {
+      "va": 9019272,
+      "reason": "Argument evaluation order differs"
+    },
+    {
+      "va": 8999768,
+      "reason": "Dependency survey only; retained native boundary"
+    },
+    {
+      "va": 8999832,
+      "reason": "Dependency survey only; retained native boundary"
+    },
+    {
+      "va": 9001820,
+      "reason": "Dependency survey only; retained native boundary"
+    }
+  ],
+  "audited_count": 34
+}
