@@ -16,7 +16,7 @@ python decomp/decomp.py mixed build --project recovered
 Исходники: `pascal/`, `pascal-primitives*/`, `asm/`. Какие тела действительно
 используются, определяет `project.json`; неуспешные кандидаты не устанавливаются.
 
-1 317 Pascal-тел / 89 300 полных байт (85 953 внутри индекса)  отдельно
+1 323 Pascal-тел / 90 146 полных байт (86 783 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.
 [Математические преобразования](pascal-math-transform/README.md) добавляют
@@ -85,3 +85,5 @@ python decomp/decomp.py batch init --source recovered --project .local/my-work
 бинарные/внешние ссылки, native float helpers и движок остаются отдельными границами.
 
 [OSW graph](pascal-osw-graph/README.md): 27 полных тел / 2 831 indexed + 336 outside-index байт; узлы/владение, пути, ссылки/кэш и бинарное чтение. 154 owned fixtures и 84 negative checks; копирование, расширенный поиск и внешний binary writer остаются native.
+
+[OSW search/copy](pascal-osw-search/README.md): 6 полных тел / 830 indexed + 16 outside-index байт. Копирование дерева, расширенный поиск, enabled-перечисления и ANSI-поиск символа; 347 owned checks, 22 negative checks и 13 полных stock ABI spans. Сложный native bracket parser, внешний поиск и binary writer остаются отдельными границами.

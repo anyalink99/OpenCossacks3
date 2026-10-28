@@ -1,0 +1,49 @@
+{
+  "functions": [
+    {
+      "va": 8999768,
+      "map_symbol": "C3OSWSearch.EnumIndex",
+      "kind": "method"
+    },
+    {
+      "va": 8999832,
+      "map_symbol": "C3OSWSearch.EnumNode",
+      "kind": "method"
+    },
+    {
+      "va": 9001820,
+      "map_symbol": "C3OSWSearch.TOSWNodeMethods.FindExtended",
+      "kind": "method"
+    },
+    {
+      "va": 9011824,
+      "map_symbol": "C3OSWSearch.TOSWNodeMethods.CopyFrom",
+      "kind": "method"
+    },
+    {
+      "va": 9000268,
+      "map_symbol": "C3OSWSearch.NodeEnabled",
+      "kind": "method"
+    },
+    {
+      "va": 9023360,
+      "map_symbol": "C3OSWSearch.HasChar",
+      "kind": "method"
+    }
+  ],
+  "deferred": [
+    {
+      "va": 8999912,
+      "reason": "Register allocation differs"
+    },
+    {
+      "va": 9019020,
+      "reason": "Full compiler/native body differs; return value not established"
+    },
+    {
+      "va": 9019272,
+      "reason": "Argument evaluation order differs"
+    }
+  ],
+  "audited_count": 9
+}
