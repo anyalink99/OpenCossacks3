@@ -1,0 +1,34 @@
+{
+  "functions": [
+    {
+      "va": 9023424,
+      "map_symbol": "C3OSWIndices.TokenCount",
+      "kind": "method"
+    },
+    {
+      "va": 9023672,
+      "map_symbol": "C3OSWIndices.TokenAt",
+      "kind": "method"
+    },
+    {
+      "va": 9024008,
+      "map_symbol": "C3OSWIndices.SplitIndex",
+      "kind": "method"
+    }
+  ],
+  "deferred": [
+    {
+      "va": 8999912,
+      "reason": "Register allocation/instruction boundaries differ"
+    },
+    {
+      "va": 9019272,
+      "reason": "Argument evaluation order differs"
+    },
+    {
+      "va": 9019020,
+      "reason": "Complete compiler/native body differs; return value not established"
+    }
+  ],
+  "audited_count": 6
+}

@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "source": "pascal-osw-indices/C3OSWIndices.pas",
+  "original_source_sha256": "15942ba32d06995d7f9f77e8f556836d008a20ee6a8bfe1b3c6b3ca3c6e77511",
+  "edited_source_sha256": "c6b3fa41f7a38923182fef75c8ad79a7eee25fb1b0eef5783698949a596a13b5",
+  "edit": {
+    "method": "TokenCount",
+    "whitespace_max_before": 32,
+    "whitespace_max_after": 33
+  },
+  "whole_exe_size": 5768048,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "d58ff4fd2ac464d645af4adf7a6b279250fd4f6f7c9c29061c6047d10cd18315",
+  "differences": [
+    {
+      "file_offset": 4826117,
+      "native_va": 9023493,
+      "before": 32,
+      "after": 33
+    },
+    {
+      "file_offset": 4826160,
+      "native_va": 9023536,
+      "before": 32,
+      "after": 33
+    },
+    {
+      "file_offset": 4826201,
+      "native_va": 9023577,
+      "before": 32,
+      "after": 33
+    },
+    {
+      "file_offset": 4826242,
+      "native_va": 9023618,
+      "before": 32,
+      "after": 33
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 166,
+  "runtime_tested": false,
+  "scope": "Only an owned source copy changes. Full EXE compared bytewise; 166 fixtures execute revised TokenCount expectations. Quoted extraction uses an explicit D7 model, not native quote validation. No game/assets/profile changes."
+}
