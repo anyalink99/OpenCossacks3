@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "source": "pascal-replay-codecs/C3PacketCodecs.pas",
+  "original_source_sha256": "1d8725d66815d2428e8636489a4e53ec6141617530d1b97be01fa8fa007b1134",
+  "edited_source_sha256": "c09d939e308744d36b53a2caa62ff5bb3fe1524dabdda0872844dbf7c5dbda2a",
+  "edit": {
+    "method": "TPacketWire.WriteShortString",
+    "maximum_before": 255,
+    "maximum_after": 254
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "f5a04c53320ee12ce58a768614e712e5425866ec6f9def924ef2751b85495028",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 1784838,
+      "native_va": 5982214,
+      "before": 255,
+      "after": 254
+    },
+    {
+      "file_offset": 1784845,
+      "native_va": 5982221,
+      "before": 255,
+      "after": 254
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 1427,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Raw reader/loading backends and child serializers use explicit fixture models; no game/assets/profile changes."
+}

@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-map-state/C3MapState.pas",
+  "original_source_sha256": "680e8ae2957c5603590ea424b7d8313dbbb98cfa972b1a1d628113b30d3db77f",
+  "edited_source_sha256": "adbe1757dc64e1210aacb31df448365b40615f017ec2350e388bbbb947b7b5b3",
+  "edit": {
+    "method": "TSelectedIndex.SetIndex",
+    "invalid_sentinel_before": -1,
+    "invalid_sentinel_after": -2
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "610204581a0d0d195c7c5706ecea37e7089173db5031bd9b14081cfd762f46ea",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 1603587,
+      "native_va": 5800963,
+      "before": 255,
+      "after": 254
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 34857,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Index-list counts, season invalidation and script calls use explicit owned fixture callbacks; no natural game loading or backend equivalence is claimed."
+}

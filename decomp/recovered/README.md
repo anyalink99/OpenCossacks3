@@ -16,7 +16,7 @@ python decomp/decomp.py mixed build --project recovered
 Исходники: `pascal/`, `pascal-primitives*/`, `asm/`. Какие тела действительно
 используются, определяет `project.json`; неуспешные кандидаты не устанавливаются.
 
-1 326 Pascal-тел / 91 429 полных байт (88 017 внутри индекса)  отдельно
+1 426 Pascal-тел / 95 725 полных байт (92 313 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.
 [Математические преобразования](pascal-math-transform/README.md) добавляют
@@ -31,6 +31,13 @@ python decomp/decomp.py mixed build --project recovered
 1 968 indexed bytes из 50 проверенных адресов. Native/borrowed ownership,
 VMT-адаптация и ограничения правок описаны в руководстве модуля.
 Остальное — ASM и закреплённые opaque-блоки, не полный исходный Delphi игры.
+
+[Пакетные кодеки и секции состояния](pascal-replay-codecs/README.md) добавляют
+100 полное Pascal-тело / 4 296 indexed bytes: типизированный заголовок пакета,
+строковые/скалярные операции, загрузку записи повтора, пул пакетов и парные
+сериализаторы секций с явными native-границами. Проверки включают 1 427 owned
+fixtures, 200 отрицательных мутаций и 13 полных ABI spans. Это отдельный
+проверенный объём; дочерние payloads и диспетчер команд повторов ещё native.
 
 [Повторы, сохранения и карты](pascal-save-replay/README.md): 60 полных тел /
 4 543 indexed bytes + 172 independently owned handler bytes из 66 кандидатов.
@@ -89,3 +96,5 @@ python decomp/decomp.py batch init --source recovered --project .local/my-work
 [OSW search/copy](pascal-osw-search/README.md): 6 полных тел / 830 indexed + 16 outside-index байт. Копирование дерева, расширенный поиск, enabled-перечисления и ANSI-поиск символа; 347 owned checks, 22 negative checks и 13 полных stock ABI spans. Сложный native bracket parser, внешний поиск и binary writer остаются отдельными границами.
 
 [OSW indices](pascal-osw-indices/README.md): 3 полных тела / 1 234 indexed + 49 outside-index байт. Токены, скобки/запятые и канонический остаток; 166 owned checks, 30 negative checks и 15 полных RTL ABI. Нативное чтение кавычек сохраняется; его отличающаяся D7-модель не устанавливается и не считается исходником.
+
+[Paired map/script/player state](pascal-map-state/README.md): 37 complete bodies / 6 036 indexed + 44 outside-index bytes. Full map read/write, full and partial player writes, season records/selection and script global/callback order are installed. Native children, scene/environment and the player reader remain open. This and the preceding packet/state increment form a 137-function delivery.
