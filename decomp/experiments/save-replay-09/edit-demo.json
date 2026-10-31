@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-osw-properties/C3OSWProperties.pas",
+  "original_source_sha256": "c5ff70110a009af6a8d1c94abc9e13748367b6bbf5db6aba53824bc305373ead",
+  "edited_source_sha256": "da9d178ef6c2255f3d993235d317eeba4227517180c29e0cbaca8c6db642c3f9",
+  "edit": {
+    "method": "TNode.WriteDefaultInteger",
+    "policy_before": "Store every value unequal to Default",
+    "policy_after": "Store values greater than Default; #0 always writes Self"
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "5e5f8bde5aaf2e83e714959757a5a31cbc94e1ef1ff7404552efbb5d90d3098d",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4813278,
+      "native_va": 9010654,
+      "before": 117,
+      "after": 127
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 2053,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Native node storage/codec boundaries use explicit owned fixture models; no natural game loading or backend equivalence is claimed."
+}

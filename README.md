@@ -43,23 +43,23 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 31 октября 2026.** Проверенный Pascal покрывает **4,537981048% байтов
+**Обновлено: 31 октября 2026.** Проверенный Pascal покрывает **4,707235747% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 1 626 | 131 167 | 4,376% |
+| Pascal в основной сборке `recovered/` | 1 664 | 136 240 | 4,545% |
 | Дополнительный Pascal в проверенных экспериментах | 82 | 4 848 | 0,162% |
-| **Всего проверено из Pascal, без повторов** | **1 708** | **136 015** | **4,537981048%** |
+| **Всего проверено из Pascal, без повторов** | **1 746** | **141 088** | **4,707235747%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 3 886 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 4 103 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов. Всего Pascal охватывает 139 901 байт;
-внеиндексированные 3 886 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов. Всего Pascal охватывает 145 191 байт;
+внеиндексированные 4 103 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -67,7 +67,7 @@ Shared claims проверены на локальном bare remote и двух
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-4,537981048% нельзя считать точным процентом восстановления всего EXE.
+4,707235747% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -78,6 +78,18 @@ Shared claims проверены на локальном bare remote и двух
 сохранения/воспроизведения в движке пока не проверены.
 [API, формат и границы](decomp/recovered/pascal-replay-codecs/README.md),
 [полные доказательства](decomp/experiments/save-replay-04/proof.json).
+
+[OSW typed node properties](decomp/recovered/pascal-osw-properties/README.md)
+add **38 complete functions / 5 073 indexed + 217 outside-index bytes = 5 290 full bytes**,
+within the 10 000-byte ceiling. Scalar dispatch/defaults, vector/color properties,
+UTF-16 hex emission, multiline prefix handling, omission of default properties and
+detachment are installed in the main recovered project. Fresh complete native/MAP/CFG,
+18 stock ABI spans, seven codec identities, 2 056 owned fixture assertions and
+125 negative checks accompany the increment. The full-EXE edit demonstration changes
+one conditional-branch byte in the integer omission policy and passes revised fixtures.
+Document parsing/framing and native storage/conversion remain explicit boundaries;
+natural game save/replay loading is still untested.
+[Complete proof](decomp/experiments/save-replay-09/proof.json).
 
 [Camera, scene and script archive extensions](decomp/recovered/pascal-save-extensions/README.md)
 add **84 complete functions / 11 779 indexed + 251 outside-index bytes = 12 030 full bytes**.
@@ -733,4 +745,6 @@ The bounded environment increment adds 98 independent cleanup bytes outside the 
 
 Scene/composite batch 07 adds 81 independently proved cleanup bytes outside the fixed index; they are excluded from its percentage. At batch07, full source coverage was127,871 bytes including those outside the index.
 
-Archive batch08 adds251 independently proved cleanup/continuation bytes outside the fixed index. Current full source coverage is139,901 bytes; 3,886 outside-index bytes are excluded from its percentage.
+Archive batch08 adds251 independently proved cleanup/continuation bytes outside the fixed index. At batch08, full source coverage was139,901 bytes including3,886 outside-index bytes.
+
+OSW property batch09 adds217 independently proved cleanup/continuation bytes outside the fixed index. Current source coverage is145,191 full bytes, of which4,103 outside-index bytes are excluded from the indexed percentage.

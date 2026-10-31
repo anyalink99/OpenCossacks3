@@ -1,0 +1,55 @@
+{
+  "scope": "OSW properties increment only. Document parsing/framing, codec conversion and child storage remain native; no credit for unmatched candidates.",
+  "candidates": [
+    {
+      "va": 9002352,
+      "symbol": "C3OSWProperties.TNode.FullKey",
+      "reason": "body_size_differs"
+    },
+    {
+      "va": 8999912,
+      "symbol": "C3OSWProperties.NumericSection",
+      "reason": "instruction_boundaries_differ"
+    },
+    {
+      "va": 9006292,
+      "symbol": "C3OSWProperties.TNode.ReadVector4",
+      "reason": "body_size_differs"
+    },
+    {
+      "va": 9009080,
+      "symbol": "C3OSWProperties.TNode.SerializeVector3",
+      "reason": "body_size_differs"
+    },
+    {
+      "va": 9019020,
+      "symbol": "C3OSWDocument.TDocumentArchive.SaveBinary",
+      "reason": "body_size_differs"
+    },
+    {
+      "va": 9009652,
+      "symbol": "C3OSWProperties.TNode.ReadIntegerList",
+      "reason": "body_size_differs"
+    },
+    {
+      "va": 9010376,
+      "symbol": "C3OSWProperties.TNode.WriteIntegerList",
+      "reason": "body_size_differs"
+    },
+    {
+      "va": 9011204,
+      "symbol": "C3OSWProperties.TNode.ReadSet",
+      "reason": "body_size_differs"
+    },
+    {
+      "va": 9011576,
+      "symbol": "C3OSWProperties.TNode.WriteSet",
+      "reason": "body_size_differs"
+    },
+    {
+      "va": 9000428,
+      "symbol": "C3OSWProperties.DecodeWide",
+      "reason": "non_address_bytes_differ"
+    }
+  ]
+}
