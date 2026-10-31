@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-player-graph/C3ObjectGraph.pas",
+  "original_source_sha256": "0d5ae8d8230b091affb8d771030f9e1e7aa2f54866db07af341370deb075fd47",
+  "edited_source_sha256": "cee13d3ca8e15e1202f41049ab05a22aa5e4248b047ebe3a8fb9a8c82711f0c9",
+  "edit": {
+    "method": "TObjectPayload.Load",
+    "forced_flag150_before": false,
+    "forced_flag150_after": true
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "a7fbc2aa81a8beaf58e4dae2679c7bf101d03fbbd63d3e7b0cd72fddba1ce65c",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 3963242,
+      "native_va": 8160618,
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 8243,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Native object storage, factories/codecs and services use explicit owned fixture models; no natural game loading, active-state playback or native backend equivalence is claimed."
+}

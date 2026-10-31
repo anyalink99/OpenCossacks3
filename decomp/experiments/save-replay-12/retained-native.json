@@ -1,0 +1,69 @@
+{
+  "candidates_deferred": [
+    {
+      "va": 7922676,
+      "indexed_bytes": 67
+    },
+    {
+      "va": 7922880,
+      "indexed_bytes": 567
+    },
+    {
+      "va": 7924796,
+      "indexed_bytes": 212
+    },
+    {
+      "va": 7925620,
+      "indexed_bytes": 790
+    },
+    {
+      "va": 7927960,
+      "indexed_bytes": 22
+    },
+    {
+      "va": 7928076,
+      "indexed_bytes": 122
+    },
+    {
+      "va": 7928216,
+      "indexed_bytes": 100
+    },
+    {
+      "va": 7928356,
+      "indexed_bytes": 23
+    },
+    {
+      "va": 7933200,
+      "indexed_bytes": 355
+    },
+    {
+      "va": 8061948,
+      "indexed_bytes": 147
+    },
+    {
+      "va": 8126940,
+      "indexed_bytes": 128
+    },
+    {
+      "va": 8434520,
+      "indexed_bytes": 602
+    },
+    {
+      "va": 8677848,
+      "indexed_bytes": 105
+    },
+    {
+      "va": 8797244,
+      "indexed_bytes": 203
+    },
+    {
+      "va": 8800532,
+      "indexed_bytes": 119
+    },
+    {
+      "va": 8804908,
+      "indexed_bytes": 288
+    }
+  ],
+  "reason": "This increment installs the main recursive object payload loader. Player constructor/load, queued reference resolution, factories and child codecs remain separate native work; no credit is assigned to their typed facades or opt-in models."
+}

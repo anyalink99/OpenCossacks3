@@ -27,7 +27,8 @@
     "decomp/experiments/save-replay-08/proof.json": "decomp/experiments/save-replay-08/verify.py",
     "decomp/experiments/save-replay-09/proof.json": "decomp/experiments/save-replay-09/verify.py",
     "decomp/experiments/save-replay-10/proof.json": "decomp/experiments/save-replay-10/verify.py",
-    "decomp/experiments/save-replay-11/proof.json": "decomp/experiments/save-replay-11/verify.py"
+    "decomp/experiments/save-replay-11/proof.json": "decomp/experiments/save-replay-11/verify.py",
+    "decomp/experiments/save-replay-12/proof.json": "decomp/experiments/save-replay-12/verify.py"
   },
   "experiments": [
     "decomp/experiments/glscene-data-01/proof.json",
@@ -51,7 +52,8 @@
     "decomp/experiments/save-replay-08/proof.json",
     "decomp/experiments/save-replay-09/proof.json",
     "decomp/experiments/save-replay-10/proof.json",
-    "decomp/experiments/save-replay-11/proof.json"
+    "decomp/experiments/save-replay-11/proof.json",
+    "decomp/experiments/save-replay-12/proof.json"
   ],
   "functions": [
     {
@@ -23336,6 +23338,25 @@
     {
       "indexed_ranges": [
         [
+          8159652,
+          8164919
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-12/proof.json",
+        "recovered/project.json:set56"
+      ],
+      "ranges": [
+        [
+          8159652,
+          8164936
+        ]
+      ],
+      "va": 8159652
+    },
+    {
+      "indexed_ranges": [
+        [
           8169248,
           8169249
         ]
@@ -32593,11 +32614,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 4.8599419869760965,
-    "full_proved_bytes": 149928,
-    "indexed_bytes": 145665,
-    "outside_index_bytes": 4263,
-    "unique_bodies": 1761,
-    "unique_indexed_bodies": 1757
+    "byte_percentage": 5.035669268377964,
+    "full_proved_bytes": 155212,
+    "indexed_bytes": 150932,
+    "outside_index_bytes": 4280,
+    "unique_bodies": 1762,
+    "unique_indexed_bodies": 1758
   }
 }
