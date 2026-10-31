@@ -1,0 +1,1 @@
+library ValuesProbe;uses C3OSWProperties,C3OSWValues;procedure Retain(N:TNode;D:TDocumentHandle;S:TStreamHandle;A:TVector4;var B:TSerialVector3;C:TComponentCount);begin N.ReadVector4('',@A,C);N.SerializeVector3(@B,'',C);N.DecodeWide;NumericSection('');SaveBinary(D,S);end;exports Retain;begin end.

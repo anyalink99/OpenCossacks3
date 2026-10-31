@@ -84,10 +84,11 @@ string serialization, name comparison, numeric-key classification, directory
 extraction and filesystem entry points remain native facades with zero credit.
 Stock ABI identities and carrier records earn no separate source coverage.
 
-Supported edits include text framing/order, compact versus expanded path policy,
-line-prefix policy and stricter named-set capacity. Preserve the documented ABI,
-managed ownership and native child factories. The edit demonstration reduces the
-maximum set buffer width8->7: one comparison immediate changes in the full EXE and
+The verified supported edit is stricter named-set capacity. Text framing/order,
+compact/expanded path and prefix policy are source extension points requiring
+fresh link/bounds/behavior checks for each change, particularly new string data.
+Preserve the documented ABI, managed ownership and native child factories.
+The edit demonstration reduces the maximum set buffer width8->7: one comparison immediate changes in the full EXE and
 revised fixture expectations pass. Wire/layout or native codec changes need new
 independent evidence. Binary writer status, dotted/indexed lookup, vector helpers,
 wide decoder, FullKey, numeric classifier and set writing remain unfinished.
