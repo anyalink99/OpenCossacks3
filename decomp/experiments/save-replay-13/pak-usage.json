@@ -1,0 +1,43 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "source_credit": false,
+  "native_call_edges": [
+    {
+      "caller": 4993788,
+      "instruction": 4993899,
+      "target": 4995468
+    },
+    {
+      "caller": 4995468,
+      "instruction": 4995482,
+      "target": 9031296
+    },
+    {
+      "caller": 4995496,
+      "instruction": 4995518,
+      "target": 9031396
+    },
+    {
+      "caller": 4995532,
+      "instruction": 4995612,
+      "target": 9031156
+    },
+    {
+      "caller": 4996344,
+      "instruction": 4996360,
+      "target": 9031460
+    }
+  ],
+  "property": {
+    "class": "TOSWApplicationFileIO",
+    "name": "PakCollect",
+    "field_offset": 56,
+    "type": "TOSWPakCollection"
+  },
+  "snapshot_observation": {
+    "pak_files_found": 0,
+    "direct_script_or_configuration_calls_found": 0,
+    "scope": "Supplied local game snapshot, case-insensitive .pak filenames and PakCollect/OSWPak/.pak/LoadPak/AddPak in script/pas/lua/cfg/ini/txt/xml text; absence does not prove unused engine support"
+  },
+  "interpretation": "Native shared file-open path tries application archive collection before ordinary disk fallback. Direct script exposure and archive mounting in the supplied snapshot are not established."
+}

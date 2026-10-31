@@ -43,23 +43,25 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 31 октября 2026.** Проверенный Pascal покрывает **5,035669268% байтов
+**Обновлено: 31 октября 2026.** Проверенный Pascal покрывает **5,437369756% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 1 680 | 146 084 | 4,874% |
+| Pascal в основной сборке `recovered/` | 1 734 | 158 124 | 5,276% |
 | Дополнительный Pascal в проверенных экспериментах | 82 | 4 848 | 0,162% |
-| **Всего проверено из Pascal, без повторов** | **1 762** | **150 932** | **5,035669268%** |
+| **Всего проверено из Pascal, без повторов** | **1 816** | **162 972** | **5,437369756%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 4 280 байт вне индекса: 30 байт прежних
+Batch13 adds 432 outside-index bytes to the previously documented 4,280 bytes.
+
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 4 712 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов. Всего Pascal охватывает 155 212 байт;
-внеиндексированные 4 280 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов. Всего Pascal охватывает 167 684 байт;
+внеиндексированные 4 712 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -67,7 +69,7 @@ Shared claims проверены на локальном bare remote и двух
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-5,035669268% нельзя считать точным процентом восстановления всего EXE.
+5,437369756% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -78,6 +80,20 @@ Shared claims проверены на локальном bare remote и двух
 сохранения/воспроизведения в движке пока не проверены.
 [API, формат и границы](decomp/recovered/pascal-replay-codecs/README.md),
 [полные доказательства](decomp/experiments/save-replay-04/proof.json).
+
+[Player/terrain/OSW/PAK increment](decomp/recovered/pascal-save-state/README.md)
+adds **54 complete functions /12 040 indexed +432 outside-index =12 472 full bytes**.
+Player/command state, machine values, decal loading, legacy/current terrain grids,
+56 boundary geometry updates, OSW utilities and PAK resource streams are installed
+in the recovered EXE. 10 250 owned fixture checks accompany full native/MAP/CFG,
+stock ABI and managed runtime-descriptor proofs. Cliff/water arrays are borrowed
+class references. The empty SetSize and all 16 deferred candidates earn no credit.
+A controlled terrain flagF0 edit changes one full-EXE byte and passes revised
+fixtures. Native rendering, natural saves/replays and direct script PAK access
+remain unverified. PAK is wired into the engine's common file-open path; that does
+not demonstrate that this supplied asset snapshot mounts an archive.
+[Complete proof](decomp/experiments/save-replay-13/proof.json),
+[full-EXE edit evidence](decomp/experiments/save-replay-13/edit-demo.json).
 
 [Recursive player object payload loader](decomp/recovered/pascal-player-graph/README.md)
 adds **1 complete function /5 267 indexed +17 outside-index bytes =5 284 full bytes**.
@@ -329,6 +345,7 @@ API и native-границы описаны в [модуле преобразо�
 
 | Модуль и объём | Готовность | Следующая проверяемая цель |
 | --- | --- | --- |
+| Player/terrain/OSW/PAK: 54 bodies /12 472 bytes | Integrated: byte proof, owned fixtures and source edit to full EXE | Native mesh/normals, reference dispatch and natural save/replay validation; 16 candidates remain native |
 | Импорт вариаций и OSW-узлы, вторая пачка этапа 1: 16 из 19 кандидатов | Интегрированы exact-тела, 70 owned / 22 negative checks, exact EXE и однобайтовая sharing-mode правка | Три byte-matching отказа, native lexer/converters и остальные дочерние графы; этап 1 не завершён |
 | Граф замков/стен, первая пачка этапа 1: 60 тел | Интегрирован; полные MAP/CFG/ABI proofs, exact EXE, 86 owned checks, 66 negative checks и проверяемая naming-правка | Оставшиеся конструкторы, импорт пресетов/вариаций и другие дочерние графы; естественная загрузка/геометрия отдельно |
 | GLScene lifecycle/texture continuation, 22 тела | Интегрирован; полные MAP/CFG/identity proofs, 6 728 CPU checks, 64 constructor unwinds и negative tests | Проверяемые edits и engine/render lifecycle; private ABI views не являются owning типами |

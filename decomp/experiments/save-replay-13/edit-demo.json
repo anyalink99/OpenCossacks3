@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-save-state/C3TerrainState.pas",
+  "original_source_sha256": "36eb2f43c9352ff29da92896a3293c2fcea4e6f03e57fa5099954418c8d4ffc2",
+  "edited_source_sha256": "c476b5cc492613f456bf05582e66b1f43d56fb349332eca348968b2694578af3",
+  "edit": {
+    "method": "TTerrainRender.Update",
+    "forced_flagF0_before": false,
+    "forced_flagF0_after": true
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "fc7bff4df2a27d602ce7305cd524267ce6c7a9130ea70b5714d94627805876d9",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 3647459,
+      "native_va": 7844835,
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 10250,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Native object storage, factories/codecs and services use explicit owned fixture models; no natural game loading, active-state playback or native backend equivalence is claimed."
+}

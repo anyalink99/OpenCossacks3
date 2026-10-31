@@ -1,0 +1,92 @@
+{
+  "claimed_indexed_candidates": 69,
+  "claimed_indexed_bytes": 19574,
+  "accepted_indexed_bodies": 53,
+  "accepted_indexed_bytes": 12040,
+  "supplemental_unindexed_read_bytes": 152,
+  "full_native_bytes": 12472,
+  "hard_full_native_byte_limit": 30000,
+  "candidates_deferred": [
+    {
+      "va": 7386444,
+      "indexed_bytes": 1349,
+      "reason": "Typed script value dispatch still native; no complete source/CFG proof in this increment"
+    },
+    {
+      "va": 7845604,
+      "indexed_bytes": 695,
+      "reason": "Editable geometry draft did not match register allocation/full body; native mesh rebuild retained"
+    },
+    {
+      "va": 7922880,
+      "indexed_bytes": 567,
+      "reason": "Player allocation and initialization constructor remains native"
+    },
+    {
+      "va": 7933200,
+      "indexed_bytes": 355,
+      "reason": "Embedded indirect case jump table is unsupported by the unchanged linker/CFG checker"
+    },
+    {
+      "va": 8061948,
+      "indexed_bytes": 147,
+      "reason": "One-except exception envelope is unsupported by the unchanged linker"
+    },
+    {
+      "va": 8442080,
+      "indexed_bytes": 1113,
+      "reason": "Material/cell mesh reconstruction remains native"
+    },
+    {
+      "va": 8443436,
+      "indexed_bytes": 1776,
+      "reason": "Terrain normal reconstruction remains native"
+    },
+    {
+      "va": 9002352,
+      "indexed_bytes": 126,
+      "reason": "Parent-path draft differs in register allocation; native method retained"
+    },
+    {
+      "va": 9011576,
+      "indexed_bytes": 225,
+      "reason": "Set serialization draft differs in ABI/register allocation; native method retained"
+    },
+    {
+      "va": 9019272,
+      "indexed_bytes": 496,
+      "reason": "Nested OSW property selector remains native"
+    },
+    {
+      "va": 9021544,
+      "indexed_bytes": 125,
+      "reason": "Hex prefix strip draft differs in register allocation; native facade with opt-in fixture model retained"
+    },
+    {
+      "va": 9030784,
+      "indexed_bytes": 7,
+      "reason": "Original empty SetSize override; excluded from source credit by policy"
+    },
+    {
+      "va": 9031136,
+      "indexed_bytes": 19,
+      "reason": "Pool item getter draft differs in register allocation; native facade retained"
+    },
+    {
+      "va": 9033088,
+      "indexed_bytes": 273,
+      "reason": "Adjacent UTF-8 decoder is separate from PAK; remains native"
+    },
+    {
+      "va": 9033400,
+      "indexed_bytes": 65,
+      "reason": "Adjacent class/cast error raising remains native"
+    },
+    {
+      "va": 9033840,
+      "indexed_bytes": 196,
+      "reason": "Adjacent OSW error raising remains native"
+    }
+  ],
+  "source_credit": "Only complete full_pascal_exact entries; empty overrides, facades, drafts, DLL/DCU identities and fixture models earn none."
+}
