@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "source": "pascal-save-extensions/C3StateHelpers.pas",
+  "original_source_sha256": "8fc50b11668f31046eac944fe50df74b59853d138fce09c6713604c38041c56c",
+  "edited_source_sha256": "0dc679319c100927486a91d2b07884ede43fac75bc1abe6d550a3666dd88bc99",
+  "edit": {
+    "method": "TFogView.SetMode14",
+    "minimum_before": 3,
+    "minimum_after": 4
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "4fc3df31c736b444d881056988192820bda2c6ec766a7cc9a0899067e6ce395e",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 1622074,
+      "native_va": 5819450,
+      "before": 3,
+      "after": 4
+    },
+    {
+      "file_offset": 1622080,
+      "native_va": 5819456,
+      "before": 3,
+      "after": 4
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 1095,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Native camera/list boundaries and string framing use explicit owned fixture models; no natural game loading or backend equivalence is claimed."
+}
