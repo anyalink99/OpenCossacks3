@@ -43,25 +43,26 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 31 октября 2026.** Проверенный Pascal покрывает **5,437369756% байтов
+**Обновлено: 31 октября 2026.** Проверенный Pascal покрывает **5,694004320% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 1 734 | 158 124 | 5,276% |
+| Pascal в основной сборке `recovered/` | 1 765 | 165 816 | 5,532256482% |
 | Дополнительный Pascal в проверенных экспериментах | 82 | 4 848 | 0,162% |
-| **Всего проверено из Pascal, без повторов** | **1 816** | **162 972** | **5,437369756%** |
+| **Всего проверено из Pascal, без повторов** | **1 847** | **170 664** | **5,694004320%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
-Batch13 adds 432 outside-index bytes to the previously documented 4,280 bytes.
+Batch13 adds 432 outside-index bytes to the previously documented 4,280 bytes;
+batch14 adds another 75 bytes (4,787 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 4 712 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 4 787 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов. Всего Pascal охватывает 167 684 байт;
-внеиндексированные 4 712 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов. Всего Pascal охватывает 175 451 байт;
+внеиндексированные 4 787 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -69,7 +70,7 @@ Batch13 adds 432 outside-index bytes to the previously documented 4,280 bytes.
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-5,437369756% нельзя считать точным процентом восстановления всего EXE.
+5,694004320% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -94,6 +95,19 @@ remain unverified. PAK is wired into the engine's common file-open path; that do
 not demonstrate that this supplied asset snapshot mounts an archive.
 [Complete proof](decomp/experiments/save-replay-13/proof.json),
 [full-EXE edit evidence](decomp/experiments/save-replay-13/edit-demo.json).
+
+Batch14 installs 31 terrain reconstruction bodies (7,692 indexed / 7,767 full
+native bytes): height grids and seams, border mesh, cell patterns, split/material
+selection, cliff/water reconstruction and proxy constructors. Two small unmatched
+helpers stay native. The module has typed borrowed views and explicit native
+ownership/graphics boundaries. 7,006 owned fixture checks exercise the connected
+reconstruction graph; actual rendered output and natural game loading remain
+untested. The controlled source edit rebuilds a complete EXE and checks revised
+fixture behavior; it is separate from the unchanged byte-matching build.
+[Module/API guide](decomp/recovered/pascal-terrain-mesh/README.md),
+[complete proof](decomp/experiments/save-replay-14/proof.json),
+[full-EXE edit evidence](decomp/experiments/save-replay-14/edit-demo.json).
+
 
 [Recursive player object payload loader](decomp/recovered/pascal-player-graph/README.md)
 adds **1 complete function /5 267 indexed +17 outside-index bytes =5 284 full bytes**.

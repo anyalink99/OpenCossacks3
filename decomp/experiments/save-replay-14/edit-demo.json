@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-terrain-mesh/C3TerrainMesh.pas",
+  "original_source_sha256": "0439dd4c988a6a9f6916553828e8000a2b02623233a04852dca1f7c3d92e7298",
+  "edited_source_sha256": "872e6770cd86d79f4e67efd382b46d696cc2eebd6fb0c3db75d170cbf350f7cf",
+  "edit": {
+    "method": "TTerrainRender.RebuildMesh",
+    "forced_flagF0_before": true,
+    "forced_flagF0_after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "ccd53d68207ecf361ea1ed28b5e1c09ed8890fd46175e202d92b243dcf749f40",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 3648917,
+      "native_va": 7846293,
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 7006,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Native object storage, factories/codecs and services use explicit owned fixture models; no natural game loading, active-state playback or native backend equivalence is claimed."
+}
