@@ -98,3 +98,5 @@ python decomp/decomp.py batch init --source recovered --project .local/my-work
 [OSW indices](pascal-osw-indices/README.md): 3 полных тела / 1 234 indexed + 49 outside-index байт. Токены, скобки/запятые и канонический остаток; 166 owned checks, 30 negative checks и 15 полных RTL ABI. Нативное чтение кавычек сохраняется; его отличающаяся D7-модель не устанавливается и не считается исходником.
 
 [Paired map/script/player state](pascal-map-state/README.md): 37 complete bodies / 6 036 indexed + 44 outside-index bytes. Full map read/write, full and partial player writes, season records/selection and script global/callback order are installed. Native children, scene/environment and the player reader remain open. This and the preceding packet/state increment form a 137-function delivery.
+
+[Bounded environment serialization](pascal-environment-state/README.md): 38 complete functions / 9 438 indexed + 98 outside-index = 9 536 full native bytes, within the user cap of 10 000. Calendar, sky/fog, air/wind, cloud/light and container pairs are installed. Owned fixture and native backend boundaries remain explicit.

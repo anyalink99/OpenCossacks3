@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-environment-state/C3EnvironmentState.pas",
+  "original_source_sha256": "5f20e33202afaaa4cd1dbc58e969bd4d2ee579404140bb478c42b1cc8f1b151e",
+  "edited_source_sha256": "4a844ecbcd6b71b32cb4fd5225f7194ab1015ec57bf40ab37ba24b0fc5ae0284",
+  "edit": {
+    "method": "TAirPart.SetWeather",
+    "maximum_before": 99,
+    "maximum_after": 98
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "000103cd30b69bcd7227c02167ac2b036823120518fba0896df31f4ccb9d9cab",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 1629915,
+      "native_va": 5827291,
+      "before": 99,
+      "after": 98
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 164,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Strings, fog/color setters, sky payload and scalar helper facades use explicit owned fixture models; no natural game loading or backend equivalence is claimed."
+}
