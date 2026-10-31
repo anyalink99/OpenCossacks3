@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-scene-state/C3MachineState.pas",
+  "original_source_sha256": "bea8ed840f44f43447215c66dcbc808fa7c84cf36f18ac5b7bb1f5d4cf5be70c",
+  "edited_source_sha256": "611b8d2688047f5ee96834967d4bc4e5481061649971b81082e70cc2852e0e5d",
+  "edit": {
+    "method": "TState.HasCode",
+    "mask_before": 16,
+    "mask_after": 32
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "3be391dd1daedc83997a7a6dd4dd4555e158d438ed6841252c778033133b8f40",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4603019,
+      "native_va": 8800395,
+      "before": 16,
+      "after": 32
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 320,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. Revised Delphi fixture expectations pass. Composite setters, native state boundaries and string framing use explicit owned fixture models; no natural game loading or backend equivalence is claimed."
+}
