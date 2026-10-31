@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "pascal-terrain-osw/C3OSWProfiles.pas",
+  "original_source_sha256": "04067197bfe9e82207d24eb2fac855b4c2cef0d3decc34ec53e323aba8800113",
+  "edited_source_sha256": "7ab93dea55a22ca2de57a6f1662aea1cca833e69d1fa81a04f57d1b9c00b72af",
+  "edit": {
+    "method": "TGUIControl.Save",
+    "hint_line_prefix_before": true,
+    "hint_line_prefix_after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "0309d114fe137cadb7d5dab80f4be5345721d1911ea95e75ca1c8bf9a5804c1c",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4626721,
+      "native_va": 8824097,
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 75853,
+  "runtime_tested": false,
+  "scope": "Owned source copy and complete EXE only. GUI hint semicolon-prefix policy changes True to False; revised owned OSW tree expectations pass. Native storage/factories/services are explicit models; natural GUI loading, rendering and replay execution are untested."
+}
