@@ -1,0 +1,1 @@
+library TypedValueProbe;uses C3TypedState;procedure Force;var C:TContext;V:TTypeView;begin C:=nil;V:=nil;C.UntrackArrays(V);TSerialTypes(nil).CollectArrays(V);C.IsExternal('');C.Filtered('');C.ReadSerialized(nil,V,'',nil,True);end;exports Force;begin end.

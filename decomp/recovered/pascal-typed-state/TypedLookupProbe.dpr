@@ -1,0 +1,1 @@
+library TypedLookupProbe;uses C3TypedState;procedure Force;begin TCallbackTable(nil).FindName('');TCallbackTable(nil).FindType(nil);TContext(nil).NameCallback('');TContext(nil).SizeCallback(nil);end;exports Force;begin end.

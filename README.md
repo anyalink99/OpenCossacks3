@@ -43,26 +43,27 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 1 ноября 2026.** Проверенный Pascal покрывает **5,831429927% байтов
+**Обновлено: 1 ноября 2026.** Проверенный Pascal покрывает **6,052899016% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 1 793 | 169 935 | 5,669682089% |
+| Pascal в основной сборке `recovered/` | 1 825 | 176 573 | 5,891151179% |
 | Дополнительный Pascal в проверенных экспериментах | 82 | 4 848 | 0,162% |
-| **Всего проверено из Pascal, без повторов** | **1 875** | **174 783** | **5,831429927%** |
+| **Всего проверено из Pascal, без повторов** | **1 907** | **181 421** | **6,052899016%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
 Batch13 adds 432 outside-index bytes to the previously documented 4,280 bytes;
-batch14 adds another 75 bytes (4,787 total); batch15 adds 27 bytes (4,814 total).
+batch14 adds another 75 bytes (4,787 total); batch15 adds 27 bytes (4,814 total);
+batch16 adds 270 bytes of case tables/finally ownership (5,084 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 4 814 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 084 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов. Всего Pascal охватывает 179 597 байт;
-внеиндексированные 4 814 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов. Всего Pascal охватывает 186 505 байт;
+внеиндексированные 5 084 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -70,7 +71,7 @@ batch14 adds another 75 bytes (4,787 total); batch15 adds 27 bytes (4,814 total)
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-5,831429927% нельзя считать точным процентом восстановления всего EXE.
+6,052899016% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -120,6 +121,20 @@ verifies revised OSW-tree behavior, separately from the unchanged exact baseline
 [Module/API guide](decomp/recovered/pascal-terrain-osw/README.md),
 [complete proof](decomp/experiments/save-replay-15/proof.json),
 [full-EXE edit evidence](decomp/experiments/save-replay-15/edit-demo.json).
+
+Batch16 installs **32 typed script-state persistence bodies /6,638 indexed +270
+outside-index =6,908 full bytes** within the 30,000-byte cap. The complete
+`0070B54C` reader, size/write path, callback registry and selected OSW-node paths
+are editable in the main recovered EXE. Every dense-case table cell and reachable
+instruction is proved. 14,839 owned checks, 148 negative checks and legacy-backend
+AST equivalence accompany a three-method nested callback edit: exactly three EXE
+bytes change and the revised fixtures pass. Native object ownership, parser,
+interpreter callbacks and unproven kernels remain explicit boundaries. Natural
+engine saves/replays are untested.
+[Module/API guide](decomp/recovered/pascal-typed-state/README.md),
+[complete proof](decomp/experiments/save-replay-16/proof.json),
+[full-EXE edit evidence](decomp/experiments/save-replay-16/edit-demo.json).
+
 
 
 [Recursive player object payload loader](decomp/recovered/pascal-player-graph/README.md)
@@ -373,6 +388,7 @@ API и native-границы описаны в [модуле преобразо�
 | Модуль и объём | Готовность | Следующая проверяемая цель |
 | --- | --- | --- |
 | Terrain backend / OSW, batch15: 28 bodies /4 146 bytes | Integrated: complete byte proof, 75 853 owned checks, 68 negative checks and GUI Hint edit to full EXE | Six unmatched kernels, script value case-table evidence, natural loading/rendering/network/replay validation |
+| Typed script persistence, batch16: 32 bodies /6 908 bytes | Integrated and editable: complete code/table proofs, 14 839 owned checks, 148 negatives and consistent size/write/read edit to full EXE | Native parser/interpreter/storage, four deferred kernels, natural save/load and replay execution |
 | Terrain mesh/cell reconstruction, batch14: 31 bodies /7 767 bytes | Integrated: full MAP/CFG proof, 7 006 owned checks, exact EXE and source edit evidence | Further native dependencies; natural terrain rendering remains untested |
 | Player/terrain/OSW/PAK: 54 bodies /12 472 bytes | Integrated: byte proof, owned fixtures and source edit to full EXE | Terrain follow-ups above extend this increment; reference dispatch and natural save/replay validation remain |
 | Импорт вариаций и OSW-узлы, вторая пачка этапа 1: 16 из 19 кандидатов | Интегрированы exact-тела, 70 owned / 22 negative checks, exact EXE и однобайтовая sharing-mode правка | Три byte-matching отказа, native lexer/converters и остальные дочерние графы; этап 1 не завершён |

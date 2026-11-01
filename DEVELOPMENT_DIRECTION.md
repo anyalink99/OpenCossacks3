@@ -209,3 +209,24 @@ python decomp/decomp.py mixed build --project recovered
 конкретный шаг. При разрешённом замере квоты хранить обезличенные снимки одного
 окна и показывать видимую разницу процентных пунктов; это не точный расход
 токенов модели и не прогноз стоимости всей игры.
+
+
+## Typed script-state increment (1 November 2026)
+
+Batch16 adds 32 complete bodies (6,638 indexed +270 outside-index =6,908 full
+native bytes) within the current 30,000-byte cap. The useful boundary is typed
+value persistence: binary size/write/read, changed class/array schemas, callback
+registration and selected OSW-node export/import. The complete reader and registry
+are installed in the main recovered project. Source -> complete EXE -> owned
+fixture behavior includes a consistent three-method nested callback policy edit.
+The versioned case backend preserves all legacy build paths and frozen checker
+hashes; complete code and table data are proved rather than masked.
+
+14,839 owned CPU checks and 148 negative checks do not establish natural engine
+save/load or replay behavior. Native parser, interpreter, allocation/VMT and
+storage boundaries remain. Four unmatched kernels are listed in evidence; their
+drafts stay ignored. The next useful step is the retained schema/copy/lifecycle
+path and execution of real script callbacks on an owned snapshot, with the scope
+and ownership contracts in [the module guide](decomp/recovered/pascal-typed-state/README.md).
+The current source axis is 181,421 /2,997,258 =6.052899016%; the denominator and
+historical frozen reports are unchanged.

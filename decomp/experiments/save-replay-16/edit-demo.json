@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "source": "pascal-typed-state/C3TypedState.pas",
+  "original_source_sha256": "bb6092320ab75a72efad8def2f60ee067dca0e58cc09a34e813e2b8031eb8c0d",
+  "edited_source_sha256": "e88b32e45ae63aa58fa05c9e0c6bc83cce8b3fb1143165c6fe4aadfc09255928",
+  "edit": {
+    "policy": "Nested class field callbacks",
+    "methods": [
+      "TContext.ValueSize",
+      "TContext.WriteValue",
+      "TContext.ReadValue"
+    ],
+    "before": true,
+    "after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "717b2840c0b6713f231d188346e93d9a9e5217a8d7bf3cbcef72cfff4b621973",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 3188610,
+      "native_va": 7385986,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "file_offset": 3188975,
+      "native_va": 7386351,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "file_offset": 3189716,
+      "native_va": 7387092,
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 14839,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. All three source methods switch nested-field callbacks off together; size/write/read remain consistent. Revised owned nested fixtures pass. Natural engine save/load, native interpreter callbacks and replay execution are untested."
+}

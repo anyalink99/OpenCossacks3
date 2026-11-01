@@ -1,0 +1,1 @@
+library TypedNodeProbe;uses C3TypedState;procedure Force;var C:TContext;V:TTypeView;N:TParserNode;begin C:=nil;V:=nil;N:=nil;C.UsesType(V);C.SaveValueNode(N,'',V,nil,True,True);C.LoadValueNode(N,V,nil);C.SaveNodes(N,'',True,False,True);C.DataByName('','');end;exports Force;begin end.
