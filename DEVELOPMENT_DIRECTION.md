@@ -230,3 +230,17 @@ path and execution of real script callbacks on an owned snapshot, with the scope
 and ownership contracts in [the module guide](decomp/recovered/pascal-typed-state/README.md).
 The current source axis is 181,421 /2,997,258 =6.052899016%; the denominator and
 historical frozen reports are unchanged.
+
+## Typed value lifetime and descriptor storage (batch17)
+
+The next integrated increment adds 62 complete bodies /3,385 full native bytes
+(3,357 indexed +28 finally-continuation bytes). Typed payload allocation,
+initialization/finalization, descriptor storage/name/parent lookup, child schema
+completion and callback adapters now have editable source in the main project.
+The already accepted argument-count getter is reused without duplicate credit.
+The complete EXE retains its original hash; an owned callback-arity edit changes
+one full-EXE byte and passes revised CPU fixtures. 5,120 checks and 180 negatives
+do not claim natural game save/replay execution. CopyValue, two loaders and the
+argument getter remain native; unmatched drafts and generated binaries are ignored.
+Coverage is 184,778 /2,997,258 =6.164901387%. The denominator and earlier frozen
+reports are unchanged. See [API, ownership and native boundaries](decomp/recovered/pascal-typed-lifecycle/README.md).

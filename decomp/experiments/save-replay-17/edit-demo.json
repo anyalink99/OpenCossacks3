@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-typed-lifecycle/C3TypedCallbacks.pas",
+  "original_source_sha256": "4188aa5282f6ffbb2773e349d3c2e97feb0b9e6b66289d830b7822c725e0fcee",
+  "edited_source_sha256": "0737f55974adf9766047f6cc743927b4e69d3db53c293ee0b81dbfe3fdbe968d",
+  "edit": {
+    "policy": "Admit measure callbacks with fewer than five arguments instead of fewer than six",
+    "before_exclusive_limit": 6,
+    "after_exclusive_limit": 5
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "e4ab47bcf0325ce3aaa5502ae4e871215ca41250a468ee187b67bf5d04d5aebb",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 3203126,
+      "native_va": 7400502,
+      "before": 6,
+      "after": 5
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 5120,
+  "model_calls": 1375,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures verify that five-argument measure callbacks now return zero without invocation; callback argument order, read/write/skip policies and all lifetime/schema fixtures remain checked. The edited game EXE and natural save/replay behavior are not executed."
+}

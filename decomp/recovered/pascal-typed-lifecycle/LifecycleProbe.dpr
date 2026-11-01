@@ -1,0 +1,1 @@
+library LifecycleProbe;uses C3TypedLifecycle;procedure Force;var C:TContext;V:TLifeType;P:Pointer;begin C:=nil;V:=nil;P:=nil;C.InitializeValue(V,P);C.FinalizeValue(V,P);AllocateValue(C,V,P,True,True);C.ReleaseValue(V,P,True);PrepareTypes(C);end;exports Force;begin end.

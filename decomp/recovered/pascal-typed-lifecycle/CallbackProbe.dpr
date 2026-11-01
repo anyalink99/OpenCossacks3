@@ -1,0 +1,1 @@
+library CallbackProbe;uses C3TypedCallbacks;procedure Force;var C:TCallback;begin C:=nil;C.WriteData(nil,nil,nil,nil,nil);C.ReadData(nil,nil,nil,nil,nil,nil,nil);C.Measure(nil,nil,nil,nil);C.SkipData(nil,nil,nil,nil);end;exports Force;begin end.
