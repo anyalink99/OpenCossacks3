@@ -244,3 +244,19 @@ do not claim natural game save/replay execution. CopyValue, two loaders and the
 argument getter remain native; unmatched drafts and generated binaries are ignored.
 Coverage is 184,778 /2,997,258 =6.164901387%. The denominator and earlier frozen
 reports are unchanged. See [API, ownership and native boundaries](decomp/recovered/pascal-typed-lifecycle/README.md).
+
+## Array schema creation and queued post callbacks (batch18)
+
+The integrated source increment adds 15 complete bodies /1,775 full native bytes
+(1,727 indexed +48 outside-index). Recursive array lookup/factory use, naming and
+normalization, argument access and post queue lifetime are now editable in the
+main project. Original class-reference slots and managed fields are checked;
+fixture classes/models are not installed. 2,420 owned checks and 47 negatives
+separate modeled services from native execution. A post-arity policy edit changes
+one full-EXE byte and passes revised CPU fixtures. Natural save/replay/script
+callback scenarios remain unverified. LoadClass, LoadArray, CopyValue, LoadNodes
+and LoadKnown remain native with zero source credit; this increment does not
+complete the persistence subsystem. The next work is complete-body matching of
+these kernels, then owned integration scenarios across the serialization graph.
+Coverage is 186,505 /2,997,258 =6.222520717%; the fixed denominator and frozen
+reports remain unchanged. See [the API and ownership guide](decomp/recovered/pascal-schema-state/README.md).

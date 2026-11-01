@@ -1,0 +1,91 @@
+program SchemaChecks;
+{$APPTYPE CONSOLE}
+uses SysUtils,Classes,C3TypedState,C3TypedStateModels,C3SchemaState,C3PostState,C3TypeDescriptors;
+const ExpectedPostLimit=4;
+type
+ TOwnedFactory=class(TTypeFactory)
+ Items:TList;Functions:TStringList;Calls:Integer;FailCreate:Boolean;
+ constructor CreateOwned;destructor Destroy;override;
+ function NewArray(const Name:AnsiString;Flags:TTypeFlags;Low,High:Integer;Element:TTypeView):TTypeView;override;
+ end;
+var Checks,Invocations:Integer;OwnedTypes:TList;IntType,StrType:TOwnedType;Factory:TOwnedFactory;C:TOwnedContext;
+ LastData,LastOwner:Pointer;LastName:AnsiString;
+procedure Check(V:Boolean);begin Inc(Checks);if not V then raise Exception.Create('Schema/post check '+IntToStr(Checks));end;
+function NewType(Kind:Byte;Size:Integer;const Name:AnsiString):TOwnedType;
+begin Result:=TOwnedType.CreateOwned(Kind,Size,Name);OwnedTypes.Add(Result);end;
+constructor TOwnedFactory.CreateOwned;begin inherited Create;Items:=TList.Create;Functions:=TStringList.Create;end;
+destructor TOwnedFactory.Destroy;begin Items.Free;Functions.Free;inherited;end;
+function TOwnedFactory.NewArray(const Name:AnsiString;Flags:TTypeFlags;Low,High:Integer;Element:TTypeView):TTypeView;
+var T:TOwnedType;
+begin Inc(Calls);Check(Flags=[]);if FailCreate then Result:=nil else begin T:=NewType(6,Element.Size*(High-Low+1),Name);T.Low:=Low;T.High:=High;T.Element:=Element;Items.Add(T);Result:=T;end;end;
+function SchemaModel(Operation:TSchemaOperation;Instance,A,B,D,E:Pointer):Pointer;
+var Text,Name,Dim,Rest:AnsiString;P,Q,I,Low,High:Integer;T:TOwnedType;
+begin Result:=nil;Text:=PAnsiString(A)^;
+case Operation of
+soBuiltin:begin if SameText(Text,'Int')then Result:=IntType else if SameText(Text,'String')then Result:=StrType;end;
+soFind:begin Check(Instance=Factory);for I:=0 to Factory.Items.Count-1 do begin T:=TOwnedType(Factory.Items[I]);if SameText(T.Name,Text)then begin Result:=T;Break;end;end;end;
+soParseBounds:begin
+ P:=Pos('[',Text);if P=0 then begin PAnsiString(B)^:=Text;PAnsiString(D)^:=Text;PInteger(E)^:=0;Result:=nil;end
+ else begin Q:=Pos(']',Text);Check(Q>P);Name:=Copy(Text,1,P-1);Dim:=Copy(Text,P+1,Q-P-1);Rest:=Copy(Text,Q+1,Length(Text));I:=Pos('..',Dim);
+ if I=0 then begin Low:=StrToInt(Dim);High:=Low;end else begin Low:=StrToInt(Copy(Dim,1,I-1));High:=StrToInt(Copy(Dim,I+2,Length(Dim)));end;
+ PAnsiString(B)^:=Name;PAnsiString(D)^:=Name+Rest;PInteger(E)^:=Low;Result:=Pointer(High);
+ end;
+end;
+else raise Exception.Create('Unexpected owned schema service');end;end;
+procedure PostInvoke(Callback:TCallback;Func:TNativeFunctionInfo;const Args:TPostArguments);
+begin Inc(Invocations);LastData:=Args[0];LastName:=PAnsiString(Args[1])^;LastOwner:=Args[2];
+Check(Args[3]=nil);Check(Args[4]=nil);Check(Args[5]=nil);Check(Args[6]=nil);if Args[0]<>nil then Inc(PInteger(Args[0])^);end;
+procedure Layouts;
+var P:TPostInfo;B:TCallback;L:TCallbackList;F:TFunctionInfo;
+begin P:=TPostInfo.Create;Check(P.InstanceSize=16);Check(Integer(@P.Data)-Integer(P)=4);Check(Integer(@P.Name)-Integer(P)=8);Check(Integer(@P.Owner)-Integer(P)=12);P.Free;
+B:=TCallback.Create;Check(B.InstanceSize=60);Check(Integer(@B.Pending)-Integer(B)=4);Check(Integer(@B.TypeName)-Integer(B)=8);Check(Integer(@B.ValueType)-Integer(B)=$C);Check(Integer(@B.WriteName)-Integer(B)=$10);Check(Integer(@B.ReadName)-Integer(B)=$14);Check(Integer(@B.MeasureName)-Integer(B)=$18);Check(Integer(@B.PostName)-Integer(B)=$1C);Check(Integer(@B.SeekName)-Integer(B)=$20);Check(Integer(@B.PostFunc)-Integer(B)=$30);Check(Integer(@B.SkipFields)-Integer(B)=$38);Check(not B.Pending.OwnsObjects);B.Free;
+L:=TCallbackList.Create;Check(L.InstanceSize=28);Check(Integer(@L.Data)-Integer(L)=8);Check(Integer(@L.Count)-Integer(L)=12);Check(Integer(@L.OwnsObjects)-Integer(L)=$18);Check(not L.OwnsObjects);L.Free;
+F:=TFunctionInfo.Create;Check(Integer(@F.Arguments)-Integer(F)=$38);F.Free;Check(SizeOf(ArrayFlags)=4);
+end;
+procedure NamesAndArrays;
+var I,J,N,Before:Integer;Text,Symbol,Prefix,Alias:AnsiString;Inner,Outer:TOwnedType;A,B:TTypeView;Ctx:C3SchemaState.TContext;
+begin Ctx:=C3SchemaState.TContext(C);
+for I:=1 to 96 do begin Text:=ArrayTypeText(0,I-1,IntType,'');Symbol:=ArraySymbolName(0,I-1,IntType,'');Check(Text='Int['+IntToStr(I)+']');Check(Symbol='Int_'+IntToStr(I)+'_');Check(NormalizeName(Text)=Symbol);
+Before:=Factory.Calls;A:=Ctx.GetOrCreateArray(Text);Check(A<>nil);Check(A.Low=0);Check(A.High=I-1);Check(A.Element=IntType);Check(A.Size=I*4);Check(ArraySize(A)=A.Size);Check(Factory.Calls=Before+1);B:=Ctx.GetOrCreateArray(Text);Check(B=A);Check(Factory.Calls=Before+1);
+end;
+for I:=-5 to 5 do for J:=1 to 5 do begin N:=I+J;Text:=ArrayTypeText(I,N,StrType,'');Symbol:=ArraySymbolName(I,N,StrType,'');Check(NormalizeName(Text)=Symbol);Check(Pos('String',Text)=1);if I<>0 then Check(Text='String['+IntToStr(I)+'..'+IntToStr(N)+']');end;
+Inner:=NewType(6,8,'inner');Inner.Low:=0;Inner.High:=1;Inner.Element:=IntType;
+Check(ArrayTypeText(0,2,Inner,'')='Int[3][2]');Check(ArraySymbolName(0,2,Inner,'')='Int_3__2_');Check(ArrayTypeText(4,6,Inner,'')='Int[4..6][2]');Check(ArraySymbolName(4,6,Inner,'')='Int_4dd6__2_');
+Prefix:='prefix';Alias:=Prefix;Text:=ArrayTypeText(0,2,Inner,Prefix);Check(Prefix=Alias);Check(Text='Intprefix[3][2]');Text:='A [1..2, 3]';Alias:=Text;Check(NormalizeName(Text)='A_1dd2__3_');Check(Text=Alias);Check(NormalizeName('')='');
+A:=Ctx.GetOrCreateArray('Int[3][2]');Check(A<>nil);Check(A.Kind=6);Check(A.Element.Kind=6);Check(A.Size=24);Check(A.Element.Element=IntType);Check(Ctx.GetOrCreateArray('Int[3][2]')=A);
+Before:=Factory.Calls;Check(Ctx.GetOrCreateArray('Unknown')=nil);Check(Ctx.GetOrCreateArray('Unknown[7]')=nil);Check(Factory.Calls=Before);
+Factory.FailCreate:=True;Before:=Logs.Count;Check(Ctx.GetOrCreateArray('Int[127]')=nil);Check(Logs.Count=Before+1);Check(Pos('failed to create array: Int_127_',Logs[Before])>0);Factory.FailCreate:=False;
+A:=Ctx.GetOrCreateArray('String[3]');Check(A.Element=StrType);Check(A.Size=12);
+end;
+procedure Arguments;
+var Info:TFunctionInfo;List:TArgumentList;A,B:TDescriptor;Data:array[0..1]of TObject;Before:Integer;
+begin Info:=TFunctionInfo.Create;List:=TArgumentList.Create;A:=TDescriptor.Create;B:=TDescriptor.Create;Data[0]:=A;Data[1]:=B;List.Data:=@Data;List.Count:=2;Info.Arguments:=List;
+Before:=SchemaModelCalls;Check(Info.ArgumentAt(-1)=nil);Check(Info.ArgumentAt(2)=nil);Check(Info.ArgumentAt(100)=nil);Check(SchemaModelCalls=Before);Check(Info.ArgumentAt(0)=A);Check(Info.ArgumentAt(1)=B);Check(SchemaModelCalls=Before+2);
+A.Free;B.Free;List.Free;Info.Free;end;
+procedure Queues;
+var CB:TCallback;List:TCallbackList;F:TOwnedFunction;I,J,N,Before,Data,Owner:Integer;Name:AnsiString;Post:TPostInfo;Context:C3PostState.TContext;
+begin Context:=C3PostState.TContext(C);List:=Context.EnsureCallbacks;Check(List<>nil);Check(Context.EnsureCallbacks=List);Check(not List.OwnsObjects);
+for I:=0 to 7 do begin CB:=List.AddCallback;Check(CB<>nil);Check(List.Count=I+1);F:=TOwnedFunction.CreateOwned(I,nil);F.Code:=Pointer(1);CB.PostFunc:=F;Data:=0;Owner:=713;
+for J:=0 to 7 do begin Name:='field'+IntToStr(J);CB.QueuePost(@Data,Name,@Owner);Name:='changed';Post:=TPostInfo(CB.Pending.Data[J]);Check(Post.Name='field'+IntToStr(J));Check(Post.Data=@Data);Check(Post.Owner=@Owner);end;
+Before:=Invocations;CB.ReleasePost(-1);CB.ReleasePost(8);Check(Invocations=Before);
+for J:=0 to 7 do begin Before:=Invocations;CB.ReleasePost(J);Check(Invocations=Before+Ord(I<ExpectedPostLimit));if I<ExpectedPostLimit then begin Check(LastName='field'+IntToStr(J));Check(LastData=@Data);Check(LastOwner=@Owner);end;end;
+if I<ExpectedPostLimit then Check(Data=8)else Check(Data=0);F.Code:=nil;Before:=Invocations;CB.ReleasePost(0);Check(Invocations=Before);CB.PostFunc:=nil;CB.ReleasePost(0);Check(Invocations=Before);
+CB.FinishPost;Check(CB.Pending.Count=0);CB.ReleasePost(0);Check(Invocations=Before);F.Free;
+end;
+Context.ClearCallbacks;Check(List.Count=0);Context.ReleaseCallbacks;Check(C.Callbacks=nil);Context.ReleaseCallbacks;Context.ClearCallbacks;Check(ListsCreated=ListsDestroyed);
+CB:=TCallback.Create;Data:=0;Name:=StringOfChar('x',4096);for N:=0 to 31 do CB.QueuePost(@Data,Name,nil);CB.Free;Check(ListsCreated=ListsDestroyed);
+end;
+procedure ClosedModels;
+var N:Integer;
+begin SchemaModels:=False;N:=0;try BuiltinType('Int');except on E:Exception do N:=1;end;Check(N=1);SchemaModels:=True;
+PostModels:=False;N:=0;try InvokePost(nil,nil,nil,nil,nil,nil,nil,nil,nil);except on E:Exception do N:=1;end;Check(N=1);PostModels:=True;end;
+var I:Integer;
+begin try
+ C3TypedStateModels.Enable;SchemaModels:=True;SchemaHook:=SchemaModel;PostModels:=True;PostInvokeHook:=PostInvoke;PostClass:=TPostInfo;ListClass:=TListView;CallbackClass:=TCallback;CallbackListClass:=TCallbackList;
+ OwnedTypes:=TList.Create;IntType:=NewType(2,4,'Int');StrType:=NewType(4,4,'String');Factory:=TOwnedFactory.CreateOwned;C:=TOwnedContext.CreateOwned;C.Types.Free;C.Types:=TSerialTypes(Factory);
+ Layouts;NamesAndArrays;Arguments;Queues;ClosedModels;
+ Check(Factory.Items.Count>=98);Check(SchemaModelCalls>1000);Check(PostModelCalls>100);Check(Invocations=ExpectedPostLimit*8);Check(ListsCreated=ListsDestroyed);
+ C.Free;for I:=0 to OwnedTypes.Count-1 do TObject(OwnedTypes[I]).Free;OwnedTypes.Free;C3TypedStateModels.Disable;
+ WriteLn('checks ',Checks,' models ',SchemaModelCalls+PostModelCalls+C3TypedState.ModelCalls);
+ except on E:Exception do begin WriteLn(E.ClassName,': ',E.Message);Halt(1);end;end;
+end.

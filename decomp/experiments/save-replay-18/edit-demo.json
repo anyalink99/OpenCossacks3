@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-schema-state/C3PostState.pas",
+  "original_source_sha256": "940a8a1c222658b9a6edf869c9fa22cc7a751a04d767d9d46dff39e0ed3aa71e",
+  "edited_source_sha256": "e05865b1e50d5cabd0ac6c336efce46b148cea7997303901f4b1c14e3bd9dda0",
+  "edit": {
+    "policy": "Admit queued post callbacks with fewer than three arguments instead of fewer than four",
+    "before_exclusive_limit": 4,
+    "after_exclusive_limit": 3
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "998f8d54dfadc80b0123babe081b63b2fc42a756cbcf3dc72261a57bd2365ac6",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 3203299,
+      "native_va": 7400675,
+      "before": 4,
+      "after": 3
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 2364,
+  "model_calls": 1637,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures verify that three-argument post callbacks are skipped, while lower arities invoke with the original data/name/owner order; schema, cleanup and lifetime checks remain active. The edited game EXE and natural save/replay behavior are not executed."
+}

@@ -1,0 +1,1 @@
+library SchemaStateProbe;uses C3SchemaState;procedure Force;var C:TContext;T:TTypeView;begin C:=nil;T:=nil;C.GetOrCreateArray('');ArraySymbolName(0,1,T,'');ArrayTypeText(0,1,T,'');NormalizeName('');ArraySize(T);TFunctionInfo(nil).ArgumentAt(0);end;exports Force;begin end.
