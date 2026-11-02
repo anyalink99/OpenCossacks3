@@ -67,3 +67,13 @@ new behavior. The controlled edit demonstration changes array recursion callback
 policy in a separate owned project copy. Never amend frozen earlier proofs to
 accept a new edit. Kernel completion still requires full matching of LoadNodes
 and LoadClass and owned save/replay integration scenarios.
+
+## Refined neighbour layout (batch20)
+
+The older 88-byte TZone/TNeighbour views are borrowed only. In particular the
+4-byte Path slot in the older TNeighbour view is not an owning AnsiString: native
+metadata and serialization identify a dynamic array of 16-byte track-point records.
+Do not assign, copy or finalize that borrowed slot using its older placeholder
+spelling. Use the complete typed records and ownership rules in
+[pascal-topology-storage](../pascal-topology-storage/README.md). The frozen batch19
+proofs and installed byte intervals are unchanged.

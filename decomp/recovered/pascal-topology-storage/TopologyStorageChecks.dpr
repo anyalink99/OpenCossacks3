@@ -1,0 +1,60 @@
+program TopologyStorageChecks;
+{$APPTYPE CONSOLE}
+uses SysUtils,Classes,C3TopologyStorage;
+const ExpectedWireVersion=1;
+type PPoints=^TTrackPoints;TFloats=array[0..3]of Single;PFloats=^TFloats;
+var Checks,ChangedCalls,LastChanged,TrackCalls,RayCalls:Integer;AllowDirect,OpenMap:Boolean;
+procedure Check(V:Boolean);begin Inc(Checks);if not V then raise Exception.Create('Topology storage check '+IntToStr(Checks));end;
+function Dispatch(Operation:TStorageOperation;Instance,A,B,C,D:Pointer):Pointer;
+var T:TTopology;P:PPoints;Z:Integer;
+begin Result:=nil;case Operation of
+soChanged:begin Inc(ChangedCalls);LastChanged:=Integer(A);end;
+soWalkable:Result:=Pointer(Ord(OpenMap));
+soCanConnect:begin Inc(RayCalls);T:=TTopology(Instance);Check(Integer(A)=T.Mode);Check(PFloats(B)^[0]<>PFloats(B)^[2]);Result:=Pointer(Ord(AllowDirect));end;
+soBuildTrack:begin Inc(TrackCalls);T:=TTopology(Instance);P:=PPoints(C);SetLength(P^,2);Z:=Integer(A);P^[0].X:=T.Zones[Z].CenterX;P^[0].Y:=T.Zones[Z].CenterY;P^[0].Z:=0;P^[0].Enabled:=True;Z:=Integer(B);P^[1].X:=T.Zones[Z].CenterX;P^[1].Y:=T.Zones[Z].CenterY;P^[1].Z:=1;P^[1].Enabled:=True;end;
+else raise Exception.Create('Unexpected topology service');end;end;
+procedure ByteValue(S:TMemoryStream;V:Byte);begin S.WriteBuffer(V,1);end;
+procedure WordValue(S:TMemoryStream;V:LongWord);begin S.WriteBuffer(V,4);end;
+function Bits(const V:Single):LongWord;begin Move(V,Result,4);end;
+procedure WirePoints(S:TMemoryStream;const P:TTrackPoints);
+var I:Integer;begin WordValue(S,Length(P));for I:=0 to High(P)do begin WordValue(S,Bits(P[I].X));WordValue(S,Bits(P[I].Y));WordValue(S,Bits(P[I].Z));ByteValue(S,Ord(P[I].Enabled));end;end;
+procedure Golden(Z:TZone;S:TMemoryStream);
+var I:Integer;
+begin WordValue(S,LongWord(Z.Index));WordValue(S,LongWord(Z.Count));WordValue(S,Bits(Z.SeedX));WordValue(S,Bits(Z.SeedY));WordValue(S,Bits(Z.CenterX));WordValue(S,Bits(Z.CenterY));WordValue(S,Bits(Z.CostX));WordValue(S,Bits(Z.CostY));WordValue(S,LongWord(Z.Index));WordValue(S,Bits(Z.Field024));WordValue(S,LongWord(Z.Field028));
+ByteValue(S,Ord(Z.Flag02C));ByteValue(S,Ord(Z.Flag02D));ByteValue(S,Ord(Z.Flag02E));ByteValue(S,Ord(Z.Visited));ByteValue(S,Ord(Z.Flag030));ByteValue(S,Ord(Z.Flag031));ByteValue(S,Ord(Z.Regular));WordValue(S,LongWord(Z.Field034));WordValue(S,Length(Z.Neighbours));
+for I:=0 to High(Z.Neighbours)do begin WordValue(S,LongWord(Z.Neighbours[I].Target));ByteValue(S,Ord(Z.Neighbours[I].Ready));WordValue(S,LongWord(Z.Neighbours[I].X0));WordValue(S,LongWord(Z.Neighbours[I].Y0));WordValue(S,LongWord(Z.Neighbours[I].X1));WordValue(S,LongWord(Z.Neighbours[I].Y1));WirePoints(S,Z.Neighbours[I].Path);end;
+WordValue(S,Length(Z.Hops));for I:=0 to High(Z.Hops)do begin WordValue(S,LongWord(Z.Hops[I].Target));WordValue(S,LongWord(Z.Hops[I].Cost));end;WirePoints(S,Z.Route);WirePoints(S,Z.Alternative);WordValue(S,ExpectedWireVersion);WordValue(S,LongWord(Z.Component));end;
+procedure Points(var P:TTrackPoints;N:Integer);
+var I:Integer;begin SetLength(P,N);for I:=0 to N-1 do begin P[I].X:=I*0.5-2;P[I].Y:=I*1.25;P[I].Z:=I+3.75;P[I].Enabled:=I mod 2=0;FillChar(P[I].Padding,3,$AB);end;end;
+procedure Codecs;
+var T:TTopology;A,B:TZone;S,G,R:TMemoryStream;I,J,N,WireSize:Integer;BadIndex:LongWord;
+begin T:=TTopology.Create;T.MaskCount:=5;A:=TZone.Create(T);B:=TZone.Create(T);S:=TMemoryStream.Create;G:=TMemoryStream.Create;R:=TMemoryStream.Create;
+for N:=0 to 24 do begin A.Index:=N+17;A.Count:=N*11;A.SeedX:=-N-0.5;A.SeedY:=N+0.25;A.CenterX:=N/2;A.CenterY:=N/4;A.CostX:=N/8;A.CostY:=N/16;A.Field024:=N+0.75;A.Field028:=-N;A.Flag02C:=True;A.Flag02D:=False;A.Flag02E:=N mod 2=0;A.Visited:=True;A.Flag030:=False;A.Flag031:=True;A.Regular:=False;A.Field034:=N*7;A.Component:=N-2;
+SetLength(A.Neighbours,N mod 5);for I:=0 to High(A.Neighbours)do begin A.Neighbours[I].Target:=I+2;A.Neighbours[I].Ready:=I mod 2=0;A.Neighbours[I].X0:=I;A.Neighbours[I].Y0:=-I;A.Neighbours[I].X1:=I+1;A.Neighbours[I].Y1:=I+3;Points(A.Neighbours[I].Path,(N+I)mod 7);end;
+SetLength(A.Hops,N mod 6);for I:=0 to High(A.Hops)do begin A.Hops[I].Target:=I;A.Hops[I].Cost:=I*13;end;Points(A.Route,N);Points(A.Alternative,24-N);
+S.Clear;A.Save(S);G.Clear;Golden(A,G);Check(S.Size=G.Size);Check(CompareMem(S.Memory,G.Memory,S.Size));WireSize:=79+25*Length(A.Neighbours)+8*Length(A.Hops)+13*(Length(A.Route)+Length(A.Alternative));for I:=0 to High(A.Neighbours)do Inc(WireSize,13*Length(A.Neighbours[I].Path));Check(S.Size=WireSize);
+B.MinX:=-123;B.MaxX:=321;FillChar(B.Masks^,5,$FF);S.Position:=0;B.Load(S);Check(S.Position=S.Size);Check(B.MinX=-123);Check(B.MaxX=321);for I:=0 to 4 do Check(PByte(Integer(B.Masks)+I)^=0);R.Clear;B.Save(R);Check(R.Size=S.Size);Check(CompareMem(R.Memory,S.Memory,S.Size));Check(Length(B.Neighbours)=Length(A.Neighbours));for I:=0 to High(B.Neighbours)do Check(Length(B.Neighbours[I].Path)=Length(A.Neighbours[I].Path));
+{ The repeated Index field is authoritative on read. }
+BadIndex:=$76543210;S.Position:=0;S.WriteBuffer(BadIndex,4);S.Position:=0;B.Load(S);Check(B.Index=A.Index);
+{ Version zero has no Component tail; future nonzero versions keep reading it. }
+S.Position:=S.Size-8;BadIndex:=0;S.WriteBuffer(BadIndex,4);B.Component:=-911;S.Position:=0;B.Load(S);Check(B.Component=-911);Check(S.Position=S.Size-4);S.Position:=S.Size-8;BadIndex:=9;S.WriteBuffer(BadIndex,4);S.Position:=0;B.Load(S);Check(B.Component=A.Component);Check(S.Position=S.Size);
+end;A.Save(nil);A.Load(nil);A.Free;B.Free;T.Free;S.Free;G.Free;R.Free;end;
+procedure Graphs;
+var T:TTopology;I,J,N,K,Before:Integer;Z:TZone;
+begin T:=TTopology.Create;T.Resize(8,5);T.Mode:=7;T.HopRadius:=1;T.MaskCount:=3;SetLength(T.Zones,2);for I:=0 to 1 do begin Z:=TZone.Create(T);T.Zones[I]:=Z;Z.CenterX:=I*3+0.5;Z.CenterY:=1.5;Z.Masks^:=Byte(I+11);end;
+for I:=0 to 7 do for J:=0 to 4 do begin T.ZoneMap[I,J]:=Ord(I>=4);T.PathMap[I,J]:=Abs(I-3)+Abs(J-2);end;
+for N:=0 to 1 do begin AllowDirect:=N=0;Before:=TrackCalls;T.ComputeWeights;Check(Length(T.Zones[0].Neighbours)=1);Check(Length(T.Zones[1].Neighbours)=1);Check(T.Zones[0].NeighbourIndex(1)=0);Check(T.Zones[0].NeighbourIndex(-1)=-1);Check(T.Zones[0].NeighbourReady(1)=AllowDirect);Check(not T.Zones[0].NeighbourReady(3));Check(T.Zones[0].Neighbours[0].Ready=AllowDirect);Check(T.Zones[1].Neighbours[0].Target=0);Check((T.Zones[0].Neighbours[0].X0=3)and(T.Zones[0].Neighbours[0].X1=4)and(T.Zones[0].Neighbours[0].Y0=2)and(T.Zones[0].Neighbours[0].Y1=2));if AllowDirect then Check(TrackCalls=Before)else begin Check(TrackCalls=Before+2);Check(Length(T.Zones[0].Neighbours[0].Path)=2);end;
+T.FinalizeZones(True);for I:=0 to 1 do begin Check(Length(T.Zones[I].Hops)=2);Check(T.Zones[I].Hops[0].Target=I);Check(T.Zones[I].Hops[0].Cost=0);Check(T.Zones[I].Hops[1].Target=1-I);Check(T.Zones[I].Hops[1].Cost=1);Check(not T.Zones[I].Visited);end;
+end;
+T.SetMaskCount(5);for I:=0 to 1 do begin Check(T.Zones[I].Masks^=I+11);for J:=3 to 4 do Check(PByte(Integer(T.Zones[I].Masks)+J)^=0);end;T.SetMaskCount(2);for I:=0 to 1 do Check(T.Zones[I].Masks^=I+11);Check(T.MaskCount=2);
+T.SetHopRadius(0);for I:=0 to 1 do Check(Length(T.Zones[I].Hops)=1);T.SetHopRadius(1);for I:=0 to 1 do Check(Length(T.Zones[I].Hops)=2);
+for I:=-1 to 8 do for J:=-1 to 5 do begin Check(T.Inside(I,J)=((I>=0)and(I<8)and(J>=0)and(J<5)));if(I<0)or(I>=8)or(J<0)or(J>=5)then begin Check(T.GetZone(I,J)=-1);Check(T.GetPath(I,J)=-1);end else Check(T.GetZone(I,J)=Ord(I>=4));end;
+for I:=0 to High(T.Zones)do T.Zones[I].Free;T.Free;
+end;
+procedure OwnersAndLayout;
+var T:TTopology;P:TParent;Entries:array[0..2]of TParentEntry;Z:TZone;L,A,R,B,N:Integer;
+begin T:=TTopology.Create;P:=TParent.Create;FillChar(Entries,SizeOf(Entries),0);P.Entries:=@Entries;P.Context:=Pointer(77);T.Parent:=P;T.Mode:=1;T.OtherIndex:=2;Check(T.Context=Pointer(77));T.SetOwner(31);Check(T.Owner=Pointer(31));Check(Entries[1].Value=31);Check(LastChanged=1);T.SetOtherValue(42);Check(Entries[2].Value=42);Check(LastChanged=2);OpenMap:=True;Check(not T.Blocked(0,0));OpenMap:=False;Check(T.Blocked(0,0));T.Parent:=nil;Check(T.Context=nil);N:=ChangedCalls;T.SetOwner(33);Check(ChangedCalls=N);Check(T.Owner=Pointer(31));
+Z:=TZone.Create(nil);Check(Z.InstanceSize=100);Check(T.InstanceSize=84);Check(SizeOf(TTrackPoint)=16);Check(SizeOf(TNeighbour)=28);Check(SizeOf(THop)=8);Check(Integer(@Z.Neighbours)-Integer(Z)=$54);Check(Integer(@Z.Hops)-Integer(Z)=$58);Check(Integer(@Z.Route)-Integer(Z)=$5C);Check(Integer(@Z.Alternative)-Integer(Z)=$60);Check(Integer(@T.MaskCount)-Integer(T)=$2C);Check(Integer(@T.Zones)-Integer(T)=$4C);Check(Integer(@T.Cells)-Integer(T)=$50);Check(Z.Masks=nil);Check(Z.Component=-1);Check(Z.MinX=MaxInt);Check(Z.MaxX=-MaxInt);
+Z.MinX:=2;Z.MaxX:=7;Z.MinY:=3;Z.MaxY:=9;L:=4;A:=5;R:=6;B:=8;Z.MergeBounds(L,A,R,B);Check((L=2)and(A=3)and(R=7)and(B=9));Check((Z.MinX=MaxInt)and(Z.MinY=MaxInt)and(Z.MaxX=-MaxInt)and(Z.MaxY=-MaxInt));Z.Free;T.Free;P.Free;
+StorageModels:=False;N:=0;try AllocateMasks(1);except on E:Exception do N:=1;end;Check(N=1);StorageModels:=True;end;
+begin try StorageModels:=True;StorageHook:=Dispatch;Codecs;Graphs;OwnersAndLayout;Check(RayCalls>=4);Check(ChangedCalls=2);WriteLn('checks ',Checks,' model_calls ',StorageModelCalls);except on E:Exception do begin WriteLn(E.ClassName,': ',E.Message);Halt(1);end;end;end.

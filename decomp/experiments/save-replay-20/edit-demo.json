@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-storage/C3TopologyStorage.pas",
+  "original_source_sha256": "c553e7cb7614e16449bb3c1af234991cea5e59d0a16dab4418b0e04cce62aa3c",
+  "edited_source_sha256": "1a8a09048bc42b9743aa4a23da11eb20f32cd7acbd72e84843814f4ca2ceac79",
+  "edit": {
+    "policy": "Write zone wire-version marker2 instead of1; the existing reader accepts both nonzero versions",
+    "before_marker": 1,
+    "after_marker": 2
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "ac09edf186fe252d16a774679ef03c5156f11e6648b510a7b5f6586a3b316a2d",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4037689,
+      "native_va": 8235065,
+      "before": 1,
+      "after": 2
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 793,
+  "model_calls": 14,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures verify the version2 golden wire, roundtrip and compatibility with zero/future markers; topology graph and allocation checks remain active. No game EXE or natural save/replay execution."
+}

@@ -274,3 +274,20 @@ LoadNodes and LoadClass still require byte matching; omitted topology phases and
 native services remain engine boundaries. Coverage is 197,138 /2,997,258
 =6.577278299%; this does not mark persistence complete. See the
 [API and ownership guide](decomp/recovered/pascal-serialization-kernels/README.md).
+
+
+## Topology zone storage and graph links (batch20)
+
+The integrated increment adds 23 complete bodies /5,265 indexed bytes, zero new
+outside-index bytes, below the 10,000-byte full-body ceiling. Zone serialization,
+nested point arrays, portal selection, connected-zone hop tables and topology
+accessors are editable in the main project. Native geometry/pathfinding, memory
+manager dispatch and topology construction/destruction remain explicit boundaries.
+Full layout and managed-array metadata checks distinguish owning zone storage
+from the older borrowed view. 793 CPU checks and 77 negatives exercise independent
+wire bytes, version handling, graph links and allocator ABI. An owned marker edit
+passes through a complete EXE and revised CPU fixtures; natural game persistence
+remains unverified. LoadNodes and LoadClass still require matching, as do retained
+topology phases. This increment does not complete the persistence subsystem.
+Coverage is 202,403 /2,997,258 =6.752938853%; the denominator and historical
+proofs remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-storage/README.md).
