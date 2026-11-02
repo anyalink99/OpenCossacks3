@@ -397,3 +397,22 @@ Native child-phase execution, lifetime and natural game/save/replay scenarios
 remain unverified; topology restoration is still a staged subsystem.
 Coverage is 212,810 /2,997,258 =7.100156209%; fixed denominator and frozen reports
 remain unchanged. See the [API guide](decomp/recovered/pascal-topology-update/README.md).
+
+
+## Cached cell-chain routes (batch27)
+
+Six complete bodies /4,402 indexed bytes are integrated into the recovered project:
+one public route method and five nested helpers. Cached-cell lookup, chain tracing,
+forward/reverse traversal and point construction are editable with the original
+owning arrays. Borrowed parent/raw-marker views confer no native lifetime authority.
+The shared helper include is separately byte-proved under an uninstalled CPU host;
+its aliases and the prior107-byte coordinate conversion earn no duplicate coverage.
+The entire previous verifier chain and original metadata/allocator checks remain
+active. 227,577 CPU assertions compare exhaustive neighborhood/cache expectations,
+arithmetic cycle distances and independent direction-change compression. Native
+boundary/rollback quirks and endpoint-pair failure output remain visible. An owned
+marker edit passes through the complete EXE and revised real-source CPU fixtures.
+The geometry predicate and natural game/save/replay behavior remain native or
+unverified; topology and persistence are still staged subsystems.
+Coverage is 217,212 /2,997,258 =7.247023780%; fixed denominator and frozen reports
+remain unchanged. See the [API guide](decomp/recovered/pascal-topology-contours/README.md).

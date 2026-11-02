@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-contours/ContourHelpers.inc",
+  "original_source_sha256": "88d7b73d6a373781864bcfd35d28d94c7edf49ddc5c16d2e3625bf578da9a6a3",
+  "edited_source_sha256": "58b92223e796face75e7330e9b0c611b3055c090f5f62df7fab47e28a14223a6",
+  "edit": {
+    "policy": "Set the raw point marker to-2 instead of-1 while preserving all route coordinates, enabled flags and cache behavior.",
+    "before": -1,
+    "after": -2
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "6bd74bf6cc00416f3fff9a42777335695fcb4ce64fcf67f1b15d6c0224ab6ebc",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4056395,
+      "native_va": 8253771,
+      "before": 255,
+      "after": 254
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 227577,
+  "model_calls": 52697,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures check the raw marker-2 through the shared real helper source, preserving independent neighborhood, cache, cycle-distance, compression and rollback expectations. Geometry predicates remain explicit models. No game or natural save/replay execution."
+}
