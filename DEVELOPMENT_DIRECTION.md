@@ -307,3 +307,21 @@ policy edit passes through the complete EXE and revised fixture; natural game
 persistence remains unverified. This does not complete pathfinding or serialization.
 Coverage is 204,209 /2,997,258 =6.813193926%; the denominator and historical
 proofs remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-grid/README.md).
+
+
+## Zone-gradient paths and track simplification (batch22)
+
+The main project adds five full bodies /2,025 indexed bytes: three public path
+methods and two independently bounded nested helpers, with zero outside-index
+bytes and a 10,000-byte ceiling. Cached path copying, portal-gradient construction,
+reverse-pass simplification and visibility masking/compaction are editable using
+the unchanged accepted array descriptor. A borrowed raw marker view describes
+integer payload at point+08 without reinterpreting it through floating conversion.
+Native visibility/clipping, larger route processing and native object lifetime
+remain explicit boundaries. Full previous batch21/batch20 proofs and old metadata
+checks remain active. 12,395 owned CPU assertions, 15 replay mutations and eight
+unchanged metadata negatives exercise this increment. An owned marker edit passes
+through the complete EXE with two expected changed bytes and revised fixtures;
+natural game persistence and real geometry execution remain unverified.
+Coverage is 206,234 /2,997,258 =6.880755677%; the fixed denominator and older
+proofs remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-paths/README.md).

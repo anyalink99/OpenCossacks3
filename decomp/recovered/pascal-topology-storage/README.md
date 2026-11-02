@@ -9,7 +9,11 @@ pathfinding/ray tests and native topology construction/destruction remain native
 ## Binary format
 
 The stream has no padding from the Pascal records. A path point writes three
-32-bit Single components and one Boolean (13 wire bytes, 16 memory bytes).
+32-bit words and one Boolean (13 wire bytes, 16 memory bytes). The old borrowed
+record spells the third word `Z: Single`; this spelling does not establish its
+universal meaning. The recovered path builder writes the integer marker `-1`
+there. Use the explicit bit view in `pascal-topology-paths` for that payload;
+the unchanged stream routines preserve all four raw bytes without conversion.
 A neighbour has a target, Boolean, four grid coordinates and a point array. Hop
 entries contain two signed 32-bit integers. Four counted arrays precede a version
 marker and the optional Component tail. Empty-zone wire size is 79 bytes.

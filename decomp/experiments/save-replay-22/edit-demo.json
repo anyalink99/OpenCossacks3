@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-paths/C3TopologyPaths.pas",
+  "original_source_sha256": "11d3da8a9df9ac0f9926018f6aa6d4c060014fb830cf94f2730c6e233c556318",
+  "edited_source_sha256": "f6467fe2caa86195c4ca9c042849d583e67c6ed7246ac9cdffe6b64948361285",
+  "edit": {
+    "policy": "Constructed uncached track marker becomes-2 instead of-1; coordinates, enabled flags and cached record bits remain unchanged",
+    "before_marker": -1,
+    "after_marker": -2
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "4f45afcdbbadd9cc5ba8b1d74520255164a9d67b91a59f0f405598dde49bd071",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4055493,
+      "native_va": 8252869,
+      "before": 255,
+      "after": 254
+    },
+    {
+      "file_offset": 4055934,
+      "native_va": 8253310,
+      "before": 255,
+      "after": 254
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 12395,
+  "model_calls": 2480,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures verify the raw constructed-point marker-2. Cached records, all eight gradient directions, joined routes, visibility/filtering models and borrowed-layout checks remain active. No game EXE or natural save/replay execution."
+}
