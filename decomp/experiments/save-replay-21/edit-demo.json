@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-grid/C3TopologyGrid.pas",
+  "original_source_sha256": "9f03ac8d6975ec34e3604160d60b762e2b4e3b7d4873bc7f24867f481e45113e",
+  "edited_source_sha256": "ac27bedb3b395887c60382af35b966e1d18597a9c87c0fb26d1a17ce366eaac0",
+  "edit": {
+    "policy": "Dirty-tile open cost becomes32766 instead of32767; blocked sentinel and other fields remain unchanged",
+    "before_cost": 32767,
+    "after_cost": 32766
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "0c9828bb3de62c7a84ea8c0a99c36db07ed01abcfb040da89e299cb8a521069e",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4032831,
+      "native_va": 8230207,
+      "before": 255,
+      "after": 254
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 570,
+  "model_calls": 597,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures verify the32766 dirty reset policy, blocked sentinel and untouched clean tiles. Independent pyramid counts, temporary changes, coordinates and view-layout checks remain active. No game EXE or natural save/replay execution."
+}

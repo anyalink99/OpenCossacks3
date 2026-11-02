@@ -291,3 +291,19 @@ remains unverified. LoadNodes and LoadClass still require matching, as do retain
 topology phases. This increment does not complete the persistence subsystem.
 Coverage is 202,403 /2,997,258 =6.752938853%; the denominator and historical
 proofs remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-storage/README.md).
+
+
+## World grid updates and coordinates (batch21)
+
+The main project integrates 11 full bodies /1,806 indexed bytes, zero outside
+index, within the 10,000-byte ceiling. Editable coordinate transforms, dirty tile
+and rectangle resets, temporary height/object callbacks and blocked-count pyramids
+extend the map/topology path. Native profile creation, inheritance and object
+lifetime remain explicit boundaries; borrowed views grant no allocation/copy or
+finalization authority. The unchanged batch20 verifier and its entire frozen
+proof remain a mandatory prerequisite. The new 570-check CPU fixture, 32 replay
+mutations and four layout negatives cover this increment. An owned dirty-reset
+policy edit passes through the complete EXE and revised fixture; natural game
+persistence remains unverified. This does not complete pathfinding or serialization.
+Coverage is 204,209 /2,997,258 =6.813193926%; the denominator and historical
+proofs remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-grid/README.md).

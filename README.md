@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 2 ноября 2026.** Проверенный Pascal покрывает **6,752938853% байтов
+**Обновлено: 2 ноября 2026.** Проверенный Pascal покрывает **6,813193926% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 1 984 | 197 555 | 6,591191015% |
+| Pascal в основной сборке `recovered/` | 1 995 | 199 361 | 6,651446088% |
 | Дополнительный Pascal в проверенных экспериментах | 82 | 4 848 | 0,162% |
-| **Всего проверено из Pascal, без повторов** | **2 066** | **202 403** | **6,752938853%** |
+| **Всего проверено из Pascal, без повторов** | **2 077** | **204 209** | **6,813193926%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -65,7 +65,7 @@ batch19 adds 109 bytes: 45 code and 64 guarded table-data bytes (5,269 total).
 Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 269 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов. Всего Pascal охватывает 207 672 байт;
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов. Всего Pascal охватывает 209 478 байт;
 внеиндексированные 5 269 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
@@ -74,7 +74,7 @@ batch19 adds 109 bytes: 45 code and 64 guarded table-data bytes (5,269 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-6,752938853% нельзя считать точным процентом восстановления всего EXE.
+6,813193926% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -934,3 +934,22 @@ save/replay execution remains unverified, and persistence is not complete.
 Coverage: **202,403 /2,997,258 =6.752938853%**. The denominator and historical
 proofs remain unchanged. See the [API/ownership guide](decomp/recovered/pascal-topology-storage/README.md)
 and [complete evidence](decomp/experiments/save-replay-20/README.md).
+
+
+## World grid updates and coordinates (batch21)
+
+The main project adds **11 complete bodies /1,806 indexed bytes**, zero outside
+index, below the 10,000-byte ceiling. Coordinate transforms, dirty/rectangle path
+resets, temporary height/object changes and multi-level count updates are now
+editable. Borrowed world/cell/context views preserve native ownership boundaries;
+profile allocation/registration and native object lifetime remain engine services.
+The prior batch20 verifier runs completely unchanged before the new proofs.
+
+570 independent CPU checks, 32 replay mutations and four borrowed-layout negatives
+cover count pyramids, restoration, dirty sentinels, coordinates and used offsets.
+An owned dirty-reset cost edit changes one byte in the full EXE and passes revised
+fixtures. Natural game/save/replay execution remains unverified.
+
+Coverage: **204,209 /2,997,258 =6.813193926%**. The fixed denominator and older
+proofs remain unchanged. See the [API/ownership guide](decomp/recovered/pascal-topology-grid/README.md)
+and [evidence](decomp/experiments/save-replay-21/README.md).
