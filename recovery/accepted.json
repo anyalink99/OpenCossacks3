@@ -39,7 +39,8 @@
     "decomp/experiments/save-replay-20/proof.json": "decomp/experiments/save-replay-20/verify.py",
     "decomp/experiments/save-replay-21/proof.json": "decomp/experiments/save-replay-21/verify.py",
     "decomp/experiments/save-replay-22/proof.json": "decomp/experiments/save-replay-22/verify.py",
-    "decomp/experiments/save-replay-23/proof.json": "decomp/experiments/save-replay-23/verify.py"
+    "decomp/experiments/save-replay-23/proof.json": "decomp/experiments/save-replay-23/verify.py",
+    "decomp/experiments/save-replay-24/proof.json": "decomp/experiments/save-replay-24/verify.py"
   },
   "experiments": [
     "decomp/experiments/glscene-data-01/proof.json",
@@ -75,7 +76,8 @@
     "decomp/experiments/save-replay-20/proof.json",
     "decomp/experiments/save-replay-21/proof.json",
     "decomp/experiments/save-replay-22/proof.json",
-    "decomp/experiments/save-replay-23/proof.json"
+    "decomp/experiments/save-replay-23/proof.json",
+    "decomp/experiments/save-replay-24/proof.json"
   ],
   "functions": [
     {
@@ -28180,6 +28182,25 @@
     {
       "indexed_ranges": [
         [
+          8244720,
+          8245648
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-24/proof.json",
+        "recovered/project.json:set82"
+      ],
+      "ranges": [
+        [
+          8244720,
+          8245648
+        ]
+      ],
+      "va": 8244720
+    },
+    {
+      "indexed_ranges": [
+        [
           8245652,
           8245803
         ]
@@ -38846,11 +38867,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 6.97610949741397,
-    "full_proved_bytes": 214361,
-    "indexed_bytes": 209092,
+    "byte_percentage": 7.007071129679193,
+    "full_proved_bytes": 215289,
+    "indexed_bytes": 210020,
     "outside_index_bytes": 5269,
-    "unique_bodies": 2087,
-    "unique_indexed_bodies": 2082
+    "unique_bodies": 2088,
+    "unique_indexed_bodies": 2083
   }
 }

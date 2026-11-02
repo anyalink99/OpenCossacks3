@@ -1,0 +1,37 @@
+{
+  "native_boundaries": [
+    {
+      "va": "007DC710",
+      "indexed_bytes": 362,
+      "reason": "Complete source candidate compiles to360 bytes with different register allocation; not installed or credited."
+    },
+    {
+      "va": "007DC5AC",
+      "indexed_bytes": 94,
+      "reason": "Native zone factory retained: source candidate86/native94; no class-slot binding or model installed."
+    },
+    {
+      "va": "007DC8E0",
+      "indexed_bytes": 732,
+      "reason": "Coordinate adjustment and its nested predicate remain native; independent current semantics documented in ignored analysis only."
+    },
+    {
+      "va": "007DE2C0",
+      "indexed_bytes": 2237,
+      "reason": "Incremental region graph maintenance remains native; no incomplete method installed."
+    }
+  ],
+  "new_credit": {
+    "functions": 1,
+    "full_bytes": 928,
+    "indexed_bytes": 928,
+    "outside_index_bytes": 0,
+    "cap": 10000
+  },
+  "reused_nested_helper": {
+    "va": "007DCD68",
+    "size": 135,
+    "source_credit": false
+  },
+  "ownership": "Reuse full owning zone/topology layouts proved in batch20; factory and walkability are opt-in CPU facades and native bindings only."
+}

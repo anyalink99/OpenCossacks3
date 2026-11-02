@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-components/C3TopologyComponents.pas",
+  "original_source_sha256": "5ada197f18fbb45f7e20d723fe51a9bb4c9a8cb145c75b1bd65bdff473cf2638",
+  "edited_source_sha256": "7dfa042aef24028c58807932998ebb2f3e043fe2bad8062e742b77eacf7ced36",
+  "edit": {
+    "policy": "Stop after reaching MaxRadius, rather than after exceeding it. The mandatory first propagation pass for MaxRadius0 is retained.",
+    "before": ">",
+    "after": ">="
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "efc98e974cc69e1b78b6b5cf56d8eb1a23a424640fe3d14ac256767da3be8da3",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4048258,
+      "native_va": 8245634,
+      "before": 141,
+      "after": 143
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 47649,
+  "model_calls": 11213,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures check the changed radius cutoff against independent shortest distances, with geometry/allocation models. No game or natural save/replay execution."
+}

@@ -344,3 +344,20 @@ bytes and passes revised fixtures. Large native planning and natural game/save/
 replay execution remain unverified; this does not complete persistence or pathfinding.
 Coverage is 209,092 /2,997,258 =6.976109497%; denominator and historical proofs
 remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-search/README.md).
+
+
+## Zone classification increment (batch24)
+
+One complete928-byte Classify body is integrated into the recovered project.
+The reused135-byte nested neighbor helper is proved again under the current
+captured frame without additional coverage. Regular seeds, free grid seeds and
+eight-neighbor propagation are editable with the existing owning zone and array
+types. Borrowed prefix views do not grant native lifetime authority. The previous
+batch23 verification chain and all old metadata/allocator checks remain intact.
+48,035 CPU assertions compare independent distances and same-zone predecessor
+chains over obstacles, subrectangles, regular reseeding and radius bounds. An
+owned radius comparison edit passes through the full EXE and revised CPU checks.
+Native finalization, native zone allocation and natural save/replay execution
+remain unverified; this is an increment rather than subsystem completion.
+Coverage is210,020 /2,997,258 =7.007071130%; fixed denominator and old proofs
+remain unchanged. See the [API guide](decomp/recovered/pascal-topology-components/README.md).
