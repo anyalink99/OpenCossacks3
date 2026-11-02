@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-connectivity/C3TopologyConnectivity.pas",
+  "original_source_sha256": "2a6a3c99c61976c5ed0a1ff9455434233ed3e8f21923b5ae40ad8a241ef1be32",
+  "edited_source_sha256": "08467d9655fd0dccfc503b8e45908c401486542ce6a02815297da34df6e67738",
+  "edit": {
+    "policy": "Allow zero-count zones as component roots, while retaining negative-count exclusion and normal directed reachability.",
+    "before": ">0",
+    "after": ">=0"
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "b59ce1334db106723b8c61d42a3c5e974a95ca14d0fff062d6a04dc619cba9c7",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4045702,
+      "native_va": 8243078,
+      "before": 142,
+      "after": 140
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 43071,
+  "model_calls": 3774,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures check the changed root eligibility against independent transitive closure and preserve exhaustive neighbor tests. Queue allocation remains an explicit model. No game or natural save/replay execution."
+}

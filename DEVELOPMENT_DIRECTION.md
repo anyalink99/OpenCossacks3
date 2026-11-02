@@ -361,3 +361,20 @@ Native finalization, native zone allocation and natural save/replay execution
 remain unverified; this is an increment rather than subsystem completion.
 Coverage is210,020 /2,997,258 =7.007071130%; fixed denominator and old proofs
 remain unchanged. See the [API guide](decomp/recovered/pascal-topology-components/README.md).
+
+
+## Connectivity labeling and cell-neighbor helper (batch25)
+
+Two complete bodies /553 indexed bytes are integrated into the recovered project:
+directed component labeling and the incremental update's bounded cell-neighbor
+helper. Existing owning topology/zone/array types remain unchanged. Queue VMT+40,
+Count+08, complete native callees and the helper's captured caller frame are pinned
+independently. The borrowed queue prefix and CPU host/model bodies are never
+installed or credited. Native queue allocation/lifetime and larger native parents
+remain explicit boundaries. The full previous verifier chain is preserved.
+42,947 CPU assertions exercise independent reachability and exhaustive neighbor
+expectations, including queue retention/release models. An owned root-eligibility
+edit passes through the complete EXE and revised graph fixtures. No natural save,
+replay or gameplay execution is claimed; topology restoration remains incomplete.
+Coverage is 210,573 /2,997,258 =7.025521326%; fixed denominator and frozen proofs
+remain unchanged. See the [API guide](decomp/recovered/pascal-topology-connectivity/README.md).

@@ -1,0 +1,27 @@
+{
+  "new_credit": {
+    "functions": 2,
+    "indexed_bytes": 553,
+    "full_bytes": 553,
+    "outside_index_bytes": 0,
+    "cap": 10000
+  },
+  "retained_native": [
+    {
+      "va": "007DC5AC",
+      "bytes": 94,
+      "reason": "Source candidate remains86/native94; factory wrapper not installed or credited."
+    },
+    {
+      "va": "007DE2C0",
+      "bytes": 2237,
+      "reason": "Incremental update host remains native; only its complete191-byte nested neighbor helper is recovered. Captured Self layout is independently pinned."
+    },
+    {
+      "va": "007DFE14",
+      "bytes": 1049,
+      "reason": "Larger route-planning parent and other surveyed helper bodies remain native; no partial bodies installed or credited."
+    }
+  ],
+  "queue": "Only borrowed prefix and CPU-only subclass own fixture storage. Native40-byte integer-list allocation, class VMTs, lifetime, Clear/Add/Get and SetCapacity remain native. The unmodified historical GLScene source has a different virtual-slot layout and is not substituted."
+}
