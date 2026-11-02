@@ -67,3 +67,9 @@ The larger task remains open: smoothing `007DB9C8` (2,996 indexed/3,013 full
 bytes) and full object planning `007E0D8C` (10,044 indexed bytes) are still native.
 Their unmatched research drafts earn no coverage. Natural routes, saves/replays,
 native geometry errors, malformed objects and game execution remain unverified.
+
+
+Current boundary update: the smoothing entry is now complete source in
+[batch30](../pascal-route-smoothing/README.md). The frozen batch29 proof above
+records its earlier native-boundary stage and remains unchanged. `Plan 007E0D8C`
+is still native and unmatched.

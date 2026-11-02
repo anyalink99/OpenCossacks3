@@ -451,3 +451,23 @@ expectations. Natural game/save/replay execution remains unverified. Smoothing
 and the full planner remain native, so the larger task and subsystem stay open.
 Coverage is222,766 /2,997,258 =7.432326480%; the fixed denominator and old frozen
 reports are unchanged. See the [API guide](decomp/recovered/pascal-route-planner/README.md).
+
+
+## Complete route smoothing (batch30)
+
+One complete3,013-byte method is integrated, adding2,996 indexed and17 separately
+owned finally bytes. The two captured helper aliases receive no duplicate
+installation or coverage. The existing pinned Boolean-result/finally analyzer and
+all original CFG/metadata/allocator checks remain unchanged; the whole batch29
+chain is freshly reproduced. Native frame reservation and typed readonly XY lanes
+are explicit, checked ABI constraints, not owning native types.
+
+The source supports editing the probe step cap. An owned1.0->0.5 edit reaches the
+full EXE as one changed immediate byte and passes revised real-source CPU checks.
+26,975 CPU assertions exercise actual Smooth and natural nested frames, complete
+record insertion/compaction, partial failure and temporary-array cleanup; geometry
+uses explicit models. Known native hazards and natural game/save/replay behavior
+remain unverified. The full10,044-byte planner stays native and the subsystem is
+not closed by reaching a coverage number.
+Coverage is225,762 /2,997,258 =7.532284508%; fixed denominator and frozen historical
+reports are unchanged. See the [API guide](decomp/recovered/pascal-route-smoothing/README.md).

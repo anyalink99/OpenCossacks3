@@ -1,0 +1,23 @@
+{
+  "new_credit": {
+    "functions": 1,
+    "full_bytes": 3013,
+    "indexed_bytes": 2996,
+    "outside_index_bytes": 17,
+    "cap": 10000
+  },
+  "reused_helpers": {
+    "functions": 2,
+    "full_bytes": 607,
+    "source_credit": false,
+    "origin": "save-replay-29"
+  },
+  "retained_native": [
+    {
+      "va": "007E0D8C",
+      "indexed_bytes": 10044,
+      "reason": "Full object planner remains unmatched and uncredited."
+    }
+  ],
+  "limits": "Source includes the observed unreferenced native frame word and a nonowning XY-lane view of16-byte points; neither grants allocation rights or adds source credit by itself. Models are fixture-only. Natural gameplay, malformed inputs and native geometry protocols remain outside CPU validation."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-route-smoothing/C3RouteSmoothing.pas",
+  "original_source_sha256": "d9ed4f3b8b84a990a9cfa79b5ececa4a4756e1dd8f9082d123e35a8073847ca4",
+  "edited_source_sha256": "d4758095109d1be24c3bf03c38fd4dcafb7f35cc8b1fe00278234575a8d6ddcc",
+  "edit": {
+    "policy": "Change the smoothing probe step cap from1.0 to0.5 while preserving all route insertion, array lifetime and geometry call contracts.",
+    "before": 1.0,
+    "after": 0.5
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "dc559d088d4fa93db9d2908fed8133ccac774746315df0dfdd9bb5a7a550e5e3",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4042854,
+      "native_va": 8240230,
+      "before": 128,
+      "after": 0
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 26975,
+  "model_calls": 4170,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures require the actual half-sized candidate step while preserving enabled-point masks, complete record copies, intersections, partial failure, natural captured-frame advancement and finally cleanup. Geometry is supplied by explicit callbacks; no natural game/save/replay execution."
+}
