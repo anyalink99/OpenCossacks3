@@ -260,3 +260,17 @@ complete the persistence subsystem. The next work is complete-body matching of
 these kernels, then owned integration scenarios across the serialization graph.
 Coverage is 186,505 /2,997,258 =6.222520717%; the fixed denominator and frozen
 reports remain unchanged. See [the API and ownership guide](decomp/recovered/pascal-schema-state/README.md).
+
+## Known-state kernels and restoration dependencies (batch19)
+
+The main project integrates 59 exact bodies /10,742 full bytes (10,633 indexed,
+45 outside-index code, 64 outside-index guarded table bytes). Three kernels now
+have editable source: CopyValue, LoadArray and LoadKnown. Full descriptor widths,
+managed fields and native factory slots are checked. CPU fixtures cover transfer,
+known-state callbacks, descriptor/list lifetime and topology on obstacle grids.
+The controlled edit demonstrates array callback policy through a complete EXE and
+revised CPU fixtures. Natural game persistence/rendering remains unverified.
+LoadNodes and LoadClass still require byte matching; omitted topology phases and
+native services remain engine boundaries. Coverage is 197,138 /2,997,258
+=6.577278299%; this does not mark persistence complete. See the
+[API and ownership guide](decomp/recovered/pascal-serialization-kernels/README.md).

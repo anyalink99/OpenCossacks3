@@ -32,9 +32,10 @@
     "decomp/experiments/save-replay-13/proof.json": "decomp/experiments/save-replay-13/verify.py",
     "decomp/experiments/save-replay-14/proof.json": "decomp/experiments/save-replay-14/verify.py",
     "decomp/experiments/save-replay-15/proof.json": "decomp/experiments/save-replay-15/verify.py",
-    "decomp/experiments/save-replay-16/proof.json": "decomp/experiments/save-replay-16/verify.py",
+    "decomp/experiments/save-replay-16/proof.json": "decomp/experiments/save-replay-19/verify16_compat.py",
     "decomp/experiments/save-replay-17/proof.json": "decomp/experiments/save-replay-18/verify17_compat.py",
-    "decomp/experiments/save-replay-18/proof.json": "decomp/experiments/save-replay-18/verify.py"
+    "decomp/experiments/save-replay-18/proof.json": "decomp/experiments/save-replay-18/verify.py",
+    "decomp/experiments/save-replay-19/proof.json": "decomp/experiments/save-replay-19/verify.py"
   },
   "experiments": [
     "decomp/experiments/glscene-data-01/proof.json",
@@ -65,7 +66,8 @@
     "decomp/experiments/save-replay-15/proof.json",
     "decomp/experiments/save-replay-16/proof.json",
     "decomp/experiments/save-replay-17/proof.json",
-    "decomp/experiments/save-replay-18/proof.json"
+    "decomp/experiments/save-replay-18/proof.json",
+    "decomp/experiments/save-replay-19/proof.json"
   ],
   "functions": [
     {
@@ -9059,6 +9061,63 @@
     {
       "indexed_ranges": [
         [
+          5345948,
+          5346040
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5345948,
+          5346040
+        ]
+      ],
+      "va": 5345948
+    },
+    {
+      "indexed_ranges": [
+        [
+          5346040,
+          5346117
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5346040,
+          5346117
+        ]
+      ],
+      "va": 5346040
+    },
+    {
+      "indexed_ranges": [
+        [
+          5346124,
+          5346169
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5346124,
+          5346169
+        ]
+      ],
+      "va": 5346124
+    },
+    {
+      "indexed_ranges": [
+        [
           5346172,
           5346175
         ]
@@ -9077,6 +9136,25 @@
     {
       "indexed_ranges": [
         [
+          5346340,
+          5346379
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5346340,
+          5346379
+        ]
+      ],
+      "va": 5346340
+    },
+    {
+      "indexed_ranges": [
+        [
           5346380,
           5346387
         ]
@@ -9091,6 +9169,25 @@
         ]
       ],
       "va": 5346380
+    },
+    {
+      "indexed_ranges": [
+        [
+          5346388,
+          5346433
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5346388,
+          5346433
+        ]
+      ],
+      "va": 5346388
     },
     {
       "indexed_ranges": [
@@ -9821,6 +9918,101 @@
     {
       "indexed_ranges": [
         [
+          5371668,
+          5371765
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5371668,
+          5371765
+        ]
+      ],
+      "va": 5371668
+    },
+    {
+      "indexed_ranges": [
+        [
+          5371768,
+          5371845
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5371768,
+          5371845
+        ]
+      ],
+      "va": 5371768
+    },
+    {
+      "indexed_ranges": [
+        [
+          5371848,
+          5371906
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5371848,
+          5371906
+        ]
+      ],
+      "va": 5371848
+    },
+    {
+      "indexed_ranges": [
+        [
+          5372164,
+          5372208
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5372164,
+          5372208
+        ]
+      ],
+      "va": 5372164
+    },
+    {
+      "indexed_ranges": [
+        [
+          5372248,
+          5372287
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5372248,
+          5372287
+        ]
+      ],
+      "va": 5372248
+    },
+    {
+      "indexed_ranges": [
+        [
           5372288,
           5372295
         ]
@@ -9853,6 +10045,82 @@
         ]
       ],
       "va": 5372296
+    },
+    {
+      "indexed_ranges": [
+        [
+          5372300,
+          5372351
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5372300,
+          5372351
+        ]
+      ],
+      "va": 5372300
+    },
+    {
+      "indexed_ranges": [
+        [
+          5372352,
+          5372433
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5372352,
+          5372433
+        ]
+      ],
+      "va": 5372352
+    },
+    {
+      "indexed_ranges": [
+        [
+          5372620,
+          5372692
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5372620,
+          5372692
+        ]
+      ],
+      "va": 5372620
+    },
+    {
+      "indexed_ranges": [
+        [
+          5372692,
+          5372729
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5372692,
+          5372729
+        ]
+      ],
+      "va": 5372692
     },
     {
       "indexed_ranges": [
@@ -9908,6 +10176,25 @@
         ]
       ],
       "va": 5372880
+    },
+    {
+      "indexed_ranges": [
+        [
+          5372884,
+          5372909
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5372884,
+          5372909
+        ]
+      ],
+      "va": 5372884
     },
     {
       "indexed_ranges": [
@@ -10064,6 +10351,25 @@
     {
       "indexed_ranges": [
         [
+          5373180,
+          5373248
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5373180,
+          5373248
+        ]
+      ],
+      "va": 5373180
+    },
+    {
+      "indexed_ranges": [
+        [
           5373248,
           5373313
         ]
@@ -10140,6 +10446,82 @@
     {
       "indexed_ranges": [
         [
+          5373456,
+          5373602
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5373456,
+          5373602
+        ]
+      ],
+      "va": 5373456
+    },
+    {
+      "indexed_ranges": [
+        [
+          5373604,
+          5373753
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5373604,
+          5373753
+        ]
+      ],
+      "va": 5373604
+    },
+    {
+      "indexed_ranges": [
+        [
+          5373756,
+          5373847
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5373756,
+          5373847
+        ]
+      ],
+      "va": 5373756
+    },
+    {
+      "indexed_ranges": [
+        [
+          5373848,
+          5373917
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5373848,
+          5373917
+        ]
+      ],
+      "va": 5373848
+    },
+    {
+      "indexed_ranges": [
+        [
           5373920,
           5373923
         ]
@@ -10154,6 +10536,25 @@
         ]
       ],
       "va": 5373920
+    },
+    {
+      "indexed_ranges": [
+        [
+          5373948,
+          5373967
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5373948,
+          5373967
+        ]
+      ],
+      "va": 5373948
     },
     {
       "indexed_ranges": [
@@ -10321,6 +10722,25 @@
         ]
       ],
       "va": 5374260
+    },
+    {
+      "indexed_ranges": [
+        [
+          5374272,
+          5374379
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5374272,
+          5374379
+        ]
+      ],
+      "va": 5374272
     },
     {
       "indexed_ranges": [
@@ -10591,6 +11011,63 @@
     {
       "indexed_ranges": [
         [
+          5375048,
+          5375115
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5375048,
+          5375115
+        ]
+      ],
+      "va": 5375048
+    },
+    {
+      "indexed_ranges": [
+        [
+          5375116,
+          5375189
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5375116,
+          5375189
+        ]
+      ],
+      "va": 5375116
+    },
+    {
+      "indexed_ranges": [
+        [
+          5375228,
+          5375346
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5375228,
+          5375346
+        ]
+      ],
+      "va": 5375228
+    },
+    {
+      "indexed_ranges": [
+        [
           5375820,
           5375823
         ]
@@ -10605,6 +11082,63 @@
         ]
       ],
       "va": 5375820
+    },
+    {
+      "indexed_ranges": [
+        [
+          5375824,
+          5375968
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5375824,
+          5375968
+        ]
+      ],
+      "va": 5375824
+    },
+    {
+      "indexed_ranges": [
+        [
+          5376008,
+          5376047
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5376008,
+          5376047
+        ]
+      ],
+      "va": 5376008
+    },
+    {
+      "indexed_ranges": [
+        [
+          5376048,
+          5376090
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5376048,
+          5376090
+        ]
+      ],
+      "va": 5376048
     },
     {
       "indexed_ranges": [
@@ -10627,6 +11161,63 @@
     {
       "indexed_ranges": [
         [
+          5376548,
+          5376674
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5376548,
+          5376674
+        ]
+      ],
+      "va": 5376548
+    },
+    {
+      "indexed_ranges": [
+        [
+          5376708,
+          5376799
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5376708,
+          5376799
+        ]
+      ],
+      "va": 5376708
+    },
+    {
+      "indexed_ranges": [
+        [
+          5376804,
+          5376879
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5376804,
+          5376879
+        ]
+      ],
+      "va": 5376804
+    },
+    {
+      "indexed_ranges": [
+        [
           5376880,
           5376883
         ]
@@ -10641,6 +11232,101 @@
         ]
       ],
       "va": 5376880
+    },
+    {
+      "indexed_ranges": [
+        [
+          5376884,
+          5376908
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5376884,
+          5376908
+        ]
+      ],
+      "va": 5376884
+    },
+    {
+      "indexed_ranges": [
+        [
+          5376952,
+          5377038
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5376952,
+          5377038
+        ]
+      ],
+      "va": 5376952
+    },
+    {
+      "indexed_ranges": [
+        [
+          5377040,
+          5377140
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5377040,
+          5377140
+        ]
+      ],
+      "va": 5377040
+    },
+    {
+      "indexed_ranges": [
+        [
+          5377140,
+          5377185
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5377140,
+          5377185
+        ]
+      ],
+      "va": 5377140
+    },
+    {
+      "indexed_ranges": [
+        [
+          5377188,
+          5377251
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5377188,
+          5377251
+        ]
+      ],
+      "va": 5377188
     },
     {
       "indexed_ranges": [
@@ -10682,6 +11368,25 @@
     {
       "indexed_ranges": [
         [
+          5377392,
+          5377731
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5377392,
+          5377745
+        ]
+      ],
+      "va": 5377392
+    },
+    {
+      "indexed_ranges": [
+        [
           5377880,
           5377916
         ]
@@ -10697,6 +11402,25 @@
         ]
       ],
       "va": 5377880
+    },
+    {
+      "indexed_ranges": [
+        [
+          5377916,
+          5377937
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set71"
+      ],
+      "ranges": [
+        [
+          5377916,
+          5377937
+        ]
+      ],
+      "va": 5377916
     },
     {
       "indexed_ranges": [
@@ -11368,6 +12092,25 @@
         ]
       ],
       "va": 5658016
+    },
+    {
+      "indexed_ranges": [
+        [
+          5659568,
+          5659792
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set76"
+      ],
+      "ranges": [
+        [
+          5659568,
+          5659792
+        ]
+      ],
+      "va": 5659568
     },
     {
       "indexed_ranges": [
@@ -12390,6 +13133,25 @@
         ]
       ],
       "va": 5775796
+    },
+    {
+      "indexed_ranges": [
+        [
+          5784472,
+          5784730
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set76"
+      ],
+      "ranges": [
+        [
+          5784472,
+          5784730
+        ]
+      ],
+      "va": 5784472
     },
     {
       "indexed_ranges": [
@@ -19001,6 +19763,33 @@
     {
       "indexed_ranges": [
         [
+          7387908,
+          7387964
+        ],
+        [
+          7387996,
+          7388104
+        ],
+        [
+          7388136,
+          7388419
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set70"
+      ],
+      "ranges": [
+        [
+          7387908,
+          7388435
+        ]
+      ],
+      "va": 7387908
+    },
+    {
+      "indexed_ranges": [
+        [
           7388436,
           7388457
         ]
@@ -19149,6 +19938,25 @@
         ]
       ],
       "va": 7389876
+    },
+    {
+      "indexed_ranges": [
+        [
+          7390068,
+          7390178
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set70"
+      ],
+      "ranges": [
+        [
+          7390068,
+          7390193
+        ]
+      ],
+      "va": 7390068
     },
     {
       "indexed_ranges": [
@@ -19491,6 +20299,25 @@
         ]
       ],
       "va": 7394244
+    },
+    {
+      "indexed_ranges": [
+        [
+          7394516,
+          7395040
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set70"
+      ],
+      "ranges": [
+        [
+          7394516,
+          7395040
+        ]
+      ],
+      "va": 7394516
     },
     {
       "indexed_ranges": [
@@ -20021,6 +20848,25 @@
         ]
       ],
       "va": 7405680
+    },
+    {
+      "indexed_ranges": [
+        [
+          7405696,
+          7406052
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set75"
+      ],
+      "ranges": [
+        [
+          7405696,
+          7406052
+        ]
+      ],
+      "va": 7405696
     },
     {
       "indexed_ranges": [
@@ -20575,6 +21421,25 @@
         ]
       ],
       "va": 7547868
+    },
+    {
+      "indexed_ranges": [
+        [
+          7550352,
+          7550883
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set77"
+      ],
+      "ranges": [
+        [
+          7550352,
+          7550883
+        ]
+      ],
+      "va": 7550352
     },
     {
       "indexed_ranges": [
@@ -21180,6 +22045,25 @@
     {
       "indexed_ranges": [
         [
+          7592036,
+          7592594
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set72"
+      ],
+      "ranges": [
+        [
+          7592036,
+          7592594
+        ]
+      ],
+      "va": 7592036
+    },
+    {
+      "indexed_ranges": [
+        [
           7595712,
           7595716
         ]
@@ -21248,6 +22132,25 @@
         ]
       ],
       "va": 7604072
+    },
+    {
+      "indexed_ranges": [
+        [
+          7606872,
+          7607248
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set72"
+      ],
+      "ranges": [
+        [
+          7606872,
+          7607248
+        ]
+      ],
+      "va": 7606872
     },
     {
       "indexed_ranges": [
@@ -24518,6 +25421,44 @@
     {
       "indexed_ranges": [
         [
+          7932128,
+          7932655
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set74"
+      ],
+      "ranges": [
+        [
+          7932128,
+          7932655
+        ]
+      ],
+      "va": 7932128
+    },
+    {
+      "indexed_ranges": [
+        [
+          7932656,
+          7933106
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set74"
+      ],
+      "ranges": [
+        [
+          7932656,
+          7933106
+        ]
+      ],
+      "va": 7932656
+    },
+    {
+      "indexed_ranges": [
+        [
           7938332,
           7938435
         ]
@@ -26524,6 +27465,196 @@
         ]
       ],
       "va": 8230304
+    },
+    {
+      "indexed_ranges": [
+        [
+          8237048,
+          8237114
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8237048,
+          8237114
+        ]
+      ],
+      "va": 8237048
+    },
+    {
+      "indexed_ranges": [
+        [
+          8237180,
+          8237246
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8237180,
+          8237246
+        ]
+      ],
+      "va": 8237180
+    },
+    {
+      "indexed_ranges": [
+        [
+          8242796,
+          8242959
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8242796,
+          8242959
+        ]
+      ],
+      "va": 8242796
+    },
+    {
+      "indexed_ranges": [
+        [
+          8244160,
+          8244579
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8244160,
+          8244579
+        ]
+      ],
+      "va": 8244160
+    },
+    {
+      "indexed_ranges": [
+        [
+          8244584,
+          8244719
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8244584,
+          8244719
+        ]
+      ],
+      "va": 8244584
+    },
+    {
+      "indexed_ranges": [
+        [
+          8245652,
+          8245803
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8245652,
+          8245803
+        ]
+      ],
+      "va": 8245652
+    },
+    {
+      "indexed_ranges": [
+        [
+          8245804,
+          8245881
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8245804,
+          8245881
+        ]
+      ],
+      "va": 8245804
+    },
+    {
+      "indexed_ranges": [
+        [
+          8245884,
+          8246532
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8245884,
+          8246532
+        ]
+      ],
+      "va": 8245884
+    },
+    {
+      "indexed_ranges": [
+        [
+          8246540,
+          8246641
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8246540,
+          8246641
+        ]
+      ],
+      "va": 8246540
+    },
+    {
+      "indexed_ranges": [
+        [
+          8246644,
+          8248109
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-19/proof.json",
+        "recovered/project.json:set73"
+      ],
+      "ranges": [
+        [
+          8246644,
+          8248109
+        ]
+      ],
+      "va": 8246644
     },
     {
       "indexed_ranges": [
@@ -36871,11 +38002,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 6.222520717268917,
-    "full_proved_bytes": 191665,
-    "indexed_bytes": 186505,
-    "outside_index_bytes": 5160,
-    "unique_bodies": 1984,
-    "unique_indexed_bodies": 1979
+    "byte_percentage": 6.577278299031982,
+    "full_proved_bytes": 202407,
+    "indexed_bytes": 197138,
+    "outside_index_bytes": 5269,
+    "unique_bodies": 2043,
+    "unique_indexed_bodies": 2038
   }
 }

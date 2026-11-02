@@ -1,0 +1,1 @@
+library KernelProbe;uses C3ValueTransfer,C3SchemaLoad,C3KnownLoad;procedure Force;begin C3KnownLoad.TContext(nil).LoadKnown(nil,nil,nil,'',nil,False); C3ValueTransfer.CopyValue(nil,nil,nil,nil,nil,False);C3ValueTransfer.TContext(nil).LoadNodes(nil,nil,True,True);C3SchemaLoad.LoadArray(nil,nil);C3SchemaLoad.LoadClass(PContextPrefix(nil)^,nil,nil);end;exports Force;begin end.

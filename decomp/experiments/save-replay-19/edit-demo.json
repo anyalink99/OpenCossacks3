@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-serialization-kernels/C3KnownLoad.pas",
+  "original_source_sha256": "2c12facb2f7e9a0181712ba36ee6ffff42e47026e085e6de6f8b1e74e6211170",
+  "edited_source_sha256": "439e9a11e1739fc119672fd15852a35d265a5bbf6fdd0515e1f138d66eb42cfa",
+  "edit": {
+    "policy": "Array elements no longer force callbacks when recursively loading known state",
+    "before_recursive_use_callback": true,
+    "after_recursive_use_callback": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "9bfc724cb1d16d94e288a74a77d57afa8c8f4a8db35fb25fd6453ea237c02a49",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 3190861,
+      "native_va": 7388237,
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 18265,
+  "model_calls": 43,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixture verifies class-array payloads without nested callbacks; standalone class callback/skip behavior and transfer checks remain active. The game EXE and natural save/replay flows are not executed."
+}
