@@ -378,3 +378,22 @@ edit passes through the complete EXE and revised graph fixtures. No natural save
 replay or gameplay execution is claimed; topology restoration remains incomplete.
 Coverage is 210,573 /2,997,258 =7.025521326%; fixed denominator and frozen proofs
 remain unchanged. See the [API guide](decomp/recovered/pascal-topology-connectivity/README.md).
+
+
+## Incremental topology-region update (batch26)
+
+One complete 2,237-byte body is integrated into the recovered project. Its
+previously accepted 191-byte helper is re-proved under the new captured frame
+without extra coverage. The public region-update method now exposes clipping,
+zone/map invalidation, managed-neighbor filtering, hop cleanup and path-cell
+chain removal as editable source. The native phase sequence, saved bounds,
+temporary Count side effect and nontransactional exception behavior are retained.
+The complete previous proof chain and original checkers/metadata/allocator tests
+remain active. Managed record binding reuses the unchanged structural parser.
+36,683 CPU assertions exercise independent invalidation and chain expectations,
+appended zones, context transitions and two callback exceptions. An owned context
+assignment edit passes through the complete EXE and revised CPU expectations.
+Native child-phase execution, lifetime and natural game/save/replay scenarios
+remain unverified; topology restoration is still a staged subsystem.
+Coverage is 212,810 /2,997,258 =7.100156209%; fixed denominator and frozen reports
+remain unchanged. See the [API guide](decomp/recovered/pascal-topology-update/README.md).

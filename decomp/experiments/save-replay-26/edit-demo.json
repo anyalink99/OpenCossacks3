@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-update/C3TopologyUpdate.pas",
+  "original_source_sha256": "78d06481fbd434b29768b936e05606c0ce0dcabdfedb59fb58505398babb6b1e",
+  "edited_source_sha256": "21f6888c3337c47917874f54b9497ed6ea5d6e7a75a35b79142fa768a0fe9e3d",
+  "edit": {
+    "policy": "Use Owner instead of OtherValue for the secondary context during final bounds and component phases.",
+    "before": "OtherValue",
+    "after": "Owner"
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "50d4b06f7afc103b0af88dcc7bb9397016e9486553af40794d6e1bd9ead31fda",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4054387,
+      "native_va": 8251763,
+      "before": 28,
+      "after": 24
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 36683,
+  "model_calls": 845,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures check changed secondary context attribution while preserving independent invalidation, managed-record, rectangle and chain expectations. Child phases remain explicit models. No game or natural save/replay execution."
+}

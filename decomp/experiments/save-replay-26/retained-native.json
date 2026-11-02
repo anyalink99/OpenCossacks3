@@ -1,0 +1,32 @@
+{
+  "new_credit": {
+    "functions": 1,
+    "indexed_bytes": 2237,
+    "full_bytes": 2237,
+    "outside_index_bytes": 0,
+    "cap": 10000
+  },
+  "reused_nested_helper": {
+    "va": "007DE200",
+    "full_bytes": 191,
+    "source_credit": false
+  },
+  "retained_native": [
+    {
+      "va": "007DC5AC",
+      "bytes": 94,
+      "reason": "Zone factory wrapper remains native, uninstalled as new source."
+    },
+    {
+      "va": "007DAD44",
+      "bytes": 387,
+      "reason": "Native topology construction and queue/object-list lifetime remain native."
+    },
+    {
+      "va": "007DAEF0",
+      "bytes": 199,
+      "reason": "Native topology destruction remains native; borrowed views confer no ownership."
+    }
+  ],
+  "cpu_boundaries": "Child phases have existing accepted/native bindings and opt-in CPU callbacks. Their model bodies and borrowed parent/context VMTs are not installed or counted. Native partial-update exception semantics are preserved."
+}
