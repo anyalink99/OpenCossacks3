@@ -325,3 +325,22 @@ through the complete EXE with two expected changed bytes and revised fixtures;
 natural game persistence and real geometry execution remain unverified.
 Coverage is 206,234 /2,997,258 =6.880755677%; the fixed denominator and older
 proofs remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-paths/README.md).
+
+
+## Weighted/unit-distance searches and center routes (batch23)
+
+The main project integrates five complete bodies /2,858 indexed bytes, zero
+outside-index bytes, within the 10,000-byte ceiling. Four public search/route
+methods and one bounded helper extend the editable topology graph. Weighted
+incoming multipliers, rounded tied-predecessor comparisons, reverse hop routes
+and forward weighted routes retain native behavior, including start-target flag
+consumption and the last-zone Boolean result. The original array metadata is
+unchanged; multiplier access uses a borrowed scalar prefix with no native lifetime
+authority. 13,319 CPU assertions compare independent weighted/unit distances and
+exercise route assembly, target state, center gradients and portal insertion.
+Fifteen replay mutations and eight unchanged metadata negatives supplement the
+full previous verifier chain. An owned negative-sentinel edit changes two full-EXE
+bytes and passes revised fixtures. Large native planning and natural game/save/
+replay execution remain unverified; this does not complete persistence or pathfinding.
+Coverage is 209,092 /2,997,258 =6.976109497%; denominator and historical proofs
+remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-search/README.md).

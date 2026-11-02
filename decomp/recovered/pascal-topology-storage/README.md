@@ -21,6 +21,10 @@ The +04 field is written twice; the later copy wins on load. Version0 leaves the
 Component untouched and consumes no tail; every version>=1 reads it. Bounds,
 Topology and mask contents are not serialized. Auxiliary scalar names/types beyond
 the established offsets are provisional; do not infer their game meaning.
+The weighted graph search uses zone+34 as a Single destination multiplier via
+the borrowed scalar view in `pascal-topology-search`. The unchanged older
+`Field034: Integer` declaration retains the raw word rather than defining its
+meaning in every algorithm.
 
 Save/Load retain TStream.Read/Write semantics rather than adding ReadBuffer or
 validation. Truncation, malicious counts, allocation failure and natural game

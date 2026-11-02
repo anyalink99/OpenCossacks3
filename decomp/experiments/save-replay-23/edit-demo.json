@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-search/C3TopologySearch.pas",
+  "original_source_sha256": "45605bcb9dccd351698ec02e6fad64702a663659ab825a61029b9855df6bf59b",
+  "edited_source_sha256": "8a271b1e8ba4dc9d645ea4c2b3e799d38616e3bda783366aae7fc8449fc65fbf",
+  "edit": {
+    "policy": "Unreached hop-search distance becomes-2 instead of-1; negative-distance tests, reached costs and routes retain behavior",
+    "before_marker": -1,
+    "after_marker": -2
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "0ab7ffba59a8255f56d2ffc9aa13eae2ffe369335180cbdd36c9ed321974d137",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4062341,
+      "native_va": 8259717,
+      "before": 128,
+      "after": 0
+    },
+    {
+      "file_offset": 4062342,
+      "native_va": 8259718,
+      "before": 191,
+      "after": 192
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 13319,
+  "model_calls": 680,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures verify the negative unreached sentinel-2, independent weighted/unit-distance oracles, directed routes, tied predecessors, all center-gradient directions and portal insertion. Scalar bounds/rounding remain explicit models. No game EXE or natural save/replay execution."
+}
