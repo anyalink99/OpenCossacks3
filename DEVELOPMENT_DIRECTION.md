@@ -432,3 +432,22 @@ prefixes do not confer allocation or lifetime authority. Undefined corner/tie
 branches, missing zone objects, open failure, malformed streams and natural files
 are outside verified behavior. The large object planner and smoothing remain
 unfinished; byte coverage does not close the subsystem.
+
+
+## Route relocation and captured helpers (batch29)
+
+Four complete bodies /1,083 indexed bytes are integrated into the recovered
+project. Relocation and default plan policy are editable, and two nested helpers
+retain the native smoothing caller frame ABI. The compiler/CPU host and explicit
+native-service models are excluded from installation and source credit. Owning
+point arrays retain their existing metadata/allocator contract; partial object
+views do not authorize native allocations or lifetime changes.
+
+The entire unchanged batch28 chain is reproduced. 113,629 owned CPU assertions,
+full source mutation rejection, retained native span pins and a changed-frame
+negative test accompany the proof. A controlled default-plan flag edit reaches
+the complete EXE as exactly one changed immediate byte and passes revised CPU
+expectations. Natural game/save/replay execution remains unverified. Smoothing
+and the full planner remain native, so the larger task and subsystem stay open.
+Coverage is222,766 /2,997,258 =7.432326480%; the fixed denominator and old frozen
+reports are unchanged. See the [API guide](decomp/recovered/pascal-route-planner/README.md).

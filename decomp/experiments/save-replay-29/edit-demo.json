@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-route-planner/C3RoutePlanner.pas",
+  "original_source_sha256": "eb774982a75b9cb29bd33b028b7536878299d6062d27111e273b9c43b27171f0",
+  "edited_source_sha256": "9be7eaadce9ac2c2b6f03d4d8732a98b0086f653f08df5c18ba1237a89bcc846",
+  "edit": {
+    "policy": "Change the default plan flags from6 to4 while preserving both forwarded context values and every other installed body.",
+    "before": 6,
+    "after": 4
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "4ba0f70bf15b025dbce5eee2b86143739c30040e78d761792e586860cfb7247f",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4063613,
+      "native_va": 8260989,
+      "before": 6,
+      "after": 4
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 113629,
+  "model_calls": 11223,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures require flag4 through the actual changed Pascal wrapper and preserve all relocation/helper expectations. Native planning, smoothing and object lifetime remain explicit boundaries; no game execution."
+}

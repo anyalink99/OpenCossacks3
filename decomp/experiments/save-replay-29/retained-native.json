@@ -1,0 +1,22 @@
+{
+  "new_credit": {
+    "functions": 4,
+    "full_bytes": 1083,
+    "indexed_bytes": 1083,
+    "outside_index_bytes": 0
+  },
+  "retained_native": [
+    {
+      "va": "007DB9C8",
+      "indexed_bytes": 2996,
+      "full_bytes": 3013,
+      "reason": "Smoothing Pascal draft remains unmatched; original implementation retained, no source credit."
+    },
+    {
+      "va": "007E0D8C",
+      "indexed_bytes": 10044,
+      "reason": "Full object planner draft remains unmatched; PlanDefault calls the native entry, no source credit."
+    }
+  ],
+  "limits": "Only four whitelisted complete bodies are installed. HelperHost and all fixture/native-service models are excluded. Borrowed prefixes do not authorize native object allocation or lifetime changes."
+}
