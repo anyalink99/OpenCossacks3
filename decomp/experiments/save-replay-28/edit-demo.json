@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-geometry/C3TopologyGeometry.pas",
+  "original_source_sha256": "7194b2a5e35a38a41dae4d40477b62f6d60abdd45a6b81cc0a9709b0ba61c98c",
+  "edited_source_sha256": "109373bb886dcf122d74c6bc954efc5a02bbd0da260a59d75fcec335dc9f4b7c",
+  "edit": {
+    "policy": "Request native endpoint adjustment from the visibility wrapper while preserving coordinates, output mapping and all other routines.",
+    "before": false,
+    "after": true
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "e7dbce5f87480b625017b62f0c8b092be43a476f1b39fbfee83bcad829343e04",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4040773,
+      "native_va": 8238149,
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 5564,
+  "model_calls": 1058,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures require the actual changed adjustment flag while retaining graph, component, stream, resolver and cleanup expectations. Native geometry/file/object protocols remain explicit models; no natural gameplay or save/replay execution."
+}

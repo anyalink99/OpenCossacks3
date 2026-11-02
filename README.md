@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 2 ноября 2026.** Проверенный Pascal покрывает **7,247023780% байтов
+**Обновлено: 2 ноября 2026.** Проверенный Pascal покрывает **7,396193454% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 015 | 212 364 | 7,085275942% |
+| Pascal в основной сборке `recovered/` | 2 027 | 216 835 | 7,234445617% |
 | Дополнительный Pascal в проверенных экспериментах | 82 | 4 848 | 0,162% |
-| **Всего проверено из Pascal, без повторов** | **2 097** | **217 212** | **7,247023780%** |
+| **Всего проверено из Pascal, без повторов** | **2 109** | **221 683** | **7,396193454%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -61,12 +61,13 @@ batch16 adds 270 bytes of case tables/finally ownership (5,084 total);
 batch17 adds 28 finally-continuation bytes (5,112 total);
 batch18 adds 48 finally-continuation bytes (5,160 total).
 batch19 adds 109 bytes: 45 code and 64 guarded table-data bytes (5,269 total).
+batch28 adds21 finally bytes from full CFG ownership (5,290 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 269 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 290 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов. Всего Pascal охватывает 222 481 байт;
-внеиндексированные 5 269 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков. Всего Pascal охватывает 226 973 байт;
+внеиндексированные 5 290 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -74,7 +75,7 @@ batch19 adds 109 bytes: 45 code and 64 guarded table-data bytes (5,269 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-7,247023780% нельзя считать точным процентом восстановления всего EXE.
+7,396193454% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1077,3 +1078,26 @@ gameplay/save/replay behavior and malformed/nonfinite inputs are unverified.
 Coverage: **217,212 /2,997,258 =7.247023780%**. The denominator and historical
 reports remain unchanged. See the [API and ownership guide](decomp/recovered/pascal-topology-contours/README.md)
 and [evidence](decomp/experiments/save-replay-27/README.md).
+
+
+## Topology geometry, queries and state streams (batch28)
+
+The main project integrates twelve complete source bodies /4,492 full bytes:
+4,471 indexed bytes and21 additional finally bytes. Two prior coordinate
+conversions are independently re-proved without duplicate installation or credit.
+Geometry wrappers, defined component queries, graph/route distances, route-cache
+cleanup and topology state streams are editable. Original undefined corner/tie
+branches, discarded clamp results, native stream/resolver ownership and partial
+exception state are preserved. This increment does not finish the large object
+planner or geometric smoothing, and does not establish natural save compatibility.
+The complete unchanged previous proof chain passes, alongside5,564 new CPU checks,
+42 replay mutations, original metadata negatives, three strict zone-array
+mutations and four retained-service/data mutations. The unchanged parser verifies
+the additional zone-pointer array; no checker or old frozen report is modified.
+An owned visibility-mode edit is verified through the complete EXE, exactly one
+changed byte and revised checks against the edited source. Native geometry,
+stream and object behavior remain explicit models; the game is not launched.
+Coverage: **221,683 /2,997,258 =7.396193454%**; total separately reported
+outside-index source is5,290 bytes. The50,000-byte ceiling is unchanged.
+See the [API and preconditions](decomp/recovered/pascal-topology-geometry/README.md)
+and [complete evidence](decomp/experiments/save-replay-28/README.md).

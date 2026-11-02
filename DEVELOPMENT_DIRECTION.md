@@ -416,3 +416,19 @@ The geometry predicate and natural game/save/replay behavior remain native or
 unverified; topology and persistence are still staged subsystems.
 Coverage is 217,212 /2,997,258 =7.247023780%; fixed denominator and frozen reports
 remain unchanged. See the [API guide](decomp/recovered/pascal-topology-contours/README.md).
+
+
+## Topology geometry/query/state increment (batch28)
+
+Twelve complete bodies /4,492 full bytes are integrated into the recovered project,
+adding4,471 indexed bytes and21 separately owned finally bytes. Public geometry,
+component/graph/route queries, cache cleanup and state stream methods are editable.
+The complete previous proof chain and unchanged metadata/allocator checks remain
+active. The additional zone-pointer descriptor is checked by the original parser;
+reused coordinate conversions receive no duplicate installation or coverage.
+The owned visibility-mode edit exercises real source -> full EXE -> revised CPU
+expectations. Geometry/file/resolver behavior uses explicit models. Borrowed native
+prefixes do not confer allocation or lifetime authority. Undefined corner/tie
+branches, missing zone objects, open failure, malformed streams and natural files
+are outside verified behavior. The large object planner and smoothing remain
+unfinished; byte coverage does not close the subsystem.

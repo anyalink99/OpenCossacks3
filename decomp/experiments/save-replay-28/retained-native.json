@@ -1,0 +1,10 @@
+{
+  "new_credit": {"functions": 12, "full_bytes": 4492, "indexed_bytes": 4471, "outside_index_bytes": 21, "cap": 50000},
+  "reused": {"coordinate_conversion_bytes": 190, "source_credit": false},
+  "retained_native": [
+    {"va": "007E0D8C", "indexed_bytes": 10044, "reason": "Large object planner surveyed but not accepted as Pascal; native implementation remains installed."},
+    {"va": "007DE030", "indexed_bytes": 462, "reason": "Relocation draft differs in loop register allocation; not installed or credited."},
+    {"va": "007DB9C8", "indexed_bytes": 2996, "reason": "Geometric smoothing remains an explicit native dependency with retained captured-frame helpers."}
+  ],
+  "limitations": "Borrowed prefixes do not authorize native lifetime changes. CPU object, geometry and stream models are explicit. Native uninitialized corner/tie branches, missing zone objects, open failure, malformed input and natural game/save/replay execution remain outside validation."
+}
