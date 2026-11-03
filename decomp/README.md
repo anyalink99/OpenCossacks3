@@ -46,8 +46,8 @@ python decomp/decomp.py mixed build --project recovered
 
 Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
 `mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
-по SHA-256 и размеру 5 768 048 байт. В текущем снимке 977 652 инструкции пересобираются NASM;
-2 157 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
+по SHA-256 и размеру 5 768 048 байт. В текущем снимке 897 375 инструкции пересобираются NASM;
+2 166 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
 отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
 учитываются явно; **это не полное восстановление Delphi-исходников**.
 Нативно проверены загрузка карты и короткое продвижение симуляции; длительный
@@ -253,3 +253,18 @@ not complete save/replay formats.19 game functions /5,915 indexed bytes remain i
 the known tail; four stock/empty entries are excluded from source coverage.
 [API, ownership and limits](recovered/pascal-save-tail/README.md),
 [complete evidence](experiments/save-replay-37/proof.json).
+
+
+Batch38 adds13 complete bodies /3,391 indexed +100 outside-index =3,491 full
+native bytes in the main recovered project. Unique coverage is
+255,251 /2,997,258 =8.516150428%; main source contains2,170 bodies /250,425
+indexed /256,262 full bytes.397 owned CPU checks and an isolated water-default
+edit100->101 verify the documented source-to-full-EXE path. No game is launched.
+
+The subsystem remains incomplete:6 /2,524 indexed bytes of the explicit known
+tail still do not match, and the bounded table-aware audit exposes35 retained
+direct serialization boundaries /17,237 indexed bytes plus unresolved indirect
+calls. These figures do not define the entire remaining format scope.
+[API and limitations](recovered/pascal-save-closure/README.md),
+[complete evidence](experiments/save-replay-38/proof.json),
+[closure audit](experiments/save-replay-38/closure-audit.json).

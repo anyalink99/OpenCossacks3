@@ -6,54 +6,56 @@
     "indexed_bytes": 2997258
   },
   "experiment_verifiers": {
-    "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/glscene-data-01/verify.py",
-    "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/glscene-lifecycle-20261025/verify.py",
-    "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/glscene-math-batch-20261025/verify.py",
-    "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/glscene-scene-batch-20261025/verify.py",
-    "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/math-transform-recovery-20261025/verify.py",
-    "decomp/experiments/object-graph-01/proof.json": "decomp/experiments/object-graph-01/verify.py",
-    "decomp/experiments/object-graph-02/proof.json": "decomp/experiments/object-graph-02/verify.py",
-    "decomp/experiments/object-graph-03/proof.json": "decomp/experiments/object-graph-03/verify.py",
-    "decomp/experiments/object-graph-04/proof.json": "decomp/experiments/object-graph-04/verify.py",
-    "decomp/experiments/object-graph-05/proof.json": "decomp/experiments/object-graph-05/verify.py",
-    "decomp/experiments/object-graph-06/proof.json": "decomp/experiments/object-graph-06/verify.py",
-    "decomp/experiments/object-graph-07/proof.json": "decomp/experiments/object-graph-07/verify.py",
-    "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/save-replay-01/verify.py",
-    "decomp/experiments/save-replay-02/proof.json": "decomp/experiments/save-replay-02/verify.py",
-    "decomp/experiments/save-replay-04/proof.json": "decomp/experiments/save-replay-04/verify.py",
-    "decomp/experiments/save-replay-05/proof.json": "decomp/experiments/save-replay-05/verify.py",
-    "decomp/experiments/save-replay-06/proof.json": "decomp/experiments/save-replay-06/verify.py",
-    "decomp/experiments/save-replay-07/proof.json": "decomp/experiments/save-replay-07/verify.py",
-    "decomp/experiments/save-replay-08/proof.json": "decomp/experiments/save-replay-08/verify.py",
-    "decomp/experiments/save-replay-09/proof.json": "decomp/experiments/save-replay-09/verify.py",
-    "decomp/experiments/save-replay-10/proof.json": "decomp/experiments/save-replay-10/verify.py",
-    "decomp/experiments/save-replay-11/proof.json": "decomp/experiments/save-replay-11/verify.py",
-    "decomp/experiments/save-replay-12/proof.json": "decomp/experiments/save-replay-12/verify.py",
-    "decomp/experiments/save-replay-13/proof.json": "decomp/experiments/save-replay-13/verify.py",
-    "decomp/experiments/save-replay-14/proof.json": "decomp/experiments/save-replay-14/verify.py",
-    "decomp/experiments/save-replay-15/proof.json": "decomp/experiments/save-replay-15/verify.py",
-    "decomp/experiments/save-replay-16/proof.json": "decomp/experiments/save-replay-19/verify16_compat.py",
-    "decomp/experiments/save-replay-17/proof.json": "decomp/experiments/save-replay-18/verify17_compat.py",
-    "decomp/experiments/save-replay-18/proof.json": "decomp/experiments/save-replay-18/verify.py",
-    "decomp/experiments/save-replay-19/proof.json": "decomp/experiments/save-replay-19/verify.py",
-    "decomp/experiments/save-replay-20/proof.json": "decomp/experiments/save-replay-20/verify.py",
-    "decomp/experiments/save-replay-21/proof.json": "decomp/experiments/save-replay-21/verify.py",
-    "decomp/experiments/save-replay-22/proof.json": "decomp/experiments/save-replay-22/verify.py",
-    "decomp/experiments/save-replay-23/proof.json": "decomp/experiments/save-replay-23/verify.py",
-    "decomp/experiments/save-replay-24/proof.json": "decomp/experiments/save-replay-24/verify.py",
-    "decomp/experiments/save-replay-25/proof.json": "decomp/experiments/save-replay-25/verify.py",
-    "decomp/experiments/save-replay-26/proof.json": "decomp/experiments/save-replay-26/verify.py",
-    "decomp/experiments/save-replay-27/proof.json": "decomp/experiments/save-replay-27/verify.py",
-    "decomp/experiments/save-replay-28/proof.json": "decomp/experiments/save-replay-28/verify.py",
-    "decomp/experiments/save-replay-29/proof.json": "decomp/experiments/save-replay-29/verify.py",
-    "decomp/experiments/save-replay-30/proof.json": "decomp/experiments/save-replay-30/verify.py",
-    "decomp/experiments/save-replay-31/proof.json": "decomp/experiments/save-replay-31/verify.py",
-    "decomp/experiments/save-replay-32/proof.json": "decomp/experiments/save-replay-32/verify.py",
-    "decomp/experiments/save-replay-33/proof.json": "decomp/experiments/save-replay-33/verify.py",
-    "decomp/experiments/save-replay-34/proof.json": "decomp/experiments/save-replay-34/verify.py",
-    "decomp/experiments/save-replay-35/proof.json": "decomp/experiments/save-replay-35/verify.py",
-    "decomp/experiments/save-replay-36/proof.json": "decomp/experiments/save-replay-36/verify.py",
-    "decomp/experiments/save-replay-37/proof.json": "decomp/experiments/save-replay-37/verify.py"
+    "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/object-graph-01/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/object-graph-02/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/object-graph-03/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/object-graph-04/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/object-graph-05/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/object-graph-06/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/object-graph-07/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-02/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-04/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-05/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-06/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-07/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-08/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-09/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-10/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-11/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-12/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-13/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-14/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-15/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-16/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-17/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-18/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-19/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-20/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-21/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-22/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-23/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-24/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-25/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-26/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-27/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-28/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-29/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-30/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-31/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-32/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-33/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-34/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-35/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-36/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-37/proof.json": "decomp/experiments/save-replay-38/archival_verify.py",
+    "decomp/experiments/save-replay-38/edit-demo.json": "decomp/experiments/save-replay-38/edit_demo.py",
+    "decomp/experiments/save-replay-38/proof.json": "decomp/experiments/save-replay-38/verify.py"
   },
   "experiments": [
     "decomp/experiments/glscene-data-01/proof.json",
@@ -103,7 +105,9 @@
     "decomp/experiments/save-replay-34/proof.json",
     "decomp/experiments/save-replay-35/proof.json",
     "decomp/experiments/save-replay-36/proof.json",
-    "decomp/experiments/save-replay-37/proof.json"
+    "decomp/experiments/save-replay-37/proof.json",
+    "decomp/experiments/save-replay-38/edit-demo.json",
+    "decomp/experiments/save-replay-38/proof.json"
   ],
   "functions": [
     {
@@ -11405,6 +11409,25 @@
     {
       "indexed_ranges": [
         [
+          5377252,
+          5377319
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          5377252,
+          5377319
+        ]
+      ],
+      "va": 5377252
+    },
+    {
+      "indexed_ranges": [
+        [
           5377320,
           5377387
         ]
@@ -15426,6 +15449,25 @@
     {
       "indexed_ranges": [
         [
+          5979780,
+          5979864
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          5979780,
+          5979864
+        ]
+      ],
+      "va": 5979780
+    },
+    {
+      "indexed_ranges": [
+        [
           5979864,
           5979911
         ]
@@ -15972,6 +16014,29 @@
         ]
       ],
       "va": 5980980
+    },
+    {
+      "indexed_ranges": [
+        [
+          5981032,
+          5981251
+        ],
+        [
+          5981261,
+          5981271
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          5981032,
+          5981271
+        ]
+      ],
+      "va": 5981032
     },
     {
       "indexed_ranges": [
@@ -20820,6 +20885,25 @@
         ]
       ],
       "va": 7382428
+    },
+    {
+      "indexed_ranges": [
+        [
+          7382792,
+          7383021
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          7382792,
+          7383021
+        ]
+      ],
+      "va": 7382792
     },
     {
       "indexed_ranges": [
@@ -26507,6 +26591,25 @@
     {
       "indexed_ranges": [
         [
+          7922880,
+          7923447
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          7922880,
+          7923447
+        ]
+      ],
+      "va": 7922880
+    },
+    {
+      "indexed_ranges": [
+        [
           7924548,
           7924580
         ]
@@ -26653,6 +26756,25 @@
         ]
       ],
       "va": 7925620
+    },
+    {
+      "indexed_ranges": [
+        [
+          7926512,
+          7927293
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          7926512,
+          7927307
+        ]
+      ],
+      "va": 7926512
     },
     {
       "indexed_ranges": [
@@ -26916,6 +27038,29 @@
         ]
       ],
       "va": 7932656
+    },
+    {
+      "indexed_ranges": [
+        [
+          7933200,
+          7933274
+        ],
+        [
+          7933302,
+          7933583
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          7933200,
+          7933583
+        ]
+      ],
+      "va": 7933200
     },
     {
       "indexed_ranges": [
@@ -28152,6 +28297,29 @@
         ]
       ],
       "va": 8058124
+    },
+    {
+      "indexed_ranges": [
+        [
+          8061948,
+          8062087
+        ],
+        [
+          8062099,
+          8062107
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          8061948,
+          8062107
+        ]
+      ],
+      "va": 8061948
     },
     {
       "indexed_ranges": [
@@ -31880,6 +32048,25 @@
     {
       "indexed_ranges": [
         [
+          8453188,
+          8453300
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          8453188,
+          8453300
+        ]
+      ],
+      "va": 8453188
+    },
+    {
+      "indexed_ranges": [
+        [
           8464344,
           8464352
         ]
@@ -33455,6 +33642,25 @@
     {
       "indexed_ranges": [
         [
+          8717776,
+          8717925
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          8717776,
+          8717925
+        ]
+      ],
+      "va": 8717776
+    },
+    {
+      "indexed_ranges": [
+        [
           8717928,
           8717929
         ]
@@ -34289,6 +34495,25 @@
         ]
       ],
       "va": 8804488
+    },
+    {
+      "indexed_ranges": [
+        [
+          8804572,
+          8804892
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          8804572,
+          8804906
+        ]
+      ],
+      "va": 8804572
     },
     {
       "indexed_ranges": [
@@ -36807,6 +37032,25 @@
     {
       "indexed_ranges": [
         [
+          9002352,
+          9002478
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          9002352,
+          9002478
+        ]
+      ],
+      "va": 9002352
+    },
+    {
+      "indexed_ranges": [
+        [
           9002492,
           9002569
         ]
@@ -37658,6 +37902,25 @@
         ]
       ],
       "va": 9011204
+    },
+    {
+      "indexed_ranges": [
+        [
+          9011576,
+          9011801
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-38/proof.json",
+        "recovered/project.json:set96"
+      ],
+      "ranges": [
+        [
+          9011576,
+          9011823
+        ]
+      ],
+      "va": 9011576
     },
     {
       "indexed_ranges": [
@@ -41718,11 +41981,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 8.403013687844023,
-    "full_proved_bytes": 257597,
-    "indexed_bytes": 251860,
-    "outside_index_bytes": 5737,
-    "unique_bodies": 2237,
-    "unique_indexed_bodies": 2229
+    "byte_percentage": 8.516150428158003,
+    "full_proved_bytes": 261088,
+    "indexed_bytes": 255251,
+    "outside_index_bytes": 5837,
+    "unique_bodies": 2250,
+    "unique_indexed_bodies": 2242
   }
 }

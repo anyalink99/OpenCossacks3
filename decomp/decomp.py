@@ -46,7 +46,7 @@ def main():
         from batch_recovery import main as batch
         return batch(args)
     if command == 'mixed':
-        from fixed_image_case_finally import main as mixed
+        from fixed_image_save_closure import main as mixed
         return mixed(args)
     if command == 'reviewed':
         from reviewed import main as reviewed

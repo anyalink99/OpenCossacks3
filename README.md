@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,403013688% байтов
+**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **8,516150428% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 157 | 247 034 | 8,241999855% |
+| Pascal в основной сборке `recovered/` | 2 170 | 250 425 | 8,355136595% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 237** | **251 860** | **8,403013688%** |
+| **Всего проверено из Pascal, без повторов** | **2 250** | **255 251** | **8,516150428%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -67,12 +67,13 @@ batch32 adds14 navigation-update finally/epilogue bytes (5,321 total).
 batch34 adds274 bytes of the complete previously unindexed pool destructor (5,595 total).
 batch35 adds128 bytes of two complete synchronized callbacks (5,723 total).
 batch37 adds14 constant-finally continuation bytes (5,737 total).
+batch38 adds100 complete exception/finally/table bytes (5,837 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 737 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 837 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 257 597 байт;
-внеиндексированные 5 737 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 261 088 байт;
+внеиндексированные 5 837 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -80,7 +81,7 @@ batch37 adds14 constant-finally continuation bytes (5,737 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-8,403013688% нельзя считать точным процентом восстановления всего EXE.
+8,516150428% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1293,3 +1294,37 @@ subsystem is still incomplete. Existing frozen proofs and denominator are unchan
 [API, ownership, edits and remaining scope](decomp/recovered/pascal-save-tail/README.md),
 [complete proof](decomp/experiments/save-replay-37/proof.json),
 [owned source-to-full-EXE edit](decomp/experiments/save-replay-37/edit-demo.json).
+
+
+## Save/replay closure increment (batch38)
+
+Thirteen complete bodies add **3,391 indexed +100 outside-index =3,491 full native bytes**:
+packet stream/raw reading, descriptor argument lookup, encoded group handles,
+player writing, deferred reference resolution, value writing, the complete player
+constructor, water attachment, OSW full names/set writing, typed-node loading and
+terrain pattern retrieval. The main recovered build installs all thirteen.
+397 owned CPU checks cover the declared fixture scope. The source-to-full-EXE
+water-default edit100->101 changes exactly one native immediate and is checked
+by the CPU fixture. Native engine execution is outside this increment.
+
+Current source coverage is **255,251 /2,997,258 =8.516150428%**; main build
+**2,170 bodies /250,425 indexed /256,262 full bytes**. The fixed denominator,
+all earlier source and frozen checkers remain unchanged. A versioned compiler
+profile omits path-dependent assertion literals in uninstalled carrier helpers;
+all installed bodies still require complete native byte/CFG/ABI proofs. The
+original engine assertion helper remains bound and installed as before.
+
+**Save/replay/map formats are not complete.** Of the19 known tail candidates,
+6 /2,524 indexed bytes still lack a complete byte match. A table-aware audit
+covers250 installed serialization roots with zero undecoded roots. It identifies
+35 additional retained direct serialization boundaries /17,237 indexed bytes,
+65 unclassified direct targets and1,310 virtual/indirect callsites. These are
+separate inventories, not a summed estimate of all remaining format code.
+Virtual receivers, format ownership, versions, malformed inputs and representative
+round trips still need review. Earlier "known tail" inventories were not closure
+proofs for the entire subsystem.
+
+[API, ownership and reproducible edits](decomp/recovered/pascal-save-closure/README.md),
+[complete body evidence](decomp/experiments/save-replay-38/proof.json),
+[source-edit evidence](decomp/experiments/save-replay-38/edit-demo.json),
+[closure audit](decomp/experiments/save-replay-38/closure-audit.json).

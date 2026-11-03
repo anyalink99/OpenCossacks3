@@ -1,0 +1,89 @@
+{
+  "accepted_this_increment": 13,
+  "candidates": [
+    {
+      "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+      "disposition": "source_candidate",
+      "indexed_bytes": 516,
+      "names": [
+        "C3SchemaLoad.LoadClass",
+        "C3SchemaState.LoadClass"
+      ],
+      "stages": [
+        18,
+        19
+      ],
+      "va": "0070BFE8"
+    },
+    {
+      "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+      "disposition": "source_candidate",
+      "indexed_bytes": 255,
+      "names": [
+        "C3ProfileFiles.TProfile.RefreshSaves"
+      ],
+      "stages": [
+        19
+      ],
+      "va": "00738134"
+    },
+    {
+      "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+      "disposition": "source_candidate",
+      "indexed_bytes": 255,
+      "names": [
+        "C3ProfileFiles.TProfile.RefreshReplays"
+      ],
+      "stages": [
+        19
+      ],
+      "va": "00738260"
+    },
+    {
+      "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+      "disposition": "source_candidate",
+      "indexed_bytes": 256,
+      "names": [
+        "C3ProfileFiles.TProfile.RefreshCustom"
+      ],
+      "stages": [
+        19
+      ],
+      "va": "00738390"
+    },
+    {
+      "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+      "disposition": "source_candidate",
+      "indexed_bytes": 746,
+      "names": [
+        ""
+      ],
+      "stages": [
+        5
+      ],
+      "va": "0078FFFC"
+    },
+    {
+      "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+      "disposition": "source_candidate",
+      "indexed_bytes": 496,
+      "names": [
+        "",
+        "C3OSWSerialization.TDocument.Find"
+      ],
+      "stages": [
+        10,
+        11,
+        13,
+        15
+      ],
+      "va": "00899F88"
+    }
+  ],
+  "known_original_candidate_count": 19,
+  "remaining_count": 6,
+  "remaining_full_native_bytes": 2604,
+  "remaining_indexed_bytes": 2524,
+  "status": "unmatched compiler output; no source credit; research prototypes remain outside Git",
+  "whole_save_replay_map_topic_complete": false
+}
