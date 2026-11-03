@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-navigation-pool/C3NavigationPool.pas",
+  "original_source_sha256": "fc6fc09ac7255bdcdb37d652deecc3007fa7f6bb0fcbe41734f9de5da10723f4",
+  "edited_source_sha256": "d75b3f3d104239939056b623e2fe7902aeb34728ab6183668ece566698d34bc4",
+  "edit": {
+    "policy": "Suppress the cleanup dirty flag only; the outer Update still sets its dirty flag after refresh. Revised CPU goldens observe both policies.",
+    "before": true,
+    "after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "347d20ae762189c9d662570b3ddfe6e1c6f150bb39eeafe175f5003f03bc7c7d",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4029960,
+      "native_va": 8227336,
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 34637,
+  "model_calls": 25338,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures require Cleanup dirty=False while Update dirty=True, preserving golden grids, sampler order/coordinates, materials, slopes and managed failure state. Native services and sampler are explicit models; natural game/save/replay behavior is not executed."
+}
