@@ -1,0 +1,108 @@
+{
+  "services": [
+    {
+      "va": 4383360,
+      "chunks": [
+        {
+          "start": 4383360,
+          "end": 4383437
+        },
+        {
+          "start": 4383461,
+          "end": 4383468
+        }
+      ],
+      "sha256": "8b0aa8d2763e33f655dd34b345f0891d14a35163f2d268aac26b8457ef00af90",
+      "source_credit": false
+    },
+    {
+      "va": 4383468,
+      "chunks": [
+        {
+          "start": 4383468,
+          "end": 4383505
+        }
+      ],
+      "sha256": "92fd0bf34770f8937fe521f33528f91b67cd6d2daebffc4d4cedfc1eda80e43f",
+      "source_credit": false
+    },
+    {
+      "va": 8708212,
+      "chunks": [
+        {
+          "start": 8708212,
+          "end": 8708248
+        }
+      ],
+      "sha256": "9933d6f975c5060269bcf7804f5d7cb08b604aae3c1f3ee79754df5df81dec40",
+      "source_credit": false
+    },
+    {
+      "va": 8708248,
+      "chunks": [
+        {
+          "start": 8708248,
+          "end": 8708255
+        }
+      ],
+      "sha256": "8dda6572a208d5ddd5406be6094936faf820746474892c9c79173212c8567da6",
+      "source_credit": false
+    },
+    {
+      "va": 8708256,
+      "chunks": [
+        {
+          "start": 8708256,
+          "end": 8708559
+        }
+      ],
+      "sha256": "b7ca6dcf6f093d1c30e67eb36487985d18d2781869f48b57b2be9af580e00a5f",
+      "source_credit": false
+    },
+    {
+      "va": 8708560,
+      "chunks": [
+        {
+          "start": 8708560,
+          "end": 8708598
+        }
+      ],
+      "sha256": "42f67188281111bfe371eb71b845fe0ffaad086c10620d31ecabb72c90f7e871",
+      "source_credit": false
+    },
+    {
+      "va": 8708600,
+      "chunks": [
+        {
+          "start": 8708600,
+          "end": 8708612
+        }
+      ],
+      "sha256": "7bd0ae1edb97dd5e26ea818817018c459a384c7d8bd90de48966fd0d7a4ac944",
+      "source_credit": false
+    },
+    {
+      "va": 9036212,
+      "chunks": [
+        {
+          "start": 9036212,
+          "end": 9036237
+        }
+      ],
+      "sha256": "b2a4794a8da06e22aee2f7926e25a99a2a74151fba4bfe4b8ddbd8b8a0a41444",
+      "source_credit": false
+    }
+  ],
+  "data": [
+    {
+      "va": 4383437,
+      "width": 24,
+      "baseline_hex": "e99667fdff8b45fc8a55fb88500ee89c6afdffe8eb6afdff",
+      "source_credit": false
+    }
+  ],
+  "remaining_scope": [
+    "Worker scheduling, queue internals, OS thread control and collection finalization remain retained native services with explicit CPU models.",
+    "The native pool destructor dereferences Context before any nil guard; partially initialized or malformed pools are not established as safe. Destructive resize rollback and natural engine/thread/save/replay behavior remain unverified."
+  ]
+}

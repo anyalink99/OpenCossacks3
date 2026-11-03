@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "source": "pascal-pool-lifecycle/C3PoolLifetime.pas",
+  "original_source_sha256": "9afb48e8ab1ca4d9620c6c016b5f0debd3dfc89d74c39a87455f5544d0fa9099",
+  "edited_source_sha256": "fd361f7e6dded8d76db01d5a33820991955e3f2a79c522a84d82a944de8d178b",
+  "edit": {
+    "policy": "Treat an absent worker as not suspended; existing worker behavior stays covered by revised CPU goldens.",
+    "before": true,
+    "after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "bfd870bf0ce925ae499748d327d12ff2393d4e2aae5f98b7fece926cfe8f9c81",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4024755,
+      "native_va": 8222131,
+      "before": 176,
+      "after": 51
+    },
+    {
+      "file_offset": 4024756,
+      "native_va": 8222132,
+      "before": 1,
+      "after": 192
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 81,
+  "model_calls": 15,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures require absent-worker IsSuspended=False while nonnil worker guards, request ABI, exception string balance and real-source destruction remain covered. OS thread/queue services and collection destructors are explicit models; natural game/save/replay behavior is not executed."
+}

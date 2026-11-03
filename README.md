@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,127328378% байтов
+**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,137938075% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 046 | 238 749 | 7,965580541% |
-| Дополнительный Pascal в проверенных экспериментах | 82 | 4 848 | 0,162% |
-| **Всего проверено из Pascal, без повторов** | **2 128** | **243 597** | **8,127328378%** |
+| Pascal в основной сборке `recovered/` | 2 063 | 239 089 | 7,976924242% |
+| Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
+| **Всего проверено из Pascal, без повторов** | **2 143** | **243 915** | **8,137938075%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -64,6 +64,7 @@ batch19 adds 109 bytes: 45 code and 64 guarded table-data bytes (5,269 total).
 batch28 adds21 finally bytes from full CFG ownership (5,290 total).
 batch30 adds17 smoothing finally bytes (5,307 total).
 batch32 adds14 navigation-update finally/epilogue bytes (5,321 total).
+batch34 adds274 bytes of the complete previously unindexed pool destructor (5,595 total).
 
 Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 321 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
@@ -77,7 +78,7 @@ batch32 adds14 navigation-update finally/epilogue bytes (5,321 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-8,127328378% нельзя считать точным процентом восстановления всего EXE.
+8,137938075% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1205,3 +1206,23 @@ changed and passes revised CPU goldens.
 [API, ownership and constraints](decomp/recovered/pascal-pool-collision/README.md),
 [complete proof](decomp/experiments/save-replay-33/proof.json),
 [owned edit evidence](decomp/experiments/save-replay-33/edit-demo.json).
+
+
+## Pool lifetime and request wrappers (batch34)
+
+The complete274-byte TXWorld destructor and sixteen worker wrappers /340 indexed
+bytes are now installed from Pascal. Two setters /22 bytes were already accepted
+experimental source and are integrated without duplicate credit: the new coverage
+is318 indexed and274 outside-index bytes. The index denominator and all old frozen
+reports/checkers stay unchanged.
+
+The full108-byte owning pool layout, all four managed fields, original native
+VMT/destructor slot, complete MAP/CFG/finally bodies and retained service preimages
+are checked.81 owned CPU assertions exercise destruction order, managed profile
+finalization, worker guards, option fields, every request argument, normal/exception
+string balance and failed-stop ownership. An owned absent-worker-policy edit reaches
+the full EXE as exactly two changed bytes and passes revised CPU checks. Native OS
+threading/queues and collection destructors remain explicit models; partial native
+construction failure and natural game/save/replay execution are not established.
+[API and lifetime limits](decomp/recovered/pascal-pool-lifecycle/README.md),
+[complete proof](decomp/experiments/save-replay-34/proof.json).
