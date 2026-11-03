@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-topology-api/C3TopologyAPI.pas",
+  "original_source_sha256": "fda99862586676a7f59be0c7dfc9e56effb94bbefe0c11ef357e4a5f126393c2",
+  "edited_source_sha256": "f928b575a1fc96e0bd05b4833fbed47ad0640c4544f21993b03eaf1cf801b0c7",
+  "edit": {
+    "policy": "Reject column zero at the array-index API boundary; revised CPU goldens observe the changed result while keeping remaining API contracts.",
+    "before": true,
+    "after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "513e556829b2aee090acba710f107e23d6227b7fefce91fd26595cac3b2336ba",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 2842811,
+      "native_va": 7040187,
+      "before": 124,
+      "after": 126
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 415,
+  "model_calls": 862,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. The first column is rejected instead of accepted at the array-index API. Revised CPU goldens exercise the changed result and preserve all other defaults, layouts, index/stride queries, callback arguments, managed strings and exception side effects. Native services use explicit models or existing recovered source; no natural script/game/save/replay execution."
+}

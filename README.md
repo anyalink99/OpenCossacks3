@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,155420721% байтов
+**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,359440529% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 071 | 239 613 | 7,994406888% |
+| Pascal в основной сборке `recovered/` | 2 132 | 245 728 | 8,198426695% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 151** | **244 439** | **8,155420721%** |
+| **Всего проверено из Pascal, без повторов** | **2 212** | **250 554** | **8,359440529%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -67,11 +67,11 @@ batch32 adds14 navigation-update finally/epilogue bytes (5,321 total).
 batch34 adds274 bytes of the complete previously unindexed pool destructor (5,595 total).
 batch35 adds128 bytes of two complete synchronized callbacks (5,723 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 321 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 723 байта вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 248 918 байт;
-внеиндексированные 5 321 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 256 277 байт;
+внеиндексированные 5 723 байта исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -79,7 +79,7 @@ batch35 adds128 bytes of two complete synchronized callbacks (5,723 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-8,155420721% нельзя считать точным процентом восстановления всего EXE.
+8,359440529% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1250,3 +1250,27 @@ and shutdown races are not established. Prior checkers/reports and the fixed
 index denominator remain unchanged.
 [API, ownership and failure contracts](decomp/recovered/pascal-worker-queue/README.md),
 [complete proof](decomp/experiments/save-replay-35/proof.json).
+
+
+## Topology game/script API (batch36)
+
+All61 Topology-prefixed entries add **6,115 indexed/full native bytes**, with no
+outside-index increase. Creation, object/group registration, path planning,
+settings, cell/zone/track/neighbour queries, region/weighted/graph searches,
+collision contours and topology file wrappers are installed from editable Pascal.
+All public stdcall arguments/returns, the original84-byte topology factory,
+inherited managed fields and borrowed context/weight views have explicit proofs.
+Existing recovered storage/search/planner/geometry bodies remain reused.
+
+415 owned CPU assertions /67 scenarios cover defaults, layouts, indices/strides,
+retained-call arguments, repeated context lookup, managed strings, constructor
+assignment and original exception side effects. The legacy High-1 goal-flag loop
+and contour angle behavior are preserved. An owned zero-column-policy edit
+rebuilds a full EXE with exactly one branch byte changed and passes revised CPU
+goldens. Context, handles, constructor and remaining native services use explicit
+models or earlier accepted source; natural script/game/save/replay execution is
+unverified. This ships the API increment, not the complete scripting or persistence
+subsystem. Old frozen proofs/checkers and the fixed denominator stay unchanged.
+[API, ownership and supported edits](decomp/recovered/pascal-topology-api/README.md),
+[complete evidence](decomp/experiments/save-replay-36/proof.json),
+[owned edit evidence](decomp/experiments/save-replay-36/edit-demo.json).
