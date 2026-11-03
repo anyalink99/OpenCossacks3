@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-pool-collision/C3PoolCollision.pas",
+  "original_source_sha256": "0d260b28816fd9f488a453d134aeb68a4fefe18d40a2552f8925f65d1f171996",
+  "edited_source_sha256": "4d6e28d40371c19d4bb17a2de545c4bc8878794a799ff0e5a66a758764355b0f",
+  "edit": {
+    "policy": "Suppress ResetLabels dirty notification only; Resize still sets its dirty flag. Revised CPU goldens observe both policies.",
+    "before": true,
+    "after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "d625aba01a324bfc31830ad2158ae7ceb2c53052993b8216a0fda4d8406620d5",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4025096,
+      "native_va": 8222472,
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 5558,
+  "model_calls": 10350,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures require ResetLabels dirty=False while Resize dirty=True, preserving collision/mask goldens, profile dimensions, constructor defaults and model failure cleanup. Native services and lifetime boundaries are explicit models; natural game/save/replay behavior is not executed."
+}

@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,020730948% байтов
+**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,127328378% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 035 | 235 554 | 7,858983111% |
+| Pascal в основной сборке `recovered/` | 2 046 | 238 749 | 7,965580541% |
 | Дополнительный Pascal в проверенных экспериментах | 82 | 4 848 | 0,162% |
-| **Всего проверено из Pascal, без повторов** | **2 117** | **240 402** | **8,020730948%** |
+| **Всего проверено из Pascal, без повторов** | **2 128** | **243 597** | **8,127328378%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -68,7 +68,7 @@ batch32 adds14 navigation-update finally/epilogue bytes (5,321 total).
 Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 321 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 245 723 байта;
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 248 918 байт;
 внеиндексированные 5 321 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
@@ -77,7 +77,7 @@ batch32 adds14 navigation-update finally/epilogue bytes (5,321 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-8,020730948% нельзя считать точным процентом восстановления всего EXE.
+8,127328378% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1184,3 +1184,24 @@ passes revised CPU goldens.
 [API and ownership](decomp/recovered/pascal-navigation-pool/README.md),
 [complete evidence](decomp/experiments/save-replay-32/proof.json),
 [owned edit evidence](decomp/experiments/save-replay-32/edit-demo.json).
+
+### Pool collision/cache/resize (batch33)
+
+Eleven complete editable bodies add **3,195 indexed/full bytes**, without outside-
+index credit. Cell/pool construction, occupancy scans/cache, cell-label changes,
+rectangle refresh, rotated collision masks and destructive storage/profile resize
+are installed in the recovered EXE. Full108-byte pool size, all four managed
+slots,32-byte cells and original native factory VMT/allocation sizes are checked.
+A separate exact eight-byte constructor envelope preserves the original strict
+checkers; the entire unchanged batch32 proof chain is freshly reproduced.
+
+72 owned CPU scenarios /5,558 assertions cover collision/cache goldens,25 dimension
+pairs, dyadic profile sizes, rotated/clipped masks, rounding, constructor defaults
+and injected model-factory failures. Model lifetime balances to zero; natural
+engine lifetime, rendering and destructive-resize failure recovery remain open.
+The original clear-cache behavior on1-to0 label changes is preserved and tested.
+An owned ResetLabels dirty-policy edit rebuilds a full EXE with exactly one byte
+changed and passes revised CPU goldens.
+[API, ownership and constraints](decomp/recovered/pascal-pool-collision/README.md),
+[complete proof](decomp/experiments/save-replay-33/proof.json),
+[owned edit evidence](decomp/experiments/save-replay-33/edit-demo.json).
