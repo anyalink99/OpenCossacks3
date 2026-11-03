@@ -1,0 +1,131 @@
+{
+  "services": [
+    {
+      "va": 4382872,
+      "chunks": [
+        {
+          "start": 4382872,
+          "end": 4382930
+        }
+      ],
+      "sha256": "3f61de00d8e9c18378e88343a188eb70f64bf5f51126d9fbadf979c3f5aa06f5",
+      "source_credit": false
+    },
+    {
+      "va": 4382932,
+      "chunks": [
+        {
+          "start": 4382932,
+          "end": 4382975
+        }
+      ],
+      "sha256": "9fef84e3aca74c5abd02bfe91b31dd3c7c0a1df66f53f4a35ef41b2f9349d8b6",
+      "source_credit": false
+    },
+    {
+      "va": 4383296,
+      "chunks": [
+        {
+          "start": 4383296,
+          "end": 4383333
+        }
+      ],
+      "sha256": "8102c31065468b33f0d6af42bd708e06baca2f547006a82580183ea231eabf7c",
+      "source_credit": false
+    },
+    {
+      "va": 4383360,
+      "chunks": [
+        {
+          "start": 4383360,
+          "end": 4383437
+        },
+        {
+          "start": 4383461,
+          "end": 4383468
+        }
+      ],
+      "sha256": "8b0aa8d2763e33f655dd34b345f0891d14a35163f2d268aac26b8457ef00af90",
+      "source_credit": false
+    },
+    {
+      "va": 4383468,
+      "chunks": [
+        {
+          "start": 4383468,
+          "end": 4383505
+        }
+      ],
+      "sha256": "92fd0bf34770f8937fe521f33528f91b67cd6d2daebffc4d4cedfc1eda80e43f",
+      "source_credit": false
+    },
+    {
+      "va": 4383508,
+      "chunks": [
+        {
+          "start": 4383508,
+          "end": 4383513
+        }
+      ],
+      "sha256": "d8078352668d0409d4e521d447a6d7349a9f3b3b6cd492fbc257ad9782f2a590",
+      "source_credit": false
+    },
+    {
+      "va": 4383516,
+      "chunks": [
+        {
+          "start": 4383516,
+          "end": 4383678
+        }
+      ],
+      "sha256": "53994887777eec24bd1f85144d83f965467ea95b7d3c4298e124ddb185b03e9d",
+      "source_credit": false
+    },
+    {
+      "va": 4877908,
+      "chunks": [
+        {
+          "start": 4877908,
+          "end": 4877922
+        }
+      ],
+      "sha256": "7cf5b4b5a888da6b4809377e9dbceaa415b0deff9c8d1c13612af6dace58451a",
+      "source_credit": false
+    },
+    {
+      "va": 9035152,
+      "chunks": [
+        {
+          "start": 9035152,
+          "end": 9035196
+        }
+      ],
+      "sha256": "92fd7de24030a7dcdd5fcd0c12eaaefffcacaed56f4c102abf98093097b20c3e",
+      "source_credit": false
+    },
+    {
+      "va": 9035348,
+      "chunks": [
+        {
+          "start": 9035348,
+          "end": 9035394
+        }
+      ],
+      "sha256": "cfc04dc1ac0dbcbc9d7f745ee93a55896078fbe57a8087ef43d8d0f6371b7eef",
+      "source_credit": false
+    }
+  ],
+  "data": [
+    {
+      "va": 4383437,
+      "width": 24,
+      "baseline_hex": "e99667fdff8b45fc8a55fb88500ee89c6afdffe8eb6afdff",
+      "source_credit": false
+    }
+  ],
+  "remaining_scope": [
+    "Worker/list/actor/state declarations are borrowed prefix views, not owning native allocation types. Full native worker construction/destruction is not established.",
+    "OS threads, synchronization, priority and list storage/destructors use explicit CPU models. No natural concurrent queue, native scheduler, game/save/replay execution or shutdown races are verified.",
+    "Original failed Add can leave an allocated request unowned, priority failures preserve already-written payload/status, and cancellation resumes an initially suspended nonterminated worker. No transactional rollback is added."
+  ]
+}

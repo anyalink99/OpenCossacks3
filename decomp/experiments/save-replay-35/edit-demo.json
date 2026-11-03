@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-worker-queue/C3PoolWorker.pas",
+  "original_source_sha256": "ab9527fff6b4072b55b4ec1c30cd3e23a38a4029c296cd338a8c25a71a281d73",
+  "edited_source_sha256": "09effc852de509664fe6ed3702129a9c06a310a3ced6fbc450304fb20946ca49",
+  "edit": {
+    "policy": "Invert the urgency flag convention; revised caller inputs preserve ordinary versus urgent queue behavior.",
+    "before": true,
+    "after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "8c5a6a0d67ac6ce4877691ce4e102714dddaf44d075e10670ebd96ec8755eae7",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4511103,
+      "native_va": 8708479,
+      "before": 116,
+      "after": 117
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 41388,
+  "model_calls": 38386,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU callers pass False for urgent requests and True for ordinary requests, verifying the swapped convention through real-source queue behavior and unchanged priority/lifetime/error fixtures. OS thread, synchronization, priority and list services are explicit models; no natural game/save/replay execution."
+}

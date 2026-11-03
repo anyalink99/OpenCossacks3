@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,137938075% байтов
+**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,155420721% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 063 | 239 089 | 7,976924242% |
+| Pascal в основной сборке `recovered/` | 2 071 | 239 613 | 7,994406888% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 143** | **243 915** | **8,137938075%** |
+| **Всего проверено из Pascal, без повторов** | **2 151** | **244 439** | **8,155420721%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -65,6 +65,7 @@ batch28 adds21 finally bytes from full CFG ownership (5,290 total).
 batch30 adds17 smoothing finally bytes (5,307 total).
 batch32 adds14 navigation-update finally/epilogue bytes (5,321 total).
 batch34 adds274 bytes of the complete previously unindexed pool destructor (5,595 total).
+batch35 adds128 bytes of two complete synchronized callbacks (5,723 total).
 
 Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 321 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
@@ -78,7 +79,7 @@ batch34 adds274 bytes of the complete previously unindexed pool destructor (5,59
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-8,137938075% нельзя считать точным процентом восстановления всего EXE.
+8,155420721% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1226,3 +1227,26 @@ threading/queues and collection destructors remain explicit models; partial nati
 construction failure and natural game/save/replay execution are not established.
 [API and lifetime limits](decomp/recovered/pascal-pool-lifecycle/README.md),
 [complete proof](decomp/experiments/save-replay-34/proof.json).
+
+
+## Worker queue and priority (batch35)
+
+Nine complete bodies /659 native bytes are proved:531 indexed and128
+outside the fixed index. Eight bodies are installed by the new layer; the7-byte
+QueueCount was already installed by the base primitive layer and is reused once.
+New coverage is524 indexed
+and128 outside-index bytes. The two callbacks have independent native method-pointer
+references and complete CFG ownership. Full52-byte TPathData allocation and its
+managed String field are checked; original native VMTs remain in use. Worker/list/
+actor prefix views do not authorize native allocation or destruction.
+
+20,651 CPU scenarios /41,388 assertions cover bounded priority combinations,
+submission payloads and managed references, duplicate/reuse/stale markers, urgent
+swaps, all-duplicate cancellation, callbacks, four thread-state pairs and original
+failure side effects. An owned urgency-convention edit changes one branch byte in
+the full EXE and passes revised CPU callers. OS threads, synchronization, priority
+and list services remain explicit models; concurrent engine/save/replay behavior
+and shutdown races are not established. Prior checkers/reports and the fixed
+index denominator remain unchanged.
+[API, ownership and failure contracts](decomp/recovered/pascal-worker-queue/README.md),
+[complete proof](decomp/experiments/save-replay-35/proof.json).
