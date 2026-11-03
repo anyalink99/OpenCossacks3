@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "source": "pascal-save-tail/C3TailTerrain.pas",
+  "original_source_sha256": "a3405aa9cdd723aa92b2c877e08619d53bcb4187dfff26f8b54ababc605cdc03",
+  "edited_source_sha256": "0741f7424631af518fdb3b059becda1e440ba5f0d71c14abf1d9c1304d267e2a",
+  "edit": {
+    "policy": "Preserve dirty=True when writing a terrain cell; revised CPU goldens observe the written byte and write-failure state.",
+    "before": false,
+    "after": true
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "bfbdf9994be55879108fdbc4d3c48aa5c871ad90faaa7e7c109059bc5da885f0",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4389477,
+      "native_va": 8586853,
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 131172,
+  "model_calls": 21,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and full EXE. Revised CPU goldens exercise the edited terrain output and nontransactional failure state. No game, assets, profiles or natural save/replay execution."
+}

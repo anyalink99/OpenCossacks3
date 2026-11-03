@@ -1,0 +1,612 @@
+[
+  {
+    "va": "0040BE54",
+    "indexed_bytes": 51,
+    "names": [
+      ""
+    ],
+    "stages": [
+      15
+    ],
+    "disposition": "retained_not_source",
+    "classification_reason": "Stock Delphi uppercase boundary, explicitly excluded in batch15; retained, no new source credit."
+  },
+  {
+    "va": "0043A13C",
+    "indexed_bytes": 7,
+    "names": [
+      ""
+    ],
+    "stages": [
+      15
+    ],
+    "disposition": "retained_not_source",
+    "classification_reason": "Pinned stock Integer min helper; retained, no new source credit."
+  },
+  {
+    "va": "0043A1F4",
+    "indexed_bytes": 7,
+    "names": [
+      ""
+    ],
+    "stages": [
+      15
+    ],
+    "disposition": "retained_not_source",
+    "classification_reason": "Pinned stock Integer max helper; retained, no new source credit."
+  },
+  {
+    "va": "00520864",
+    "indexed_bytes": 199,
+    "names": [
+      "C3DescriptorCore.TConstant.SetValue"
+    ],
+    "stages": [
+      19
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00520980",
+    "indexed_bytes": 119,
+    "names": [
+      "C3DescriptorCore.TVariable.CreateVariable"
+    ],
+    "stages": [
+      19
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00520CE4",
+    "indexed_bytes": 67,
+    "names": [
+      "C3DescriptorCore.TFunction.Find"
+    ],
+    "stages": [
+      19
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0056AD00",
+    "indexed_bytes": 87,
+    "names": [
+      "C3LibraryArchive.TLibraryArchive.Save"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00581FD0",
+    "indexed_bytes": 15,
+    "names": [
+      "C3StateHelpers.CompositeViewSetA0"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00581FE0",
+    "indexed_bytes": 15,
+    "names": [
+      "C3StateHelpers.CompositeViewSetAC"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00582024",
+    "indexed_bytes": 15,
+    "names": [
+      "C3StateHelpers.CompositeViewSetB4"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00582080",
+    "indexed_bytes": 15,
+    "names": [
+      "C3StateHelpers.CompositeViewSetC0"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0058219C",
+    "indexed_bytes": 23,
+    "names": [
+      "C3StateHelpers.CompositeViewSetMode"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0058253C",
+    "indexed_bytes": 40,
+    "names": [
+      "C3StateHelpers.CameraViewSetA4"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00582564",
+    "indexed_bytes": 23,
+    "names": [
+      "C3StateHelpers.CameraViewSetAC"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0058257C",
+    "indexed_bytes": 23,
+    "names": [
+      "C3StateHelpers.CameraViewSetB0"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0058449C",
+    "indexed_bytes": 15,
+    "names": [
+      "C3StateHelpers.CameraViewSetF0"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00592B50",
+    "indexed_bytes": 52,
+    "names": [
+      ""
+    ],
+    "stages": [
+      6
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "005B3E84",
+    "indexed_bytes": 84,
+    "names": [
+      "C3PacketCodecs.TPacketWire.ReadTo"
+    ],
+    "stages": [
+      4
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "005B4368",
+    "indexed_bytes": 229,
+    "names": [
+      "C3PacketCodecs.TPacketWire.LoadFromStream"
+    ],
+    "stages": [
+      4
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0070A708",
+    "indexed_bytes": 229,
+    "names": [
+      "C3TypedLoad.LoadNodes",
+      "C3TypedState.TContext.LoadNodes",
+      "C3ValueTransfer.TContext.LoadNodes"
+    ],
+    "stages": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0070BFE8",
+    "indexed_bytes": 516,
+    "names": [
+      "C3SchemaLoad.LoadClass",
+      "C3SchemaState.LoadClass"
+    ],
+    "stages": [
+      18,
+      19
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00736774",
+    "indexed_bytes": 42,
+    "names": [
+      "C3SaveReaders.TReplayState.PackageAt"
+    ],
+    "stages": [
+      4
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00738134",
+    "indexed_bytes": 255,
+    "names": [
+      "C3ProfileFiles.TProfile.RefreshSaves"
+    ],
+    "stages": [
+      19
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00738260",
+    "indexed_bytes": 255,
+    "names": [
+      "C3ProfileFiles.TProfile.RefreshReplays"
+    ],
+    "stages": [
+      19
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00738390",
+    "indexed_bytes": 256,
+    "names": [
+      "C3ProfileFiles.TProfile.RefreshCustom"
+    ],
+    "stages": [
+      19
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0078E4C0",
+    "indexed_bytes": 567,
+    "names": [
+      ""
+    ],
+    "stages": [
+      12,
+      13
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0078F2F0",
+    "indexed_bytes": 781,
+    "names": [
+      "C3PlayerArchive.TPlayerPayload.Save",
+      "C3PlayerPayload.TPlayerPayload.Save"
+    ],
+    "stages": [
+      7,
+      8
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0078FFFC",
+    "indexed_bytes": 746,
+    "names": [
+      ""
+    ],
+    "stages": [
+      5
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00790D10",
+    "indexed_bytes": 355,
+    "names": [
+      ""
+    ],
+    "stages": [
+      12,
+      13
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "007A4C3C",
+    "indexed_bytes": 19,
+    "names": [
+      "C3PlayerPayload.TPlayerScenarios.Item"
+    ],
+    "stages": [
+      7
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "007A5CDC",
+    "indexed_bytes": 21,
+    "names": [
+      "C3CameraArchive.TCameraArchive.TargetX"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "007A5CF4",
+    "indexed_bytes": 21,
+    "names": [
+      "C3CameraArchive.TCameraArchive.TargetY"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "007A5D2C",
+    "indexed_bytes": 21,
+    "names": [
+      "C3CameraArchive.TCameraArchive.TargetZ"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "007B03FC",
+    "indexed_bytes": 147,
+    "names": [
+      ""
+    ],
+    "stages": [
+      12,
+      13
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "007E5FB4",
+    "indexed_bytes": 89,
+    "names": [
+      "C3SaveReaders.TTrackLists.Load"
+    ],
+    "stages": [
+      4
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0080CA1C",
+    "indexed_bytes": 83,
+    "names": [
+      "C3SaveReaders.TDecals.Load"
+    ],
+    "stages": [
+      4
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0080FC44",
+    "indexed_bytes": 112,
+    "names": [
+      "C3TerrainDeps.AttachWater",
+      "C3TerrainMesh.TTerrainArchive.AttachWater"
+    ],
+    "stages": [
+      14,
+      15
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0082EC5C",
+    "indexed_bytes": 80,
+    "names": [
+      "C3TerrainArchive.TTerrainData.Tile"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "008305A0",
+    "indexed_bytes": 235,
+    "names": [
+      "C3TerrainArchive.TTerrainData.Save"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "008484E4",
+    "indexed_bytes": 18,
+    "names": [
+      "C3StateHelpers.PackWords"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00848508",
+    "indexed_bytes": 17,
+    "names": [
+      "C3StateHelpers.PackFlags"
+    ],
+    "stages": [
+      8
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "008505D0",
+    "indexed_bytes": 149,
+    "names": [
+      "C3TerrainDeps.GetPattern",
+      "C3TerrainMesh.TDefinitionLibrary.GetPattern"
+    ],
+    "stages": [
+      14,
+      15
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "008658DC",
+    "indexed_bytes": 320,
+    "names": [
+      "C3MachineState.TValues.Save"
+    ],
+    "stages": [
+      7
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00895D70",
+    "indexed_bytes": 126,
+    "names": [
+      "",
+      "C3OSWProperties.TNode.FullKey",
+      "C3OSWSerialization.ParentPath"
+    ],
+    "stages": [
+      9,
+      10,
+      11,
+      13,
+      15
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00898178",
+    "indexed_bytes": 225,
+    "names": [
+      "",
+      "C3OSWProperties.TNode.WriteSet",
+      "C3OSWSerialization.WriteSet"
+    ],
+    "stages": [
+      9,
+      10,
+      11,
+      13,
+      15
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "00899F88",
+    "indexed_bytes": 496,
+    "names": [
+      "",
+      "C3OSWSerialization.TDocument.Find"
+    ],
+    "stages": [
+      10,
+      11,
+      13,
+      15
+    ],
+    "disposition": "source_candidate",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  },
+  {
+    "va": "0089CC80",
+    "indexed_bytes": 7,
+    "names": [
+      ""
+    ],
+    "stages": [
+      13
+    ],
+    "disposition": "retained_not_source",
+    "classification_reason": "Original empty SetSize method, explicitly excluded in batch13; retained, no placeholder installation or source credit."
+  },
+  {
+    "va": "0089CDE0",
+    "indexed_bytes": 19,
+    "names": [
+      "",
+      "C3OSWSerialization.TPool.Item"
+    ],
+    "stages": [
+      13,
+      15
+    ],
+    "disposition": "selected",
+    "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof."
+  }
+]

@@ -1,0 +1,293 @@
+{
+  "contract": "All frozen indexed owned spans of retained calls, exact data preimages; not recovered helper source or a proof of natural game behavior.",
+  "data": [
+    {
+      "label": "default tile pointer",
+      "sha256": "e0519379429ce2eb58267864fef5bccb8c42670756accc80d666641698832d18",
+      "va": 9421628,
+      "width": 4
+    },
+    {
+      "label": "document VMT header",
+      "sha256": "5857a620133d6504d08053c08ab9a84f332a23d9d0a6929fab0e9aa6b3300c22",
+      "va": 8998504,
+      "width": 76
+    },
+    {
+      "label": "default tile preimage",
+      "sha256": "fe69116aeb5dc78449e91f4a5ab1f6f52c30c3ed90f30240af96debb6ca8f384",
+      "va": 9396580,
+      "width": 24
+    }
+  ],
+  "services": [
+    {
+      "chunks": [
+        {
+          "end": 4299528,
+          "start": 4299520
+        }
+      ],
+      "sha256": "21983c8c16624fa3d8fcfc9d92493490460349e4acd4f9717cd1e138353e8c4d",
+      "symbols": [
+        "Variants.@VarClr"
+      ],
+      "va": 4299520
+    },
+    {
+      "chunks": [
+        {
+          "end": 4300655,
+          "start": 4300588
+        }
+      ],
+      "sha256": "a91593a12af5495bda469fc1d64730dc299f14a0282ea9eac3baa6544053db79",
+      "symbols": [
+        "Variants.@VarCopy"
+      ],
+      "va": 4300588
+    },
+    {
+      "chunks": [
+        {
+          "end": 4302911,
+          "start": 4302860
+        },
+        {
+          "end": 4303459,
+          "start": 4302995
+        },
+        {
+          "end": 4303917,
+          "start": 4303543
+        },
+        {
+          "end": 4303957,
+          "start": 4303947
+        }
+      ],
+      "sha256": "7d95ed1986677ac8a3b261ee266905127c16e03a1483e8723716eb9a653d7149",
+      "symbols": [
+        "Variants.@VarToInteger"
+      ],
+      "va": 4302860
+    },
+    {
+      "chunks": [
+        {
+          "end": 4309365,
+          "start": 4309340
+        }
+      ],
+      "sha256": "604fbc0fcd015d53fdc4ef0b6d2f37e0bcaa73f9a33578491925e521fabb8a36",
+      "symbols": [
+        "Variants.@VarToReal"
+      ],
+      "va": 4309340
+    },
+    {
+      "chunks": [
+        {
+          "end": 4313510,
+          "start": 4313452
+        },
+        {
+          "end": 4314159,
+          "start": 4313594
+        },
+        {
+          "end": 4314777,
+          "start": 4314243
+        }
+      ],
+      "sha256": "5018bd50037e1783ee37c7eecb9355f473342c3e8c07a3de3dc4b405583c5e7c",
+      "symbols": [
+        "Variants.@VarToLStr"
+      ],
+      "va": 4313452
+    },
+    {
+      "chunks": [
+        {
+          "end": 4317638,
+          "start": 4317600
+        }
+      ],
+      "sha256": "65de8419cdd2a95fb2b385fd450b814a1abc8b9756d2685e963b7752db9318f4",
+      "symbols": [
+        "Variants.@VarFromBool"
+      ],
+      "va": 4317600
+    },
+    {
+      "chunks": [
+        {
+          "end": 4327857,
+          "start": 4327844
+        }
+      ],
+      "sha256": "141344c500acbfaa761de9af801a9f17b1cec16d5a273a9ea674c4e261c06826",
+      "symbols": [
+        "Variants.@VarCmpEQ"
+      ],
+      "va": 4327844
+    },
+    {
+      "chunks": [
+        {
+          "end": 8282023,
+          "start": 8281984
+        }
+      ],
+      "sha256": "9d17bc59d25dd66b4b57057ae679c524fe2e8f039bc869ff8d8a90e91bb28f49",
+      "symbols": [
+        "C3SaveReaders.TTrackLists.AddList"
+      ],
+      "va": 8281984
+    },
+    {
+      "chunks": [
+        {
+          "end": 8439409,
+          "start": 8439248
+        }
+      ],
+      "sha256": "f686bbf2b1fde65aeb6e941b9dee69dc3fbd9e0b8390681044927325c43d7a37",
+      "symbols": [
+        "C3SaveReaders.TDecals.Add"
+      ],
+      "va": 8439248
+    },
+    {
+      "chunks": [
+        {
+          "end": 8439245,
+          "start": 8439236
+        }
+      ],
+      "sha256": "f61c4586b987db0a09b46a29c566f7afae1d082d29891836fdcbb3f86762840c",
+      "symbols": [
+        "C3SaveReaders.TDecals.Clear"
+      ],
+      "va": 8439236
+    },
+    {
+      "chunks": [
+        {
+          "end": 9013010,
+          "start": 9012928
+        }
+      ],
+      "sha256": "de33ce477295edb65e86a9b6a19a35b3a95b32c592051f2069d0651c988889ba",
+      "symbols": [
+        "C3ScriptArchive.TParserDocument.Create"
+      ],
+      "va": 9012928
+    },
+    {
+      "chunks": [
+        {
+          "end": 9019002,
+          "start": 9018812
+        }
+      ],
+      "sha256": "72345ca66695c7e0b84b61c5622df2baffa8db6502b56f5e0785e719319fa851",
+      "symbols": [
+        "C3ScriptArchive.TParserDocument.Add"
+      ],
+      "va": 9018812
+    },
+    {
+      "chunks": [
+        {
+          "end": 5680332,
+          "start": 5680192
+        }
+      ],
+      "sha256": "772b81bfbe1aec23aa9e42a6956db633130f011dcc14f757fcc6a761c239a14d",
+      "symbols": [
+        "C3LibraryArchive.TLibraryArchive.WriteParser"
+      ],
+      "va": 5680192
+    },
+    {
+      "chunks": [
+        {
+          "end": 9035575,
+          "start": 9035568
+        }
+      ],
+      "sha256": "6ab203347fa10080365e794e7807481ee93e9e5f590e3ebaae3633cc7872712e",
+      "symbols": [
+        "C3SaveTail.ListItem"
+      ],
+      "va": 9035568
+    },
+    {
+      "chunks": [
+        {
+          "end": 8277515,
+          "start": 8277416
+        }
+      ],
+      "sha256": "173035032cf42356ef8bc35968f28a523ab72988b70a14236836b3c3f49931f3",
+      "symbols": [
+        "C3SaveTail.TrackLoad"
+      ],
+      "va": 8277416
+    },
+    {
+      "chunks": [
+        {
+          "end": 8435122,
+          "start": 8434520
+        }
+      ],
+      "sha256": "24794ecdd7a5dcd049ebcada0f8de1ef3df8764e89382419d2eb2394b50262bc",
+      "symbols": [
+        "C3SaveTail.DecalLoad"
+      ],
+      "va": 8434520
+    },
+    {
+      "chunks": [
+        {
+          "end": 9019132,
+          "start": 9019020
+        }
+      ],
+      "sha256": "816d4e7ad06ee973ebff317838a1976278e9cd41248754a655a0a6911010ac5a",
+      "symbols": [
+        "C3SaveTail.DocumentBinary"
+      ],
+      "va": 9019020
+    },
+    {
+      "chunks": [
+        {
+          "end": 9018631,
+          "start": 9018076
+        }
+      ],
+      "sha256": "de525676113f8dc9274bb519ac8288a48c5c0d8fcdbd86e7c713f7d400a7310d",
+      "symbols": [
+        "C3SaveTail.DocumentText"
+      ],
+      "va": 9018076
+    },
+    {
+      "chunks": [
+        {
+          "end": 5375189,
+          "start": 5375116
+        }
+      ],
+      "sha256": "6bea5d44fa0eab11e687f137a600a238c797b914cf931bb6f7bd85649a265335",
+      "symbols": [
+        "C3DescriptorCore.TValue.CreateValue"
+      ],
+      "va": 5375116
+    }
+  ],
+  "source_credit": false
+}

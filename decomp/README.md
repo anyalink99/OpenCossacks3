@@ -47,11 +47,11 @@ python decomp/decomp.py mixed build --project recovered
 Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
 `mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
 по SHA-256 и размеру 5 768 048 байт. В текущем снимке 977 652 инструкции пересобираются NASM;
-796 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
+2 157 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
 отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
 учитываются явно; **это не полное восстановление Delphi-исходников**.
 Нативно проверены загрузка карты и короткое продвижение симуляции; длительный
-устойчивый прогон ещё не подтверждён. Реплеи исключены из текущей задачи.
+устойчивый прогон ещё не подтверждён. В этой нативной проверке реплеи не проверялись.
 Команды массового конвейера, CPU-тесты, перенос выросших функций и ограничения:
 [docs/batch-automation.md](docs/batch-automation.md).
 Исходная контрольная точка: [docs/mixed-build.md](docs/mixed-build.md).
@@ -243,3 +243,13 @@ MAP, не по размеру ожидаемой нативной функции
 [CONTRIBUTING](../CONTRIBUTING.md) и `python tools/recovery.py status` из корня.
 Общий source-only ledger: `recovery/accepted.json`; исторические отчёты ниже не
 подменяют текущий dedup/state.
+
+
+Batch37 adds25 complete save/replay dependency bodies:1,306 indexed +14
+outside-index =1,320 full native bytes. Unique Pascal coverage is now
+251,860 /2,997,258 =8.403013688%; the main build contains2,157 bodies /247,034
+indexed bytes. The module-stage axis records an integrated CPU-tested increment,
+not complete save/replay formats.19 game functions /5,915 indexed bytes remain in
+the known tail; four stock/empty entries are excluded from source coverage.
+[API, ownership and limits](recovered/pascal-save-tail/README.md),
+[complete evidence](experiments/save-replay-37/proof.json).

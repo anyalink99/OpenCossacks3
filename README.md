@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,359440529% байтов
+**Обновлено: 3 ноября 2026.** Проверенный Pascal покрывает **8,403013688% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 132 | 245 728 | 8,198426695% |
+| Pascal в основной сборке `recovered/` | 2 157 | 247 034 | 8,241999855% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 212** | **250 554** | **8,359440529%** |
+| **Всего проверено из Pascal, без повторов** | **2 237** | **251 860** | **8,403013688%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -66,12 +66,13 @@ batch30 adds17 smoothing finally bytes (5,307 total).
 batch32 adds14 navigation-update finally/epilogue bytes (5,321 total).
 batch34 adds274 bytes of the complete previously unindexed pool destructor (5,595 total).
 batch35 adds128 bytes of two complete synchronized callbacks (5,723 total).
+batch37 adds14 constant-finally continuation bytes (5,737 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 723 байта вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 737 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 256 277 байт;
-внеиндексированные 5 723 байта исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 257 597 байт;
+внеиндексированные 5 737 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -79,7 +80,7 @@ batch35 adds128 bytes of two complete synchronized callbacks (5,723 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-8,359440529% нельзя считать точным процентом восстановления всего EXE.
+8,403013688% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1274,3 +1275,21 @@ subsystem. Old frozen proofs/checkers and the fixed denominator stay unchanged.
 [API, ownership and supported edits](decomp/recovered/pascal-topology-api/README.md),
 [complete evidence](decomp/experiments/save-replay-36/proof.json),
 [owned edit evidence](decomp/experiments/save-replay-36/edit-demo.json).
+
+
+## Save/replay tail dependencies (batch37)
+
+25 complete bodies add **1,306 indexed +14 outside-index =1,320 full bytes**:
+track/decal section readers, library writing, item/tile lookup, packing and
+camera/composite state dependencies, Variant constants, variable construction and
+terrain writing.131,172 owned CPU checks include exact terrain output and original
+failure side effects. Native factory/GC layouts and retained helper ABI boundaries
+are explicit; fixtures do not establish successful library document serialization
+or natural game/map/save/replay behavior.
+
+This closes25 of44 eligible bodies from the known tail;19 /5,915 indexed bytes
+remain. Four stock/empty inventory entries earn no source credit. The save/replay
+subsystem is still incomplete. Existing frozen proofs and denominator are unchanged.
+[API, ownership, edits and remaining scope](decomp/recovered/pascal-save-tail/README.md),
+[complete proof](decomp/experiments/save-replay-37/proof.json),
+[owned source-to-full-EXE edit](decomp/experiments/save-replay-37/edit-demo.json).
