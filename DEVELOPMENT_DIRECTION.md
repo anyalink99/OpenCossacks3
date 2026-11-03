@@ -471,3 +471,22 @@ remain unverified. The full10,044-byte planner stays native and the subsystem is
 not closed by reaching a coverage number.
 Coverage is225,762 /2,997,258 =7.532284508%; fixed denominator and frozen historical
 reports are unchanged. See the [API guide](decomp/recovered/pascal-route-smoothing/README.md).
+
+
+## Complete object route planning (batch31)
+
+Plan007E0D8C is now a complete10,044-byte Pascal entry in the recovered EXE.
+The linked six-body route-planning recovery batch is complete at the source/proof
+stage. Its callers and prior topology/smoothing source remain unchanged.
+The full index/MAP/CFG proof, frame and ABI contracts, ordinary-bounder negatives
+and unchanged previous batch30 chain are required by the new verifier.
+
+The development increment supports editing the portal-expansion request through
+a full owned EXE and revised CPU caller-contract checks.580 bounded scenarios
+exercise direct paths, snapping/jitter, category repair, grouping/sorting, visible
+endpoint trimming and context/exception contracts through explicit native-service
+models. Hard alternative-route/leading-clip behavior, natural game/save/replay
+execution and native object lifetime remain outside verified behavior. The larger
+subsystem remains open. Follow with hard endpoint fixtures and path-consumer/
+persistence integration; do not equate the new byte coverage with completion.
+[API and ownership guide](decomp/recovered/pascal-route-planning/README.md).

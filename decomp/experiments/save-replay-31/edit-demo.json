@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "source": "pascal-route-planning/C3RoutePlanning.pas",
+  "original_source_sha256": "c1c7de57a3a1bfae2f791053d249d8e5515c84d653fed35ccf301531b7b972fe",
+  "edited_source_sha256": "28f477355c29c9cd336f16a0e7f67f18e6444c9fc7bfae3ee56ca14d162e1ee9",
+  "edit": {
+    "policy": "Request HopSearch without expanding portals; preserve every other planning instruction and verify the actual caller flag in revised CPU models.",
+    "before": true,
+    "after": false
+  },
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_exe_sha256": "aa1b66895fcc281a1216b63aa8d7f5d2c3c206e0890b22ce17ad7aff38a153b8",
+  "whole_exe_size": 5768048,
+  "differences": [
+    {
+      "file_offset": 4066166,
+      "native_va": 8263542,
+      "before": 177,
+      "after": 51
+    },
+    {
+      "file_offset": 4066167,
+      "native_va": 8263543,
+      "before": 1,
+      "after": 201
+    }
+  ],
+  "all_other_exe_bytes_unchanged": true,
+  "fixture_checks": 148370,
+  "model_calls": 71044,
+  "runtime_tested": false,
+  "scope": "Owned source/project copy and complete EXE. Revised CPU fixtures require the actual false expansion flag while preserving direct path/state goldens, target grouping/sorting, snapping/jitter, category recovery, visible trimming and observed exception state. Geometry and native services are explicit models; native route-generation changes and natural game/save/replay behavior are not executed."
+}

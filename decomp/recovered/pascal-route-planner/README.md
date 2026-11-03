@@ -73,3 +73,9 @@ Current boundary update: the smoothing entry is now complete source in
 [batch30](../pascal-route-smoothing/README.md). The frozen batch29 proof above
 records its earlier native-boundary stage and remains unchanged. `Plan 007E0D8C`
 is still native and unmatched.
+
+
+Current boundary update: complete Plan007E0D8C is now installed from
+[batch31](../pascal-route-planning/README.md). The earlier frozen proof and its
+historical native-boundary statement above remain unchanged. Hard endpoint and
+natural game/save/replay behavior still need separate validation.

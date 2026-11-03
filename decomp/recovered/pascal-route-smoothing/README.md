@@ -82,3 +82,9 @@ The demonstrated edit is the step-cap policy. ABI, record-width, ownership and
 larger-body changes require their own fresh verification and linker-span audit.
 `Plan 007E0D8C` (10,044 indexed bytes) remains native and unmatched; this increment
 does not close the planner or the save/replay subsystem.
+
+
+Current boundary update: complete Plan007E0D8C is now installed from
+[batch31](../pascal-route-planning/README.md). The earlier frozen proof and its
+historical native-boundary statement above remain unchanged. Hard endpoint and
+natural game/save/replay behavior still need separate validation.
