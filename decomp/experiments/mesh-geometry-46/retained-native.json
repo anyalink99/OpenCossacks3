@@ -1,0 +1,27 @@
+{
+  "original_candidate_count": 59,
+  "accepted_candidate_count": 56,
+  "deferred": [
+    {
+      "va": 5207364,
+      "indexed_bytes": 13,
+      "reason": "Compiler register allocation differs. Native method retained; fixture carrier model not installed."
+    },
+    {
+      "va": 5207380,
+      "indexed_bytes": 104,
+      "reason": "Compiler register allocation differs. Full native helper and captured parent frame ABI pinned; model not installed."
+    },
+    {
+      "va": 5223408,
+      "indexed_bytes": 283,
+      "reason": "Delayed nested finally registration is outside the unchanged accepted analyzer envelope. Prototype remains ignored; no new analyzer or relaxed checker."
+    }
+  ],
+  "unindexed_retained": [
+    "004FADA8 list render preparation dispatch",
+    "004FADDC list render dispatch",
+    "004FA860 actual mesh renderer"
+  ],
+  "no_new_source_credit": true
+}

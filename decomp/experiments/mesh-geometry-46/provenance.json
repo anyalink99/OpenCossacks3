@@ -1,0 +1,30 @@
+{
+  "scope": "GLScene references only; native modifications independently reconstructed and byte-proved. No assertion of exact game library revision.",
+  "upstream_sources": [
+    {
+      "repository": "https://github.com/svn2github/glscene",
+      "commit": "dff14200aa4d761a9bffe068a6c0e464f471f9ef",
+      "archive_sha256": "0e9fa529db975a73e58907c07075b3a4cbe0071d48259f807aefacd43663a451",
+      "source": "trunk/Source/GLVectorFileObjects.pas",
+      "source_sha256": "5eb3831f1209328cda51d81f99c8aa464931945c2130ff3e0a998d40352695de",
+      "local_windows_include_adapter": true
+    },
+    {
+      "repository": "https://github.com/svn2github/glscene",
+      "commit": "0887d338a2415d3e1aaf2a3a5280c1bb2a4520f6",
+      "archive_sha256": "1f3f3b350df46af978074a7871624f8986246e0c56eecd8c039869469e5c4be8",
+      "source": "trunk/Source/GLVectorFileObjects.pas",
+      "source_sha256": "c164b8363bf2028c863f2bd517e23b74c36f6f3356b47c93a4c98575b58f4f7c",
+      "local_windows_include_adapter": false
+    }
+  ],
+  "adaptations": [
+    "Native48/96/44-byte layouts and original virtual slots",
+    "cached extents and native constructor fields",
+    "version2 and extra-UV archive state",
+    "index-map-based shared normals",
+    "affine tangent/binormal storage, scatter addition and normalization",
+    "draw-state guards and original GL/native boundary slots",
+    "cached morph target count and native external class registration slot"
+  ]
+}

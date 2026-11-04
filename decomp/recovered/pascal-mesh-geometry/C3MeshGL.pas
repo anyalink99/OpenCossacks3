@@ -1,0 +1,52 @@
+unit C3MeshGL;
+{ Retained OpenGL entry declarations and uninstalled CPU fixture hooks. }
+interface
+const GL_VERTEX_ARRAY=$8074;GL_NORMAL_ARRAY=$8075;GL_COLOR_ARRAY=$8076;
+ GL_TRIANGLES=4;GL_UNSIGNED_INT=$1405;GL_TEXTURE_COORD_ARRAY=$8078;GL_FLOAT=$1406;GL_TEXTURE0_ARB=$84C0;GL_TEXTURE1_ARB=$84C1;GL_TEXTURE_2D=$0DE1;
+type TGLClientProc=procedure(State:Cardinal);stdcall;
+ TGLTexCoordProc=procedure(Size:Integer;Kind:Cardinal;Stride:Integer;Data:Pointer);stdcall;
+ TGLLockProc=procedure(First,Count:Integer);stdcall;TGLVoidProc=procedure;stdcall;
+ TGLFixtureHook=procedure(Operation,A,B,C:Integer;Data:Pointer);
+var FixtureHook:TGLFixtureHook;FixtureMapping:Cardinal;
+ GL_ARB_multitexture,GL_EXT_compiled_vertex_array:Boolean;
+ glClientActiveTextureARB,glActiveTextureARB:TGLClientProc;
+ xglEnableClientState,xglDisableClientState:TGLClientProc;
+ xglTexCoordPointer:TGLTexCoordProc;glLockArraysEXT:TGLLockProc;glUnlockArraysEXT:TGLVoidProc;
+procedure glEnableClientState(State:Cardinal);stdcall;
+procedure glDisableClientState(State:Cardinal);stdcall;
+procedure glVertexPointer(Size:Integer;Kind:Cardinal;Stride:Integer;Data:Pointer);stdcall;
+procedure glNormalPointer(Kind:Cardinal;Stride:Integer;Data:Pointer);stdcall;
+procedure glColorPointer(Size:Integer;Kind:Cardinal;Stride:Integer;Data:Pointer);stdcall;
+procedure glTexCoordPointer(Size:Integer;Kind:Cardinal;Stride:Integer;Data:Pointer);stdcall;
+procedure glEnable(State:Cardinal);stdcall;procedure glDisable(State:Cardinal);stdcall;
+procedure glDrawArrays(Mode:Cardinal;First,Count:Integer);stdcall;
+procedure glDrawElements(Mode:Cardinal;Count:Integer;Kind:Cardinal;Indices:Pointer);stdcall;
+function xglGetBitWiseMapping:Cardinal;
+procedure EnableGLFixtures;
+implementation
+uses SysUtils;
+procedure RecordCall(Operation,A,B,C:Integer;Data:Pointer);
+begin if not Assigned(FixtureHook)then raise Exception.Create('Native OpenGL boundary requires fixture hook');FixtureHook(Operation,A,B,C,Data);end;
+procedure Missing;begin raise TObject.Create;end;
+procedure glEnableClientState(State:Cardinal);begin RecordCall(1,State,0,0,nil);end;
+procedure glDisableClientState(State:Cardinal);begin RecordCall(2,State,0,0,nil);end;
+procedure glVertexPointer(Size:Integer;Kind:Cardinal;Stride:Integer;Data:Pointer);begin RecordCall(3,Size,Kind,Stride,Data);end;
+procedure glNormalPointer(Kind:Cardinal;Stride:Integer;Data:Pointer);begin RecordCall(4,Kind,Stride,0,Data);end;
+procedure glColorPointer(Size:Integer;Kind:Cardinal;Stride:Integer;Data:Pointer);begin RecordCall(5,Size,Kind,Stride,Data);end;
+procedure glTexCoordPointer(Size:Integer;Kind:Cardinal;Stride:Integer;Data:Pointer);begin RecordCall(6,Size,Kind,Stride,Data);end;
+procedure glEnable(State:Cardinal);begin RecordCall(7,State,0,0,nil);end;procedure glDisable(State:Cardinal);begin RecordCall(8,State,0,0,nil);end;
+procedure glDrawArrays(Mode:Cardinal;First,Count:Integer);begin RecordCall(9,Mode,First,Count,nil);end;
+procedure glDrawElements(Mode:Cardinal;Count:Integer;Kind:Cardinal;Indices:Pointer);begin RecordCall(10,Mode,Count,Kind,Indices);end;
+function xglGetBitWiseMapping:Cardinal;begin RecordCall(11,0,0,0,nil);Result:=FixtureMapping;end;
+procedure FixtureClientActive(State:Cardinal);stdcall;begin RecordCall(12,State,0,0,nil);end;
+procedure FixtureActive(State:Cardinal);stdcall;begin RecordCall(13,State,0,0,nil);end;
+procedure FixtureXEnable(State:Cardinal);stdcall;begin RecordCall(14,State,0,0,nil);end;
+procedure FixtureXDisable(State:Cardinal);stdcall;begin RecordCall(15,State,0,0,nil);end;
+procedure FixtureXTex(Size:Integer;Kind:Cardinal;Stride:Integer;Data:Pointer);stdcall;begin RecordCall(16,Size,Kind,Stride,Data);end;
+procedure FixtureLock(First,Count:Integer);stdcall;begin RecordCall(17,First,Count,0,nil);end;
+procedure FixtureUnlock;stdcall;begin RecordCall(18,0,0,0,nil);end;
+procedure EnableGLFixtures;
+begin glClientActiveTextureARB:=FixtureClientActive;glActiveTextureARB:=FixtureActive;
+xglEnableClientState:=FixtureXEnable;xglDisableClientState:=FixtureXDisable;xglTexCoordPointer:=FixtureXTex;
+glLockArraysEXT:=FixtureLock;glUnlockArraysEXT:=FixtureUnlock;end;
+end.

@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **9,240412404% байтов
+**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **9,568111921% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 223 | 272 133 | 9,079398570% |
+| Pascal в основной сборке `recovered/` | 2 279 | 281 955 | 9,407098088% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 303** | **276 959** | **9,240412404%** |
+| **Всего проверено из Pascal, без повторов** | **2 359** | **286 781** | **9,568111921%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -72,12 +72,13 @@ batch39 adds28 complete group finally/epilogue bytes (5,865 total);
 batch40 adds42 complete child finally/epilogue bytes (5,907 total);
 batch41 adds69 complete child finally/epilogue bytes (5,976 total);
 batch42 adds14 complete object-writer finally/epilogue bytes (5,990 total).
+batch46 adds40 independently owned inline dense-case table bytes (6,030 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 990 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 6 030 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 282 949 байт;
-внеиндексированные 5 990 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 292 811 байт;
+внеиндексированные 6 030 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -85,7 +86,7 @@ batch42 adds14 complete object-writer finally/epilogue bytes (5,990 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-9,240412404% нельзя считать точным процентом восстановления всего EXE.
+9,568111921% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1358,3 +1359,6 @@ GLScene-derived bitmap/colors, batch44: **11 complete production bodies /1,496 i
 
 
 Bitmap export, batch45: **1 complete production body /231 indexed native bytes** at004C25FC. Main source:2,223 bodies /272,133 indexed /278,123 full; unique union:2,303 bodies /276,959 indexed /282,949 full, **9.240412404%** of the unchanged2,997,258-byte index. Full Pascal/MAP/CFG proof, actual borrowed20/native24 bitmap extents, real D7 TBitmap60/TGraphic40 metadata and seven complete stock spans accompany16,218 owned CPU/VCL assertions,17 corruptions, one rejected layout edit with a restored positive control, and three Python -O refusals. Tests cover new/provided bitmap ownership, BGRA/vertical/alpha semantics, source/canary preservation, actual memory BMP RGB roundtrips and scanline faults. An actual alpha-source edit changes one memory displacement byte of the full EXE and exports green as alpha. Native import004C2528 and unindexed alpha routines remain deferred with zero credit; natural game assets/rendering/native lifetime are not validated. [API/ownership](decomp/recovered/pascal-bitmap-exchange/README.md), [proof](decomp/experiments/bitmap-exchange-45/proof.json), [source edit](decomp/experiments/bitmap-exchange-45/edit-demo.json). Previous frozen reports/checkers, the denominator, installed game and dependencies remain unchanged.
+
+
+Mesh geometry, batch46: **56 complete production bodies /9,822 indexed bytes** plus40 complete inline case-table bytes,9,862 full bytes. Main source:2,279 bodies /281,955 indexed /287,985 full; unique Pascal union:2,359 bodies /286,781 indexed /292,811 full, **9.568111921%** of the unchanged2,997,258-byte index. Complete MAP/CFG/constructor/case/relocation proofs retain all original checkers. The ABI contract checks11 class extents,20 installed virtual slots,10 imports and the native captured-normal-helper frame.7,951 owned CPU/model checks cover normals, five face-group modes, scatter/tangent geometry, bounds, primitive state and child faults, extra-UV quirks, morph/skin/cache dispatch and GL-call/expanded-buffer traces;240 corruptions are rejected, plus three Python -O refusals. A controlled default primary-UV edit reaches the complete EXE as exactly one immediate byte. Translate004F7544, helper004F7554 and delayed-finally list extraction004FB3F0 remain uncredited; the general renderer, child/native services, dynamic skeleton class and natural asset/save/replay/rendered behavior remain boundaries. No carrier VMT or fixture model is installed. This is a usable source/proof/edit increment, not closure of the full mesh subsystem. [API/ownership](decomp/recovered/pascal-mesh-geometry/README.md), [proof](decomp/experiments/mesh-geometry-46/proof.json), [source edit](decomp/experiments/mesh-geometry-46/edit-demo.json).

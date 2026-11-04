@@ -15,6 +15,8 @@
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/validation-dag-01/verify.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/validation-dag-01/verify.py",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/validation-dag-01/verify.py",
+    "decomp/experiments/mesh-geometry-46/edit-demo.json": "decomp/experiments/mesh-geometry-46/edit_demo.py",
+    "decomp/experiments/mesh-geometry-46/proof.json": "decomp/experiments/mesh-geometry-46/verify.py",
     "decomp/experiments/object-graph-01/proof.json": "decomp/experiments/validation-dag-01/verify.py",
     "decomp/experiments/object-graph-02/proof.json": "decomp/experiments/validation-dag-01/verify.py",
     "decomp/experiments/object-graph-03/proof.json": "decomp/experiments/validation-dag-01/verify.py",
@@ -80,6 +82,8 @@
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
+    "decomp/experiments/mesh-geometry-46/edit-demo.json",
+    "decomp/experiments/mesh-geometry-46/proof.json",
     "decomp/experiments/object-graph-01/proof.json",
     "decomp/experiments/object-graph-02/proof.json",
     "decomp/experiments/object-graph-03/proof.json",
@@ -8371,6 +8375,234 @@
     {
       "indexed_ranges": [
         [
+          5206808,
+          5206939
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5206808,
+          5206939
+        ]
+      ],
+      "va": 5206808
+    },
+    {
+      "indexed_ranges": [
+        [
+          5206940,
+          5206993
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5206940,
+          5206993
+        ]
+      ],
+      "va": 5206940
+    },
+    {
+      "indexed_ranges": [
+        [
+          5206996,
+          5207066
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5206996,
+          5207066
+        ]
+      ],
+      "va": 5206996
+    },
+    {
+      "indexed_ranges": [
+        [
+          5207068,
+          5207225
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5207068,
+          5207225
+        ]
+      ],
+      "va": 5207068
+    },
+    {
+      "indexed_ranges": [
+        [
+          5207228,
+          5207249
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5207228,
+          5207249
+        ]
+      ],
+      "va": 5207228
+    },
+    {
+      "indexed_ranges": [
+        [
+          5207252,
+          5207263
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5207252,
+          5207263
+        ]
+      ],
+      "va": 5207252
+    },
+    {
+      "indexed_ranges": [
+        [
+          5207264,
+          5207315
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5207264,
+          5207315
+        ]
+      ],
+      "va": 5207264
+    },
+    {
+      "indexed_ranges": [
+        [
+          5207316,
+          5207362
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5207316,
+          5207362
+        ]
+      ],
+      "va": 5207316
+    },
+    {
+      "indexed_ranges": [
+        [
+          5207484,
+          5208690
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5207484,
+          5208690
+        ]
+      ],
+      "va": 5207484
+    },
+    {
+      "indexed_ranges": [
+        [
+          5208692,
+          5208762
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5208692,
+          5208762
+        ]
+      ],
+      "va": 5208692
+    },
+    {
+      "indexed_ranges": [
+        [
+          5208764,
+          5208773
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5208764,
+          5208773
+        ]
+      ],
+      "va": 5208764
+    },
+    {
+      "indexed_ranges": [
+        [
+          5208776,
+          5208785
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5208776,
+          5208785
+        ]
+      ],
+      "va": 5208776
+    },
+    {
+      "indexed_ranges": [
+        [
           5212640,
           5212649
         ]
@@ -8385,6 +8617,850 @@
         ]
       ],
       "va": 5212640
+    },
+    {
+      "indexed_ranges": [
+        [
+          5213836,
+          5213913
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5213836,
+          5213913
+        ]
+      ],
+      "va": 5213836
+    },
+    {
+      "indexed_ranges": [
+        [
+          5213916,
+          5214068
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5213916,
+          5214068
+        ]
+      ],
+      "va": 5213916
+    },
+    {
+      "indexed_ranges": [
+        [
+          5214068,
+          5214196
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5214068,
+          5214196
+        ]
+      ],
+      "va": 5214068
+    },
+    {
+      "indexed_ranges": [
+        [
+          5214196,
+          5214376
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5214196,
+          5214376
+        ]
+      ],
+      "va": 5214196
+    },
+    {
+      "indexed_ranges": [
+        [
+          5214376,
+          5214591
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5214376,
+          5214591
+        ]
+      ],
+      "va": 5214376
+    },
+    {
+      "indexed_ranges": [
+        [
+          5214592,
+          5214672
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5214592,
+          5214672
+        ]
+      ],
+      "va": 5214592
+    },
+    {
+      "indexed_ranges": [
+        [
+          5214672,
+          5214832
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5214672,
+          5214832
+        ]
+      ],
+      "va": 5214672
+    },
+    {
+      "indexed_ranges": [
+        [
+          5214848,
+          5214950
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5214848,
+          5214950
+        ]
+      ],
+      "va": 5214848
+    },
+    {
+      "indexed_ranges": [
+        [
+          5214952,
+          5214961
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5214952,
+          5214961
+        ]
+      ],
+      "va": 5214952
+    },
+    {
+      "indexed_ranges": [
+        [
+          5214964,
+          5214973
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5214964,
+          5214973
+        ]
+      ],
+      "va": 5214964
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215016,
+          5215115
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215016,
+          5215115
+        ]
+      ],
+      "va": 5215016
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215116,
+          5215125
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215116,
+          5215125
+        ]
+      ],
+      "va": 5215116
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215128,
+          5215192
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215128,
+          5215192
+        ]
+      ],
+      "va": 5215128
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215192,
+          5215201
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215192,
+          5215201
+        ]
+      ],
+      "va": 5215192
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215204,
+          5215213
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215204,
+          5215213
+        ]
+      ],
+      "va": 5215204
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215216,
+          5215225
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215216,
+          5215225
+        ]
+      ],
+      "va": 5215216
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215228,
+          5215237
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215228,
+          5215237
+        ]
+      ],
+      "va": 5215228
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215240,
+          5215592
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215240,
+          5215592
+        ]
+      ],
+      "va": 5215240
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215592,
+          5215944
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215592,
+          5215944
+        ]
+      ],
+      "va": 5215592
+    },
+    {
+      "indexed_ranges": [
+        [
+          5215944,
+          5216297
+        ],
+        [
+          5216317,
+          5217076
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5215944,
+          5217076
+        ]
+      ],
+      "va": 5215944
+    },
+    {
+      "indexed_ranges": [
+        [
+          5217076,
+          5217335
+        ],
+        [
+          5217355,
+          5217912
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5217076,
+          5217912
+        ]
+      ],
+      "va": 5217076
+    },
+    {
+      "indexed_ranges": [
+        [
+          5217912,
+          5218324
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5217912,
+          5218324
+        ]
+      ],
+      "va": 5217912
+    },
+    {
+      "indexed_ranges": [
+        [
+          5218324,
+          5219296
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5218324,
+          5219296
+        ]
+      ],
+      "va": 5218324
+    },
+    {
+      "indexed_ranges": [
+        [
+          5219300,
+          5219917
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5219300,
+          5219917
+        ]
+      ],
+      "va": 5219300
+    },
+    {
+      "indexed_ranges": [
+        [
+          5219920,
+          5220200
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5219920,
+          5220200
+        ]
+      ],
+      "va": 5219920
+    },
+    {
+      "indexed_ranges": [
+        [
+          5220200,
+          5220272
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5220200,
+          5220272
+        ]
+      ],
+      "va": 5220200
+    },
+    {
+      "indexed_ranges": [
+        [
+          5220272,
+          5220335
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5220272,
+          5220335
+        ]
+      ],
+      "va": 5220272
+    },
+    {
+      "indexed_ranges": [
+        [
+          5220336,
+          5220398
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5220336,
+          5220398
+        ]
+      ],
+      "va": 5220336
+    },
+    {
+      "indexed_ranges": [
+        [
+          5221528,
+          5221601
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5221528,
+          5221601
+        ]
+      ],
+      "va": 5221528
+    },
+    {
+      "indexed_ranges": [
+        [
+          5221648,
+          5221719
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5221648,
+          5221719
+        ]
+      ],
+      "va": 5221648
+    },
+    {
+      "indexed_ranges": [
+        [
+          5221720,
+          5221761
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5221720,
+          5221761
+        ]
+      ],
+      "va": 5221720
+    },
+    {
+      "indexed_ranges": [
+        [
+          5221764,
+          5221799
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5221764,
+          5221799
+        ]
+      ],
+      "va": 5221764
+    },
+    {
+      "indexed_ranges": [
+        [
+          5221904,
+          5222435
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5221904,
+          5222435
+        ]
+      ],
+      "va": 5221904
+    },
+    {
+      "indexed_ranges": [
+        [
+          5222436,
+          5222504
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5222436,
+          5222504
+        ]
+      ],
+      "va": 5222436
+    },
+    {
+      "indexed_ranges": [
+        [
+          5222504,
+          5222592
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5222504,
+          5222592
+        ]
+      ],
+      "va": 5222504
+    },
+    {
+      "indexed_ranges": [
+        [
+          5222592,
+          5222693
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5222592,
+          5222693
+        ]
+      ],
+      "va": 5222592
+    },
+    {
+      "indexed_ranges": [
+        [
+          5222820,
+          5222864
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5222820,
+          5222864
+        ]
+      ],
+      "va": 5222820
+    },
+    {
+      "indexed_ranges": [
+        [
+          5222864,
+          5222932
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5222864,
+          5222932
+        ]
+      ],
+      "va": 5222864
+    },
+    {
+      "indexed_ranges": [
+        [
+          5222932,
+          5223000
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5222932,
+          5223000
+        ]
+      ],
+      "va": 5222932
+    },
+    {
+      "indexed_ranges": [
+        [
+          5223000,
+          5223070
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5223000,
+          5223070
+        ]
+      ],
+      "va": 5223000
+    },
+    {
+      "indexed_ranges": [
+        [
+          5223152,
+          5223159
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5223152,
+          5223159
+        ]
+      ],
+      "va": 5223152
+    },
+    {
+      "indexed_ranges": [
+        [
+          5223160,
+          5223363
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5223160,
+          5223363
+        ]
+      ],
+      "va": 5223160
+    },
+    {
+      "indexed_ranges": [
+        [
+          5223364,
+          5223408
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5223364,
+          5223408
+        ]
+      ],
+      "va": 5223364
+    },
+    {
+      "indexed_ranges": [
+        [
+          5223728,
+          5223774
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/mesh-geometry-46/proof.json",
+        "recovered/project.json:set103"
+      ],
+      "ranges": [
+        [
+          5223728,
+          5223774
+        ]
+      ],
+      "va": 5223728
     },
     {
       "indexed_ranges": [
@@ -43014,11 +44090,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 9.24041240360356,
-    "full_proved_bytes": 282949,
-    "indexed_bytes": 276959,
-    "outside_index_bytes": 5990,
-    "unique_bodies": 2303,
-    "unique_indexed_bodies": 2295
+    "byte_percentage": 9.568111920962426,
+    "full_proved_bytes": 292811,
+    "indexed_bytes": 286781,
+    "outside_index_bytes": 6030,
+    "unique_bodies": 2359,
+    "unique_indexed_bodies": 2351
   }
 }
