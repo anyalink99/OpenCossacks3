@@ -268,3 +268,19 @@ calls. These figures do not define the entire remaining format scope.
 [API and limitations](recovered/pascal-save-closure/README.md),
 [complete evidence](experiments/save-replay-38/proof.json),
 [closure audit](experiments/save-replay-38/closure-audit.json).
+
+
+Batch39 adds the complete group Load/Save pair:2 bodies /4,124 indexed +28
+outside-index =4,152 full bytes. Unique Pascal coverage is259,375 /2,997,258
+=8.653742854%; the main source build contains2,172 bodies /254,549 indexed
+/260,414 full bytes.385 owned CPU checks,16 rejected mutations and a complete
+EXE optional-formation edit with409 checks establish the documented editing
+path. Native child formats and natural game files remain untested.
+
+The fresh bounded audit decodes252 installed serialization roots and reports
+six unmatched known candidates /2,524 indexed bytes,38 retained direct child
+serializers /14,427 indexed bytes, and unresolved virtual dispatch. This is
+not global format closure. Historical proofs and denominator stay unchanged.
+[API and limits](recovered/pascal-group-streams/README.md),
+[complete evidence](experiments/save-replay-39/proof.json),
+[closure audit](experiments/save-replay-39/closure-audit.json).

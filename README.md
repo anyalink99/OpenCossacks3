@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **8,516150428% байтов
+**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **8,653742854% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 170 | 250 425 | 8,355136595% |
+| Pascal в основной сборке `recovered/` | 2 172 | 254 549 | 8,492729021% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 250** | **255 251** | **8,516150428%** |
+| **Всего проверено из Pascal, без повторов** | **2 252** | **259 375** | **8,653742854%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -68,12 +68,13 @@ batch34 adds274 bytes of the complete previously unindexed pool destructor (5,59
 batch35 adds128 bytes of two complete synchronized callbacks (5,723 total).
 batch37 adds14 constant-finally continuation bytes (5,737 total).
 batch38 adds100 complete exception/finally/table bytes (5,837 total).
+batch39 adds28 complete group finally/epilogue bytes (5,865 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 837 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 865 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 261 088 байт;
-внеиндексированные 5 837 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 265 240 байт;
+внеиндексированные 5 865 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -397,6 +398,7 @@ API и native-границы описаны в [модуле преобразо�
 
 | Модуль и объём | Готовность | Следующая проверяемая цель |
 | --- | --- | --- |
+| Group streams, batch39: 2 bodies /4 152 full bytes | Integrated: full byte/CFG/ABI and layout evidence, 385 owned CPU checks, 16 negatives; optional-formation edit to full EXE and 409 checks | Native child formats/lifetime, virtual state targets, representative real files; six unmatched tail functions |
 | Terrain backend / OSW, batch15: 28 bodies /4 146 bytes | Integrated: complete byte proof, 75 853 owned checks, 68 negative checks and GUI Hint edit to full EXE | Six unmatched kernels, script value case-table evidence, natural loading/rendering/network/replay validation |
 | Typed script persistence, batch16: 32 bodies /6 908 bytes | Integrated and editable: complete code/table proofs, 14 839 owned checks, 148 negatives and consistent size/write/read edit to full EXE | Native parser/interpreter/storage, four deferred kernels, natural save/load and replay execution |
 | Array schemas/post queue, batch18: 15 bodies /1 775 bytes | Integrated and editable: full MAP/CFG/ABI and factory/managed-layout contracts, 2 420 CPU checks, 47 negatives, one-byte post arity edit to full EXE | Five deferred kernels, native parser/factory/interpreter, natural save/load/replay |
@@ -1328,3 +1330,12 @@ proofs for the entire subsystem.
 [complete body evidence](decomp/experiments/save-replay-38/proof.json),
 [source-edit evidence](decomp/experiments/save-replay-38/edit-demo.json),
 [closure audit](decomp/experiments/save-replay-38/closure-audit.json).
+
+
+Batch39 integrates group Load/Save at `007B0598`/`007B0E38`: **2 complete bodies /4,124 indexed +28 outside-index =4,152 full bytes**. Coverage is **259,375 /2,997,258 =8.653742854%**; the main source build contains2,172 bodies /254,549 indexed /260,414 full bytes. The unique source total is2,252 bodies /265,240 full bytes, including80 additional experimental bodies. The denominator and historical frozen evidence are unchanged.
+
+Complete byte/CFG/address proofs, actual432-byte group/managed-field metadata, the original native member class-test slot and imported clock pointer-cell contract accompany385 owned CPU assertions and16 negative mutations. The owned optional-formation Boolean edit builds complete EXEs with exactly one changed byte;409 fixture assertions observe both added child chunks. No game or installed files are touched. Native child codecs are explicit model boundaries in these CPU fixtures.
+
+The bounded audit decodes252 installed roots. **Save/replay/map formats remain incomplete**: six known candidates /2,524 indexed bytes still have unmatched compiler output;38 retained direct child serializers /14,427 indexed bytes and unresolved virtual calls remain. The latter is a lower bound within the declared roots, not an estimate of all missing code. Successful representative real-file loading, native object lifetime and post-load behavior still require validation. Failed research prototypes and generated compiler products stay outside Git.
+
+[Group API and ownership](decomp/recovered/pascal-group-streams/README.md), [body/CPU evidence](decomp/experiments/save-replay-39/proof.json), [source edit](decomp/experiments/save-replay-39/edit-demo.json), [frontier audit](decomp/experiments/save-replay-39/closure-audit.json).
