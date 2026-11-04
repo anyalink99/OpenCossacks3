@@ -284,3 +284,6 @@ not global format closure. Historical proofs and denominator stay unchanged.
 [API and limits](recovered/pascal-group-streams/README.md),
 [complete evidence](experiments/save-replay-39/proof.json),
 [closure audit](experiments/save-replay-39/closure-audit.json).
+
+
+Fresh validation DAG maintenance (4 November 2026): no new source coverage. The immutable historical archive retains all48 verification obligations through32 standalone roots; unchanged verifier36 freshly checks20..35, reducing that chain from153 to17 executions. Original checkers, Pascal and frozen reports remain unchanged. Sequential same-commit archive measurements: 4131.050 s -> 976.291 s (4.231x); new scheduler additionally passes38 rejection tests and8 real corrupted-input trials with positive controls before/after. No cross-run execution cache, game launch or new packages. [Runner, quality checks and scope](experiments/validation-dag-01/README.md).

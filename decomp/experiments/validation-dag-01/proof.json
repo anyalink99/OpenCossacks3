@@ -1,0 +1,483 @@
+{
+  "assertions_enabled": true,
+  "coverage_credit": 0,
+  "functions": [],
+  "graph": {
+    "dominated_scripts": [
+      "decomp/experiments/save-replay-20/verify.py",
+      "decomp/experiments/save-replay-21/verify.py",
+      "decomp/experiments/save-replay-22/verify.py",
+      "decomp/experiments/save-replay-23/verify.py",
+      "decomp/experiments/save-replay-24/verify.py",
+      "decomp/experiments/save-replay-25/verify.py",
+      "decomp/experiments/save-replay-26/verify.py",
+      "decomp/experiments/save-replay-27/verify.py",
+      "decomp/experiments/save-replay-28/verify.py",
+      "decomp/experiments/save-replay-29/verify.py",
+      "decomp/experiments/save-replay-30/verify.py",
+      "decomp/experiments/save-replay-31/verify.py",
+      "decomp/experiments/save-replay-32/verify.py",
+      "decomp/experiments/save-replay-33/verify.py",
+      "decomp/experiments/save-replay-34/verify.py",
+      "decomp/experiments/save-replay-35/verify.py"
+    ],
+    "edges": [
+      {
+        "child": "decomp/experiments/save-replay-20/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-21/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-21/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-22/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-22/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-23/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-23/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-24/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-24/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-25/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-25/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-26/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-26/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-27/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-27/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-28/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-28/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-29/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-29/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-30/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-30/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-31/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-31/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-32/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-32/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-33/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-33/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-34/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-34/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-35/verify.py",
+        "unconditional": true
+      },
+      {
+        "child": "decomp/experiments/save-replay-35/verify.py",
+        "fresh_produce": true,
+        "frozen_result_equality": true,
+        "input_checks": true,
+        "installation_checks": true,
+        "parent": "decomp/experiments/save-replay-36/verify.py",
+        "unconditional": true
+      }
+    ],
+    "fresh_required_count": 48,
+    "required_scripts": [
+      "decomp/experiments/glscene-data-01/verify.py",
+      "decomp/experiments/glscene-lifecycle-20261025/verify.py",
+      "decomp/experiments/glscene-math-batch-20261025/verify.py",
+      "decomp/experiments/glscene-scene-batch-20261025/verify.py",
+      "decomp/experiments/math-transform-recovery-20261025/verify.py",
+      "decomp/experiments/object-graph-01/verify.py",
+      "decomp/experiments/object-graph-02/verify.py",
+      "decomp/experiments/object-graph-03/verify.py",
+      "decomp/experiments/object-graph-04/verify.py",
+      "decomp/experiments/object-graph-05/verify.py",
+      "decomp/experiments/object-graph-06/verify.py",
+      "decomp/experiments/object-graph-07/verify.py",
+      "decomp/experiments/save-replay-01/verify.py",
+      "decomp/experiments/save-replay-02/verify.py",
+      "decomp/experiments/save-replay-04/verify.py",
+      "decomp/experiments/save-replay-05/verify.py",
+      "decomp/experiments/save-replay-06/verify.py",
+      "decomp/experiments/save-replay-07/verify.py",
+      "decomp/experiments/save-replay-08/verify.py",
+      "decomp/experiments/save-replay-09/verify.py",
+      "decomp/experiments/save-replay-10/verify.py",
+      "decomp/experiments/save-replay-11/verify.py",
+      "decomp/experiments/save-replay-12/verify.py",
+      "decomp/experiments/save-replay-13/verify.py",
+      "decomp/experiments/save-replay-14/verify.py",
+      "decomp/experiments/save-replay-15/verify.py",
+      "decomp/experiments/save-replay-18/verify.py",
+      "decomp/experiments/save-replay-18/verify17_compat.py",
+      "decomp/experiments/save-replay-19/verify.py",
+      "decomp/experiments/save-replay-19/verify16_compat.py",
+      "decomp/experiments/save-replay-20/verify.py",
+      "decomp/experiments/save-replay-21/verify.py",
+      "decomp/experiments/save-replay-22/verify.py",
+      "decomp/experiments/save-replay-23/verify.py",
+      "decomp/experiments/save-replay-24/verify.py",
+      "decomp/experiments/save-replay-25/verify.py",
+      "decomp/experiments/save-replay-26/verify.py",
+      "decomp/experiments/save-replay-27/verify.py",
+      "decomp/experiments/save-replay-28/verify.py",
+      "decomp/experiments/save-replay-29/verify.py",
+      "decomp/experiments/save-replay-30/verify.py",
+      "decomp/experiments/save-replay-31/verify.py",
+      "decomp/experiments/save-replay-32/verify.py",
+      "decomp/experiments/save-replay-33/verify.py",
+      "decomp/experiments/save-replay-34/verify.py",
+      "decomp/experiments/save-replay-35/verify.py",
+      "decomp/experiments/save-replay-36/verify.py",
+      "decomp/experiments/save-replay-37/verify.py"
+    ],
+    "reused_previous_run_results": 0,
+    "schema": 1,
+    "selected_roots": [
+      "decomp/experiments/glscene-data-01/verify.py",
+      "decomp/experiments/glscene-lifecycle-20261025/verify.py",
+      "decomp/experiments/glscene-math-batch-20261025/verify.py",
+      "decomp/experiments/glscene-scene-batch-20261025/verify.py",
+      "decomp/experiments/math-transform-recovery-20261025/verify.py",
+      "decomp/experiments/object-graph-01/verify.py",
+      "decomp/experiments/object-graph-02/verify.py",
+      "decomp/experiments/object-graph-03/verify.py",
+      "decomp/experiments/object-graph-04/verify.py",
+      "decomp/experiments/object-graph-05/verify.py",
+      "decomp/experiments/object-graph-06/verify.py",
+      "decomp/experiments/object-graph-07/verify.py",
+      "decomp/experiments/save-replay-01/verify.py",
+      "decomp/experiments/save-replay-02/verify.py",
+      "decomp/experiments/save-replay-04/verify.py",
+      "decomp/experiments/save-replay-05/verify.py",
+      "decomp/experiments/save-replay-06/verify.py",
+      "decomp/experiments/save-replay-07/verify.py",
+      "decomp/experiments/save-replay-08/verify.py",
+      "decomp/experiments/save-replay-09/verify.py",
+      "decomp/experiments/save-replay-10/verify.py",
+      "decomp/experiments/save-replay-11/verify.py",
+      "decomp/experiments/save-replay-12/verify.py",
+      "decomp/experiments/save-replay-13/verify.py",
+      "decomp/experiments/save-replay-14/verify.py",
+      "decomp/experiments/save-replay-15/verify.py",
+      "decomp/experiments/save-replay-18/verify.py",
+      "decomp/experiments/save-replay-18/verify17_compat.py",
+      "decomp/experiments/save-replay-19/verify.py",
+      "decomp/experiments/save-replay-19/verify16_compat.py",
+      "decomp/experiments/save-replay-36/verify.py",
+      "decomp/experiments/save-replay-37/verify.py"
+    ],
+    "standalone_processes": 32
+  },
+  "module": "validation-fresh-dag-v1",
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "real_checker_mutation_cases": [
+    {
+      "case": "positive_before",
+      "exit_code": 0,
+      "expected_success": true,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "changed_source_literal",
+      "exit_code": 1,
+      "expected_success": false,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "changed_frozen_proof",
+      "exit_code": 1,
+      "expected_success": false,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "changed_installation",
+      "exit_code": 1,
+      "expected_success": false,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "changed_metadata",
+      "exit_code": 1,
+      "expected_success": false,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "changed_index",
+      "exit_code": 1,
+      "expected_success": false,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "changed_checker",
+      "exit_code": 1,
+      "expected_success": false,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "missing_input_hash",
+      "exit_code": 1,
+      "expected_success": false,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "changed_binary",
+      "exit_code": 1,
+      "expected_success": false,
+      "matched_expected_diagnostic": true
+    },
+    {
+      "case": "positive_after",
+      "exit_code": 0,
+      "expected_success": true,
+      "matched_expected_diagnostic": true
+    }
+  ],
+  "reused_previous_run_results": 0,
+  "scheduler_negative_checks": [
+    {
+      "case": "changed_verifier_20",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_21",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_22",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_23",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_24",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_25",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_26",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_27",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_28",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_29",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_30",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_31",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_32",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_33",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_34",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_35",
+      "rejected": true
+    },
+    {
+      "case": "changed_verifier_36",
+      "rejected": true
+    },
+    {
+      "case": "missing_required_root",
+      "rejected": true
+    },
+    {
+      "case": "duplicate_required_root",
+      "rejected": true
+    },
+    {
+      "case": "missing_chain_certificate",
+      "rejected": true
+    },
+    {
+      "case": "repinned_historical_verifier",
+      "rejected": true
+    },
+    {
+      "case": "repinned_required_inventory",
+      "rejected": true
+    },
+    {
+      "case": "wrong_epoch",
+      "rejected": true
+    },
+    {
+      "case": "empty_certificate",
+      "rejected": true
+    },
+    {
+      "case": "missing_obligation_previous.inputs()",
+      "rejected": true
+    },
+    {
+      "case": "missing_obligation_previous.installed(r,n)",
+      "rejected": true
+    },
+    {
+      "case": "missing_obligation_json.loads((previous.EXP/'proof.json').read_bytes())",
+      "rejected": true
+    },
+    {
+      "case": "incomplete_CLI_17",
+      "rejected": true
+    },
+    {
+      "case": "incomplete_CLI_124",
+      "rejected": true
+    },
+    {
+      "case": "validation_hidden_in_print",
+      "rejected": true
+    },
+    {
+      "case": "missing_executed_root",
+      "rejected": true
+    },
+    {
+      "case": "duplicate_executed_root",
+      "rejected": true
+    },
+    {
+      "case": "failed_root_cannot_pass",
+      "rejected": true
+    },
+    {
+      "case": "unknown_receipt_mode",
+      "rejected": true
+    },
+    {
+      "case": "changed_plan_and_matching_fake_receipt",
+      "rejected": true
+    },
+    {
+      "case": "disabled_assertions",
+      "rejected": true
+    },
+    {
+      "case": "actual_optimized_python",
+      "rejected": true
+    },
+    {
+      "case": "mandatory_partial_flag",
+      "rejected": true
+    }
+  ],
+  "schema": 1,
+  "scope": "All48 historical verification obligations freshly executed via32 standalone roots; unchanged verifier36 fully checks20..35. Source38/39 verification and complete EXE/edit commands remain separate mandatory checks."
+}
