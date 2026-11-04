@@ -46,8 +46,8 @@ python decomp/decomp.py mixed build --project recovered
 
 Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
 `mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
-по SHA-256 и размеру 5 768 048 байт. В текущем снимке 890 404 инструкции пересобираются NASM;
-2 222 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
+по SHA-256 и размеру 5 768 048 байт. В текущем снимке 890 323 инструкции пересобираются NASM;
+2 223 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
 отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
 учитываются явно; **это не полное восстановление Delphi-исходников**.
 Нативно проверены загрузка карты и короткое продвижение симуляции; длительный
@@ -298,3 +298,6 @@ Object writer/camera collections, batch42:3 complete production bodies /3,356 in
 Batch43 deferred the six difficult original save/replay/schema/profile functions with zero source credit: full byte/CFG mismatches remain and the shared claim was released. Research prototypes remain ignored; saves/replays/maps are still incomplete.
 
 GLScene-derived bitmap/colors, batch44: **11 complete production bodies /1,496 indexed native bytes**. Main source:2,222 bodies /271,902 indexed /277,892 full; unique union:2,302 bodies /276,728 indexed /282,718 full, **9.232705359%** of the unchanged2,997,258-byte index. The native `TOSWBitmap32` has24bytes, while the source prefix has20; the unmodeled native tail is preserved and source VMTs/helpers are not installed. Full MAP/CFG/address proof,115 rejection trials, three Python -O refusals and33,582,040 owned CPU assertions cover the increment, including all RGB combinations for two alpha operations, independent brightness/gamma LUTs and all25 color-vector imports. An actual alpha-divisor edit changes one byte of a complete EXE and the exhaustive fixture observes it. Image-file decoders, rendering and native bitmap lifetime remain untested. [API/ownership](recovered/pascal-bitmap-cpu/README.md), [proof](experiments/glscene-bitmap-44/proof.json), [source edit](experiments/glscene-bitmap-44/edit-demo.json). No old checker/frozen report, denominator, installed game or dependency changed.
+
+
+Bitmap export, batch45: **1 complete production body /231 indexed native bytes** at004C25FC. Main source:2,223 bodies /272,133 indexed /278,123 full; unique union:2,303 bodies /276,959 indexed /282,949 full, **9.240412404%** of the unchanged2,997,258-byte index. Full Pascal/MAP/CFG proof, actual borrowed20/native24 bitmap extents, real D7 TBitmap60/TGraphic40 metadata and seven complete stock spans accompany16,218 owned CPU/VCL assertions,17 corruptions, one rejected layout edit with a restored positive control, and three Python -O refusals. Tests cover new/provided bitmap ownership, BGRA/vertical/alpha semantics, source/canary preservation, actual memory BMP RGB roundtrips and scanline faults. An actual alpha-source edit changes one memory displacement byte of the full EXE and exports green as alpha. Native import004C2528 and unindexed alpha routines remain deferred with zero credit; natural game assets/rendering/native lifetime are not validated. [API/ownership](recovered/pascal-bitmap-exchange/README.md), [proof](experiments/bitmap-exchange-45/proof.json), [source edit](experiments/bitmap-exchange-45/edit-demo.json). Previous frozen reports/checkers, the denominator, installed game and dependencies remain unchanged.

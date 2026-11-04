@@ -1,0 +1,715 @@
+{
+  "accepted_count": 1,
+  "binding_names": {
+    "C3BitmapExchange.BitmapClassRef": 4393084,
+    "C3BitmapExchange.BitmapScanline": 8984096,
+    "C3BitmapExchange.TBitmapExchange.Export32": 4990460,
+    "Graphics.TBitmap.Create": 4419632,
+    "Graphics.TBitmap.SetPixelFormat": 4425460,
+    "System.@ReallocMem": 4206284
+  },
+  "execution_guards": [
+    {
+      "Python_optimized_execution_rejected": true,
+      "script": "build.py"
+    },
+    {
+      "Python_optimized_execution_rejected": true,
+      "script": "verify.py"
+    },
+    {
+      "Python_optimized_execution_rejected": true,
+      "script": "edit_demo.py"
+    }
+  ],
+  "fixture": {
+    "checks": 16218,
+    "scope": "Owned actual VCL DIB fixtures cover9 widths/5 heights with new and supplied destination bitmaps, independent BGRA/vertical/alpha expectations and unchanged source RGBA, native-offset20 sentinel, an actual memory BMP save/load RGB roundtrip, empty input, and faults at each scanline for new/provided destinations with explicit fixture cleanup of the native leaked-on-error new bitmap. No game/renderer or arbitrary asset corpus claim."
+  },
+  "full_native_bytes": 231,
+  "functions": [
+    {
+      "code": "53565783c4f089042485d27512b201a138364100e87fe1ffff89442404eb0489542404b2078b442404e82af5ffff8b04248b50088b4424048b08ff51408b04248b500c8b4424048b08ff51348b04248b400c85c00f8e820000008b0c248b4908c1e1028bd04a0fafca8b04248b40048d1c0885d27c66428954240cc7442408000000008b5424088b442404e858ffffff8bd08b04248b78084f85ff7c2a4733f68bc6c1e0028a4c0302880c028a4c0301884c02018a0c03884c02028a4c0303884c0203464f75d98b04248b4008c1e0022bd8ff442408ff4c240c75a78b44240483c4105f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8e8c1af9c9cbd11bbfb048ac988ee8955102508cb6d5d593d0f954355f1172fd",
+      "compiled_va": 4295172,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 12,
+          "read_width": 0,
+          "relative": true,
+          "target": 4295203,
+          "width": 1
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 16,
+          "read_width": 4,
+          "relative": false,
+          "target": 4273720,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 21,
+          "read_width": 0,
+          "relative": true,
+          "target": 4287388,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 30,
+          "read_width": 0,
+          "relative": true,
+          "target": 4295207,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 42,
+          "read_width": 0,
+          "relative": true,
+          "target": 4292444,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 86,
+          "read_width": 0,
+          "relative": true,
+          "target": 4295392,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 117,
+          "read_width": 0,
+          "relative": true,
+          "target": 4295392,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 140,
+          "read_width": 0,
+          "relative": true,
+          "target": 4295148,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 156,
+          "read_width": 0,
+          "relative": true,
+          "target": 4295371,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 198,
+          "read_width": 0,
+          "relative": true,
+          "target": 4295332,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 219,
+          "read_width": 0,
+          "relative": true,
+          "target": 4295303,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 231,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        5,
+        5,
+        4,
+        2,
+        4,
+        2,
+        4,
+        5,
+        3,
+        3,
+        4,
+        2,
+        3,
+        3,
+        3,
+        4,
+        2,
+        3,
+        3,
+        3,
+        2,
+        6,
+        3,
+        3,
+        3,
+        2,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        4,
+        8,
+        4,
+        4,
+        5,
+        2,
+        3,
+        3,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        4,
+        3,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        2,
+        4,
+        4,
+        2,
+        4,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3BitmapExchange.TBitmapExchange.Export32",
+      "name": "TBitmapExchange.Export32",
+      "native": "53565783c4f089042485d27512b201a17c084300e81b4af7ff89442404eb0489542404b2078b442404e8ca60f7ff8b04248b50088b4424048b08ff51408b04248b500c8b4424048b08ff51348b04248b400c85c00f8e820000008b0c248b4908c1e1028bd04a0fafca8b04248b40048d1c0885d27c66428954240cc7442408000000008b5424088b442404e894ef3c008bd08b04248b78084f85ff7c2a4733f68bc6c1e0028a4c0302880c028a4c0301884c02018a0c03884c02028a4c0303884c0203464f75d98b04248b4008c1e0022bd8ff442408ff4c240c75a78b44240483c4105f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4990691,
+          "start": 4990460
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 12,
+          "read_width": 0,
+          "relative": true,
+          "target": 4990491,
+          "width": 1
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 16,
+          "read_width": 4,
+          "relative": false,
+          "target": 4393084,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 21,
+          "read_width": 0,
+          "relative": true,
+          "target": 4419632,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 30,
+          "read_width": 0,
+          "relative": true,
+          "target": 4990495,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 42,
+          "read_width": 0,
+          "relative": true,
+          "target": 4425460,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 86,
+          "read_width": 0,
+          "relative": true,
+          "target": 4990680,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 117,
+          "read_width": 0,
+          "relative": true,
+          "target": 4990680,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 140,
+          "read_width": 0,
+          "relative": true,
+          "target": 8984096,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 156,
+          "read_width": 0,
+          "relative": true,
+          "target": 4990659,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 198,
+          "read_width": 0,
+          "relative": true,
+          "target": 4990620,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 219,
+          "read_width": 0,
+          "relative": true,
+          "target": 4990591,
+          "width": 1
+        }
+      ],
+      "native_sha256": "650374f86e6f0889ebdb511083968a719f3cebcd148b9259b0b61bb1c76c99cb",
+      "native_size": 231,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4295203,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12",
+          "native_target": 4990491,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4273720,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "7c084300",
+          "native_target": 4393084,
+          "offset": 16,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4287388,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b4af7ff",
+          "native_target": 4419632,
+          "offset": 21,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295207,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 4990495,
+          "offset": 30,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4292444,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ca60f7ff",
+          "native_target": 4425460,
+          "offset": 42,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295392,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "82000000",
+          "native_target": 4990680,
+          "offset": 86,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295392,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "66",
+          "native_target": 4990680,
+          "offset": 117,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295148,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "94ef3c00",
+          "native_target": 8984096,
+          "offset": 140,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295371,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2a",
+          "native_target": 4990659,
+          "offset": 156,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295332,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d9",
+          "native_target": 4990620,
+          "offset": 198,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295303,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a7",
+          "native_target": 4990591,
+          "offset": 219,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 231,
+      "status": "full_pascal_exact",
+      "symbol": "C3BitmapExchange.TBitmapExchange.Export32",
+      "va": 4990460
+    }
+  ],
+  "indexed_bytes": 231,
+  "metadata": {
+    "bitmap_class_reference_compiled_slot": 4273720,
+    "bitmap_class_reference_native_slot": 4393084,
+    "fields": {
+      "RGBA_buffer": [
+        4,
+        4
+      ],
+      "data_size": [
+        16,
+        4
+      ],
+      "height": [
+        12,
+        4
+      ],
+      "width": [
+        8,
+        4
+      ]
+    },
+    "native_TBitmap_vmt": 4393160,
+    "native_extra_offset20": "unmodeled and untouched; source/native objects are not interchangeable owning allocations",
+    "native_full_size": 24,
+    "native_vmt": 4988920,
+    "pixel_format_32_enum": 7,
+    "pixel_format_enum_width": 1,
+    "pixel_width": 4,
+    "real_D7_TBitmap_size": 60,
+    "real_TGraphic_size": 40,
+    "scanline_index_width": 4,
+    "source_VMT_installed": false,
+    "source_prefix_size": 20,
+    "virtual_slots": {
+      "get_height": 32,
+      "get_width": 44,
+      "set_height": 52,
+      "set_width": 64
+    }
+  },
+  "module": "bitmap-exchange-45",
+  "negative_checks": [
+    {
+      "case": "truncated_004C25FC",
+      "rejected": true
+    },
+    {
+      "case": "opcode_baseline_004C25FC",
+      "rejected": true
+    },
+    {
+      "case": "opcode_native_exact_004C25FC",
+      "rejected": true
+    },
+    {
+      "case": "return_opcode_004C25FC",
+      "rejected": true
+    },
+    {
+      "case": "binding_004C25FC",
+      "rejected": true
+    },
+    {
+      "case": "source_prefix_extent",
+      "rejected": true
+    },
+    {
+      "case": "native_full_extent",
+      "rejected": true
+    },
+    {
+      "case": "source_bitmap_class_ref",
+      "rejected": true
+    },
+    {
+      "case": "native_bitmap_class_ref",
+      "rejected": true
+    },
+    {
+      "case": "source_VCL_bitmap_size",
+      "rejected": true
+    },
+    {
+      "case": "native_VCL_bitmap_size",
+      "rejected": true
+    },
+    {
+      "case": "native_graphic_size",
+      "rejected": true
+    },
+    {
+      "case": "native_bitmap_parent",
+      "rejected": true
+    },
+    {
+      "case": "native_scanline_wrapper",
+      "rejected": true
+    },
+    {
+      "case": "source_virtual_get_width",
+      "rejected": true
+    },
+    {
+      "case": "native_virtual_set_height_opcode",
+      "rejected": true
+    },
+    {
+      "case": "native_bitmap_constructor_opcode",
+      "rejected": true
+    },
+    {
+      "case": "actual_zero_displacement_layout_change",
+      "positive_control_restored": true,
+      "rejected": true
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "production_installation": {
+    "functions": 1,
+    "layers": 1,
+    "scope": "Only one complete bitmap export body installed; source metadata, boundary models, hooks, carrier startup and fixtures excluded."
+  },
+  "runtime_spans": [
+    {
+      "compiled_sha256": "f43785c436b3c73f18188a67b3fafa764a1e2a6f32ede10ec70ba3822d2f7c51",
+      "compiled_va": 4287388,
+      "native_sha256": "3d180a2fc4362824af86d1e8526330f63fe96b60dde4c69805fcafff0bf86433",
+      "native_va": 4419632,
+      "size": 104,
+      "source_credit": false,
+      "symbol": "Graphics.TBitmap.Create"
+    },
+    {
+      "compiled_sha256": "1bb5c520d3296a81ccb6a2a3e5761348fa5bd8b4874a11f1d1b59c545f70d808",
+      "compiled_va": 4292444,
+      "native_sha256": "57b889b69e8d99911834fc486e90f9cd7fa1cdf0a0ce1977da682d476cc1bab5",
+      "native_va": 4425460,
+      "size": 360,
+      "source_credit": false,
+      "symbol": "Graphics.TBitmap.SetPixelFormat"
+    },
+    {
+      "compiled_sha256": "2bd529a542373cb230a34f21bb22c5d8469bbd6b9a5bd71581b15be1263331e3",
+      "compiled_va": 4288904,
+      "native_sha256": "2bd529a542373cb230a34f21bb22c5d8469bbd6b9a5bd71581b15be1263331e3",
+      "native_va": 4421272,
+      "size": 16,
+      "source_credit": false,
+      "symbol": "TBitmap.virtual_get_height"
+    },
+    {
+      "compiled_sha256": "3d3323951c1ff195f168392f9b452dddbdfbdb0b8fad6528133143ce57c8e78e",
+      "compiled_va": 4289296,
+      "native_sha256": "3d3323951c1ff195f168392f9b452dddbdfbdb0b8fad6528133143ce57c8e78e",
+      "native_va": 4421664,
+      "size": 8,
+      "source_credit": false,
+      "symbol": "TBitmap.virtual_get_width"
+    },
+    {
+      "compiled_sha256": "589c7a57e200129fa6ff279e2a954c5fea9b07af9a485667f01601c33e37781d",
+      "compiled_va": 4292148,
+      "native_sha256": "854f514c5b5ff9a233bb2c4a9b6b5f3de84df93a636e85ef73cc2c1aaf716ba9",
+      "native_va": 4425036,
+      "size": 84,
+      "source_credit": false,
+      "symbol": "TBitmap.virtual_set_height"
+    },
+    {
+      "compiled_sha256": "b40440fcf8a5824970432522ebe2a8e63c53431cd1a4b3e5456407eedb1525b8",
+      "compiled_va": 4292804,
+      "native_sha256": "805a8148c0be5d974632bdc71dee74d195d99b8c6bb2be7e88ff5748e9714389",
+      "native_va": 4425900,
+      "size": 84,
+      "source_credit": false,
+      "symbol": "TBitmap.virtual_set_width"
+    },
+    {
+      "compiled_sha256": "dda5d08134a505b0147b36cce1244ec2fba88bba546b8c798ebf1ec8344e1315",
+      "compiled_va": 4289120,
+      "native_sha256": "727305ad0372a5354c5c0abd7a2ad9bd11e86b94f19d672a29af8eaec4b95c92",
+      "native_va": 4421488,
+      "size": 104,
+      "source_credit": false,
+      "symbol": "Graphics.TBitmap.GetScanLine"
+    },
+    {
+      "native_sha256": "5d207779eb9cf58d1c17fdb6aa9cb83d4524d4ab01717f81bec3f7461e45a0fe",
+      "native_va": 8984096,
+      "scope": "Retained wrapper; actual TBitmap scanline fixture model is not installed",
+      "size": 6,
+      "source_credit": false,
+      "symbol": "C3BitmapExchange.BitmapScanline"
+    }
+  ],
+  "schema": 1,
+  "source_edit_demonstration": {
+    "after": 1,
+    "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "before": 3,
+    "changed_bytes": 1,
+    "changed_va": 4990650,
+    "edited_CPU_checks": 16218,
+    "edited_sha256": "13ceed6d5cf677b123687c3e41d506d922c0b32d2ac12f09caaa1ed4334adca7",
+    "functions": [],
+    "game_executed": false,
+    "module": "bitmap-exchange-45-source-edit",
+    "schema": 1,
+    "scope": "Actual Export32 alpha-source byte offset3 to1 reaches a complete EXE with exactly one changed memory displacement at004C26BA, preserving all instructions/references. Owned actual VCL fixtures observe green as exported alpha for all tested dimensions and new/provided destinations, while source RGBA and RGB BMP roundtrip stay checked.16218 assertions execute. No game or renderer runs.",
+    "size": 5768048
+  },
+  "sources": {
+    "pascal-bitmap-cpu/C3BitmapCpu.pas": "280e24d70e0b0db81e5d587f0391eabe6c6280e6ef26539054571bd87a1722fb",
+    "pascal-bitmap-exchange/C3BitmapExchange.pas": "d443c4fd83b000ee21ac32cdae240f7f7308f05fd3f69c2d7d5d329ed84e6666",
+    "pascal-bitmap-exchange/ExchangeChecks.dpr": "257b6968e4d8ab2fab37e98da46dc21bd156ab4100abc7ccb7050df85c781e31",
+    "pascal-bitmap-exchange/ExchangeProbe.dpr": "1b253f27ddb654184cc58400ee1e52344d9f07de8d570249efbce669fe719714"
+  }
+}
