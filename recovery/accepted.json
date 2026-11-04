@@ -6,75 +6,79 @@
     "indexed_bytes": 2997258
   },
   "experiment_verifiers": {
-    "decomp/experiments/3ds-support-47/edit-demo.json": "decomp/experiments/3ds-support-47/edit_demo.py",
-    "decomp/experiments/3ds-support-47/proof.json": "decomp/experiments/3ds-support-47/verify.py",
-    "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/bitmap-exchange-45/edit_demo.py",
-    "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/bitmap-exchange-45/verify.py",
-    "decomp/experiments/glscene-bitmap-44/edit-demo.json": "decomp/experiments/glscene-bitmap-44/edit_demo.py",
-    "decomp/experiments/glscene-bitmap-44/proof.json": "decomp/experiments/glscene-bitmap-44/verify.py",
-    "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/mesh-geometry-46/edit-demo.json": "decomp/experiments/mesh-geometry-46/edit_demo.py",
-    "decomp/experiments/mesh-geometry-46/proof.json": "decomp/experiments/mesh-geometry-46/verify.py",
-    "decomp/experiments/object-graph-01/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/object-graph-02/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/object-graph-03/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/object-graph-04/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/object-graph-05/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/object-graph-06/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/object-graph-07/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-02/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-04/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-05/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-06/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-07/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-08/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-09/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-10/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-11/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-12/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-13/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-14/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-15/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-16/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-17/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-18/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-19/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-20/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-21/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-22/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-23/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-24/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-25/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-26/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-27/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-28/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-29/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-30/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-31/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-32/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-33/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-34/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-35/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-36/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-37/proof.json": "decomp/experiments/validation-dag-01/verify.py",
-    "decomp/experiments/save-replay-38/edit-demo.json": "decomp/experiments/save-replay-38/edit_demo.py",
-    "decomp/experiments/save-replay-38/proof.json": "decomp/experiments/save-replay-38/verify.py",
-    "decomp/experiments/save-replay-39/edit-demo.json": "decomp/experiments/save-replay-39/edit_demo.py",
-    "decomp/experiments/save-replay-39/proof.json": "decomp/experiments/save-replay-39/verify.py",
-    "decomp/experiments/save-replay-40/edit-demo.json": "decomp/experiments/save-replay-40/edit_demo.py",
-    "decomp/experiments/save-replay-40/proof.json": "decomp/experiments/save-replay-40/verify.py",
-    "decomp/experiments/save-replay-41/edit-demo.json": "decomp/experiments/save-replay-41/edit_demo.py",
-    "decomp/experiments/save-replay-41/proof.json": "decomp/experiments/save-replay-41/verify.py",
-    "decomp/experiments/save-replay-42/edit-demo.json": "decomp/experiments/save-replay-42/edit_demo.py",
-    "decomp/experiments/save-replay-42/proof.json": "decomp/experiments/save-replay-42/verify.py",
-    "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/validation-dag-01/verify.py"
+    "decomp/experiments/3ds-payload-48/edit-demo.json": "decomp/experiments/3ds-payload-48/edit_demo.py",
+    "decomp/experiments/3ds-payload-48/proof.json": "decomp/experiments/3ds-payload-48/verify.py",
+    "decomp/experiments/3ds-support-47/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/3ds-support-47/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/glscene-bitmap-44/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/glscene-bitmap-44/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/mesh-geometry-46/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/mesh-geometry-46/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/object-graph-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/object-graph-02/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/object-graph-03/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/object-graph-04/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/object-graph-05/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/object-graph-06/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/object-graph-07/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-02/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-04/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-05/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-06/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-07/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-08/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-09/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-10/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-11/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-12/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-13/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-14/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-15/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-16/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-17/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-18/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-19/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-20/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-21/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-22/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-23/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-24/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-25/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-26/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-27/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-28/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-29/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-30/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-31/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-32/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-33/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-34/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-35/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-36/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-37/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-38/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-38/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-39/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-39/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-40/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-40/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-41/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-41/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-42/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/save-replay-42/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
+    "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py"
   },
   "experiments": [
+    "decomp/experiments/3ds-payload-48/edit-demo.json",
+    "decomp/experiments/3ds-payload-48/proof.json",
     "decomp/experiments/3ds-support-47/edit-demo.json",
     "decomp/experiments/3ds-support-47/proof.json",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
@@ -13294,6 +13298,33 @@
     {
       "indexed_ranges": [
         [
+          5536812,
+          5536969
+        ],
+        [
+          5537029,
+          5537129
+        ],
+        [
+          5537153,
+          5537500
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-payload-48/proof.json",
+        "recovered/project.json:set105"
+      ],
+      "ranges": [
+        [
+          5536812,
+          5537500
+        ]
+      ],
+      "va": 5536812
+    },
+    {
+      "indexed_ranges": [
+        [
           5548624,
           5548686
         ]
@@ -14138,6 +14169,37 @@
         ]
       ],
       "va": 5555976
+    },
+    {
+      "indexed_ranges": [
+        [
+          5556124,
+          5557285
+        ],
+        [
+          5557441,
+          5557492
+        ],
+        [
+          5557560,
+          5557682
+        ],
+        [
+          5557758,
+          5564455
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-payload-48/proof.json",
+        "recovered/project.json:set105"
+      ],
+      "ranges": [
+        [
+          5556124,
+          5564469
+        ]
+      ],
+      "va": 5556124
     },
     {
       "indexed_ranges": [
@@ -44965,11 +45027,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 9.850069630308768,
-    "full_proved_bytes": 301664,
-    "indexed_bytes": 295232,
-    "outside_index_bytes": 6432,
-    "unique_bodies": 2404,
-    "unique_indexed_bodies": 2396
+    "byte_percentage": 10.13816628398356,
+    "full_proved_bytes": 310697,
+    "indexed_bytes": 303867,
+    "outside_index_bytes": 6830,
+    "unique_bodies": 2406,
+    "unique_indexed_bodies": 2398
   }
 }

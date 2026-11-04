@@ -1,0 +1,29 @@
+{
+  "scope": "Historical GLScene references, adapted and bounded against the pinned native EXE; no claim of exact upstream game version. No new download needed.",
+  "upstream_repository": "https://github.com/svn2github/glscene",
+  "upstream_commit": "dff14200aa4d761a9bffe068a6c0e464f471f9ef",
+  "archive_sha256": "0e9fa529db975a73e58907c07075b3a4cbe0071d48259f807aefacd43663a451",
+  "sources": [
+    {
+      "path": "trunk/Source/FileFormats/File3DS.pas",
+      "sha256": "9246c01f3ef09268e11846127d1c50b4d42c9c7031b96f89b33c3fc3c505a347"
+    },
+    {
+      "path": "trunk/Source/FileFormats/Types3DS.pas",
+      "sha256": "ef31ed40ed3c95cea5af81edbde0fc6aef4ed431faf0c6f9995cbf7ec2b43053"
+    },
+    {
+      "path": "trunk/Source/FileFormats/Const3DS.pas",
+      "sha256": "0e8fb907f8f4d49802380cbfb9040b9c4dfc111827cd5030dd4e414d038b66ef"
+    },
+    {
+      "path": "trunk/Source/FileFormats/Utils3DS.pas",
+      "sha256": "ebd92112938c25a2b8ad7565569aaebbff36eff0509826b58d4861c5d4e19495"
+    }
+  ],
+  "adaptations": [
+    "Only ReadChunkData and raw FreeChunkData installed; native class layout retained through a zero-field source view.",
+    "Original cache/short-read and nonfinalizing raw release behavior preserved.",
+    "Exact historical record copies use a separate strict case/finally profile."
+  ]
+}
