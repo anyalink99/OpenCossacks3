@@ -1,0 +1,1139 @@
+{
+  "baseline_git_commit": "4b5a4a90d6080c69a16f4e0d97fcf76a39efe113",
+  "known_original_tail": {
+    "candidates": [
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 516,
+        "names": [
+          "C3SchemaLoad.LoadClass",
+          "C3SchemaState.LoadClass"
+        ],
+        "stages": [
+          18,
+          19
+        ],
+        "va": "0070BFE8"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 255,
+        "names": [
+          "C3ProfileFiles.TProfile.RefreshSaves"
+        ],
+        "stages": [
+          19
+        ],
+        "va": "00738134"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 255,
+        "names": [
+          "C3ProfileFiles.TProfile.RefreshReplays"
+        ],
+        "stages": [
+          19
+        ],
+        "va": "00738260"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 256,
+        "names": [
+          "C3ProfileFiles.TProfile.RefreshCustom"
+        ],
+        "stages": [
+          19
+        ],
+        "va": "00738390"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 746,
+        "names": [
+          ""
+        ],
+        "stages": [
+          5
+        ],
+        "va": "0078FFFC"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 496,
+        "names": [
+          "",
+          "C3OSWSerialization.TDocument.Find"
+        ],
+        "stages": [
+          10,
+          11,
+          13,
+          15
+        ],
+        "va": "00899F88"
+      }
+    ],
+    "functions": 6,
+    "indexed_bytes": 2524
+  },
+  "limits": [
+    "No source credit for stock/runtime identities, names, facades, ASM or stubs.",
+    "The direct serializer inventory is a lower bound inside the declared roots, not a total remaining byte estimate.",
+    "Virtual callsites are not distinct missing functions and do not have a guessed byte total.",
+    "No game process, installed assets or external file/profile changes."
+  ],
+  "new_complete_bodies": 16,
+  "new_dynamic_calls": [
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136106,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136121,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136136,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136151,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136166,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136181,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136196,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136211,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136226,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136241,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 8136256,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136076,
+      "operand": "dword ptr [ebp + 0xc]",
+      "site": 8136391,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136481,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136497,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136513,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136529,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136545,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136561,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136577,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136593,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136609,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136625,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 8136641,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8136456,
+      "operand": "dword ptr [ebp + 0x10]",
+      "site": 8136731,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8692376,
+      "operand": "dword ptr [ebx + 0xc]",
+      "site": 8692412,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8692376,
+      "operand": "dword ptr [ebx + 0xc]",
+      "site": 8692429,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8692376,
+      "operand": "dword ptr [ebp + 0xc]",
+      "site": 8692493,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8692376,
+      "operand": "dword ptr [ebx + 0xc]",
+      "site": 8692541,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8692552,
+      "operand": "dword ptr [ebx + 0x10]",
+      "site": 8692587,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8692552,
+      "operand": "dword ptr [ebx + 0x10]",
+      "site": 8692603,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8692552,
+      "operand": "dword ptr [ebp + 0x10]",
+      "site": 8692669,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8692552,
+      "operand": "dword ptr [ebx + 0x10]",
+      "site": 8692699,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707128,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707143,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707158,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707172,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707218,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707264,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707310,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707356,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707402,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707448,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707494,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707541,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8707556,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707100,
+      "operand": "dword ptr [ebx + 0xc]",
+      "site": 8707571,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707620,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707635,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707650,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707674,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707698,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707722,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707746,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707770,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707794,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707818,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707842,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707857,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8707872,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8707592,
+      "operand": "dword ptr [ebx + 0x10]",
+      "site": 8707887,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812604,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 5812633,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812604,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 5812654,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812604,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 5812675,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812604,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 5812696,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812604,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 5812730,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812604,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 5812750,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812604,
+      "operand": "dword ptr [ebx + 0xc]",
+      "site": 5812770,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812788,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 5812821,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812788,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 5812841,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812788,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 5812861,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812788,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 5812881,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812788,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 5812901,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812788,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 5812921,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 5812788,
+      "operand": "dword ptr [ebx + 0x10]",
+      "site": 5812941,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8781804,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8781890,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8781804,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8781905,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8781716,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8781759,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8781716,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8781774,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8753156,
+      "operand": "dword ptr [ebx + 0xc]",
+      "site": 8753186,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8275860,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8275964,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8275860,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8275979,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8275860,
+      "operand": "dword ptr [ecx + 0x18]",
+      "site": 8276013,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8275860,
+      "operand": "dword ptr [ecx + 0x38]",
+      "site": 8276043,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8276092,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8276169,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8276092,
+      "operand": "dword ptr [edx + 0x14]",
+      "site": 8276177,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8276092,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8276195,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8276092,
+      "operand": "dword ptr [edi + 0xc]",
+      "site": 8276250,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7583420,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 7583459,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7583420,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 7583477,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7583420,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 7583495,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7583420,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 7583513,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7583420,
+      "operand": "dword ptr [ebx + 0x10]",
+      "site": 7583531,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7904836,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 7904917,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7904836,
+      "operand": "dword ptr [edx + 0x48]",
+      "site": 7904925,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7904836,
+      "operand": "dword ptr [esi + 0xc]",
+      "site": 7905038,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7904836,
+      "operand": "dword ptr [ebx + 0xc]",
+      "site": 7905054,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7904836,
+      "operand": "dword ptr [ecx + 0x18]",
+      "site": 7905068,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7904692,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 7904735,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7904692,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 7904800,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7904692,
+      "operand": "dword ptr [esi + 0x10]",
+      "site": 7904815,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    }
+  ],
+  "new_indexed_bytes": 3391,
+  "previous_inventory_sha256": "e810ce87c1ae9b352d0aec1802f9eb95c66d850cae6b77bee17b007637cb9361",
+  "remaining_previously_named_child_count": 22,
+  "remaining_previously_named_children": [
+    {
+      "index_inventory_sha256": "f9f5b8940d1b509d2401381d077a35f68ef5eb2e8f992b5fa2581febeab04e3b",
+      "indexed_bytes": 91,
+      "indexed_chunks": [
+        {
+          "end": 5020723,
+          "start": 5020632
+        }
+      ],
+      "known_names": [
+        "C3ObjectGraph.TObjectPayload.LoadAttachmentA"
+      ],
+      "sites": [
+        8163275
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 5020632
+    },
+    {
+      "index_inventory_sha256": "5a3e0d837607597ce13c958117a7f62a493ba4460716ef3b7eb5eaa0c253ffe0",
+      "indexed_bytes": 91,
+      "indexed_chunks": [
+        {
+          "end": 5020907,
+          "start": 5020816
+        }
+      ],
+      "known_names": [
+        "C3ObjectGraph.TObjectPayload.LoadAttachmentB"
+      ],
+      "sites": [
+        8163326
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 5020816
+    },
+    {
+      "index_inventory_sha256": "a6a1a2142221d6cb5041e15eb2d5c94627282920f2a87811fa91ce9ac8dbc03d",
+      "indexed_bytes": 349,
+      "indexed_chunks": [
+        {
+          "end": 5871333,
+          "start": 5870984
+        }
+      ],
+      "known_names": [
+        "C3SaveReaders.TCollectionItem.Load"
+      ],
+      "sites": [
+        5872516
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 5870984
+    },
+    {
+      "index_inventory_sha256": "13335f8a780e077101f07bf7c1f25d48d81d1cdd82279cff2fc4ab36dd8d4b4f",
+      "indexed_bytes": 289,
+      "indexed_chunks": [
+        {
+          "end": 5871625,
+          "start": 5871336
+        }
+      ],
+      "known_names": [
+        "C3SaveReaders.TCollectionItem.Save"
+      ],
+      "sites": [
+        5872612
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 5871336
+    },
+    {
+      "index_inventory_sha256": "d9a65cef15d539f791c0f7c10bda607b177699ada53f237ca33c38a931de4a19",
+      "indexed_bytes": 432,
+      "indexed_chunks": [
+        {
+          "end": 5882668,
+          "start": 5882236
+        }
+      ],
+      "known_names": [
+        "C3TerrainArchive.TTerrainLayer.Load"
+      ],
+      "sites": [
+        7901867,
+        7901882,
+        7901897,
+        7901912,
+        7901927,
+        7901942,
+        7901957,
+        7901972
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 5882236
+    },
+    {
+      "index_inventory_sha256": "ea6e495b06d30aa91221cd8260f20c2b01fe742b90ac9b005594d9dbf975b9df",
+      "indexed_bytes": 201,
+      "indexed_chunks": [
+        {
+          "end": 5882869,
+          "start": 5882668
+        }
+      ],
+      "known_names": [
+        "C3TerrainArchive.TTerrainLayer.Save"
+      ],
+      "sites": [
+        7902051,
+        7902064,
+        7902077,
+        7902090,
+        7902103,
+        7902116,
+        7902129,
+        7902142
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 5882668
+    },
+    {
+      "index_inventory_sha256": "03a2f5a19e22294bdc95cba08b7eee0bba196d719febea40b6be20f551920c65",
+      "indexed_bytes": 241,
+      "indexed_chunks": [
+        {
+          "end": 7583781,
+          "start": 7583540
+        }
+      ],
+      "known_names": [
+        "C3SaveReaders.TWaterItem.Load"
+      ],
+      "sites": [
+        7584423
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 7583540
+    },
+    {
+      "index_inventory_sha256": "c83dd9bbac6f3122b49ca5f910687c4d660a7647277a92946865489e1e50a221",
+      "indexed_bytes": 93,
+      "indexed_chunks": [
+        {
+          "end": 7769841,
+          "start": 7769748
+        }
+      ],
+      "known_names": [
+        "C3SaveReaders.TCameraCollection.Save"
+      ],
+      "sites": [
+        7770444
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 7769748
+    },
+    {
+      "index_inventory_sha256": "be5670256991aae31f1e37adb618f46b35d8004b4736791bd2fc7c1c43ea7621",
+      "indexed_bytes": 82,
+      "indexed_chunks": [
+        {
+          "end": 7769926,
+          "start": 7769844
+        }
+      ],
+      "known_names": [
+        "C3SaveReaders.TCameraCollection.Load"
+      ],
+      "sites": [
+        7770492
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 7769844
+    },
+    {
+      "index_inventory_sha256": "081b342f9fdce9e331a947cb57749743e57235e47459532e6bfa1abe0ba24bb4",
+      "indexed_bytes": 3181,
+      "indexed_chunks": [
+        {
+          "end": 8168137,
+          "start": 8164956
+        }
+      ],
+      "known_names": [
+        "C3PlayerGraph.TObjectPayload.Save",
+        "C3PlayerPayload.TObjectPayload.Save"
+      ],
+      "sites": [
+        7927073
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8164956
+    },
+    {
+      "index_inventory_sha256": "92e958240c8745e6910f0a86942a0ff494904dfecf1f318097ddcc4b81e18cd8",
+      "indexed_bytes": 1711,
+      "indexed_chunks": [
+        {
+          "end": 8213635,
+          "start": 8211924
+        }
+      ],
+      "known_names": [
+        "C3ObjectGraph.TPartCC.Load"
+      ],
+      "sites": [
+        8161371
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8211924
+    },
+    {
+      "index_inventory_sha256": "026bac02f7c39471de2dab1fd597e7c349d9ea638a5f305709feac83a1f36629",
+      "indexed_bytes": 466,
+      "indexed_chunks": [
+        {
+          "end": 8435602,
+          "start": 8435136
+        }
+      ],
+      "known_names": [
+        "C3SaveReaders.TDecal.Save"
+      ],
+      "sites": [
+        8440550
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8435136
+    },
+    {
+      "index_inventory_sha256": "ba534f6d9122795866bb7f284221b9110108bd5ec958bd434302b738feba8ce7",
+      "indexed_bytes": 254,
+      "indexed_chunks": [
+        {
+          "end": 8518870,
+          "start": 8518616
+        }
+      ],
+      "known_names": [
+        "C3ObjectGraph.TRenderView.Load"
+      ],
+      "sites": [
+        8161849
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8518616
+    },
+    {
+      "index_inventory_sha256": "cd1229cad1f69225f17bbe739f934993f27663da1b745dd508d487ce6aa31394",
+      "indexed_bytes": 428,
+      "indexed_chunks": [
+        {
+          "end": 8611676,
+          "start": 8611248
+        }
+      ],
+      "known_names": [
+        "C3SaveReaders.TNamedItem.Load"
+      ],
+      "sites": [
+        8610784
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8611248
+    },
+    {
+      "index_inventory_sha256": "82ba88e9da585666581ae83c2205590ce4a46656f50d299339f8a046eab0fd50",
+      "indexed_bytes": 215,
+      "indexed_chunks": [
+        {
+          "end": 8612547,
+          "start": 8612332
+        }
+      ],
+      "known_names": [
+        "C3SaveReaders.TNamedItem.Save"
+      ],
+      "sites": [
+        8610962
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8612332
+    },
+    {
+      "index_inventory_sha256": "1292f0e4249e933e69ffa620772727be06b81f1601fba764e5ce363ba30b28cd",
+      "indexed_bytes": 361,
+      "indexed_chunks": [
+        {
+          "end": 8807217,
+          "start": 8806856
+        }
+      ],
+      "known_names": [
+        "C3LibraryArchive.TGlobalsArchive.WriteCore"
+      ],
+      "sites": [
+        8806840
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8806856
+    },
+    {
+      "index_inventory_sha256": "fd47761b426025b8c4e4f3c336bb99e6a240722336c560d2fd1fc259017bfec3",
+      "indexed_bytes": 1178,
+      "indexed_chunks": [
+        {
+          "end": 8808398,
+          "start": 8807220
+        }
+      ],
+      "known_names": [
+        "C3LibraryArchive.TGlobalsArchive.ReadCore"
+      ],
+      "sites": [
+        8806848
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8807220
+    },
+    {
+      "index_inventory_sha256": "ce519720fc96ccb1b244a4981007f00260e1ec0b7764cbdd88665facbaf9e243",
+      "indexed_bytes": 247,
+      "indexed_chunks": [
+        {
+          "end": 8808815,
+          "start": 8808568
+        }
+      ],
+      "known_names": [
+        "C3LibraryArchive.TGlobalsArchive.ReadParser"
+      ],
+      "sites": [
+        5680003
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8808568
+    },
+    {
+      "index_inventory_sha256": "42366b9d6e6861c90d778f0222fd6c587ca9ef31a22bf6d7744d264de306754b",
+      "indexed_bytes": 169,
+      "indexed_chunks": [
+        {
+          "end": 8809061,
+          "start": 8808892
+        }
+      ],
+      "known_names": [
+        "C3LibraryArchive.TGlobalsArchive.WriteParser"
+      ],
+      "sites": [
+        5680316
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8808892
+    },
+    {
+      "index_inventory_sha256": "fc1464ec3d3fa289d6aaf4535296bf7fd8423b2229afb001f825f3577b7839ec",
+      "indexed_bytes": 330,
+      "indexed_chunks": [
+        {
+          "end": 8818610,
+          "start": 8818280
+        }
+      ],
+      "known_names": [
+        "C3OSWProfiles.TGUIBase.Save"
+      ],
+      "sites": [
+        8824045
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8818280
+    },
+    {
+      "index_inventory_sha256": "6167b07143bfbd748301a3671ccebe43fcb443db7d683aa2d5e40d253e6e4368",
+      "indexed_bytes": 327,
+      "indexed_chunks": [
+        {
+          "end": 8840139,
+          "start": 8839812
+        }
+      ],
+      "known_names": [
+        "C3OSWProfiles.LoadCycle",
+        "C3OSWProfiles.TCycleItem.Load"
+      ],
+      "sites": [
+        8841033,
+        8841094
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8839812
+    },
+    {
+      "index_inventory_sha256": "91e62a06d5965e1b962e89dff0ad75ddfddeb73e51c44ba836ee82b4cdca61b6",
+      "indexed_bytes": 300,
+      "indexed_chunks": [
+        {
+          "end": 8846944,
+          "start": 8846644
+        }
+      ],
+      "known_names": [
+        "C3ObjectGraph.TArchivePart.Load"
+      ],
+      "sites": [
+        8161214
+      ],
+      "source_credit": false,
+      "status": "retained direct serialization boundary; format ownership and complete bounds still require analysis",
+      "va": 8846644
+    }
+  ],
+  "remaining_previously_named_indexed_bytes": 11036,
+  "schema": 1,
+  "status": "incomplete"
+}

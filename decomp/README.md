@@ -46,8 +46,8 @@ python decomp/decomp.py mixed build --project recovered
 
 Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
 `mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
-по SHA-256 и размеру 5 768 048 байт. В текущем снимке 897 375 инструкции пересобираются NASM;
-2 166 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
+по SHA-256 и размеру 5 768 048 байт. В текущем снимке 894 882 инструкции пересобираются NASM;
+2 188 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
 отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
 учитываются явно; **это не полное восстановление Delphi-исходников**.
 Нативно проверены загрузка карты и короткое продвижение симуляции; длительный
@@ -287,3 +287,5 @@ not global format closure. Historical proofs and denominator stay unchanged.
 
 
 Fresh validation DAG maintenance (4 November 2026): no new source coverage. The immutable historical archive retains all48 verification obligations through32 standalone roots; unchanged verifier36 freshly checks20..35, reducing that chain from153 to17 executions. Original checkers, Pascal and frozen reports remain unchanged. Sequential same-commit archive measurements: 4131.050 s -> 976.291 s (4.231x); new scheduler additionally passes38 rejection tests and8 real corrupted-input trials with positive controls before/after. No cross-run execution cache, game launch or new packages. [Runner, quality checks and scope](experiments/validation-dag-01/README.md).
+
+Child streams, batch40:16 complete production bodies /3,391 indexed +42 outside-index bytes. Main source:2,188 bodies /257,940 indexed /263,847 full; unique source union:2,268 bodies /262,766 indexed /268,673 full, **8.766879595%** of the unchanged2,997,258-byte index. The standalone fresh verifier runs93 negative trials and4,414 CPU assertions; the actual Pascal flag-selector edit reaches a full edited EXE differing at exactly one mask immediate byte. All256 flag combinations observe the changed encoding. Borrowed views, RTTI, native helpers, fixture limitations and remaining format scope are explicit in the [module guide](recovered/pascal-child-streams/README.md), [proof](experiments/save-replay-40/proof.json), [source edit](experiments/save-replay-40/edit-demo.json) and [frontier](experiments/save-replay-40/frontier.json). No earlier verifier/checker or frozen artifact is changed.

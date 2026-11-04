@@ -1,0 +1,15 @@
+{
+  "after": 2,
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": 1,
+  "changed_bytes": 1,
+  "changed_va": 8707656,
+  "edited_CPU_checks": 4414,
+  "edited_sha256": "91160379878c4cfbf7cd499a7fda8f98e356147212eaa581ba4cf9d0728c72f6",
+  "functions": [],
+  "game_executed": false,
+  "module": "save-replay-40-source-edit",
+  "schema": 1,
+  "scope": "Actual TFormation.Save first flag expression selects axisY instead of axisX. Complete baseline/edited EXEs differ at exactly one TEST mask immediate byte (1->2), preserving every instruction boundary. Owned fixtures verify the changed first flag across all 256 combinations, other flags and unspecified bits unchanged, plus all other child round trips and I/O exception checks. Native factory/lifetime and natural game files are not executed.",
+  "size": 5768048
+}
