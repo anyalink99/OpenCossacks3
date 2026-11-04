@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **9,182793073% байтов
+**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **9,232705359% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 211 | 270 406 | 9,021779240% |
+| Pascal в основной сборке `recovered/` | 2 222 | 271 902 | 9,071691526% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 291** | **275 232** | **9,182793073%** |
+| **Всего проверено из Pascal, без повторов** | **2 302** | **276 728** | **9,232705359%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -76,7 +76,7 @@ batch42 adds14 complete object-writer finally/epilogue bytes (5,990 total).
 Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 990 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 281 222 байт;
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 282 718 байт;
 внеиндексированные 5 990 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
@@ -85,7 +85,7 @@ batch42 adds14 complete object-writer finally/epilogue bytes (5,990 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-8,516150428% нельзя считать точным процентом восстановления всего EXE.
+9,232705359% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1350,3 +1350,8 @@ The bounded audit decodes252 installed roots. **Save/replay/map formats remain i
 Fresh validation DAG maintenance (4 November 2026): no new source coverage. The immutable historical archive retains all48 verification obligations through32 standalone roots; unchanged verifier36 freshly checks20..35, reducing that chain from153 to17 executions. Original checkers, Pascal and frozen reports remain unchanged. Sequential same-commit archive measurements: 4131.050 s -> 976.291 s (4.231x); new scheduler additionally passes38 rejection tests and8 real corrupted-input trials with positive controls before/after. No cross-run execution cache, game launch or new packages. [Runner, quality checks and scope](decomp/experiments/validation-dag-01/README.md).
 
 Batch40 installs **16 complete child-stream bodies /3,391 indexed +42 outside-index =3,433 full bytes**. Unique source coverage is **262,766 /2,997,258 =8.766879595%**. The main source build contains2,188 bodies /257,940 indexed /263,847 full bytes; the unique total is2,268 bodies /268,673 full bytes with5,907 separately counted outside-index bytes. All previous frozen proof inputs and the denominator are unchanged. Full MAP/CFG/ABI proofs,93 rejection tests and4,414 owned CPU assertions cover the shipped increment. An actual first-flag selector edit builds complete baseline/edited EXEs, requires exactly one mask-immediate-byte difference and observes the changed encoding across256 flag combinations. No game process or installed files are used. The bounded frontier still retains22 previously named child serializers /11,036 indexed bytes, the six original difficult candidates and unresolved virtual/factory/post-load work; saves/replays/maps remain incomplete. [API and ownership](decomp/recovered/pascal-child-streams/README.md), [fresh proof](decomp/experiments/save-replay-40/proof.json), [source edit](decomp/experiments/save-replay-40/edit-demo.json), [bounded frontier](decomp/experiments/save-replay-40/frontier.json).
+
+
+Batch43 deferred the six difficult original save/replay/schema/profile functions with zero source credit: full byte/CFG mismatches remain and the shared claim was released. Research prototypes remain ignored; saves/replays/maps are still incomplete.
+
+GLScene-derived bitmap/colors, batch44: **11 complete production bodies /1,496 indexed native bytes**. Main source:2,222 bodies /271,902 indexed /277,892 full; unique union:2,302 bodies /276,728 indexed /282,718 full, **9.232705359%** of the unchanged2,997,258-byte index. The native `TOSWBitmap32` has24bytes, while the source prefix has20; the unmodeled native tail is preserved and source VMTs/helpers are not installed. Full MAP/CFG/address proof,115 rejection trials, three Python -O refusals and33,582,040 owned CPU assertions cover the increment, including all RGB combinations for two alpha operations, independent brightness/gamma LUTs and all25 color-vector imports. An actual alpha-divisor edit changes one byte of a complete EXE and the exhaustive fixture observes it. Image-file decoders, rendering and native bitmap lifetime remain untested. [API/ownership](decomp/recovered/pascal-bitmap-cpu/README.md), [proof](decomp/experiments/glscene-bitmap-44/proof.json), [source edit](decomp/experiments/glscene-bitmap-44/edit-demo.json). No old checker/frozen report, denominator, installed game or dependency changed.

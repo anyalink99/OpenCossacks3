@@ -1,0 +1,6 @@
+unit C3ColorSlots;
+interface
+type TColorVector=array[0..3]of Single;
+var clrScrollBar,clrBackground,clrActiveCaption,clrInactiveCaption,clrMenu,clrWindow,clrWindowFrame,clrMenuText,clrWindowText,clrCaptionText,clrActiveBorder,clrInactiveBorder,clrAppWorkSpace,clrHighlight,clrHighlightText,clrBtnFace,clrBtnShadow,clrGrayText,clrBtnText,clrInactiveCaptionText,clrBtnHighlight,clr3DDkShadow,clr3DLight,clrInfoText,clrInfoBk:TColorVector;
+implementation
+end.

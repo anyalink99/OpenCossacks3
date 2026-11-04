@@ -1,0 +1,24 @@
+{
+  "adaptations": [
+    "Self-contained TPersistent-derived20-byte prefix of native24-byte TOSWBitmap32; unmodeled native offset20 is preserved.",
+    "Original RGBA gamma/brightness while-loop replaced with the native byte-exact pixel-count for-loop.",
+    "Graphics helpers are retained native bindings; local Power/Round/Sqrt-table/color resolution implementations are uninstalled CPU models.",
+    "Color variables imported from a separate unit; all25 native import slots and target vector preimages are verified."
+  ],
+  "schema": 1,
+  "source_credit": "Only11 fully proved functions/1496 indexed native bytes. Historical whole units/carriers/helpers are not installed or counted.",
+  "sources": [
+    {
+      "archive_label": "1000714",
+      "archive_sha256": "195d94adfc27eaf53cdee757645311c01537cd77a3b3afa06d5ca42ad1b154c6",
+      "source_path": "Source/GLGraphics.pas",
+      "source_sha256": "2831968d8b2e3975c0e774a7a1715910836f255533100f77dbc03ec0e81f2540"
+    },
+    {
+      "archive_label": "laz0912",
+      "archive_sha256": "144d98c9b86f31a574a360ffa90637cb1cea0648451d91fc746073c16dcdd531",
+      "source_path": "Source/Platform/GLCrossPlatform.pas",
+      "source_sha256": "a0b08aae1750948678b3275345e30726ebee7954628f3333c404b68e7de49964"
+    }
+  ]
+}

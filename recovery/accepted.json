@@ -6,6 +6,8 @@
     "indexed_bytes": 2997258
   },
   "experiment_verifiers": {
+    "decomp/experiments/glscene-bitmap-44/edit-demo.json": "decomp/experiments/glscene-bitmap-44/edit_demo.py",
+    "decomp/experiments/glscene-bitmap-44/proof.json": "decomp/experiments/glscene-bitmap-44/verify.py",
     "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/validation-dag-01/verify.py",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/validation-dag-01/verify.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/validation-dag-01/verify.py",
@@ -67,6 +69,8 @@
     "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/validation-dag-01/verify.py"
   },
   "experiments": [
+    "decomp/experiments/glscene-bitmap-44/edit-demo.json",
+    "decomp/experiments/glscene-bitmap-44/proof.json",
     "decomp/experiments/glscene-data-01/proof.json",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
@@ -3434,6 +3438,196 @@
         ]
       ],
       "va": 4986296
+    },
+    {
+      "indexed_ranges": [
+        [
+          4988992,
+          4989189
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4988992,
+          4989189
+        ]
+      ],
+      "va": 4988992
+    },
+    {
+      "indexed_ranges": [
+        [
+          4989224,
+          4989367
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4989224,
+          4989367
+        ]
+      ],
+      "va": 4989224
+    },
+    {
+      "indexed_ranges": [
+        [
+          4990692,
+          4990710
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4990692,
+          4990710
+        ]
+      ],
+      "va": 4990692
+    },
+    {
+      "indexed_ranges": [
+        [
+          4990712,
+          4990762
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4990712,
+          4990762
+        ]
+      ],
+      "va": 4990712
+    },
+    {
+      "indexed_ranges": [
+        [
+          4990764,
+          4990797
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4990764,
+          4990797
+        ]
+      ],
+      "va": 4990764
+    },
+    {
+      "indexed_ranges": [
+        [
+          4990800,
+          4990811
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4990800,
+          4990811
+        ]
+      ],
+      "va": 4990800
+    },
+    {
+      "indexed_ranges": [
+        [
+          4990812,
+          4990883
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4990812,
+          4990883
+        ]
+      ],
+      "va": 4990812
+    },
+    {
+      "indexed_ranges": [
+        [
+          4991164,
+          4991248
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4991164,
+          4991248
+        ]
+      ],
+      "va": 4991164
+    },
+    {
+      "indexed_ranges": [
+        [
+          4991248,
+          4991287
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4991248,
+          4991287
+        ]
+      ],
+      "va": 4991248
+    },
+    {
+      "indexed_ranges": [
+        [
+          4991288,
+          4991327
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          4991288,
+          4991327
+        ]
+      ],
+      "va": 4991288
     },
     {
       "indexed_ranges": [
@@ -37233,6 +37427,25 @@
     {
       "indexed_ranges": [
         [
+          8985028,
+          8985839
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-bitmap-44/proof.json",
+        "recovered/project.json:set101"
+      ],
+      "ranges": [
+        [
+          8985028,
+          8985839
+        ]
+      ],
+      "va": 8985028
+    },
+    {
+      "indexed_ranges": [
+        [
           8991644,
           8991651
         ]
@@ -42778,11 +42991,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 9.182793072868602,
-    "full_proved_bytes": 281222,
-    "indexed_bytes": 275232,
+    "byte_percentage": 9.232705359365127,
+    "full_proved_bytes": 282718,
+    "indexed_bytes": 276728,
     "outside_index_bytes": 5990,
-    "unique_bodies": 2291,
-    "unique_indexed_bodies": 2283
+    "unique_bodies": 2302,
+    "unique_indexed_bodies": 2294
   }
 }
