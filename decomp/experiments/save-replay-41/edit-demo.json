@@ -1,0 +1,15 @@
+{
+  "after": 32,
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": 64,
+  "changed_bytes": 1,
+  "changed_va": 5020641,
+  "edited_CPU_checks": 1870,
+  "edited_sha256": "5562eab77f946356a280f3908b1b11ef899a5d24e296710aa13e277995fab188",
+  "functions": [],
+  "game_executed": false,
+  "module": "save-replay-41-source-edit",
+  "schema": 1,
+  "scope": "Actual LoadAttachmentA source changes TReader buffer16384 to8192. Complete baseline/edited EXEs differ at exactly one PUSH immediate byte64 to32, preserving all instruction boundaries. Owned real TReader/TWriter tests observe requested read size8192 for A and unchanged16384 for B, verify reader release after normal/exception callbacks, and execute all1870 assertions. The wire format is unchanged; no game or native callback invocation.",
+  "size": 5768048
+}

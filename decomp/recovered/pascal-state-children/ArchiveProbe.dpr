@@ -1,0 +1,6 @@
+// Compile-only carrier. Never load this DLL.
+library ArchiveProbe;uses C3ArchiveChildren,C3PointState,C3ProfileChildren,C3NamedChildren;
+var A:TAttachmentOwner;C:TCollectionState;T:TTerrainLayer;W:TWaterState;D:TDecalState;R:TRenderState;P:TArchivePart;G:TTrackPointState;L:TGlobalsState;UI:TGUIState;CY:TCycleState;N:TNamedState;
+ Types:array[0..23]of TClass;
+begin Types[12]:=TGlobalValue;Types[13]:=TScriptType;Types[14]:=TScriptContext;Types[15]:=TPointItem;Types[16]:=TPointPreset;Types[17]:=TPointContext;Types[18]:=TPointClock;Types[19]:=TPointOwner;Types[20]:=TNamedPart;Types[21]:=TDefinition;Types[22]:=TNameOwner;Types[23]:=TNameManager;Types[0]:=TAttachmentOwner;Types[1]:=TCollectionState;Types[2]:=TTerrainLayer;Types[3]:=TWaterState;Types[4]:=TDecalState;Types[5]:=TRenderState;Types[6]:=TArchivePart;
+ Types[7]:=TTrackPointState;G:=nil;G.Load(nil);G.Save(nil);Types[8]:=TGlobalsState;Types[9]:=TGUIState;Types[10]:=TCycleState;L:=nil;UI:=nil;CY:=nil;L.WriteCore(nil);L.ReadCore(nil);L.ReadParser(nil);L.WriteParser(nil);UI.Save(nil);CY.Load(nil);Types[11]:=TNamedState;N:=nil;N.Load(nil);N.Save(nil);A:=nil;C:=nil;T:=nil;W:=nil;D:=nil;R:=nil;P:=nil;A.LoadAttachmentA(nil);A.LoadAttachmentB(nil);C.Load(nil);C.Save(nil);T.Load(nil,False);T.Save(nil);W.Load(nil);D.Save(nil);R.Load(nil);P.Load(nil);end.
