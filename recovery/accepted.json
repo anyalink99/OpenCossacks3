@@ -62,6 +62,8 @@
     "decomp/experiments/save-replay-40/proof.json": "decomp/experiments/save-replay-40/verify.py",
     "decomp/experiments/save-replay-41/edit-demo.json": "decomp/experiments/save-replay-41/edit_demo.py",
     "decomp/experiments/save-replay-41/proof.json": "decomp/experiments/save-replay-41/verify.py",
+    "decomp/experiments/save-replay-42/edit-demo.json": "decomp/experiments/save-replay-42/edit_demo.py",
+    "decomp/experiments/save-replay-42/proof.json": "decomp/experiments/save-replay-42/verify.py",
     "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/validation-dag-01/verify.py"
   },
   "experiments": [
@@ -121,6 +123,8 @@
     "decomp/experiments/save-replay-40/proof.json",
     "decomp/experiments/save-replay-41/edit-demo.json",
     "decomp/experiments/save-replay-41/proof.json",
+    "decomp/experiments/save-replay-42/edit-demo.json",
+    "decomp/experiments/save-replay-42/proof.json",
     "decomp/experiments/validation-dag-01/proof.json"
   ],
   "functions": [
@@ -25985,6 +25989,44 @@
     {
       "indexed_ranges": [
         [
+          7769748,
+          7769841
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-42/proof.json",
+        "recovered/project.json:set100"
+      ],
+      "ranges": [
+        [
+          7769748,
+          7769841
+        ]
+      ],
+      "va": 7769748
+    },
+    {
+      "indexed_ranges": [
+        [
+          7769844,
+          7769926
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-42/proof.json",
+        "recovered/project.json:set100"
+      ],
+      "ranges": [
+        [
+          7769844,
+          7769926
+        ]
+      ],
+      "va": 7769844
+    },
+    {
+      "indexed_ranges": [
+        [
           7770408,
           7770454
         ]
@@ -29074,6 +29116,25 @@
         ]
       ],
       "va": 8159652
+    },
+    {
+      "indexed_ranges": [
+        [
+          8164956,
+          8168137
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/save-replay-42/proof.json",
+        "recovered/project.json:set100"
+      ],
+      "ranges": [
+        [
+          8164956,
+          8168151
+        ]
+      ],
+      "va": 8164956
     },
     {
       "indexed_ranges": [
@@ -42717,11 +42778,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 9.070824066530141,
-    "full_proved_bytes": 277852,
-    "indexed_bytes": 271876,
-    "outside_index_bytes": 5976,
-    "unique_bodies": 2288,
-    "unique_indexed_bodies": 2280
+    "byte_percentage": 9.182793072868602,
+    "full_proved_bytes": 281222,
+    "indexed_bytes": 275232,
+    "outside_index_bytes": 5990,
+    "unique_bodies": 2291,
+    "unique_indexed_bodies": 2283
   }
 }

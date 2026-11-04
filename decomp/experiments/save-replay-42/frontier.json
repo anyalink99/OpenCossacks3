@@ -1,0 +1,601 @@
+{
+  "baseline_git_commit": "4b5a4a90d6080c69a16f4e0d97fcf76a39efe113",
+  "known_original_tail": {
+    "candidates": [
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 516,
+        "names": [
+          "C3SchemaLoad.LoadClass",
+          "C3SchemaState.LoadClass"
+        ],
+        "stages": [
+          18,
+          19
+        ],
+        "va": "0070BFE8"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 255,
+        "names": [
+          "C3ProfileFiles.TProfile.RefreshSaves"
+        ],
+        "stages": [
+          19
+        ],
+        "va": "00738134"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 255,
+        "names": [
+          "C3ProfileFiles.TProfile.RefreshReplays"
+        ],
+        "stages": [
+          19
+        ],
+        "va": "00738260"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 256,
+        "names": [
+          "C3ProfileFiles.TProfile.RefreshCustom"
+        ],
+        "stages": [
+          19
+        ],
+        "va": "00738390"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 746,
+        "names": [
+          ""
+        ],
+        "stages": [
+          5
+        ],
+        "va": "0078FFFC"
+      },
+      {
+        "classification_reason": "Previously deferred game/persistence body; requires complete Pascal proof.",
+        "disposition": "source_candidate",
+        "indexed_bytes": 496,
+        "names": [
+          "",
+          "C3OSWSerialization.TDocument.Find"
+        ],
+        "stages": [
+          10,
+          11,
+          13,
+          15
+        ],
+        "va": "00899F88"
+      }
+    ],
+    "functions": 6,
+    "indexed_bytes": 2524
+  },
+  "limits": [
+    "No source credit for stock/runtime identities, names, facades, ASM or stubs.",
+    "The direct serializer inventory is a lower bound inside the declared roots, not a total remaining byte estimate.",
+    "Virtual callsites are not distinct missing functions and do not have a guessed byte total.",
+    "No game process, installed assets or external file/profile changes."
+  ],
+  "new_complete_bodies": 3,
+  "new_dynamic_calls": [
+    {
+      "caller": 7769748,
+      "operand": "dword ptr [ebx + 0x10]",
+      "site": 7769794,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 7769844,
+      "operand": "dword ptr [ebx + 0xc]",
+      "site": 7769885,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165102,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165161,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165237,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165302,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165339,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165528,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165592,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165621,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165639,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165657,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165707,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165731,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165746,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165761,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165785,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165809,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165839,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165863,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165887,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165917,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165947,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8165971,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166022,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166143,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166228,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166243,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166258,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166273,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166288,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166332,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166350,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166368,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166386,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166404,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166422,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166440,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166458,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166476,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166494,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166512,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166533,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166551,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166569,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166587,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166605,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166626,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166644,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166662,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166983,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8166998,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167013,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167028,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167043,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167058,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167073,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167088,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167103,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167118,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167133,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167148,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167163,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167178,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167193,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167208,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167223,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167238,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167253,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167395,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167413,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167431,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167449,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167480,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167515,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167537,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167555,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167580,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167605,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167623,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8167724,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8168013,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    },
+    {
+      "caller": 8164956,
+      "operand": "dword ptr [edi + 0x10]",
+      "site": 8168089,
+      "status": "receiver contract/fixture only; runtime target family remains native"
+    }
+  ],
+  "new_indexed_bytes": 3356,
+  "previous_inventory_sha256": "5a371d2682af42db87a865dcb7cc3f789e0f60ba120b5738c32e73861f2b03ef",
+  "remaining_previously_named_child_count": 0,
+  "remaining_previously_named_children": [],
+  "remaining_previously_named_indexed_bytes": 0,
+  "schema": 1,
+  "status": "incomplete"
+}

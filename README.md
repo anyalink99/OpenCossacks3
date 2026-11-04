@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **9,070824067% байтов
+**Обновлено: 4 ноября 2026.** Проверенный Pascal покрывает **9,182793073% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 208 | 267 050 | 8,909810233% |
+| Pascal в основной сборке `recovered/` | 2 211 | 270 406 | 9,021779240% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 288** | **271 876** | **9,070824067%** |
+| **Всего проверено из Pascal, без повторов** | **2 291** | **275 232** | **9,182793073%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -70,13 +70,14 @@ batch37 adds14 constant-finally continuation bytes (5,737 total).
 batch38 adds100 complete exception/finally/table bytes (5,837 total).
 batch39 adds28 complete group finally/epilogue bytes (5,865 total);
 batch40 adds42 complete child finally/epilogue bytes (5,907 total);
-batch41 adds69 complete child finally/epilogue bytes (5,976 total).
+batch41 adds69 complete child finally/epilogue bytes (5,976 total);
+batch42 adds14 complete object-writer finally/epilogue bytes (5,990 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 976 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 5 990 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 277 852 байт;
-внеиндексированные 5 976 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 281 222 байт;
+внеиндексированные 5 990 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -401,6 +402,7 @@ API и native-границы описаны в [модуле преобразо�
 | Модуль и объём | Готовность | Следующая проверяемая цель |
 | --- | --- | --- |
 | Group streams, batch39: 2 bodies /4 152 full bytes | Integrated: full byte/CFG/ABI and layout evidence, 385 owned CPU checks, 16 negatives; optional-formation edit to full EXE and 409 checks | Native child formats/lifetime, virtual state targets, representative real files; six unmatched tail functions |
+| Object graph writer / camera collection, batch42:3 bodies /3 370 full bytes | Integrated: full byte/CFG/SEH/ABI evidence, 3 860 CPU assertions, 25 negatives and 105 fresh camera layout checks; version-tag source edit through two full EXEs | Earlier named direct-child frontier exhausted; six original difficult functions, unknown virtual dispatch and natural-file/lifetime validation remain |
 | State/library children, batch41:20 bodies /9 179 full bytes | Integrated: full byte/CFG/SEH/ABI evidence, 1 870 CPU assertions, 129 negatives; actual reader-buffer edit through two full EXEs | Native child/type/parser services, borrowed lifetime, natural corpus; 3 previously named direct children and six original difficult functions |
 | Child state streams, batch40:16 bodies /3 433 full bytes | Integrated: complete byte/CFG/ABI and borrowed-layout evidence, 4 414 CPU assertions, 93 negatives; actual flag-selector edit through full EXE | Native child services/factories, natural corpus and lifetime; 22 previously named children plus unresolved virtual targets and original difficult tail |
 | Terrain backend / OSW, batch15: 28 bodies /4 146 bytes | Integrated: complete byte proof, 75 853 owned checks, 68 negative checks and GUI Hint edit to full EXE | Six unmatched kernels, script value case-table evidence, natural loading/rendering/network/replay validation |
