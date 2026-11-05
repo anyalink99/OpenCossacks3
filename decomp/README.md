@@ -352,3 +352,35 @@ hostile-input, allocation-failure or complete3DS-subsystem claim is made.
 [API and ownership](recovered/pascal-3ds-mesh/README.md),
 [proof](experiments/3ds-mesh-51/proof.json),
 [source edit](experiments/3ds-mesh-51/edit-demo.json).
+
+
+MD2 frame import and morph ownership batch52 (5 November 2026): **23 complete
+Pascal bodies /1,439 indexed +860 outside-index =2,299 full bytes** are installed.
+The reader owns one contiguous model allocation; the importer creates decimal-
+named frame targets, reverses triangles, converts UV, rebuilds normals and
+selects pose0. Morph target/list/mesh lifecycle, primitive serialization, owner
+repair, translation, clearing and pose copying are included. The154-byte Lerp
+entry remains native after unmatched register allocation; no source credit.
+
+Main source:2,429 bodies /314,507 indexed /322,776 full; unique Pascal union:
+2,509 bodies /319,333 indexed /327,602 full, **10.654171246%** of the unchanged
+2,997,258-byte index. Outside-index source totals8,269 bytes. Experimental80
+bodies /4,826 indexed bytes and DCU94 /4,115 bytes remain separate.
+
+5,771 owned CPU assertions and130 negative trials accompany full native/MAP/CFG,
+class/managed-field/virtual-slot evidence and two uncredited stock RTL ABI spans.
+The source UV edit V=-T to V=Abs(T) changes exactly three bytes in a complete
+EXE and passes revised CPU expectations. Source VMTs/service models are not
+installed. Natural assets, actor scheduling, rendering, malformed-input safety
+and native engine lifetime remain unverified.
+
+A bounded audit accounts for all38 indexed Utils3DS entries and their complete
+bodies/alignment/literal pools. Historical high-level light/camera/keyframer
+getters add no indexed candidate there; raw decoding was already accepted in
+batch48. This is not a completeness claim for the whole EXE. Historical sources,
+checkers, evidence and verifier routing remain unchanged.
+
+[API and ownership](recovered/pascal-md2-model/README.md),
+[proof](experiments/md2-model-52/proof.json),
+[source edit](experiments/md2-model-52/edit-demo.json),
+[bounded3DS audit](experiments/md2-model-52/3ds-frontier.json).

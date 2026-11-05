@@ -1,0 +1,842 @@
+[
+  {
+    "graph": {
+      "afterconstruction": 4213060,
+      "allocation_guard": 5569388,
+      "classcreate": 4212972,
+      "end": 5569445,
+      "entry": 5569388,
+      "fs_unlink": 5569434,
+      "kind": "d7_conditional_constructor_cleanup",
+      "prologue": "",
+      "saved_flag": "84d2"
+    },
+    "indexed_bytes": 57,
+    "name": "TFileMD2.Create",
+    "size": 57,
+    "va": 5569388
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 3,
+        "read_width": 0,
+        "relative": true,
+        "target": 4213076,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 14,
+        "read_width": 0,
+        "relative": true,
+        "target": 5569492,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 26,
+        "read_width": 0,
+        "relative": true,
+        "target": 4212068,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 33,
+        "read_width": 0,
+        "relative": true,
+        "target": 5569489,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 37,
+        "read_width": 0,
+        "relative": true,
+        "target": 4213052,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 0,
+    "name": "TFileMD2.Destroy",
+    "size": 44,
+    "va": 5569448
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 9,
+        "read_width": 0,
+        "relative": true,
+        "target": 5569512,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 11,
+        "read_width": 0,
+        "relative": true,
+        "target": 4206252,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 22,
+    "name": "TFileMD2.FreeLists",
+    "size": 22,
+    "va": 5569492
+  },
+  {
+    "graph": {
+      "constructor_helpers": null,
+      "end": 5570400,
+      "frames": [
+        {
+          "cleanup": 5570361,
+          "continuation": 5570393,
+          "handler": 5570386,
+          "registration": 5569573,
+          "unlink": 5570348
+        }
+      ],
+      "fs_instructions": [
+        5569581,
+        5569584,
+        5570353
+      ],
+      "profile": "d7-map-scalar-result-finally-bounds-v1",
+      "upper_bound": 5570400
+    },
+    "indexed_bytes": 870,
+    "name": "TFileMD2.LoadFromStream",
+    "size": 884,
+    "va": 5569516
+  },
+  {
+    "graph": [
+      {
+        "kind": "image_memory",
+        "literal_read": true,
+        "offset": 1,
+        "read_width": 1,
+        "relative": false,
+        "target": 5570656,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 6,
+    "name": "TMD2VectorFile.Capabilities",
+    "size": 6,
+    "va": 5570648
+  },
+  {
+    "graph": {
+      "constructor_helpers": null,
+      "end": 5571196,
+      "frames": [
+        {
+          "cleanup": 5571173,
+          "continuation": 5571189,
+          "handler": 5571182,
+          "registration": 5570678,
+          "unlink": 5571160
+        },
+        {
+          "cleanup": 5571144,
+          "continuation": 5571160,
+          "handler": 5571153,
+          "registration": 5570717,
+          "unlink": 5571131
+        }
+      ],
+      "fs_instructions": [
+        5570686,
+        5570689,
+        5570725,
+        5570728,
+        5571136,
+        5571165
+      ],
+      "profile": "d7-map-scalar-result-finally-bounds-v1",
+      "upper_bound": 5571196
+    },
+    "indexed_bytes": 0,
+    "name": "TMD2VectorFile.LoadFromStream",
+    "size": 536,
+    "va": 5570660
+  },
+  {
+    "graph": {
+      "afterconstruction": 4213060,
+      "allocation_guard": 5223821,
+      "classcreate": 4212972,
+      "end": 5223893,
+      "entry": 5223816,
+      "fs_unlink": 5223877,
+      "kind": "d7_conditional_constructor_cleanup",
+      "prologue": "558bec5153",
+      "saved_flag": "807dff00"
+    },
+    "indexed_bytes": 77,
+    "name": "TMeshMorphTarget.CreateOwned",
+    "size": 77,
+    "va": 5223816
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 3,
+        "read_width": 0,
+        "relative": true,
+        "target": 4213076,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 17,
+        "read_width": 0,
+        "relative": true,
+        "target": 5223921,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 21,
+        "read_width": 0,
+        "relative": true,
+        "target": 9035832,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 33,
+        "read_width": 0,
+        "relative": true,
+        "target": 5206940,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 40,
+        "read_width": 0,
+        "relative": true,
+        "target": 5223944,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 44,
+        "read_width": 0,
+        "relative": true,
+        "target": 4213052,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 0,
+    "name": "TMeshMorphTarget.Destroy",
+    "size": 51,
+    "va": 5223896
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 6,
+        "read_width": 0,
+        "relative": true,
+        "target": 5206996,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 21,
+    "name": "TMeshMorphTarget.WriteToFiler",
+    "size": 21,
+    "va": 5223948
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 11,
+        "read_width": 0,
+        "relative": true,
+        "target": 5207068,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 25,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224007,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 31,
+        "read_width": 0,
+        "relative": true,
+        "target": 9033840,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 0,
+    "name": "TMeshMorphTarget.ReadFromFiler",
+    "size": 38,
+    "va": 5223972
+  },
+  {
+    "graph": {
+      "afterconstruction": 4213060,
+      "allocation_guard": 5224014,
+      "classcreate": 4212972,
+      "end": 5224068,
+      "entry": 5224012,
+      "fs_unlink": 5224053,
+      "kind": "d7_conditional_constructor_cleanup",
+      "prologue": "5356",
+      "saved_flag": "84db"
+    },
+    "indexed_bytes": 56,
+    "name": "TMeshMorphTargetList.CreateOwned",
+    "size": 56,
+    "va": 5224012
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 3,
+        "read_width": 0,
+        "relative": true,
+        "target": 4213076,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 26,
+        "read_width": 0,
+        "relative": true,
+        "target": 9035084,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 33,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224109,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 37,
+        "read_width": 0,
+        "relative": true,
+        "target": 4213052,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 0,
+    "name": "TMeshMorphTargetList.Destroy",
+    "size": 44,
+    "va": 5224068
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 8,
+        "read_width": 0,
+        "relative": true,
+        "target": 9037124,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 19,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224151,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 28,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224252,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 38,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224135,
+        "width": 1
+      }
+    ],
+    "indexed_bytes": 43,
+    "name": "TMeshMorphTargetList.ReadFromFiler",
+    "size": 43,
+    "va": 5224112
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 15,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224195,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 24,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224252,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 38,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224175,
+        "width": 1
+      }
+    ],
+    "indexed_bytes": 44,
+    "name": "TMeshMorphTargetList.Translate",
+    "size": 44,
+    "va": 5224156
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 12,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224239,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 21,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224252,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 31,
+        "read_width": 0,
+        "relative": true,
+        "target": 4212084,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 38,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224216,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 42,
+        "read_width": 0,
+        "relative": true,
+        "target": 9035308,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 50,
+    "name": "TMeshMorphTargetList.Clear",
+    "size": 50,
+    "va": 5224200
+  },
+  {
+    "graph": [],
+    "indexed_bytes": 7,
+    "name": "TMeshMorphTargetList.GetMeshMorphTarget",
+    "size": 7,
+    "va": 5224252
+  },
+  {
+    "graph": {
+      "afterconstruction": 4213060,
+      "allocation_guard": 5224262,
+      "classcreate": 4212972,
+      "end": 5224330,
+      "entry": 5224260,
+      "fs_unlink": 5224315,
+      "kind": "d7_conditional_constructor_cleanup",
+      "prologue": "5356",
+      "saved_flag": "84db"
+    },
+    "indexed_bytes": 70,
+    "name": "TMorphableMeshObject.Create",
+    "size": 70,
+    "va": 5224260
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 3,
+        "read_width": 0,
+        "relative": true,
+        "target": 4213076,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 15,
+        "read_width": 0,
+        "relative": true,
+        "target": 4212084,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 27,
+        "read_width": 0,
+        "relative": true,
+        "target": 5214068,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 34,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224374,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 38,
+        "read_width": 0,
+        "relative": true,
+        "target": 4213052,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 0,
+    "name": "TMorphableMeshObject.Destroy",
+    "size": 45,
+    "va": 5224332
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 11,
+        "read_width": 0,
+        "relative": true,
+        "target": 5214196,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 0,
+    "name": "TMorphableMeshObject.WriteToFiler",
+    "size": 37,
+    "va": 5224380
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 11,
+        "read_width": 0,
+        "relative": true,
+        "target": 5214376,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 25,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224459,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 44,
+        "read_width": 0,
+        "relative": true,
+        "target": 9033840,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 0,
+    "name": "TMorphableMeshObject.ReadFromFiler",
+    "size": 51,
+    "va": 5224420
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 6,
+        "read_width": 0,
+        "relative": true,
+        "target": 5214592,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 20,
+    "name": "TMorphableMeshObject.Clear",
+    "size": 20,
+    "va": 5224472
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 11,
+        "read_width": 0,
+        "relative": true,
+        "target": 5207364,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 21,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224156,
+        "width": 4
+      }
+    ],
+    "indexed_bytes": 28,
+    "name": "TMorphableMeshObject.Translate",
+    "size": 28,
+    "va": 5224492
+  },
+  {
+    "graph": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 7,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224537,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 16,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224585,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 21,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224252,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 35,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224566,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 54,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224585,
+        "width": 1
+      }
+    ],
+    "indexed_bytes": 68,
+    "name": "TMorphableMeshObject.MorphTo",
+    "size": 68,
+    "va": 5224520
+  },
+  {
+    "graph": [
+      {
+        "kind": "image_memory",
+        "literal_read": true,
+        "offset": 16,
+        "read_width": 4,
+        "relative": false,
+        "target": 5224744,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 24,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224622,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 28,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224520,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 33,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224734,
+        "width": 1
+      },
+      {
+        "kind": "image_memory",
+        "literal_read": true,
+        "offset": 39,
+        "read_width": 4,
+        "relative": false,
+        "target": 5224748,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 47,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224647,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 53,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224520,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 58,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224734,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 63,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224252,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 75,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224252,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 90,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224698,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 118,
+        "read_width": 0,
+        "relative": true,
+        "target": 5224734,
+        "width": 1
+      }
+    ],
+    "indexed_bytes": 154,
+    "name": "TMorphableMeshObject.Lerp",
+    "size": 154,
+    "va": 5224588
+  }
+]

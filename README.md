@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 5 ноября 2026.** Проверенный Pascal покрывает **10,606160698% байтов
+**Обновлено: 5 ноября 2026.** Проверенный Pascal покрывает **10,654171246% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 406 | 313 068 | 10,445146864% |
+| Pascal в основной сборке `recovered/` | 2 429 | 314 507 | 10,493157413% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 486** | **317 894** | **10,606160698%** |
+| **Всего проверено из Pascal, без повторов** | **2 509** | **319 333** | **10,654171246%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -78,12 +78,13 @@ batch48 adds398 complete3DS payload case-table/finally bytes (6,830 total).
 batch49 adds46 complete OSW3DS importer finally bytes (6,876 total).
 batch50 adds421 complete3DS material table/handler/finally bytes (7,297 total).
 batch51 adds112 complete3DS mesh table/finally bytes (7,409 total).
+batch52 adds860 independently bounded MD2/morph code/finally bytes (8,269 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 7 409 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 8 269 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 325 303 байт;
-внеиндексированные 7 409 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 327 602 байт;
+внеиндексированные 8 269 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -91,7 +92,7 @@ batch51 adds112 complete3DS mesh table/finally bytes (7,409 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-10,606160698% нельзя считать точным процентом восстановления всего EXE.
+10,654171246% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1415,3 +1416,35 @@ hostile-input, allocation-failure or complete3DS-subsystem claim is made.
 [API and ownership](decomp/recovered/pascal-3ds-mesh/README.md),
 [proof](decomp/experiments/3ds-mesh-51/proof.json),
 [source edit](decomp/experiments/3ds-mesh-51/edit-demo.json).
+
+
+MD2 frame import and morph ownership batch52 (5 November 2026): **23 complete
+Pascal bodies /1,439 indexed +860 outside-index =2,299 full bytes** are installed.
+The reader owns one contiguous model allocation; the importer creates decimal-
+named frame targets, reverses triangles, converts UV, rebuilds normals and
+selects pose0. Morph target/list/mesh lifecycle, primitive serialization, owner
+repair, translation, clearing and pose copying are included. The154-byte Lerp
+entry remains native after unmatched register allocation; no source credit.
+
+Main source:2,429 bodies /314,507 indexed /322,776 full; unique Pascal union:
+2,509 bodies /319,333 indexed /327,602 full, **10.654171246%** of the unchanged
+2,997,258-byte index. Outside-index source totals8,269 bytes. Experimental80
+bodies /4,826 indexed bytes and DCU94 /4,115 bytes remain separate.
+
+5,771 owned CPU assertions and130 negative trials accompany full native/MAP/CFG,
+class/managed-field/virtual-slot evidence and two uncredited stock RTL ABI spans.
+The source UV edit V=-T to V=Abs(T) changes exactly three bytes in a complete
+EXE and passes revised CPU expectations. Source VMTs/service models are not
+installed. Natural assets, actor scheduling, rendering, malformed-input safety
+and native engine lifetime remain unverified.
+
+A bounded audit accounts for all38 indexed Utils3DS entries and their complete
+bodies/alignment/literal pools. Historical high-level light/camera/keyframer
+getters add no indexed candidate there; raw decoding was already accepted in
+batch48. This is not a completeness claim for the whole EXE. Historical sources,
+checkers, evidence and verifier routing remain unchanged.
+
+[API and ownership](decomp/recovered/pascal-md2-model/README.md),
+[proof](decomp/experiments/md2-model-52/proof.json),
+[source edit](decomp/experiments/md2-model-52/edit-demo.json),
+[bounded3DS audit](decomp/experiments/md2-model-52/3ds-frontier.json).

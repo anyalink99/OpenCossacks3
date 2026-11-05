@@ -1,0 +1,19 @@
+{
+  "after": 225,
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": 224,
+  "changed_bytes": 3,
+  "changed_vas": [
+    5570878,
+    5570903,
+    5570929
+  ],
+  "edited_CPU_checks": 5771,
+  "edited_sha256": "c4b008e1ac401fefb55f83fc81f7bdcc6ff2fd27b627088db61a4952c42b67ab",
+  "functions": [],
+  "game_executed": false,
+  "module": "md2-model-52-source-edit",
+  "schema": 1,
+  "scope": "Actual installed MD2 importer changes V=-T to V=Abs(T) in all three triangle corners. Three FCHS->FABS opcode bytes change in the complete EXE;5771 revised owned CPU assertions pass. Native services/child codecs are explicit models; no natural asset, engine lifetime, malformed-input safety or renderer proof.",
+  "size": 5768048
+}

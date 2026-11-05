@@ -1,0 +1,33 @@
+{
+  "adaptations": [
+    "Native MD2 owns one contiguous raw allocation; no FrameNames list. Constructor omits the empty inherited Object.Create call. Reader uses a262145-byte frame scratch buffer and16384 texture-coordinate entries in the observed stack order.",
+    "Native importer uses decimal frame names without a Frame prefix, creates no actor-animation-name ranges, and applies the first pose. Native morph constructor initializes its inherited mesh before the target list.",
+    "Morph Lerp register allocation did not match after bounded investigation;154-byte entry004FB88C remains native and earns no source credit. All existing code/checkers/frozen reports remain unchanged."
+  ],
+  "archive_sha256": "0e9fa529db975a73e58907c07075b3a4cbe0071d48259f807aefacd43663a451",
+  "scope": "Locally available historical references only; no claim of exact upstream game GLScene version. Native modified behavior wins over historical source. No new download.",
+  "sources": [
+    {
+      "path": "trunk/Source/FileFormats/FileMD2.pas",
+      "sha256": "d8d7f6140f8c3ab29a84e6d3fe2a081a1d5f13c035ad33a749b82c3fc21baa9f"
+    },
+    {
+      "path": "trunk/Source/FileFormats/TypesMD2.pas",
+      "sha256": "536f131f958ff558497626b1dd51824dba38b1ce277a7eac6f464b6647797b95"
+    },
+    {
+      "path": "trunk/Source/FileFormats/GLFileMD2.pas",
+      "sha256": "f94f0a0c55b36b98f60ff3346d10adc68ccba94433b07466e4cdfea10ef759ad"
+    },
+    {
+      "path": "trunk/Source/GLVectorFileObjects.pas",
+      "sha256": "5eb3831f1209328cda51d81f99c8aa464931945c2130ff3e0a998d40352695de"
+    },
+    {
+      "path": "trunk/Source/Base/VectorLists.pas",
+      "sha256": "6859f8dabc84171e19f50374d82d91504be3fba72d4f80df95980ed043e6d081"
+    }
+  ],
+  "upstream_commit": "dff14200aa4d761a9bffe068a6c0e464f471f9ef",
+  "upstream_repository": "https://github.com/svn2github/glscene"
+}
