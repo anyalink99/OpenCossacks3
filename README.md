@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 5 ноября 2026.** Проверенный Pascal покрывает **10,392298561% байтов
+**Обновлено: 5 ноября 2026.** Проверенный Pascal покрывает **10,606160698% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 374 | 306 658 | 10,231284728% |
+| Pascal в основной сборке `recovered/` | 2 406 | 313 068 | 10,445146864% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 454** | **311 484** | **10,392298561%** |
+| **Всего проверено из Pascal, без повторов** | **2 486** | **317 894** | **10,606160698%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -77,12 +77,13 @@ batch47 adds402 complete3DS case-table/finally bytes (6,432 total).
 batch48 adds398 complete3DS payload case-table/finally bytes (6,830 total).
 batch49 adds46 complete OSW3DS importer finally bytes (6,876 total).
 batch50 adds421 complete3DS material table/handler/finally bytes (7,297 total).
+batch51 adds112 complete3DS mesh table/finally bytes (7,409 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 7 297 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 7 409 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 318 781 байт;
-внеиндексированные 7 297 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 325 303 байт;
+внеиндексированные 7 409 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -90,7 +91,7 @@ batch50 adds421 complete3DS material table/handler/finally bytes (7,297 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-10,392298561% нельзя считать точным процентом восстановления всего EXE.
+10,606160698% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1389,3 +1390,28 @@ assets, native lifetime, GPU and allocation-failure behavior are unverified.
 [API/ownership](decomp/recovered/pascal-3ds-material/README.md),
 [proof](decomp/experiments/3ds-material-50/proof.json),
 [source edit](decomp/experiments/3ds-material-50/edit-demo.json).
+
+
+3DS mesh extraction batch51 (5 November 2026): **32 complete Pascal bodies /
+6,410 indexed +112 outside-index =6,522 full bytes** are installed in the main
+recovered project. Mesh counts/extraction, vertices/faces/UV/vertex flags,
+smoothing, material groups, matrix/boxmap/mapping/procedural data and object
+flags are connected to the existing reader. Chunk ordering/search/list updates,
+exact error helpers and mesh/material/light/camera/motion releases are included.
+
+Main source:2,406 bodies /313,068 indexed /320,477 full; unique Pascal union:
+2,486 bodies /317,894 indexed /325,303 full, **10.606160698%** of the unchanged
+2,997,258-byte index. Outside-index source totals7,409 bytes. Experimental80
+bodies /4,826 indexed bytes and DCU94 /4,115 bytes remain separate.
+
+67,936 owned CPU assertions and211 negative trials accompany complete native/
+MAP/CFG proofs,17 semantic imported-slot contracts and the explicit incoming
+EDX aggregate-result ABI. A supported map-scale edit changes exactly one byte
+in the full EXE and passes revised CPU expectations. Existing sources/checkers/
+frozen reports and historical verifier routing remain unchanged. Original raw
+managed-name cleanup limitations remain explicit; no natural-asset, rendering,
+hostile-input, allocation-failure or complete3DS-subsystem claim is made.
+
+[API and ownership](decomp/recovered/pascal-3ds-mesh/README.md),
+[proof](decomp/experiments/3ds-mesh-51/proof.json),
+[source edit](decomp/experiments/3ds-mesh-51/edit-demo.json).

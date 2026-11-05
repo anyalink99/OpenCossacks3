@@ -327,3 +327,28 @@ assets, native lifetime, GPU and allocation-failure behavior are unverified.
 [API/ownership](recovered/pascal-3ds-material/README.md),
 [proof](experiments/3ds-material-50/proof.json),
 [source edit](experiments/3ds-material-50/edit-demo.json).
+
+
+3DS mesh extraction batch51 (5 November 2026): **32 complete Pascal bodies /
+6,410 indexed +112 outside-index =6,522 full bytes** are installed in the main
+recovered project. Mesh counts/extraction, vertices/faces/UV/vertex flags,
+smoothing, material groups, matrix/boxmap/mapping/procedural data and object
+flags are connected to the existing reader. Chunk ordering/search/list updates,
+exact error helpers and mesh/material/light/camera/motion releases are included.
+
+Main source:2,406 bodies /313,068 indexed /320,477 full; unique Pascal union:
+2,486 bodies /317,894 indexed /325,303 full, **10.606160698%** of the unchanged
+2,997,258-byte index. Outside-index source totals7,409 bytes. Experimental80
+bodies /4,826 indexed bytes and DCU94 /4,115 bytes remain separate.
+
+67,936 owned CPU assertions and211 negative trials accompany complete native/
+MAP/CFG proofs,17 semantic imported-slot contracts and the explicit incoming
+EDX aggregate-result ABI. A supported map-scale edit changes exactly one byte
+in the full EXE and passes revised CPU expectations. Existing sources/checkers/
+frozen reports and historical verifier routing remain unchanged. Original raw
+managed-name cleanup limitations remain explicit; no natural-asset, rendering,
+hostile-input, allocation-failure or complete3DS-subsystem claim is made.
+
+[API and ownership](recovered/pascal-3ds-mesh/README.md),
+[proof](experiments/3ds-mesh-51/proof.json),
+[source edit](experiments/3ds-mesh-51/edit-demo.json).
