@@ -6,6 +6,8 @@
     "indexed_bytes": 2997258
   },
   "experiment_verifiers": {
+    "decomp/experiments/3ds-import-49/edit-demo.json": "decomp/experiments/3ds-import-49/edit_demo.py",
+    "decomp/experiments/3ds-import-49/proof.json": "decomp/experiments/3ds-import-49/verify.py",
     "decomp/experiments/3ds-payload-48/edit-demo.json": "decomp/experiments/3ds-payload-48/edit_demo.py",
     "decomp/experiments/3ds-payload-48/proof.json": "decomp/experiments/3ds-payload-48/verify.py",
     "decomp/experiments/3ds-support-47/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
@@ -77,6 +79,8 @@
     "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py"
   },
   "experiments": [
+    "decomp/experiments/3ds-import-49/edit-demo.json",
+    "decomp/experiments/3ds-import-49/proof.json",
     "decomp/experiments/3ds-payload-48/edit-demo.json",
     "decomp/experiments/3ds-payload-48/proof.json",
     "decomp/experiments/3ds-support-47/edit-demo.json",
@@ -14223,6 +14227,63 @@
         ]
       ],
       "va": 5564472
+    },
+    {
+      "indexed_ranges": [
+        [
+          5566424,
+          5566430
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-import-49/proof.json",
+        "recovered/project.json:set106"
+      ],
+      "ranges": [
+        [
+          5566424,
+          5566430
+        ]
+      ],
+      "va": 5566424
+    },
+    {
+      "indexed_ranges": [
+        [
+          5567024,
+          5567252
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-import-49/proof.json",
+        "recovered/project.json:set106"
+      ],
+      "ranges": [
+        [
+          5567024,
+          5567252
+        ]
+      ],
+      "va": 5567024
+    },
+    {
+      "indexed_ranges": [
+        [
+          5567252,
+          5569016
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-import-49/proof.json",
+        "recovered/project.json:set106"
+      ],
+      "ranges": [
+        [
+          5567252,
+          5569062
+        ]
+      ],
+      "va": 5567252
     },
     {
       "indexed_ranges": [
@@ -45027,11 +45088,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 10.13816628398356,
-    "full_proved_bytes": 310697,
-    "indexed_bytes": 303867,
-    "outside_index_bytes": 6830,
-    "unique_bodies": 2406,
-    "unique_indexed_bodies": 2398
+    "byte_percentage": 10.204827212071834,
+    "full_proved_bytes": 312741,
+    "indexed_bytes": 305865,
+    "outside_index_bytes": 6876,
+    "unique_bodies": 2409,
+    "unique_indexed_bodies": 2401
   }
 }

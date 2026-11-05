@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 5 ноября 2026.** Проверенный Pascal покрывает **10,138166284% байтов
+**Обновлено: 5 ноября 2026.** Проверенный Pascal покрывает **10,204827212% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 326 | 299 041 | 9,977152451% |
+| Pascal в основной сборке `recovered/` | 2 329 | 301 039 | 10,043813379% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 406** | **303 867** | **10,138166284%** |
+| **Всего проверено из Pascal, без повторов** | **2 409** | **305 865** | **10,204827212%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -75,12 +75,13 @@ batch42 adds14 complete object-writer finally/epilogue bytes (5,990 total).
 batch46 adds40 independently owned inline dense-case table bytes (6,030 total).
 batch47 adds402 complete3DS case-table/finally bytes (6,432 total).
 batch48 adds398 complete3DS payload case-table/finally bytes (6,830 total).
+batch49 adds46 complete OSW3DS importer finally bytes (6,876 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 6 830 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 6 876 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 310 697 байт;
-внеиндексированные 6 830 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 312 741 байт;
+внеиндексированные 6 876 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -88,7 +89,7 @@ batch48 adds398 complete3DS payload case-table/finally bytes (6,830 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-10,138166284% нельзя считать точным процентом восстановления всего EXE.
+10,204827212% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1368,3 +1369,5 @@ Mesh geometry, batch46: **56 complete production bodies /9,822 indexed bytes** p
 3DS support, batch47: **45 complete production bodies / 8,451 indexed bytes** plus 402 complete case-table/finally bytes, 8,853 full bytes. Main source: 2,324 bodies / 290,406 indexed / 296,838 full; unique Pascal union: 2,404 bodies / 295,232 indexed / 301,664 full, **9.850069630%** of the unchanged 2,997,258-byte index. Complete MAP/CFG/constructor/case/SEH/relocation proofs reuse all existing strict checkers. Five class layouts/parents, five installed virtual slots, recursive managed material/mesh/node descriptors and four imported defaults match native metadata. 67,294 owned CPU assertions cover all16-bit node tags, primitive/key reads, cache ownership/release, modeled parent graphs and synthetic nested/XDATA streams; 220 corruptions and three Python -O runs are rejected. An actual database material-dirty default edit changes exactly one byte of the complete EXE and passes the revised fixtures. All45 support candidates are recovered, while the payload decoder, OSW import/conversion, utilities, file-factory/destructor lifetime and natural/rendered assets remain native or untested. Source VMTs and fixture models are not installed. [API/ownership](decomp/recovered/pascal-3ds-support/README.md), [proof](decomp/experiments/3ds-support-47/proof.json), [source edit](decomp/experiments/3ds-support-47/edit-demo.json).
 
 3DS payloads, batch48: **2 complete production bodies / 8,635 indexed bytes** plus 398 independently owned case-table/finally bytes, 9,033 full bytes. Main source: 2,326 bodies / 299,041 indexed / 305,871 full; unique Pascal union: 2,406 bodies / 303,867 indexed / 310,697 full, **10.138166284%** of the unchanged 2,997,258-byte index. Complete decoder0054C79C and raw release00547C2C now compile from Pascal. A separate strict case/copy/finally profile admits only canonical A5/F3A5 and pins frame zeroing and managed cleanup during edits; all old checkers and frozen inputs remain unchanged. 3,582 owned CPU assertions,37 corrupted-evidence refusals, five compatibility mutations and four Python -O refusals cover the stated scope. An actual box-map loop edit reaches a complete EXE as one changed byte and passes revised fixtures. All old ledger obligations run freshly in an exact batch47 archive, separately from the current full build/source/edit proof. Native VMTs, helpers, factory/destructor policy and OSW3DS conversion remain native. The original raw release does not finalize managed payload strings; this behavior is preserved and documented. Natural assets, game rendering and malformed-input robustness are untested. [API/ownership](decomp/recovered/pascal-3ds-payload/README.md), [proof](decomp/experiments/3ds-payload-48/proof.json), [source edit](decomp/experiments/3ds-payload-48/edit-demo.json).
+
+OSW3DS import, batch49: **3 complete production bodies /1,998 indexed bytes** plus46 independently owned finally bytes,2,044 full bytes. Main source:2,329 bodies /301,039 indexed /307,915 full; unique Pascal union:2,409 bodies /305,865 indexed /312,741 full, **10.204827212%** of the unchanged2,997,258-byte index. Import0054F314, captured DuplicateVertex0054F230 and capabilities0054EFD8 compile from real Pascal. Source/native20-byte reader views,96-byte mesh and36-byte group factories, managed resource name, virtual slots0x10/0x20, exact captured frame and two ordinary finally frames are checked.133,945 owned CPU assertions,84 corruptions,39 retained native pins and three Python -O refusals accompany a one-byte full-EXE orientation edit with revised normal expectations. Existing backend, old checkers, source and frozen proofs remain unchanged. Material typed-except0054EFE4 and four ASM bit services stay native; extraction/factory/vector/material implementations in CPU fixtures are explicit uninstalled models. Natural assets, texture loading, rendering, native lifetime and hostile-input/allocation-failure behavior remain unverified. [API/ownership](decomp/recovered/pascal-3ds-import/README.md), [proof](decomp/experiments/3ds-import-49/proof.json), [source edit](decomp/experiments/3ds-import-49/edit-demo.json).

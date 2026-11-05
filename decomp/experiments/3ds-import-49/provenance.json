@@ -1,0 +1,18 @@
+{
+  "adaptations": [
+    "Importer and captured DuplicateVertex retained with exact original frame ABI.",
+    "Native class fields/virtual slots adapt to the modified OSW version.",
+    "Material typed-except routine and four historical ASM services are explicit uninstalled CPU/native boundaries.",
+    "Existing batch46 mesh and batch47 reader sources reused unchanged; original VMTs/data/services remain installed."
+  ],
+  "archive_sha256": "0e9fa529db975a73e58907c07075b3a4cbe0071d48259f807aefacd43663a451",
+  "scope": "Historical GLScene references, adapted and bounded against the pinned native EXE; no claim of exact upstream game version. No new download needed.",
+  "sources": [
+    {
+      "path": "trunk/Source/FileFormats/GLFile3DS.pas",
+      "sha256": "52a48f1314c3990bd5b55b10e8ed67bbd59c1964a0f8f5e6b68cfd603904bf47"
+    }
+  ],
+  "upstream_commit": "dff14200aa4d761a9bffe068a6c0e464f471f9ef",
+  "upstream_repository": "https://github.com/svn2github/glscene"
+}

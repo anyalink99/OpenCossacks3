@@ -1,0 +1,292 @@
+{
+  "accepted_candidate_count": 3,
+  "deferred": [
+    {
+      "indexed_bytes": 454,
+      "reason": "Typed-except material helper remains native. Carrier callback is an explicit uninstalled model, no source credit.",
+      "va": 5566436
+    }
+  ],
+  "native_boundaries": [
+    "four original inline-ASM bit/smoothing helpers, zero source credit",
+    "native mesh/face-group factories and VMTs",
+    "native3DS extraction, allocator and texture/material services"
+  ],
+  "original_candidate_count": 4,
+  "scope": "Three selected import bodies only; complete3DS/material import, natural assets and rendering are not claimed.",
+  "spans": [
+    {
+      "name": "System.@GetMem#0",
+      "sha256": "0a6496d9c8ac504c6f40ca6e52d3d026c265590aa83759362b409ec3f9cec793",
+      "size": 45,
+      "source_credit": false,
+      "start": 4206204
+    },
+    {
+      "name": "0x402eac#0",
+      "sha256": "8c6d380c16bbc8f4951ac1e927cc21c2bc4689c900e9c9902704e7edc2db3453",
+      "size": 32,
+      "source_credit": false,
+      "start": 4206252
+    },
+    {
+      "name": "0x402ecc#0",
+      "sha256": "8c59410d002ef9a232a8c39c32f715bfa9271502dae41e8e304683aceca44424",
+      "size": 77,
+      "source_credit": false,
+      "start": 4206284
+    },
+    {
+      "name": "0x4039ec#0",
+      "sha256": "bb31e6f862afaf432c02b27caef298770fcec26708b28242e120f1767bdd5277",
+      "size": 31,
+      "source_credit": false,
+      "start": 4209132
+    },
+    {
+      "name": "System.TObject.Free#0",
+      "sha256": "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae",
+      "size": 12,
+      "source_credit": false,
+      "start": 4212084
+    },
+    {
+      "name": "System.@HandleFinally#0",
+      "sha256": "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc",
+      "size": 54,
+      "source_credit": false,
+      "start": 4214044
+    },
+    {
+      "name": "0x405400#0",
+      "sha256": "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9",
+      "size": 35,
+      "source_credit": false,
+      "start": 4215808
+    },
+    {
+      "name": "0x405454#0",
+      "sha256": "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147",
+      "size": 67,
+      "source_credit": false,
+      "start": 4215892
+    },
+    {
+      "name": "SysUtils.AllocMem#0",
+      "sha256": "6861d056e002b549cf591481e3198a2be13ad694aca3e280869bc9e53cf4373b",
+      "size": 29,
+      "source_credit": false,
+      "start": 4242520
+    },
+    {
+      "name": "C3ImportNative.VectorAdd#0",
+      "sha256": "0ec8988db3642200e3fd96936fffe93dbe7a92780daf27016c80d1d693cbf791",
+      "size": 25,
+      "source_credit": false,
+      "start": 4858680
+    },
+    {
+      "name": "C3ImportNative.VectorSubtract#0",
+      "sha256": "56cbb8ede755c3f57c5962a356243c004bf51c5782f1af79fe1c87440f87f50a",
+      "size": 25,
+      "source_credit": false,
+      "start": 4859168
+    },
+    {
+      "name": "C3ImportNative.VectorCrossProduct#0",
+      "sha256": "2a182d0c64c0b1165557712480cc471b686306b26b92ba0137fb656f98fe422c",
+      "size": 50,
+      "source_credit": false,
+      "start": 4860512
+    },
+    {
+      "name": "C3ImportNative.TImportList.AddNulls#0",
+      "sha256": "c58d81841f92a0d52970cccd272bd1e70ed854983e5314b50d897b5291ccbee2",
+      "size": 65,
+      "source_credit": false,
+      "start": 4888108
+    },
+    {
+      "name": "C3MeshNative.TAffineVectorList.Add#0",
+      "sha256": "950edb81389c5aa55d6aa6f1d644ad8e7bb34b316b25dc9a6722085d2907b466",
+      "size": 63,
+      "source_credit": false,
+      "start": 4889616
+    },
+    {
+      "name": "C3ImportNative.TImportList.AddTex#0",
+      "sha256": "a280dd38e7d7c6ffc7650f3b19d94503112642b4debe28f1d4f4b165e5185e25",
+      "size": 40,
+      "source_credit": false,
+      "start": 4889820
+    },
+    {
+      "name": "C3MeshNative.TAffineVectorList.Get#0",
+      "sha256": "fac471a977350cec32a7d161c71e531d6593f2a52a879860ba2e397088ba1850",
+      "size": 30,
+      "source_credit": false,
+      "start": 4890008
+    },
+    {
+      "name": "C3MeshNative.TAffineVectorList.SetItem#0",
+      "sha256": "b7867f665f2a9906086d7ef7a9d531ebd126fc8c11d3d18ad31d6182eef1f59f",
+      "size": 30,
+      "source_credit": false,
+      "start": 4890212
+    },
+    {
+      "name": "C3Import3DS.ClassRef_TImportMesh#0",
+      "sha256": "c2cdc0da3dd1ddbf5418cb808f48dad30b9ad13c7853098ef824865d6e17f5de",
+      "size": 4,
+      "source_credit": false,
+      "start": 5201800
+    },
+    {
+      "name": "C3Import3DS.ClassRef_TImportGroup#0",
+      "sha256": "862e7a820f5d905c1e205be47a607bd7e5eaea565ecb84f86cce52357e9bfaa0",
+      "size": 4,
+      "source_credit": false,
+      "start": 5203644
+    },
+    {
+      "name": "C3ImportNative.TImportMesh.CreateOwned / C3MeshGeometry.TMeshObject.CreateOwned#0",
+      "sha256": "6e9380b6c654c5c5ede33ec626b2072473d62de12548bf3a955790eb6c8c8963",
+      "size": 77,
+      "source_credit": false,
+      "start": 5213836
+    },
+    {
+      "name": "C3ImportNative.TImportGroup.CreateOwned#0",
+      "sha256": "a1cdb2d20f9484f5f451ad2bfb6e0186b1007535d8993bffbbebe218ffa31f2f",
+      "size": 84,
+      "source_credit": false,
+      "start": 5267616
+    },
+    {
+      "name": "C3ImportNative.TImportGroup.Add#0",
+      "sha256": "68e90669be766b5e5331cb5c21da6ae88833f8df8b3bfaa4cdff038e60654571",
+      "size": 9,
+      "source_credit": false,
+      "start": 5269400
+    },
+    {
+      "name": "C3ImportNative.TImportVectorFile.OwnerMesh#0",
+      "sha256": "e1ae897f761deeb33146abf52af6ff8cd12c9e6b41eecef6c16155882752f375",
+      "size": 18,
+      "source_credit": false,
+      "start": 5280252
+    },
+    {
+      "name": "C3Import3DS.ClassRef_TFile3DS#0",
+      "sha256": "9fcb4495ce079dc67da22e08e1c0c55856d498e21520c6a3a427c7ac55a39929",
+      "size": 4,
+      "source_credit": false,
+      "start": 5548512
+    },
+    {
+      "name": "C3File3DS.TObjectList.GetMeshObjectCount#0",
+      "sha256": "a7c5f5851f20e92e9f069cd305262053a1f3e9c31ae066ac2f7a1e346630a20c",
+      "size": 46,
+      "source_credit": false,
+      "start": 5549520
+    },
+    {
+      "name": "C3File3DS.TObjectList.GetMesh#0",
+      "sha256": "89c13c35eece3cba5a83a103731f4970b7a3575cf83e35cf4aa333ad7178693b",
+      "size": 192,
+      "source_credit": false,
+      "start": 5549568
+    },
+    {
+      "name": "C3File3DS.TFile3DS.Create#0",
+      "sha256": "2645044bc9f882d271a52c7fb903a19d2c7596ca703e8bbc7bf83d5b50e55936",
+      "size": 95,
+      "source_credit": false,
+      "start": 5550152
+    },
+    {
+      "name": "C3File3DS.TFile3DS.LoadFromStream#0",
+      "sha256": "4bd6d54afe086bf1c7eb2f91863a837f033a5ecb457344521582cf94390338f3",
+      "size": 48,
+      "source_credit": false,
+      "start": 5551952
+    },
+    {
+      "name": "C3Import3DS.GetOrAllocateMaterial#0",
+      "sha256": "f9df0166df157f44e2e620c790a318f29a02f8648eb8120f4b1b51762a70a111",
+      "size": 528,
+      "source_credit": false,
+      "start": 5566436
+    },
+    {
+      "name": "C3ImportNative.IsVertexMarked#0",
+      "sha256": "2e83dbf80343b5ce386bab481225fe27de7e6d3b5e468b9c39547a90ad98f474",
+      "size": 7,
+      "source_credit": false,
+      "start": 5566964
+    },
+    {
+      "name": "C3ImportNative.MarkVertex#0",
+      "sha256": "b3d7fd4a4a3826452bdccfcb6f5189c5a8120edb164bbf82d7ebb794aefe9a24",
+      "size": 7,
+      "source_credit": false,
+      "start": 5566972
+    },
+    {
+      "name": "C3ImportNative.StoreSmoothIndex#0",
+      "sha256": "745e736710d011f350635bf5ebf10e170971e31d206595548a7e5b74e5cd7c0a",
+      "size": 25,
+      "source_credit": false,
+      "start": 5566980
+    },
+    {
+      "name": "C3ImportNative.GetSmoothIndex#0",
+      "sha256": "62540a03920871c733458bc3a7348da26a127b228b925ae82b550c26806203c1",
+      "size": 16,
+      "source_credit": false,
+      "start": 5567008
+    },
+    {
+      "name": "C3Import3DS.Import_MaterialPolicy#0",
+      "sha256": "bc221ad391a33d9c2a7d56c4a7c65c4af87a509c8a50ff85e39e3c80adfe53d3",
+      "size": 4,
+      "source_credit": false,
+      "start": 9420520
+    },
+    {
+      "name": "C3Import3DS.Import_NullVector / C3MeshGeometry.ImportNullVector#0",
+      "sha256": "5286b7a39ad155e8acafd10d44cefca7ecbfbccf13a29fc6273edf9039cc0226",
+      "size": 4,
+      "source_credit": false,
+      "start": 9421576
+    },
+    {
+      "name": "NullVector import slot",
+      "sha256": "5286b7a39ad155e8acafd10d44cefca7ecbfbccf13a29fc6273edf9039cc0226",
+      "size": 4,
+      "source_credit": false,
+      "start": 9421576
+    },
+    {
+      "name": "NullVector data",
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "size": 12,
+      "source_credit": false,
+      "start": 9390744
+    },
+    {
+      "name": "Material policy import slot",
+      "sha256": "bc221ad391a33d9c2a7d56c4a7c65c4af87a509c8a50ff85e39e3c80adfe53d3",
+      "size": 4,
+      "source_credit": false,
+      "start": 9420520
+    },
+    {
+      "name": "Material policy data",
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "size": 1,
+      "source_credit": false,
+      "start": 9395304
+    }
+  ]
+}

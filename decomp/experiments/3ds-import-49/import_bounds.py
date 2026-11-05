@@ -1,0 +1,76 @@
+"""Separate strict EAX-outer/EDX-inner two-finally importer bounds.
+
+This discovers source-body extent; it does not normalize bytes or replace the
+unchanged address linker / full CFG proof. No except handlers are supported.
+"""
+import struct,capstone
+from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_REG_FS
+from address_link import LinkFailure,address_fields,closed_cfg,decode,image_bytes,relocation_types
+from graph_link import RECOVERY_INTEGER_OPS,RECOVERY_X87_OPS
+
+PROFILE='d7-two-mixed-register-import-finally-bounds-v1'
+
+def bounded(pe,start,upper,runtime,frames=2):
+    if frames!=2:raise LinkFailure('import_exactly_two_frames')
+    if not start<upper<=start+8192:raise LinkFailure('map_finally_upper_invalid')
+    raw=image_bytes(pe,start,upper-start)
+    if raw[:3]!=bytes.fromhex('558bec'):raise LinkFailure('map_finally_prologue_missing')
+    signature=bytes.fromhex('33c05568');first=raw.find(signature,3,80)
+    if first<0:raise LinkFailure('map_finally_outer_registration_missing')
+    handler=struct.unpack_from('<I',raw,first+4)[0]
+    if not start<handler<upper-7:raise LinkFailure('map_finally_outer_handler_bound')
+    # The registered outer thunk's short jump is followed only by this explicit
+    # compiler epilogue grammar. Padding and the next MAP symbol are excluded.
+    continuation=handler+7;epilogue=[]
+    decoder=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32);decoder.detail=True
+    for ins in decoder.disasm(raw[continuation-start:],continuation):
+        epilogue.append(ins)
+        if ins.mnemonic=='ret':break
+        value=bytes(ins.bytes)
+        if value in [b'\x5b',b'\x5e',b'\x5f',b'\x59',b'\x5d',b'\x8b\xe5',b'\x8a\xc3',b'\x8b\xc3']:continue
+        if len(value)==3 and value[:2] in [b'\x8b\x45',b'\x8a\x45'] and value[2]>=0x80:continue
+        raise LinkFailure('map_finally_epilogue_encoding')
+    if not epilogue or epilogue[-1].mnemonic!='ret' or epilogue[-2].bytes!=b'\x5d':
+        raise LinkFailure('map_finally_epilogue_return_missing')
+    end=epilogue[-1].address+epilogue[-1].size
+    code=raw[:end-start];instructions=decode(code,start);rows={i.address:i for i in instructions}
+    relocs=relocation_types(pe);owned=[];expected_fs=set()
+    positions=[at for at in range(len(code)-13)if code[at:at+4]in[bytes.fromhex('33c05568'),bytes.fromhex('33d25568')]]
+    registers=[]
+    for at in positions:
+        registration=start+at;reg=0 if code[at+1]==0xc0 else 2;registers.append(reg)
+        if registration not in rows or code[at+8:at+14]!=bytes([0x64,0xff,0x30+reg,0x64,0x89,0x20+reg])or relocs.get(registration+4)!=3:
+            raise LinkFailure('import_finally_registration_encoding')
+        h=struct.unpack_from('<I',code,at+4)[0];j=rows.get(h);back=rows.get(h+5)
+        if not j or not back or j.mnemonic!='jmp' or j.size!=5 or len(j.operands)!=1 or j.operands[0].type!=X86_OP_IMM or j.operands[0].imm!=runtime:
+            raise LinkFailure('map_finally_runtime_thunk')
+        if back.mnemonic!='jmp' or back.size!=2 or back.operands[0].type!=X86_OP_IMM:
+            raise LinkFailure('map_finally_cleanup_backjump')
+        cont=h+7;unlink=bytes.fromhex('33c05a595964891068')+struct.pack('<I',cont)
+        positions=[n for n in range(len(code))if code.startswith(unlink,n)]
+        if len(positions)!=1:raise LinkFailure('map_finally_unlink_not_unique')
+        un=start+positions[0];cleanup=un+len(unlink)
+        if un not in rows or relocs.get(un+9)!=3 or not registration<un<cleanup<h<cont<=end:
+            raise LinkFailure('map_finally_frame_order_or_relocation')
+        if back.operands[0].imm!=cleanup or rows.get(h-1) is None or rows[h-1].bytes!=b'\xc3':
+            raise LinkFailure('map_finally_cleanup_end')
+        expected_fs.update([registration+8,registration+11,un+5])
+        owned.append({'registration':registration,'unlink':un,'cleanup':cleanup,'handler':h,'continuation':cont})
+    if len(owned)!=frames or registers!=[0,2]or owned[0]['handler']!=handler:
+        raise LinkFailure('map_finally_frame_count')
+    for i,a in enumerate(owned):
+        for b in owned[i+1:]:
+            if not (a['registration']<b['registration']<b['continuation']<=a['unlink'] or a['continuation']<=b['registration']):
+                raise LinkFailure('map_finally_crossed_frames')
+    actual_fs=set()
+    for ins in instructions:
+        string_copy=(ins.mnemonic,bytes(ins.bytes))in[('movsd',b'\xa5'),('rep movsd',b'\xf3\xa5')]
+        if ins.mnemonic not in RECOVERY_INTEGER_OPS|RECOVERY_X87_OPS and not string_copy:raise LinkFailure('map_finally_opcode')
+        for op in ins.operands:
+            if op.type==X86_OP_MEM and op.mem.segment:
+                if string_copy:continue
+                if op.mem.segment!=X86_REG_FS:raise LinkFailure('map_finally_foreign_segment')
+                actual_fs.add(ins.address)
+    if actual_fs!=expected_fs:raise LinkFailure('map_finally_unowned_fs_access')
+    closed_cfg(instructions,start,address_fields(instructions,start,pe),[runtime])
+    return code,{'profile':PROFILE,'frames':owned,'end':end,'upper_bound':upper,'fs_instructions':sorted(actual_fs)}
