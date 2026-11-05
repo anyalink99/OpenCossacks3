@@ -1,0 +1,24 @@
+{
+  "adaptations": [
+    "Native TOSWTextureMode RTTI has exactly four byte ordinals0..3: tmDecal, tmModulate, tmBlend, tmReplace. Historical tmAdd is excluded.",
+    "Modified native setters and captured typed-except/finally frame take precedence over historical GLScene."
+  ],
+  "archive_sha256": "0e9fa529db975a73e58907c07075b3a4cbe0071d48259f807aefacd43663a451",
+  "scope": "Locally available historical references only; no claim of exact upstream game GLScene version. Native modified behavior wins over historical source. No new download.",
+  "sources": [
+    {
+      "path": "trunk/Source/GLTexture.pas",
+      "sha256": "be4f3b6f591eb06ace05ab9507a36c598880df84c1320ef46ef41acba826a36d"
+    },
+    {
+      "path": "trunk/Source/FileFormats/GLFile3DS.pas",
+      "sha256": "52a48f1314c3990bd5b55b10e8ed67bbd59c1964a0f8f5e6b68cfd603904bf47"
+    },
+    {
+      "path": "trunk/Source/FileFormats/Utils3DS.pas",
+      "sha256": "ebd92112938c25a2b8ad7565569aaebbff36eff0509826b58d4861c5d4e19495"
+    }
+  ],
+  "upstream_commit": "dff14200aa4d761a9bffe068a6c0e464f471f9ef",
+  "upstream_repository": "https://github.com/svn2github/glscene"
+}

@@ -6,81 +6,85 @@
     "indexed_bytes": 2997258
   },
   "experiment_verifiers": {
-    "decomp/experiments/3ds-import-49/edit-demo.json": "decomp/experiments/3ds-import-49/edit_demo.py",
-    "decomp/experiments/3ds-import-49/proof.json": "decomp/experiments/3ds-import-49/verify.py",
-    "decomp/experiments/3ds-payload-48/edit-demo.json": "decomp/experiments/3ds-payload-48/edit_demo.py",
-    "decomp/experiments/3ds-payload-48/proof.json": "decomp/experiments/3ds-payload-48/verify.py",
-    "decomp/experiments/3ds-support-47/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/3ds-support-47/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/glscene-bitmap-44/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/glscene-bitmap-44/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/mesh-geometry-46/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/mesh-geometry-46/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/object-graph-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/object-graph-02/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/object-graph-03/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/object-graph-04/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/object-graph-05/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/object-graph-06/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/object-graph-07/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-02/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-04/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-05/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-06/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-07/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-08/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-09/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-10/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-11/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-12/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-13/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-14/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-15/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-16/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-17/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-18/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-19/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-20/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-21/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-22/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-23/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-24/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-25/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-26/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-27/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-28/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-29/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-30/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-31/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-32/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-33/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-34/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-35/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-36/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-37/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-38/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-38/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-39/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-39/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-40/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-40/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-41/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-41/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-42/edit-demo.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/save-replay-42/proof.json": "decomp/experiments/3ds-payload-48/archive.py",
-    "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/3ds-payload-48/archive.py"
+    "decomp/experiments/3ds-import-49/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/3ds-import-49/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/3ds-material-50/edit-demo.json": "decomp/experiments/3ds-material-50/edit_demo.py",
+    "decomp/experiments/3ds-material-50/proof.json": "decomp/experiments/3ds-material-50/verify.py",
+    "decomp/experiments/3ds-payload-48/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/3ds-payload-48/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/3ds-support-47/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/3ds-support-47/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-bitmap-44/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-bitmap-44/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/mesh-geometry-46/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/mesh-geometry-46/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/object-graph-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/object-graph-02/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/object-graph-03/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/object-graph-04/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/object-graph-05/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/object-graph-06/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/object-graph-07/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-02/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-04/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-05/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-06/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-07/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-08/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-09/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-10/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-11/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-12/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-13/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-14/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-15/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-16/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-17/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-18/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-19/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-20/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-21/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-22/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-23/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-24/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-25/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-26/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-27/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-28/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-29/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-30/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-31/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-32/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-33/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-34/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-35/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-36/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-37/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-38/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-38/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-39/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-39/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-40/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-40/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-41/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-41/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-42/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/save-replay-42/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/3ds-material-50/archive.py"
   },
   "experiments": [
     "decomp/experiments/3ds-import-49/edit-demo.json",
     "decomp/experiments/3ds-import-49/proof.json",
+    "decomp/experiments/3ds-material-50/edit-demo.json",
+    "decomp/experiments/3ds-material-50/proof.json",
     "decomp/experiments/3ds-payload-48/edit-demo.json",
     "decomp/experiments/3ds-payload-48/proof.json",
     "decomp/experiments/3ds-support-47/edit-demo.json",
@@ -6993,6 +6997,25 @@
     {
       "indexed_ranges": [
         [
+          5151376,
+          5151385
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5151376,
+          5151385
+        ]
+      ],
+      "va": 5151376
+    },
+    {
+      "indexed_ranges": [
+        [
           5151388,
           5151416
         ]
@@ -7045,6 +7068,139 @@
         ]
       ],
       "va": 5151724
+    },
+    {
+      "indexed_ranges": [
+        [
+          5151728,
+          5151759
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5151728,
+          5151759
+        ]
+      ],
+      "va": 5151728
+    },
+    {
+      "indexed_ranges": [
+        [
+          5152776,
+          5152794
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5152776,
+          5152794
+        ]
+      ],
+      "va": 5152776
+    },
+    {
+      "indexed_ranges": [
+        [
+          5152796,
+          5152814
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5152796,
+          5152814
+        ]
+      ],
+      "va": 5152796
+    },
+    {
+      "indexed_ranges": [
+        [
+          5152816,
+          5152834
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5152816,
+          5152834
+        ]
+      ],
+      "va": 5152816
+    },
+    {
+      "indexed_ranges": [
+        [
+          5152836,
+          5152854
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5152836,
+          5152854
+        ]
+      ],
+      "va": 5152836
+    },
+    {
+      "indexed_ranges": [
+        [
+          5152856,
+          5152865
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5152856,
+          5152865
+        ]
+      ],
+      "va": 5152856
+    },
+    {
+      "indexed_ranges": [
+        [
+          5152868,
+          5152887
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5152868,
+          5152887
+        ]
+      ],
+      "va": 5152868
     },
     {
       "indexed_ranges": [
@@ -7525,6 +7681,253 @@
     {
       "indexed_ranges": [
         [
+          5160276,
+          5160285
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160276,
+          5160285
+        ]
+      ],
+      "va": 5160276
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160288,
+          5160297
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160288,
+          5160297
+        ]
+      ],
+      "va": 5160288
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160300,
+          5160311
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160300,
+          5160311
+        ]
+      ],
+      "va": 5160300
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160312,
+          5160399
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160312,
+          5160399
+        ]
+      ],
+      "va": 5160312
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160400,
+          5160406
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160400,
+          5160406
+        ]
+      ],
+      "va": 5160400
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160408,
+          5160441
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160408,
+          5160441
+        ]
+      ],
+      "va": 5160408
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160444,
+          5160481
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160444,
+          5160481
+        ]
+      ],
+      "va": 5160444
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160484,
+          5160517
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160484,
+          5160517
+        ]
+      ],
+      "va": 5160484
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160520,
+          5160557
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160520,
+          5160557
+        ]
+      ],
+      "va": 5160520
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160560,
+          5160596
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160560,
+          5160596
+        ]
+      ],
+      "va": 5160560
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160596,
+          5160645
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160596,
+          5160645
+        ]
+      ],
+      "va": 5160596
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160648,
+          5160684
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160648,
+          5160684
+        ]
+      ],
+      "va": 5160648
+    },
+    {
+      "indexed_ranges": [
+        [
+          5160684,
+          5160733
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5160684,
+          5160733
+        ]
+      ],
+      "va": 5160684
+    },
+    {
+      "indexed_ranges": [
+        [
           5160736,
           5160858
         ]
@@ -7639,6 +8042,25 @@
     {
       "indexed_ranges": [
         [
+          5161204,
+          5161218
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161204,
+          5161218
+        ]
+      ],
+      "va": 5161204
+    },
+    {
+      "indexed_ranges": [
+        [
           5161220,
           5161234
         ]
@@ -7692,6 +8114,63 @@
         ]
       ],
       "va": 5161368
+    },
+    {
+      "indexed_ranges": [
+        [
+          5161380,
+          5161386
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161380,
+          5161386
+        ]
+      ],
+      "va": 5161380
+    },
+    {
+      "indexed_ranges": [
+        [
+          5161388,
+          5161411
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161388,
+          5161411
+        ]
+      ],
+      "va": 5161388
+    },
+    {
+      "indexed_ranges": [
+        [
+          5161412,
+          5161457
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161412,
+          5161457
+        ]
+      ],
+      "va": 5161412
     },
     {
       "indexed_ranges": [
@@ -7753,6 +8232,25 @@
     {
       "indexed_ranges": [
         [
+          5161536,
+          5161550
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161536,
+          5161550
+        ]
+      ],
+      "va": 5161536
+    },
+    {
+      "indexed_ranges": [
+        [
           5161632,
           5161671
         ]
@@ -7772,6 +8270,25 @@
     {
       "indexed_ranges": [
         [
+          5161672,
+          5161695
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161672,
+          5161695
+        ]
+      ],
+      "va": 5161672
+    },
+    {
+      "indexed_ranges": [
+        [
           5161696,
           5161735
         ]
@@ -7787,6 +8304,63 @@
         ]
       ],
       "va": 5161696
+    },
+    {
+      "indexed_ranges": [
+        [
+          5161736,
+          5161759
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161736,
+          5161759
+        ]
+      ],
+      "va": 5161736
+    },
+    {
+      "indexed_ranges": [
+        [
+          5161800,
+          5161823
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161800,
+          5161823
+        ]
+      ],
+      "va": 5161800
+    },
+    {
+      "indexed_ranges": [
+        [
+          5161864,
+          5161887
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5161864,
+          5161887
+        ]
+      ],
+      "va": 5161864
     },
     {
       "indexed_ranges": [
@@ -8013,6 +8587,82 @@
     {
       "indexed_ranges": [
         [
+          5173544,
+          5173553
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5173544,
+          5173553
+        ]
+      ],
+      "va": 5173544
+    },
+    {
+      "indexed_ranges": [
+        [
+          5173556,
+          5173565
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5173556,
+          5173565
+        ]
+      ],
+      "va": 5173556
+    },
+    {
+      "indexed_ranges": [
+        [
+          5173592,
+          5173635
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5173592,
+          5173635
+        ]
+      ],
+      "va": 5173592
+    },
+    {
+      "indexed_ranges": [
+        [
+          5173920,
+          5173929
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5173920,
+          5173929
+        ]
+      ],
+      "va": 5173920
+    },
+    {
+      "indexed_ranges": [
+        [
           5173952,
           5174059
         ]
@@ -8066,6 +8716,25 @@
         ]
       ],
       "va": 5179192
+    },
+    {
+      "indexed_ranges": [
+        [
+          5179244,
+          5179287
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5179244,
+          5179287
+        ]
+      ],
+      "va": 5179244
     },
     {
       "indexed_ranges": [
@@ -8146,6 +8815,25 @@
     {
       "indexed_ranges": [
         [
+          5179640,
+          5179660
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5179640,
+          5179660
+        ]
+      ],
+      "va": 5179640
+    },
+    {
+      "indexed_ranges": [
+        [
           5179816,
           5179915
         ]
@@ -8161,6 +8849,63 @@
         ]
       ],
       "va": 5179816
+    },
+    {
+      "indexed_ranges": [
+        [
+          5180452,
+          5180475
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5180452,
+          5180475
+        ]
+      ],
+      "va": 5180452
+    },
+    {
+      "indexed_ranges": [
+        [
+          5180744,
+          5180849
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5180744,
+          5180849
+        ]
+      ],
+      "va": 5180744
+    },
+    {
+      "indexed_ranges": [
+        [
+          5180852,
+          5180871
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5180852,
+          5180871
+        ]
+      ],
+      "va": 5180852
     },
     {
       "indexed_ranges": [
@@ -13329,6 +14074,113 @@
     {
       "indexed_ranges": [
         [
+          5538520,
+          5538595
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5538520,
+          5538595
+        ]
+      ],
+      "va": 5538520
+    },
+    {
+      "indexed_ranges": [
+        [
+          5538596,
+          5538822
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5538596,
+          5538822
+        ]
+      ],
+      "va": 5538596
+    },
+    {
+      "indexed_ranges": [
+        [
+          5539016,
+          5539157
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5539016,
+          5539157
+        ]
+      ],
+      "va": 5539016
+    },
+    {
+      "indexed_ranges": [
+        [
+          5539164,
+          5539306
+        ],
+        [
+          5539366,
+          5540365
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5539164,
+          5540365
+        ]
+      ],
+      "va": 5539164
+    },
+    {
+      "indexed_ranges": [
+        [
+          5540376,
+          5540729
+        ],
+        [
+          5540769,
+          5540866
+        ],
+        [
+          5541110,
+          5543196
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5540376,
+          5543210
+        ]
+      ],
+      "va": 5540376
+    },
+    {
+      "indexed_ranges": [
+        [
           5548624,
           5548686
         ]
@@ -14246,6 +15098,29 @@
         ]
       ],
       "va": 5566424
+    },
+    {
+      "indexed_ranges": [
+        [
+          5566436,
+          5566850
+        ],
+        [
+          5566899,
+          5566939
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/3ds-material-50/proof.json",
+        "recovered/project.json:set107"
+      ],
+      "ranges": [
+        [
+          5566436,
+          5566953
+        ]
+      ],
+      "va": 5566436
     },
     {
       "indexed_ranges": [
@@ -45088,11 +45963,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 10.204827212071834,
-    "full_proved_bytes": 312741,
-    "indexed_bytes": 305865,
-    "outside_index_bytes": 6876,
-    "unique_bodies": 2409,
-    "unique_indexed_bodies": 2401
+    "byte_percentage": 10.39229856088465,
+    "full_proved_bytes": 318781,
+    "indexed_bytes": 311484,
+    "outside_index_bytes": 7297,
+    "unique_bodies": 2454,
+    "unique_indexed_bodies": 2446
   }
 }

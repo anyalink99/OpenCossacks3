@@ -310,3 +310,20 @@ Mesh geometry, batch46: **56 complete production bodies /9,822 indexed bytes** p
 3DS payloads, batch48: **2 complete production bodies / 8,635 indexed bytes** plus 398 independently owned case-table/finally bytes, 9,033 full bytes. Main source: 2,326 bodies / 299,041 indexed / 305,871 full; unique Pascal union: 2,406 bodies / 303,867 indexed / 310,697 full, **10.138166284%** of the unchanged 2,997,258-byte index. Complete decoder0054C79C and raw release00547C2C now compile from Pascal. A separate strict case/copy/finally profile admits only canonical A5/F3A5 and pins frame zeroing and managed cleanup during edits; all old checkers and frozen inputs remain unchanged. 3,582 owned CPU assertions,37 corrupted-evidence refusals, five compatibility mutations and four Python -O refusals cover the stated scope. An actual box-map loop edit reaches a complete EXE as one changed byte and passes revised fixtures. All old ledger obligations run freshly in an exact batch47 archive, separately from the current full build/source/edit proof. Native VMTs, helpers, factory/destructor policy and OSW3DS conversion remain native. The original raw release does not finalize managed payload strings; this behavior is preserved and documented. Natural assets, game rendering and malformed-input robustness are untested. [API/ownership](recovered/pascal-3ds-payload/README.md), [proof](experiments/3ds-payload-48/proof.json), [source edit](experiments/3ds-payload-48/edit-demo.json).
 
 OSW3DS import, batch49: **3 complete production bodies /1,998 indexed bytes** plus46 independently owned finally bytes,2,044 full bytes. Main source:2,329 bodies /301,039 indexed /307,915 full; unique Pascal union:2,409 bodies /305,865 indexed /312,741 full, **10.204827212%** of the unchanged2,997,258-byte index. Import0054F314, captured DuplicateVertex0054F230 and capabilities0054EFD8 compile from real Pascal. Source/native20-byte reader views,96-byte mesh and36-byte group factories, managed resource name, virtual slots0x10/0x20, exact captured frame and two ordinary finally frames are checked.133,945 owned CPU assertions,84 corruptions,39 retained native pins and three Python -O refusals accompany a one-byte full-EXE orientation edit with revised normal expectations. Existing backend, old checkers, source and frozen proofs remain unchanged. Material typed-except0054EFE4 and four ASM bit services stay native; extraction/factory/vector/material implementations in CPU fixtures are explicit uninstalled models. Natural assets, texture loading, rendering, native lifetime and hostile-input/allocation-failure behavior remain unverified. [API/ownership](recovered/pascal-3ds-import/README.md), [proof](experiments/3ds-import-49/proof.json), [source edit](experiments/3ds-import-49/edit-demo.json).
+
+3DS materials, batch50: **45 complete production bodies /5,619 indexed bytes**
+plus421 independently owned table/handler/finally bytes,6,040 full bytes.
+Main source:2,374 bodies /306,658 indexed /313,955 full; unique Pascal union:
+2,454 bodies /311,484 indexed /318,781 full, **10.392298561%** of the unchanged
+2,997,258-byte index. Material helper0054EFE4, MAT_ENTRY00548A18, bitmap parser,
+initializers and CPU texture/library state now compile from Pascal. The separate
+strict typed-except profile preserves all older checkers and admits one explicit
+backend dispatch; old obligations execute freshly in an exact batch49 archive.
+7,374 owned CPU assertions,207 corruptions,three compatibility mutations and four
+Python -O refusals accompany an actual one-byte full-EXE material-mode edit.
+Native factories/VMTs, naming, decoding/extraction wrappers, image codecs,
+notifications/rendering and74 provisional candidates remain boundaries. Natural
+assets, native lifetime, GPU and allocation-failure behavior are unverified.
+[API/ownership](recovered/pascal-3ds-material/README.md),
+[proof](experiments/3ds-material-50/proof.json),
+[source edit](experiments/3ds-material-50/edit-demo.json).
