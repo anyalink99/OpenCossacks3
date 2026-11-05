@@ -384,3 +384,23 @@ checkers, evidence and verifier routing remain unchanged.
 [proof](experiments/md2-model-52/proof.json),
 [source edit](experiments/md2-model-52/edit-demo.json),
 [bounded3DS audit](experiments/md2-model-52/3ds-frontier.json).
+
+## Model formats53: LWO graph/mesh import and OBJ/MTL text
+
+108 new complete Pascal bodies /11,666 full native bytes:9,920 indexed and1,746
+outside-index bytes. Installed in `recovered/project.json`; original VMTs and
+retained material/math/allocation boundaries stay native. LWO graph ownership,
+normals and per-corner UV import, OBJ buffered lines/errors and MTL
+normalization/property/default-vector lookup are editable source increments.
+23 class contracts,74 selected virtual bindings,504 negative cases and4,506
+owned CPU checks pass. A real LWO path-policy edit changes one immediate byte
+in the full EXE and passes revised fixtures. MTL constant-pool edits remain
+rejected by the existing builder. Old checkers/reports remain unchanged.
+
+Main source:2,537 bodies /324,427 indexed /334,442 full; unique Pascal union:
+2,617 bodies /329,253 indexed /339,268 full, **10.985140418%** of the unchanged
+2,997,258-byte index. Outside-index source totals10,015 bytes. Experimental80
+bodies /4,826 indexed and DCU94 /4,115 remain separate and unchanged.
+Natural assets, engine lifetime, GPU, texture loading, malformed-input safety and
+allocation failure are not claimed. OBJ mesh loading/export and LWO material
+services remain native. See [module API/ownership guide](recovered/pascal-lwo-model/README.md).

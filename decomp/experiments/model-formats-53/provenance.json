@@ -1,0 +1,27 @@
+{
+  "adaptations": [
+    "Native LWO per-corner UV indices use the corresponding vertex instead of always the first polygon vertex.",
+    "Native MTL MaterialVectorProperty takes an explicit default vector; later GLScene1000714 has this API.",
+    "LWO AddSurf, endian assembler, FPATAN helper, allocation/vector services and OBJ numeric parsing remain native. Explicit CPU models never earn credit or replace native VMTs.",
+    "Empty inherited constructor and already accepted functions excluded. No legacy checker or historical report modified."
+  ],
+  "scope": "Historical local GLScene references; native modified behavior determines the recovered code. No exact upstream game-version claim. No new download.",
+  "sources": [
+    {
+      "sha256": "0857222adc2f510bb3559d1abe82ff0f935c6637bbecf27dc0f480a67f36d5ad",
+      "snapshot_path": "svn-2003-12-31/trunk/Source/FileFormats/LWObjects.pas"
+    },
+    {
+      "sha256": "f35c95c2be5693cb8774c7d4c03ae652234ea8b9d729b8082564350d4ecc8044",
+      "snapshot_path": "svn-2003-12-31/trunk/Source/FileFormats/GLFileLWO.pas"
+    },
+    {
+      "sha256": "91d46a541ab5e9e5d59a478f70e1839da424169135de9820b3adf798ccd64a19",
+      "snapshot_path": "091/Source/FileFormats/GLFileObj.pas"
+    },
+    {
+      "sha256": "72adb0130be83892d5f3bba44fd48112e5b1b4200f375cb2d2ef164b004bccbe",
+      "snapshot_path": "1000714/Source/FileFormats/GLFileObj.pas"
+    }
+  ]
+}

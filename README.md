@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 5 ноября 2026.** Проверенный Pascal покрывает **10,654171246% байтов
+**Обновлено: 6 ноября 2026.** Проверенный Pascal покрывает **10,985140418% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 429 | 314 507 | 10,493157413% |
+| Pascal в основной сборке `recovered/` | 2 537 | 324 427 | 10,824126585% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 509** | **319 333** | **10,654171246%** |
+| **Всего проверено из Pascal, без повторов** | **2 617** | **329 253** | **10,985140418%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -79,12 +79,13 @@ batch49 adds46 complete OSW3DS importer finally bytes (6,876 total).
 batch50 adds421 complete3DS material table/handler/finally bytes (7,297 total).
 batch51 adds112 complete3DS mesh table/finally bytes (7,409 total).
 batch52 adds860 independently bounded MD2/morph code/finally bytes (8,269 total).
+batch53 adds1,746 independently owned LWO/OBJ/MTL code/finally bytes (10,015 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 8 269 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 10 015 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
 и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 327 602 байт;
-внеиндексированные 8 269 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+внеиндексированные 10 015 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -92,7 +93,7 @@ batch52 adds860 independently bounded MD2/morph code/finally bytes (8,269 total)
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-10,654171246% нельзя считать точным процентом восстановления всего EXE.
+10,985140418% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1448,3 +1449,23 @@ checkers, evidence and verifier routing remain unchanged.
 [proof](decomp/experiments/md2-model-52/proof.json),
 [source edit](decomp/experiments/md2-model-52/edit-demo.json),
 [bounded3DS audit](decomp/experiments/md2-model-52/3ds-frontier.json).
+
+## Model formats53: LWO graph/mesh import and OBJ/MTL text
+
+108 new complete Pascal bodies /11,666 full native bytes:9,920 indexed and1,746
+outside-index bytes. Installed in `recovered/project.json`; original VMTs and
+retained material/math/allocation boundaries stay native. LWO graph ownership,
+normals and per-corner UV import, OBJ buffered lines/errors and MTL
+normalization/property/default-vector lookup are editable source increments.
+23 class contracts,74 selected virtual bindings,504 negative cases and4,506
+owned CPU checks pass. A real LWO path-policy edit changes one immediate byte
+in the full EXE and passes revised fixtures. MTL constant-pool edits remain
+rejected by the existing builder. Old checkers/reports remain unchanged.
+
+Main source:2,537 bodies /324,427 indexed /334,442 full; unique Pascal union:
+2,617 bodies /329,253 indexed /339,268 full, **10.985140418%** of the unchanged
+2,997,258-byte index. Outside-index source totals10,015 bytes. Experimental80
+bodies /4,826 indexed and DCU94 /4,115 remain separate and unchanged.
+Natural assets, engine lifetime, GPU, texture loading, malformed-input safety and
+allocation failure are not claimed. OBJ mesh loading/export and LWO material
+services remain native. See [module API/ownership guide](decomp/recovered/pascal-lwo-model/README.md).
