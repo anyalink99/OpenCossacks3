@@ -1,0 +1,135 @@
+{
+  "method": "Independent Capstone MOV-argument/CALL walk of pinned native bytes; recursive native chain; exact per-entry declaration bytes and callback ordinal",
+  "functions": [
+    {
+      "symbol": "C3ScriptWorld.RegisterEnvironment",
+      "va": 6295872,
+      "offset": 0,
+      "count": 90,
+      "FNV1a32": 4178879841,
+      "SHA256": "21c76849c5f0c589a8a735bf2d715f181bd1f12ae1cf0856fa91f0e9f2dfb113",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptObjects.RegisterObjectCore",
+      "va": 6470188,
+      "offset": 90,
+      "count": 247,
+      "FNV1a32": 85574043,
+      "SHA256": "7bd8d4351937bc50ee9014ec54420ec2723f30f58815f0cac54bc93522657732",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptObjects.RegisterGameObjects",
+      "va": 6501528,
+      "offset": 337,
+      "count": 939,
+      "FNV1a32": 318251434,
+      "SHA256": "01ca015813c519599bab467b7abeda5887534d6de8a485d2f19bbce44e464a60",
+      "tail": 6470188,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptObjects.RegisterGroups",
+      "va": 6650140,
+      "offset": 1276,
+      "count": 350,
+      "FNV1a32": 3771698348,
+      "SHA256": "d994e2e8ad9dac5390125c0f404f3bfb33c3b69d598812233afbbaeb6ae2b829",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptRuntime.RegisterGUI",
+      "va": 6708424,
+      "offset": 1626,
+      "count": 636,
+      "FNV1a32": 115920954,
+      "SHA256": "7bde7f7ecb2887553cc5c0e3807b0e05b4298ea632f36fafa5c3ed691a563959",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptWorld.RegisterMapValues",
+      "va": 6843580,
+      "offset": 2262,
+      "count": 131,
+      "FNV1a32": 2239819947,
+      "SHA256": "53a1953a98c6fa1a866a922edcdefd059bafd40dcbc1a57fb184bf6791b05b59",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptWorld.RegisterPlayers",
+      "va": 6862808,
+      "offset": 2393,
+      "count": 309,
+      "FNV1a32": 2768388738,
+      "SHA256": "2585a6c44f81096a47b63c672d91c692fc5587678ea6173f6a2bf1c5dfd66276",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptWorld.RegisterCalendar",
+      "va": 6924044,
+      "offset": 2702,
+      "count": 639,
+      "FNV1a32": 3672613918,
+      "SHA256": "6f81ce9cfb2824b6b20962256cf6c35aa25f262b2e0c5396f8f5aae0086aa603",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptRuntime.RegisterTriggers",
+      "va": 7100420,
+      "offset": 3341,
+      "count": 15,
+      "FNV1a32": 3827579677,
+      "SHA256": "20f4a625555e83eb2c462ad84a6835be1b469bc73a397c0058ff5fa0726b6a43",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptRuntime.RegisterUserValues",
+      "va": 7102636,
+      "offset": 3356,
+      "count": 60,
+      "FNV1a32": 2041374034,
+      "SHA256": "9dbb8cc0fe827bc504cbf2dd4765f5f2ff9123dc15bc20f2a263ab924a3a5771",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptObjects.RegisterBehaviours",
+      "va": 7178580,
+      "offset": 3416,
+      "count": 175,
+      "FNV1a32": 430980477,
+      "SHA256": "79887c4e9f9f847ea6cc1b4dca0542fd9df1cb9887e6e8abb3cb0a41ffce987c",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptRuntime.RegisterQueryMachine",
+      "va": 7211264,
+      "offset": 3591,
+      "count": 210,
+      "FNV1a32": 2944058689,
+      "SHA256": "13de67a9865a599a2db3b75ae1aa63d8c571e32ed43521c73119e9885fefd694",
+      "tail": null,
+      "original_AL_status": 1
+    },
+    {
+      "symbol": "C3ScriptRuntime.RegisterParsers",
+      "va": 7240940,
+      "offset": 3801,
+      "count": 85,
+      "FNV1a32": 3630537715,
+      "SHA256": "a185400f7e1aa1ecd2cf5dd545e105e5860f23b35311bbc1deea00cf94ac8e8f",
+      "tail": null,
+      "original_AL_status": 1
+    }
+  ]
+}

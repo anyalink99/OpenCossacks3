@@ -46,7 +46,7 @@ python decomp/decomp.py mixed build --project recovered
 
 Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
 `mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
-по SHA-256 и размеру 5 768 048 байт. В текущем снимке 869 196 инструкций пересобираются NASM;
+по SHA-256 и размеру 5 768 048 байт. В текущем снимке 842 545 инструкций пересобираются NASM;
 2 592 проверенных тела компилируются из Pascal в текущем снимке `recovered/`;
 отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
 учитываются явно; **это не полное восстановление Delphi-исходников**.
@@ -458,3 +458,29 @@ source edit changes one CMP immediate in the full EXE and passes revised fixture
 Original driver/import/lifetime boundaries and all engine VMTs remain explicit;
 no game, natural GPU context, rendered frame or real driver validation is claimed.
 [API/ownership](recovered/pascal-opengl/README.md), [proof/edit obligations](experiments/opengl-loader-57/README.md).
+
+## Gameplay script API registration58
+
+13 complete production Pascal bodies add **61,985 full=indexed bytes**, zero
+outside-index. Unique source union: **2,827 bodies /429,083 indexed /441,417 full
+bytes =14.315851355%**. Main source: **2,747 bodies /424,257 indexed /436,591 full
+bytes =14.154837521%**. The fixed denominator remains2,997,258 indexed bytes;
+12,334 outside-index bytes remain separate. Experimental source and stock DCU
+counts are unchanged.
+
+The shipped increment registers3,639 exact script declarations for objects,
+groups, environment, map values, players, calendar, GUI, triggers, user values,
+behaviours, query machinery and parsers. Named bindings retain3,637 original
+native handler entries; their implementations and the compiler/VM are not
+recovered or counted by this batch. Borrowed dispatch prefix and slot30 are
+proven; no full owning VM object layout or callback ABI is claimed.
+
+Complete MAP/CFG/relocation proofs and366 rejection tests supplement39,017 owned
+CPU assertions against independently decoded native registration traces. The
+baseline complete EXE is byte-exact. A real environment-registration return-status
+edit changes exactly two opcode bytes in the complete EXE and passes the revised
+CPU expectations. Game/VM execution remains outside this fixture evidence.
+No older checker, frozen report or validation cache policy is changed.
+
+[API/ownership](recovered/pascal-script-api/README.md),
+[proof and edit obligations](experiments/script-api-58/README.md).

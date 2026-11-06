@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 6 ноября 2026.** Проверенный Pascal покрывает **11,250149303% байтов
+**Обновлено: 6 ноября 2026.** Проверенный Pascal покрывает **14,315851355% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 592 | 332 370 | 11,089135470% |
+| Pascal в основной сборке `recovered/` | 2 747 | 424 257 | 14,154837521% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 672** | **337 196** | **11,250149303%** |
+| **Всего проверено из Pascal, без повторов** | **2 827** | **429 083** | **14,315851355%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -82,11 +82,11 @@ batch52 adds860 independently bounded MD2/morph code/finally bytes (8,269 total)
 batch53 adds1,746 independently owned LWO/OBJ/MTL code/finally bytes (10,015 total).
 batch55 adds1,119 complete OBJ VMT-entry/finally bytes (11,134 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 11 134 байта вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 12 334 байта вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 348 330 байт;
-внеиндексированные 11 134 байта исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 441 417 байт;
+внеиндексированные 12 334 байта исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -1532,3 +1532,29 @@ source edit changes one CMP immediate in the full EXE and passes revised fixture
 Original driver/import/lifetime boundaries and all engine VMTs remain explicit;
 no game, natural GPU context, rendered frame or real driver validation is claimed.
 [API/ownership](decomp/recovered/pascal-opengl/README.md), [proof/edit obligations](decomp/experiments/opengl-loader-57/README.md).
+
+## Gameplay script API registration58
+
+13 complete production Pascal bodies add **61,985 full=indexed bytes**, zero
+outside-index. Unique source union: **2,827 bodies /429,083 indexed /441,417 full
+bytes =14.315851355%**. Main source: **2,747 bodies /424,257 indexed /436,591 full
+bytes =14.154837521%**. The fixed denominator remains2,997,258 indexed bytes;
+12,334 outside-index bytes remain separate. Experimental source and stock DCU
+counts are unchanged.
+
+The shipped increment registers3,639 exact script declarations for objects,
+groups, environment, map values, players, calendar, GUI, triggers, user values,
+behaviours, query machinery and parsers. Named bindings retain3,637 original
+native handler entries; their implementations and the compiler/VM are not
+recovered or counted by this batch. Borrowed dispatch prefix and slot30 are
+proven; no full owning VM object layout or callback ABI is claimed.
+
+Complete MAP/CFG/relocation proofs and366 rejection tests supplement39,017 owned
+CPU assertions against independently decoded native registration traces. The
+baseline complete EXE is byte-exact. A real environment-registration return-status
+edit changes exactly two opcode bytes in the complete EXE and passes the revised
+CPU expectations. Game/VM execution remains outside this fixture evidence.
+No older checker, frozen report or validation cache policy is changed.
+
+[API/ownership](decomp/recovered/pascal-script-api/README.md),
+[proof and edit obligations](decomp/experiments/script-api-58/README.md).
