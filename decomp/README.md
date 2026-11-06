@@ -46,7 +46,7 @@ python decomp/decomp.py mixed build --project recovered
 
 Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
 `mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
-по SHA-256 и размеру 5 768 048 байт. В текущем снимке 842 545 инструкций пересобираются NASM;
+по SHA-256 и размеру 5 768 048 байт. В текущем снимке 811 703 инструкций пересобираются NASM;
 2 592 проверенных тела компилируются из Pascal в текущем снимке `recovered/`;
 отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
 учитываются явно; **это не полное восстановление Delphi-исходников**.
@@ -484,3 +484,33 @@ No older checker, frozen report or validation cache policy is changed.
 
 [API/ownership](recovered/pascal-script-api/README.md),
 [proof and edit obligations](experiments/script-api-58/README.md).
+
+## Script gameplay API59
+
+**2,079 actual handler bodies /75,905 indexed bytes** plus **five registration
+bodies /18,363 indexed +15 outside-index bytes** are installed in the main
+project. Total increment: **2,084 bodies /94,268 indexed /94,283 full bytes**.
+Unique source union: **4,911 bodies /523,351 indexed /535,700 full bytes
+=17.460992681%**. Main source: **4,831 bodies /518,525 indexed /530,874 full
+bytes =17.299978847%**. The denominator remains2,997,258 indexed bytes;
+12,349 outside-index bytes remain separate. Experimental/DCU counts are unchanged.
+
+Typed source entry points expose object/group/GUI/world/player/calendar,
+map/network/file, state/behaviour, query/parser, audio and editor access and
+native-method adapters. The remaining registrars preserve873 function entries,
+36 variable bindings and56 type/constant declarations. Recovered callbacks
+refer to actual Pascal entries. VM/compiler, opaque native engine helpers,
+variable factories and native owners remain separate boundaries, with zero
+source credit for their models, linkage identities or VMTs.
+
+All bodies pass full MAP/CFG/relocation proof; the network finally uses the old
+strict checker unchanged. Independent ABI parsing checks every public interface
+and25 byref arguments.16,306 owned CPU assertions cover layouts, representative
+real field/string/virtual/reference APIs and all965 original registrar events;
+11,036 malformed inputs are rejected. The complete baseline EXE is exact.
+A real missing-object fallback edit changes exactly two opcode bytes in the
+complete EXE and passes revised CPU expectations. VM/game/network/rendered
+behavior is not claimed by these fixture tests.
+
+[API/ownership and supported edits](recovered/pascal-script-gameplay/README.md),
+[independent proof/edit obligations](experiments/script-gameplay-59/README.md).

@@ -1,0 +1,25 @@
+{
+  "VM_executed": false,
+  "after": [
+    176,
+    1
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    51,
+    192
+  ],
+  "changed_bytes": 2,
+  "changed_vas": [
+    6598688,
+    6598689
+  ],
+  "edited_CPU_checks": 16306,
+  "edited_sha256": "04452a061face86a255fea2d4c87a51642cf002ae5a6abe1ea68e17f22939e95",
+  "functions": [],
+  "game_executed": false,
+  "module": "script-gameplay-59-source-edit",
+  "schema": 1,
+  "scope": "Actual installed GetGameObjectPickedByHandle returns True rather than False for a missing object; positive-object field reads remain unchanged. Exactly two opcode bytes change in the complete EXE; all other bytes, instruction/address layout, registration strings and original native bindings remain unchanged. The revised owned CPU fixture, managed fields, virtual slot, byref forwarding and all registration traces pass; no original VM/engine helper is executed.",
+  "size": 5768048
+}

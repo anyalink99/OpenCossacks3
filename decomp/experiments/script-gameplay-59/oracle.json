@@ -1,0 +1,4847 @@
+[
+  {
+    "count": 286,
+    "events": [
+      {
+        "declaration": " function IsLanGame(): Boolean",
+        "kind": "function",
+        "target": 6832144
+      },
+      {
+        "declaration": " function IsLanReady(): Boolean",
+        "kind": "function",
+        "target": 6832164
+      },
+      {
+        "declaration": "procedure LanDoReady()",
+        "kind": "function",
+        "target": 6832212
+      },
+      {
+        "declaration": "procedure LanDoReadyDone()",
+        "kind": "function",
+        "target": 6832232
+      },
+      {
+        "declaration": "procedure LanDoReadyForce()",
+        "kind": "function",
+        "target": 6832252
+      },
+      {
+        "declaration": "procedure LanDoStart",
+        "kind": "function",
+        "target": 6832272
+      },
+      {
+        "declaration": " function GetLanMode(): Integer",
+        "kind": "function",
+        "target": 6832292
+      },
+      {
+        "declaration": " function GetLanGameState(): Integer",
+        "kind": "function",
+        "target": 6832308
+      },
+      {
+        "declaration": "procedure SetLanGameState(val: Integer)",
+        "kind": "function",
+        "target": 6832328
+      },
+      {
+        "declaration": "procedure LanKillClient(aip: Integer)",
+        "kind": "function",
+        "target": 6832356
+      },
+      {
+        "declaration": " function GetRecordManagerGameMode: Integer",
+        "kind": "function",
+        "target": 6832384
+      },
+      {
+        "declaration": "procedure LanSetMyNick(const anick: String)",
+        "kind": "function",
+        "target": 6832404
+      },
+      {
+        "declaration": "procedure LanSetMyEmail(const aemail: String)",
+        "kind": "function",
+        "target": 6832432
+      },
+      {
+        "declaration": "procedure LanSetMyCDKey(const akey: String)",
+        "kind": "function",
+        "target": 6832464
+      },
+      {
+        "declaration": "procedure LanSetMyCountry(const acountry: String)",
+        "kind": "function",
+        "target": 6832496
+      },
+      {
+        "declaration": "procedure LanSetMyPassword(const apassword: String)",
+        "kind": "function",
+        "target": 6832528
+      },
+      {
+        "declaration": "procedure LanSetMyProfInfo(const ainfo: String)",
+        "kind": "function",
+        "target": 6832560
+      },
+      {
+        "declaration": "procedure LanPublicServerLogin",
+        "kind": "function",
+        "target": 6833388
+      },
+      {
+        "declaration": "procedure LanPublicServerRegister",
+        "kind": "function",
+        "target": 6833408
+      },
+      {
+        "declaration": "procedure LanPublicServerEnter(const ahost: String; aport: Integer)",
+        "kind": "function",
+        "target": 6833204
+      },
+      {
+        "declaration": "procedure LanPublicServerLeave",
+        "kind": "function",
+        "target": 6833252
+      },
+      {
+        "declaration": "procedure LanPublicServerCloseSession",
+        "kind": "function",
+        "target": 6833272
+      },
+      {
+        "declaration": "procedure LanPublicServerWrongCloseSession",
+        "kind": "function",
+        "target": 6833292
+      },
+      {
+        "declaration": "procedure LanPublicServerUserExist(const semail: String)",
+        "kind": "function",
+        "target": 6833312
+      },
+      {
+        "declaration": "procedure LanPublicServerForgotPassword(const semail: String)",
+        "kind": "function",
+        "target": 6833340
+      },
+      {
+        "declaration": " function IsLanPublicServerMode: Boolean",
+        "kind": "function",
+        "target": 6833368
+      },
+      {
+        "declaration": "procedure LanPublicServerClientsToParser(iparser: Integer)",
+        "kind": "function",
+        "target": 6833428
+      },
+      {
+        "declaration": "procedure LanPublicServerSessionsToParser(iparser: Integer)",
+        "kind": "function",
+        "target": 6833640
+      },
+      {
+        "declaration": "procedure LanPublicServerSendMessage(idprivate: Integer; const smsg: String)",
+        "kind": "function",
+        "target": 6833852
+      },
+      {
+        "declaration": "procedure LanPublicServerSendSessionMessage(idprivate: Integer; const smsg: String)",
+        "kind": "function",
+        "target": 6833884
+      },
+      {
+        "declaration": "procedure LanPublicServerSendSessionParser(idprivate, idparser, parserhandle: Integer)",
+        "kind": "function",
+        "target": 6833916
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateClientInfo(idclient: Integer)",
+        "kind": "function",
+        "target": 6833968
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateMySessionInfo",
+        "kind": "function",
+        "target": 6833996
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateTopUsers(acount: Integer)",
+        "kind": "function",
+        "target": 6834016
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateInfo",
+        "kind": "function",
+        "target": 6834044
+      },
+      {
+        "declaration": " function LanPublicServerGetRegIDFrom: Integer",
+        "kind": "function",
+        "target": 6834064
+      },
+      {
+        "declaration": " function LanPublicServerGetRegIDTo: Integer",
+        "kind": "function",
+        "target": 6834084
+      },
+      {
+        "declaration": " function LanPublicServerGetRegMessage: String",
+        "kind": "function",
+        "target": 6834104
+      },
+      {
+        "declaration": " function LanPublicServerGetClientTeamByIndex(aclientindex: Integer): Integer",
+        "kind": "function",
+        "target": 6834136
+      },
+      {
+        "declaration": " function LanPublicServerGetClientTeamByClientID(aclientid: Integer): Integer",
+        "kind": "function",
+        "target": 6834288
+      },
+      {
+        "declaration": " function LanPublicServerGetClientSpecByIndex(aclientindex: Integer): Boolean",
+        "kind": "function",
+        "target": 6834408
+      },
+      {
+        "declaration": " function LanPublicServerGetClientSpecByClientID(aclientid: Integer): Boolean",
+        "kind": "function",
+        "target": 6834560
+      },
+      {
+        "declaration": " function LanPublicServerGetClientInfoToParserByIndex(aclientindex: Integer; aphandle: Integer): Boolean",
+        "kind": "function",
+        "target": 6834680
+      },
+      {
+        "declaration": " function LanPublicServerGetClientInfoToParserByClientID(aclientid: Integer; aphandle: Integer): Boolean",
+        "kind": "function",
+        "target": 6834844
+      },
+      {
+        "declaration": " function LanPublicServerGetClientNickByIndex(aclientindex: Integer): String",
+        "kind": "function",
+        "target": 6834872
+      },
+      {
+        "declaration": " function LanPublicServerGetClientNickByClientID(aclientid: Integer): String",
+        "kind": "function",
+        "target": 6835000
+      },
+      {
+        "declaration": " function LanPublicServerGetClientCountryByIndex(aclientindex: Integer): String",
+        "kind": "function",
+        "target": 6835028
+      },
+      {
+        "declaration": " function LanPublicServerGetClientCountryByClientID(aclientid: Integer): String",
+        "kind": "function",
+        "target": 6835156
+      },
+      {
+        "declaration": " function LanPublicServerGetClientIDByIndex(aclientindex: Integer): Integer",
+        "kind": "function",
+        "target": 6835184
+      },
+      {
+        "declaration": " function LanPublicServerGetClientScoreByIndex(aclientindex: Integer): Integer",
+        "kind": "function",
+        "target": 6835308
+      },
+      {
+        "declaration": " function LanPublicServerGetClientScoreByClientID(aclientid: Integer): Integer",
+        "kind": "function",
+        "target": 6835432
+      },
+      {
+        "declaration": "procedure LanPublicServerGetClientStatesByIndex(aclientindex: Integer; var online, session, master, played: boolean)",
+        "kind": "function",
+        "target": 6835456
+      },
+      {
+        "declaration": "procedure LanPublicServerGetClientStatesByClientID(aclientid: Integer; var online, session, master, played: boolean)",
+        "kind": "function",
+        "target": 6835624
+      },
+      {
+        "declaration": " function LanPublicServerGetClientGamesPlayedByIndex(aclientindex: Integer): Integer",
+        "kind": "function",
+        "target": 6835664
+      },
+      {
+        "declaration": " function LanPublicServerGetClientGamesPlayedByClientID(aclientid: Integer): Integer",
+        "kind": "function",
+        "target": 6835788
+      },
+      {
+        "declaration": " function LanPublicServerGetClientGamesWinByIndex(aclientindex: Integer): Integer",
+        "kind": "function",
+        "target": 6835812
+      },
+      {
+        "declaration": " function LanPublicServerGetClientGamesWinByClientID(aclientid: Integer): Integer",
+        "kind": "function",
+        "target": 6835936
+      },
+      {
+        "declaration": " function LanPublicServerGetClientLastGamePlayedByIndex(aclientindex: Integer): String",
+        "kind": "function",
+        "target": 6835960
+      },
+      {
+        "declaration": " function LanPublicServerGetClientLastGamePlayedByClientID(aclientid: Integer): String",
+        "kind": "function",
+        "target": 6836092
+      },
+      {
+        "declaration": " function LanPublicServerGetClientInfoByIndex(aclientindex: Integer): String",
+        "kind": "function",
+        "target": 6836120
+      },
+      {
+        "declaration": " function LanPublicServerGetClientInfoByClientID(aclientid: Integer): String",
+        "kind": "function",
+        "target": 6836248
+      },
+      {
+        "declaration": " function LanPublicServerGetClientPingtimeByIndex(aclientindex: Integer): Integer",
+        "kind": "function",
+        "target": 6836276
+      },
+      {
+        "declaration": " function LanPublicServerGetClientPingtimeByClientID(aclientid: Integer): Integer",
+        "kind": "function",
+        "target": 6836420
+      },
+      {
+        "declaration": " function LanPublicServerGetSessionInfoToParserByIndex(asessionindex: Integer; aphandle: Integer): Boolean",
+        "kind": "function",
+        "target": 6836444
+      },
+      {
+        "declaration": " function LanPublicServerGetSessionInfoToParserByClientID(aclientid: Integer; aphandle: Integer): Boolean",
+        "kind": "function",
+        "target": 6836608
+      },
+      {
+        "declaration": " function LanPublicServerGetClientsCount: Integer",
+        "kind": "function",
+        "target": 6836800
+      },
+      {
+        "declaration": " function LanPublicServerGetSessionsCount: Integer",
+        "kind": "function",
+        "target": 6836844
+      },
+      {
+        "declaration": " function LanPublicServerGetClientIndexByClientID(aclientid: Integer): Integer",
+        "kind": "function",
+        "target": 6836888
+      },
+      {
+        "declaration": " function LanPublicServerGetClientIndexByClientNick(const anick: String): Integer",
+        "kind": "function",
+        "target": 6836944
+      },
+      {
+        "declaration": " function LanPublicServerGetSessionIndexByClientID(aclientid: Integer): Integer",
+        "kind": "function",
+        "target": 6837000
+      },
+      {
+        "declaration": " function LanPublicServerProfScore: Integer",
+        "kind": "function",
+        "target": 6836636
+      },
+      {
+        "declaration": " function LanPublicServerProfCountry: String",
+        "kind": "function",
+        "target": 6836656
+      },
+      {
+        "declaration": " function LanPublicServerProfGamesPlayed: Integer",
+        "kind": "function",
+        "target": 6836688
+      },
+      {
+        "declaration": " function LanPublicServerProfGamesWin: Integer",
+        "kind": "function",
+        "target": 6836708
+      },
+      {
+        "declaration": " function LanPublicServerProfLastGameTime: String",
+        "kind": "function",
+        "target": 6836728
+      },
+      {
+        "declaration": " function LanPublicServerProfInfo: String",
+        "kind": "function",
+        "target": 6836768
+      },
+      {
+        "declaration": "procedure LanTerminateGame",
+        "kind": "function",
+        "target": 6837076
+      },
+      {
+        "declaration": "procedure LanShutdown",
+        "kind": "function",
+        "target": 6837096
+      },
+      {
+        "declaration": "procedure LanSrvSetMapFile(const amap: String)",
+        "kind": "function",
+        "target": 6832732
+      },
+      {
+        "declaration": "procedure LanSrvSetMoney(const amoney: Integer)",
+        "kind": "function",
+        "target": 6832760
+      },
+      {
+        "declaration": "procedure LanSrvSetFogOfWarMode(const amode: Boolean)",
+        "kind": "function",
+        "target": 6832788
+      },
+      {
+        "declaration": "procedure LanSrvSetBattleFieldMode(const amode: Byte)",
+        "kind": "function",
+        "target": 6832816
+      },
+      {
+        "declaration": "procedure LanSrvSetClientScore(aclientid: Integer; ascore: Integer)",
+        "kind": "function",
+        "target": 6832844
+      },
+      {
+        "declaration": "procedure LanClSetMyTeam(const ateam: Integer)",
+        "kind": "function",
+        "target": 6832876
+      },
+      {
+        "declaration": "procedure LanClSetMyScore(const ascore: Integer)",
+        "kind": "function",
+        "target": 6832904
+      },
+      {
+        "declaration": "procedure LanRefreshServersList",
+        "kind": "function",
+        "target": 6832592
+      },
+      {
+        "declaration": "procedure LanGetServersListToParser(aparserhandle: Integer)",
+        "kind": "function",
+        "target": 6832612
+      },
+      {
+        "declaration": "procedure LanCreateGame(const agamepsw: String; const agamename: String; const amap: String; const amaxplayers: Integer)",
+        "kind": "function",
+        "target": 6832932
+      },
+      {
+        "declaration": "procedure LanRecreateGame(const agamepsw: String; const agamename: String; const amap: String; const amaxplayers, asessionid: Integer)",
+        "kind": "function",
+        "target": 6833048
+      },
+      {
+        "declaration": "procedure LanJoinGame(const agamepsw: String; const ahost: String; bspec: Boolean)",
+        "kind": "function",
+        "target": 6833168
+      },
+      {
+        "declaration": "procedure LanLockServer",
+        "kind": "function",
+        "target": 6837056
+      },
+      {
+        "declaration": " function LanMyInfoHost: String",
+        "kind": "function",
+        "target": 6837116
+      },
+      {
+        "declaration": " function LanMyInfoIP: Integer",
+        "kind": "function",
+        "target": 6837132
+      },
+      {
+        "declaration": " function LanMyInfoID: Integer",
+        "kind": "function",
+        "target": 6837152
+      },
+      {
+        "declaration": " function LanMyInfoSpec: Boolean",
+        "kind": "function",
+        "target": 6837172
+      },
+      {
+        "declaration": " function LanMyInfoName: String",
+        "kind": "function",
+        "target": 6837220
+      },
+      {
+        "declaration": " function LanMyInfoPlayer: String",
+        "kind": "function",
+        "target": 6837252
+      },
+      {
+        "declaration": " function LanGetServerInfoToParser(aip: Integer; aparserhandle: Integer): Boolean",
+        "kind": "function",
+        "target": 6837288
+      },
+      {
+        "declaration": " function LanIpToString(aip: Integer): String",
+        "kind": "function",
+        "target": 6837432
+      },
+      {
+        "declaration": " function LanIpToInt(const aip: String): Integer",
+        "kind": "function",
+        "target": 6837452
+      },
+      {
+        "declaration": " function LanGetClientsCount: Integer",
+        "kind": "function",
+        "target": 6837468
+      },
+      {
+        "declaration": " function LanGetClientIDByIndex(aindex: Integer): Integer",
+        "kind": "function",
+        "target": 6837508
+      },
+      {
+        "declaration": " function LanGetClientHostByIndex(aindex: Integer): String",
+        "kind": "function",
+        "target": 6837588
+      },
+      {
+        "declaration": " function LanGetClientNameByIndex(aindex: Integer): String",
+        "kind": "function",
+        "target": 6837684
+      },
+      {
+        "declaration": " function LanGetClientSpecByIndex(aindex: Integer): Boolean",
+        "kind": "function",
+        "target": 6837780
+      },
+      {
+        "declaration": " function LanGetClientIndexByID(aid: Integer): Integer",
+        "kind": "function",
+        "target": 6837860
+      },
+      {
+        "declaration": " function LanGetClientPlayerNameByIndex(aindex: Integer): String",
+        "kind": "function",
+        "target": 6837932
+      },
+      {
+        "declaration": "procedure LanSetClientPlayerNameByIndex(aindex: Integer; const aname: String)",
+        "kind": "function",
+        "target": 6838028
+      },
+      {
+        "declaration": "procedure LanSendParser(const aid: Integer; const aparserhandle: Integer)",
+        "kind": "function",
+        "target": 6838112
+      },
+      {
+        "declaration": " function LanSelectParser: Integer",
+        "kind": "function",
+        "target": 6838164
+      },
+      {
+        "declaration": " function LanGetParserID: Integer",
+        "kind": "function",
+        "target": 6838200
+      },
+      {
+        "declaration": " function GetRecordEnabled: Boolean",
+        "kind": "function",
+        "target": 6838216
+      },
+      {
+        "declaration": "procedure SetRecordEnabled(const val: Boolean)",
+        "kind": "function",
+        "target": 6838236
+      },
+      {
+        "declaration": " function GetRecordInitializeEnabled: Boolean",
+        "kind": "function",
+        "target": 6838264
+      },
+      {
+        "declaration": "procedure SetRecordInitializeEnabled(const val: Boolean)",
+        "kind": "function",
+        "target": 6838284
+      },
+      {
+        "declaration": " function GetRecordGroupEnabled: Boolean",
+        "kind": "function",
+        "target": 6838312
+      },
+      {
+        "declaration": "procedure SetRecordGroupEnabled(const val: Boolean)",
+        "kind": "function",
+        "target": 6838332
+      },
+      {
+        "declaration": "procedure RecordSynchBegin()",
+        "kind": "function",
+        "target": 6838360
+      },
+      {
+        "declaration": "procedure RecordSynchBeginByHandle(handle: Integer)",
+        "kind": "function",
+        "target": 6838388
+      },
+      {
+        "declaration": "procedure RecordSynchBeginGUI()",
+        "kind": "function",
+        "target": 6838524
+      },
+      {
+        "declaration": "procedure RecordSynchBeginMAP()",
+        "kind": "function",
+        "target": 6838564
+      },
+      {
+        "declaration": "procedure RecordSynchEnd()",
+        "kind": "function",
+        "target": 6838600
+      },
+      {
+        "declaration": "procedure RecordSynchState(const name: String)",
+        "kind": "function",
+        "target": 6838620
+      },
+      {
+        "declaration": "procedure RecordSynchStackIntByIndex(index: Integer)",
+        "kind": "function",
+        "target": 6838684
+      },
+      {
+        "declaration": "procedure RecordSynchStackIntByIndexTestChanges(index: Integer)",
+        "kind": "function",
+        "target": 6838712
+      },
+      {
+        "declaration": "procedure RecordSynchStackFloatByIndex(index: Integer)",
+        "kind": "function",
+        "target": 6838740
+      },
+      {
+        "declaration": "procedure RecordSynchStackFloatByIndexTestChanges(index: Integer)",
+        "kind": "function",
+        "target": 6838768
+      },
+      {
+        "declaration": "procedure RecordSynchStackStringByIndex(index: Integer)",
+        "kind": "function",
+        "target": 6838796
+      },
+      {
+        "declaration": "procedure RecordSynchStackStringByIndexTestChanges(index: Integer)",
+        "kind": "function",
+        "target": 6838824
+      },
+      {
+        "declaration": "procedure RecordSynchStackIntByName(const name: String)",
+        "kind": "function",
+        "target": 6838852
+      },
+      {
+        "declaration": "procedure RecordSynchStackIntByNameTestChanges(const name: String)",
+        "kind": "function",
+        "target": 6838904
+      },
+      {
+        "declaration": "procedure RecordSynchStackFloatByName(const name: String)",
+        "kind": "function",
+        "target": 6838956
+      },
+      {
+        "declaration": "procedure RecordSynchStackFloatByNameTestChanges(const name: String)",
+        "kind": "function",
+        "target": 6839008
+      },
+      {
+        "declaration": "procedure RecordSynchStackStringByName(const name: String)",
+        "kind": "function",
+        "target": 6839060
+      },
+      {
+        "declaration": "procedure RecordSynchStackStringByNameTestChanges(const name: String)",
+        "kind": "function",
+        "target": 6839112
+      },
+      {
+        "declaration": "procedure RecordSynchIntRegister(const index: Integer)",
+        "kind": "function",
+        "target": 6839164
+      },
+      {
+        "declaration": "procedure RecordSynchFloatRegister(const index: Integer)",
+        "kind": "function",
+        "target": 6839192
+      },
+      {
+        "declaration": "procedure RecordSynchStringRegister(const index: Integer)",
+        "kind": "function",
+        "target": 6839220
+      },
+      {
+        "declaration": " function LanGetSendDataThreadCount: Integer",
+        "kind": "function",
+        "target": 6839248
+      },
+      {
+        "declaration": "procedure LanSetSendDataThreadDeltaPriority(const deltapriority: Integer)",
+        "kind": "function",
+        "target": 6839272
+      },
+      {
+        "declaration": " function LanGetSendDataThreadEnabled: Boolean",
+        "kind": "function",
+        "target": 6839304
+      },
+      {
+        "declaration": "procedure LanSetSendDataThreadEnabled(const threadsenabled: Boolean)",
+        "kind": "function",
+        "target": 6839324
+      },
+      {
+        "declaration": " function RecordCustomBegin(const state: String): Boolean",
+        "kind": "function",
+        "target": 6839352
+      },
+      {
+        "declaration": " function RecordCustomBeginTagObject(const taghnd: Integer; const state: String): Boolean",
+        "kind": "function",
+        "target": 6839404
+      },
+      {
+        "declaration": " function RecordCustomBeginStateMachine(const smhnd: Integer; const state: String): Boolean",
+        "kind": "function",
+        "target": 6839604
+      },
+      {
+        "declaration": " function RecordCustomBeginGUI(const state: String): Boolean",
+        "kind": "function",
+        "target": 6839668
+      },
+      {
+        "declaration": " function RecordCustomBeginMap(const state: String): Boolean",
+        "kind": "function",
+        "target": 6839744
+      },
+      {
+        "declaration": "procedure RecordCustomEnd",
+        "kind": "function",
+        "target": 6839808
+      },
+      {
+        "declaration": " function RecordCustomWriteBeginBitFields: Boolean",
+        "kind": "function",
+        "target": 6839828
+      },
+      {
+        "declaration": " function RecordCustomWriteBit(const value: Boolean): Boolean",
+        "kind": "function",
+        "target": 6839876
+      },
+      {
+        "declaration": " function RecordCustomWriteEndBitFields: Boolean",
+        "kind": "function",
+        "target": 6839932
+      },
+      {
+        "declaration": " function RecordCustomWriteString(const value: String): Boolean",
+        "kind": "function",
+        "target": 6839980
+      },
+      {
+        "declaration": " function RecordCustomWriteShortString(const value: String): Boolean",
+        "kind": "function",
+        "target": 6840036
+      },
+      {
+        "declaration": " function RecordCustomWriteInteger(const value: Integer): Boolean",
+        "kind": "function",
+        "target": 6840092
+      },
+      {
+        "declaration": " function RecordCustomWriteInt24(const value: Integer): Boolean",
+        "kind": "function",
+        "target": 6840148
+      },
+      {
+        "declaration": " function RecordCustomWriteSmallInt(const value: SmallInt): Boolean",
+        "kind": "function",
+        "target": 6840204
+      },
+      {
+        "declaration": " function RecordCustomWriteWord(const value: Word): Boolean",
+        "kind": "function",
+        "target": 6840264
+      },
+      {
+        "declaration": " function RecordCustomWriteByte(const value: Byte): Boolean",
+        "kind": "function",
+        "target": 6840324
+      },
+      {
+        "declaration": " function RecordCustomWriteBoolean(const value: Boolean): Boolean",
+        "kind": "function",
+        "target": 6840380
+      },
+      {
+        "declaration": " function RecordCustomWriteFloat(const value: Float): Boolean",
+        "kind": "function",
+        "target": 6840436
+      },
+      {
+        "declaration": " function RecordCustomWritePackedFloat(const value, minfloat, maxfloat: Float): Boolean",
+        "kind": "function",
+        "target": 6840492
+      },
+      {
+        "declaration": " function RecordCustomWriteBuffer(var buff: Pointer; const buffsize: Integer): Boolean",
+        "kind": "function",
+        "target": 6840556
+      },
+      {
+        "declaration": " function RecordCustomBeginReadBitFields: Boolean",
+        "kind": "function",
+        "target": 6840616
+      },
+      {
+        "declaration": " function RecordCustomReadBit: Boolean",
+        "kind": "function",
+        "target": 6840664
+      },
+      {
+        "declaration": " function RecordCustomEndReadBitFields: Boolean",
+        "kind": "function",
+        "target": 6840712
+      },
+      {
+        "declaration": " function RecordCustomReadString: String",
+        "kind": "function",
+        "target": 6840760
+      },
+      {
+        "declaration": " function RecordCustomReadShortString: String",
+        "kind": "function",
+        "target": 6840828
+      },
+      {
+        "declaration": " function RecordCustomReadInteger: Integer",
+        "kind": "function",
+        "target": 6840896
+      },
+      {
+        "declaration": " function RecordCustomReadInt24: Integer",
+        "kind": "function",
+        "target": 6840944
+      },
+      {
+        "declaration": " function RecordCustomReadSmallInt: Smallint",
+        "kind": "function",
+        "target": 6840992
+      },
+      {
+        "declaration": " function RecordCustomReadWord: Word",
+        "kind": "function",
+        "target": 6841040
+      },
+      {
+        "declaration": " function RecordCustomReadByte: Byte",
+        "kind": "function",
+        "target": 6841088
+      },
+      {
+        "declaration": " function RecordCustomReadBoolean: Boolean",
+        "kind": "function",
+        "target": 6841136
+      },
+      {
+        "declaration": " function RecordCustomReadFloat: Float",
+        "kind": "function",
+        "target": 6841184
+      },
+      {
+        "declaration": " function RecordCustomReadPackedFloat(const minfloat, maxfloat: Float): Float",
+        "kind": "function",
+        "target": 6841244
+      },
+      {
+        "declaration": " function RecordCustomReadBuffer(var buff: Pointer; const buffsize: Integer): Boolean",
+        "kind": "function",
+        "target": 6841316
+      },
+      {
+        "declaration": " function RecordCustomGetReadPackageSize: Integer",
+        "kind": "function",
+        "target": 6841376
+      },
+      {
+        "declaration": " function RecordCustomGetWritePackageSize: Integer",
+        "kind": "function",
+        "target": 6841424
+      },
+      {
+        "declaration": "procedure LanSetNoDelayOption(opt: boolean)",
+        "kind": "function",
+        "target": 6841472
+      },
+      {
+        "declaration": " function LanGetNoDelayOption: boolean",
+        "kind": "function",
+        "target": 6841500
+      },
+      {
+        "declaration": "procedure LanSetCustErrHandler(val: boolean)",
+        "kind": "function",
+        "target": 6841520
+      },
+      {
+        "declaration": " function LanGetCustErrHandler: boolean",
+        "kind": "function",
+        "target": 6841548
+      },
+      {
+        "declaration": " function LanGetCustErrEvent: integer",
+        "kind": "function",
+        "target": 6841568
+      },
+      {
+        "declaration": "procedure LanSetCustErrCode(val: integer)",
+        "kind": "function",
+        "target": 6841588
+      },
+      {
+        "declaration": " function LanGetCustErrCode: integer",
+        "kind": "function",
+        "target": 6841616
+      },
+      {
+        "declaration": "procedure LanSetOptimizedPackage(val: integer)",
+        "kind": "function",
+        "target": 6841636
+      },
+      {
+        "declaration": " function LanGetOptimizedPackage: integer",
+        "kind": "function",
+        "target": 6841664
+      },
+      {
+        "declaration": "procedure LanSetOptimizedPackageDef(val: integer)",
+        "kind": "function",
+        "target": 6841684
+      },
+      {
+        "declaration": " function LanGetOptimizedPackageDef: integer",
+        "kind": "function",
+        "target": 6841704
+      },
+      {
+        "declaration": "procedure LanSetOptimizedMinMaxFloat(min, max: float)",
+        "kind": "function",
+        "target": 6841712
+      },
+      {
+        "declaration": "procedure LanGetOptimizedMinMaxFloat(var min, max: float)",
+        "kind": "function",
+        "target": 6841760
+      },
+      {
+        "declaration": "procedure LanSetOptimizedMinMaxFloatDef(min, max: float)",
+        "kind": "function",
+        "target": 6841812
+      },
+      {
+        "declaration": "procedure LanGetOptimizedMinMaxFloatDef(var min, max: float)",
+        "kind": "function",
+        "target": 6841840
+      },
+      {
+        "declaration": " function RecordPackagesCount: Integer",
+        "kind": "function",
+        "target": 6841872
+      },
+      {
+        "declaration": " function RecordPackagesCursor: Integer",
+        "kind": "function",
+        "target": 6841896
+      },
+      {
+        "declaration": " function RecordPackagesSize(cursor: Integer): Integer",
+        "kind": "function",
+        "target": 6841916
+      },
+      {
+        "declaration": " function RecordPackagesTotalSize: Integer",
+        "kind": "function",
+        "target": 6841980
+      },
+      {
+        "declaration": " function HTTPGetData(const url: string; const conntimeout, recvtimeout, sendtimeout, maxfilesize: integer): string",
+        "kind": "function",
+        "target": 6842000
+      },
+      {
+        "declaration": "procedure HTTPGetPars(parser: Integer; const url: string; const conntimeout, recvtimeout, sendtimeout, maxfilesize: integer)",
+        "kind": "function",
+        "target": 6842076
+      },
+      {
+        "declaration": "procedure LanPublicServerSelectFriends(limit, offset: integer)",
+        "kind": "function",
+        "target": 6842276
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateFriends(friend, status: integer)",
+        "kind": "function",
+        "target": 6842308
+      },
+      {
+        "declaration": "procedure LanPublicServerDeleteFriends(friend: integer)",
+        "kind": "function",
+        "target": 6842340
+      },
+      {
+        "declaration": "procedure LanPublicServerSelectChats(friend, limit, offset, stat: integer)",
+        "kind": "function",
+        "target": 6842368
+      },
+      {
+        "declaration": "procedure LanPublicServerInsertChats(recid, stat: integer; mess: string)",
+        "kind": "function",
+        "target": 6842408
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateChats(id, stat: integer)",
+        "kind": "function",
+        "target": 6842492
+      },
+      {
+        "declaration": "procedure LanPublicServerDeleteChats(id: integer)",
+        "kind": "function",
+        "target": 6842524
+      },
+      {
+        "declaration": "procedure LanPublicServerSelectClans(id, limit, offset, order: integer)",
+        "kind": "function",
+        "target": 6842552
+      },
+      {
+        "declaration": "procedure LanPublicServerInsertClans(clname: string; status: integer)",
+        "kind": "function",
+        "target": 6842592
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateClans(id, status: integer; clname: string)",
+        "kind": "function",
+        "target": 6842672
+      },
+      {
+        "declaration": "procedure LanPublicServerDeleteClans(id: integer)",
+        "kind": "function",
+        "target": 6842756
+      },
+      {
+        "declaration": "procedure LanPublicServerSelectMembers(userid, clanid, limit, offset: integer)",
+        "kind": "function",
+        "target": 6842784
+      },
+      {
+        "declaration": "procedure LanPublicServerInsertMembers(clanid, userid: integer)",
+        "kind": "function",
+        "target": 6842824
+      },
+      {
+        "declaration": "procedure LanPublicServerDeleteMembers(clanid, userid: integer)",
+        "kind": "function",
+        "target": 6842856
+      },
+      {
+        "declaration": "procedure LanPublicServerSelectAdmins()",
+        "kind": "function",
+        "target": 6842888
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateAdmins(userid, status: integer)",
+        "kind": "function",
+        "target": 6842908
+      },
+      {
+        "declaration": "procedure LanPublicServerDeleteAdmins(userid: integer)",
+        "kind": "function",
+        "target": 6842940
+      },
+      {
+        "declaration": "procedure LanPublicServerBanningAdmins(userid, ban: integer)",
+        "kind": "function",
+        "target": 6842968
+      },
+      {
+        "declaration": "procedure LanPublicServerSelectStats()",
+        "kind": "function",
+        "target": 6843000
+      },
+      {
+        "declaration": "procedure LanPublicServerUpdateStats()",
+        "kind": "function",
+        "target": 6843020
+      },
+      {
+        "declaration": "procedure LanPublicServerDeleteStats()",
+        "kind": "function",
+        "target": 6843156
+      },
+      {
+        "declaration": "procedure LanPublicServerGetSessions()",
+        "kind": "function",
+        "target": 6843176
+      },
+      {
+        "declaration": "procedure LanPublicServerReconnection(masterid: integer)",
+        "kind": "function",
+        "target": 6843196
+      },
+      {
+        "declaration": "procedure LanPublicServerReconnectionBySID(sid: integer)",
+        "kind": "function",
+        "target": 6843224
+      },
+      {
+        "declaration": " function LanPublicServerIsReconnection(): boolean",
+        "kind": "function",
+        "target": 6843252
+      },
+      {
+        "declaration": "procedure LanPublicServerPingLock()",
+        "kind": "function",
+        "target": 6843272
+      },
+      {
+        "declaration": "procedure LanPublicServerPingUnlock()",
+        "kind": "function",
+        "target": 6843292
+      },
+      {
+        "declaration": " function LanPublicServerGetClientSocketHost: string",
+        "kind": "function",
+        "target": 6843312
+      },
+      {
+        "declaration": "procedure LanPublicServerSetClientSocketHost(const val: string)",
+        "kind": "function",
+        "target": 6843340
+      },
+      {
+        "declaration": " function LanPublicServerGetClientSocketPort: integer",
+        "kind": "function",
+        "target": 6843368
+      },
+      {
+        "declaration": "procedure LanPublicServerSetClientSocketPort(val: integer)",
+        "kind": "function",
+        "target": 6843388
+      },
+      {
+        "declaration": " function LanMyInfoSessionID: integer",
+        "kind": "function",
+        "target": 6843416
+      },
+      {
+        "declaration": "gLanEvent",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9455856
+      },
+      {
+        "declaration": "gLanUID",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9455860
+      },
+      {
+        "declaration": "leNone = 0",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leReady = 1",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leTerminated = 2",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leDisconnect = 3",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leConnect = 4",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leError = 5",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leParser = 6",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leClientInfo = 7",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leServerInfo = 8",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leLocalSrvList = 9",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShutdown = 10",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellGetAuth = 11",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellValidEmail = 12",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellInvalidEmail = 13",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellLogged = 14",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellCoreVersionFailed = 15",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellDataVersionFailed = 16",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellAuthClientFailed = 17",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellAuthBannedFailed = 18",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellAuthCDKeyFailed = 19",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellRegClientFailed = 20",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellRegCDKeyFailed = 21",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellRegDataFailed = 22",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellMessage = 23",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellSessionMessage = 24",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellSessionCreate = 25",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellSessionJoin = 26",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellSessionLeave = 29",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellSessionLock = 27",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellSessionClose = 28",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellSessionKick = 31",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellSessionInfo = 30",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellClientInfo = 32",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellClientConnected = 33",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellClientDisconnected = 34",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellClientUpdateInfo = 35",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellUpdateTopList = 36",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSessionParser = 37",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leShellServerInfo = 38",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leInvalidSynch = 39",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leGenerate = 40",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leLoaded = 41",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSessionRecreate = 42",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSessionRejoin = 43",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "lePingInfo 44",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSelectFriends 45",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSelectChats 46",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSelectClans 47",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSelectMembers 48",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSelectAdmins 49",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leSelectStats 50",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leGetSessions 51",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "leChecksumFailed 52",
+        "kind": "declaration"
+      }
+    ],
+    "return_status": 1,
+    "trace_sha256": "2e45fd454a1c0ab87e1e7bb255954882ed45f1b1f3129b62aaffd458f0bb8075",
+    "va": 6808608
+  },
+  {
+    "count": 211,
+    "events": [
+      {
+        "declaration": " function CurrentStateOwner(): Integer",
+        "kind": "function",
+        "target": 7090432
+      },
+      {
+        "declaration": " function CurrentState(): String",
+        "kind": "function",
+        "target": 7090468
+      },
+      {
+        "declaration": "procedure SwitchTo(const state: String)",
+        "kind": "function",
+        "target": 7090524
+      },
+      {
+        "declaration": "procedure ExecuteState(const state: String)",
+        "kind": "function",
+        "target": 7090548
+      },
+      {
+        "declaration": " function GetValueByName(const name: String): String",
+        "kind": "function",
+        "target": 7090572
+      },
+      {
+        "declaration": "procedure SetValueByName(const name: String; const value: String)",
+        "kind": "function",
+        "target": 7090600
+      },
+      {
+        "declaration": " function GetFloatValueByName(const name: String): Float",
+        "kind": "function",
+        "target": 7090628
+      },
+      {
+        "declaration": "procedure SetFloatValueByName(const name: String; value: Float)",
+        "kind": "function",
+        "target": 7090660
+      },
+      {
+        "declaration": " function GetIntValueByName(const name: String): Integer",
+        "kind": "function",
+        "target": 7090688
+      },
+      {
+        "declaration": "procedure SetIntValueByName(const name: String; value: Integer)",
+        "kind": "function",
+        "target": 7090712
+      },
+      {
+        "declaration": " function GetValidGameObjectHandle(gohandle: Integer): Boolean",
+        "kind": "function",
+        "target": 7090740
+      },
+      {
+        "declaration": " function GetBoolValueByName(const name: String): Boolean",
+        "kind": "function",
+        "target": 7090772
+      },
+      {
+        "declaration": "procedure SetBoolValueByName(const name: String; value: Boolean)",
+        "kind": "function",
+        "target": 7090796
+      },
+      {
+        "declaration": " function GetValueByIndex(index: Integer): String",
+        "kind": "function",
+        "target": 7090824
+      },
+      {
+        "declaration": "procedure SetValueByIndex(index: Integer; const value: String)",
+        "kind": "function",
+        "target": 7090852
+      },
+      {
+        "declaration": " function GetFloatValueByIndex(index: Integer): Float",
+        "kind": "function",
+        "target": 7090880
+      },
+      {
+        "declaration": "procedure SetFloatValueByIndex(index: Integer; value: Float)",
+        "kind": "function",
+        "target": 7090912
+      },
+      {
+        "declaration": " function GetIntValueByIndex(index: Integer): Integer",
+        "kind": "function",
+        "target": 7090940
+      },
+      {
+        "declaration": "procedure SetIntValueByIndex(index: Integer; value: Integer)",
+        "kind": "function",
+        "target": 7090964
+      },
+      {
+        "declaration": " function GetBoolValueByIndex(index: Integer): Boolean",
+        "kind": "function",
+        "target": 7090992
+      },
+      {
+        "declaration": "procedure SetBoolValueByIndex(index: Integer; value: Boolean)",
+        "kind": "function",
+        "target": 7091016
+      },
+      {
+        "declaration": "procedure DeleteVariableByIndex(index: Integer)",
+        "kind": "function",
+        "target": 7091044
+      },
+      {
+        "declaration": " function GetIndexByName(const name: String): Integer",
+        "kind": "function",
+        "target": 7091072
+      },
+      {
+        "declaration": " function GetNameByIndex(index: Integer): String",
+        "kind": "function",
+        "target": 7091100
+      },
+      {
+        "declaration": "procedure SetNameByIndex(index: Integer; const name: String)",
+        "kind": "function",
+        "target": 7091128
+      },
+      {
+        "declaration": "procedure SetVarsCount(count: Integer)",
+        "kind": "function",
+        "target": 7091156
+      },
+      {
+        "declaration": " function GetVarsCount(): Integer",
+        "kind": "function",
+        "target": 7091180
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorPush(x, y, z: Float)",
+        "kind": "function",
+        "target": 7091196
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorPop(var x: Float; var y: Float; var z: Float)",
+        "kind": "function",
+        "target": 7091244
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorSetValueByIndex(index: Integer; x, y, z: Float)",
+        "kind": "function",
+        "target": 7091296
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorGetValueByIndex(index: Integer; var x: Float; var y: Float; var z: Float)",
+        "kind": "function",
+        "target": 7091368
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorSwap(index0, index1: Integer)",
+        "kind": "function",
+        "target": 7091444
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorSetCount(count: Integer)",
+        "kind": "function",
+        "target": 7091512
+      },
+      {
+        "declaration": " function ArrayAffineVectorGetCount(): Integer",
+        "kind": "function",
+        "target": 7091536
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorClear()",
+        "kind": "function",
+        "target": 7091548
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorDeleteByRange(index0, index1: Integer)",
+        "kind": "function",
+        "target": 7091564
+      },
+      {
+        "declaration": "procedure ArrayAffineVectorDeleteByIndex(index: Integer)",
+        "kind": "function",
+        "target": 7091636
+      },
+      {
+        "declaration": "procedure ArrayPushValue(value: Integer)",
+        "kind": "function",
+        "target": 7091680
+      },
+      {
+        "declaration": " function ArrayPopValue(): Integer",
+        "kind": "function",
+        "target": 7091704
+      },
+      {
+        "declaration": "procedure ArraySetValueByIndex(index: Integer; value: Integer)",
+        "kind": "function",
+        "target": 7091720
+      },
+      {
+        "declaration": " function ArrayGetValueByIndex(index: Integer): Integer",
+        "kind": "function",
+        "target": 7091768
+      },
+      {
+        "declaration": " function ArrayGetIndexByValue(value: Integer): Integer",
+        "kind": "function",
+        "target": 7091816
+      },
+      {
+        "declaration": "procedure ArraySwapValues(index1: Integer; index2: Integer)",
+        "kind": "function",
+        "target": 7091840
+      },
+      {
+        "declaration": "procedure ArraySetDirectCount(count: Integer)",
+        "kind": "function",
+        "target": 7091908
+      },
+      {
+        "declaration": "procedure ArraySetCount(count: Integer)",
+        "kind": "function",
+        "target": 7091932
+      },
+      {
+        "declaration": " function ArrayGetCount(): Integer",
+        "kind": "function",
+        "target": 7092016
+      },
+      {
+        "declaration": "procedure ArrayClear()",
+        "kind": "function",
+        "target": 7092028
+      },
+      {
+        "declaration": "procedure ArrayDeleteItemsByRange(index1: Integer; index2: Integer)",
+        "kind": "function",
+        "target": 7092044
+      },
+      {
+        "declaration": "procedure ArrayDeleteItemByIndex(index: Integer)",
+        "kind": "function",
+        "target": 7092120
+      },
+      {
+        "declaration": "procedure ArrayFlip()",
+        "kind": "function",
+        "target": 7092164
+      },
+      {
+        "declaration": "procedure ArraySort(grow: Boolean)",
+        "kind": "function",
+        "target": 7092304
+      },
+      {
+        "declaration": "procedure ClearVariables()",
+        "kind": "function",
+        "target": 7092664
+      },
+      {
+        "declaration": " function GetValueExistedByIndex(index: Integer): Boolean",
+        "kind": "function",
+        "target": 7092684
+      },
+      {
+        "declaration": " function GetValueExistedByName(const name: String): Boolean",
+        "kind": "function",
+        "target": 7092708
+      },
+      {
+        "declaration": "procedure StateMachineClearVariables(const handle: Integer)",
+        "kind": "function",
+        "target": 7092732
+      },
+      {
+        "declaration": "procedure StateMachineClear(const handle: Integer)",
+        "kind": "function",
+        "target": 7092760
+      },
+      {
+        "declaration": "procedure StateMachineClearStates(const handle: Integer)",
+        "kind": "function",
+        "target": 7092788
+      },
+      {
+        "declaration": "procedure StateMachineStateAdd(const handle: Integer; const state: String)",
+        "kind": "function",
+        "target": 7092816
+      },
+      {
+        "declaration": "procedure StateMachineStateAddCodeLine(const handle: Integer; const state, codeline: String)",
+        "kind": "function",
+        "target": 7092864
+      },
+      {
+        "declaration": "procedure StateMachineLoadFromFile(const handle: Integer; const filename: String)",
+        "kind": "function",
+        "target": 7092944
+      },
+      {
+        "declaration": " function GetStateMachineFileName(const handle: Integer): String",
+        "kind": "function",
+        "target": 7092980
+      },
+      {
+        "declaration": " function StateMachineLibraryGet(const filename: String): Integer",
+        "kind": "function",
+        "target": 7093020
+      },
+      {
+        "declaration": " function StateMachineLibraryGetOrAdd(const filename: String): Integer",
+        "kind": "function",
+        "target": 7093048
+      },
+      {
+        "declaration": " function StateMachineLibraryGetOrAddExt(const filename: String; const compile: Boolean; const compilestate: String): Integer",
+        "kind": "function",
+        "target": 7093076
+      },
+      {
+        "declaration": " function StateMachineCurrentState(const handle: Integer): String",
+        "kind": "function",
+        "target": 7093160
+      },
+      {
+        "declaration": "procedure StateMachineSwitchTo(const handle: Integer; const state: String)",
+        "kind": "function",
+        "target": 7093224
+      },
+      {
+        "declaration": "procedure StateMachineExecuteState(const handle: Integer; const state: String; const taghandle: Integer)",
+        "kind": "function",
+        "target": 7093256
+      },
+      {
+        "declaration": " function StateMachineGetValueByName(const handle: Integer; const name: String): String",
+        "kind": "function",
+        "target": 7093308
+      },
+      {
+        "declaration": "procedure StateMachineSetValueByName(const handle: Integer; const name: String; const value: String)",
+        "kind": "function",
+        "target": 7093364
+      },
+      {
+        "declaration": " function StateMachineGetFloatValueByName(const handle: Integer; const name: String): Float",
+        "kind": "function",
+        "target": 7093400
+      },
+      {
+        "declaration": "procedure StateMachineSetFloatValueByName(const handle: Integer; const name: String; value: Float)",
+        "kind": "function",
+        "target": 7093448
+      },
+      {
+        "declaration": " function StateMachineGetIntValueByName(const handle: Integer; const name: String): Integer",
+        "kind": "function",
+        "target": 7093484
+      },
+      {
+        "declaration": "procedure StateMachineSetIntValueByName(const handle: Integer; const name: String; value: Integer)",
+        "kind": "function",
+        "target": 7093520
+      },
+      {
+        "declaration": " function StateMachineGetBoolValueByName(const handle: Integer; const name: String): Boolean",
+        "kind": "function",
+        "target": 7093556
+      },
+      {
+        "declaration": "procedure StateMachineSetBoolValueByName(const handle: Integer; const name: String; value: Boolean)",
+        "kind": "function",
+        "target": 7093592
+      },
+      {
+        "declaration": " function StateMachineGetValueByIndex(const handle: Integer; const index: Integer): String",
+        "kind": "function",
+        "target": 7093628
+      },
+      {
+        "declaration": "procedure StateMachineSetValueByIndex(const handle: Integer; const index: Integer; const value: String)",
+        "kind": "function",
+        "target": 7093684
+      },
+      {
+        "declaration": " function StateMachineGetFloatValueByIndex(const handle: Integer; const index: Integer): Float",
+        "kind": "function",
+        "target": 7093720
+      },
+      {
+        "declaration": "procedure StateMachineSetFloatValueByIndex(const handle: Integer; const index: Integer; value: Float)",
+        "kind": "function",
+        "target": 7093768
+      },
+      {
+        "declaration": " function StateMachineGetIntValueByIndex(const handle: Integer; const index: Integer): Integer",
+        "kind": "function",
+        "target": 7093804
+      },
+      {
+        "declaration": "procedure StateMachineSetIntValueByIndex(const handle: Integer; const index: Integer; value: Integer)",
+        "kind": "function",
+        "target": 7093840
+      },
+      {
+        "declaration": " function StateMachineGetBoolValueByIndex(const handle: Integer; const index: Integer): Boolean",
+        "kind": "function",
+        "target": 7093876
+      },
+      {
+        "declaration": "procedure StateMachineSetBoolValueByIndex(const handle: Integer; const index: Integer; value: Boolean)",
+        "kind": "function",
+        "target": 7093912
+      },
+      {
+        "declaration": "procedure StateMachineDeleteVariableByIndex(const handle: Integer; const index: Integer)",
+        "kind": "function",
+        "target": 7093948
+      },
+      {
+        "declaration": " function StateMachineGetIndexByName(const handle: Integer; const name: String): Integer",
+        "kind": "function",
+        "target": 7093984
+      },
+      {
+        "declaration": " function StateMachineGetNameByIndex(const handle: Integer; const index: Integer): String",
+        "kind": "function",
+        "target": 7094028
+      },
+      {
+        "declaration": "procedure StateMachineSetNameByIndex(const handle: Integer; const index: Integer; const name: String)",
+        "kind": "function",
+        "target": 7094072
+      },
+      {
+        "declaration": "procedure StateMachineSetVarsCount(const handle: Integer; const count: Integer)",
+        "kind": "function",
+        "target": 7094108
+      },
+      {
+        "declaration": " function StateMachineGetVarsCount(const handle: Integer): Integer",
+        "kind": "function",
+        "target": 7094140
+      },
+      {
+        "declaration": " function StateMachineGetFileScript(const handle: Integer): String",
+        "kind": "function",
+        "target": 7094176
+      },
+      {
+        "declaration": " function GetCurrentStateMachineHandle(): Integer",
+        "kind": "function",
+        "target": 7094228
+      },
+      {
+        "declaration": " function StateMachineLibraryInstrMD5Checksum(): string",
+        "kind": "function",
+        "target": 7094240
+      },
+      {
+        "declaration": " function StateMachineLibraryCodeMD5Checksum(): string",
+        "kind": "function",
+        "target": 7094264
+      },
+      {
+        "declaration": " function StateMachineLibraryInstrSize(): Integer",
+        "kind": "function",
+        "target": 7094288
+      },
+      {
+        "declaration": " function StateMachineLibraryCodeSize(): Integer",
+        "kind": "function",
+        "target": 7094304
+      },
+      {
+        "declaration": " function StateMachineGlobalInstrSize(): Integer",
+        "kind": "function",
+        "target": 7094320
+      },
+      {
+        "declaration": " function StateMachineGlobalCodeSize(): Integer",
+        "kind": "function",
+        "target": 7094336
+      },
+      {
+        "declaration": "procedure StateMachineLibraryCompile()",
+        "kind": "function",
+        "target": 7094352
+      },
+      {
+        "declaration": "procedure StateMachineLibraryFlush()",
+        "kind": "function",
+        "target": 7094500
+      },
+      {
+        "declaration": "procedure StateMachineLoadGlobal()",
+        "kind": "function",
+        "target": 7094648
+      },
+      {
+        "declaration": "procedure StateMachineReloadGlobal()",
+        "kind": "function",
+        "target": 7094828
+      },
+      {
+        "declaration": "procedure StateMachineGlobalVariablesSaveToParser(const handle: Integer; const justkey: String; const excludeprivate, addchild: Boolean)",
+        "kind": "function",
+        "target": 7095008
+      },
+      {
+        "declaration": "procedure StateMachineGlobalVariablesLoadFromParser(const handle: Integer; const justkey: String; const excludeprivate, findkey: Boolean)",
+        "kind": "function",
+        "target": 7095064
+      },
+      {
+        "declaration": "procedure StateMachineGlobalVariablesLoadFromStack(const statemachinehandle: Integer; const keyclass, keyvar: String)",
+        "kind": "function",
+        "target": 7095116
+      },
+      {
+        "declaration": "procedure StateMachineGlobalVariablesSaveToStack(const statemachinehandle: Integer; const keyclass, keyvar: String)",
+        "kind": "function",
+        "target": 7095164
+      },
+      {
+        "declaration": " function GetAddrFunction(const func: String): Integer",
+        "kind": "function",
+        "target": 7095212
+      },
+      {
+        "declaration": " function GetAddrGlobal(const keyclass, keyvar: String): Integer",
+        "kind": "function",
+        "target": 7095256
+      },
+      {
+        "declaration": " function GetAddrInteger(var v: Integer): Integer",
+        "kind": "function",
+        "target": 7095280
+      },
+      {
+        "declaration": " function GetAddrFloat(var v: Float): Integer",
+        "kind": "function",
+        "target": 7095292
+      },
+      {
+        "declaration": " function GetAddrString(var v: String): Integer",
+        "kind": "function",
+        "target": 7095304
+      },
+      {
+        "declaration": " function GetAddrBoolean(var v: Boolean): Integer",
+        "kind": "function",
+        "target": 7095316
+      },
+      {
+        "declaration": " function GetAddrPointer(var v: Pointer): Integer",
+        "kind": "function",
+        "target": 7095328
+      },
+      {
+        "declaration": " function GetAddrByte(var v: Byte): Integer",
+        "kind": "function",
+        "target": 7095340
+      },
+      {
+        "declaration": " function GetAddrChar(var v: Char): Integer",
+        "kind": "function",
+        "target": 7095352
+      },
+      {
+        "declaration": " function GetAddrWord(var v: Word): Integer",
+        "kind": "function",
+        "target": 7095364
+      },
+      {
+        "declaration": " function GetPtrFunction(const func: String): Pointer",
+        "kind": "function",
+        "target": 7095376
+      },
+      {
+        "declaration": " function GetPtrGlobal(const keyclass, keyvar: String): Pointer",
+        "kind": "function",
+        "target": 7095420
+      },
+      {
+        "declaration": " function GetPtrInteger(var v: Integer): Pointer",
+        "kind": "function",
+        "target": 7095444
+      },
+      {
+        "declaration": " function GetPtrFloat(var v: Float): Pointer",
+        "kind": "function",
+        "target": 7095456
+      },
+      {
+        "declaration": " function GetPtrString(var v: String): Pointer",
+        "kind": "function",
+        "target": 7095468
+      },
+      {
+        "declaration": " function GetPtrBoolean(var v: Boolean): Pointer",
+        "kind": "function",
+        "target": 7095480
+      },
+      {
+        "declaration": " function GetPtrPointer(var v: Pointer): Pointer",
+        "kind": "function",
+        "target": 7095492
+      },
+      {
+        "declaration": " function GetPtrByte(var v: Byte): Pointer",
+        "kind": "function",
+        "target": 7095504
+      },
+      {
+        "declaration": " function GetPtrChar(var v: Char): Pointer",
+        "kind": "function",
+        "target": 7095516
+      },
+      {
+        "declaration": " function GetPtrWord(var v: Word): Pointer",
+        "kind": "function",
+        "target": 7095528
+      },
+      {
+        "declaration": " function AddrToPointer(const addr: Integer): Pointer",
+        "kind": "function",
+        "target": 7095540
+      },
+      {
+        "declaration": " function PointerToAddr(const p: Pointer): Integer",
+        "kind": "function",
+        "target": 7095552
+      },
+      {
+        "declaration": "procedure GetMem(var p: Pointer; size: Integer)",
+        "kind": "function",
+        "target": 7095564
+      },
+      {
+        "declaration": "procedure ReallocMem(var p: Pointer; size: Integer)",
+        "kind": "function",
+        "target": 7095624
+      },
+      {
+        "declaration": "procedure FreeMem(const p: Pointer)",
+        "kind": "function",
+        "target": 7095684
+      },
+      {
+        "declaration": "procedure MoveMem(const source: Pointer; var dest: Pointer; count: Integer)",
+        "kind": "function",
+        "target": 7095744
+      },
+      {
+        "declaration": "procedure FillMem(var p: Pointer; size, val: Integer)",
+        "kind": "function",
+        "target": 7095820
+      },
+      {
+        "declaration": " function Assigned(const p: Pointer): Boolean",
+        "kind": "function",
+        "target": 7095888
+      },
+      {
+        "declaration": "procedure StateMachineRegisterUnitsToLog(funcs, consts, vars, types: Boolean)",
+        "kind": "function",
+        "target": 7095904
+      },
+      {
+        "declaration": "procedure StateMachineReloadScript(const filescript: String)",
+        "kind": "function",
+        "target": 7096524
+      },
+      {
+        "declaration": "procedure StateMachineReloadLibrary",
+        "kind": "function",
+        "target": 7096552
+      },
+      {
+        "declaration": "procedure StateMachineReloadGUI",
+        "kind": "function",
+        "target": 7096572
+      },
+      {
+        "declaration": "procedure EvaluateCode(const code: String)",
+        "kind": "function",
+        "target": 7096844
+      },
+      {
+        "declaration": " function EvaluateFile(const filename: String): Boolean",
+        "kind": "function",
+        "target": 7096864
+      },
+      {
+        "declaration": " function EvaluateCodeThread(const code: String): Boolean",
+        "kind": "function",
+        "target": 7096884
+      },
+      {
+        "declaration": " function EvaluateFileThread(const filename: String): Boolean",
+        "kind": "function",
+        "target": 7096904
+      },
+      {
+        "declaration": "procedure LockThreadAcquire",
+        "kind": "function",
+        "target": 7096924
+      },
+      {
+        "declaration": "procedure LockThreadRelease",
+        "kind": "function",
+        "target": 7096956
+      },
+      {
+        "declaration": " function RefreshFileList(const path: String): Integer",
+        "kind": "function",
+        "target": 7096988
+      },
+      {
+        "declaration": " function GetFileListNameByIndex(const index: Integer): String",
+        "kind": "function",
+        "target": 7097008
+      },
+      {
+        "declaration": " function StateMachineGetMapSMHandle: Integer",
+        "kind": "function",
+        "target": 7097072
+      },
+      {
+        "declaration": " function StateMachineGetGUISMHandle: Integer",
+        "kind": "function",
+        "target": 7097088
+      },
+      {
+        "declaration": " function StateMachineGetGrpSMHandle(const racename: String): Integer",
+        "kind": "function",
+        "target": 7097108
+      },
+      {
+        "declaration": " function StateMachineGetPlrSMHandle(const racename: String): Integer",
+        "kind": "function",
+        "target": 7097148
+      },
+      {
+        "declaration": " function StateMachineGetObjSMHandle(const racename, basename: String): Integer",
+        "kind": "function",
+        "target": 7097188
+      },
+      {
+        "declaration": " function StateMachineGetGrpSMHandleByRaceInd(const raceind: Integer): Integer",
+        "kind": "function",
+        "target": 7097268
+      },
+      {
+        "declaration": " function StateMachineGetPlrSMHandleByRaceInd(const raceind: Integer): Integer",
+        "kind": "function",
+        "target": 7097308
+      },
+      {
+        "declaration": " function StateMachineGetObjSMHandleByRaceInd(const raceind: Integer; const basename: String): Integer",
+        "kind": "function",
+        "target": 7097348
+      },
+      {
+        "declaration": " function StateMachineGetOwnerHndByHandle(const smhnd: Integer): Integer",
+        "kind": "function",
+        "target": 7097444
+      },
+      {
+        "declaration": " function StateMachineGetStateNameByInd(const smhnd, stateind: Integer): String",
+        "kind": "function",
+        "target": 7097476
+      },
+      {
+        "declaration": " function StateMachineGetStateIndByName(const smhnd: Integer; const statename: String): Integer",
+        "kind": "function",
+        "target": 7097532
+      },
+      {
+        "declaration": " function StateMachineGetStateHndByInd(const smhnd, stateind: Integer): Integer",
+        "kind": "function",
+        "target": 7097572
+      },
+      {
+        "declaration": " function StateMachineGetStateHndByName(const smhnd: Integer; const statename: String): Integer",
+        "kind": "function",
+        "target": 7097616
+      },
+      {
+        "declaration": "procedure StateMachineExecuteByInd(const smhnd, stateind: Integer)",
+        "kind": "function",
+        "target": 7097660
+      },
+      {
+        "declaration": "procedure StateExecuteByHnd(const smhnd, statehnd: Integer)",
+        "kind": "function",
+        "target": 7097692
+      },
+      {
+        "declaration": "procedure StateExecuteTagByHnd(const smhnd, statehnd, taghandle: Integer)",
+        "kind": "function",
+        "target": 7097748
+      },
+      {
+        "declaration": "procedure StateDirectExecuteByHnd(const smhnd, statehnd: Integer)",
+        "kind": "function",
+        "target": 7097808
+      },
+      {
+        "declaration": "procedure StateDirectExecuteTagByHnd(const smhnd, statehnd, taghandle: Integer)",
+        "kind": "function",
+        "target": 7097864
+      },
+      {
+        "declaration": " function StateMachineGetArgsCount(const smhnd: Integer): Integer",
+        "kind": "function",
+        "target": 7097924
+      },
+      {
+        "declaration": " function StateMachineGetArgIndByKey(const smhnd: Integer; const key: String; const size: Integer): Integer",
+        "kind": "function",
+        "target": 7097968
+      },
+      {
+        "declaration": " function StateMachineGetArgKeyByInd(const smhnd, argind: Integer): String",
+        "kind": "function",
+        "target": 7098020
+      },
+      {
+        "declaration": "procedure StateMachineGetArgInfoByInd(const smhnd, argind: Integer; var key: String; var size: Integer; var typ: String; var enbl: Boolean)",
+        "kind": "function",
+        "target": 7098104
+      },
+      {
+        "declaration": " function StateMachineGetArgDataByInd(const smhnd, argind: Integer): Pointer",
+        "kind": "function",
+        "target": 7098252
+      },
+      {
+        "declaration": "procedure StateMachineSetArgDataByInd(const smhnd, argind: Integer; data: Pointer)",
+        "kind": "function",
+        "target": 7098300
+      },
+      {
+        "declaration": " function StateGetArgsCount(const statehnd: Integer): Integer",
+        "kind": "function",
+        "target": 7098380
+      },
+      {
+        "declaration": " function StateGetArgIndByKey(const statehnd: Integer; const key: String; const size: Integer): Integer",
+        "kind": "function",
+        "target": 7098416
+      },
+      {
+        "declaration": " function StateGetArgKeyByInd(const statehnd, argind: Integer): String",
+        "kind": "function",
+        "target": 7098456
+      },
+      {
+        "declaration": "procedure StateGetArgInfoByInd(const statehnd, argind: Integer; var key: String; var size: Integer; var typ: String; var enbl: Boolean)",
+        "kind": "function",
+        "target": 7098600
+      },
+      {
+        "declaration": " function StateGetArgDataByInd(const smhnd, statehnd, argind: Integer): Pointer",
+        "kind": "function",
+        "target": 7098820
+      },
+      {
+        "declaration": "procedure StateSetArgDataByInd(const smhnd, statehnd, argind: Integer; data: Pointer)",
+        "kind": "function",
+        "target": 7098928
+      },
+      {
+        "declaration": " function GetStateOwnerStateMachineHandle(const statehnd: Integer): Integer",
+        "kind": "function",
+        "target": 7099060
+      },
+      {
+        "declaration": " function GetGameObjectStateMachineHandle(const gohnd: Integer): Integer",
+        "kind": "function",
+        "target": 7099100
+      },
+      {
+        "declaration": " function GetGroupStateMachineHandle(const grhnd: Integer): Integer",
+        "kind": "function",
+        "target": 7099140
+      },
+      {
+        "declaration": " function GetPlayerStateMachineHandle(const plhnd: Integer): Integer",
+        "kind": "function",
+        "target": 7099172
+      },
+      {
+        "declaration": " function GetCurrentStateHandle: Integer",
+        "kind": "function",
+        "target": 7099204
+      },
+      {
+        "declaration": " function GetCurrentStateName: String",
+        "kind": "function",
+        "target": 7099216
+      },
+      {
+        "declaration": " function GetCurrentStateIndex: Integer",
+        "kind": "function",
+        "target": 7099264
+      },
+      {
+        "declaration": " function GetCurrentStateFileName: String",
+        "kind": "function",
+        "target": 7099276
+      },
+      {
+        "declaration": " function GetCurrentStateMachineFileName: String",
+        "kind": "function",
+        "target": 7099364
+      },
+      {
+        "declaration": " function GetCurrentStateIsUsedFile: Boolean",
+        "kind": "function",
+        "target": 7099392
+      },
+      {
+        "declaration": " function GetCurrentStateUsedFileName: String",
+        "kind": "function",
+        "target": 7099428
+      },
+      {
+        "declaration": " function GetTagObjectByStateMachine(const smhnd: Integer): Integer",
+        "kind": "function",
+        "target": 7099484
+      },
+      {
+        "declaration": " function CreateTypeBase(const typ: Pointer): Pointer",
+        "kind": "function",
+        "target": 7099516
+      },
+      {
+        "declaration": "procedure DestroyTypeBase(const typ: Pointer; var addr: Pointer)",
+        "kind": "function",
+        "target": 7099548
+      },
+      {
+        "declaration": "procedure ConstructorTypeBase(const typ, addr: Pointer)",
+        "kind": "function",
+        "target": 7099576
+      },
+      {
+        "declaration": "procedure DestructorTypeBase(const typ, addr: Pointer)",
+        "kind": "function",
+        "target": 7099600
+      },
+      {
+        "declaration": " function GetTypeNameByTypeBase(const typ: Pointer): String",
+        "kind": "function",
+        "target": 7099624
+      },
+      {
+        "declaration": " function GetTypeBaseByTypeName(const typnam: String; const findinserialtypes: Boolean): Pointer",
+        "kind": "function",
+        "target": 7099664
+      },
+      {
+        "declaration": " function GetStreamSizeTypeBase(const typ, addr: Pointer; const nam: String; const sm: Integer; useproc: boolean): Integer",
+        "kind": "function",
+        "target": 7099732
+      },
+      {
+        "declaration": "procedure SaveStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: String; const sm: Integer; useproc: boolean)",
+        "kind": "function",
+        "target": 7099768
+      },
+      {
+        "declaration": "procedure LoadStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: String; const sm: Integer; useproc: boolean)",
+        "kind": "function",
+        "target": 7099808
+      },
+      {
+        "declaration": "procedure MergeStreamTypeBase(const fs: Integer; const typdst, addr: Pointer; const nam: String; const sm: Integer; useproc: boolean; const typsrc: Pointer; const compared: boolean)",
+        "kind": "function",
+        "target": 7099848
+      },
+      {
+        "declaration": "procedure SeekStreamTypeBase(const fs: Integer; const typ: Pointer; const nam: String; const sm: Integer; useproc: boolean)",
+        "kind": "function",
+        "target": 7099896
+      },
+      {
+        "declaration": " function DScriptIsSameTypeBase(const typ1, typ2: Pointer; const compared: Boolean): Boolean",
+        "kind": "function",
+        "target": 7099932
+      },
+      {
+        "declaration": "procedure DScriptAssignDataTypeBase(const typsrc, typdst, addrsrc, addrdst: Pointer; const compared: Boolean)",
+        "kind": "function",
+        "target": 7099960
+      },
+      {
+        "declaration": "procedure SaveClassToFile(const filename, classname: String)",
+        "kind": "function",
+        "target": 7099996
+      },
+      {
+        "declaration": "procedure MachineLibrarySaveSerialsToFile(const filename: String)",
+        "kind": "function",
+        "target": 7100096
+      },
+      {
+        "declaration": "procedure MachineLibraryToSerialTypes(const clean: Boolean)",
+        "kind": "function",
+        "target": 7100124
+      },
+      {
+        "declaration": "procedure SerializedToSerialTypes(const clean: Boolean)",
+        "kind": "function",
+        "target": 7100144
+      },
+      {
+        "declaration": "procedure CleanSerialTypes",
+        "kind": "function",
+        "target": 7100164
+      },
+      {
+        "declaration": "procedure ArgumentsToSerialTypes(const smhnd: Integer)",
+        "kind": "function",
+        "target": 7100176
+      },
+      {
+        "declaration": "procedure SaveSerialToParser(const parserhnd: Integer; clean: Boolean)",
+        "kind": "function",
+        "target": 7100216
+      },
+      {
+        "declaration": "procedure LoadSerialFromParser(const parserhnd: Integer; clean: Boolean)",
+        "kind": "function",
+        "target": 7100260
+      },
+      {
+        "declaration": " function SizeOfSerialTypes: Integer",
+        "kind": "function",
+        "target": 7100304
+      },
+      {
+        "declaration": "nil=0",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "null=0",
+        "kind": "declaration"
+      }
+    ],
+    "return_status": 1,
+    "trace_sha256": "6d62e6d0ec966b9087ed536f7ba9b5ce4ea87036aa8b341f4fdef8b6323f45b7",
+    "va": 7070992
+  },
+  {
+    "count": 297,
+    "events": [
+      {
+        "declaration": " function ExtractFileName(const afile: String): String",
+        "kind": "function",
+        "target": 6351348
+      },
+      {
+        "declaration": " function ExtractFileExt(const afile: String): String",
+        "kind": "function",
+        "target": 6351440
+      },
+      {
+        "declaration": " function ExtractFilePath(const afile: String): String",
+        "kind": "function",
+        "target": 6351460
+      },
+      {
+        "declaration": " function IsFileExists(const afile: String): Boolean",
+        "kind": "function",
+        "target": 6351480
+      },
+      {
+        "declaration": " function FileAge(const filename: String): Integer",
+        "kind": "function",
+        "target": 6351496
+      },
+      {
+        "declaration": " function DateTimeNow(const format: String): String",
+        "kind": "function",
+        "target": 6351512
+      },
+      {
+        "declaration": " function DateTimeFormat(const format: String; const datetime: Integer): String",
+        "kind": "function",
+        "target": 6351544
+      },
+      {
+        "declaration": "procedure Sleep(const milisecvalue: Integer)",
+        "kind": "function",
+        "target": 6347252
+      },
+      {
+        "declaration": "procedure SafeTrace(const msg: String)",
+        "kind": "function",
+        "target": 6347268
+      },
+      {
+        "declaration": "procedure SafeLog(const msg: String)",
+        "kind": "function",
+        "target": 6347276
+      },
+      {
+        "declaration": "procedure SafeLogEx(const msg: String)",
+        "kind": "function",
+        "target": 6347352
+      },
+      {
+        "declaration": "procedure SafeErrorLog(const msg: String)",
+        "kind": "function",
+        "target": 6347428
+      },
+      {
+        "declaration": "procedure SafeTimeLog(const msg: String)",
+        "kind": "function",
+        "target": 6347504
+      },
+      {
+        "declaration": "procedure SafeLogOpen(const msg: String)",
+        "kind": "function",
+        "target": 6347580
+      },
+      {
+        "declaration": "procedure SafeLogClose()",
+        "kind": "function",
+        "target": 6347712
+      },
+      {
+        "declaration": "procedure Trace(const msg: String)",
+        "kind": "function",
+        "target": 6347728
+      },
+      {
+        "declaration": "procedure Log(const msg: String)",
+        "kind": "function",
+        "target": 6347736
+      },
+      {
+        "declaration": "procedure LogEx(const msg: String)",
+        "kind": "function",
+        "target": 6347800
+      },
+      {
+        "declaration": "procedure ErrorLog(const msg: String)",
+        "kind": "function",
+        "target": 6347864
+      },
+      {
+        "declaration": "procedure TimeLog(const msg: String)",
+        "kind": "function",
+        "target": 6347928
+      },
+      {
+        "declaration": "procedure LogOpen(const msg: String)",
+        "kind": "function",
+        "target": 6347992
+      },
+      {
+        "declaration": "procedure LogClose()",
+        "kind": "function",
+        "target": 6348112
+      },
+      {
+        "declaration": "procedure TimeLogReset()",
+        "kind": "function",
+        "target": 6348120
+      },
+      {
+        "declaration": "procedure LogClear()",
+        "kind": "function",
+        "target": 6348128
+      },
+      {
+        "declaration": "procedure LogCreateWnd()",
+        "kind": "function",
+        "target": 6348136
+      },
+      {
+        "declaration": "procedure LogReleaseWnd()",
+        "kind": "function",
+        "target": 6348144
+      },
+      {
+        "declaration": " function IsLogWndCreated: Boolean",
+        "kind": "function",
+        "target": 6348152
+      },
+      {
+        "declaration": "procedure LogDisabled(dis: Boolean)",
+        "kind": "function",
+        "target": 6348164
+      },
+      {
+        "declaration": " function IsLogDisabled: Boolean",
+        "kind": "function",
+        "target": 6348180
+      },
+      {
+        "declaration": "procedure LogGlobalDisabled(dis: Boolean)",
+        "kind": "function",
+        "target": 6348188
+      },
+      {
+        "declaration": " function IsLogGlobalDisabled: Boolean",
+        "kind": "function",
+        "target": 6348204
+      },
+      {
+        "declaration": "procedure LogVisible(vis: Boolean)",
+        "kind": "function",
+        "target": 6348212
+      },
+      {
+        "declaration": " function IsLogVisible: Boolean",
+        "kind": "function",
+        "target": 6348256
+      },
+      {
+        "declaration": " function IsGameObjectByHandle(gohandle: Integer): Boolean",
+        "kind": "function",
+        "target": 6348268
+      },
+      {
+        "declaration": " function IsGroupByHandle(grhandle: Integer): Boolean",
+        "kind": "function",
+        "target": 6348296
+      },
+      {
+        "declaration": " function IsPlayerByHandle(plhandle: Integer): Boolean",
+        "kind": "function",
+        "target": 6348324
+      },
+      {
+        "declaration": " function IsElementByHandle(index: Integer): Boolean",
+        "kind": "function",
+        "target": 6348352
+      },
+      {
+        "declaration": " function GetObjectClassNameByHandle(ahandle: Integer): String",
+        "kind": "function",
+        "target": 6348380
+      },
+      {
+        "declaration": " function SameText(const s1: String; const s2: String): Boolean",
+        "kind": "function",
+        "target": 6348448
+      },
+      {
+        "declaration": " function StrPos(const substr: String; const source: String): Integer",
+        "kind": "function",
+        "target": 6348468
+      },
+      {
+        "declaration": " function StrPosEx(const substr: String; const source: String; posfrom: Integer): Integer",
+        "kind": "function",
+        "target": 6348572
+      },
+      {
+        "declaration": " function StrExists(const source: String; const substr: String): Boolean",
+        "kind": "function",
+        "target": 6348680
+      },
+      {
+        "declaration": " function SubStr(const source: String; aindex, acount: Integer): String",
+        "kind": "function",
+        "target": 6348788
+      },
+      {
+        "declaration": " function StrReplace(const instr, whatstr, tostr: String): String",
+        "kind": "function",
+        "target": 6348816
+      },
+      {
+        "declaration": " function StrLength(const str: String): Integer",
+        "kind": "function",
+        "target": 6348852
+      },
+      {
+        "declaration": " function StrToUpperCase(const str: String): String",
+        "kind": "function",
+        "target": 6348868
+      },
+      {
+        "declaration": " function StrToLowerCase(const str: String): String",
+        "kind": "function",
+        "target": 6348888
+      },
+      {
+        "declaration": " function StrTrim(const str: String): String",
+        "kind": "function",
+        "target": 6348908
+      },
+      {
+        "declaration": " function Chr(const val: Byte): Char",
+        "kind": "function",
+        "target": 6348928
+      },
+      {
+        "declaration": " function Ord(const val: String): Byte",
+        "kind": "function",
+        "target": 6348940
+      },
+      {
+        "declaration": " function UIntToStr(const n: pointer): string",
+        "kind": "function",
+        "target": 6348972
+      },
+      {
+        "declaration": " function Int64ToStr(const n: pointer): string",
+        "kind": "function",
+        "target": 6349024
+      },
+      {
+        "declaration": " function UInt64ToStr(const n: pointer): string",
+        "kind": "function",
+        "target": 6349072
+      },
+      {
+        "declaration": " function IntToStr(val: Integer): String",
+        "kind": "function",
+        "target": 6349120
+      },
+      {
+        "declaration": " function BoolToStr(val: Boolean): String",
+        "kind": "function",
+        "target": 6349140
+      },
+      {
+        "declaration": " function FloatToStr(val: Float): String",
+        "kind": "function",
+        "target": 6349160
+      },
+      {
+        "declaration": " function StrToInt(const val: String): Integer",
+        "kind": "function",
+        "target": 6349188
+      },
+      {
+        "declaration": " function StrToBool(const val: String): Boolean",
+        "kind": "function",
+        "target": 6349208
+      },
+      {
+        "declaration": " function StrToFloat(const val: String): Float",
+        "kind": "function",
+        "target": 6349228
+      },
+      {
+        "declaration": " function Round(const val: Float): Integer",
+        "kind": "function",
+        "target": 6349260
+      },
+      {
+        "declaration": " function Trunc(const val: Float): Integer",
+        "kind": "function",
+        "target": 6349276
+      },
+      {
+        "declaration": " function Floor(const val: Float): Integer",
+        "kind": "function",
+        "target": 6349292
+      },
+      {
+        "declaration": " function Ceil(const val: Float): Integer",
+        "kind": "function",
+        "target": 6349308
+      },
+      {
+        "declaration": " function MathCeil(const val: Float): Integer",
+        "kind": "function",
+        "target": 6349324
+      },
+      {
+        "declaration": " function Abs(const val: Float): Float",
+        "kind": "function",
+        "target": 6349348
+      },
+      {
+        "declaration": " function Max(const a, b: Integer): Integer",
+        "kind": "function",
+        "target": 6349372
+      },
+      {
+        "declaration": " function Min(const a, b: Integer): Integer",
+        "kind": "function",
+        "target": 6349392
+      },
+      {
+        "declaration": " function MaxFloat(const a, b: Float): Float",
+        "kind": "function",
+        "target": 6349412
+      },
+      {
+        "declaration": " function MinFloat(const a, b: Float): Float",
+        "kind": "function",
+        "target": 6349452
+      },
+      {
+        "declaration": "procedure Inc(var a: Integer; b: Integer)",
+        "kind": "function",
+        "target": 6349492
+      },
+      {
+        "declaration": "procedure Dec(var a: Integer; b: Integer)",
+        "kind": "function",
+        "target": 6349508
+      },
+      {
+        "declaration": " function Lerp(const a, b, t: Float): Float",
+        "kind": "function",
+        "target": 6349524
+      },
+      {
+        "declaration": " function RandomExt(): Float",
+        "kind": "function",
+        "target": 6354508
+      },
+      {
+        "declaration": " function GetRandomKey: Integer",
+        "kind": "function",
+        "target": 6354588
+      },
+      {
+        "declaration": "procedure SetRandomKey(key: Integer)",
+        "kind": "function",
+        "target": 6354596
+      },
+      {
+        "declaration": "procedure GetRandomExtKey64(var key0: Integer; var key1: Integer)",
+        "kind": "function",
+        "target": 6354620
+      },
+      {
+        "declaration": "procedure SetRandomExtKey64(const key0, key1: Integer)",
+        "kind": "function",
+        "target": 6354652
+      },
+      {
+        "declaration": " function Sqrt(const val: Float): Float",
+        "kind": "function",
+        "target": 6349556
+      },
+      {
+        "declaration": " function Sqr(const val: Float): Float",
+        "kind": "function",
+        "target": 6349580
+      },
+      {
+        "declaration": " function Sin(const val: Float): Float",
+        "kind": "function",
+        "target": 6349604
+      },
+      {
+        "declaration": " function Cos(const val: Float): Float",
+        "kind": "function",
+        "target": 6349628
+      },
+      {
+        "declaration": " function Tan(const val: Float): Float",
+        "kind": "function",
+        "target": 6349652
+      },
+      {
+        "declaration": " function ArcSin(const val: Float): Float",
+        "kind": "function",
+        "target": 6349676
+      },
+      {
+        "declaration": " function ArcCos(const val: Float): Float",
+        "kind": "function",
+        "target": 6349700
+      },
+      {
+        "declaration": " function ArcTan(const val: Float): Float",
+        "kind": "function",
+        "target": 6349724
+      },
+      {
+        "declaration": " function Clamp(const val, min, max: Float): Float",
+        "kind": "function",
+        "target": 6349748
+      },
+      {
+        "declaration": " function ClampInt(const val, min, max: Integer): Integer",
+        "kind": "function",
+        "target": 6349780
+      },
+      {
+        "declaration": " function IsInRange(const val, min, max: Float): Boolean",
+        "kind": "function",
+        "target": 6349804
+      },
+      {
+        "declaration": " function IsInRangeInt(const val, min, max: Integer): Boolean",
+        "kind": "function",
+        "target": 6349840
+      },
+      {
+        "declaration": " function Pow(const base, exponent: Float): Float",
+        "kind": "function",
+        "target": 6349868
+      },
+      {
+        "declaration": " function Ln(const val: Float): Float",
+        "kind": "function",
+        "target": 6349896
+      },
+      {
+        "declaration": " function Exp(const val: Float): Float",
+        "kind": "function",
+        "target": 6349924
+      },
+      {
+        "declaration": " function VectorAngle(x1, y1, z1: Float; x2, y2, z2: Float): Float",
+        "kind": "function",
+        "target": 6349964
+      },
+      {
+        "declaration": " function VectorDot(x1, y1, z1: Float; x2, y2, z2: Float): Float",
+        "kind": "function",
+        "target": 6350052
+      },
+      {
+        "declaration": "procedure VectorCross(x1, y1, z1: Float; x2, y2, z2: Float; var rx, ry, rz: Float)",
+        "kind": "function",
+        "target": 6350116
+      },
+      {
+        "declaration": " function VectorDistance(x1, y1, z1: Float; x2, y2, z2: Float): Float",
+        "kind": "function",
+        "target": 6350200
+      },
+      {
+        "declaration": " function VectorLength(x1, y1, z1: Float): Float",
+        "kind": "function",
+        "target": 6350264
+      },
+      {
+        "declaration": "procedure VectorRotateX(var x1, y1, z1: Float; angle: Float)",
+        "kind": "function",
+        "target": 6350296
+      },
+      {
+        "declaration": "procedure VectorRotateY(var x1, y1, z1: Float; angle: Float)",
+        "kind": "function",
+        "target": 6350396
+      },
+      {
+        "declaration": "procedure VectorRotateZ(var x1, y1, z1: Float; angle: Float)",
+        "kind": "function",
+        "target": 6350496
+      },
+      {
+        "declaration": "procedure VectorRotateAxis(var x, y, z: Float; axisx, axisy, axisz: Float; angle: Float)",
+        "kind": "function",
+        "target": 6350596
+      },
+      {
+        "declaration": "procedure VectorNormalize(var x, y, z: Float)",
+        "kind": "function",
+        "target": 6350716
+      },
+      {
+        "declaration": "procedure VectorReflect(var vx, vy, vz: Float; nx, ny, nz: Float)",
+        "kind": "function",
+        "target": 6350836
+      },
+      {
+        "declaration": " function PointInSector(cx, cy: Float; sx1, sy1: Float; sx2, sy2: Float; px, py: Float): Boolean",
+        "kind": "function",
+        "target": 6350928
+      },
+      {
+        "declaration": "procedure PointLineClosestPoint(const px, py, pz, lpx, ply, lpz, ldx, ldy, ldz: Float; var x, y, z: Float)",
+        "kind": "function",
+        "target": 6351028
+      },
+      {
+        "declaration": " function GetAngleToPosition(const x, y, z, tx, ty, tz, nulldirx, nulldiry, nulldirz: Float): Float",
+        "kind": "function",
+        "target": 6351140
+      },
+      {
+        "declaration": " function Random: Float",
+        "kind": "function",
+        "target": 6349948
+      },
+      {
+        "declaration": " function GetBuildVersion: String",
+        "kind": "function",
+        "target": 6351580
+      },
+      {
+        "declaration": " function GetMapVersion: String",
+        "kind": "function",
+        "target": 6351612
+      },
+      {
+        "declaration": " function GetCoreVersion: Integer",
+        "kind": "function",
+        "target": 6351644
+      },
+      {
+        "declaration": " function GetMapCoreVersion: Integer",
+        "kind": "function",
+        "target": 6351652
+      },
+      {
+        "declaration": " function GetCirclesCountAroundCircle(const insideradius, outsideradius: Float): Integer",
+        "kind": "function",
+        "target": 6351668
+      },
+      {
+        "declaration": "procedure WideStringLoadWideLocaleTableItem(argres: Integer; const skey: String)",
+        "kind": "function",
+        "target": 6351688
+      },
+      {
+        "declaration": "procedure WideStringLoadStringLocaleTableItem(argres: Integer; const skey: String)",
+        "kind": "function",
+        "target": 6351808
+      },
+      {
+        "declaration": "procedure WideStringLoadWideLocaleTableListItemByIndex(argres, ind: Integer; const skey: String)",
+        "kind": "function",
+        "target": 6351928
+      },
+      {
+        "declaration": "procedure WideStringLoadStringLocaleTableListItemByIndex(argres, ind: Integer; const skey: String)",
+        "kind": "function",
+        "target": 6352052
+      },
+      {
+        "declaration": "procedure WideStringLoadWideLocaleTableListItemByID(argres: Integer; const sid, skey: String)",
+        "kind": "function",
+        "target": 6352176
+      },
+      {
+        "declaration": "procedure WideStringLoadStringLocaleTableListItemByID(argres: Integer; const sid, skey: String)",
+        "kind": "function",
+        "target": 6352300
+      },
+      {
+        "declaration": "procedure WideStringLoadToString(var str: String; argres: Integer)",
+        "kind": "function",
+        "target": 6352424
+      },
+      {
+        "declaration": "procedure WideStringLoadToStringCoded(var str: String; argres: Integer)",
+        "kind": "function",
+        "target": 6352468
+      },
+      {
+        "declaration": "procedure WideStringAssignString(argres: Integer; const str: String)",
+        "kind": "function",
+        "target": 6352624
+      },
+      {
+        "declaration": "procedure WideStringAssignStringCoded(argres: Integer; const str: String)",
+        "kind": "function",
+        "target": 6352708
+      },
+      {
+        "declaration": "procedure WideStringAssign(argres: Integer; arg1: Integer)",
+        "kind": "function",
+        "target": 6352992
+      },
+      {
+        "declaration": "procedure WideStringAdd(argres: Integer; arg1: Integer; arg2: Integer)",
+        "kind": "function",
+        "target": 6353060
+      },
+      {
+        "declaration": "procedure WideStringEmpty(argres: Integer)",
+        "kind": "function",
+        "target": 6353156
+      },
+      {
+        "declaration": "procedure WideStringReplace(argres: Integer; argsource: Integer; argwhat: Integer; argwith: Integer)",
+        "kind": "function",
+        "target": 6353204
+      },
+      {
+        "declaration": " function WideStringLength(arg: Integer): Integer",
+        "kind": "function",
+        "target": 6353400
+      },
+      {
+        "declaration": " function WideStringToString(arg, codepage: Integer): String",
+        "kind": "function",
+        "target": 6353436
+      },
+      {
+        "declaration": " function DefaultSystemCodePage: Integer",
+        "kind": "function",
+        "target": 6353484
+      },
+      {
+        "declaration": "procedure SetgDbgInt0(arg: Integer)",
+        "kind": "function",
+        "target": 6353492
+      },
+      {
+        "declaration": " function GetgDbgInt0: Integer",
+        "kind": "function",
+        "target": 6353512
+      },
+      {
+        "declaration": "procedure SetgDbgFloat0(arg: Float)",
+        "kind": "function",
+        "target": 6353520
+      },
+      {
+        "declaration": " function GetgDbgFloat0: Float",
+        "kind": "function",
+        "target": 6353540
+      },
+      {
+        "declaration": "procedure SetgDbgBool0(arg: Boolean)",
+        "kind": "function",
+        "target": 6353556
+      },
+      {
+        "declaration": " function GetgDbgBool0: Boolean",
+        "kind": "function",
+        "target": 6353576
+      },
+      {
+        "declaration": "procedure DScriptSetgDbgString0(arg: String)",
+        "kind": "function",
+        "target": 6353584
+      },
+      {
+        "declaration": " function DScriptGetgDbgString0: String",
+        "kind": "function",
+        "target": 6353656
+      },
+      {
+        "declaration": "procedure SetgDbgInt1(arg: Integer)",
+        "kind": "function",
+        "target": 6353680
+      },
+      {
+        "declaration": " function GetgDbgInt1: Integer",
+        "kind": "function",
+        "target": 6353700
+      },
+      {
+        "declaration": "procedure SetgDbgFloat1(arg: Float)",
+        "kind": "function",
+        "target": 6353708
+      },
+      {
+        "declaration": " function GetgDbgFloat1: Float",
+        "kind": "function",
+        "target": 6353728
+      },
+      {
+        "declaration": "procedure SetgDbgBool1(arg: Boolean)",
+        "kind": "function",
+        "target": 6353744
+      },
+      {
+        "declaration": " function GetgDbgBool1: Boolean",
+        "kind": "function",
+        "target": 6353764
+      },
+      {
+        "declaration": "procedure SetgDbgString1(arg: String)",
+        "kind": "function",
+        "target": 6353772
+      },
+      {
+        "declaration": " function GetgDbgString1: String",
+        "kind": "function",
+        "target": 6353844
+      },
+      {
+        "declaration": "procedure SetgDbgInt2(arg: Integer)",
+        "kind": "function",
+        "target": 6353868
+      },
+      {
+        "declaration": " function GetgDbgInt2: Integer",
+        "kind": "function",
+        "target": 6353888
+      },
+      {
+        "declaration": "procedure SetgDbgFloat2(arg: Float)",
+        "kind": "function",
+        "target": 6353896
+      },
+      {
+        "declaration": " function GetgDbgFloat2: Float",
+        "kind": "function",
+        "target": 6353916
+      },
+      {
+        "declaration": "procedure SetgDbgBool2(arg: Boolean)",
+        "kind": "function",
+        "target": 6353932
+      },
+      {
+        "declaration": " function GetgDbgBool2: Boolean",
+        "kind": "function",
+        "target": 6353952
+      },
+      {
+        "declaration": "procedure SetgDbgString2(arg: String)",
+        "kind": "function",
+        "target": 6353960
+      },
+      {
+        "declaration": " function GetgDbgString2: String",
+        "kind": "function",
+        "target": 6354032
+      },
+      {
+        "declaration": "procedure SetgDbgInt3(arg: Integer)",
+        "kind": "function",
+        "target": 6354056
+      },
+      {
+        "declaration": " function GetgDbgInt3: Integer",
+        "kind": "function",
+        "target": 6354076
+      },
+      {
+        "declaration": "procedure SetgDbgFloat3(arg: Float)",
+        "kind": "function",
+        "target": 6354084
+      },
+      {
+        "declaration": " function GetgDbgFloat3: Float",
+        "kind": "function",
+        "target": 6354104
+      },
+      {
+        "declaration": "procedure SetgDbgBool3(arg: Boolean)",
+        "kind": "function",
+        "target": 6354120
+      },
+      {
+        "declaration": " function GetgDbgBool3: Boolean",
+        "kind": "function",
+        "target": 6354140
+      },
+      {
+        "declaration": "procedure SetgDbgString3(arg: String)",
+        "kind": "function",
+        "target": 6354148
+      },
+      {
+        "declaration": " function GetgDbgString3: String",
+        "kind": "function",
+        "target": 6354220
+      },
+      {
+        "declaration": "procedure SetgDbgInt4(arg: Integer)",
+        "kind": "function",
+        "target": 6354244
+      },
+      {
+        "declaration": " function GetgDbgInt4: Integer",
+        "kind": "function",
+        "target": 6354264
+      },
+      {
+        "declaration": "procedure SetgDbgFloat4(arg: Float)",
+        "kind": "function",
+        "target": 6354272
+      },
+      {
+        "declaration": " function GetgDbgFloat4: Float",
+        "kind": "function",
+        "target": 6354292
+      },
+      {
+        "declaration": "procedure SetgDbgBool4(arg: Boolean)",
+        "kind": "function",
+        "target": 6354308
+      },
+      {
+        "declaration": " function GetgDbgBool4: Boolean",
+        "kind": "function",
+        "target": 6354328
+      },
+      {
+        "declaration": "procedure SetgDbgString4(arg: String)",
+        "kind": "function",
+        "target": 6354336
+      },
+      {
+        "declaration": " function GetgDbgString4: String",
+        "kind": "function",
+        "target": 6354408
+      },
+      {
+        "declaration": " function IsDelimiterCharExists(const value: String; const delimiter: Char): Boolean",
+        "kind": "function",
+        "target": 6354432
+      },
+      {
+        "declaration": " function GetDelimiterStringCount(const value: String; const delimiter, quotechar: Char): Integer",
+        "kind": "function",
+        "target": 6354452
+      },
+      {
+        "declaration": " function GetDelimiterStringByIndex(const value: String; const delimiter, quotechar: Char; index: Integer): String",
+        "kind": "function",
+        "target": 6354476
+      },
+      {
+        "declaration": "procedure OpenFileStreamForRead(const afilename: String)",
+        "kind": "function",
+        "target": 6354684
+      },
+      {
+        "declaration": "procedure OpenFileStreamForWrite(const afilename: String)",
+        "kind": "function",
+        "target": 6354756
+      },
+      {
+        "declaration": "procedure CloseFileStream",
+        "kind": "function",
+        "target": 6354816
+      },
+      {
+        "declaration": "procedure FileStreamWriteInteger(const avalue: Integer)",
+        "kind": "function",
+        "target": 6354852
+      },
+      {
+        "declaration": " function FileStreamReadInteger: Integer",
+        "kind": "function",
+        "target": 6354896
+      },
+      {
+        "declaration": "procedure SavePresetStatsToBMP(const amapfilename, abmpfilename: String)",
+        "kind": "function",
+        "target": 6354936
+      },
+      {
+        "declaration": " function GetTriangleCircleCenter(const x1, y1, x2, y2, x3, y3: Float; var xc, yc: Float): Boolean",
+        "kind": "function",
+        "target": 6355352
+      },
+      {
+        "declaration": " function GetTriangleCircleCenterTouchSides(const x1, y1, x2, y2, x3, y3: Float; var xc, yc: Float): Boolean",
+        "kind": "function",
+        "target": 6355388
+      },
+      {
+        "declaration": " function IsPointInHex(const px, py, x0, y0, x1, y1, x2, y2, x3, y3, x4, y4, x5, y5: Float): Boolean",
+        "kind": "function",
+        "target": 6355424
+      },
+      {
+        "declaration": " function GetTriangleArea(const x0, y0, x1, y1, x2, y2: Float): Float",
+        "kind": "function",
+        "target": 6355532
+      },
+      {
+        "declaration": "procedure CopyFileStream(const srcfilename, dstfilename: String)",
+        "kind": "function",
+        "target": 6355616
+      },
+      {
+        "declaration": "procedure DeleteFileStream(const filename: String)",
+        "kind": "function",
+        "target": 6355776
+      },
+      {
+        "declaration": "procedure MoveFileStream(const srcfilename, dstfilename: String)",
+        "kind": "function",
+        "target": 6355792
+      },
+      {
+        "declaration": "procedure RenameFileStream(const oldfilename, newfilename: String)",
+        "kind": "function",
+        "target": 6355824
+      },
+      {
+        "declaration": " function RegExprCreate(const expression: String): Integer",
+        "kind": "function",
+        "target": 6355844
+      },
+      {
+        "declaration": "procedure RegExprFree(const reghnd: Integer)",
+        "kind": "function",
+        "target": 6355880
+      },
+      {
+        "declaration": "procedure RegExprExpression(const reghnd: Integer; const expression: String)",
+        "kind": "function",
+        "target": 6355920
+      },
+      {
+        "declaration": " function RegExprExec(const reghnd: Integer; const input: String): Boolean",
+        "kind": "function",
+        "target": 6355964
+      },
+      {
+        "declaration": " function RegExprExecPos(const reghnd: Integer; const input: String; offset: Integer): Boolean",
+        "kind": "function",
+        "target": 6356012
+      },
+      {
+        "declaration": " function RegExprExecNext(const reghnd: Integer): Boolean",
+        "kind": "function",
+        "target": 6356076
+      },
+      {
+        "declaration": " function RegExprMatchCount(const reghnd: Integer): Integer",
+        "kind": "function",
+        "target": 6356120
+      },
+      {
+        "declaration": " function RegExprMatchPos(const reghnd, idx: Integer): Integer",
+        "kind": "function",
+        "target": 6356164
+      },
+      {
+        "declaration": " function RegExprMatchLen(const reghnd, idx: Integer): Integer",
+        "kind": "function",
+        "target": 6356212
+      },
+      {
+        "declaration": " function RegExprMatch(const reghnd, idx: Integer): String",
+        "kind": "function",
+        "target": 6356260
+      },
+      {
+        "declaration": "procedure SetLogFileEnabled(val: Boolean)",
+        "kind": "function",
+        "target": 6356320
+      },
+      {
+        "declaration": " function GetLogFileEnabled: Boolean",
+        "kind": "function",
+        "target": 6356340
+      },
+      {
+        "declaration": " function GetDetectClassName(const hnd: Integer): String",
+        "kind": "function",
+        "target": 6356348
+      },
+      {
+        "declaration": " function GetDetectClassInstance(const hnd: Integer): Boolean",
+        "kind": "function",
+        "target": 6356424
+      },
+      {
+        "declaration": " function OpenFileRead(const filename: String): Integer",
+        "kind": "function",
+        "target": 6356452
+      },
+      {
+        "declaration": " function OpenFileWrite(const filename: String): Integer",
+        "kind": "function",
+        "target": 6356492
+      },
+      {
+        "declaration": "procedure CloseFile(const fs: Integer)",
+        "kind": "function",
+        "target": 6356516
+      },
+      {
+        "declaration": " function SizeFile(const fs: Integer): Integer",
+        "kind": "function",
+        "target": 6356576
+      },
+      {
+        "declaration": "procedure WriteInteger(const fs: Integer; const val: Integer)",
+        "kind": "function",
+        "target": 6356652
+      },
+      {
+        "declaration": "procedure WriteFloat(const fs: Integer; const val: Float)",
+        "kind": "function",
+        "target": 6356720
+      },
+      {
+        "declaration": "procedure WriteBoolean(const fs: Integer; const val: Boolean)",
+        "kind": "function",
+        "target": 6356788
+      },
+      {
+        "declaration": "procedure WriteString(const fs: Integer; const val: String)",
+        "kind": "function",
+        "target": 6356856
+      },
+      {
+        "declaration": "procedure WriteByte(const fs: Integer; const val: Byte)",
+        "kind": "function",
+        "target": 6356920
+      },
+      {
+        "declaration": "procedure WriteBuffer(const fs: Integer; const val: Pointer; const size: Integer)",
+        "kind": "function",
+        "target": 6356988
+      },
+      {
+        "declaration": "procedure ReadInteger(const fs: Integer; var val: Integer)",
+        "kind": "function",
+        "target": 6357056
+      },
+      {
+        "declaration": "procedure ReadFloat(const fs: Integer; var val: Float)",
+        "kind": "function",
+        "target": 6357124
+      },
+      {
+        "declaration": "procedure ReadBoolean(const fs: Integer; var val: Boolean)",
+        "kind": "function",
+        "target": 6357192
+      },
+      {
+        "declaration": "procedure ReadString(const fs: Integer; var val: String)",
+        "kind": "function",
+        "target": 6357260
+      },
+      {
+        "declaration": "procedure ReadByte(const fs: Integer; var val: Byte)",
+        "kind": "function",
+        "target": 6357384
+      },
+      {
+        "declaration": "procedure ReadBuffer(const fs: Integer; var val: Pointer; const size: Integer)",
+        "kind": "function",
+        "target": 6357452
+      },
+      {
+        "declaration": "procedure SeekInteger(const fs: Integer)",
+        "kind": "function",
+        "target": 6357520
+      },
+      {
+        "declaration": "procedure SeekFloat(const fs: Integer)",
+        "kind": "function",
+        "target": 6357588
+      },
+      {
+        "declaration": "procedure SeekBoolean(const fs: Integer)",
+        "kind": "function",
+        "target": 6357656
+      },
+      {
+        "declaration": "procedure SeekString(const fs: Integer)",
+        "kind": "function",
+        "target": 6357724
+      },
+      {
+        "declaration": "procedure SeekByte(const fs: Integer)",
+        "kind": "function",
+        "target": 6357784
+      },
+      {
+        "declaration": "procedure SeekBuffer(const fs, size: Integer)",
+        "kind": "function",
+        "target": 6357852
+      },
+      {
+        "declaration": " function CreateBitmap: Integer",
+        "kind": "function",
+        "target": 6357924
+      },
+      {
+        "declaration": " function CreateBitmapTGA: Integer",
+        "kind": "function",
+        "target": 6357940
+      },
+      {
+        "declaration": "procedure FreeBitmap(const bitmap: Integer)",
+        "kind": "function",
+        "target": 6357956
+      },
+      {
+        "declaration": "procedure LoadBitmap(const bitmap: Integer; const filename: String)",
+        "kind": "function",
+        "target": 6358016
+      },
+      {
+        "declaration": "procedure SaveBitmap(const bitmap: Integer; const filename: String)",
+        "kind": "function",
+        "target": 6358080
+      },
+      {
+        "declaration": "procedure SetBitmapSize(const bitmap, width, height: Integer)",
+        "kind": "function",
+        "target": 6358144
+      },
+      {
+        "declaration": "procedure GetBitmapSize(const bitmap: Integer; var width, height: Integer)",
+        "kind": "function",
+        "target": 6358220
+      },
+      {
+        "declaration": "procedure SetBitmapFormat(const bitmap, numbit: Integer)",
+        "kind": "function",
+        "target": 6358300
+      },
+      {
+        "declaration": " function GetBitmapFormat(const bitmap: Integer): Integer",
+        "kind": "function",
+        "target": 6358512
+      },
+      {
+        "declaration": "procedure SetBitmapPixel(const bitmap, x, y: Integer; const r, g, b, a: Float)",
+        "kind": "function",
+        "target": 6358588
+      },
+      {
+        "declaration": "procedure GetBitmapPixel(const bitmap, x, y: Integer; var r, g, b, a: Float)",
+        "kind": "function",
+        "target": 6358864
+      },
+      {
+        "declaration": "procedure GetHardwareCPUInfo(var cpuvendor: string; var mmx, sse, sse2, sse3, sse4, htt, amdmmx, _3dnow, _3dnow2: boolean; var numlogproc, numcores, maxmhz, curmhz: integer)",
+        "kind": "function",
+        "target": 6359248
+      },
+      {
+        "declaration": "procedure GetHardwareRAMInfo(var totalphys, availphys, totalvirt, availvirt: integer)",
+        "kind": "function",
+        "target": 6359352
+      },
+      {
+        "declaration": "procedure GetWin32VideoControllerInfo(const parser: integer)",
+        "kind": "function",
+        "target": 6359476
+      },
+      {
+        "declaration": " function GetApplicationFileName: string",
+        "kind": "function",
+        "target": 6361628
+      },
+      {
+        "declaration": " function WindowsRegistryReadString(root: integer; const key, name: string): string",
+        "kind": "function",
+        "target": 6361652
+      },
+      {
+        "declaration": " function IsAppInDEPExceptionList: boolean",
+        "kind": "function",
+        "target": 6361680
+      },
+      {
+        "declaration": " function GetSystemDEPPolicy: integer",
+        "kind": "function",
+        "target": 6361688
+      },
+      {
+        "declaration": " function GetProcessDEPEnabled: boolean",
+        "kind": "function",
+        "target": 6361696
+      },
+      {
+        "declaration": " function GetDEPExcepted: boolean",
+        "kind": "function",
+        "target": 6361704
+      },
+      {
+        "declaration": " function GetVirtualProtectFails: integer",
+        "kind": "function",
+        "target": 6361712
+      },
+      {
+        "declaration": " function GetProcessID(const processname: string; var processid: integer): boolean",
+        "kind": "function",
+        "target": 6361720
+      },
+      {
+        "declaration": " function IsProcessesExist(const processes, delimiter: string; usage: integer): boolean",
+        "kind": "function",
+        "target": 6362024
+      },
+      {
+        "declaration": "procedure ProcessesToParserStruct(const parser: integer)",
+        "kind": "function",
+        "target": 6362452
+      },
+      {
+        "declaration": " function GetProcessMemoryInfo: integer",
+        "kind": "function",
+        "target": 6362816
+      },
+      {
+        "declaration": " function CanSupportPerMonitorDpi(autoenable: boolean): boolean",
+        "kind": "function",
+        "target": 6362836
+      },
+      {
+        "declaration": " function CanSupportOldDpiAwareness(autoenable: boolean): boolean",
+        "kind": "function",
+        "target": 6362852
+      },
+      {
+        "declaration": " function IsWindows81OrLater: boolean",
+        "kind": "function",
+        "target": 6362868
+      },
+      {
+        "declaration": " function GetPrimaryMonitorDPI: integer",
+        "kind": "function",
+        "target": 6362876
+      },
+      {
+        "declaration": " function GetWindowMonitorDPI: integer",
+        "kind": "function",
+        "target": 6362884
+      },
+      {
+        "declaration": " function GetMonitorDPIFromPoint(screenx, screeny: integer): integer",
+        "kind": "function",
+        "target": 6362908
+      },
+      {
+        "declaration": " function GetLastOSError: integer",
+        "kind": "function",
+        "target": 6362940
+      },
+      {
+        "declaration": " function GetOSErrorMessage(code: integer): string",
+        "kind": "function",
+        "target": 6362948
+      },
+      {
+        "declaration": " function LoadLibrary(const libname: string): integer",
+        "kind": "function",
+        "target": 6362968
+      },
+      {
+        "declaration": " function FreeLibrary(handle: integer): boolean",
+        "kind": "function",
+        "target": 6363036
+      },
+      {
+        "declaration": " function GetProcAddress(handle: integer; const funcname: string; var addr: pointer): boolean",
+        "kind": "function",
+        "target": 6363104
+      },
+      {
+        "declaration": " function AddProcAddress(handle: integer; const funcname, funcargsdesc: string): boolean",
+        "kind": "function",
+        "target": 6363204
+      },
+      {
+        "declaration": " function CreateFunction(const funcargsdesc: string; const addr: pointer): boolean",
+        "kind": "function",
+        "target": 6363332
+      },
+      {
+        "declaration": " function IsFunctionExists(const funcargsdesc: string): boolean",
+        "kind": "function",
+        "target": 6363424
+      },
+      {
+        "declaration": " function RemoveFunction(const funcargsdesc: string): boolean",
+        "kind": "function",
+        "target": 6363616
+      },
+      {
+        "declaration": "pi=3.14159265358979",
+        "kind": "declaration"
+      },
+      {
+        "declaration": "IntRegister0",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454692
+      },
+      {
+        "declaration": "IntRegister1",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454696
+      },
+      {
+        "declaration": "IntRegister2",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454700
+      },
+      {
+        "declaration": "IntRegister3",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454704
+      },
+      {
+        "declaration": "IntRegister4",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454708
+      },
+      {
+        "declaration": "IntRegister5",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454712
+      },
+      {
+        "declaration": "IntRegister6",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454716
+      },
+      {
+        "declaration": "IntRegister7",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454720
+      },
+      {
+        "declaration": "BoolRegister0",
+        "factory": 5371256,
+        "kind": "variable",
+        "target": 9454724
+      },
+      {
+        "declaration": "BoolRegister1",
+        "factory": 5371256,
+        "kind": "variable",
+        "target": 9454725
+      },
+      {
+        "declaration": "BoolRegister2",
+        "factory": 5371256,
+        "kind": "variable",
+        "target": 9454726
+      },
+      {
+        "declaration": "BoolRegister3",
+        "factory": 5371256,
+        "kind": "variable",
+        "target": 9454727
+      },
+      {
+        "declaration": "BoolRegister4",
+        "factory": 5371256,
+        "kind": "variable",
+        "target": 9454728
+      },
+      {
+        "declaration": "BoolRegister5",
+        "factory": 5371256,
+        "kind": "variable",
+        "target": 9454729
+      },
+      {
+        "declaration": "BoolRegister6",
+        "factory": 5371256,
+        "kind": "variable",
+        "target": 9454730
+      },
+      {
+        "declaration": "BoolRegister7",
+        "factory": 5371256,
+        "kind": "variable",
+        "target": 9454731
+      },
+      {
+        "declaration": "FloatRegister0",
+        "factory": 5371264,
+        "kind": "variable",
+        "target": 9454732
+      },
+      {
+        "declaration": "FloatRegister1",
+        "factory": 5371264,
+        "kind": "variable",
+        "target": 9454736
+      },
+      {
+        "declaration": "FloatRegister2",
+        "factory": 5371264,
+        "kind": "variable",
+        "target": 9454740
+      },
+      {
+        "declaration": "FloatRegister3",
+        "factory": 5371264,
+        "kind": "variable",
+        "target": 9454744
+      },
+      {
+        "declaration": "FloatRegister4",
+        "factory": 5371264,
+        "kind": "variable",
+        "target": 9454748
+      },
+      {
+        "declaration": "FloatRegister5",
+        "factory": 5371264,
+        "kind": "variable",
+        "target": 9454752
+      },
+      {
+        "declaration": "FloatRegister6",
+        "factory": 5371264,
+        "kind": "variable",
+        "target": 9454756
+      },
+      {
+        "declaration": "FloatRegister7",
+        "factory": 5371264,
+        "kind": "variable",
+        "target": 9454760
+      },
+      {
+        "declaration": "StringRegister0",
+        "factory": 5371248,
+        "kind": "variable",
+        "target": 9454764
+      },
+      {
+        "declaration": "StringRegister1",
+        "factory": 5371248,
+        "kind": "variable",
+        "target": 9454768
+      },
+      {
+        "declaration": "StringRegister2",
+        "factory": 5371248,
+        "kind": "variable",
+        "target": 9454772
+      },
+      {
+        "declaration": "StringRegister3",
+        "factory": 5371248,
+        "kind": "variable",
+        "target": 9454776
+      },
+      {
+        "declaration": "StringRegister4",
+        "factory": 5371248,
+        "kind": "variable",
+        "target": 9454780
+      },
+      {
+        "declaration": "StringRegister5",
+        "factory": 5371248,
+        "kind": "variable",
+        "target": 9454784
+      },
+      {
+        "declaration": "StringRegister6",
+        "factory": 5371248,
+        "kind": "variable",
+        "target": 9454788
+      },
+      {
+        "declaration": "StringRegister7",
+        "factory": 5371248,
+        "kind": "variable",
+        "target": 9454792
+      },
+      {
+        "declaration": "IntStateMachineResult",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9454796
+      },
+      {
+        "declaration": "IntSafeSleepTime",
+        "factory": 5371232,
+        "kind": "variable",
+        "target": 9413388
+      }
+    ],
+    "return_status": 1,
+    "trace_sha256": "6c8829b5ac2f685c5630857746b231407bb10e8001d4172961c5876cf0a0af17",
+    "va": 6324792
+  },
+  {
+    "count": 101,
+    "events": [
+      {
+        "declaration": " function SndGetOrCreateAmbientThread(const name: String): Integer",
+        "kind": "function",
+        "target": 7058212
+      },
+      {
+        "declaration": "procedure AmbientThreadListImportFile(const afromfile: String)",
+        "kind": "function",
+        "target": 7058284
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadSetPlaying(value: Boolean; thread: Integer)",
+        "kind": "function",
+        "target": 7058368
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadSetPlayingFade(thread: Integer; playing: Boolean; fadetime: Float)",
+        "kind": "function",
+        "target": 7058396
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadSetPlayingFade2(thread: Integer; fadein: Float; const fadewith: String; fadeout: Float)",
+        "kind": "function",
+        "target": 7058480
+      },
+      {
+        "declaration": " function GetSndAmbientThreadSetPlaying(thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7058640
+      },
+      {
+        "declaration": " function GetSndAmbientThreadHandleByName(const name: String): Integer",
+        "kind": "function",
+        "target": 7058660
+      },
+      {
+        "declaration": " function AddSndAmbientThreadSound(const name: String; thread: Integer): Integer",
+        "kind": "function",
+        "target": 7058704
+      },
+      {
+        "declaration": " function GetSndAmbientThreadSoundHandleByName(const name: String; thread: Integer): Integer",
+        "kind": "function",
+        "target": 7058736
+      },
+      {
+        "declaration": " function GetSndAmbientThreadSoundHandleByIndex(index: Integer; thread: Integer): Integer",
+        "kind": "function",
+        "target": 7058768
+      },
+      {
+        "declaration": " function SetSndAmbientThreadActiveSoundByName(const name: String; thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7058800
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadPriority(value: Integer; thread: Integer)",
+        "kind": "function",
+        "target": 7058856
+      },
+      {
+        "declaration": " function GetSndAmbientThreadPriority(thread: Integer): Integer",
+        "kind": "function",
+        "target": 7058880
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadPause(value: Boolean; thread: Integer)",
+        "kind": "function",
+        "target": 7058904
+      },
+      {
+        "declaration": " function GetSndAmbientThreadPause(thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7058928
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadMute(value: Boolean; thread: Integer)",
+        "kind": "function",
+        "target": 7058952
+      },
+      {
+        "declaration": " function GetSndAmbientThreadMute(thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7058976
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadLoop(value: Boolean; thread: Integer)",
+        "kind": "function",
+        "target": 7059000
+      },
+      {
+        "declaration": " function GetSndAmbientThreadLoop(thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7059024
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadSoundVolume(value: Float; threadsound: Integer)",
+        "kind": "function",
+        "target": 7059048
+      },
+      {
+        "declaration": " function GetSndAmbientThreadSoundVolume(threadsound: Integer): Float",
+        "kind": "function",
+        "target": 7059072
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadSoundFrequency(value: Integer; threadsound: Integer)",
+        "kind": "function",
+        "target": 7059104
+      },
+      {
+        "declaration": " function GetSndAmbientThreadSoundFrequency(threadsound: Integer): Integer",
+        "kind": "function",
+        "target": 7059128
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadSoundDelay(value: Float; threadsound: Integer)",
+        "kind": "function",
+        "target": 7059152
+      },
+      {
+        "declaration": " function GetSndAmbientThreadSoundDelay(threadsound: Integer): Float",
+        "kind": "function",
+        "target": 7059176
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadUseRanges(thread: Integer; use: Boolean)",
+        "kind": "function",
+        "target": 7059208
+      },
+      {
+        "declaration": " function GetSndAmbientThreadUseRanges(thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7059232
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadRanges(thread: Integer; low: Float; high: Float)",
+        "kind": "function",
+        "target": 7059256
+      },
+      {
+        "declaration": "procedure GetSndAmbientThreadRanges(thread: Integer; var low: Float; var high: Float)",
+        "kind": "function",
+        "target": 7059284
+      },
+      {
+        "declaration": " function GetSndAmbientThreadCurrentRange(thread: Integer): Integer",
+        "kind": "function",
+        "target": 7059316
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadCurrentRange(thread: Integer; arange: Integer)",
+        "kind": "function",
+        "target": 7059344
+      },
+      {
+        "declaration": "procedure SetSndSoundMute(value: Boolean; sound: Integer)",
+        "kind": "function",
+        "target": 7059364
+      },
+      {
+        "declaration": "procedure SetSndAmbientThreadResetCurrentDelay(thread: Integer)",
+        "kind": "function",
+        "target": 7059388
+      },
+      {
+        "declaration": " function SndGetOrCreateSound(emittertag: Integer; const libraryname: String; owner: Integer): Integer",
+        "kind": "function",
+        "target": 7059408
+      },
+      {
+        "declaration": " function SndRemoveSound(emittertag: Integer; owner: Integer): Integer",
+        "kind": "function",
+        "target": 7059540
+      },
+      {
+        "declaration": "procedure SetSndSoundVolume(value: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7059640
+      },
+      {
+        "declaration": " function GetSndSoundVolume(sound: Integer): Float",
+        "kind": "function",
+        "target": 7059668
+      },
+      {
+        "declaration": "procedure SetSndSoundFrequency(value: Integer; sound: Integer)",
+        "kind": "function",
+        "target": 7059704
+      },
+      {
+        "declaration": " function GetSndSoundFrequency(sound: Integer): Integer",
+        "kind": "function",
+        "target": 7059732
+      },
+      {
+        "declaration": "procedure SetSndSoundSourceName(const value: String; sound: Integer)",
+        "kind": "function",
+        "target": 7059756
+      },
+      {
+        "declaration": " function GetSndSoundSourceName(sound: Integer): String",
+        "kind": "function",
+        "target": 7059812
+      },
+      {
+        "declaration": "procedure SetSndSoundFadePlaying(fadein: Boolean; fadetime: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7059856
+      },
+      {
+        "declaration": "procedure SetSndSoundPlaying(value: Boolean; sound: Integer)",
+        "kind": "function",
+        "target": 7059904
+      },
+      {
+        "declaration": " function GetSndSoundPlaying(sound: Integer): Boolean",
+        "kind": "function",
+        "target": 7059932
+      },
+      {
+        "declaration": " function GetSndSoundMute(sound: Integer): Boolean",
+        "kind": "function",
+        "target": 7059956
+      },
+      {
+        "declaration": "procedure SetSndSoundPause(value: Boolean; sound: Integer)",
+        "kind": "function",
+        "target": 7059980
+      },
+      {
+        "declaration": " function GetSndSoundPause(sound: Integer): Boolean",
+        "kind": "function",
+        "target": 7060004
+      },
+      {
+        "declaration": "procedure SetSndSoundLoop(value: Boolean; sound: Integer)",
+        "kind": "function",
+        "target": 7060028
+      },
+      {
+        "declaration": " function GetSndSoundLoop(sound: Integer): Boolean",
+        "kind": "function",
+        "target": 7060076
+      },
+      {
+        "declaration": "procedure SetSndSoundPriority(value: Integer; sound: Integer)",
+        "kind": "function",
+        "target": 7060104
+      },
+      {
+        "declaration": " function GetSndSoundPriority(sound: Integer): Integer",
+        "kind": "function",
+        "target": 7060132
+      },
+      {
+        "declaration": "procedure SetSndSoundGroup(value: Integer; sound: Integer)",
+        "kind": "function",
+        "target": 7060156
+      },
+      {
+        "declaration": " function GetSndSoundGroup(sound: Integer): Integer",
+        "kind": "function",
+        "target": 7060180
+      },
+      {
+        "declaration": "procedure SetSndSoundRadius(value: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7060204
+      },
+      {
+        "declaration": "procedure SetSndSoundMaxRadius(maxradius: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7060232
+      },
+      {
+        "declaration": "procedure SetSndSoundRadiuses(rmaxvolume: Float; radius: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7060260
+      },
+      {
+        "declaration": " function GetSndSoundRadius(sound: Integer): Float",
+        "kind": "function",
+        "target": 7060300
+      },
+      {
+        "declaration": " function GetSndSoundMaxRadius(sound: Integer): Float",
+        "kind": "function",
+        "target": 7060336
+      },
+      {
+        "declaration": "procedure SetSndSoundMinDist(value: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7060372
+      },
+      {
+        "declaration": " function GetSndSoundMinDist(sound: Integer): Float",
+        "kind": "function",
+        "target": 7060400
+      },
+      {
+        "declaration": "procedure SetSndSoundMaxDist(value: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7060436
+      },
+      {
+        "declaration": " function GetSndSoundMaxDist(sound: Integer): Float",
+        "kind": "function",
+        "target": 7060464
+      },
+      {
+        "declaration": "procedure SetSndSoundInsideConeAngle(value: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7060500
+      },
+      {
+        "declaration": " function GetSndSoundInsideConeAngle(sound: Integer): Float",
+        "kind": "function",
+        "target": 7060528
+      },
+      {
+        "declaration": "procedure SetSndSoundOutsideConeAngle(value: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7060564
+      },
+      {
+        "declaration": " function GetSndSoundOutsideConeAngle(sound: Integer): Float",
+        "kind": "function",
+        "target": 7060592
+      },
+      {
+        "declaration": "procedure SetSndSoundConeOutsideVolume(value: Float; sound: Integer)",
+        "kind": "function",
+        "target": 7060628
+      },
+      {
+        "declaration": " function GetSndSoundConeOutsideVolume(sound: Integer): Float",
+        "kind": "function",
+        "target": 7060656
+      },
+      {
+        "declaration": "procedure SetSndSoundKillSndOutRad(value: Boolean; sound: Integer)",
+        "kind": "function",
+        "target": 7060692
+      },
+      {
+        "declaration": " function GetSndSoundKillSndOutRad(sound: Integer): Boolean",
+        "kind": "function",
+        "target": 7060720
+      },
+      {
+        "declaration": "procedure SetSndSoundRandomOffset(value: Integer; sound: Integer)",
+        "kind": "function",
+        "target": 7060744
+      },
+      {
+        "declaration": " function GetSndSoundRandomOffset(sound: Integer): Integer",
+        "kind": "function",
+        "target": 7060772
+      },
+      {
+        "declaration": " function GetUseSoundManagerListenerAsCamera : Boolean",
+        "kind": "function",
+        "target": 7060796
+      },
+      {
+        "declaration": "procedure SetUseSoundManagerListenerAsCamera(const val : Boolean)",
+        "kind": "function",
+        "target": 7060840
+      },
+      {
+        "declaration": " function GetUseSoundManagerListenerAsObject : Boolean",
+        "kind": "function",
+        "target": 7060932
+      },
+      {
+        "declaration": "procedure SetUseSoundManagerListenerAsObject(const val : Boolean)",
+        "kind": "function",
+        "target": 7060980
+      },
+      {
+        "declaration": "procedure GetPosSoundManagerListenerAsObject(var x : Float; var y : Float; var z : Float)",
+        "kind": "function",
+        "target": 7061072
+      },
+      {
+        "declaration": "procedure SetPosSoundManagerListenerAsObject(const x, y, z : Float)",
+        "kind": "function",
+        "target": 7061172
+      },
+      {
+        "declaration": " function GetAbsSoundManagerListenerAsObject : Boolean",
+        "kind": "function",
+        "target": 7061216
+      },
+      {
+        "declaration": "procedure SetAbsSoundManagerListenerAsObject(const val : Boolean)",
+        "kind": "function",
+        "target": 7061260
+      },
+      {
+        "declaration": " function GetSoundManagerListenerHandle : Integer",
+        "kind": "function",
+        "target": 7061356
+      },
+      {
+        "declaration": "procedure SetSoundManagerPauseMode(const svolumegroup: String; apause: Boolean)",
+        "kind": "function",
+        "target": 7061376
+      },
+      {
+        "declaration": " function GetSoundManagerPauseMode(const svolumegroup: String): Boolean",
+        "kind": "function",
+        "target": 7061772
+      },
+      {
+        "declaration": "procedure SetSoundManagerMuteMode(const svolumegroup: String; amute: Boolean)",
+        "kind": "function",
+        "target": 7062152
+      },
+      {
+        "declaration": " function GetSoundManagerMuteMode(const svolumegroup: String): Boolean",
+        "kind": "function",
+        "target": 7062548
+      },
+      {
+        "declaration": "procedure SetSoundManagerHeightFactor(afactor: Float)",
+        "kind": "function",
+        "target": 7062940
+      },
+      {
+        "declaration": " function GetSoundManagerHeightFactor: Float",
+        "kind": "function",
+        "target": 7062972
+      },
+      {
+        "declaration": "procedure SetSoundManagerScaleFactor(afactor: Float)",
+        "kind": "function",
+        "target": 7063004
+      },
+      {
+        "declaration": " function GetSoundManagerScaleFactor: Float",
+        "kind": "function",
+        "target": 7063036
+      },
+      {
+        "declaration": " function SoundManagerPreloadSource(const slibrary, ssoundname: String): Boolean",
+        "kind": "function",
+        "target": 7063068
+      },
+      {
+        "declaration": "procedure SoundManagerUnloadSource(const slibrary, ssoundname: String)",
+        "kind": "function",
+        "target": 7063252
+      },
+      {
+        "declaration": " function SoundManagerPreloadLibrary(const slibrary: String): Boolean",
+        "kind": "function",
+        "target": 7063312
+      },
+      {
+        "declaration": "procedure SoundManagerUnloadLibrary(const slibrary: String)",
+        "kind": "function",
+        "target": 7063480
+      },
+      {
+        "declaration": " function SoundManagerPreloadAmbientThreads: Boolean",
+        "kind": "function",
+        "target": 7063564
+      },
+      {
+        "declaration": " function SoundManagerRequestAmbientThreads(): Boolean",
+        "kind": "function",
+        "target": 7063788
+      },
+      {
+        "declaration": " function SoundManagerUnloadAmbientThreads(): Boolean",
+        "kind": "function",
+        "target": 7063920
+      },
+      {
+        "declaration": " function PreloadAmbientThread(thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7064056
+      },
+      {
+        "declaration": " function RequestAmbientThread(thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7064212
+      },
+      {
+        "declaration": " function UnloadAmbientThread(thread: Integer): Boolean",
+        "kind": "function",
+        "target": 7064308
+      },
+      {
+        "declaration": "procedure SetFullAmbientSoundVolume(value: Float)",
+        "kind": "function",
+        "target": 7064404
+      },
+      {
+        "declaration": " function SoundManagerRequestSource(const slibrary, ssoundname: String): Boolean",
+        "kind": "function",
+        "target": 7064512
+      }
+    ],
+    "return_status": 1,
+    "trace_sha256": "83a2857ecbca90669022ed8889cbff63c853029202d7b8c54433555cf0f83dc9",
+    "va": 7048884
+  },
+  {
+    "count": 70,
+    "events": [
+      {
+        "declaration": " function EditorExecuteMenu(const smenu: String):Boolean",
+        "kind": "function",
+        "target": 6270212
+      },
+      {
+        "declaration": "procedure EditorLoadMap(const sMap: String)",
+        "kind": "function",
+        "target": 6270224
+      },
+      {
+        "declaration": "procedure EditorSaveMap",
+        "kind": "function",
+        "target": 6270232
+      },
+      {
+        "declaration": "procedure EditorSaveMapAs(const map : String)",
+        "kind": "function",
+        "target": 6270236
+      },
+      {
+        "declaration": "procedure EditorPlayerImportFromFile(const cplayername, cfilename : String)",
+        "kind": "function",
+        "target": 6270244
+      },
+      {
+        "declaration": "procedure EditorPlayerExportToFile(const cplayername, cfilename : String)",
+        "kind": "function",
+        "target": 6270296
+      },
+      {
+        "declaration": "procedure EditorPlayerArmiesImportFromFile(const cplayername, cfilename : String)",
+        "kind": "function",
+        "target": 6270336
+      },
+      {
+        "declaration": "procedure EditorPlayerArmiesExportToFile(const cplayername, cfilename : String)",
+        "kind": "function",
+        "target": 6270376
+      },
+      {
+        "declaration": "procedure EditorRegisterMenu(const smenu: String; const sstate: String; const sshortcut: String)",
+        "kind": "function",
+        "target": 6270416
+      },
+      {
+        "declaration": "procedure EditorUnRegisterMenu(const smenu: String)",
+        "kind": "function",
+        "target": 6270424
+      },
+      {
+        "declaration": "procedure EditorMouseMove(x, y: Integer)",
+        "kind": "function",
+        "target": 6270432
+      },
+      {
+        "declaration": "procedure EditorMousePress(btn: Integer; press: Integer)",
+        "kind": "function",
+        "target": 6270464
+      },
+      {
+        "declaration": "procedure EditorKeyboardType(const avalue: String)",
+        "kind": "function",
+        "target": 6270804
+      },
+      {
+        "declaration": "procedure EditorExecuteShortCut(const sshortcut: String)",
+        "kind": "function",
+        "target": 6270824
+      },
+      {
+        "declaration": "procedure EditorShowMessage(const smsg: String)",
+        "kind": "function",
+        "target": 6271372
+      },
+      {
+        "declaration": "procedure AddEditorFormInput(const skey: String; const slabel: String; const sdefault: String)",
+        "kind": "function",
+        "target": 6271380
+      },
+      {
+        "declaration": "procedure EditorFormClear(const scaption: String)",
+        "kind": "function",
+        "target": 6271408
+      },
+      {
+        "declaration": "procedure SetEditorFormButtonNames(const sok, scancel: String)",
+        "kind": "function",
+        "target": 6271484
+      },
+      {
+        "declaration": " function EditorFormExecute: Boolean",
+        "kind": "function",
+        "target": 6271580
+      },
+      {
+        "declaration": " function GetEditorFormValue(const skey: String): String",
+        "kind": "function",
+        "target": 6271592
+      },
+      {
+        "declaration": " function SetEditorCurrentControl(const skey: String): Boolean",
+        "kind": "function",
+        "target": 6271616
+      },
+      {
+        "declaration": " function AddEditorControl(const skey: String; const slabel: String; const sclass: String): Boolean",
+        "kind": "function",
+        "target": 6271644
+      },
+      {
+        "declaration": " function SetEditorControlValue(const svalue: String): Boolean",
+        "kind": "function",
+        "target": 6271676
+      },
+      {
+        "declaration": " function AddEditorControlValue(const svalue: String): Boolean",
+        "kind": "function",
+        "target": 6271700
+      },
+      {
+        "declaration": "procedure EditorProfManagerStart",
+        "kind": "function",
+        "target": 6271724
+      },
+      {
+        "declaration": "procedure EditorProfManagerStop",
+        "kind": "function",
+        "target": 6271736
+      },
+      {
+        "declaration": "procedure EditorProfManagerShowReport",
+        "kind": "function",
+        "target": 6271748
+      },
+      {
+        "declaration": " function EditorProfManagerGetProfilerHandleByName(const sname: String): Integer",
+        "kind": "function",
+        "target": 6271760
+      },
+      {
+        "declaration": " function EditorProfManagerCreateProfiler(const sname: String): Integer",
+        "kind": "function",
+        "target": 6271780
+      },
+      {
+        "declaration": "procedure EditorProfManagerDestroyProfiler(const sname: String)",
+        "kind": "function",
+        "target": 6271800
+      },
+      {
+        "declaration": "procedure EditorProfilerBegin(profhandle: Integer)",
+        "kind": "function",
+        "target": 6271828
+      },
+      {
+        "declaration": "procedure EditorProfilerEnd(profhandle: Integer)",
+        "kind": "function",
+        "target": 6271848
+      },
+      {
+        "declaration": "procedure EditorStartCapture",
+        "kind": "function",
+        "target": 6271868
+      },
+      {
+        "declaration": "procedure EditorStopCapture",
+        "kind": "function",
+        "target": 6271872
+      },
+      {
+        "declaration": " function EditorGetCaptureMode : Integer",
+        "kind": "function",
+        "target": 6271876
+      },
+      {
+        "declaration": " function EditorGetWorldViewerVisible: Boolean",
+        "kind": "function",
+        "target": 6271880
+      },
+      {
+        "declaration": "procedure EditorSetWorldViewerVisible(val: Boolean)",
+        "kind": "function",
+        "target": 6271904
+      },
+      {
+        "declaration": " function EditorGetWorldViewerCollisionVisible: Boolean",
+        "kind": "function",
+        "target": 6271940
+      },
+      {
+        "declaration": "procedure EditorSetWorldViewerCollisionVisible(val: Boolean)",
+        "kind": "function",
+        "target": 6271968
+      },
+      {
+        "declaration": " function EditorGetWorldViewerTopologyVisible: Boolean",
+        "kind": "function",
+        "target": 6272004
+      },
+      {
+        "declaration": "procedure EditorSetWorldViewerTopologyVisible(val: Boolean)",
+        "kind": "function",
+        "target": 6272032
+      },
+      {
+        "declaration": " function EditorGetWorldViewerCollisionOffset: Float",
+        "kind": "function",
+        "target": 6272068
+      },
+      {
+        "declaration": "procedure EditorSetWorldViewerCollisionOffset(val: Float)",
+        "kind": "function",
+        "target": 6272104
+      },
+      {
+        "declaration": " function EditorGetWorldViewerTopologyOffset: Float",
+        "kind": "function",
+        "target": 6272140
+      },
+      {
+        "declaration": "procedure EditorSetWorldViewerTopologyOffset(val: Float)",
+        "kind": "function",
+        "target": 6272176
+      },
+      {
+        "declaration": "procedure EditorGetWorldViewerCollisionColor(var r, g, b, a: Float)",
+        "kind": "function",
+        "target": 6272212
+      },
+      {
+        "declaration": "procedure EditorSetWorldViewerCollisionColor(r, g, b, a: Float)",
+        "kind": "function",
+        "target": 6272340
+      },
+      {
+        "declaration": "procedure EditorGetWorldViewerTopologyColor(var r, g, b, a: Float)",
+        "kind": "function",
+        "target": 6272404
+      },
+      {
+        "declaration": "procedure EditorSetWorldViewerTopologyColor(r, g, b, a: Float)",
+        "kind": "function",
+        "target": 6272532
+      },
+      {
+        "declaration": " function EditorBrushGetVisible: Boolean",
+        "kind": "function",
+        "target": 6272596
+      },
+      {
+        "declaration": "procedure EditorBrushSetVisible(const val: Boolean)",
+        "kind": "function",
+        "target": 6272616
+      },
+      {
+        "declaration": " function EditorBrushGetMode: Integer",
+        "kind": "function",
+        "target": 6272648
+      },
+      {
+        "declaration": "procedure EditorBrushSetMode(const val: Integer)",
+        "kind": "function",
+        "target": 6272672
+      },
+      {
+        "declaration": "procedure EditorBrushSetShowGroupTransform(const val: Boolean)",
+        "kind": "function",
+        "target": 6272704
+      },
+      {
+        "declaration": " function EditorBrushGetShowGroupTransform: Boolean",
+        "kind": "function",
+        "target": 6272736
+      },
+      {
+        "declaration": "procedure EditorBrushSetShowWorldTransform(const val: Boolean)",
+        "kind": "function",
+        "target": 6272760
+      },
+      {
+        "declaration": " function EditorBrushGetShowWorldTransform: Boolean",
+        "kind": "function",
+        "target": 6272792
+      },
+      {
+        "declaration": "procedure EditorBrushSetShowBoundingBox(const val: Boolean)",
+        "kind": "function",
+        "target": 6272816
+      },
+      {
+        "declaration": " function EditorBrushGetShowBoundingBox: Boolean",
+        "kind": "function",
+        "target": 6272848
+      },
+      {
+        "declaration": "procedure EditorBrushSetShowCustAABBinSP(const val: Boolean)",
+        "kind": "function",
+        "target": 6272872
+      },
+      {
+        "declaration": " function EditorBrushGetShowCustAABBinSP: Boolean",
+        "kind": "function",
+        "target": 6272904
+      },
+      {
+        "declaration": "procedure EditorBrushSetShowTerrainBrush(const val: Boolean)",
+        "kind": "function",
+        "target": 6272928
+      },
+      {
+        "declaration": " function EditorBrushGetShowTerrainBrush: Boolean",
+        "kind": "function",
+        "target": 6272960
+      },
+      {
+        "declaration": "procedure EditorBrushSetShowTrackPoints(const val: Boolean)",
+        "kind": "function",
+        "target": 6272984
+      },
+      {
+        "declaration": " function EditorBrushGetShowTrackPoints: Boolean",
+        "kind": "function",
+        "target": 6273016
+      },
+      {
+        "declaration": "procedure EditorBrushClearTargetObjects",
+        "kind": "function",
+        "target": 6273040
+      },
+      {
+        "declaration": "procedure EditorBrushAddTargetObject(const hnd: Integer)",
+        "kind": "function",
+        "target": 6273064
+      },
+      {
+        "declaration": "procedure EditorBrushRemoveTargetObject(const hnd: Integer)",
+        "kind": "function",
+        "target": 6273096
+      },
+      {
+        "declaration": " function EditorBrushIndexOfTargetObject(const hnd: Integer): Integer",
+        "kind": "function",
+        "target": 6273128
+      },
+      {
+        "declaration": "procedure EditorSetWindowSize(left, top, width, height: Integer)",
+        "kind": "function",
+        "target": 6273160
+      }
+    ],
+    "return_status": 0,
+    "trace_sha256": "09a2d0c175becbcfd0659dc765730f5df279b148b3ccfef9abaa8aae176cdf5b",
+    "va": 6259896
+  }
+]

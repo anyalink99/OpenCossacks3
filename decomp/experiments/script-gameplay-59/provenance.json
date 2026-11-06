@@ -1,0 +1,27 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "ghidra": {
+    "analysis_complete": false,
+    "mode": "Read-only saved project; two raw samples match pinned PE. Requested helper decompile unavailable; local issue record only; no reanalysis.",
+    "program": "cossacks.exe-b4b865",
+    "read_only_byte_samples": [
+      {
+        "matches": true,
+        "sha256": "adc50590493e0e65051832a49420872f3169c65ca015da33b1543388d4e7608f",
+        "size": 32,
+        "va": 7362884
+      },
+      {
+        "matches": true,
+        "sha256": "19925f5648d42902d515e359067ac0a3418e3eb555e32626c28dcfb74f80fd11",
+        "size": 32,
+        "va": 8082468
+      }
+    ]
+  },
+  "names": "Public API names and declarations inferred from the original script strings; original Pascal symbol spelling and complete native owning types are not asserted.",
+  "ownership": "Fixed native index and complete closed CFG for all acyclic bodies; unchanged strict scalar/finally profile independently owns the15network continuation bytes. Original variable addresses and all runtime/helper ownership remain native.",
+  "scope": "2079 genuine script-facing handler implementations/75905 indexed bytes plus5 registration bodies/18363 indexed+15 complete finally bytes;2084bodies/94283full bytes. No native helper, factory, identity cell, source VMT, DCU or fixture earns source credit.",
+  "selection": "Short coherent state access and method adapters, then remaining editor/file/state/audio/network registrars. Historical checkers and frozen reports unchanged; camera/Steam scopes excluded.",
+  "source_boundaries": "Borrowed field/dispatch prefixes only. Native VM/compiler, underlying engine methods, allocation, destruction and variable-factory owners remain original. Only caller-used ABI shapes are asserted."
+}
