@@ -1,0 +1,3437 @@
+{
+  "accepted_count": 25,
+  "binding_names": {
+    "C3VectorLists.IntegerSearch": 4892408,
+    "C3VectorLists.TRecoveredAffineVectorList.Get": 4890008,
+    "C3VectorLists.TRecoveredBaseList.Exchange": 4888432
+  },
+  "constant_evidence": [
+    {
+      "compiled_pointee": 4277160,
+      "compiled_va": 4277420,
+      "initial_hex": "000000000000000000000000",
+      "name": "C3VectorValues.NullVector",
+      "native_pointee": 9390744,
+      "native_va": 9421576,
+      "width": 12
+    },
+    {
+      "compiled_pointee": 4277172,
+      "compiled_va": 4277264,
+      "initial_hex": "00000000000000000000000000000000",
+      "name": "C3VectorValues.NullHmgVector",
+      "native_pointee": 9390852,
+      "native_va": 9420032,
+      "width": 16
+    }
+  ],
+  "fixture": {
+    "checks": 15379,
+    "scope": "Owned deterministic integer-list operations against an independent array oracle, allocation transitions and reset flags, first-match search, empty stacks, typed affine/homogeneous push/pop/insert/get/put, texpoint and Single access, native widths/offsets. Allocation/constructors/search dependencies are explicit uninstalled CPU models. No engine lifetime, external asset, renderer or natural-frame claim."
+  },
+  "full_native_bytes": 1011,
+  "functions": [
+    {
+      "code": "5356578bfa8bd88b73088b430c3bf0750c8bd00353108bc38b08ff51408d04768b53248b0f890c828b4f04894c82048b4f08894c8208ff43088bc65f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "950edb81389c5aa55d6aa6f1d644ad8e7bb34b316b25dc9a6722085d2907b466",
+      "compiled_va": 4270832,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270861,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 63,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        4,
+        3,
+        4,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredAffineVectorList.Add",
+      "name": "TRecoveredAffineVectorList.Add",
+      "native": "5356578bfa8bd88b73088b430c3bf0750c8bd00353108bc38b08ff51408d04768b53248b0f890c828b4f04894c82048b4f08894c8208ff43088bc65f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4889679,
+          "start": 4889616
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4889645,
+          "width": 1
+        }
+      ],
+      "native_sha256": "950edb81389c5aa55d6aa6f1d644ad8e7bb34b316b25dc9a6722085d2907b466",
+      "native_size": 63,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270861,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 4889645,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 63,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredAffineVectorList.Add",
+      "va": 4889616
+    },
+    {
+      "code": "5356578bf98bf28bd88b430c3b4308750c8bd00353108bc38b08ff51408b53083bf27d238d04768b4b248d0c81518b4b248d44810c2bd68bcac1e1028d0c498bd058e819fcfeff8d04768b53248b0f890c828b4f04894c82048b4f08894c8208ff43085f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "229f94756dff0624116135fa871ceb236dd8b1bd3d963d10e98b2c072d2e172c",
+      "compiled_va": 4270928,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270957,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 35,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270999,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 67,
+          "read_width": 0,
+          "relative": true,
+          "target": 4204464,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 103,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        1,
+        3,
+        4,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        5,
+        3,
+        3,
+        2,
+        3,
+        3,
+        4,
+        3,
+        4,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredAffineVectorList.Insert",
+      "name": "TRecoveredAffineVectorList.Insert",
+      "native": "5356578bf98bf28bd88b430c3b4308750c8bd00353108bc38b08ff51408b53083bf27d238d04768b4b248d0c81518b4b248d44810c2bd68bcac1e1028d0c498bd058e80593f5ff8d04768b53248b0f890c828b4f04894c82048b4f08894c8208ff43085f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4890143,
+          "start": 4890040
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4890069,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 35,
+          "read_width": 0,
+          "relative": true,
+          "target": 4890111,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 67,
+          "read_width": 0,
+          "relative": true,
+          "target": 4206852,
+          "width": 4
+        }
+      ],
+      "native_sha256": "6056c742f49f67ae945bf8b14d53ceeb0deade84e2bdc171c30e16f7a4213c69",
+      "native_size": 103,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270957,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 4890069,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270999,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "23",
+          "native_target": 4890111,
+          "offset": 35,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204464,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0593f5ff",
+          "native_target": 4206852,
+          "offset": 67,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 103,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredAffineVectorList.Insert",
+      "va": 4890040
+    },
+    {
+      "code": "5356578bf28bd88b7b0885ff7e198bce8bd74a8bc3e822ffffff8b53084a8bc3e8cffdffffeb15a1ac4441008b1089168b50048956048b50088956085f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "d9d7e07027f9e6ca1bd61a3593e8af4ada893b74068ef16e3df56ea9c44b54aa",
+      "compiled_va": 4271092,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 13,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271131,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270896,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 33,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270568,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 38,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271152,
+          "width": 1
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 40,
+          "read_width": 4,
+          "relative": false,
+          "target": 4277420,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 64,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        5,
+        3,
+        1,
+        2,
+        5,
+        2,
+        5,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredAffineVectorList.Pop",
+      "name": "TRecoveredAffineVectorList.Pop",
+      "native": "5356578bf28bd88b7b0885ff7e198bce8bd74a8bc3e8defeffff8b53084a8bc3e823f8ffffeb15a108c38f008b1089168b50048956048b50088956085f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4890336,
+          "start": 4890272
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 13,
+          "read_width": 0,
+          "relative": true,
+          "target": 4890311,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4890008,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 33,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888296,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 38,
+          "read_width": 0,
+          "relative": true,
+          "target": 4890332,
+          "width": 1
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 40,
+          "read_width": 4,
+          "relative": false,
+          "target": 9421576,
+          "width": 4
+        }
+      ],
+      "native_sha256": "39672594ca8599e88f72695bd350df3d7080c608da6535b860961165a45121d0",
+      "native_size": 64,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271131,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "19",
+          "native_target": 4890311,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270896,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "defeffff",
+          "native_target": 4890008,
+          "offset": 22,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270568,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "23f8ffff",
+          "native_target": 4888296,
+          "offset": 33,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271152,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15",
+          "native_target": 4890332,
+          "offset": 38,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4277420,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "08c38f00",
+          "native_target": 9421576,
+          "offset": 40,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 64,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredAffineVectorList.Pop",
+      "va": 4890272
+    },
+    {
+      "code": "e8fffeffffc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "d1f6e328115e5469db09a8e09910f795f2106f7a435240e183eb6fea3ce36f3d",
+      "compiled_va": 4271084,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 1,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270832,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 6,
+      "instruction_sizes": [
+        5,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredAffineVectorList.Push",
+      "name": "TRecoveredAffineVectorList.Push",
+      "native": "e873fdffffc3",
+      "native_chunks": [
+        {
+          "end": 4890270,
+          "start": 4890264
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 1,
+          "read_width": 0,
+          "relative": true,
+          "target": 4889616,
+          "width": 4
+        }
+      ],
+      "native_sha256": "9ff5044c320ff4f0d4e7bd5a617ed4e52efe7fe741e6f3545fc0d41ccfef65e3",
+      "native_size": 6,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270832,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "73fdffff",
+          "native_target": 4889616,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 6,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredAffineVectorList.Push",
+      "va": 4890264
+    },
+    {
+      "code": "538bd98d14528b40248b0b890c908b4b04894c90048b4b08894c90085bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "b7867f665f2a9906086d7ef7a9d531ebd126fc8c11d3d18ad31d6182eef1f59f",
+      "compiled_va": 4271032,
+      "graph": [],
+      "indexed_bytes": 30,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        4,
+        3,
+        4,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredAffineVectorList.Put",
+      "name": "TRecoveredAffineVectorList.Put",
+      "native": "538bd98d14528b40248b0b890c908b4b04894c90048b4b08894c90085bc3",
+      "native_chunks": [
+        {
+          "end": 4890242,
+          "start": 4890212
+        }
+      ],
+      "native_graph": [],
+      "native_sha256": "b7867f665f2a9906086d7ef7a9d531ebd126fc8c11d3d18ad31d6182eef1f59f",
+      "native_size": 30,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 30,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredAffineVectorList.Put",
+      "va": 4890212
+    },
+    {
+      "code": "3b500c7e058b08ff5140c3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "65bb27989fe1e76d0991ebaef52cfbc1ce30c1fde7510d11a09abef2c36a193d",
+      "compiled_va": 4270480,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 4,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270490,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 11,
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        3,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredBaseList.AdjustCapacityToAtLeast",
+      "name": "TRecoveredBaseList.AdjustCapacityToAtLeast",
+      "native": "3b500c7e058b08ff5140c3",
+      "native_chunks": [
+        {
+          "end": 4888187,
+          "start": 4888176
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 4,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888186,
+          "width": 1
+        }
+      ],
+      "native_sha256": "65bb27989fe1e76d0991ebaef52cfbc1ce30c1fde7510d11a09abef2c36a193d",
+      "native_size": 11,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270490,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 4888186,
+          "offset": 4,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 11,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredBaseList.AdjustCapacityToAtLeast",
+      "va": 4888176
+    },
+    {
+      "code": "5356578bf28bd88bc68b15a4214100e8e406ffff84c0741a8bfe8b57088bc38b08ff51408b47108943108b430c894308eb098bd68bc3e855d1ffff5f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "a8769fb69b288fb4dbb82ed1b65b85e8f48ef865bd9947e44dd9bad9f5175ff1",
+      "compiled_va": 4270296,
+      "graph": [
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 11,
+          "read_width": 4,
+          "relative": false,
+          "target": 4268452,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4206544,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 23,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270346,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 49,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270355,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 55,
+          "read_width": 0,
+          "relative": true,
+          "target": 4258408,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 63,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredBaseList.Assign",
+      "name": "TRecoveredBaseList.Assign",
+      "native": "5356578bf28bd88bc68b15ec874a00e82cb2f5ff84c0741a8bfe8b57088bc38b08ff51408b47108943108b430c894308eb098bd68bc3e895423f005f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4887819,
+          "start": 4887756
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 11,
+          "read_width": 4,
+          "relative": false,
+          "target": 4884460,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4212492,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 23,
+          "read_width": 0,
+          "relative": true,
+          "target": 4887806,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 49,
+          "read_width": 0,
+          "relative": true,
+          "target": 4887815,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 55,
+          "read_width": 0,
+          "relative": true,
+          "target": 9033628,
+          "width": 4
+        }
+      ],
+      "native_sha256": "87bc785d0250738feb87e7a590a25761740ff5b3e577512f8706411b3176561f",
+      "native_size": 63,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4268452,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "ec874a00",
+          "native_target": 4884460,
+          "offset": 11,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2cb2f5ff",
+          "native_target": 4212492,
+          "offset": 16,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270346,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1a",
+          "native_target": 4887806,
+          "offset": 23,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270355,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 4887815,
+          "offset": 49,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4258408,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "95423f00",
+          "native_target": 9033628,
+          "offset": 55,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 63,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredBaseList.Assign",
+      "va": 4887756
+    },
+    {
+      "code": "53565755ff48088b70083bd67d2b8d5a018b48200fafd98b781c8d1c1f8bfa0faff98b681c8d7c3d002bf20faff18bce8bc38bd7e88ffdfeff5d5f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "9c5834f7bf4f47575ee3c3223174055420d50795bd5bcbe61a78b5d8fdc5f163",
+      "compiled_va": 4270568,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 13,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270625,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 53,
+          "read_width": 0,
+          "relative": true,
+          "target": 4204464,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 62,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredBaseList.Delete",
+      "name": "TRecoveredBaseList.Delete",
+      "native": "53565755ff48088b70083bd67d2b8d5a018b48200fafd98b781c8d1c1f8bfa0faff98b681c8d7c3d002bf20faff18bce8bc38bd7e8e399f5ff5d5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4888358,
+          "start": 4888296
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 13,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888353,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 53,
+          "read_width": 0,
+          "relative": true,
+          "target": 4206852,
+          "width": 4
+        }
+      ],
+      "native_sha256": "75fdfe9c0f7ca9d4a5103f1b20ac681d55ff2f7f93677299050d5202671bc02e",
+      "native_size": 62,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270625,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2b",
+          "native_target": 4888353,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204464,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e399f5ff",
+          "native_target": 4206852,
+          "offset": 53,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 62,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredBaseList.Delete",
+      "va": 4888296
+    },
+    {
+      "code": "5356578bf833db8b77084e3bf37e118bce8bd38bc7e886ffffff434e3bf37fef5f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "e3154940e74c81c3d3d111560be5949f7f32716423a289827b8d1032745ec271",
+      "compiled_va": 4270728,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 14,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270760,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270632,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 31,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270743,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 36,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredBaseList.Reverse",
+      "name": "TRecoveredBaseList.Reverse",
+      "native": "5356578bf833db8b77084e3bf37e118bce8bd38bc7e86affffff434e3bf37fef5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4888592,
+          "start": 4888556
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 14,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888588,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888432,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 31,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888571,
+          "width": 1
+        }
+      ],
+      "native_sha256": "104cc86118ff95a366573f601adcfbbf88a24a1d259344972be1e63a4bc687d7",
+      "native_size": 36,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270760,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "11",
+          "native_target": 4888588,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270632,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6affffff",
+          "native_target": 4888432,
+          "offset": 22,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270743,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ef",
+          "native_target": 4888571,
+          "offset": 31,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 36,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredBaseList.Reverse",
+      "va": 4888556
+    },
+    {
+      "code": "5356578bf28bd83b730c7e098bd68bc38b08ff51408b43083bf07e25f6431802741f8b53208bca0fafc88b7b1c8d0c0f8bfe2bf80faffa8bd733c091e85ffffeff8973085f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "ac4f982ccd35aa860ed992b18442c77475bee59c1fff67fc13515431ea5b3e79",
+      "compiled_va": 4270360,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 11,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270381,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 27,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270425,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 33,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270425,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 61,
+          "read_width": 0,
+          "relative": true,
+          "target": 4204728,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 72,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        5,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredBaseList.SetCount",
+      "name": "TRecoveredBaseList.SetCount",
+      "native": "5356578bf28bd83b730c7e098bd68bc38b08ff51408b43083bf07e25f6431802741f8b53208bca0fafc88b7b1c8d0c0f8bfe2bf80faffa8bd733c091e8f7a3f5ff8973085f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4888060,
+          "start": 4887988
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 11,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888009,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 27,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888053,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 33,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888053,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 61,
+          "read_width": 0,
+          "relative": true,
+          "target": 4209132,
+          "width": 4
+        }
+      ],
+      "native_sha256": "e03e7fe1a3865981466e1218dd0b50a3082f7c724978a40d486e7ea8c4f802f5",
+      "native_size": 72,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270381,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 4888009,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270425,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "25",
+          "native_target": 4888053,
+          "offset": 27,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270425,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1f",
+          "native_target": 4888053,
+          "offset": 33,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204728,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f7a3f5ff",
+          "native_target": 4209132,
+          "offset": 61,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 72,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredBaseList.SetCount",
+      "va": 4887988
+    },
+    {
+      "code": "538bd884d27406804b18025bc3806318fd5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "8ecbc89cf2a90a8cb511c63b188d37468099c00e0a204284ef3ee384e1c655a7",
+      "compiled_va": 4270520,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 6,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270533,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 19,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        2,
+        4,
+        1,
+        1,
+        4,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredBaseList.SetSetCountResetsMemory",
+      "name": "TRecoveredBaseList.SetSetCountResetsMemory",
+      "native": "538bd884d27406804b18025bc3806318fd5bc3",
+      "native_chunks": [
+        {
+          "end": 4888247,
+          "start": 4888228
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 6,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888241,
+          "width": 1
+        }
+      ],
+      "native_sha256": "8ecbc89cf2a90a8cb511c63b188d37468099c00e0a204284ef3ee384e1c655a7",
+      "native_size": 19,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270533,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "06",
+          "native_target": 4888241,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 19,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredBaseList.SetSetCountResetsMemory",
+      "va": 4888228
+    },
+    {
+      "code": "5356578bfa8bd88b73088b430c3bf0750c8bd00353108bc38b08ff51408b4324893cb0ff43088bc65f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "8289bc789823c5fc89faed50749e38939e764f14eba5a8c66fd22f78bb9af54c",
+      "compiled_va": 4271588,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271617,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 44,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredIntegerList.Add",
+      "name": "TRecoveredIntegerList.Add",
+      "native": "5356578bfa8bd88b73088b430c3bf0750c8bd00353108bc38b08ff51408b4324893cb0ff43088bc65f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4892056,
+          "start": 4892012
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892041,
+          "width": 1
+        }
+      ],
+      "native_sha256": "8289bc789823c5fc89faed50749e38939e764f14eba5a8c66fd22f78bb9af54c",
+      "native_size": 44,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271617,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 4892041,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 44,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredIntegerList.Add",
+      "va": 4892012
+    },
+    {
+      "code": "558bec515356894dfc8bf28bd8837d08007e338b53080355088bc3e8e0faffff8b43088b53248d14828bc8034d08492bc87c0d4191893283c2040375fc4875f58b45080143085e5b595dc20400",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "f776a3b452f04388234c9f3f92545d535f731448ae608299482a5a6954e3ba46",
+      "compiled_va": 4271760,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 18,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271830,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 28,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270480,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 50,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271824,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 63,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271813,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 77,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        4,
+        2,
+        3,
+        3,
+        2,
+        5,
+        3,
+        3,
+        3,
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        2,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredIntegerList.AddSerie",
+      "name": "TRecoveredIntegerList.AddSerie",
+      "native": "558bec515356894dfc8bf28bd8837d08007e338b53080355088bc3e8a8efffff8b43088b53248d14828bc8034d08492bc87c0d4191893283c2040375fc4875f58b45080143085e5b595dc20400",
+      "native_chunks": [
+        {
+          "end": 4892405,
+          "start": 4892328
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 18,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892398,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 28,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888176,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 50,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892392,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 63,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892381,
+          "width": 1
+        }
+      ],
+      "native_sha256": "aaf75554d62cd6c163df73a4526b2fe2cea7938dc87aaab3cb0e5ecc586d8e29",
+      "native_size": 77,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271830,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "33",
+          "native_target": 4892398,
+          "offset": 18,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270480,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a8efffff",
+          "native_target": 4888176,
+          "offset": 28,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271824,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 4892392,
+          "offset": 50,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271813,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f5",
+          "native_target": 4892381,
+          "offset": 63,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 77,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredIntegerList.AddSerie",
+      "va": 4892328
+    },
+    {
+      "code": "8b48088b402492e84cf9ffffc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "c726ff56df8ab01c78557886b199f4deff78d6bd3aea7ffff3a7e7a0f079ce5c",
+      "compiled_va": 4271840,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 8,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270136,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 13,
+      "instruction_sizes": [
+        3,
+        3,
+        1,
+        5,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredIntegerList.IndexOf",
+      "name": "TRecoveredIntegerList.IndexOf",
+      "native": "8b48088b402492e8d8ffffffc3",
+      "native_chunks": [
+        {
+          "end": 4892449,
+          "start": 4892436
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 8,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892408,
+          "width": 4
+        }
+      ],
+      "native_sha256": "dc828ad4021ba3cf3ad641c412d8ce8a2a4add5eed9d2c193b27bd7180164d26",
+      "native_size": 13,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270136,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d8ffffff",
+          "native_target": 4892408,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 13,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredIntegerList.IndexOf",
+      "va": 4892436
+    },
+    {
+      "code": "538b500885d27e0f8b48248b5c91fc4ae863fbffffeb0233db8bc35bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "12742a7415d4ee9f8795c36cb83224b504f254d1925b6cae8dca0d9a86c4b951",
+      "compiled_va": 4271728,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 7,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271751,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 17,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270568,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271753,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 29,
+      "instruction_sizes": [
+        1,
+        3,
+        2,
+        2,
+        3,
+        4,
+        1,
+        5,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredIntegerList.Pop",
+      "name": "TRecoveredIntegerList.Pop",
+      "native": "538b500885d27e0f8b48248b5c91fc4ae84bf0ffffeb0233db8bc35bc3",
+      "native_chunks": [
+        {
+          "end": 4892325,
+          "start": 4892296
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 7,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892319,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 17,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888296,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892321,
+          "width": 1
+        }
+      ],
+      "native_sha256": "168cb967e2f9ca2bf88a6541a56685dbea2496e335357f9bd6f87f0fec8febf6",
+      "native_size": 29,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271751,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4892319,
+          "offset": 7,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270568,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "4bf0ffff",
+          "native_target": 4888296,
+          "offset": 17,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271753,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 4892321,
+          "offset": 22,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 29,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredIntegerList.Pop",
+      "va": 4892296
+    },
+    {
+      "code": "e877ffffffc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "b17fa1f31d0f546df9e271eeb6e15501d22676569ea3edba5da7ca35bff5e71e",
+      "compiled_va": 4271720,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 1,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271588,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 6,
+      "instruction_sizes": [
+        5,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredIntegerList.Push",
+      "name": "TRecoveredIntegerList.Push",
+      "native": "e8e7feffffc3",
+      "native_chunks": [
+        {
+          "end": 4892294,
+          "start": 4892288
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 1,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892012,
+          "width": 4
+        }
+      ],
+      "native_sha256": "286b6053d00e9b96af62ef52e863003760704a80c35804a94acee3c2b487c703",
+      "native_size": 6,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271588,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e7feffff",
+          "native_target": 4892012,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 6,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredIntegerList.Push",
+      "va": 4892288
+    },
+    {
+      "code": "53568bd88b43084885c07c324033f68b4b243b14b175238b4308482bc68bc8c1e1028b43248d14b08b43248d44b004e86cf9feffff4b085e5bc3464875d15e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "afd8fa022f102cd7f1945a7e3d0bddcc1f14181c45402f596806eb3825f6787a",
+      "compiled_va": 4271632,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 11,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271694,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271690,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 48,
+          "read_width": 0,
+          "relative": true,
+          "target": 4204464,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 61,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271647,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 65,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        3,
+        1,
+        2,
+        2,
+        1,
+        2,
+        3,
+        3,
+        2,
+        3,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        5,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredIntegerList.Remove",
+      "name": "TRecoveredIntegerList.Remove",
+      "native": "53568bd88b43084885c07c324033f68b4b243b14b175238b4308482bc68bc8c1e1028b43248d14b08b43248d44b004e8b08af5ffff4b085e5bc3464875d15e5bc3",
+      "native_chunks": [
+        {
+          "end": 4892257,
+          "start": 4892192
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 11,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892254,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892250,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 48,
+          "read_width": 0,
+          "relative": true,
+          "target": 4206852,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 61,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892207,
+          "width": 1
+        }
+      ],
+      "native_sha256": "950ce48310a2ee5eebfa7c06a1359e9bdc67e7426f3dd574a0f0ee37a23d502a",
+      "native_size": 65,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271694,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "32",
+          "native_target": 4892254,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271690,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "23",
+          "native_target": 4892250,
+          "offset": 22,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204464,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b08af5ff",
+          "native_target": 4206852,
+          "offset": 48,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271647,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d1",
+          "native_target": 4892207,
+          "offset": 61,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 65,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredIntegerList.Remove",
+      "va": 4892192
+    },
+    {
+      "code": "558bec53568bd88b73088b430c3bf0750c8bd00353108bc38b08ff51408b43248b55088914b0ff43088bc65e5b5dc20400",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "cb60e17552c88858bcbc04d2e8c7928a7c3ec5404711a5e52f267efa04d5b79a",
+      "compiled_va": 4271924,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271953,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 49,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredSingleList.Add",
+      "name": "TRecoveredSingleList.Add",
+      "native": "558bec53568bd88b73088b430c3bf0750c8bd00353108bc38b08ff51408b43248b55088914b0ff43088bc65e5b5dc20400",
+      "native_chunks": [
+        {
+          "end": 4892637,
+          "start": 4892588
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4892617,
+          "width": 1
+        }
+      ],
+      "native_sha256": "cb60e17552c88858bcbc04d2e8c7928a7c3ec5404711a5e52f267efa04d5b79a",
+      "native_size": 49,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271953,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 4892617,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 49,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredSingleList.Add",
+      "va": 4892588
+    },
+    {
+      "code": "518b40248b0490890424d904245ac3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "c05b8560f41ceb145c57250c95a33d2d6ecaf0818cfc475206c071cf9069ba40",
+      "compiled_va": 4271976,
+      "graph": [],
+      "indexed_bytes": 15,
+      "instruction_sizes": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredSingleList.Get",
+      "name": "TRecoveredSingleList.Get",
+      "native": "518b40248b0490890424d904245ac3",
+      "native_chunks": [
+        {
+          "end": 4892655,
+          "start": 4892640
+        }
+      ],
+      "native_graph": [],
+      "native_sha256": "c05b8560f41ceb145c57250c95a33d2d6ecaf0818cfc475206c071cf9069ba40",
+      "native_size": 15,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 15,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredSingleList.Get",
+      "va": 4892640
+    },
+    {
+      "code": "538bd98b40248b0cd0890b8b4cd004894b045bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "9eb9798d27b121f5d143a08f6dcd4a5967b54664897461899be6ce479dcc1abb",
+      "compiled_va": 4271480,
+      "graph": [],
+      "indexed_bytes": 20,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        3,
+        2,
+        4,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredTexPointList.Get",
+      "name": "TRecoveredTexPointList.Get",
+      "native": "538bd98b40248b0cd0890b8b4cd004894b045bc3",
+      "native_chunks": [
+        {
+          "end": 4891856,
+          "start": 4891836
+        }
+      ],
+      "native_graph": [],
+      "native_sha256": "9eb9798d27b121f5d143a08f6dcd4a5967b54664897461899be6ce479dcc1abb",
+      "native_size": 20,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 20,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredTexPointList.Get",
+      "va": 4891836
+    },
+    {
+      "code": "5356578bfa8bd88b73088b430c3bf0750c8bd00353108bc38b08ff51408bc603c08b5324568bf78d3cc2a5a5a5a55eff43088bc65f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "47fdd37bdb82814ff3779a3640a49356ff001f15990c4f22c17e9a8633a5d2ec",
+      "compiled_va": 4271224,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271253,
+          "width": 1
+        }
+      ],
+      "indexed_bytes": 56,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredVectorList.Add",
+      "name": "TRecoveredVectorList.Add",
+      "native": "5356578bfa8bd88b73088b430c3bf0750c8bd00353108bc38b08ff51408bc603c08b5324568bf78d3cc2a5a5a5a55eff43088bc65f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4891040,
+          "start": 4890984
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4891013,
+          "width": 1
+        }
+      ],
+      "native_sha256": "47fdd37bdb82814ff3779a3640a49356ff001f15990c4f22c17e9a8633a5d2ec",
+      "native_size": 56,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271253,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 4891013,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 56,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredVectorList.Add",
+      "va": 4890984
+    },
+    {
+      "code": "5356578bd903d28b40248d34d08bfba5a5a5a55f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "b093ad0815108ab2d86140ba91f1fb183319211bdbc33c9cf72dd3f5ca94dea5",
+      "compiled_va": 4271280,
+      "graph": [],
+      "indexed_bytes": 23,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredVectorList.Get",
+      "name": "TRecoveredVectorList.Get",
+      "native": "5356578bd903d28b40248d34d08bfba5a5a5a55f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4891191,
+          "start": 4891168
+        }
+      ],
+      "native_graph": [],
+      "native_sha256": "b093ad0815108ab2d86140ba91f1fb183319211bdbc33c9cf72dd3f5ca94dea5",
+      "native_size": 23,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 23,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredVectorList.Get",
+      "va": 4891168
+    },
+    {
+      "code": "5356578bf28bd88b7b0885ff7e198bce8bd74a8bc3e89affffff8b53084a8bc3e8c7fcffffeb0da1104441008bfe8bf0a5a5a5a55f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "83abf0eb61d9b1605826b4c7c5e6eaa08578f945fff6ad30473f13fbcce9a1f8",
+      "compiled_va": 4271356,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 13,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271395,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271280,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 33,
+          "read_width": 0,
+          "relative": true,
+          "target": 4270568,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 38,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271408,
+          "width": 1
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 40,
+          "read_width": 4,
+          "relative": false,
+          "target": 4277264,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 56,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        5,
+        3,
+        1,
+        2,
+        5,
+        2,
+        5,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredVectorList.Pop",
+      "name": "TRecoveredVectorList.Pop",
+      "native": "5356578bf28bd88b7b0885ff7e198bce8bd74a8bc3e89affffff8b53084a8bc3e857f4ffffeb0da100bd8f008bfe8bf0a5a5a5a55f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4891300,
+          "start": 4891244
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 13,
+          "read_width": 0,
+          "relative": true,
+          "target": 4891283,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4891168,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 33,
+          "read_width": 0,
+          "relative": true,
+          "target": 4888296,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 38,
+          "read_width": 0,
+          "relative": true,
+          "target": 4891296,
+          "width": 1
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 40,
+          "read_width": 4,
+          "relative": false,
+          "target": 9420032,
+          "width": 4
+        }
+      ],
+      "native_sha256": "11ec644bb1c9b8209f686f747cca0dffa9cc5e07dc16cbfe17a8c6dc3e914280",
+      "native_size": 56,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271395,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "19",
+          "native_target": 4891283,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271280,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9affffff",
+          "native_target": 4891168,
+          "offset": 22,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270568,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "57f4ffff",
+          "native_target": 4888296,
+          "offset": 33,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271408,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 4891296,
+          "offset": 38,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4277264,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "00bd8f00",
+          "native_target": 9420032,
+          "offset": 40,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 56,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredVectorList.Pop",
+      "va": 4891244
+    },
+    {
+      "code": "e87fffffffc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "1da9b9cbb1880984462065241ea577231226f240ea0cb454b35a8a45e5c647c1",
+      "compiled_va": 4271348,
+      "graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 1,
+          "read_width": 0,
+          "relative": true,
+          "target": 4271224,
+          "width": 4
+        }
+      ],
+      "indexed_bytes": 6,
+      "instruction_sizes": [
+        5,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredVectorList.Push",
+      "name": "TRecoveredVectorList.Push",
+      "native": "e8fffeffffc3",
+      "native_chunks": [
+        {
+          "end": 4891242,
+          "start": 4891236
+        }
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 1,
+          "read_width": 0,
+          "relative": true,
+          "target": 4890984,
+          "width": 4
+        }
+      ],
+      "native_sha256": "d1f6e328115e5469db09a8e09910f795f2106f7a435240e183eb6fea3ce36f3d",
+      "native_size": 6,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4271224,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fffeffff",
+          "native_target": 4890984,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 6,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredVectorList.Push",
+      "va": 4891236
+    },
+    {
+      "code": "5356578bd903d28b40248d3cd08bf3a5a5a5a55f5e5bc3",
+      "compiled_finally_handlers": [
+        4207392
+      ],
+      "compiled_sha256": "ee74689702793ac748aa710663c65f903b2616998a4170ccb047317a044f6a48",
+      "compiled_va": 4271304,
+      "graph": [],
+      "indexed_bytes": 23,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "C3VectorLists.TRecoveredVectorList.Put",
+      "name": "TRecoveredVectorList.Put",
+      "native": "5356578bd903d28b40248d3cd08bf3a5a5a5a55f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4891215,
+          "start": 4891192
+        }
+      ],
+      "native_graph": [],
+      "native_sha256": "ee74689702793ac748aa710663c65f903b2616998a4170ccb047317a044f6a48",
+      "native_size": 23,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 23,
+      "status": "full_pascal_exact",
+      "symbol": "C3VectorLists.TRecoveredVectorList.Put",
+      "va": 4891192
+    }
+  ],
+  "indexed_bytes": 1011,
+  "metadata": {
+    "classes": [
+      {
+        "managed_fields": [],
+        "native": "TAffineVectorList",
+        "parent_widths": [
+          36,
+          36
+        ],
+        "size": 40,
+        "source": "TRecoveredAffineVectorList"
+      },
+      {
+        "managed_fields": [],
+        "native": "TBaseList",
+        "parent_widths": [
+          8,
+          8
+        ],
+        "size": 36,
+        "source": "TRecoveredBaseList"
+      },
+      {
+        "managed_fields": [],
+        "native": "TBaseVectorList",
+        "parent_widths": [
+          36,
+          36
+        ],
+        "size": 36,
+        "source": "TRecoveredBaseVectorList"
+      },
+      {
+        "managed_fields": [],
+        "native": "TIntegerList",
+        "parent_widths": [
+          36,
+          36
+        ],
+        "size": 40,
+        "source": "TRecoveredIntegerList"
+      },
+      {
+        "managed_fields": [],
+        "native": "TSingleList",
+        "parent_widths": [
+          36,
+          36
+        ],
+        "size": 40,
+        "source": "TRecoveredSingleList"
+      },
+      {
+        "managed_fields": [],
+        "native": "TTexPointList",
+        "parent_widths": [
+          36,
+          36
+        ],
+        "size": 40,
+        "source": "TRecoveredTexPointList"
+      },
+      {
+        "managed_fields": [],
+        "native": "TVectorList",
+        "parent_widths": [
+          36,
+          36
+        ],
+        "size": 40,
+        "source": "TRecoveredVectorList"
+      }
+    ],
+    "fields": {
+      "base_pointer": 28,
+      "capacity": 12,
+      "count": 8,
+      "growth": 16,
+      "item_width": 32,
+      "options": 24,
+      "scratch": 20,
+      "typed_pointer": 36
+    },
+    "limits": "Only enumerated bodies are installed. Source constructors, allocation and inherited methods are CPU fixture models; inherited VMT behavior outside selected slots is not claimed.",
+    "selected_virtual_slots": [
+      {
+        "native": "TBaseList",
+        "native_va": 4887756,
+        "offset": 8,
+        "source": "TRecoveredBaseList",
+        "symbol": "C3VectorLists.TRecoveredBaseList.Assign"
+      }
+    ],
+    "source_VMTs_or_CPU_models_installed": false
+  },
+  "module": "geometry-math-56",
+  "negative_checks": [
+    {
+      "case": "truncated_004A9C10",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A9C10",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A9C10",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A9DB8",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A9DB8",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A9DB8",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A9EA0",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A9EA0",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A9EA0",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A9E98",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A9E98",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A9E98",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A9E64",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A9E64",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A9E64",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A9670",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A9670",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A9670",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A94CC",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A94CC",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A94CC",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A96E8",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A96E8",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A96E8",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A97EC",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A97EC",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A97EC",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A95B4",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A95B4",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A95B4",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004A96A4",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004A96A4",
+      "rejected": true
+    },
+    {
+      "case": "binding_004A96A4",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA56C",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA56C",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA56C",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA6A8",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA6A8",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA6A8",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA714",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA714",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA714",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA688",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA688",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA688",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA680",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA680",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA680",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA620",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA620",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA620",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA7AC",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA7AC",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA7AC",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA7E0",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA7E0",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA7E0",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA4BC",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA4BC",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA4BC",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA168",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA168",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA168",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA220",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA220",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA220",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA26C",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA26C",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA26C",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA264",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA264",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA264",
+      "rejected": true
+    },
+    {
+      "case": "truncated_004AA238",
+      "rejected": true
+    },
+    {
+      "case": "opcode_004AA238",
+      "rejected": true
+    },
+    {
+      "case": "binding_004AA238",
+      "rejected": true
+    },
+    {
+      "case": "source_size_TRecoveredAffineVectorList",
+      "rejected": true
+    },
+    {
+      "case": "native_size_TAffineVectorList",
+      "rejected": true
+    },
+    {
+      "case": "source_size_TRecoveredBaseList",
+      "rejected": true
+    },
+    {
+      "case": "native_size_TBaseList",
+      "rejected": true
+    },
+    {
+      "case": "source_size_TRecoveredBaseVectorList",
+      "rejected": true
+    },
+    {
+      "case": "native_size_TBaseVectorList",
+      "rejected": true
+    },
+    {
+      "case": "source_size_TRecoveredIntegerList",
+      "rejected": true
+    },
+    {
+      "case": "native_size_TIntegerList",
+      "rejected": true
+    },
+    {
+      "case": "source_size_TRecoveredSingleList",
+      "rejected": true
+    },
+    {
+      "case": "native_size_TSingleList",
+      "rejected": true
+    },
+    {
+      "case": "source_size_TRecoveredTexPointList",
+      "rejected": true
+    },
+    {
+      "case": "native_size_TTexPointList",
+      "rejected": true
+    },
+    {
+      "case": "source_size_TRecoveredVectorList",
+      "rejected": true
+    },
+    {
+      "case": "native_size_TVectorList",
+      "rejected": true
+    },
+    {
+      "case": "source_vslot_TRecoveredBaseList",
+      "rejected": true
+    },
+    {
+      "case": "native_vslot_TBaseList",
+      "rejected": true
+    },
+    {
+      "case": "source_slot_C3VectorValues.NullVector",
+      "rejected": true
+    },
+    {
+      "case": "source_value_C3VectorValues.NullVector",
+      "rejected": true
+    },
+    {
+      "case": "source_slot_C3VectorValues.NullHmgVector",
+      "rejected": true
+    },
+    {
+      "case": "source_value_C3VectorValues.NullHmgVector",
+      "rejected": true
+    },
+    {
+      "case": "native_slot_C3VectorValues.NullVector",
+      "rejected": true
+    },
+    {
+      "case": "native_value_C3VectorValues.NullVector",
+      "rejected": true
+    },
+    {
+      "case": "native_slot_C3VectorValues.NullHmgVector",
+      "rejected": true
+    },
+    {
+      "case": "native_value_C3VectorValues.NullHmgVector",
+      "rejected": true
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "production_installation": {
+    "functions": 25,
+    "source_VMTs_or_models_installed": false
+  },
+  "schema": 1,
+  "source_edit_demonstration": {
+    "after": [
+      43
+    ],
+    "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "before": [
+      3
+    ],
+    "changed_bytes": 1,
+    "changed_vas": [
+      4892386
+    ],
+    "edited_CPU_checks": 15379,
+    "edited_sha256": "5a0826b435334dfaf6d4cfadeb2b791d249ea9838cba8936efffbdf2ba03b7e9",
+    "functions": [],
+    "game_executed": false,
+    "module": "geometry-math-56-source-edit",
+    "schema": 1,
+    "scope": "Installed IntegerList.AddSerie advances by negative delta rather than positive delta. Full EXE differs by exactly one ADD-to-SUB opcode byte inside this proved body; identical instruction and address layout. Revised independent CPU oracle verifies descending series and preserves other list checks. Native allocation and search dependencies remain uninstalled CPU models; no engine lifetime or natural asset claim.",
+    "size": 5768048
+  },
+  "sources": {
+    "pascal-mesh-geometry/C3MeshGL.pas": "e55e85abc3011ac34a04e5d0ca683c8d6e7ac5bae51b9e2734c375e3c33c823f",
+    "pascal-mesh-geometry/C3MeshNative.pas": "0b4aceb80d96f5236997ac187796ce6aa163ccb2dbf79d089d749c58ec9df725",
+    "pascal-mesh-geometry/C3MeshSlots.pas": "5959251f7321b4d6df2a4ea5bd1d2f48e50e9eac056c6c1cb67784b1a4a0f54a",
+    "pascal-vector-lists/C3VectorLists.pas": "38b5ea665114ac0c8a23848fadf87dc813ad0ef5f670a8a194359dc6a5fdfafd",
+    "pascal-vector-lists/C3VectorValues.pas": "5b66470d92c10bd2083566ad9442787ffdf1235d3f8a9ba0c8f3112eb8556ad8",
+    "pascal-vector-lists/VectorChecks.dpr": "adcd01ab57f60ad9fb5ff55d85ff53f4a18c3bafc13671c60a030c13d849b31d",
+    "pascal-vector-lists/VectorProbe.dpr": "af09aa9a99578b06d3c732cc4f52b5712e5bd896c7c8bd65cb3d8041e6496b4e"
+  },
+  "virtual_boundaries": [
+    {
+      "compiled_va": 4270764,
+      "native_va": 4889476,
+      "slot": 12,
+      "source": "TRecoveredAffineVectorList"
+    },
+    {
+      "compiled_va": 4271064,
+      "native_va": 4890244,
+      "slot": 64,
+      "source": "TRecoveredAffineVectorList"
+    },
+    {
+      "compiled_va": 4270296,
+      "native_va": 4887756,
+      "slot": 8,
+      "source": "TRecoveredBaseList"
+    },
+    {
+      "compiled_va": 4270172,
+      "native_va": 4887612,
+      "slot": 12,
+      "source": "TRecoveredBaseList"
+    },
+    {
+      "compiled_va": 4270432,
+      "native_va": 4888060,
+      "slot": 64,
+      "source": "TRecoveredBaseList"
+    },
+    {
+      "compiled_va": 4271520,
+      "native_va": 4891876,
+      "slot": 12,
+      "source": "TRecoveredIntegerList"
+    },
+    {
+      "compiled_va": 4271700,
+      "native_va": 4892268,
+      "slot": 64,
+      "source": "TRecoveredIntegerList"
+    },
+    {
+      "compiled_va": 4271856,
+      "native_va": 4892452,
+      "slot": 12,
+      "source": "TRecoveredSingleList"
+    },
+    {
+      "compiled_va": 4271992,
+      "native_va": 4892656,
+      "slot": 64,
+      "source": "TRecoveredSingleList"
+    },
+    {
+      "compiled_va": 4271412,
+      "native_va": 4891640,
+      "slot": 12,
+      "source": "TRecoveredTexPointList"
+    },
+    {
+      "compiled_va": 4271500,
+      "native_va": 4891856,
+      "slot": 64,
+      "source": "TRecoveredTexPointList"
+    },
+    {
+      "compiled_va": 4271156,
+      "native_va": 4890848,
+      "slot": 12,
+      "source": "TRecoveredVectorList"
+    },
+    {
+      "compiled_va": 4271328,
+      "native_va": 4891216,
+      "slot": 64,
+      "source": "TRecoveredVectorList"
+    }
+  ]
+}

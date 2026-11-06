@@ -1,0 +1,62 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "ghidra": {
+    "analysis_complete": false,
+    "limitation": "Saved analysis is incomplete. Raw-byte samples are independently equal to the pinned PE; native index, full compiler/native CFG and actual VMT entries own proof boundaries.",
+    "mode": "Read-only saved headless project; no baseline reanalysis",
+    "program": "cossacks.exe-b4b865",
+    "read_only_byte_samples": [
+      {
+        "length": 32,
+        "matches_pinned_PE": true,
+        "sha256": "dce9d0f4e168b26e31cff2d2ec1e5483248aeecf8f4aca3feb5b42317331984a",
+        "va": 4887988
+      },
+      {
+        "length": 32,
+        "matches_pinned_PE": true,
+        "sha256": "1130a869f88f9a8e1cd05f03e97582af2e4efac09158bffe7cfc2f565b6e0483",
+        "va": 4892328
+      },
+      {
+        "length": 32,
+        "matches_pinned_PE": true,
+        "sha256": "c79e42d0d9bd3187feee00f34e954c5e224b8eb0eb66e5df28df2151d5d195e7",
+        "va": 4892408
+      }
+    ]
+  },
+  "historical_seed": {
+    "attribution": "GLScene Project, Eric Grange and other GLScene contributors; original VectorLists history from2000-2003; GLScene license",
+    "file": "Source/Base/VectorLists.pas",
+    "sha256": "7c3c9d6e4d8f650abf1c244ebfcf685d242621f8e73d5962e140738f855ffdf7",
+    "snapshot_label": "091"
+  },
+  "retained_boundaries": [
+    {
+      "reason": "Existing native scratch-buffer exchange; source implementation is an uninstalled CPU model, zero new credit",
+      "symbol": "C3VectorLists.TRecoveredBaseList.Exchange",
+      "va": 4888432
+    },
+    {
+      "reason": "Native typed getter; source model earns zero new credit",
+      "symbol": "C3VectorLists.TRecoveredAffineVectorList.Get",
+      "va": 4890008
+    },
+    {
+      "reason": "Original REPNE SCASD routine; Pascal CPU search model is never installed or counted",
+      "symbol": "C3VectorLists.IntegerSearch",
+      "va": 4892408
+    }
+  ],
+  "scope": {
+    "accepted_complete_functions": 25,
+    "accepted_indexed_bytes": 1011,
+    "candidate_functions": 241,
+    "candidate_indexed_bytes": 22267,
+    "full_native_bytes": 1011,
+    "outside_index_bytes": 0
+  },
+  "selection": "Geometry fallback implementations often differ from native assembly; already accepted and unsupported bodies are not counted. Smaller proved basic-list increment selected rather than weakening checkers or counting the candidate pool.",
+  "version_claim": "Historical Pascal is only a seed, not an assertion of the exact game library version. Full native bytes, independent index, original VMT metadata and compiler CFG determine acceptance."
+}

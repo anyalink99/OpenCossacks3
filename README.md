@@ -1495,3 +1495,22 @@ Main source:2,592 bodies /332,370 indexed /343,504 full. Unique Pascal union:
 source totals11,134 bytes. The denominator and old frozen proofs are unchanged.
 This does not complete all asset formats or animation. See the
 [module API and limits](decomp/recovered/pascal-model-assets/README.md).
+
+
+## Typed list operations56
+
+25 additional complete Pascal bodies /1,011 indexed and full bytes are installed
+for base-list sizing/reset/delete/reverse, typed vector/scalar access and stacks,
+integer removal/search/series. Unique source union:2,697 bodies /338,207 indexed /
+349,341 full bytes = **11.283880133%**; main source:2,617 bodies /333,381 indexed /
+344,515 full bytes = **11.122866300%**. The11,134 outside-index bytes and fixed
+2,997,258-byte denominator are unchanged. Candidate pools are not coverage.
+
+Seven class layouts, the installed base Assign slot, imported zero vectors,
+99 negative cases and15,379 owned CPU checks accompany complete Pascal/MAP/CFG
+proof. A real AddSerie direction edit changes exactly one opcode byte at004AA6E2
+in the full EXE; revised CPU expectations pass. Native constructors, memory and
+search dependencies remain uninstalled fixture models; native VMTs are preserved.
+No engine lifetime, rendered frame or natural asset validation is claimed.
+[API and ownership](decomp/recovered/pascal-vector-lists/README.md),
+[fresh proof/edit obligations](decomp/experiments/geometry-math-56/README.md).

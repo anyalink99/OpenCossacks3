@@ -1,0 +1,21 @@
+{
+  "after": [
+    43
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    3
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    4892386
+  ],
+  "edited_CPU_checks": 15379,
+  "edited_sha256": "5a0826b435334dfaf6d4cfadeb2b791d249ea9838cba8936efffbdf2ba03b7e9",
+  "functions": [],
+  "game_executed": false,
+  "module": "geometry-math-56-source-edit",
+  "schema": 1,
+  "scope": "Installed IntegerList.AddSerie advances by negative delta rather than positive delta. Full EXE differs by exactly one ADD-to-SUB opcode byte inside this proved body; identical instruction and address layout. Revised independent CPU oracle verifies descending series and preserves other list checks. Native allocation and search dependencies remain uninstalled CPU models; no engine lifetime or natural asset claim.",
+  "size": 5768048
+}

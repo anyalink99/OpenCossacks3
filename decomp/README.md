@@ -427,3 +427,16 @@ one-byte actor edit passes revised fixtures. Unique Pascal source union:
 Scene/material/skeleton services and the large OSM/LOD/animation paths remain
 native. See [proof](experiments/model-assets-55/README.md) and
 [API/ownership/edit commands](recovered/pascal-model-assets/README.md).
+
+
+## Typed list operations56
+
+25 new Pascal bodies /1,011 full/indexed bytes add base-list resizing/reset,
+mutation and typed affine/homogeneous/texpoint/integer/Single operations.
+Current unique source coverage is338,207 /2,997,258 = **11.283880133%**.
+Seven layout contracts,99 corruption rejections and15,379 CPU checks pass.
+A separate source edit rebuilds the complete EXE with exactly one changed
+ADD-to-SUB byte at004AA6E2 and revised oracle behavior. Native ownership/search
+services remain explicit boundaries; no engine-lifetime claim.
+[API](recovered/pascal-vector-lists/README.md),
+[proof and edit verification](experiments/geometry-math-56/README.md).
