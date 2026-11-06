@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 6 ноября 2026.** Проверенный Pascal покрывает **17,460992681% байтов
+**Обновлено: 7 ноября 2026.** Проверенный Pascal покрывает **17,646428836% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 4 831 | 518 525 | 17,299978847% |
+| Pascal в основной сборке `recovered/` | 4 925 | 524 083 | 17,485415003% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **4 911** | **523 351** | **17,460992681%** |
+| **Всего проверено из Pascal, без повторов** | **5 005** | **528 909** | **17,646428836%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -85,7 +85,7 @@ batch55 adds1,119 complete OBJ VMT-entry/finally bytes (11,134 total).
 Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 12 349 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 535 700 байт;
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 541 258 байт;
 внеиндексированные 12 349 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
@@ -1588,3 +1588,42 @@ behavior is not claimed by these fixture tests.
 
 [API/ownership and supported edits](decomp/recovered/pascal-script-gameplay/README.md),
 [independent proof/edit obligations](decomp/experiments/script-gameplay-59/README.md).
+
+
+## Numeric script ABI and group footprint geometry60
+
+**94 new complete production Pascal bodies /5,558 indexed and full bytes**:
+88 numeric script APIs and six actual group footprint kernels. Unique source
+union: **5,005 bodies /528,909 indexed /541,258 full bytes =17.646428836%**.
+Main source: **4,925 bodies /524,083 indexed /536,432 full bytes =17.485415003%**.
+The fixed denominator remains2,997,258;12,349 outside-index bytes, experimental
+source and stock DCU remain unchanged. No duplicate API, linkage shim or model
+receives source credit.
+
+Four corners, first/last-row centers, primary/fallback orientation and asymmetric
+formation scaling now have typed editable kernels behind the installed APIs.
+Scalar defaults, object/group/GUI/map/world values and12-byte aggregate results
+are installed in `recovered/project.json`. Partial332/76-byte group/formation
+views expose only proved fields and grant no owning native lifetime authority.
+Two float coordinate queries preserve stack arguments across an intermediate
+getter; unused intermediate results retain their native evaluation order.
+
+Complete Pascal/MAP/index/CFG/relocation proofs retain the old bounds and SEH
+checkers.39,189 owned CPU assertions exercise all94 actual bodies;572 negative
+cases reject corrupt proofs, bounds, code, returns, ABI and serialized PE data.
+A real direction-selection source edit changes exactly one conditional opcode
+byte in the complete EXE and passes revised CPU expectations. Native service
+and vector math models are explicit and uninstalled. No VM, game frame,
+rendering, native allocation/lifetime, zero-vector or exceptional-number claim.
+
+This is a deliberately smaller completed increment than the requested100–200KB.
+The1,777-body/182,440-byte remaining script frontier produced307 compiled
+high-level candidates,94 exact APIs (six camera-event bindings excluded here).
+Three further large native methods total72,276 indexed bytes and retain complex
+movement/frame/geometry ownership boundaries. Increasing the count with those
+unproved bodies or widening the old checkers would not deliver a usable module.
+All unshipped candidate ranges were released; the exact94-body claim remains
+for local delivery. This does not complete scripting or group movement.
+
+[API, ownership and edits](decomp/recovered/pascal-script-numeric/README.md),
+[fresh proof and limitations](decomp/experiments/script-numeric-60/README.md).

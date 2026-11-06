@@ -1,0 +1,28 @@
+{
+  "candidate_script_bodies": 1777,
+  "candidate_script_indexed_bytes": 182440,
+  "lifted_and_compiled": 307,
+  "exact_script_bodies": 94,
+  "shipped_script_bodies": 88,
+  "excluded_exact_camera_event_bindings": 6,
+  "deferred_native_kernels": [
+    {
+      "va": 7692080,
+      "size": 25175,
+      "reason": "Large multi-phase geometry/movement/frame algorithm with dense native service and ownership dependencies; no source credit"
+    },
+    {
+      "va": 8093004,
+      "size": 24432,
+      "reason": "Large multi-phase geometry/movement/frame algorithm with dense native service and ownership dependencies; no source credit"
+    },
+    {
+      "va": 7874980,
+      "size": 22669,
+      "reason": "Large multi-phase geometry/movement/frame algorithm with dense native service and ownership dependencies; no source credit"
+    }
+  ],
+  "shipped_group_kernels": 6,
+  "shipped_indexed_bytes": 5558,
+  "scope": "Smaller complete numeric/aggregate ABI increment and group footprint geometry; no claim that all scripting, group movement, or the requested 100-200KB target is complete"
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "name": "TopLeft",
+    "va": 8118720,
+    "size": 232,
+    "map_symbol": "GroupGeometry.TopLeft",
+    "unit": "GroupGeometry",
+    "params": [
+      {
+        "name": "Group",
+        "type": "Pointer",
+        "byref": false
+      }
+    ],
+    "result": "TVector3"
+  },
+  {
+    "name": "TopRight",
+    "va": 8118956,
+    "size": 232,
+    "map_symbol": "GroupGeometry.TopRight",
+    "unit": "GroupGeometry",
+    "params": [
+      {
+        "name": "Group",
+        "type": "Pointer",
+        "byref": false
+      }
+    ],
+    "result": "TVector3"
+  },
+  {
+    "name": "BottomLeft",
+    "va": 8119192,
+    "size": 232,
+    "map_symbol": "GroupGeometry.BottomLeft",
+    "unit": "GroupGeometry",
+    "params": [
+      {
+        "name": "Group",
+        "type": "Pointer",
+        "byref": false
+      }
+    ],
+    "result": "TVector3"
+  },
+  {
+    "name": "BottomRight",
+    "va": 8119428,
+    "size": 232,
+    "map_symbol": "GroupGeometry.BottomRight",
+    "unit": "GroupGeometry",
+    "params": [
+      {
+        "name": "Group",
+        "type": "Pointer",
+        "byref": false
+      }
+    ],
+    "result": "TVector3"
+  },
+  {
+    "name": "FirstRowCenter",
+    "va": 8077508,
+    "size": 334,
+    "map_symbol": "GroupGeometry.FirstRowCenter",
+    "unit": "GroupGeometry",
+    "params": [
+      {
+        "name": "Group",
+        "type": "Pointer",
+        "byref": false
+      }
+    ],
+    "result": "TVector3"
+  },
+  {
+    "name": "LastRowCenter",
+    "va": 8077848,
+    "size": 334,
+    "map_symbol": "GroupGeometry.LastRowCenter",
+    "unit": "GroupGeometry",
+    "params": [
+      {
+        "name": "Group",
+        "type": "Pointer",
+        "byref": false
+      }
+    ],
+    "result": "TVector3"
+  }
+]

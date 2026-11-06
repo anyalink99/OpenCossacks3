@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "saved_Ghidra_program": "cossacks.exe-b4b865",
+  "program_reanalyzed": false,
+  "pinned_image_reads": [
+    {
+      "va": 8118720,
+      "size": 32,
+      "sha256": "5ec14db03eb1469780411a43f1fe9fd717a604d3d449881f7394070c0faca3f8",
+      "matches_pinned_image": true
+    },
+    {
+      "va": 8077508,
+      "size": 32,
+      "sha256": "381e6c72d56a65e5345ff47915ce16159da37b6f2c096f7e7192d1c024e25507",
+      "matches_pinned_image": true
+    }
+  ],
+  "decompile_succeeded": false,
+  "native_ownership": "Unchanged pinned native index plus complete reachable non-SEH CFG; Delphi MAP independently bounds compiler output"
+}

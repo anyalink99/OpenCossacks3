@@ -46,8 +46,8 @@ python decomp/decomp.py mixed build --project recovered
 
 Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
 `mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
-по SHA-256 и размеру 5 768 048 байт. В текущем снимке 811 703 инструкций пересобираются NASM;
-2 592 проверенных тела компилируются из Pascal в текущем снимке `recovered/`;
+по SHA-256 и размеру 5 768 048 байт. В текущем снимке 809 833 инструкции пересобираются NASM;
+4 925 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
 отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
 учитываются явно; **это не полное восстановление Delphi-исходников**.
 Нативно проверены загрузка карты и короткое продвижение симуляции; длительный
@@ -514,3 +514,42 @@ behavior is not claimed by these fixture tests.
 
 [API/ownership and supported edits](recovered/pascal-script-gameplay/README.md),
 [independent proof/edit obligations](experiments/script-gameplay-59/README.md).
+
+
+## Numeric script ABI and group footprint geometry60
+
+**94 new complete production Pascal bodies /5,558 indexed and full bytes**:
+88 numeric script APIs and six actual group footprint kernels. Unique source
+union: **5,005 bodies /528,909 indexed /541,258 full bytes =17.646428836%**.
+Main source: **4,925 bodies /524,083 indexed /536,432 full bytes =17.485415003%**.
+The fixed denominator remains2,997,258;12,349 outside-index bytes, experimental
+source and stock DCU remain unchanged. No duplicate API, linkage shim or model
+receives source credit.
+
+Four corners, first/last-row centers, primary/fallback orientation and asymmetric
+formation scaling now have typed editable kernels behind the installed APIs.
+Scalar defaults, object/group/GUI/map/world values and12-byte aggregate results
+are installed in `recovered/project.json`. Partial332/76-byte group/formation
+views expose only proved fields and grant no owning native lifetime authority.
+Two float coordinate queries preserve stack arguments across an intermediate
+getter; unused intermediate results retain their native evaluation order.
+
+Complete Pascal/MAP/index/CFG/relocation proofs retain the old bounds and SEH
+checkers.39,189 owned CPU assertions exercise all94 actual bodies;572 negative
+cases reject corrupt proofs, bounds, code, returns, ABI and serialized PE data.
+A real direction-selection source edit changes exactly one conditional opcode
+byte in the complete EXE and passes revised CPU expectations. Native service
+and vector math models are explicit and uninstalled. No VM, game frame,
+rendering, native allocation/lifetime, zero-vector or exceptional-number claim.
+
+This is a deliberately smaller completed increment than the requested100–200KB.
+The1,777-body/182,440-byte remaining script frontier produced307 compiled
+high-level candidates,94 exact APIs (six camera-event bindings excluded here).
+Three further large native methods total72,276 indexed bytes and retain complex
+movement/frame/geometry ownership boundaries. Increasing the count with those
+unproved bodies or widening the old checkers would not deliver a usable module.
+All unshipped candidate ranges were released; the exact94-body claim remains
+for local delivery. This does not complete scripting or group movement.
+
+[API, ownership and edits](recovered/pascal-script-numeric/README.md),
+[fresh proof and limitations](experiments/script-numeric-60/README.md).

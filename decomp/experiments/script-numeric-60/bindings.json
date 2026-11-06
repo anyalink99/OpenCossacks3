@@ -1,0 +1,664 @@
+{
+  "helpers": [
+    {
+      "va": 7362884,
+      "result": "Pointer",
+      "args": [],
+      "method": false,
+      "cc": "register",
+      "name": "N00705944_Pointer_NoArgs"
+    },
+    {
+      "va": 8723640,
+      "result": "Single",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00851CB8_Single_Pointer"
+    },
+    {
+      "va": 7363912,
+      "result": "Boolean",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00705D48_Boolean_Pointer"
+    },
+    {
+      "va": 7363896,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00705D38_Pointer_Pointer"
+    },
+    {
+      "va": 7364752,
+      "result": "Pointer",
+      "args": [
+        "Pointer",
+        "Integer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00706090_Pointer_Pointer_Integer"
+    },
+    {
+      "va": 8211832,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007D4D78_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8176732,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007CC45C_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8176448,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007CC340_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8185196,
+      "result": "Single",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007CE56C_Single_Pointer"
+    },
+    {
+      "va": 7364028,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00705DBC_Pointer_Pointer"
+    },
+    {
+      "va": 7364824,
+      "result": "Pointer",
+      "args": [
+        "Pointer",
+        "Integer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007060D8_Pointer_Pointer_Integer"
+    },
+    {
+      "va": 8118720,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007BE1C0_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8118956,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007BE2AC_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8119192,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007BE398_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8119428,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007BE484_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8077508,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007B40C4_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8077848,
+      "result": "TVector3",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "M007B4218_Void_Pointer_Pointer"
+    },
+    {
+      "va": 8078916,
+      "result": "Single",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007B4644_Single_Pointer"
+    },
+    {
+      "va": 7406152,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00710248_Pointer_Pointer"
+    },
+    {
+      "va": 8798172,
+      "result": "Single",
+      "args": [
+        "Pointer",
+        "AnsiString"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00863FDC_Single_Pointer_AnsiString"
+    },
+    {
+      "va": 8798776,
+      "result": "Single",
+      "args": [
+        "Pointer",
+        "Integer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00864238_Single_Pointer_Integer"
+    },
+    {
+      "va": 7365064,
+      "result": "Pointer",
+      "args": [
+        "Pointer",
+        "Integer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007061C8_Pointer_Pointer_Integer"
+    },
+    {
+      "va": 7406064,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007101F0_Pointer_Pointer"
+    },
+    {
+      "va": 7803604,
+      "result": "Single",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007712D4_Single_Pointer"
+    },
+    {
+      "va": 8282024,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007E5FA8_Pointer_Pointer"
+    },
+    {
+      "va": 7365548,
+      "result": "Pointer",
+      "args": [
+        "Pointer",
+        "Integer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007063AC_Pointer_Pointer_Integer"
+    },
+    {
+      "va": 7610480,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00742070_Pointer_Pointer"
+    },
+    {
+      "va": 7406120,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00710228_Pointer_Pointer"
+    },
+    {
+      "va": 8859280,
+      "result": "Single",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00872E90_Single_Pointer"
+    },
+    {
+      "va": 7406072,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N007101F8_Pointer_Pointer"
+    },
+    {
+      "va": 5755068,
+      "result": "Single",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N0057D0BC_Single_Pointer"
+    },
+    {
+      "va": 7406112,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N00710220_Pointer_Pointer"
+    },
+    {
+      "va": 8438640,
+      "result": "Single",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N0080C370_Single_Pointer"
+    },
+    {
+      "va": 6012096,
+      "result": "Single",
+      "args": [
+        "Pointer",
+        "Integer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N005BBCC0_Single_Pointer_Integer"
+    },
+    {
+      "va": 7734380,
+      "result": "Pointer",
+      "args": [
+        "Pointer",
+        "AnsiString"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N0076046C_Pointer_Pointer_AnsiString"
+    },
+    {
+      "va": 7730112,
+      "result": "Byte",
+      "args": [
+        "Pointer"
+      ],
+      "method": false,
+      "cc": "register",
+      "name": "N0075F3C0_Byte_Pointer"
+    },
+    {
+      "va": 7362884,
+      "result": "Pointer",
+      "args": [],
+      "method": false,
+      "cc": "register",
+      "name": "F60_N00705944_Pointer_NoArgs"
+    },
+    {
+      "va": 7576568,
+      "result": "Pointer",
+      "args": [
+        "Pointer"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "F60_M00739BF8_Pointer_Pointer_Single_Single_Single"
+    },
+    {
+      "va": 8461936,
+      "result": "Single",
+      "args": [
+        "Pointer",
+        "Single",
+        "Single",
+        "Single"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "F60_M00811E70_Single_Pointer"
+    },
+    {
+      "va": 8462036,
+      "result": "Single",
+      "args": [
+        "Pointer",
+        "Single",
+        "Single",
+        "Single"
+      ],
+      "method": true,
+      "cc": "register",
+      "name": "F60_M00811ED4_Single_Pointer"
+    }
+  ],
+  "virtuals": [],
+  "views": [
+    {
+      "offset": 76,
+      "type": "Pointer",
+      "name": "PField4C_Pointer"
+    },
+    {
+      "offset": 92,
+      "type": "Pointer",
+      "name": "PField5C_Pointer"
+    },
+    {
+      "offset": 40,
+      "type": "Pointer",
+      "name": "PField28_Pointer"
+    },
+    {
+      "offset": 80,
+      "type": "Pointer",
+      "name": "PField50_Pointer"
+    },
+    {
+      "offset": 28,
+      "type": "Single",
+      "name": "PField1C_Single"
+    },
+    {
+      "offset": 32,
+      "type": "Single",
+      "name": "PField20_Single"
+    },
+    {
+      "offset": 36,
+      "type": "Single",
+      "name": "PField24_Single"
+    },
+    {
+      "offset": 204,
+      "type": "Pointer",
+      "name": "PFieldCC_Pointer"
+    },
+    {
+      "offset": 60,
+      "type": "Single",
+      "name": "PField3C_Single"
+    },
+    {
+      "offset": 64,
+      "type": "Single",
+      "name": "PField40_Single"
+    },
+    {
+      "offset": 52,
+      "type": "Single",
+      "name": "PField34_Single"
+    },
+    {
+      "offset": 80,
+      "type": "Single",
+      "name": "PField50_Single"
+    },
+    {
+      "offset": 164,
+      "type": "Pointer",
+      "name": "PFieldA4_Pointer"
+    },
+    {
+      "offset": 248,
+      "type": "Single",
+      "name": "PFieldF8_Single"
+    },
+    {
+      "offset": 704,
+      "type": "Pointer",
+      "name": "PField2C0_Pointer"
+    },
+    {
+      "offset": 700,
+      "type": "Pointer",
+      "name": "PField2BC_Pointer"
+    },
+    {
+      "offset": 168,
+      "type": "Single",
+      "name": "PFieldA8_Single"
+    },
+    {
+      "offset": 172,
+      "type": "Single",
+      "name": "PFieldAC_Single"
+    },
+    {
+      "offset": 68,
+      "type": "Pointer",
+      "name": "PField44_Pointer"
+    },
+    {
+      "offset": 228,
+      "type": "Single",
+      "name": "PFieldE4_Single"
+    },
+    {
+      "offset": 232,
+      "type": "Pointer",
+      "name": "PFieldE8_Pointer"
+    },
+    {
+      "offset": 232,
+      "type": "Single",
+      "name": "PFieldE8_Single"
+    },
+    {
+      "offset": 236,
+      "type": "Single",
+      "name": "PFieldEC_Single"
+    },
+    {
+      "offset": 240,
+      "type": "Single",
+      "name": "PFieldF0_Single"
+    },
+    {
+      "offset": 284,
+      "type": "Pointer",
+      "name": "PField11C_Pointer"
+    },
+    {
+      "offset": 528,
+      "type": "Single",
+      "name": "PField210_Single"
+    },
+    {
+      "offset": 648,
+      "type": "Single",
+      "name": "PField288_Single"
+    },
+    {
+      "offset": 652,
+      "type": "Single",
+      "name": "PField28C_Single"
+    },
+    {
+      "offset": 656,
+      "type": "Single",
+      "name": "PField290_Single"
+    },
+    {
+      "offset": 424,
+      "type": "Single",
+      "name": "PField1A8_Single"
+    },
+    {
+      "offset": 88,
+      "type": "Pointer",
+      "name": "PField58_Pointer"
+    },
+    {
+      "offset": 4,
+      "type": "Pointer",
+      "name": "PField4_Pointer"
+    },
+    {
+      "offset": 116,
+      "type": "Pointer",
+      "name": "PField74_Pointer"
+    },
+    {
+      "offset": 72,
+      "type": "Single",
+      "name": "PField48_Single"
+    },
+    {
+      "offset": 104,
+      "type": "Pointer",
+      "name": "PField68_Pointer"
+    },
+    {
+      "offset": 196,
+      "type": "Pointer",
+      "name": "PFieldC4_Pointer"
+    },
+    {
+      "offset": 392,
+      "type": "Single",
+      "name": "PField188_Single"
+    },
+    {
+      "offset": 284,
+      "type": "Single",
+      "name": "PField11C_Single"
+    },
+    {
+      "offset": 84,
+      "type": "Pointer",
+      "name": "PField54_Pointer"
+    },
+    {
+      "offset": 280,
+      "type": "Pointer",
+      "name": "PField118_Pointer"
+    },
+    {
+      "offset": 292,
+      "type": "Pointer",
+      "name": "PField124_Pointer"
+    },
+    {
+      "offset": 296,
+      "type": "Pointer",
+      "name": "PField128_Pointer"
+    },
+    {
+      "offset": 300,
+      "type": "Pointer",
+      "name": "PField12C_Pointer"
+    },
+    {
+      "offset": 304,
+      "type": "Pointer",
+      "name": "PField130_Pointer"
+    },
+    {
+      "offset": 308,
+      "type": "Pointer",
+      "name": "PField134_Pointer"
+    },
+    {
+      "offset": 400,
+      "type": "Pointer",
+      "name": "PField190_Pointer"
+    },
+    {
+      "offset": 28,
+      "type": "Pointer",
+      "name": "PField1C_Pointer"
+    },
+    {
+      "offset": 136,
+      "type": "Pointer",
+      "name": "PField88_Pointer"
+    },
+    {
+      "offset": 156,
+      "type": "Single",
+      "name": "PField9C_Single"
+    }
+  ],
+  "slots": [],
+  "receiver_fields": []
+}

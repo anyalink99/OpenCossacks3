@@ -1,0 +1,55 @@
+unit NumericViews;
+{$C-}{$R-}{$Q-}{$B-}
+interface
+type TVector3=packed record X,Y,Z:Single end;
+ PField4C_Pointer=^TField4C_Pointer;TField4C_Pointer=packed record Reserved:array[0..75]of Byte;Value:Pointer;end;
+ PField5C_Pointer=^TField5C_Pointer;TField5C_Pointer=packed record Reserved:array[0..91]of Byte;Value:Pointer;end;
+ PField28_Pointer=^TField28_Pointer;TField28_Pointer=packed record Reserved:array[0..39]of Byte;Value:Pointer;end;
+ PField50_Pointer=^TField50_Pointer;TField50_Pointer=packed record Reserved:array[0..79]of Byte;Value:Pointer;end;
+ PField1C_Single=^TField1C_Single;TField1C_Single=packed record Reserved:array[0..27]of Byte;Value:Single;end;
+ PField20_Single=^TField20_Single;TField20_Single=packed record Reserved:array[0..31]of Byte;Value:Single;end;
+ PField24_Single=^TField24_Single;TField24_Single=packed record Reserved:array[0..35]of Byte;Value:Single;end;
+ PFieldCC_Pointer=^TFieldCC_Pointer;TFieldCC_Pointer=packed record Reserved:array[0..203]of Byte;Value:Pointer;end;
+ PField3C_Single=^TField3C_Single;TField3C_Single=packed record Reserved:array[0..59]of Byte;Value:Single;end;
+ PField40_Single=^TField40_Single;TField40_Single=packed record Reserved:array[0..63]of Byte;Value:Single;end;
+ PField34_Single=^TField34_Single;TField34_Single=packed record Reserved:array[0..51]of Byte;Value:Single;end;
+ PField50_Single=^TField50_Single;TField50_Single=packed record Reserved:array[0..79]of Byte;Value:Single;end;
+ PFieldA4_Pointer=^TFieldA4_Pointer;TFieldA4_Pointer=packed record Reserved:array[0..163]of Byte;Value:Pointer;end;
+ PFieldF8_Single=^TFieldF8_Single;TFieldF8_Single=packed record Reserved:array[0..247]of Byte;Value:Single;end;
+ PField2C0_Pointer=^TField2C0_Pointer;TField2C0_Pointer=packed record Reserved:array[0..703]of Byte;Value:Pointer;end;
+ PField2BC_Pointer=^TField2BC_Pointer;TField2BC_Pointer=packed record Reserved:array[0..699]of Byte;Value:Pointer;end;
+ PFieldA8_Single=^TFieldA8_Single;TFieldA8_Single=packed record Reserved:array[0..167]of Byte;Value:Single;end;
+ PFieldAC_Single=^TFieldAC_Single;TFieldAC_Single=packed record Reserved:array[0..171]of Byte;Value:Single;end;
+ PField44_Pointer=^TField44_Pointer;TField44_Pointer=packed record Reserved:array[0..67]of Byte;Value:Pointer;end;
+ PFieldE4_Single=^TFieldE4_Single;TFieldE4_Single=packed record Reserved:array[0..227]of Byte;Value:Single;end;
+ PFieldE8_Pointer=^TFieldE8_Pointer;TFieldE8_Pointer=packed record Reserved:array[0..231]of Byte;Value:Pointer;end;
+ PFieldE8_Single=^TFieldE8_Single;TFieldE8_Single=packed record Reserved:array[0..231]of Byte;Value:Single;end;
+ PFieldEC_Single=^TFieldEC_Single;TFieldEC_Single=packed record Reserved:array[0..235]of Byte;Value:Single;end;
+ PFieldF0_Single=^TFieldF0_Single;TFieldF0_Single=packed record Reserved:array[0..239]of Byte;Value:Single;end;
+ PField11C_Pointer=^TField11C_Pointer;TField11C_Pointer=packed record Reserved:array[0..283]of Byte;Value:Pointer;end;
+ PField210_Single=^TField210_Single;TField210_Single=packed record Reserved:array[0..527]of Byte;Value:Single;end;
+ PField288_Single=^TField288_Single;TField288_Single=packed record Reserved:array[0..647]of Byte;Value:Single;end;
+ PField28C_Single=^TField28C_Single;TField28C_Single=packed record Reserved:array[0..651]of Byte;Value:Single;end;
+ PField290_Single=^TField290_Single;TField290_Single=packed record Reserved:array[0..655]of Byte;Value:Single;end;
+ PField1A8_Single=^TField1A8_Single;TField1A8_Single=packed record Reserved:array[0..423]of Byte;Value:Single;end;
+ PField58_Pointer=^TField58_Pointer;TField58_Pointer=packed record Reserved:array[0..87]of Byte;Value:Pointer;end;
+ PField4_Pointer=^TField4_Pointer;TField4_Pointer=packed record Reserved:array[0..3]of Byte;Value:Pointer;end;
+ PField74_Pointer=^TField74_Pointer;TField74_Pointer=packed record Reserved:array[0..115]of Byte;Value:Pointer;end;
+ PField48_Single=^TField48_Single;TField48_Single=packed record Reserved:array[0..71]of Byte;Value:Single;end;
+ PField68_Pointer=^TField68_Pointer;TField68_Pointer=packed record Reserved:array[0..103]of Byte;Value:Pointer;end;
+ PFieldC4_Pointer=^TFieldC4_Pointer;TFieldC4_Pointer=packed record Reserved:array[0..195]of Byte;Value:Pointer;end;
+ PField188_Single=^TField188_Single;TField188_Single=packed record Reserved:array[0..391]of Byte;Value:Single;end;
+ PField11C_Single=^TField11C_Single;TField11C_Single=packed record Reserved:array[0..283]of Byte;Value:Single;end;
+ PField54_Pointer=^TField54_Pointer;TField54_Pointer=packed record Reserved:array[0..83]of Byte;Value:Pointer;end;
+ PField118_Pointer=^TField118_Pointer;TField118_Pointer=packed record Reserved:array[0..279]of Byte;Value:Pointer;end;
+ PField124_Pointer=^TField124_Pointer;TField124_Pointer=packed record Reserved:array[0..291]of Byte;Value:Pointer;end;
+ PField128_Pointer=^TField128_Pointer;TField128_Pointer=packed record Reserved:array[0..295]of Byte;Value:Pointer;end;
+ PField12C_Pointer=^TField12C_Pointer;TField12C_Pointer=packed record Reserved:array[0..299]of Byte;Value:Pointer;end;
+ PField130_Pointer=^TField130_Pointer;TField130_Pointer=packed record Reserved:array[0..303]of Byte;Value:Pointer;end;
+ PField134_Pointer=^TField134_Pointer;TField134_Pointer=packed record Reserved:array[0..307]of Byte;Value:Pointer;end;
+ PField190_Pointer=^TField190_Pointer;TField190_Pointer=packed record Reserved:array[0..399]of Byte;Value:Pointer;end;
+ PField1C_Pointer=^TField1C_Pointer;TField1C_Pointer=packed record Reserved:array[0..27]of Byte;Value:Pointer;end;
+ PField88_Pointer=^TField88_Pointer;TField88_Pointer=packed record Reserved:array[0..135]of Byte;Value:Pointer;end;
+ PField9C_Single=^TField9C_Single;TField9C_Single=packed record Reserved:array[0..155]of Byte;Value:Single;end;
+implementation
+end.

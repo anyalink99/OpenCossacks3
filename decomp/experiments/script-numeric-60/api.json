@@ -1,0 +1,1747 @@
+[
+  {
+    "name": "GetCurrentWaterOffset",
+    "va": 6306212,
+    "size": 29,
+    "map_symbol": "NumericAPI.GetCurrentWaterOffset",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetCurrentWaterOffset : Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectMyScaleX",
+    "va": 6583788,
+    "size": 48,
+    "map_symbol": "NumericAPI.GetGameObjectMyScaleX",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectMyScaleX(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectScaleXByHandle",
+    "va": 6583836,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetGameObjectScaleXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectScaleXByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed0064761C",
+      "fields": [
+        {
+          "offset": 80,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 84
+    }
+  },
+  {
+    "name": "GetGameObjectMyScaleY",
+    "va": 6583884,
+    "size": 48,
+    "map_symbol": "NumericAPI.GetGameObjectMyScaleY",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectMyScaleY(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectScaleYByHandle",
+    "va": 6583932,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetGameObjectScaleYByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectScaleYByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed0064767C",
+      "fields": [
+        {
+          "offset": 80,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 84
+    }
+  },
+  {
+    "name": "GetGameObjectMyScaleZ",
+    "va": 6583980,
+    "size": 48,
+    "map_symbol": "NumericAPI.GetGameObjectMyScaleZ",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectMyScaleZ(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectScaleZByHandle",
+    "va": 6584028,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetGameObjectScaleZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectScaleZByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed006476DC",
+      "fields": [
+        {
+          "offset": 80,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 84
+    }
+  },
+  {
+    "name": "GetGameObjectMyEpsilonDistance",
+    "va": 6588100,
+    "size": 51,
+    "map_symbol": "NumericAPI.GetGameObjectMyEpsilonDistance",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectMyEpsilonDistance(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectEpsilonDistanceByHandle",
+    "va": 6588152,
+    "size": 50,
+    "map_symbol": "NumericAPI.GetGameObjectEpsilonDistanceByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectEpsilonDistanceByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed006486F8",
+      "fields": [
+        {
+          "offset": 204,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 208
+    }
+  },
+  {
+    "name": "GetGameObjectMyEpsilonAngle",
+    "va": 6588284,
+    "size": 51,
+    "map_symbol": "NumericAPI.GetGameObjectMyEpsilonAngle",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectMyEpsilonAngle(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectEpsilonAngleByHandle",
+    "va": 6588336,
+    "size": 50,
+    "map_symbol": "NumericAPI.GetGameObjectEpsilonAngleByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectEpsilonAngleByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed006487B0",
+      "fields": [
+        {
+          "offset": 204,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 208
+    }
+  },
+  {
+    "name": "GetGameObjectTrackPointCurrentPointDirectionXByHandle",
+    "va": 6602364,
+    "size": 65,
+    "map_symbol": "NumericAPI.GetGameObjectTrackPointCurrentPointDirectionXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTrackPointCurrentPointDirectionXByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed0064BE7C",
+      "fields": [
+        {
+          "offset": 204,
+          "type": "TM007D4D78_Void_Pointer_Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 208
+    }
+  },
+  {
+    "name": "GetGameObjectTrackPointCurrentPointDirectionYByHandle",
+    "va": 6602432,
+    "size": 63,
+    "map_symbol": "NumericAPI.GetGameObjectTrackPointCurrentPointDirectionYByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTrackPointCurrentPointDirectionYByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed0064BEC0",
+      "fields": [
+        {
+          "offset": 204,
+          "type": "TM007D4D78_Void_Pointer_Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 208
+    }
+  },
+  {
+    "name": "GetGameObjectTrackPointCurrentPointDirectionZByHandle",
+    "va": 6602496,
+    "size": 63,
+    "map_symbol": "NumericAPI.GetGameObjectTrackPointCurrentPointDirectionZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTrackPointCurrentPointDirectionZByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed0064BF00",
+      "fields": [
+        {
+          "offset": 204,
+          "type": "TM007D4D78_Void_Pointer_Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 208
+    }
+  },
+  {
+    "name": "GetGameObjectTransformedVirtualDirectionXByHandle",
+    "va": 6604712,
+    "size": 59,
+    "map_symbol": "NumericAPI.GetGameObjectTransformedVirtualDirectionXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTransformedVirtualDirectionXByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectTransformedVirtualDirectionYByHandle",
+    "va": 6604772,
+    "size": 59,
+    "map_symbol": "NumericAPI.GetGameObjectTransformedVirtualDirectionYByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTransformedVirtualDirectionYByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectTransformedVirtualDirectionZByHandle",
+    "va": 6604832,
+    "size": 59,
+    "map_symbol": "NumericAPI.GetGameObjectTransformedVirtualDirectionZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTransformedVirtualDirectionZByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectTransformedVirtualUpXByHandle",
+    "va": 6604892,
+    "size": 59,
+    "map_symbol": "NumericAPI.GetGameObjectTransformedVirtualUpXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTransformedVirtualUpXByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectTransformedVirtualUpYByHandle",
+    "va": 6604952,
+    "size": 59,
+    "map_symbol": "NumericAPI.GetGameObjectTransformedVirtualUpYByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTransformedVirtualUpYByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectTransformedVirtualUpZByHandle",
+    "va": 6605012,
+    "size": 59,
+    "map_symbol": "NumericAPI.GetGameObjectTransformedVirtualUpZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectTransformedVirtualUpZByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectMyDepthUnderWater",
+    "va": 6610288,
+    "size": 48,
+    "map_symbol": "NumericAPI.GetGameObjectMyDepthUnderWater",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectMyDepthUnderWater(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectDepthUnderWaterByHandle",
+    "va": 6610336,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetGameObjectDepthUnderWaterByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectDepthUnderWaterByHandle(gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGameObjectCIAvoidPointMaxAngleByHandle",
+    "va": 6626440,
+    "size": 59,
+    "map_symbol": "NumericAPI.GetGameObjectCIAvoidPointMaxAngleByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed00651C88",
+      "fields": [
+        {
+          "offset": 408,
+          "type": "Pointer",
+          "width": 4
+        },
+        {
+          "offset": 412,
+          "type": "Boolean",
+          "width": 1
+        }
+      ],
+      "prefix_size": 413
+    }
+  },
+  {
+    "name": "GetGameObjectIntervalFactorByHandle",
+    "va": 6643316,
+    "size": 53,
+    "map_symbol": "NumericAPI.GetGameObjectIntervalFactorByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "gohandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "gohandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGameObjectIntervalFactorByHandle(const gohandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed00655E74",
+      "fields": [
+        {
+          "offset": 164,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 168
+    }
+  },
+  {
+    "name": "GroupGetTopLeftCoordXByHandle",
+    "va": 6691056,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetTopLeftCoordXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetTopLeftCoordXByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetTopLeftCoordYByHandle",
+    "va": 6691108,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetTopLeftCoordYByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetTopLeftCoordYByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetTopLeftCoordZByHandle",
+    "va": 6691160,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetTopLeftCoordZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetTopLeftCoordZByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetTopRightCoordXByHandle",
+    "va": 6691212,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetTopRightCoordXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetTopRightCoordXByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetTopRightCoordYByHandle",
+    "va": 6691264,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetTopRightCoordYByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetTopRightCoordYByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetTopRightCoordZByHandle",
+    "va": 6691316,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetTopRightCoordZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetTopRightCoordZByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetBottomLeftCoordXByHandle",
+    "va": 6691368,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetBottomLeftCoordXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetBottomLeftCoordXByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetBottomLeftCoordYByHandle",
+    "va": 6691420,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetBottomLeftCoordYByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetBottomLeftCoordYByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetBottomLeftCoordZByHandle",
+    "va": 6691472,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetBottomLeftCoordZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetBottomLeftCoordZByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetBottomRightCoordXByHandle",
+    "va": 6691524,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetBottomRightCoordXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetBottomRightCoordXByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetBottomRightCoordYByHandle",
+    "va": 6691576,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetBottomRightCoordYByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetBottomRightCoordYByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetBottomRightCoordZByHandle",
+    "va": 6691628,
+    "size": 52,
+    "map_symbol": "NumericAPI.GroupGetBottomRightCoordZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetBottomRightCoordZByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetCenterFirstRowXByHandle",
+    "va": 6692616,
+    "size": 59,
+    "map_symbol": "NumericAPI.GroupGetCenterFirstRowXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetCenterFirstRowXByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetCenterFirstRowZByHandle",
+    "va": 6692676,
+    "size": 59,
+    "map_symbol": "NumericAPI.GroupGetCenterFirstRowZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetCenterFirstRowZByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetCenterLastRowXByHandle",
+    "va": 6692736,
+    "size": 59,
+    "map_symbol": "NumericAPI.GroupGetCenterLastRowXByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetCenterLastRowXByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetCenterLastRowZByHandle",
+    "va": 6692796,
+    "size": 59,
+    "map_symbol": "NumericAPI.GroupGetCenterLastRowZByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetCenterLastRowZByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetInvertAngleViaDirectionByHandle",
+    "va": 6693484,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetInvertAngleViaDirectionByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetInvertAngleViaDirectionByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GroupGetInvertAngleViaCentralDirectionByHandle",
+    "va": 6699668,
+    "size": 47,
+    "map_symbol": "NumericAPI.GroupGetInvertAngleViaCentralDirectionByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GroupGetInvertAngleViaCentralDirectionByHandle(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIFloatValue",
+    "va": 6766436,
+    "size": 43,
+    "map_symbol": "NumericAPI.GetGUIFloatValue",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "key",
+        "type": "AnsiString",
+        "byref": false,
+        "source_name": "key"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGUIFloatValue(const key: String): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIFloatValueInd",
+    "va": 6766712,
+    "size": 43,
+    "map_symbol": "NumericAPI.GetGUIFloatValueInd",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGUIFloatValueInd(index: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIElementScaleX",
+    "va": 6767980,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetGUIElementScaleX",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGUIElementScaleX(index: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed0067456C",
+      "fields": [
+        {
+          "offset": 80,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 84
+    }
+  },
+  {
+    "name": "GetGUIElementScaleY",
+    "va": 6768028,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetGUIElementScaleY",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGUIElementScaleY(index: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed0067459C",
+      "fields": [
+        {
+          "offset": 80,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 84
+    }
+  },
+  {
+    "name": "GetGUIMiniMapWidth",
+    "va": 6769664,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetGUIMiniMapWidth",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIMiniMapWidth(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIMiniMapHeight",
+    "va": 6769700,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetGUIMiniMapHeight",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIMiniMapHeight(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIMiniMapPositionX",
+    "va": 6770268,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetGUIMiniMapPositionX",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIMiniMapPositionX(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIMiniMapPositionY",
+    "va": 6770304,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetGUIMiniMapPositionY",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIMiniMapPositionY(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIMiniMapPositionZ",
+    "va": 6770340,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetGUIMiniMapPositionZ",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIMiniMapPositionZ(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIElementUserBlend",
+    "va": 6773944,
+    "size": 51,
+    "map_symbol": "NumericAPI.GetGUIElementUserBlend",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetGUIElementUserBlend(index: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed00675CB8",
+      "fields": [
+        {
+          "offset": 220,
+          "type": "Single",
+          "width": 4
+        }
+      ],
+      "prefix_size": 224
+    }
+  },
+  {
+    "name": "GetGUIMinimapZoom",
+    "va": 6775708,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetGUIMinimapZoom",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIMinimapZoom(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIKeyRepeatDelay",
+    "va": 6800856,
+    "size": 28,
+    "map_symbol": "NumericAPI.GetGUIKeyRepeatDelay",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIKeyRepeatDelay: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIKeyDoubleDelay",
+    "va": 6800916,
+    "size": 28,
+    "map_symbol": "NumericAPI.GetGUIKeyDoubleDelay",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIKeyDoubleDelay: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIHintWaitDelay",
+    "va": 6800976,
+    "size": 28,
+    "map_symbol": "NumericAPI.GetGUIHintWaitDelay",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIHintWaitDelay: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetGUIDelayExecuteTime",
+    "va": 6801808,
+    "size": 28,
+    "map_symbol": "NumericAPI.GetGUIDelayExecuteTime",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetGUIDelayExecuteTime: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetMapFloatValue",
+    "va": 6855220,
+    "size": 38,
+    "map_symbol": "NumericAPI.GetMapFloatValue",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "key",
+        "type": "AnsiString",
+        "byref": false,
+        "source_name": "key"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetMapFloatValue(const key: String): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetMapFloatValueInd",
+    "va": 6855452,
+    "size": 38,
+    "map_symbol": "NumericAPI.GetMapFloatValueInd",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetMapFloatValueInd(index: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetTrackNodeDistFactorByHandle",
+    "va": 6860284,
+    "size": 66,
+    "map_symbol": "NumericAPI.GetTrackNodeDistFactorByHandle",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "tnhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "tnhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetTrackNodeDistFactorByHandle(const tnhandle : Integer) : Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed0068ADFC",
+      "fields": [
+        {
+          "offset": 28,
+          "type": "Single",
+          "width": 4
+        }
+      ],
+      "prefix_size": 32
+    }
+  },
+  {
+    "name": "GetTrackNodePathLength",
+    "va": 6860404,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetTrackNodePathLength",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetTrackNodePathLength : Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetPlayerStretchBrushGroupTargetPositionX",
+    "va": 6902580,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetPlayerStretchBrushGroupTargetPositionX",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetPlayerStretchBrushGroupTargetPositionX(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed00695334",
+      "fields": [
+        {
+          "offset": 232,
+          "type": "Single",
+          "width": 4
+        }
+      ],
+      "prefix_size": 236
+    }
+  },
+  {
+    "name": "GetPlayerStretchBrushGroupTargetPositionY",
+    "va": 6902628,
+    "size": 47,
+    "map_symbol": "NumericAPI.GetPlayerStretchBrushGroupTargetPositionY",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "grhandle",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "grhandle"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetPlayerStretchBrushGroupTargetPositionY(grhandle: Integer): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed00695364",
+      "fields": [
+        {
+          "offset": 240,
+          "type": "Single",
+          "width": 4
+        }
+      ],
+      "prefix_size": 244
+    }
+  },
+  {
+    "name": "GetPlayersLogicPointMaxDistance",
+    "va": 6913360,
+    "size": 25,
+    "map_symbol": "NumericAPI.GetPlayersLogicPointMaxDistance",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetPlayersLogicPointMaxDistance: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetPlayersLogicPointMaxAngle",
+    "va": 6914384,
+    "size": 25,
+    "map_symbol": "NumericAPI.GetPlayersLogicPointMaxAngle",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetPlayersLogicPointMaxAngle: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetSLogicFrmMaxWidth",
+    "va": 6916360,
+    "size": 25,
+    "map_symbol": "NumericAPI.GetSLogicFrmMaxWidth",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetSLogicFrmMaxWidth: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetStretchBrushFadeTime",
+    "va": 6991920,
+    "size": 31,
+    "map_symbol": "NumericAPI.GetStretchBrushFadeTime",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetStretchBrushFadeTime(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetStretchBrushFadeInTime",
+    "va": 6991984,
+    "size": 31,
+    "map_symbol": "NumericAPI.GetStretchBrushFadeInTime",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetStretchBrushFadeInTime(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetShadowMapScaleHeight",
+    "va": 6997160,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetShadowMapScaleHeight",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetShadowMapScaleHeight(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetShadowMapAddHeight",
+    "va": 6997232,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetShadowMapAddHeight",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetShadowMapAddHeight(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetShadowMapLightDepth",
+    "va": 6997304,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetShadowMapLightDepth",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetShadowMapLightDepth(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetTimeSpeedFactor",
+    "va": 6997560,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetTimeSpeedFactor",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetTimeSpeedFactor(): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetTerrainBordersStep",
+    "va": 7010404,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetTerrainBordersStep",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetTerrainBordersStep: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetTerrainRayCastPrecison",
+    "va": 7027188,
+    "size": 28,
+    "map_symbol": "NumericAPI.GetTerrainRayCastPrecison",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetTerrainRayCastPrecison: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "LastFrameTime",
+    "va": 7030532,
+    "size": 26,
+    "map_symbol": "NumericAPI.LastFrameTime",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function LastFrameTime: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "DecalManagerGetDecalMaxDist",
+    "va": 7037912,
+    "size": 28,
+    "map_symbol": "NumericAPI.DecalManagerGetDecalMaxDist",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function DecalManagerGetDecalMaxDist: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetFOWElevation",
+    "va": 7045528,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetFOWElevation",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetFOWElevation: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetFOWLerpFactor",
+    "va": 7045600,
+    "size": 34,
+    "map_symbol": "NumericAPI.GetFOWLerpFactor",
+    "unit": "NumericAPI",
+    "params": [],
+    "result": "Single",
+    "decls": [
+      " function GetFOWLerpFactor: Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetPerfTotal",
+    "va": 7047424,
+    "size": 43,
+    "map_symbol": "NumericAPI.GetPerfTotal",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetPerfTotal(index: integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetPerfRender",
+    "va": 7047468,
+    "size": 43,
+    "map_symbol": "NumericAPI.GetPerfRender",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetPerfRender(index: integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetPerfProgress",
+    "va": 7047512,
+    "size": 43,
+    "map_symbol": "NumericAPI.GetPerfProgress",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetPerfProgress(index: integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetPerfLanSend",
+    "va": 7047556,
+    "size": 43,
+    "map_symbol": "NumericAPI.GetPerfLanSend",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetPerfLanSend(index: integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetPerfLanRecv",
+    "va": 7047600,
+    "size": 43,
+    "map_symbol": "NumericAPI.GetPerfLanRecv",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetPerfLanRecv(index: integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetUserFloatValue",
+    "va": 7107824,
+    "size": 41,
+    "map_symbol": "NumericAPI.GetUserFloatValue",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "key",
+        "type": "AnsiString",
+        "byref": false,
+        "source_name": "key"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetUserFloatValue(const key: String): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetUserFloatValueInd",
+    "va": 7108076,
+    "size": 41,
+    "map_symbol": "NumericAPI.GetUserFloatValueInd",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "index",
+        "type": "Integer",
+        "byref": false,
+        "source_name": "index"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetUserFloatValueInd(index: Integer): Float"
+    ],
+    "family": "guarded-native-state-access"
+  },
+  {
+    "name": "GetPFXPerlinPFXManagerParticleSize",
+    "va": 7205072,
+    "size": 77,
+    "map_symbol": "NumericAPI.GetPFXPerlinPFXManagerParticleSize",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "managername",
+        "type": "AnsiString",
+        "byref": false,
+        "source_name": "managername"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function GetPFXPerlinPFXManagerParticleSize(const managername: String): Float"
+    ],
+    "family": "guarded-native-state-access",
+    "typed_root": {
+      "name": "PBorrowed006DF0D0",
+      "fields": [
+        {
+          "offset": 16,
+          "type": "Pointer",
+          "width": 4
+        }
+      ],
+      "prefix_size": 20
+    }
+  },
+  {
+    "name": "MapGetAngleByAxisX",
+    "va": 6862540,
+    "size": 46,
+    "map_symbol": "NumericAPI.MapGetAngleByAxisX",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "x",
+        "type": "Single",
+        "byref": false,
+        "source_name": "x"
+      },
+      {
+        "name": "z",
+        "type": "Single",
+        "byref": false,
+        "source_name": "z"
+      },
+      {
+        "name": "dx",
+        "type": "Single",
+        "byref": false,
+        "source_name": "dx"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function MapGetAngleByAxisX(const x, z, dx : Float) : Float"
+    ],
+    "family": "native-float-chain"
+  },
+  {
+    "name": "MapGetAngleByAxisZ",
+    "va": 6862588,
+    "size": 46,
+    "map_symbol": "NumericAPI.MapGetAngleByAxisZ",
+    "unit": "NumericAPI",
+    "params": [
+      {
+        "name": "x",
+        "type": "Single",
+        "byref": false,
+        "source_name": "x"
+      },
+      {
+        "name": "z",
+        "type": "Single",
+        "byref": false,
+        "source_name": "z"
+      },
+      {
+        "name": "dz",
+        "type": "Single",
+        "byref": false,
+        "source_name": "dz"
+      }
+    ],
+    "result": "Single",
+    "decls": [
+      " function MapGetAngleByAxisZ(const x, z, dz : Float) : Float"
+    ],
+    "family": "native-float-chain"
+  }
+]
