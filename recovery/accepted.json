@@ -42,6 +42,8 @@
     "decomp/experiments/object-graph-05/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/object-graph-06/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/object-graph-07/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/opengl-loader-57/edit-demo.json": "decomp/experiments/opengl-loader-57/edit_demo.py",
+    "decomp/experiments/opengl-loader-57/proof.json": "decomp/experiments/opengl-loader-57/verify.py",
     "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/save-replay-02/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/save-replay-04/proof.json": "decomp/experiments/3ds-material-50/archive.py",
@@ -128,6 +130,8 @@
     "decomp/experiments/object-graph-05/proof.json",
     "decomp/experiments/object-graph-06/proof.json",
     "decomp/experiments/object-graph-07/proof.json",
+    "decomp/experiments/opengl-loader-57/edit-demo.json",
+    "decomp/experiments/opengl-loader-57/proof.json",
     "decomp/experiments/save-replay-01/proof.json",
     "decomp/experiments/save-replay-02/proof.json",
     "decomp/experiments/save-replay-04/proof.json",
@@ -3873,6 +3877,25 @@
     {
       "indexed_ranges": [
         [
+          4915276,
+          4915477
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4915276,
+          4915491
+        ]
+      ],
+      "va": 4915276
+    },
+    {
+      "indexed_ranges": [
+        [
           4915552,
           4915564
         ]
@@ -3887,6 +3910,1336 @@
         ]
       ],
       "va": 4915552
+    },
+    {
+      "indexed_ranges": [
+        [
+          4915564,
+          4915736
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4915564,
+          4915750
+        ]
+      ],
+      "va": 4915564
+    },
+    {
+      "indexed_ranges": [
+        [
+          4915764,
+          4915949
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4915764,
+          4915963
+        ]
+      ],
+      "va": 4915764
+    },
+    {
+      "indexed_ranges": [
+        [
+          4916152,
+          4916174
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4916152,
+          4916174
+        ]
+      ],
+      "va": 4916152
+    },
+    {
+      "indexed_ranges": [
+        [
+          4916176,
+          4932956
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4916176,
+          4932956
+        ]
+      ],
+      "va": 4916176
+    },
+    {
+      "indexed_ranges": [
+        [
+          4957348,
+          4957739
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4957348,
+          4957739
+        ]
+      ],
+      "va": 4957348
+    },
+    {
+      "indexed_ranges": [
+        [
+          4958784,
+          4958810
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4958784,
+          4958810
+        ]
+      ],
+      "va": 4958784
+    },
+    {
+      "indexed_ranges": [
+        [
+          4958812,
+          4958904
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4958812,
+          4958904
+        ]
+      ],
+      "va": 4958812
+    },
+    {
+      "indexed_ranges": [
+        [
+          4958904,
+          4963105
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4958904,
+          4963118
+        ]
+      ],
+      "va": 4958904
+    },
+    {
+      "indexed_ranges": [
+        [
+          4970232,
+          4970324
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4970232,
+          4970324
+        ]
+      ],
+      "va": 4970232
+    },
+    {
+      "indexed_ranges": [
+        [
+          4970324,
+          4970739
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4970324,
+          4970739
+        ]
+      ],
+      "va": 4970324
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972164,
+          4972216
+        ]
+      ],
+      "va": 4972164
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972216,
+          4972268
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972216,
+          4972268
+        ]
+      ],
+      "va": 4972216
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972268,
+          4972323
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972268,
+          4972323
+        ]
+      ],
+      "va": 4972268
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972324,
+          4972376
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972324,
+          4972376
+        ]
+      ],
+      "va": 4972324
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972376,
+          4972434
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972376,
+          4972434
+        ]
+      ],
+      "va": 4972376
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972436,
+          4972488
+        ]
+      ],
+      "va": 4972436
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972488,
+          4972566
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972488,
+          4972566
+        ]
+      ],
+      "va": 4972488
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972568,
+          4972647
+        ]
+      ],
+      "va": 4972568
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972648,
+          4972727
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972648,
+          4972727
+        ]
+      ],
+      "va": 4972648
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972728,
+          4972807
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972728,
+          4972807
+        ]
+      ],
+      "va": 4972728
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972808,
+          4972879
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972808,
+          4972879
+        ]
+      ],
+      "va": 4972808
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972880,
+          4972951
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972880,
+          4972951
+        ]
+      ],
+      "va": 4972880
+    },
+    {
+      "indexed_ranges": [
+        [
+          4972952,
+          4973035
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4972952,
+          4973035
+        ]
+      ],
+      "va": 4972952
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973036,
+          4973107
+        ]
+      ],
+      "va": 4973036
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973108,
+          4973179
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973108,
+          4973179
+        ]
+      ],
+      "va": 4973108
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973180,
+          4973207
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973180,
+          4973207
+        ]
+      ],
+      "va": 4973180
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973208,
+          4973233
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973208,
+          4973233
+        ]
+      ],
+      "va": 4973208
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973236,
+          4973266
+        ]
+      ],
+      "va": 4973236
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973268,
+          4973293
+        ]
+      ],
+      "va": 4973268
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973296,
+          4973329
+        ]
+      ],
+      "va": 4973296
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973332,
+          4973357
+        ]
+      ],
+      "va": 4973332
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973360,
+          4973411
+        ]
+      ],
+      "va": 4973360
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973412,
+          4973464
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973412,
+          4973464
+        ]
+      ],
+      "va": 4973412
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973464,
+          4973516
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973464,
+          4973516
+        ]
+      ],
+      "va": 4973464
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973516,
+          4973568
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973516,
+          4973568
+        ]
+      ],
+      "va": 4973516
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973568,
+          4973612
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973568,
+          4973612
+        ]
+      ],
+      "va": 4973568
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973612,
+          4973656
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973612,
+          4973656
+        ]
+      ],
+      "va": 4973612
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973656,
+          4973712
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973656,
+          4973712
+        ]
+      ],
+      "va": 4973656
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973712,
+          4973756
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973712,
+          4973756
+        ]
+      ],
+      "va": 4973712
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973756,
+          4973800
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973756,
+          4973800
+        ]
+      ],
+      "va": 4973756
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973800,
+          4973838
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973800,
+          4973838
+        ]
+      ],
+      "va": 4973800
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973840,
+          4973873
+        ]
+      ],
+      "va": 4973840
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973876,
+          4973920
+        ]
+      ],
+      "va": 4973876
+    },
+    {
+      "indexed_ranges": [
+        [
+          4973920,
+          4973953
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973920,
+          4973953
+        ]
+      ],
+      "va": 4973920
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4973956,
+          4974006
+        ]
+      ],
+      "va": 4973956
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974008,
+          4974041
+        ]
+      ],
+      "va": 4974008
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974044,
+          4974109
+        ]
+      ],
+      "va": 4974044
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974112,
+          4974178
+        ]
+      ],
+      "va": 4974112
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974180,
+          4974246
+        ]
+      ],
+      "va": 4974180
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974248,
+          4974314
+        ]
+      ],
+      "va": 4974248
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974316,
+          4974368
+        ]
+      ],
+      "va": 4974316
+    },
+    {
+      "indexed_ranges": [
+        [
+          4974368,
+          4974420
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974368,
+          4974420
+        ]
+      ],
+      "va": 4974368
+    },
+    {
+      "indexed_ranges": [
+        [
+          4974420,
+          4974494
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974420,
+          4974494
+        ]
+      ],
+      "va": 4974420
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974496,
+          4974548
+        ]
+      ],
+      "va": 4974496
+    },
+    {
+      "indexed_ranges": [
+        [
+          4974548,
+          4974600
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4974548,
+          4974600
+        ]
+      ],
+      "va": 4974548
+    },
+    {
+      "indexed_ranges": [
+        [
+          4975184,
+          4975372
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4975184,
+          4975372
+        ]
+      ],
+      "va": 4975184
+    },
+    {
+      "indexed_ranges": [
+        [
+          4975372,
+          4975560
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4975372,
+          4975560
+        ]
+      ],
+      "va": 4975372
+    },
+    {
+      "indexed_ranges": [
+        [
+          4975976,
+          4976257
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4975976,
+          4976257
+        ]
+      ],
+      "va": 4975976
+    },
+    {
+      "indexed_ranges": [
+        [
+          4976296,
+          4976460
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4976296,
+          4976460
+        ]
+      ],
+      "va": 4976296
+    },
+    {
+      "indexed_ranges": [
+        [
+          4976480,
+          4976594
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4976480,
+          4976594
+        ]
+      ],
+      "va": 4976480
+    },
+    {
+      "indexed_ranges": [
+        [
+          4979300,
+          4979449
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4979300,
+          4979449
+        ]
+      ],
+      "va": 4979300
+    },
+    {
+      "indexed_ranges": [
+        [
+          4979456,
+          4979539
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4979456,
+          4979539
+        ]
+      ],
+      "va": 4979456
+    },
+    {
+      "indexed_ranges": [
+        [
+          4979540,
+          4979648
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4979540,
+          4979648
+        ]
+      ],
+      "va": 4979540
+    },
+    {
+      "indexed_ranges": [
+        [
+          4979648,
+          4979756
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4979648,
+          4979756
+        ]
+      ],
+      "va": 4979648
+    },
+    {
+      "indexed_ranges": [
+        [
+          4979756,
+          4979864
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4979756,
+          4979864
+        ]
+      ],
+      "va": 4979756
+    },
+    {
+      "indexed_ranges": [
+        [
+          4979864,
+          4979972
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4979864,
+          4979972
+        ]
+      ],
+      "va": 4979864
+    },
+    {
+      "indexed_ranges": [
+        [
+          4979972,
+          4980080
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4979972,
+          4980080
+        ]
+      ],
+      "va": 4979972
+    },
+    {
+      "indexed_ranges": [
+        [
+          4980080,
+          4980188
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980080,
+          4980188
+        ]
+      ],
+      "va": 4980080
+    },
+    {
+      "indexed_ranges": [
+        [
+          4980188,
+          4980296
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980188,
+          4980296
+        ]
+      ],
+      "va": 4980188
+    },
+    {
+      "indexed_ranges": [
+        [
+          4980296,
+          4980404
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980296,
+          4980404
+        ]
+      ],
+      "va": 4980296
+    },
+    {
+      "indexed_ranges": [
+        [
+          4980404,
+          4980512
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980404,
+          4980512
+        ]
+      ],
+      "va": 4980404
+    },
+    {
+      "indexed_ranges": [
+        [
+          4980512,
+          4980620
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980512,
+          4980620
+        ]
+      ],
+      "va": 4980512
+    },
+    {
+      "indexed_ranges": [
+        [
+          4980620,
+          4980728
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980620,
+          4980728
+        ]
+      ],
+      "va": 4980620
+    },
+    {
+      "indexed_ranges": [
+        [
+          4980728,
+          4980845
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980728,
+          4980845
+        ]
+      ],
+      "va": 4980728
+    },
+    {
+      "indexed_ranges": [
+        [
+          4980848,
+          4980956
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980848,
+          4980956
+        ]
+      ],
+      "va": 4980848
     },
     {
       "indexed_ranges": [
@@ -3909,6 +5262,120 @@
     {
       "indexed_ranges": [
         [
+          4980964,
+          4981006
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4980964,
+          4981006
+        ]
+      ],
+      "va": 4980964
+    },
+    {
+      "indexed_ranges": [
+        [
+          4981328,
+          4981450
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4981328,
+          4981450
+        ]
+      ],
+      "va": 4981328
+    },
+    {
+      "indexed_ranges": [
+        [
+          4982116,
+          4982177
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982116,
+          4982177
+        ]
+      ],
+      "va": 4982116
+    },
+    {
+      "indexed_ranges": [
+        [
+          4982180,
+          4982238
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982180,
+          4982238
+        ]
+      ],
+      "va": 4982180
+    },
+    {
+      "indexed_ranges": [
+        [
+          4982240,
+          4982343
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982240,
+          4982343
+        ]
+      ],
+      "va": 4982240
+    },
+    {
+      "indexed_ranges": [
+        [
+          4982436,
+          4982464
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982436,
+          4982464
+        ]
+      ],
+      "va": 4982436
+    },
+    {
+      "indexed_ranges": [
+        [
           4982788,
           4982791
         ]
@@ -3923,6 +5390,39 @@
         ]
       ],
       "va": 4982788
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982792,
+          4982824
+        ]
+      ],
+      "va": 4982792
+    },
+    {
+      "indexed_ranges": [
+        [
+          4982824,
+          4982857
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982824,
+          4982857
+        ]
+      ],
+      "va": 4982824
     },
     {
       "indexed_ranges": [
@@ -3945,6 +5445,462 @@
     {
       "indexed_ranges": [
         [
+          4982868,
+          4982894
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982868,
+          4982894
+        ]
+      ],
+      "va": 4982868
+    },
+    {
+      "indexed_ranges": [
+        [
+          4982896,
+          4982910
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982896,
+          4982910
+        ]
+      ],
+      "va": 4982896
+    },
+    {
+      "indexed_ranges": [
+        [
+          4982912,
+          4982938
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4982912,
+          4982938
+        ]
+      ],
+      "va": 4982912
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983040,
+          4983070
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983040,
+          4983070
+        ]
+      ],
+      "va": 4983040
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983072,
+          4983100
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983072,
+          4983100
+        ]
+      ],
+      "va": 4983072
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983100,
+          4983192
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983100,
+          4983192
+        ]
+      ],
+      "va": 4983100
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983192,
+          4983206
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983192,
+          4983206
+        ]
+      ],
+      "va": 4983192
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983208,
+          4983251
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983208,
+          4983251
+        ]
+      ],
+      "va": 4983208
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983252,
+          4983303
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983252,
+          4983303
+        ]
+      ],
+      "va": 4983252
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983304,
+          4983364
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983304,
+          4983364
+        ]
+      ],
+      "va": 4983304
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983364,
+          4983424
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983364,
+          4983424
+        ]
+      ],
+      "va": 4983364
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983424,
+          4983434
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983424,
+          4983434
+        ]
+      ],
+      "va": 4983424
+    },
+    {
+      "indexed_ranges": [
+        [
+          4983964,
+          4984352
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4983964,
+          4984423
+        ]
+      ],
+      "va": 4983964
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984480,
+          4984498
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984480,
+          4984498
+        ]
+      ],
+      "va": 4984480
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984500,
+          4984551
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984500,
+          4984551
+        ]
+      ],
+      "va": 4984500
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984552,
+          4984603
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984552,
+          4984603
+        ]
+      ],
+      "va": 4984552
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984636,
+          4984666
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984636,
+          4984666
+        ]
+      ],
+      "va": 4984636
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984668,
+          4984682
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984668,
+          4984682
+        ]
+      ],
+      "va": 4984668
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984684,
+          4984696
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984684,
+          4984696
+        ]
+      ],
+      "va": 4984684
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984720,
+          4984757
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984720,
+          4984757
+        ]
+      ],
+      "va": 4984720
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984760,
+          4984793
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984760,
+          4984793
+        ]
+      ],
+      "va": 4984760
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984836,
+          4984876
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984836,
+          4984876
+        ]
+      ],
+      "va": 4984836
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984876,
+          4984919
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984876,
+          4984919
+        ]
+      ],
+      "va": 4984876
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984920,
+          4984957
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4984920,
+          4984957
+        ]
+      ],
+      "va": 4984920
+    },
+    {
+      "indexed_ranges": [
+        [
           4986296,
           4986297
         ]
@@ -3959,6 +5915,177 @@
         ]
       ],
       "va": 4986296
+    },
+    {
+      "indexed_ranges": [
+        [
+          4987928,
+          4987977
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4987928,
+          4987977
+        ]
+      ],
+      "va": 4987928
+    },
+    {
+      "indexed_ranges": [
+        [
+          4987980,
+          4987989
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4987980,
+          4987989
+        ]
+      ],
+      "va": 4987980
+    },
+    {
+      "indexed_ranges": [
+        [
+          4987992,
+          4988001
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4987992,
+          4988001
+        ]
+      ],
+      "va": 4987992
+    },
+    {
+      "indexed_ranges": [
+        [
+          4988004,
+          4988032
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4988004,
+          4988032
+        ]
+      ],
+      "va": 4988004
+    },
+    {
+      "indexed_ranges": [
+        [
+          4988032,
+          4988173
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4988032,
+          4988215
+        ]
+      ],
+      "va": 4988032
+    },
+    {
+      "indexed_ranges": [
+        [
+          4988216,
+          4988357
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4988216,
+          4988399
+        ]
+      ],
+      "va": 4988216
+    },
+    {
+      "indexed_ranges": [
+        [
+          4988400,
+          4988467
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4988400,
+          4988467
+        ]
+      ],
+      "va": 4988400
+    },
+    {
+      "indexed_ranges": [
+        [
+          4988468,
+          4988631
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4988468,
+          4988644
+        ]
+      ],
+      "va": 4988468
+    },
+    {
+      "indexed_ranges": [
+        [
+          4988644,
+          4988678
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-loader-57/proof.json",
+        "recovered/project.json:set113"
+      ],
+      "ranges": [
+        [
+          4988644,
+          4988678
+        ]
+      ],
+      "va": 4988644
     },
     {
       "indexed_ranges": [
@@ -50460,11 +52587,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 11.283880133108328,
-    "full_proved_bytes": 349341,
-    "indexed_bytes": 338207,
-    "outside_index_bytes": 11134,
-    "unique_bodies": 2697,
-    "unique_indexed_bodies": 2659
+    "byte_percentage": 12.24779448415852,
+    "full_proved_bytes": 379432,
+    "indexed_bytes": 367098,
+    "outside_index_bytes": 12334,
+    "unique_bodies": 2814,
+    "unique_indexed_bodies": 2756
   }
 }

@@ -1,0 +1,21 @@
+{
+  "after": [
+    3
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    4
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    4915897
+  ],
+  "edited_CPU_checks": 6938,
+  "edited_sha256": "ac696ef3ba772a5111111e49a34282232a5ea165929f0aa1d1d16cbb529d1de3",
+  "functions": [],
+  "game_executed": false,
+  "module": "opengl-loader-57-source-edit",
+  "schema": 1,
+  "scope": "Installed GetRendererDigits uses three decimal digits instead of four. Exactly one CMP immediate changes in the complete EXE; all other bytes and instruction/address layout are preserved. Revised CPU renderer-digit expectation passes alongside export, capability, texture, context and shader checks. Explicit callbacks and retained native boundaries remain distinct from natural GPU behavior.",
+  "size": 5768048
+}

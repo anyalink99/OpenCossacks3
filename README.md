@@ -1514,3 +1514,21 @@ search dependencies remain uninstalled fixture models; native VMTs are preserved
 No engine lifetime, rendered frame or natural asset validation is claimed.
 [API and ownership](decomp/recovered/pascal-vector-lists/README.md),
 [fresh proof/edit obligations](decomp/experiments/geometry-math-56/README.md).
+
+## OpenGL loader/context helpers57
+
+117 new complete Pascal bodies add30,091 full bytes:28,891 indexed +1,200
+outside-index. Unique source union:2,814 bodies /367,098 indexed /379,432 full
+bytes = **12.247794484%**. Main source:2,734 bodies /362,272 indexed /374,606
+full bytes = **12.086780651%**. Outside-index total12,334; denominator2,997,258
+is unchanged. This is a partial integrated GL API, not complete rendering recovery.
+
+Named GL/WGL lookup and249 flags, cached driver queries, texture-coordinate
+routes and selected context/handle/shader/manager helpers are editable.15 class
+contracts,12 virtual bindings,426 negative cases and6,938 owned CPU checks pass.
+The large loader has a separate exact named grammar; old graph/SEH checkers and
+frozen proofs are unchanged. The complete baseline is byte-exact. A renderer-digit
+source edit changes one CMP immediate in the full EXE and passes revised fixtures.
+Original driver/import/lifetime boundaries and all engine VMTs remain explicit;
+no game, natural GPU context, rendered frame or real driver validation is claimed.
+[API/ownership](decomp/recovered/pascal-opengl/README.md), [proof/edit obligations](decomp/experiments/opengl-loader-57/README.md).

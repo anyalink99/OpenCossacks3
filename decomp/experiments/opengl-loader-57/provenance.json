@@ -1,0 +1,44 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "ghidra": {
+    "program": "cossacks.exe-b4b865",
+    "analysis_complete": false,
+    "mode": "Read-only saved headless project; no baseline reanalysis",
+    "limitation": "Saved analysis incomplete; samples independently equal pinned PE. Native index, actual VMTs, pointer-store owners, full compiler/native CFG bound proof.",
+    "read_only_byte_samples": [
+      {
+        "va": 4916176,
+        "length": 32,
+        "sha256": "0ebb5ded40ffe9785be9a6a3686d3c672183fb358d802cb62f91c8c50f9e8dd8",
+        "matches_pinned_PE": true
+      },
+      {
+        "va": 4979300,
+        "length": 32,
+        "sha256": "ffd384ae63304dd0f5534ae696c4dd79aaac2df7c6b35e2b398ff64b219c1f45",
+        "matches_pinned_PE": true
+      }
+    ]
+  },
+  "historical_seeds": [
+    {
+      "file": "GLContext.pas",
+      "snapshot_label": "1000714",
+      "attribution": "GLScene Project, Eric Grange and GLScene contributors; original license notices retained",
+      "role": "Local historical search seed; game ABI changes are proved independently"
+    },
+    {
+      "file": "XOpenGL.pas",
+      "snapshot_label": "1000714",
+      "attribution": "GLScene Project, Eric Grange and GLScene contributors; original license notices retained",
+      "role": "Local historical search seed; game ABI changes are proved independently"
+    }
+  ],
+  "version_claim": "Historical GLScene is only a seed, not an assertion of exact game library version. Game combines older context/XOpenGL layouts with a GL4.1 export table.",
+  "retained_boundaries": [
+    "Original OpenGL DLL imports, named lookup wrapper and version-string splitter",
+    "Native context activation, window/device lifecycle, handle allocation orchestration and VMTs",
+    "Switch-based xglEndUpdate/PopState and no-op disabled callbacks: no new source credit"
+  ],
+  "scope": "117 complete new Pascal bodies: named GL/WGL loaders, cached implementation queries,249 capability flags, texture-coordinate routes, context properties/manager/resource and shader helpers."
+}

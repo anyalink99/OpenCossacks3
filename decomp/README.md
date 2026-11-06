@@ -433,10 +433,28 @@ native. See [proof](experiments/model-assets-55/README.md) and
 
 25 new Pascal bodies /1,011 full/indexed bytes add base-list resizing/reset,
 mutation and typed affine/homogeneous/texpoint/integer/Single operations.
-Current unique source coverage is338,207 /2,997,258 = **11.283880133%**.
+At checkpoint56, unique source coverage was338,207 /2,997,258 = **11.283880133%**.
 Seven layout contracts,99 corruption rejections and15,379 CPU checks pass.
 A separate source edit rebuilds the complete EXE with exactly one changed
 ADD-to-SUB byte at004AA6E2 and revised oracle behavior. Native ownership/search
 services remain explicit boundaries; no engine-lifetime claim.
 [API](recovered/pascal-vector-lists/README.md),
 [proof and edit verification](experiments/geometry-math-56/README.md).
+
+## OpenGL loader/context helpers57
+
+117 new complete Pascal bodies add30,091 full bytes:28,891 indexed +1,200
+outside-index. Unique source union:2,814 bodies /367,098 indexed /379,432 full
+bytes = **12.247794484%**. Main source:2,734 bodies /362,272 indexed /374,606
+full bytes = **12.086780651%**. Outside-index total12,334; denominator2,997,258
+is unchanged. This is a partial integrated GL API, not complete rendering recovery.
+
+Named GL/WGL lookup and249 flags, cached driver queries, texture-coordinate
+routes and selected context/handle/shader/manager helpers are editable.15 class
+contracts,12 virtual bindings,426 negative cases and6,938 owned CPU checks pass.
+The large loader has a separate exact named grammar; old graph/SEH checkers and
+frozen proofs are unchanged. The complete baseline is byte-exact. A renderer-digit
+source edit changes one CMP immediate in the full EXE and passes revised fixtures.
+Original driver/import/lifetime boundaries and all engine VMTs remain explicit;
+no game, natural GPU context, rendered frame or real driver validation is claimed.
+[API/ownership](recovered/pascal-opengl/README.md), [proof/edit obligations](experiments/opengl-loader-57/README.md).
