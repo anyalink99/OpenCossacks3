@@ -1,0 +1,58 @@
+{
+  "actor_origin": "Recovered from pinned native bytes, existing reference pseudocode and native Delphi metadata. No assembly, opaque carriers or runtime identities receive source credit.",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "ghidra": {
+    "limitation": "The selected region is not decoded in the saved database; disassemble warned and skipped to a later address. That later-address result is not used as target evidence. Actual pinned PE bytes, the versioned native index, original VMT entries, full source/native CFG and relocation evidence determine acceptance.",
+    "mode": "Saved headless project, no baseline reanalysis",
+    "program": "cossacks.exe-b4b865",
+    "read_only_byte_samples": [
+      {
+        "length": 32,
+        "matches_pinned_PE": true,
+        "sha256": "d7b0937dc35f125da6e61cbeb201b41c8710acb19f36046737addc49e5520f00",
+        "va": 5576476
+      },
+      {
+        "length": 32,
+        "matches_pinned_PE": true,
+        "sha256": "669a2299bbb04eefd0abf83be20b948bd14dc17c187d35717180d3cd4594760e",
+        "va": 5609272
+      },
+      {
+        "length": 32,
+        "matches_pinned_PE": true,
+        "sha256": "e46a980f2ffce806160970f637aed8d0ac21821e68a1f1399261023c58cf1d45",
+        "va": 5611756
+      },
+      {
+        "length": 32,
+        "matches_pinned_PE": true,
+        "sha256": "c7ee25f1b5457344d9ba8df0529ea03041bfb539b2c353bd244e172cc01403d8",
+        "va": 5615656
+      }
+    ]
+  },
+  "historical_seeds": [
+    {
+      "file": "Source/FileFormats/GLFileObj.pas",
+      "sha256": "91d46a541ab5e9e5d59a478f70e1839da424169135de9820b3adf798ccd64a19",
+      "snapshot_label": "091"
+    },
+    {
+      "file": "Source/FileFormats/GLFileObj.pas",
+      "sha256": "0f5f4f53f3a9898edaac17dca65bd6a3767f22188a1aef928a23f2a81da1b519",
+      "snapshot_label": "laz0912"
+    }
+  ],
+  "license": "GLScene GLFileObj (c)2000 Marian Aldenhoevel; contributed under the GLScene license. Original attribution retained in Pascal source.",
+  "scope": {
+    "accepted_complete_functions": 55,
+    "accepted_indexed_bytes": 7943,
+    "candidate_functions": 198,
+    "candidate_indexed_bytes": 40015,
+    "full_native_bytes": 9062,
+    "not_an_entire_asset_or_animation_subsystem": true,
+    "outside_index_bytes": 1119
+  },
+  "version_claim": "Historical source is a seed, not proof of an exact upstream library version. Native game modifications are selected by complete byte/CFG/ABI proof."
+}

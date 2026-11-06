@@ -46,8 +46,8 @@ python decomp/decomp.py mixed build --project recovered
 
 Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
 `mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
-по SHA-256 и размеру 5 768 048 байт. В текущем снимке 890 323 инструкции пересобираются NASM;
-2 324 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
+по SHA-256 и размеру 5 768 048 байт. В текущем снимке 869 196 инструкций пересобираются NASM;
+2 592 проверенных тела компилируются из Pascal в текущем снимке `recovered/`;
 отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
 учитываются явно; **это не полное восстановление Delphi-исходников**.
 Нативно проверены загрузка карты и короткое продвижение симуляции; длительный
@@ -416,3 +416,14 @@ This is maintenance with zero recovered-byte credit. Unique indexed Pascal
 coverage remains329,253 /2,997,258 = **10.985140418%**.
 
 Measured history: cold 8271.6s, warm 26.4s; complete baseline: cold 310.8s, warm 44.1s. The independent original12-command comparison took 9605.4s. These are stage timings, excluding additional fresh module checks; see the benchmark measurement note.
+
+## Model assets55
+
+55 complete OBJ/actor-state bodies add7,943 indexed /9,062 full bytes to the
+main project.16 managed/class-layout contracts,10 virtual bindings,283 negative
+cases and1,948 CPU checks pass. The complete EXE remains byte-exact; a real
+one-byte actor edit passes revised fixtures. Unique Pascal source union:
+337,196 /2,997,258 = **11.250149303%**, with11,134 outside-index bytes separate.
+Scene/material/skeleton services and the large OSM/LOD/animation paths remain
+native. See [proof](experiments/model-assets-55/README.md) and
+[API/ownership/edit commands](recovered/pascal-model-assets/README.md).

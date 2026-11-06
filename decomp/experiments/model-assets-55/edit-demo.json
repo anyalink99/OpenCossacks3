@@ -1,0 +1,17 @@
+{
+  "after": 254,
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": 255,
+  "changed_bytes": 1,
+  "changed_vas": [
+    5577548
+  ],
+  "edited_CPU_checks": 1948,
+  "edited_sha256": "681331589c9b6dc06e79928cb7c2c8a7dd40a2eae3f7b30ec9740c76b730b8fb",
+  "functions": [],
+  "game_executed": false,
+  "module": "model-assets-55-source-edit",
+  "schema": 1,
+  "scope": "Actual installed SetAnimations resets the inactive blend sentinel to-2 instead of-1. Exactly one immediate byte changes in the complete EXE. Revised owned CPU fixtures observe-2 and preserve all other1948 checks. Native scene/material/skeleton services remain explicit CPU models; no natural asset, GPU rendering or engine lifetime claim.",
+  "size": 5768048
+}

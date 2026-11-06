@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 6 ноября 2026.** Проверенный Pascal покрывает **10,985140418% байтов
+**Обновлено: 6 ноября 2026.** Проверенный Pascal покрывает **11,250149303% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 2 537 | 324 427 | 10,824126585% |
+| Pascal в основной сборке `recovered/` | 2 592 | 332 370 | 11,089135470% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **2 617** | **329 253** | **10,985140418%** |
+| **Всего проверено из Pascal, без повторов** | **2 672** | **337 196** | **11,250149303%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -80,12 +80,13 @@ batch50 adds421 complete3DS material table/handler/finally bytes (7,297 total).
 batch51 adds112 complete3DS mesh table/finally bytes (7,409 total).
 batch52 adds860 independently bounded MD2/morph code/finally bytes (8,269 total).
 batch53 adds1,746 independently owned LWO/OBJ/MTL code/finally bytes (10,015 total).
+batch55 adds1,119 complete OBJ VMT-entry/finally bytes (11,134 total).
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 10 015 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 11 134 байта вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 327 602 байт;
-внеиндексированные 10 015 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 348 330 байт;
+внеиндексированные 11 134 байта исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -1481,3 +1482,16 @@ the unique Pascal union remains329,253 /2,997,258 bytes, **10.985140418%**.
 See [commands, trust boundaries and regression evidence](decomp/experiments/validation-cache-54/README.md).
 
 Measured history: cold 8271.6s, warm 26.4s; complete baseline: cold 310.8s, warm 44.1s. The independent original12-command comparison took 9605.4s. These are stage timings, excluding additional fresh module checks; see the benchmark measurement note.
+
+## Model assets55
+
+55 complete editable OBJ/actor bodies are installed:9,062 full /7,943 indexed
+bytes, including the original OBJ stream loader and exporter.16 class contracts,
+10 selected virtual bindings,283 negative cases and1,948 owned CPU checks pass.
+An actual SetAnimations edit changes one immediate byte in the full EXE and
+passes revised fixtures. Native scene/material/skeleton services remain explicit.
+Main source:2,592 bodies /332,370 indexed /343,504 full. Unique Pascal union:
+2,672 bodies /337,196 indexed /348,330 full, **11.250149303%**. Outside-index
+source totals11,134 bytes. The denominator and old frozen proofs are unchanged.
+This does not complete all asset formats or animation. See the
+[module API and limits](decomp/recovered/pascal-model-assets/README.md).
