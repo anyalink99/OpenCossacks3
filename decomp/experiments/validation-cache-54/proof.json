@@ -1,0 +1,118 @@
+{
+  "benchmark_sha256": "e5c62f9ac03ca54f404d607260388a996deb911f29980e6e43926ac662efa52c",
+  "cache_negatives": {
+    "cases": [
+      "transport correlation ID stays intact without invalidating semantic key",
+      "all non-transport environment variables remain inputs",
+      "cold executes producer",
+      "warm reuses only complete authenticated result",
+      "changed source invalidates",
+      "changed checker invalidates",
+      "changed environment invalidates",
+      "corrupt artifact is a miss",
+      "forged successful receipt is a miss",
+      "receipt path traversal is a miss",
+      "missing receipt is a miss",
+      "failed computation never cached",
+      "cache namespace traversal rejected",
+      "foreign cache directory rejected",
+      "missing source directory refuses cache",
+      "parallel identical requests have one producer",
+      "same-size same-mtime include mutation invalidates",
+      "compiler flag/profile mutation invalidates",
+      "paired DCU and entry DRC are compiler outputs",
+      "shared-directory paired DPR/DRC remains an output",
+      "unpaired DCU remains a real input",
+      "declared DCU cannot be hidden as paired output",
+      "unknown response/config dependencies refuse cache",
+      "changed pinned DCU rejected",
+      "changed pinned compiler rejected",
+      "unmodelled include refuses cache",
+      "incbin mutation invalidates",
+      "dynamic assembly input refuses cache",
+      "nested NASM dependencies retain original working directory",
+      "NASM environment preprocessing refuses artifact reuse",
+      "old builder/checker code objects unchanged",
+      "old compile function not patched",
+      "dependency key rejects source",
+      "dependency key rejects metadata",
+      "dependency key rejects proof",
+      "dependency key rejects manifest",
+      "dependency key rejects checker",
+      "dependency key rejects index",
+      "dependency key rejects toolchain",
+      "dependency key rejects runtime",
+      "unbounded parallelism rejected",
+      "missing obligation rejected",
+      "duplicate obligation rejected",
+      "unknown result mode rejected",
+      "missing historical certificate rejected",
+      "fabricated obligation rejected",
+      "duplicate historical certificate rejected",
+      "runtime checker mutation rejected"
+    ],
+    "checks": 48,
+    "legacy": {
+      "apply_pascal": "edbb60262e56d0ea0e3900f4c2890f6cf84586336e9b835894691980f31b5a20",
+      "assemble": "1c4512917a694795fd1bb744bbbc250139d0ca6300c9baa0f21db942be4391ab",
+      "build_project": "48765adaa73794da47c6d7a542ac5eff98e8bc932d7937ae68770b6b39ab6bfe",
+      "compile_pascal": "7997565ab33aea493bedc8d8fb033247fb75c308f0387f4a5973fcf841ab1ecb"
+    },
+    "passed": true,
+    "schema": 1,
+    "source_coverage_delta": 0
+  },
+  "coverage_credit": 0,
+  "epoch": "38eb420a56bf2555be8aa3248ff3c2bdaea6ccca",
+  "functions": [],
+  "legacy": {
+    "apply_pascal": "edbb60262e56d0ea0e3900f4c2890f6cf84586336e9b835894691980f31b5a20",
+    "assemble": "1c4512917a694795fd1bb744bbbc250139d0ca6300c9baa0f21db942be4391ab",
+    "build_project": "48765adaa73794da47c6d7a542ac5eff98e8bc932d7937ae68770b6b39ab6bfe",
+    "compile_pascal": "7997565ab33aea493bedc8d8fb033247fb75c308f0387f4a5973fcf841ab1ecb"
+  },
+  "module": "validation-cache-54",
+  "native_compiler_trials": {
+    "cases": [
+      "fresh/cached compiler identical except typed resource timestamps",
+      "owned native behavior 7",
+      "real compiler warm hit is byte exact",
+      "owned native behavior 7",
+      "same-size same-mtime real source edit recompiles",
+      "owned native behavior 8",
+      "corrupt real MAP recompiles",
+      "owned native behavior 8",
+      "corrupt real image recompiles",
+      "owned native behavior 8",
+      "real compiler profile invalidates"
+    ],
+    "checks": 11,
+    "game_executed": false,
+    "passed": true
+  },
+  "optimized_execution_rejected": [
+    "decomp/experiments/validation-cache-54/verify.py",
+    "tools/recovery_fast.py"
+  ],
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "preservation_mutations": {
+    "cases": [
+      "source",
+      "metadata",
+      "proof",
+      "checker",
+      "index",
+      "installed manifest",
+      "accepted interval",
+      "historical verifier"
+    ],
+    "original_files_modified": false,
+    "passed": true,
+    "positive_controls": 9
+  },
+  "schema": 1,
+  "scope": "Opt-in local authenticated artifacts and historical results. Unchanged legacy checker code; exact full baseline and four unchanged edited-EXE proofs compared. Fresh protected-input checks remain mandatory. Unknown inputs fall back to original compilation; changed historical inputs refuse cached validation."
+}

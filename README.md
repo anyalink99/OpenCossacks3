@@ -1469,3 +1469,15 @@ bodies /4,826 indexed and DCU94 /4,115 remain separate and unchanged.
 Natural assets, engine lifetime, GPU, texture loading, malformed-input safety and
 allocation failure are not claimed. OBJ mesh loading/export and LWO material
 services remain native. See [module API/ownership guide](decomp/recovered/pascal-lwo-model/README.md).
+
+## Validation cache54
+
+An opt-in path adds content-addressed Delphi/NASM artifacts, exact-baseline reuse,
+an authenticated immutable-history certificate and isolated bounded verifier
+execution. Original checkers, default CLI and frozen historical reports remain
+unchanged. Fresh preservation checks and all new obligations remain mandatory;
+unknown dependencies refuse caching. This maintenance grants zero source credit:
+the unique Pascal union remains329,253 /2,997,258 bytes, **10.985140418%**.
+See [commands, trust boundaries and regression evidence](decomp/experiments/validation-cache-54/README.md).
+
+Measured history: cold 8271.6s, warm 26.4s; complete baseline: cold 310.8s, warm 44.1s. The independent original12-command comparison took 9605.4s. These are stage timings, excluding additional fresh module checks; see the benchmark measurement note.

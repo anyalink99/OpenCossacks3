@@ -404,3 +404,15 @@ bodies /4,826 indexed and DCU94 /4,115 remain separate and unchanged.
 Natural assets, engine lifetime, GPU, texture loading, malformed-input safety and
 allocation failure are not claimed. OBJ mesh loading/export and LWO material
 services remain native. See [module API/ownership guide](recovered/pascal-lwo-model/README.md).
+
+## Validation cache54
+
+Opt-in cached compilation, a common exact baseline, an authenticated historical
+epoch and isolated bounded fresh verifiers reduce repeated validation work.
+Original source/checkers/frozen reports and the default CLI remain unchanged.
+The complete input and obligation contract is documented in
+[validation-cache-54](experiments/validation-cache-54/README.md).
+This is maintenance with zero recovered-byte credit. Unique indexed Pascal
+coverage remains329,253 /2,997,258 = **10.985140418%**.
+
+Measured history: cold 8271.6s, warm 26.4s; complete baseline: cold 310.8s, warm 44.1s. The independent original12-command comparison took 9605.4s. These are stage timings, excluding additional fresh module checks; see the benchmark measurement note.

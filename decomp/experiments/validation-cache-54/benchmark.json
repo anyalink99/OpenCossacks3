@@ -1,0 +1,120 @@
+{
+  "baseline_cold_seconds": 310.8281341000111,
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_warm_seconds": 44.125057900033426,
+  "cache": {
+    "assembly:hit": {
+      "count": 332,
+      "seconds": 13.700519700243603
+    },
+    "assembly:miss": {
+      "count": 83,
+      "seconds": 180.13052179978695
+    },
+    "baseline:hit": {
+      "count": 5,
+      "seconds": 4.945495999942068
+    },
+    "baseline:miss": {
+      "count": 1,
+      "seconds": 269.32162950001657
+    },
+    "compile:hit": {
+      "count": 439,
+      "seconds": 6.2018186002387665
+    },
+    "compile:miss": {
+      "count": 120,
+      "seconds": 154.31649369985098
+    },
+    "history:hit": {
+      "count": 1,
+      "seconds": 0.01577900000847876
+    },
+    "history:miss": {
+      "count": 1,
+      "seconds": 8232.153655400034
+    }
+  },
+  "edit_results": [
+    {
+      "kind": "edit",
+      "original_run_code_unchanged": true,
+      "result_sha256": "dc1f602c9c348aa4887bd5606afdaf274ed95f1365133638f45585c49085530f",
+      "script": "decomp/experiments/3ds-material-50/edit_demo.py",
+      "seconds": 165.4574825000018
+    },
+    {
+      "kind": "edit",
+      "original_run_code_unchanged": true,
+      "result_sha256": "908467cc39c6cf1bdbb42924e3e9fb3d36483372866a14d48f5bb66c322b0608",
+      "script": "decomp/experiments/3ds-mesh-51/edit_demo.py",
+      "seconds": 163.86062460002722
+    },
+    {
+      "kind": "edit",
+      "original_run_code_unchanged": true,
+      "result_sha256": "7e9d5af444014179d17147629a72fabe91bbe18afeec96e9675acb8ac420903a",
+      "script": "decomp/experiments/md2-model-52/edit_demo.py",
+      "seconds": 164.0451102000079
+    },
+    {
+      "kind": "edit",
+      "original_run_code_unchanged": true,
+      "result_sha256": "3e3b9dd950444367b96632c9116970e362d7cd52e9a003b82829a514d3d01faf",
+      "script": "decomp/experiments/model-formats-53/edit_demo.py",
+      "seconds": 163.90807050000876
+    }
+  ],
+  "history_cold": {
+    "commands": 12,
+    "epoch": "38eb420a56bf2555be8aa3248ff3c2bdaea6ccca",
+    "execution_digest": "89640c151a8cb80684c2a9dafd3c8f665d1a99b68b72c83c3a6f4bd50ff4b963",
+    "kind": "history",
+    "preservation": {
+      "epoch": "38eb420a56bf2555be8aa3248ff3c2bdaea6ccca",
+      "preserved_functions": 2617,
+      "preserved_layers": 110,
+      "protected_digest": "1b357ccb96a1701991eebf1f4470781ae44fec5edd98f88c40fc1bb64769a11c",
+      "protected_files": 5940,
+      "roles": {
+        "declared_assembled_outputs": 83,
+        "declared_pascal_output_directories": 97,
+        "input_output_disjoint": true,
+        "protected_input_paths": 1556
+      },
+      "tree": "52802b0fa6dc0e47f8f87562b55c5ae4e51b0705"
+    },
+    "reused": false
+  },
+  "history_cold_seconds": 8271.60100580001,
+  "history_warm": {
+    "commands": 12,
+    "epoch": "38eb420a56bf2555be8aa3248ff3c2bdaea6ccca",
+    "execution_digest": "89640c151a8cb80684c2a9dafd3c8f665d1a99b68b72c83c3a6f4bd50ff4b963",
+    "kind": "history",
+    "preservation": {
+      "epoch": "38eb420a56bf2555be8aa3248ff3c2bdaea6ccca",
+      "preserved_functions": 2617,
+      "preserved_layers": 110,
+      "protected_digest": "1b357ccb96a1701991eebf1f4470781ae44fec5edd98f88c40fc1bb64769a11c",
+      "protected_files": 5940,
+      "roles": {
+        "declared_assembled_outputs": 83,
+        "declared_pascal_output_directories": 97,
+        "input_output_disjoint": true,
+        "protected_input_paths": 1556
+      },
+      "tree": "52802b0fa6dc0e47f8f87562b55c5ae4e51b0705"
+    },
+    "reused": true
+  },
+  "history_warm_seconds": 26.407862499996554,
+  "measurement_note": "Observed wall times. Independent reference and cold certification overlapped development preflight; no controlled speedup ratio is claimed. Historical reuse and baseline reuse are measured separately; fresh new obligations remain additional work.",
+  "reference_commands": 12,
+  "reference_inputs_equal": true,
+  "reference_seconds": 9605.387556499976,
+  "schema": 1,
+  "seconds": 9313.72548709996,
+  "source_coverage_delta": 0
+}
