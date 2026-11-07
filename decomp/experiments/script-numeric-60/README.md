@@ -1,42 +1,42 @@
-# Numeric60 proof obligations
+# Обязательства доказательства numeric60
 
-94 new complete Pascal bodies /5,558 indexed and full bytes, zero outside-index
-bytes:88 script APIs and six group footprint kernels. All are installed in the
-main project. Duplicate accepted entries, source VMTs, aborting ABI carriers,
-native service/vector models and fixtures earn zero source credit.
+94 новых полных Pascal-тела /5 558 индексных и полных байт,0 вне индекса:
+88 script API и шесть kernels геометрии построения группы. Все установлены
+в основной проект. Повторы принятых функций, source VMT, aborting ABI carriers,
+native service/vector models и фикстуры не дают покрытия исходниками.
 
-`build.py` freshly compiles the production source with pinned D7 and proves
-every complete body using unchanged `prove_body`, schema1 replay, and the strict
-acyclic non-SEH bounds checker from batch59. Native index ownership and complete
-reachable CFG bound the original; detailed MAP bounds compiler output. No old
-checker, SEH/relocation rule, frozen report, denominator or cache policy changes.
+`build.py` свежо компилирует production-исходники pinned D7 и доказывает полные
+тела неизменёнными `prove_body`, schema1 replay и строгим acyclic/non-SEH
+bounder этапа59. Native index и полный reachable CFG задают границы оригинала;
+подробный MAP независимо ограничивает compiler output. Старые checkers,
+SEH/relocation rules, frozen-отчёты, знаменатель и cache policy не меняются.
 
-`verify.py` independently parses public declarations using the unchanged grouped
-modifier parser. An explicit contract pins12-byte record results and incoming
-EAX/EDX, checks borrowed carrier prefixes and preserves three float stack
-arguments across the terrain getter. Actual source probes check every used
-layout.572 fresh corrupt-input refusals cover code/proof/MAP/return/relocation,
-serialized PE, backward branches, foreign SEH segments, script/native types and
-stack-owner mistakes. Assertions-disabled build/verify/edit invocations refuse.
+`verify.py` независимо разбирает public declarations неизменённым parser
+групповых модификаторов. Явный контракт фиксирует12-байтный record result,
+EAX/EDX, borrowed carrier prefixes и три float-аргумента через terrain getter.
+Пробы настоящих исходников проверяют каждый используемый layout.572 свежих
+отрицательных случая проверяют code/proof/MAP/return/relocation, serialized PE,
+обратные переходы, чужие SEH-сегменты, script/native types и владельца стековых
+аргументов. Запуск build/verify/edit с выключенными assertions отвергается.
 
-`fixture.py` exercises every actual installed body with39,189 owned CPU assertions.
-Native services and vector primitives are explicit uninstalled models. Model
-replacement is restricted to boundary bodies; every API and kernel body stays
-identical. The complete-EXE branch edit has a separate mandatory ledger verifier
-and revised CPU checks. It is not evidence of original native math, VM execution,
-game frames, rendering, allocation/lifetime, exceptional numbers or hostile input.
+`fixture.py` упражняет все реальные установленные тела39 189 собственными CPU
+assertions. Native-сервисы и векторные примитивы — явные неустановленные модели.
+Подмена ограничена boundary-телами; API и kernels сохраняют production-код.
+Правка ветки через полный EXE проверяется отдельным обязательным ledger verifier
+и обновлёнными CPU-ожиданиями. Это не проверка исходной native math/VM, игровых
+кадров, rendering, allocation/lifetime, особых чисел или hostile input.
 
-The saved Ghidra program supplied two byte-identical native samples without
-reanalysis. That saved database did not identify the kernel as a decompilable
-function entry; this limitation is recorded in `provenance.json`. Native ownership
-and full byte/CFG proof use the pinned index and actual image independently.
+Сохранённая Ghidra-база подтвердила два32-байтных образца без повторного анализа.
+Новый kernel не был известен ей как decompilable function entry; ограничение
+записано в `provenance.json`. Native ownership и полный byte/CFG proof используют
+закреплённые index/image независимо от этого ограничения.
 
-The1,777-entry/182,440-byte script frontier yielded307 compiled candidates.
-94 API bodies matched; six camera-event bindings were excluded from this module.
-The six additional actual geometry kernels form a useful smaller source increment.
-Three inspected large native algorithms (72,276 indexed bytes) remain unproved.
-All unshipped candidate claims were released. This does not claim that the
-requested100–200KB coverage amount or the whole subsystem was completed.
+Фронтир1 777 входов /182 440 байт дал307 скомпилированных кандидатов.
+Совпали94 API-тела; шесть camera-event bindings исключены из этого модуля.
+Шесть дополнительно восстановленных настоящих kernels геометрии образуют
+полезный меньший объём. Три крупных native-алгоритма (72 276 индексных байт)
+остаются недоказанными. Все claims на неустановленных кандидатов освобождены.
+Выполнение цели100–200KB или завершение всей подсистемы не заявляется.
 
-Commands and API/ownership limits are in the
-[module guide](../../recovered/pascal-script-numeric/README.md).
+Команды, API и правила владения — в
+[руководстве модуля](../../recovered/pascal-script-numeric/README.md).

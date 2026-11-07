@@ -516,40 +516,44 @@ behavior is not claimed by these fixture tests.
 [independent proof/edit obligations](experiments/script-gameplay-59/README.md).
 
 
-## Numeric script ABI and group footprint geometry60
+## Числовые script ABI и геометрия построения группы — этап60
 
-**94 new complete production Pascal bodies /5,558 indexed and full bytes**:
-88 numeric script APIs and six actual group footprint kernels. Unique source
-union: **5,005 bodies /528,909 indexed /541,258 full bytes =17.646428836%**.
-Main source: **4,925 bodies /524,083 indexed /536,432 full bytes =17.485415003%**.
-The fixed denominator remains2,997,258;12,349 outside-index bytes, experimental
-source and stock DCU remain unchanged. No duplicate API, linkage shim or model
-receives source credit.
+**94 новых полных production Pascal-тела /5 558 индексных и полных байт**:
+88 числовых script API и шесть настоящих kernels геометрии группы. Уникальные
+исходники: **5 005 тел /528 909 indexed /541 258 full bytes =17,646428836%**.
+Основная сборка: **4 925 тел /524 083 indexed /536 432 full bytes =17,485415003%**.
+Знаменатель2 997 258 и12 349 внеиндексных байт не меняются; experimental Pascal
+и штатные DCU остаются отдельными. Повторы API, linkage shims и модели не засчитаны.
 
-Four corners, first/last-row centers, primary/fallback orientation and asymmetric
-formation scaling now have typed editable kernels behind the installed APIs.
-Scalar defaults, object/group/GUI/map/world values and12-byte aggregate results
-are installed in `recovered/project.json`. Partial332/76-byte group/formation
-views expose only proved fields and grant no owning native lifetime authority.
-Two float coordinate queries preserve stack arguments across an intermediate
-getter; unused intermediate results retain their native evaluation order.
+Четыре угла, центры первого/последнего рядов, выбор основного/резервного направления
+и несимметричные масштабы построения доступны как типизированные editable kernels
+за установленными API. Scalar defaults, значения object/group/GUI/map/world
+и12-байтные record results включены в `recovered/project.json`. Borrowed-префиксы
+группы332 байта и formation76 байт не дают owning lifetime. Два float-запроса
+сохраняют стековые аргументы через промежуточный getter; отброшенные результаты
+сохраняют исходный порядок вычисления.
 
-Complete Pascal/MAP/index/CFG/relocation proofs retain the old bounds and SEH
-checkers.39,189 owned CPU assertions exercise all94 actual bodies;572 negative
-cases reject corrupt proofs, bounds, code, returns, ABI and serialized PE data.
-A real direction-selection source edit changes exactly one conditional opcode
-byte in the complete EXE and passes revised CPU expectations. Native service
-and vector math models are explicit and uninstalled. No VM, game frame,
-rendering, native allocation/lifetime, zero-vector or exceptional-number claim.
+Полные Pascal/MAP/index/CFG/relocation proofs используют старые bounds/SEH checkers.
+39 189 собственных CPU assertions упражняют все94 настоящих тела;572 отрицательных
+случая отвергают повреждения proofs, границ, кода, returns, ABI и serialized PE.
+Настоящая source-правка выбора направления меняет ровно один conditional opcode
+в полном EXE и проходит revised CPU expectations. Native service/math models
+явные и не устанавливаются. VM, игровые кадры, rendering, native allocation/lifetime,
+нулевые векторы и особые числовые значения не проверены.
 
-This is a deliberately smaller completed increment than the requested100–200KB.
-The1,777-body/182,440-byte remaining script frontier produced307 compiled
-high-level candidates,94 exact APIs (six camera-event bindings excluded here).
-Three further large native methods total72,276 indexed bytes and retain complex
-movement/frame/geometry ownership boundaries. Increasing the count with those
-unproved bodies or widening the old checkers would not deliver a usable module.
-All unshipped candidate ranges were released; the exact94-body claim remains
-for local delivery. This does not complete scripting or group movement.
+При сверке зависимостей обнаружены три старые векторные реализации set0 с inline
+asm, которые прежний ledger классифицирует как Pascal. Метрики выше следуют этому
+ledger; исправление исходного baseline требует отдельного аудита/cache epoch.
+Новый прирост не содержит inline asm и не учитывает эти зависимости повторно.
 
-[API, ownership and edits](recovered/pascal-script-numeric/README.md),
-[fresh proof and limitations](experiments/script-numeric-60/README.md).
+Завершён меньший связанный объём, чем запрошенные100–200KB. Фронтир оставшихся
+1 777 script-тел /182 440 байт дал307 скомпилированных кандидатов и94 exact API
+(шесть camera-event bindings исключены). Три дополнительно обследованных крупных
+native-метода содержат72 276 индексных байт и сложные movement/frame/geometry
+границы. Зачёт недоказанных тел или ослабление старых checkers не дали бы
+пригодного модуля. Claims всех неустановленных кандидатов освобождены;
+точный94-body claim сохранён для локальной передачи. Scripting и движение групп
+остаются незавершёнными подсистемами.
+
+[API, владение и правки](recovered/pascal-script-numeric/README.md),
+[свежие доказательства и ограничения](experiments/script-numeric-60/README.md).
