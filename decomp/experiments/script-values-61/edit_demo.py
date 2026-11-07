@@ -7,10 +7,11 @@ def module(name,path):
  sp=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
 build=module('_values61_edit_build',EXP/'build.py');fixture=module('_values61_edit_fixture',EXP/'fixture.py');previous=module('_values61_cache_location',D/'experiments/script-api-58/edit_demo.py')
 sys.path.insert(0,str(D/'toolchain/c3'));import fixed_image_cached as backend
-def run(cache=None):
+def run(cache=None,workspace_name='values61-edit'):
+ assert workspace_name in {'values61-edit','values61-mapped-edit'}
  backend.configure(previous.cache_location(cache));services=importlib.import_module('_c3_validation54.backend');engine=importlib.import_module('_c3_validation54.engine')
- with services.store().lock('workspace','values61-edit'):
-  workspace=engine.Workspace(services.store().root/'workspaces/values61-edit');workspace.prepare();project=workspace.root/'recovered';shutil.copytree(D/'recovered',project,ignore=shutil.ignore_patterns('build','__pycache__'))
+ with services.store().lock('workspace',workspace_name):
+  workspace=engine.Workspace(services.store().root/'workspaces'/workspace_name);workspace.prepare();project=workspace.root/'recovered';shutil.copytree(D/'recovered',project,ignore=shutil.ignore_patterns('build','__pycache__'))
   m=json.loads((project/'project.json').read_bytes());nasm=project/'tools/nasm.exe';baseline=backend.build_project(project,nasm,output=project/'build/baseline.exe');assert baseline['whole_file_byte_exact']and baseline['sha256']==m['original_sha256']
   source=project/build.UNIT/'ScriptEnvironment.pas';text=source.read_text();start=text.index('function GetLightPatternID(',text.index('implementation'));stop=text.index('\nend;',start);block=text[start:stop];assert block.count('(Input0<0)')==1;source.write_text(text[:start]+block.replace('(Input0<0)','(Input0<=0)')+text[stop:])
   edited=backend.build_project(project,nasm,output=project/'build/edited.exe',allow_changes=True);a=(project/'build/baseline.exe').read_bytes();b=(project/'build/edited.exe').read_bytes();changes=[i for i,(x,y)in enumerate(zip(a,b))if x!=y];assert len(a)==len(b)==m['original_size']and len(changes)==1
