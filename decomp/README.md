@@ -557,3 +557,28 @@ native-метода содержат72 276 индексных байт и сло
 
 [API, владение и правки](recovered/pascal-script-numeric/README.md),
 [свежие доказательства и ограничения](experiments/script-numeric-60/README.md).
+
+## Script values, managed strings и native views — этап61
+
+Установлены **816 новых полных тел /50 261 indexed +86 outside-index =50 347
+full bytes**:755 script API и61 связанный native value service. Уникальный
+Pascal: **5 821 тело /579 170 indexed /591 605 full bytes =19,323328189%**.
+Main: **5 741 тело /574 344 indexed /586 779 full bytes =19,162314355%**.
+Прирост **1,676899353 п.п.**; фиксированный знаменатель2 997 258 сохранён.
+
+Свежие реальные Pascal/MAP/CFG/SEH/relocation proofs дополняют **4 952 rejected
+mutations** и **1 777 owned Win32 checks**, в том числе1 270 field-layout checks.
+Исходные объявления755 API проверены независимо от byte proof. Existing
+stock RTL/DCU getter425DDC исключён из прироста и main-overlap.
+
+Guard GetLightPatternID изменяется в Pascal: `Input0<0` → `Input0<=0`. Два полных
+EXE отличаются одним `JL` → `JLE`; baseline byte-exact. Из обоих образов реально
+исполнены101 байт getter в owned процессах с пятью explicit callbacks:
+540 baseline /492 edited checks,48 →32 item lookups. Выбранное тело не содержит
+абсолютных relocations и остаётся неизменным в memory; PE entry игры не вызывается.
+Native VM/compiler, owning objects, natural frames/rendering остаются native/
+непроверенными. Старые frozen artifacts и checkers не изменены; source commits
+остаются локальными, main не затрагивается.
+
+[API, типы и границы](recovered/pascal-script-values/README.md),
+[полное evidence и ограничения](experiments/script-values-61/README.md).

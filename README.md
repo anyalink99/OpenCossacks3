@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 7 ноября 2026.** Проверенный Pascal покрывает **17,646428836% байтов
+**Обновлено: 7 ноября 2026.** Проверенный Pascal покрывает **19,323328189% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 4 925 | 524 083 | 17,485415003% |
+| Pascal в основной сборке `recovered/` | 5 741 | 574 344 | 19,162314355% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 005** | **528 909** | **17,646428836%** |
+| **Всего проверено из Pascal, без повторов** | **5 821** | **579 170** | **19,323328189%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -81,12 +81,13 @@ batch51 adds112 complete3DS mesh table/finally bytes (7,409 total).
 batch52 adds860 independently bounded MD2/morph code/finally bytes (8,269 total).
 batch53 adds1,746 independently owned LWO/OBJ/MTL code/finally bytes (10,015 total).
 batch55 adds1,119 complete OBJ VMT-entry/finally bytes (11,134 total).
+Batch61 adds86 complete managed-string/finally continuation bytes outside the index.
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 12 349 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 12 435 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 541 258 байт;
-внеиндексированные 12 349 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 591 605 байт;
+внеиндексированные 12 435 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -94,7 +95,7 @@ batch55 adds1,119 complete OBJ VMT-entry/finally bytes (11,134 total).
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-10,985140418% нельзя считать точным процентом восстановления всего EXE.
+19,323328189% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -410,6 +411,7 @@ API и native-границы описаны в [модуле преобразо�
 
 | Модуль и объём | Готовность | Следующая проверяемая цель |
 | --- | --- | --- |
+| [Script values, этап61](decomp/recovered/pascal-script-values/README.md):816 тел /50 347 full bytes | Интегрированы755 script API и61 native service; полные Pascal/MAP/CFG/SEH/relocation proofs,4 952 negatives,1 777 owned CPU checks; Pascal-правка в полном EXE и исполнение101 байта из обоих образов с явными callbacks | Managed state/collection loops, native VM/compiler и owning types; natural game frames/rendering отдельно |
 | Group streams, batch39: 2 bodies /4 152 full bytes | Integrated: full byte/CFG/ABI and layout evidence, 385 owned CPU checks, 16 negatives; optional-formation edit to full EXE and 409 checks | Native child formats/lifetime, virtual state targets, representative real files; six unmatched tail functions |
 | Object graph writer / camera collection, batch42:3 bodies /3 370 full bytes | Integrated: full byte/CFG/SEH/ABI evidence, 3 860 CPU assertions, 25 negatives and 105 fresh camera layout checks; version-tag source edit through two full EXEs | Earlier named direct-child frontier exhausted; six original difficult functions, unknown virtual dispatch and natural-file/lifetime validation remain |
 | State/library children, batch41:20 bodies /9 179 full bytes | Integrated: full byte/CFG/SEH/ABI evidence, 1 870 CPU assertions, 129 negatives; actual reader-buffer edit through two full EXEs | Native child/type/parser services, borrowed lifetime, natural corpus; 3 previously named direct children and six original difficult functions |
