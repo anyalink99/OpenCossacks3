@@ -1,0 +1,37 @@
+{
+  "after": [
+    8
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    4
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    7446178
+  ],
+  "edited_sha256": "685a3a93cce76f4fc6bd51ed7239dd8681523b3c72f2cbb0429ca19219b08716",
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 411095,
+      "entry_executed": false,
+      "integer_reads": 2560,
+      "reader_invocations": 1024
+    },
+    "boundary_entry_patches": 1,
+    "edited": {
+      "checks": 411095,
+      "entry_executed": false,
+      "integer_reads": 2560,
+      "reader_invocations": 1024
+    },
+    "installed_function_patches": 0,
+    "scope": "Actual114-byte river-width/colour reader from each owned complete EXE, HIGHLOW relocation;1024 nil/default/override invocations,2560 ordered integer reads, all256 RGB values, four nonvolatile registers, stack/FS and unchanged body/guards. One explicit parser-integer callback. No PE entry, native parser/filesystem/list lifetime, exception unwinding, game or renderer."
+  },
+  "module": "scene-profiles-62-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal MinWidth default redirection to MaxWidth changes one full-EXE field-offset byte. Owned mapped reader checks nil/default/override input,256 RGB channel values, all five named reads and ABI. Explicit retained parser-integer callback; no native parser, VFS, PE entry, game or rendering",
+  "size": 5768048
+}

@@ -648,3 +648,16 @@ views and explicit retained native boundaries.48 negative controls,3,605 source
 checks and253,520 mapped checks per complete EXE passed.
 [API](recovered/pascal-render-settings/README.md),
 [evidence and limits](experiments/render-settings-62/README.md).
+
+
+## Scene profiles62
+
+Current total: **5,883 bodies /615,729 indexed /628,385 owned bytes =20.543076372%**;
+main: **5,803 bodies /610,903 indexed /623,519 owned =20.382062538%**.
+Eleven actual Pascal readers contribute6,473 indexed /68 outside-index cleanup
+bytes.104 negative controls,297,792 source CPU checks and411,095 mapped checks
+per complete baseline/edited EXE passed. The edit changes one fallback-field
+offset byte. Read-only native flag data and parser/state/list/conversion services
+remain explicit boundaries. No installed function or old checker is patched.
+[API and limits](recovered/pascal-scene-profiles/README.md),
+[evidence](experiments/scene-profiles-62/README.md).

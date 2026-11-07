@@ -1,0 +1,636 @@
+{
+  "ui_operations": [
+    {
+      "va": 7793931,
+      "source": " SetStateMachineFileName(Self,ReadText(Values,'StateMachineFileName',GetStateMachineFileName(Self)));"
+    },
+    {
+      "va": 7793963,
+      "source": " StateCreateGUI:=ReadText(Values,'StateCreateGUI',StateCreateGUI);"
+    },
+    {
+      "va": 7793999,
+      "source": " StateDestroyGUI:=ReadText(Values,'StateDestroyGUI',StateDestroyGUI);"
+    },
+    {
+      "va": 7794035,
+      "source": " StateUpdateGUI:=ReadText(Values,'StateUpdateGUI',StateUpdateGUI);"
+    },
+    {
+      "va": 7794071,
+      "source": " StateOnPressGUI:=ReadText(Values,'StateOnPressGUI',StateOnPressGUI);"
+    },
+    {
+      "va": 7794107,
+      "source": " StateOnUnPressGUI:=ReadText(Values,'StateOnUnPressGUI',StateOnUnPressGUI);"
+    },
+    {
+      "va": 7794143,
+      "source": " StateOnClickGUI:=ReadText(Values,'StateOnClickGUI',StateOnClickGUI);"
+    },
+    {
+      "va": 7794179,
+      "source": " StateOnMouseEnterGUI:=ReadText(Values,'StateOnMouseEnterGUI',StateOnMouseEnterGUI);"
+    },
+    {
+      "va": 7794215,
+      "source": " StateOnMouseLeaveGUI:=ReadText(Values,'StateOnMouseLeaveGUI',StateOnMouseLeaveGUI);"
+    },
+    {
+      "va": 7794251,
+      "source": " StateOnMouseMove:=ReadText(Values,'StateOnMouseMove',StateOnMouseMove);"
+    },
+    {
+      "va": 7794287,
+      "source": " StateOnMouseDown:=ReadText(Values,'StateOnMouseDown',StateOnMouseDown);"
+    },
+    {
+      "va": 7794323,
+      "source": " StateOnMouseUp:=ReadText(Values,'StateOnMouseUp',StateOnMouseUp);"
+    },
+    {
+      "va": 7794359,
+      "source": " StateOnClearSelection:=ReadText(Values,'StateOnClearSelection',StateOnClearSelection);"
+    },
+    {
+      "va": 7794395,
+      "source": " StateOnProcessSelection:=ReadText(Values,'StateOnProcessSelection',StateOnProcessSelection);"
+    },
+    {
+      "va": 7794431,
+      "source": " StateOnBeginSelection:=ReadText(Values,'StateOnBeginSelection',StateOnBeginSelection);"
+    },
+    {
+      "va": 7794467,
+      "source": " StateOnEndSelection:=ReadText(Values,'StateOnEndSelection',StateOnEndSelection);"
+    },
+    {
+      "va": 7794503,
+      "source": " StateOnCameraRotate:=ReadText(Values,'StateOnCameraRotate',StateOnCameraRotate);"
+    },
+    {
+      "va": 7794539,
+      "source": " StateOnCameraDistance:=ReadText(Values,'StateOnCameraDistance',StateOnCameraDistance);"
+    },
+    {
+      "va": 7794575,
+      "source": " StateOnCmdExecute:=ReadText(Values,'StateOnCmdExecute',StateOnCmdExecute);"
+    },
+    {
+      "va": 7794611,
+      "source": " StateOnBeforeCmdExecute:=ReadText(Values,'StateOnBeforeCmdExecute',StateOnBeforeCmdExecute);"
+    },
+    {
+      "va": 7794647,
+      "source": " StateOnBeforeSWallProcess:=ReadText(Values,'StateOnBeforeSWallProcess',StateOnBeforeSWallProcess);"
+    },
+    {
+      "va": 7794683,
+      "source": " StateProgressGUI:=ReadText(Values,'StateProgressGUI',StateProgressGUI);"
+    },
+    {
+      "va": 7794719,
+      "source": " StateOnPressMiniMap:=ReadText(Values,'StateOnPressMiniMap',StateOnPressMiniMap);"
+    },
+    {
+      "va": 7794755,
+      "source": " StateResizeGUI:=ReadText(Values,'StateResizeGUI',StateResizeGUI);"
+    },
+    {
+      "va": 7794791,
+      "source": " StateOnKeyDown:=ReadText(Values,'StateOnKeyDown',StateOnKeyDown);"
+    },
+    {
+      "va": 7794827,
+      "source": " StateOnHintGUI:=ReadText(Values,'StateOnHintGUI',StateOnHintGUI);"
+    },
+    {
+      "va": 7794863,
+      "source": " StateOnChange:=ReadText(Values,'StateOnChange',StateOnChange);"
+    },
+    {
+      "va": 7794899,
+      "source": " StateOnLanChange:=ReadText(Values,'StateOnLanChange',StateOnLanChange);"
+    },
+    {
+      "va": 7794935,
+      "source": " StateOnGUIHookEvent:=ReadText(Values,'StateOnGUIHookEvent',StateOnGUIHookEvent);"
+    },
+    {
+      "va": 7794971,
+      "source": " StateOnBeforeLoadMap:=ReadText(Values,'StateOnBeforeLoadMap',StateOnBeforeLoadMap);"
+    },
+    {
+      "va": 7795007,
+      "source": " StateOnAfterLoadMap:=ReadText(Values,'StateOnAfterLoadMap',StateOnAfterLoadMap);"
+    },
+    {
+      "va": 7795046,
+      "source": " StateOnAfterFullLoadMap:=ReadText(Values,'StateOnAfterFullLoadMap',StateOnAfterFullLoadMap);"
+    },
+    {
+      "va": 7795088,
+      "source": " StateOnBeforeSaveMap:=ReadText(Values,'StateOnBeforeSaveMap',StateOnBeforeSaveMap);"
+    },
+    {
+      "va": 7795130,
+      "source": " StateOnAfterSaveMap:=ReadText(Values,'StateOnAfterSaveMap',StateOnAfterSaveMap);"
+    },
+    {
+      "va": 7795164,
+      "source": " ProgressInterval:=ReadInteger(Values,'ProgressInterval',1000);"
+    },
+    {
+      "va": 7795184,
+      "source": " ProgressDeltaTime:=ReadInteger(Values,'ProgressDeltaTime',0);"
+    },
+    {
+      "va": 7795221,
+      "source": " ProgressEnabled:=ReadBoolean(Values,'ProgressEnabled',ProgressEnabled);"
+    },
+    {
+      "va": 7795249,
+      "source": " DefaultCursorIndex:=ReadInteger(Values,'DefaultCursorIndex',0);"
+    },
+    {
+      "va": 7795273,
+      "source": " KeyRepeatDelay:=ReadSingle(Values,'KeyRepeatDelay',KeyRepeatDelay);"
+    },
+    {
+      "va": 7795298,
+      "source": " KeyDoubleDelay:=ReadSingle(Values,'KeyDoubleDelay',KeyDoubleDelay);"
+    },
+    {
+      "va": 7795323,
+      "source": " HintWaitDelay:=ReadSingle(Values,'HintWaitDelay',HintWaitDelay);"
+    },
+    {
+      "va": 7795355,
+      "source": " StateOnMouseWheel:=ReadText(Values,'StateOnMouseWheel',StateOnMouseWheel);"
+    },
+    {
+      "va": 7795234,
+      "source": " ProgressPosition:=0;"
+    }
+  ],
+  "map_operations": [
+    {
+      "va": 7448471,
+      "source": " TileCoverFileName:=ReadText(Values,'TileCoverFileName','');"
+    },
+    {
+      "va": 7448500,
+      "source": " HeightDataFileName:=ReadText(Values,'HeightDataFileName','');"
+    },
+    {
+      "va": 7448529,
+      "source": " SurfaceFileName:=ReadText(Values,'SurfaceFileName','');"
+    },
+    {
+      "va": 7448558,
+      "source": " DepthDataFileName:=ReadText(Values,'DepthDataFileName','');"
+    },
+    {
+      "va": 7448587,
+      "source": " TileSmoothListFileName:=ReadText(Values,'TileSmoothListFileName','');"
+    },
+    {
+      "va": 7448616,
+      "source": " TownTypesFileName:=ReadText(Values,'TownTypesFileName','');"
+    },
+    {
+      "va": 7448645,
+      "source": " FractionsFileName:=ReadText(Values,'FractionsFileName','');"
+    },
+    {
+      "va": 7448674,
+      "source": " GlobalCoverFileName:=ReadText(Values,'GlobalCoverFileName','');"
+    },
+    {
+      "va": 7448703,
+      "source": " DecalPositionsFileName:=ReadText(Values,'DecalPositionsFileName','');"
+    },
+    {
+      "va": 7448732,
+      "source": " UnpreparedRiversFileName:=ReadText(Values,'UnpreparedRiversFileName','');"
+    },
+    {
+      "va": 7448761,
+      "source": " RiverMapFileName:=ReadText(Values,'RiverMapFileName','');"
+    },
+    {
+      "va": 7448790,
+      "source": " ForestPatternsFileName:=ReadText(Values,'ForestPatternsFileName','');"
+    },
+    {
+      "va": 7448819,
+      "source": " ForestMapFileName:=ReadText(Values,'ForestMapFileName','');"
+    },
+    {
+      "va": 7448848,
+      "source": " TileChallengeFileName:=ReadText(Values,'TileChallengeFileName','');"
+    },
+    {
+      "va": 7448877,
+      "source": " ForestTileChallengeFileName:=ReadText(Values,'ForestTileChallengeFileName','');"
+    },
+    {
+      "va": 7448906,
+      "source": " RiverKeyPointsFileName:=ReadText(Values,'RiverKeyPointsFileName','');"
+    },
+    {
+      "va": 7448935,
+      "source": " OutputDataFileName:=ReadText(Values,'OutputDataFileName','');"
+    },
+    {
+      "va": 7448960,
+      "source": " MinHeight:=ReadSingle(Values,'MinHeight',0.0);"
+    },
+    {
+      "va": 7448978,
+      "source": " MaxHeight:=ReadSingle(Values,'MaxHeight',0.0);"
+    },
+    {
+      "va": 7448996,
+      "source": " MaxDepth:=ReadSingle(Values,'MaxDepth',0.0);"
+    },
+    {
+      "va": 7449014,
+      "source": " MapWidth:=ReadInteger(Values,'MapWidth',0);"
+    },
+    {
+      "va": 7449031,
+      "source": " MapHeight:=ReadInteger(Values,'MapHeight',0);"
+    },
+    {
+      "va": 7449049,
+      "source": " SharpFactor:=ReadSingle(Values,'SharpFactor',SharpFactor);"
+    },
+    {
+      "va": 7449068,
+      "source": " SmoothPasses:=ReadInteger(Values,'SmoothPasses',SmoothPasses);"
+    },
+    {
+      "va": 7449086,
+      "source": " TileSmoothPasses:=ReadInteger(Values,'TileSmoothPasses',TileSmoothPasses);"
+    },
+    {
+      "va": 7449104,
+      "source": " TownFailCount:=ReadInteger(Values,'TownFailCount',TownFailCount);"
+    },
+    {
+      "va": 7449126,
+      "source": " TownPlayerName:=ReadText(Values,'TownPlayerName',TownPlayerName);"
+    },
+    {
+      "va": 7449156,
+      "source": " TownPlayerRace:=ReadText(Values,'TownPlayerRace',TownPlayerRace);"
+    },
+    {
+      "va": 7449186,
+      "source": " ForestPlayerName:=ReadText(Values,'ForestPlayerName',ForestPlayerName);"
+    },
+    {
+      "va": 7449216,
+      "source": " ForestPlayerRace:=ReadText(Values,'ForestPlayerRace',ForestPlayerRace);"
+    },
+    {
+      "va": 7449249,
+      "source": " BridgePlayerName:=ReadText(Values,'BridgePlayerName',BridgePlayerName);"
+    },
+    {
+      "va": 7449285,
+      "source": " BridgePlayerRace:=ReadText(Values,'BridgePlayerRace',BridgePlayerRace);"
+    },
+    {
+      "va": 7449321,
+      "source": " TownRoadName:=ReadText(Values,'TownRoadName',TownRoadName);"
+    },
+    {
+      "va": 7449357,
+      "source": " VillageRoadName:=ReadText(Values,'VillageRoadName',VillageRoadName);"
+    },
+    {
+      "va": 7449389,
+      "source": " IsAddWater:=ReadBoolean(Values,'IsAddWater',IsAddWater);"
+    },
+    {
+      "va": 7449413,
+      "source": " IsGenerateTerrain:=ReadBoolean(Values,'IsGenerateTerrain',IsGenerateTerrain);"
+    },
+    {
+      "va": 7449437,
+      "source": " IsAddPatterns:=ReadBoolean(Values,'IsAddPatterns',IsAddPatterns);"
+    },
+    {
+      "va": 7449461,
+      "source": " IsAddTowns:=ReadBoolean(Values,'IsAddTowns',IsAddTowns);"
+    },
+    {
+      "va": 7449485,
+      "source": " IsAddRoads:=ReadBoolean(Values,'IsAddRoads',IsAddRoads);"
+    },
+    {
+      "va": 7449509,
+      "source": " IsAddRivers:=ReadBoolean(Values,'IsAddRivers',IsAddRivers);"
+    },
+    {
+      "va": 7449533,
+      "source": " IsResetHeightField:=ReadBoolean(Values,'IsResetHeightField',IsResetHeightField);"
+    },
+    {
+      "va": 7449557,
+      "source": " IsAddForest:=ReadBoolean(Values,'IsAddForest',IsAddForest);"
+    },
+    {
+      "va": 7449581,
+      "source": " NoIntersect:=ReadBoolean(Values,'NoIntersect',NoIntersect);"
+    },
+    {
+      "va": 7449605,
+      "source": " UpdateTerrain:=ReadBoolean(Values,'UpdateTerrain',UpdateTerrain);"
+    },
+    {
+      "va": 7449629,
+      "source": " LoadRivers:=ReadBoolean(Values,'LoadRivers',LoadRivers);"
+    },
+    {
+      "va": 7449653,
+      "source": " GetRiverPoints:=ReadBoolean(Values,'GetRiverPoints',GetRiverPoints);"
+    },
+    {
+      "va": 7449677,
+      "source": " RoadFactor:=ReadSingle(Values,'RoadFactor',RoadFactor);"
+    },
+    {
+      "va": 7449702,
+      "source": " WaterBlocks:=ReadInteger(Values,'WaterBlocks',WaterBlocks);"
+    },
+    {
+      "va": 7449726,
+      "source": " WaterOffset:=ReadSingle(Values,'WaterOffset',WaterOffset);"
+    },
+    {
+      "va": 7449751,
+      "source": " WaterSmoothPasses:=ReadInteger(Values,'WaterSmoothPasses',WaterSmoothPasses);"
+    },
+    {
+      "va": 7449775,
+      "source": " WaterSmoothFactor:=ReadSingle(Values,'WaterSmoothFactor',WaterSmoothFactor);"
+    },
+    {
+      "va": 7449800,
+      "source": " WaterSmoothRadius:=ReadSingle(Values,'WaterSmoothRadius',WaterSmoothRadius);"
+    },
+    {
+      "va": 7449825,
+      "source": " RiverPointsDistance:=ReadSingle(Values,'RiverPointsDistance',RiverPointsDistance);"
+    },
+    {
+      "va": 7449850,
+      "source": " WaterCollisionTag:=ReadInteger(Values,'WaterCollisionTag',WaterCollisionTag);"
+    },
+    {
+      "va": 7449874,
+      "source": " RiverMinPlateauRadius:=ReadSingle(Values,'RiverMinPlateauRadius',RiverMinPlateauRadius);"
+    },
+    {
+      "va": 7449899,
+      "source": " RiverPlateauFactor:=ReadSingle(Values,'RiverPlateauFactor',RiverPlateauFactor);"
+    },
+    {
+      "va": 7449924,
+      "source": " RiverDepthFactor:=ReadSingle(Values,'RiverDepthFactor',RiverDepthFactor);"
+    },
+    {
+      "va": 7449949,
+      "source": " RiverSmRadiusFactor:=ReadSingle(Values,'RiverSmRadiusFactor',RiverSmRadiusFactor);"
+    },
+    {
+      "va": 7449974,
+      "source": " RiverSmPassesFactor:=ReadSingle(Values,'RiverSmPassesFactor',RiverSmPassesFactor);"
+    },
+    {
+      "va": 7449999,
+      "source": " TileChallengeFactor:=ReadSingle(Values,'TileChallengeFactor',TileChallengeFactor);"
+    },
+    {
+      "va": 7450024,
+      "source": " FieldsRedColor:=ReadInteger(Values,'FieldsRedColor',FieldsRedColor);"
+    },
+    {
+      "va": 7450048,
+      "source": " TownSmoothRadiusFactor:=ReadSingle(Values,'TownSmoothRadiusFactor',TownSmoothRadiusFactor);"
+    },
+    {
+      "va": 7450073,
+      "source": " TownSmoothFactor:=ReadSingle(Values,'TownSmoothFactor',TownSmoothFactor);"
+    },
+    {
+      "va": 7450098,
+      "source": " TownSmoothPasses:=ReadInteger(Values,'TownSmoothPasses',TownSmoothPasses);"
+    },
+    {
+      "va": 7450122,
+      "source": " StraightRoadDistance:=ReadSingle(Values,'StraightRoadDistance',StraightRoadDistance);"
+    },
+    {
+      "va": 7450147,
+      "source": " MinBridgeDistance:=ReadSingle(Values,'MinBridgeDistance',MinBridgeDistance);"
+    },
+    {
+      "va": 7450172,
+      "source": " RoadFailCount:=ReadInteger(Values,'RoadFailCount',RoadFailCount);"
+    },
+    {
+      "va": 7450196,
+      "source": " BridgeCollapseDist:=ReadSingle(Values,'BridgeCollapseDist',BridgeCollapseDist);"
+    },
+    {
+      "va": 7450221,
+      "source": " MinBridgeAngle:=ReadSingle(Values,'MinBridgeAngle',MinBridgeAngle);"
+    },
+    {
+      "va": 7450246,
+      "source": " RiverDecalCurve:=ReadSingle(Values,'RiverDecalCurve',RiverDecalCurve);"
+    },
+    {
+      "va": 7450271,
+      "source": " RoadWaterFactor:=ReadSingle(Values,'RoadWaterFactor',RoadWaterFactor);"
+    },
+    {
+      "va": 7450296,
+      "source": " RoadTerrainMaxAngle:=ReadSingle(Values,'RoadTerrainMaxAngle',RoadTerrainMaxAngle);"
+    },
+    {
+      "va": 7450317,
+      "source": " R:=ReadInteger(Values,'RiverColor.Red',0);\n G:=ReadInteger(Values,'RiverColor.Green',0);\n B:=ReadInteger(Values,'RiverColor.Blue',0);\n RiverColor:=R+G shl 8+B shl 16;"
+    },
+    {
+      "va": 7450385,
+      "source": " R:=ReadInteger(Values,'EndRiverColor.Red',0);\n G:=ReadInteger(Values,'EndRiverColor.Green',0);\n B:=ReadInteger(Values,'EndRiverColor.Blue',0);\n EndRiverColor:=R+G shl 8+B shl 16;"
+    },
+    {
+      "va": 7450453,
+      "source": " R:=ReadInteger(Values,'BgColor.Red',0);\n G:=ReadInteger(Values,'BgColor.Green',0);\n B:=ReadInteger(Values,'BgColor.Blue',0);\n BgColor:=R+G shl 8+B shl 16;"
+    },
+    {
+      "va": 7450521,
+      "source": " R:=ReadInteger(Values,'UnrecognizedColor.Red',0);\n G:=ReadInteger(Values,'UnrecognizedColor.Green',0);\n B:=ReadInteger(Values,'UnrecognizedColor.Blue',0);\n UnrecognizedColor:=R+G shl 8+B shl 16;"
+    }
+  ],
+  "map_colours": {
+    "RiverColor": [
+      {
+        "va": 7450317,
+        "key": "RiverColor.Red"
+      },
+      {
+        "va": 7450334,
+        "key": "RiverColor.Green"
+      },
+      {
+        "va": 7450351,
+        "key": "RiverColor.Blue"
+      }
+    ],
+    "EndRiverColor": [
+      {
+        "va": 7450385,
+        "key": "EndRiverColor.Red"
+      },
+      {
+        "va": 7450402,
+        "key": "EndRiverColor.Green"
+      },
+      {
+        "va": 7450419,
+        "key": "EndRiverColor.Blue"
+      }
+    ],
+    "BgColor": [
+      {
+        "va": 7450453,
+        "key": "BgColor.Red"
+      },
+      {
+        "va": 7450470,
+        "key": "BgColor.Green"
+      },
+      {
+        "va": 7450487,
+        "key": "BgColor.Blue"
+      }
+    ],
+    "UnrecognizedColor": [
+      {
+        "va": 7450521,
+        "key": "UnrecognizedColor.Red"
+      },
+      {
+        "va": 7450538,
+        "key": "UnrecognizedColor.Green"
+      },
+      {
+        "va": 7450555,
+        "key": "UnrecognizedColor.Blue"
+      }
+    ]
+  },
+  "scene_operations": [
+    {
+      "class_name": "TRiverWidthColourView",
+      "operations": [
+        " MinWidth:=ReadInteger(Values,'MinWidth',MinWidth);",
+        " MaxWidth:=ReadInteger(Values,'MaxWidth',MaxWidth);",
+        " R:=ReadInteger(Values,'Color.Red',0);",
+        " G:=ReadInteger(Values,'Color.Green',0);",
+        " B:=ReadInteger(Values,'Color.Blue',0);",
+        " Color:=R+G*256+B*65536;"
+      ]
+    },
+    {
+      "class_name": "THillGeneratorProfileView",
+      "operations": [
+        " Name:=ReadText(Values,'Name',Name);",
+        " HillPointsDensity:=ReadSingle(Values,'HillPointsDensity',0.0);",
+        " MaxHillsHeight:=ReadSingle(Values,'MaxHillsHeight',0.0);",
+        " HillsHeightFactor:=ReadSingle(Values,'HillsHeightFactor',0.0);",
+        " GlobalMixFactor:=ReadSingle(Values,'GlobalMixFactor',0.0);",
+        " LocalMixFactor:=ReadSingle(Values,'LocalMixFactor',0.0);",
+        " OffsetRadius:=ReadSingle(Values,'OffsetRadius',0.0);",
+        " SmoothLevel:=ReadSingle(Values,'SmoothLevel',0.0);",
+        " SmoothPasses:=ReadInteger(Values,'SmoothPasses',0);",
+        " SmoothFactor:=ReadSingle(Values,'SmoothFactor',SmoothFactor);",
+        " MinHeight:=ReadSingle(Values,'MinHeight',0.0);",
+        " MaxHeight:=ReadSingle(Values,'MaxHeight',0.0);",
+        " CriticalPointsDist:=ReadSingle(Values,'CriticalPointsDist',CriticalPointsDist);"
+      ]
+    },
+    {
+      "class_name": "TRiverTurnTransitionView",
+      "operations": [
+        " Name:=ReadText(Values,'Name',Name);",
+        " StartShift:=ReadSingle(Values,'StartShift',StartShift);",
+        " EndShift:=ReadSingle(Values,'EndShift',EndShift);",
+        " StartDepth:=ReadSingle(Values,'StartDepth',StartDepth);",
+        " EndDepth:=ReadSingle(Values,'EndDepth',EndDepth);",
+        " StartTurnShift:=ReadSingle(Values,'StartTurnShift',StartTurnShift);",
+        " EndTurnShift:=ReadSingle(Values,'EndTurnShift',EndTurnShift);",
+        " StartTurnDepth:=ReadSingle(Values,'StartTurnDepth',StartTurnDepth);",
+        " EndTurnDepth:=ReadSingle(Values,'EndTurnDepth',EndTurnDepth);",
+        " StartAngle:=ReadSingle(Values,'StartAngle',StartAngle);",
+        " EndAngle:=ReadSingle(Values,'EndAngle',EndAngle);",
+        " MaxRandomAngle:=ReadSingle(Values,'MaxRandomAngle',MaxRandomAngle);",
+        " Switch:=ReadBoolean(Values,'Switch',Switch);",
+        " Frequency:=ReadSingle(Values,'Frequency',Frequency);"
+      ]
+    },
+    {
+      "class_name": "TTerrainLocalParameterView",
+      "operations": [
+        " ItemName:=ReadText(Values,'ItemName','');",
+        " MapFrequency:=ReadSingle(Values,'MapFrequency',0.0);",
+        " BorderFrequency:=ReadSingle(Values,'BorderFrequency',0.0);",
+        " OnMap:=ReadBoolean(Values,'OnMap',False);",
+        " OnBorder:=ReadBoolean(Values,'OnBorder',False);"
+      ]
+    },
+    {
+      "class_name": "TSoundCueView",
+      "operations": [
+        " SoundName:=ReadText(Values,'SoundName','');",
+        " Delay:=ReadSingle(Values,'Delay',0.0);",
+        " Volume:=ReadSingle(Values,'Volume',0.0);",
+        " Frequency:=ReadInteger(Values,'Frequency',0);"
+      ]
+    },
+    {
+      "class_name": "TPlateauPatternView",
+      "operations": [
+        " FileName:=ReadText(Values,'FileName','');",
+        " Pattern:=ReadText(Values,'Pattern','');",
+        " Green:=ReadInteger(Values,'Green',0);",
+        " PlateauHeight:=ReadSingle(Values,'PlateauHeight',0.0);"
+      ]
+    },
+    {
+      "class_name": "TCastleLayoutFilesView",
+      "operations": [
+        " Name:=ReadText(Values,'Name',Name);",
+        " CastleColorMap:=ReadText(Values,'CastleColorMap',CastleColorMap);",
+        " DonjonColorMap:=ReadText(Values,'DonjonColorMap',DonjonColorMap);",
+        " PatternList:=ReadText(Values,'PatternList',PatternList);",
+        " CastleSchemeList:=ReadText(Values,'CastleSchemeList',CastleSchemeList);"
+      ]
+    },
+    {
+      "class_name": "TCastleVariationWeightView",
+      "operations": [
+        " Green:=ReadInteger(Values,'Green',Green);",
+        " VariationName:=ReadText(Values,'VariationName',VariationName);",
+        " Frequency:=ReadSingle(Values,'Frequency',Frequency);"
+      ]
+    }
+  ]
+}

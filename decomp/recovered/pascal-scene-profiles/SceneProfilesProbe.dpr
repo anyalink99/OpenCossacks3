@@ -1,0 +1,40 @@
+library SceneProfilesProbe;
+uses UIProfiles,MapGenerationProfiles,SceneProfiles,WaterUniformNames;
+var Keep:array[0..10]of Pointer;
+ V0:TUIStateProfileView;
+ V1:TMapGenerationProfileView;
+ V2:TWaterUniformNamesView;
+ V3:TRiverWidthColourView;
+ V4:THillGeneratorProfileView;
+ V5:TRiverTurnTransitionView;
+ V6:TTerrainLocalParameterView;
+ V7:TSoundCueView;
+ V8:TPlateauPatternView;
+ V9:TCastleLayoutFilesView;
+ V10:TCastleVariationWeightView;
+begin
+ Keep[0]:=Pointer(TUIStateProfileView);
+ Keep[1]:=Pointer(TMapGenerationProfileView);
+ Keep[2]:=Pointer(TWaterUniformNamesView);
+ Keep[3]:=Pointer(TRiverWidthColourView);
+ Keep[4]:=Pointer(THillGeneratorProfileView);
+ Keep[5]:=Pointer(TRiverTurnTransitionView);
+ Keep[6]:=Pointer(TTerrainLocalParameterView);
+ Keep[7]:=Pointer(TSoundCueView);
+ Keep[8]:=Pointer(TPlateauPatternView);
+ Keep[9]:=Pointer(TCastleLayoutFilesView);
+ Keep[10]:=Pointer(TCastleVariationWeightView);
+ if ParamCount=-1 then begin
+ V0.LoadFromStream(nil);
+ V1.LoadFromStream(nil);
+ V2.LoadFromValues(nil);
+ V3.LoadFromValues(nil);
+ V4.LoadFromValues(nil);
+ V5.LoadFromValues(nil);
+ V6.LoadFromValues(nil);
+ V7.LoadFromValues(nil);
+ V8.LoadFromValues(nil);
+ V9.LoadFromValues(nil);
+ V10.LoadFromValues(nil);
+ end;
+end.

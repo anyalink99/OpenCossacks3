@@ -1,0 +1,1476 @@
+[
+  {
+    "class_name": "TUIStateProfileView",
+    "unit": "UIProfiles",
+    "fields": [
+      {
+        "name": "StateCreateGUI",
+        "type": "AnsiString",
+        "offset": 708,
+        "width": 4
+      },
+      {
+        "name": "StateDestroyGUI",
+        "type": "AnsiString",
+        "offset": 712,
+        "width": 4
+      },
+      {
+        "name": "StateUpdateGUI",
+        "type": "AnsiString",
+        "offset": 716,
+        "width": 4
+      },
+      {
+        "name": "StateOnPressGUI",
+        "type": "AnsiString",
+        "offset": 720,
+        "width": 4
+      },
+      {
+        "name": "StateOnUnPressGUI",
+        "type": "AnsiString",
+        "offset": 724,
+        "width": 4
+      },
+      {
+        "name": "StateOnClickGUI",
+        "type": "AnsiString",
+        "offset": 728,
+        "width": 4
+      },
+      {
+        "name": "StateOnMouseEnterGUI",
+        "type": "AnsiString",
+        "offset": 744,
+        "width": 4
+      },
+      {
+        "name": "StateOnMouseLeaveGUI",
+        "type": "AnsiString",
+        "offset": 748,
+        "width": 4
+      },
+      {
+        "name": "StateOnMouseMove",
+        "type": "AnsiString",
+        "offset": 752,
+        "width": 4
+      },
+      {
+        "name": "StateOnMouseDown",
+        "type": "AnsiString",
+        "offset": 756,
+        "width": 4
+      },
+      {
+        "name": "StateOnMouseUp",
+        "type": "AnsiString",
+        "offset": 760,
+        "width": 4
+      },
+      {
+        "name": "StateOnClearSelection",
+        "type": "AnsiString",
+        "offset": 768,
+        "width": 4
+      },
+      {
+        "name": "StateOnProcessSelection",
+        "type": "AnsiString",
+        "offset": 772,
+        "width": 4
+      },
+      {
+        "name": "StateOnBeginSelection",
+        "type": "AnsiString",
+        "offset": 776,
+        "width": 4
+      },
+      {
+        "name": "StateOnEndSelection",
+        "type": "AnsiString",
+        "offset": 780,
+        "width": 4
+      },
+      {
+        "name": "StateOnCameraRotate",
+        "type": "AnsiString",
+        "offset": 784,
+        "width": 4
+      },
+      {
+        "name": "StateOnCameraDistance",
+        "type": "AnsiString",
+        "offset": 788,
+        "width": 4
+      },
+      {
+        "name": "StateOnCmdExecute",
+        "type": "AnsiString",
+        "offset": 792,
+        "width": 4
+      },
+      {
+        "name": "StateOnBeforeCmdExecute",
+        "type": "AnsiString",
+        "offset": 796,
+        "width": 4
+      },
+      {
+        "name": "StateOnBeforeSWallProcess",
+        "type": "AnsiString",
+        "offset": 800,
+        "width": 4
+      },
+      {
+        "name": "StateProgressGUI",
+        "type": "AnsiString",
+        "offset": 732,
+        "width": 4
+      },
+      {
+        "name": "StateOnPressMiniMap",
+        "type": "AnsiString",
+        "offset": 736,
+        "width": 4
+      },
+      {
+        "name": "StateResizeGUI",
+        "type": "AnsiString",
+        "offset": 740,
+        "width": 4
+      },
+      {
+        "name": "StateOnKeyDown",
+        "type": "AnsiString",
+        "offset": 804,
+        "width": 4
+      },
+      {
+        "name": "StateOnHintGUI",
+        "type": "AnsiString",
+        "offset": 764,
+        "width": 4
+      },
+      {
+        "name": "StateOnChange",
+        "type": "AnsiString",
+        "offset": 808,
+        "width": 4
+      },
+      {
+        "name": "StateOnLanChange",
+        "type": "AnsiString",
+        "offset": 812,
+        "width": 4
+      },
+      {
+        "name": "StateOnGUIHookEvent",
+        "type": "AnsiString",
+        "offset": 816,
+        "width": 4
+      },
+      {
+        "name": "StateOnBeforeLoadMap",
+        "type": "AnsiString",
+        "offset": 820,
+        "width": 4
+      },
+      {
+        "name": "StateOnAfterLoadMap",
+        "type": "AnsiString",
+        "offset": 824,
+        "width": 4
+      },
+      {
+        "name": "StateOnAfterFullLoadMap",
+        "type": "AnsiString",
+        "offset": 828,
+        "width": 4
+      },
+      {
+        "name": "StateOnBeforeSaveMap",
+        "type": "AnsiString",
+        "offset": 832,
+        "width": 4
+      },
+      {
+        "name": "StateOnAfterSaveMap",
+        "type": "AnsiString",
+        "offset": 836,
+        "width": 4
+      },
+      {
+        "name": "ProgressInterval",
+        "type": "Integer",
+        "offset": 840,
+        "width": 4
+      },
+      {
+        "name": "ProgressDeltaTime",
+        "type": "Double",
+        "offset": 848,
+        "width": 8
+      },
+      {
+        "name": "ProgressEnabled",
+        "type": "Boolean",
+        "offset": 856,
+        "width": 1
+      },
+      {
+        "name": "DefaultCursorIndex",
+        "type": "Integer",
+        "offset": 628,
+        "width": 4
+      },
+      {
+        "name": "KeyRepeatDelay",
+        "type": "Single",
+        "offset": 648,
+        "width": 4
+      },
+      {
+        "name": "KeyDoubleDelay",
+        "type": "Single",
+        "offset": 652,
+        "width": 4
+      },
+      {
+        "name": "HintWaitDelay",
+        "type": "Single",
+        "offset": 656,
+        "width": 4
+      },
+      {
+        "name": "StateOnMouseWheel",
+        "type": "AnsiString",
+        "offset": 928,
+        "width": 4
+      },
+      {
+        "name": "ProgressPosition",
+        "type": "Integer",
+        "offset": 176,
+        "width": 4
+      }
+    ],
+    "extent": 932,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TMapGenerationProfileView",
+    "unit": "MapGenerationProfiles",
+    "fields": [
+      {
+        "name": "TileCoverFileName",
+        "type": "AnsiString",
+        "offset": 8,
+        "width": 4
+      },
+      {
+        "name": "HeightDataFileName",
+        "type": "AnsiString",
+        "offset": 12,
+        "width": 4
+      },
+      {
+        "name": "SurfaceFileName",
+        "type": "AnsiString",
+        "offset": 16,
+        "width": 4
+      },
+      {
+        "name": "DepthDataFileName",
+        "type": "AnsiString",
+        "offset": 20,
+        "width": 4
+      },
+      {
+        "name": "TileSmoothListFileName",
+        "type": "AnsiString",
+        "offset": 24,
+        "width": 4
+      },
+      {
+        "name": "TownTypesFileName",
+        "type": "AnsiString",
+        "offset": 28,
+        "width": 4
+      },
+      {
+        "name": "FractionsFileName",
+        "type": "AnsiString",
+        "offset": 32,
+        "width": 4
+      },
+      {
+        "name": "GlobalCoverFileName",
+        "type": "AnsiString",
+        "offset": 36,
+        "width": 4
+      },
+      {
+        "name": "DecalPositionsFileName",
+        "type": "AnsiString",
+        "offset": 40,
+        "width": 4
+      },
+      {
+        "name": "UnpreparedRiversFileName",
+        "type": "AnsiString",
+        "offset": 44,
+        "width": 4
+      },
+      {
+        "name": "RiverMapFileName",
+        "type": "AnsiString",
+        "offset": 48,
+        "width": 4
+      },
+      {
+        "name": "ForestPatternsFileName",
+        "type": "AnsiString",
+        "offset": 52,
+        "width": 4
+      },
+      {
+        "name": "ForestMapFileName",
+        "type": "AnsiString",
+        "offset": 56,
+        "width": 4
+      },
+      {
+        "name": "TileChallengeFileName",
+        "type": "AnsiString",
+        "offset": 60,
+        "width": 4
+      },
+      {
+        "name": "ForestTileChallengeFileName",
+        "type": "AnsiString",
+        "offset": 64,
+        "width": 4
+      },
+      {
+        "name": "RiverKeyPointsFileName",
+        "type": "AnsiString",
+        "offset": 68,
+        "width": 4
+      },
+      {
+        "name": "OutputDataFileName",
+        "type": "AnsiString",
+        "offset": 72,
+        "width": 4
+      },
+      {
+        "name": "MinHeight",
+        "type": "Single",
+        "offset": 76,
+        "width": 4
+      },
+      {
+        "name": "MaxHeight",
+        "type": "Single",
+        "offset": 80,
+        "width": 4
+      },
+      {
+        "name": "MaxDepth",
+        "type": "Single",
+        "offset": 84,
+        "width": 4
+      },
+      {
+        "name": "MapWidth",
+        "type": "Integer",
+        "offset": 88,
+        "width": 4
+      },
+      {
+        "name": "MapHeight",
+        "type": "Integer",
+        "offset": 92,
+        "width": 4
+      },
+      {
+        "name": "SharpFactor",
+        "type": "Single",
+        "offset": 96,
+        "width": 4
+      },
+      {
+        "name": "SmoothPasses",
+        "type": "Integer",
+        "offset": 100,
+        "width": 4
+      },
+      {
+        "name": "TileSmoothPasses",
+        "type": "Integer",
+        "offset": 104,
+        "width": 4
+      },
+      {
+        "name": "TownFailCount",
+        "type": "Integer",
+        "offset": 108,
+        "width": 4
+      },
+      {
+        "name": "TownPlayerName",
+        "type": "AnsiString",
+        "offset": 112,
+        "width": 4
+      },
+      {
+        "name": "TownPlayerRace",
+        "type": "AnsiString",
+        "offset": 116,
+        "width": 4
+      },
+      {
+        "name": "ForestPlayerName",
+        "type": "AnsiString",
+        "offset": 120,
+        "width": 4
+      },
+      {
+        "name": "ForestPlayerRace",
+        "type": "AnsiString",
+        "offset": 124,
+        "width": 4
+      },
+      {
+        "name": "BridgePlayerName",
+        "type": "AnsiString",
+        "offset": 128,
+        "width": 4
+      },
+      {
+        "name": "BridgePlayerRace",
+        "type": "AnsiString",
+        "offset": 132,
+        "width": 4
+      },
+      {
+        "name": "TownRoadName",
+        "type": "AnsiString",
+        "offset": 136,
+        "width": 4
+      },
+      {
+        "name": "VillageRoadName",
+        "type": "AnsiString",
+        "offset": 140,
+        "width": 4
+      },
+      {
+        "name": "IsAddWater",
+        "type": "Boolean",
+        "offset": 144,
+        "width": 1
+      },
+      {
+        "name": "IsGenerateTerrain",
+        "type": "Boolean",
+        "offset": 145,
+        "width": 1
+      },
+      {
+        "name": "IsAddPatterns",
+        "type": "Boolean",
+        "offset": 146,
+        "width": 1
+      },
+      {
+        "name": "IsAddTowns",
+        "type": "Boolean",
+        "offset": 147,
+        "width": 1
+      },
+      {
+        "name": "IsAddRoads",
+        "type": "Boolean",
+        "offset": 148,
+        "width": 1
+      },
+      {
+        "name": "IsAddRivers",
+        "type": "Boolean",
+        "offset": 149,
+        "width": 1
+      },
+      {
+        "name": "IsResetHeightField",
+        "type": "Boolean",
+        "offset": 150,
+        "width": 1
+      },
+      {
+        "name": "IsAddForest",
+        "type": "Boolean",
+        "offset": 151,
+        "width": 1
+      },
+      {
+        "name": "NoIntersect",
+        "type": "Boolean",
+        "offset": 152,
+        "width": 1
+      },
+      {
+        "name": "UpdateTerrain",
+        "type": "Boolean",
+        "offset": 153,
+        "width": 1
+      },
+      {
+        "name": "LoadRivers",
+        "type": "Boolean",
+        "offset": 154,
+        "width": 1
+      },
+      {
+        "name": "GetRiverPoints",
+        "type": "Boolean",
+        "offset": 155,
+        "width": 1
+      },
+      {
+        "name": "RoadFactor",
+        "type": "Single",
+        "offset": 156,
+        "width": 4
+      },
+      {
+        "name": "WaterBlocks",
+        "type": "Integer",
+        "offset": 160,
+        "width": 4
+      },
+      {
+        "name": "WaterOffset",
+        "type": "Single",
+        "offset": 164,
+        "width": 4
+      },
+      {
+        "name": "WaterSmoothPasses",
+        "type": "Integer",
+        "offset": 168,
+        "width": 4
+      },
+      {
+        "name": "WaterSmoothFactor",
+        "type": "Single",
+        "offset": 172,
+        "width": 4
+      },
+      {
+        "name": "WaterSmoothRadius",
+        "type": "Single",
+        "offset": 176,
+        "width": 4
+      },
+      {
+        "name": "RiverPointsDistance",
+        "type": "Single",
+        "offset": 180,
+        "width": 4
+      },
+      {
+        "name": "WaterCollisionTag",
+        "type": "Integer",
+        "offset": 184,
+        "width": 4
+      },
+      {
+        "name": "RiverMinPlateauRadius",
+        "type": "Single",
+        "offset": 188,
+        "width": 4
+      },
+      {
+        "name": "RiverPlateauFactor",
+        "type": "Single",
+        "offset": 192,
+        "width": 4
+      },
+      {
+        "name": "RiverDepthFactor",
+        "type": "Single",
+        "offset": 196,
+        "width": 4
+      },
+      {
+        "name": "RiverSmRadiusFactor",
+        "type": "Single",
+        "offset": 200,
+        "width": 4
+      },
+      {
+        "name": "RiverSmPassesFactor",
+        "type": "Single",
+        "offset": 204,
+        "width": 4
+      },
+      {
+        "name": "TileChallengeFactor",
+        "type": "Single",
+        "offset": 208,
+        "width": 4
+      },
+      {
+        "name": "FieldsRedColor",
+        "type": "Integer",
+        "offset": 212,
+        "width": 4
+      },
+      {
+        "name": "TownSmoothRadiusFactor",
+        "type": "Single",
+        "offset": 216,
+        "width": 4
+      },
+      {
+        "name": "TownSmoothFactor",
+        "type": "Single",
+        "offset": 220,
+        "width": 4
+      },
+      {
+        "name": "TownSmoothPasses",
+        "type": "Integer",
+        "offset": 224,
+        "width": 4
+      },
+      {
+        "name": "StraightRoadDistance",
+        "type": "Single",
+        "offset": 228,
+        "width": 4
+      },
+      {
+        "name": "MinBridgeDistance",
+        "type": "Single",
+        "offset": 232,
+        "width": 4
+      },
+      {
+        "name": "RoadFailCount",
+        "type": "Integer",
+        "offset": 236,
+        "width": 4
+      },
+      {
+        "name": "BridgeCollapseDist",
+        "type": "Single",
+        "offset": 240,
+        "width": 4
+      },
+      {
+        "name": "MinBridgeAngle",
+        "type": "Single",
+        "offset": 244,
+        "width": 4
+      },
+      {
+        "name": "RiverDecalCurve",
+        "type": "Single",
+        "offset": 248,
+        "width": 4
+      },
+      {
+        "name": "RoadWaterFactor",
+        "type": "Single",
+        "offset": 252,
+        "width": 4
+      },
+      {
+        "name": "RoadTerrainMaxAngle",
+        "type": "Single",
+        "offset": 256,
+        "width": 4
+      },
+      {
+        "name": "RiverColor",
+        "type": "Cardinal",
+        "offset": 360,
+        "width": 4
+      },
+      {
+        "name": "EndRiverColor",
+        "type": "Cardinal",
+        "offset": 364,
+        "width": 4
+      },
+      {
+        "name": "BgColor",
+        "type": "Cardinal",
+        "offset": 368,
+        "width": 4
+      },
+      {
+        "name": "UnrecognizedColor",
+        "type": "Cardinal",
+        "offset": 372,
+        "width": 4
+      },
+      {
+        "name": "RiverColors",
+        "type": "TNativeRiverColourList",
+        "offset": 376,
+        "width": 4
+      }
+    ],
+    "extent": 380,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TWaterUniformNamesView",
+    "unit": "WaterUniformNames",
+    "fields": [
+      {
+        "name": "fReflectTex",
+        "type": "AnsiString",
+        "offset": 4,
+        "width": 4
+      },
+      {
+        "name": "fWaveTex",
+        "type": "AnsiString",
+        "offset": 8,
+        "width": 4
+      },
+      {
+        "name": "fTime",
+        "type": "AnsiString",
+        "offset": 12,
+        "width": 4
+      },
+      {
+        "name": "fEyePos",
+        "type": "AnsiString",
+        "offset": 16,
+        "width": 4
+      },
+      {
+        "name": "fDeepColor",
+        "type": "AnsiString",
+        "offset": 20,
+        "width": 4
+      },
+      {
+        "name": "fShallowColor",
+        "type": "AnsiString",
+        "offset": 24,
+        "width": 4
+      },
+      {
+        "name": "fReflectAmount",
+        "type": "AnsiString",
+        "offset": 28,
+        "width": 4
+      },
+      {
+        "name": "fWaterAmount",
+        "type": "AnsiString",
+        "offset": 32,
+        "width": 4
+      },
+      {
+        "name": "fFresnelPower",
+        "type": "AnsiString",
+        "offset": 36,
+        "width": 4
+      },
+      {
+        "name": "fFresnelBias",
+        "type": "AnsiString",
+        "offset": 40,
+        "width": 4
+      },
+      {
+        "name": "fHdrMultiplier",
+        "type": "AnsiString",
+        "offset": 44,
+        "width": 4
+      },
+      {
+        "name": "fWaveFreq",
+        "type": "AnsiString",
+        "offset": 48,
+        "width": 4
+      },
+      {
+        "name": "fWaveAmp",
+        "type": "AnsiString",
+        "offset": 52,
+        "width": 4
+      },
+      {
+        "name": "fDistFactor",
+        "type": "AnsiString",
+        "offset": 56,
+        "width": 4
+      },
+      {
+        "name": "fBumpFactor",
+        "type": "AnsiString",
+        "offset": 60,
+        "width": 4
+      },
+      {
+        "name": "fTexScaleS",
+        "type": "AnsiString",
+        "offset": 64,
+        "width": 4
+      },
+      {
+        "name": "fTexScaleT",
+        "type": "AnsiString",
+        "offset": 68,
+        "width": 4
+      },
+      {
+        "name": "fWaveDir0",
+        "type": "AnsiString",
+        "offset": 72,
+        "width": 4
+      },
+      {
+        "name": "fWaveDir1",
+        "type": "AnsiString",
+        "offset": 76,
+        "width": 4
+      },
+      {
+        "name": "fFogEnabled",
+        "type": "AnsiString",
+        "offset": 80,
+        "width": 4
+      },
+      {
+        "name": "fHMapTex",
+        "type": "AnsiString",
+        "offset": 84,
+        "width": 4
+      },
+      {
+        "name": "fHMapWidth",
+        "type": "AnsiString",
+        "offset": 88,
+        "width": 4
+      },
+      {
+        "name": "fHMapHeight",
+        "type": "AnsiString",
+        "offset": 92,
+        "width": 4
+      },
+      {
+        "name": "fHMapMin",
+        "type": "AnsiString",
+        "offset": 96,
+        "width": 4
+      },
+      {
+        "name": "fHMapMax",
+        "type": "AnsiString",
+        "offset": 100,
+        "width": 4
+      },
+      {
+        "name": "fShadowed",
+        "type": "AnsiString",
+        "offset": 104,
+        "width": 4
+      },
+      {
+        "name": "fShadowTex",
+        "type": "AnsiString",
+        "offset": 108,
+        "width": 4
+      },
+      {
+        "name": "fShadowSize",
+        "type": "AnsiString",
+        "offset": 112,
+        "width": 4
+      },
+      {
+        "name": "fShadowColor",
+        "type": "AnsiString",
+        "offset": 116,
+        "width": 4
+      },
+      {
+        "name": "fCameraModel",
+        "type": "AnsiString",
+        "offset": 120,
+        "width": 4
+      },
+      {
+        "name": "WaterStates",
+        "type": "Cardinal",
+        "offset": 124,
+        "width": 4
+      }
+    ],
+    "extent": 128,
+    "native_owning_size_proved": false
+  },
+  {
+    "va": 7446164,
+    "class_name": "TRiverWidthColourView",
+    "fields": [
+      {
+        "name": "MinWidth",
+        "type": "Integer",
+        "offset": 4,
+        "default": "MinWidth",
+        "key": "MinWidth",
+        "width": 4
+      },
+      {
+        "name": "MaxWidth",
+        "type": "Integer",
+        "offset": 8,
+        "default": "MaxWidth",
+        "key": "MaxWidth",
+        "width": 4
+      },
+      {
+        "name": "Color",
+        "type": "Cardinal",
+        "offset": 12,
+        "default": "0",
+        "key": "Color",
+        "width": 4
+      }
+    ],
+    "operations": [
+      " MinWidth:=ReadInteger(Values,'MinWidth',MinWidth);",
+      " MaxWidth:=ReadInteger(Values,'MaxWidth',MaxWidth);",
+      " R:=ReadInteger(Values,'Color.Red',0);",
+      " G:=ReadInteger(Values,'Color.Green',0);",
+      " B:=ReadInteger(Values,'Color.Blue',0);",
+      " Color:=R+G*256+B*65536;"
+    ],
+    "extent": 16,
+    "unit": "SceneProfiles",
+    "native_owning_size_proved": false
+  },
+  {
+    "va": 7533900,
+    "class_name": "THillGeneratorProfileView",
+    "fields": [
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 12,
+        "default": "Name",
+        "key": "Name",
+        "width": 4
+      },
+      {
+        "name": "HillPointsDensity",
+        "type": "Single",
+        "offset": 16,
+        "default": "0.0",
+        "key": "HillPointsDensity",
+        "width": 4
+      },
+      {
+        "name": "MaxHillsHeight",
+        "type": "Single",
+        "offset": 20,
+        "default": "0.0",
+        "key": "MaxHillsHeight",
+        "width": 4
+      },
+      {
+        "name": "HillsHeightFactor",
+        "type": "Single",
+        "offset": 24,
+        "default": "0.0",
+        "key": "HillsHeightFactor",
+        "width": 4
+      },
+      {
+        "name": "GlobalMixFactor",
+        "type": "Single",
+        "offset": 28,
+        "default": "0.0",
+        "key": "GlobalMixFactor",
+        "width": 4
+      },
+      {
+        "name": "LocalMixFactor",
+        "type": "Single",
+        "offset": 32,
+        "default": "0.0",
+        "key": "LocalMixFactor",
+        "width": 4
+      },
+      {
+        "name": "OffsetRadius",
+        "type": "Single",
+        "offset": 36,
+        "default": "0.0",
+        "key": "OffsetRadius",
+        "width": 4
+      },
+      {
+        "name": "SmoothLevel",
+        "type": "Single",
+        "offset": 40,
+        "default": "0.0",
+        "key": "SmoothLevel",
+        "width": 4
+      },
+      {
+        "name": "SmoothPasses",
+        "type": "Integer",
+        "offset": 44,
+        "default": "0",
+        "key": "SmoothPasses",
+        "width": 4
+      },
+      {
+        "name": "SmoothFactor",
+        "type": "Single",
+        "offset": 48,
+        "default": "SmoothFactor",
+        "key": "SmoothFactor",
+        "width": 4
+      },
+      {
+        "name": "MinHeight",
+        "type": "Single",
+        "offset": 52,
+        "default": "0.0",
+        "key": "MinHeight",
+        "width": 4
+      },
+      {
+        "name": "MaxHeight",
+        "type": "Single",
+        "offset": 56,
+        "default": "0.0",
+        "key": "MaxHeight",
+        "width": 4
+      },
+      {
+        "name": "CriticalPointsDist",
+        "type": "Single",
+        "offset": 60,
+        "default": "CriticalPointsDist",
+        "key": "CriticalPointsDist",
+        "width": 4
+      }
+    ],
+    "operations": [
+      " Name:=ReadText(Values,'Name',Name);",
+      " HillPointsDensity:=ReadSingle(Values,'HillPointsDensity',0.0);",
+      " MaxHillsHeight:=ReadSingle(Values,'MaxHillsHeight',0.0);",
+      " HillsHeightFactor:=ReadSingle(Values,'HillsHeightFactor',0.0);",
+      " GlobalMixFactor:=ReadSingle(Values,'GlobalMixFactor',0.0);",
+      " LocalMixFactor:=ReadSingle(Values,'LocalMixFactor',0.0);",
+      " OffsetRadius:=ReadSingle(Values,'OffsetRadius',0.0);",
+      " SmoothLevel:=ReadSingle(Values,'SmoothLevel',0.0);",
+      " SmoothPasses:=ReadInteger(Values,'SmoothPasses',0);",
+      " SmoothFactor:=ReadSingle(Values,'SmoothFactor',SmoothFactor);",
+      " MinHeight:=ReadSingle(Values,'MinHeight',0.0);",
+      " MaxHeight:=ReadSingle(Values,'MaxHeight',0.0);",
+      " CriticalPointsDist:=ReadSingle(Values,'CriticalPointsDist',CriticalPointsDist);"
+    ],
+    "extent": 64,
+    "unit": "SceneProfiles",
+    "native_owning_size_proved": false
+  },
+  {
+    "va": 8414044,
+    "class_name": "TRiverTurnTransitionView",
+    "fields": [
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 4,
+        "default": "Name",
+        "key": "Name",
+        "width": 4
+      },
+      {
+        "name": "StartShift",
+        "type": "Single",
+        "offset": 12,
+        "default": "StartShift",
+        "key": "StartShift",
+        "width": 4
+      },
+      {
+        "name": "EndShift",
+        "type": "Single",
+        "offset": 16,
+        "default": "EndShift",
+        "key": "EndShift",
+        "width": 4
+      },
+      {
+        "name": "StartDepth",
+        "type": "Single",
+        "offset": 20,
+        "default": "StartDepth",
+        "key": "StartDepth",
+        "width": 4
+      },
+      {
+        "name": "EndDepth",
+        "type": "Single",
+        "offset": 24,
+        "default": "EndDepth",
+        "key": "EndDepth",
+        "width": 4
+      },
+      {
+        "name": "StartTurnShift",
+        "type": "Single",
+        "offset": 28,
+        "default": "StartTurnShift",
+        "key": "StartTurnShift",
+        "width": 4
+      },
+      {
+        "name": "EndTurnShift",
+        "type": "Single",
+        "offset": 32,
+        "default": "EndTurnShift",
+        "key": "EndTurnShift",
+        "width": 4
+      },
+      {
+        "name": "StartTurnDepth",
+        "type": "Single",
+        "offset": 36,
+        "default": "StartTurnDepth",
+        "key": "StartTurnDepth",
+        "width": 4
+      },
+      {
+        "name": "EndTurnDepth",
+        "type": "Single",
+        "offset": 40,
+        "default": "EndTurnDepth",
+        "key": "EndTurnDepth",
+        "width": 4
+      },
+      {
+        "name": "StartAngle",
+        "type": "Single",
+        "offset": 44,
+        "default": "StartAngle",
+        "key": "StartAngle",
+        "width": 4
+      },
+      {
+        "name": "EndAngle",
+        "type": "Single",
+        "offset": 48,
+        "default": "EndAngle",
+        "key": "EndAngle",
+        "width": 4
+      },
+      {
+        "name": "MaxRandomAngle",
+        "type": "Single",
+        "offset": 52,
+        "default": "MaxRandomAngle",
+        "key": "MaxRandomAngle",
+        "width": 4
+      },
+      {
+        "name": "Switch",
+        "type": "Boolean",
+        "offset": 56,
+        "default": "Switch",
+        "key": "Switch",
+        "width": 1
+      },
+      {
+        "name": "Frequency",
+        "type": "Single",
+        "offset": 60,
+        "default": "Frequency",
+        "key": "Frequency",
+        "width": 4
+      }
+    ],
+    "operations": [
+      " Name:=ReadText(Values,'Name',Name);",
+      " StartShift:=ReadSingle(Values,'StartShift',StartShift);",
+      " EndShift:=ReadSingle(Values,'EndShift',EndShift);",
+      " StartDepth:=ReadSingle(Values,'StartDepth',StartDepth);",
+      " EndDepth:=ReadSingle(Values,'EndDepth',EndDepth);",
+      " StartTurnShift:=ReadSingle(Values,'StartTurnShift',StartTurnShift);",
+      " EndTurnShift:=ReadSingle(Values,'EndTurnShift',EndTurnShift);",
+      " StartTurnDepth:=ReadSingle(Values,'StartTurnDepth',StartTurnDepth);",
+      " EndTurnDepth:=ReadSingle(Values,'EndTurnDepth',EndTurnDepth);",
+      " StartAngle:=ReadSingle(Values,'StartAngle',StartAngle);",
+      " EndAngle:=ReadSingle(Values,'EndAngle',EndAngle);",
+      " MaxRandomAngle:=ReadSingle(Values,'MaxRandomAngle',MaxRandomAngle);",
+      " Switch:=ReadBoolean(Values,'Switch',Switch);",
+      " Frequency:=ReadSingle(Values,'Frequency',Frequency);"
+    ],
+    "extent": 64,
+    "unit": "SceneProfiles",
+    "native_owning_size_proved": false
+  },
+  {
+    "va": 7539248,
+    "class_name": "TTerrainLocalParameterView",
+    "fields": [
+      {
+        "name": "ItemName",
+        "type": "AnsiString",
+        "offset": 4,
+        "default": "''",
+        "key": "ItemName",
+        "width": 4
+      },
+      {
+        "name": "MapFrequency",
+        "type": "Single",
+        "offset": 12,
+        "default": "0.0",
+        "key": "MapFrequency",
+        "width": 4
+      },
+      {
+        "name": "BorderFrequency",
+        "type": "Single",
+        "offset": 16,
+        "default": "0.0",
+        "key": "BorderFrequency",
+        "width": 4
+      },
+      {
+        "name": "OnMap",
+        "type": "Boolean",
+        "offset": 20,
+        "default": "False",
+        "key": "OnMap",
+        "width": 1
+      },
+      {
+        "name": "OnBorder",
+        "type": "Boolean",
+        "offset": 21,
+        "default": "False",
+        "key": "OnBorder",
+        "width": 1
+      }
+    ],
+    "operations": [
+      " ItemName:=ReadText(Values,'ItemName','');",
+      " MapFrequency:=ReadSingle(Values,'MapFrequency',0.0);",
+      " BorderFrequency:=ReadSingle(Values,'BorderFrequency',0.0);",
+      " OnMap:=ReadBoolean(Values,'OnMap',False);",
+      " OnBorder:=ReadBoolean(Values,'OnBorder',False);"
+    ],
+    "extent": 24,
+    "unit": "SceneProfiles",
+    "native_owning_size_proved": false
+  },
+  {
+    "va": 8604976,
+    "class_name": "TSoundCueView",
+    "fields": [
+      {
+        "name": "SoundName",
+        "type": "AnsiString",
+        "offset": 16,
+        "default": "''",
+        "key": "SoundName",
+        "width": 4
+      },
+      {
+        "name": "Delay",
+        "type": "Single",
+        "offset": 20,
+        "default": "0.0",
+        "key": "Delay",
+        "width": 4
+      },
+      {
+        "name": "Volume",
+        "type": "Single",
+        "offset": 24,
+        "default": "0.0",
+        "key": "Volume",
+        "width": 4
+      },
+      {
+        "name": "Frequency",
+        "type": "Integer",
+        "offset": 28,
+        "default": "0",
+        "key": "Frequency",
+        "width": 4
+      }
+    ],
+    "operations": [
+      " SoundName:=ReadText(Values,'SoundName','');",
+      " Delay:=ReadSingle(Values,'Delay',0.0);",
+      " Volume:=ReadSingle(Values,'Volume',0.0);",
+      " Frequency:=ReadInteger(Values,'Frequency',0);"
+    ],
+    "extent": 32,
+    "unit": "SceneProfiles",
+    "native_owning_size_proved": false
+  },
+  {
+    "va": 6160548,
+    "class_name": "TPlateauPatternView",
+    "fields": [
+      {
+        "name": "FileName",
+        "type": "AnsiString",
+        "offset": 4,
+        "default": "''",
+        "key": "FileName",
+        "width": 4
+      },
+      {
+        "name": "Pattern",
+        "type": "AnsiString",
+        "offset": 8,
+        "default": "''",
+        "key": "Pattern",
+        "width": 4
+      },
+      {
+        "name": "Green",
+        "type": "Integer",
+        "offset": 16,
+        "default": "0",
+        "key": "Green",
+        "width": 4
+      },
+      {
+        "name": "PlateauHeight",
+        "type": "Single",
+        "offset": 20,
+        "default": "0.0",
+        "key": "PlateauHeight",
+        "width": 4
+      }
+    ],
+    "operations": [
+      " FileName:=ReadText(Values,'FileName','');",
+      " Pattern:=ReadText(Values,'Pattern','');",
+      " Green:=ReadInteger(Values,'Green',0);",
+      " PlateauHeight:=ReadSingle(Values,'PlateauHeight',0.0);"
+    ],
+    "extent": 24,
+    "unit": "SceneProfiles",
+    "native_owning_size_proved": false
+  },
+  {
+    "va": 7514012,
+    "class_name": "TCastleLayoutFilesView",
+    "fields": [
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 12,
+        "default": "Name",
+        "key": "Name",
+        "width": 4
+      },
+      {
+        "name": "CastleColorMap",
+        "type": "AnsiString",
+        "offset": 16,
+        "default": "CastleColorMap",
+        "key": "CastleColorMap",
+        "width": 4
+      },
+      {
+        "name": "DonjonColorMap",
+        "type": "AnsiString",
+        "offset": 20,
+        "default": "DonjonColorMap",
+        "key": "DonjonColorMap",
+        "width": 4
+      },
+      {
+        "name": "PatternList",
+        "type": "AnsiString",
+        "offset": 24,
+        "default": "PatternList",
+        "key": "PatternList",
+        "width": 4
+      },
+      {
+        "name": "CastleSchemeList",
+        "type": "AnsiString",
+        "offset": 28,
+        "default": "CastleSchemeList",
+        "key": "CastleSchemeList",
+        "width": 4
+      }
+    ],
+    "operations": [
+      " Name:=ReadText(Values,'Name',Name);",
+      " CastleColorMap:=ReadText(Values,'CastleColorMap',CastleColorMap);",
+      " DonjonColorMap:=ReadText(Values,'DonjonColorMap',DonjonColorMap);",
+      " PatternList:=ReadText(Values,'PatternList',PatternList);",
+      " CastleSchemeList:=ReadText(Values,'CastleSchemeList',CastleSchemeList);"
+    ],
+    "extent": 32,
+    "unit": "SceneProfiles",
+    "native_owning_size_proved": false
+  },
+  {
+    "va": 7508776,
+    "class_name": "TCastleVariationWeightView",
+    "fields": [
+      {
+        "name": "Green",
+        "type": "Integer",
+        "offset": 12,
+        "default": "Green",
+        "key": "Green",
+        "width": 4
+      },
+      {
+        "name": "VariationName",
+        "type": "AnsiString",
+        "offset": 16,
+        "default": "VariationName",
+        "key": "VariationName",
+        "width": 4
+      },
+      {
+        "name": "Frequency",
+        "type": "Single",
+        "offset": 24,
+        "default": "Frequency",
+        "key": "Frequency",
+        "width": 4
+      }
+    ],
+    "operations": [
+      " Green:=ReadInteger(Values,'Green',Green);",
+      " VariationName:=ReadText(Values,'VariationName',VariationName);",
+      " Frequency:=ReadSingle(Values,'Frequency',Frequency);"
+    ],
+    "extent": 28,
+    "unit": "SceneProfiles",
+    "native_owning_size_proved": false
+  }
+]

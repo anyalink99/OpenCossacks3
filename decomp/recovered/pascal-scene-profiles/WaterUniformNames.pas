@@ -1,0 +1,105 @@
+unit WaterUniformNames;
+{$C-}{$R-}{$Q-}{$B-}
+interface
+uses WaterNameNative;
+type TWaterUniformNamesView=class(TObject)
+ fReflectTex:AnsiString;
+ fWaveTex:AnsiString;
+ fTime:AnsiString;
+ fEyePos:AnsiString;
+ fDeepColor:AnsiString;
+ fShallowColor:AnsiString;
+ fReflectAmount:AnsiString;
+ fWaterAmount:AnsiString;
+ fFresnelPower:AnsiString;
+ fFresnelBias:AnsiString;
+ fHdrMultiplier:AnsiString;
+ fWaveFreq:AnsiString;
+ fWaveAmp:AnsiString;
+ fDistFactor:AnsiString;
+ fBumpFactor:AnsiString;
+ fTexScaleS:AnsiString;
+ fTexScaleT:AnsiString;
+ fWaveDir0:AnsiString;
+ fWaveDir1:AnsiString;
+ fFogEnabled:AnsiString;
+ fHMapTex:AnsiString;
+ fHMapWidth:AnsiString;
+ fHMapHeight:AnsiString;
+ fHMapMin:AnsiString;
+ fHMapMax:AnsiString;
+ fShadowed:AnsiString;
+ fShadowTex:AnsiString;
+ fShadowSize:AnsiString;
+ fShadowColor:AnsiString;
+ fCameraModel:AnsiString;
+ WaterStates:Cardinal;
+ procedure LoadFromValues(Values:TOpaqueValueMap);
+end;
+implementation
+const WaterStateNames:array[0..29]of AnsiString=(
+'wstReflectTex',
+'wstWaveTex',
+'wstTime',
+'wstEyePos',
+'wstDeepColor',
+'wstShallowColor',
+'wstReflectAmount',
+'wstWaterAmount',
+'wstFresnelPower',
+'wstFresnelBias',
+'wstHdrMultiplier',
+'wstWaveFreq',
+'wstWaveAmp',
+'wstDistFactor',
+'wstBumpFactor',
+'wstTexScaleS',
+'wstTexScaleT',
+'wstWaveDir0',
+'wstWaveDir1',
+'wstFogEnabled',
+'wstHMapTex',
+'wstHMapWidth',
+'wstHMapHeight',
+'wstHMapMin',
+'wstHMapMax',
+'wstShadowed',
+'wstShadowTex',
+'wstShadowSize',
+'wstShadowColor',
+'wstCameraModel');
+procedure TWaterUniformNamesView.LoadFromValues(Values:TOpaqueValueMap);
+begin
+ ReadNamedFlags(Values,'fWaterStates',WaterStateNames,WaterStates,4);
+ fReflectTex:=ReadText(Values,'fReflectTex',fReflectTex);
+ fWaveTex:=ReadText(Values,'fWaveTex',fWaveTex);
+ fTime:=ReadText(Values,'fTime',fTime);
+ fEyePos:=ReadText(Values,'fEyePos',fEyePos);
+ fDeepColor:=ReadText(Values,'fDeepColor',fDeepColor);
+ fShallowColor:=ReadText(Values,'fShallowColor',fShallowColor);
+ fReflectAmount:=ReadText(Values,'fReflectAmount',fReflectAmount);
+ fWaterAmount:=ReadText(Values,'fWaterAmount',fWaterAmount);
+ fFresnelPower:=ReadText(Values,'fFresnelPower',fFresnelPower);
+ fFresnelBias:=ReadText(Values,'fFresnelBias',fFresnelBias);
+ fHdrMultiplier:=ReadText(Values,'fHdrMultiplier',fHdrMultiplier);
+ fWaveFreq:=ReadText(Values,'fWaveFreq',fWaveFreq);
+ fWaveAmp:=ReadText(Values,'fWaveAmp',fWaveAmp);
+ fDistFactor:=ReadText(Values,'fDistFactor',fDistFactor);
+ fBumpFactor:=ReadText(Values,'fBumpFactor',fBumpFactor);
+ fTexScaleS:=ReadText(Values,'fTexScaleS',fTexScaleS);
+ fTexScaleT:=ReadText(Values,'fTexScaleT',fTexScaleT);
+ fWaveDir0:=ReadText(Values,'fWaveDir0',fWaveDir0);
+ fWaveDir1:=ReadText(Values,'fWaveDir1',fWaveDir1);
+ fFogEnabled:=ReadText(Values,'fFogEnabled',fFogEnabled);
+ fHMapTex:=ReadText(Values,'fHMapTex',fHMapTex);
+ fHMapWidth:=ReadText(Values,'fHMapWidth',fHMapWidth);
+ fHMapHeight:=ReadText(Values,'fHMapHeight',fHMapHeight);
+ fHMapMin:=ReadText(Values,'fHMapMin',fHMapMin);
+ fHMapMax:=ReadText(Values,'fHMapMax',fHMapMax);
+ fShadowed:=ReadText(Values,'fShadowed',fShadowed);
+ fShadowTex:=ReadText(Values,'fShadowTex',fShadowTex);
+ fShadowSize:=ReadText(Values,'fShadowSize',fShadowSize);
+ fShadowColor:=ReadText(Values,'fShadowColor',fShadowColor);
+ fCameraModel:=ReadText(Values,'fCameraModel',fCameraModel);
+end;
+end.
