@@ -1,0 +1,2802 @@
+[
+  {
+    "class_name": "TResourceProfileView",
+    "unit": "ResourceProfile",
+    "fields": [
+      {
+        "name": "OnLoadScriptFileName",
+        "type": "AnsiString",
+        "offset": 404,
+        "width": 4
+      },
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 4,
+        "width": 4
+      },
+      {
+        "name": "ProfileName",
+        "type": "AnsiString",
+        "offset": 16,
+        "width": 4
+      },
+      {
+        "name": "DirPath",
+        "type": "AnsiString",
+        "offset": 12,
+        "width": 4
+      },
+      {
+        "name": "RacesFileName",
+        "type": "AnsiString",
+        "offset": 28,
+        "width": 4
+      },
+      {
+        "name": "TileBlocksLibMatFileName",
+        "type": "AnsiString",
+        "offset": 36,
+        "width": 4
+      },
+      {
+        "name": "TileBlockLibraryFileName",
+        "type": "AnsiString",
+        "offset": 40,
+        "width": 4
+      },
+      {
+        "name": "CliffBlockSetLibraryFileName",
+        "type": "AnsiString",
+        "offset": 48,
+        "width": 4
+      },
+      {
+        "name": "CliffBlockSetLibraryMaterialsFileName",
+        "type": "AnsiString",
+        "offset": 52,
+        "width": 4
+      },
+      {
+        "name": "WaterLibraryFileName",
+        "type": "AnsiString",
+        "offset": 56,
+        "width": 4
+      },
+      {
+        "name": "CoverManagerFileName",
+        "type": "AnsiString",
+        "offset": 60,
+        "width": 4
+      },
+      {
+        "name": "BloomCollectionFileName",
+        "type": "AnsiString",
+        "offset": 64,
+        "width": 4
+      },
+      {
+        "name": "HDRCollectionFileName",
+        "type": "AnsiString",
+        "offset": 68,
+        "width": 4
+      },
+      {
+        "name": "TerrainSetLibraryFileName",
+        "type": "AnsiString",
+        "offset": 76,
+        "width": 4
+      },
+      {
+        "name": "SeasonSetLibraryFileName",
+        "type": "AnsiString",
+        "offset": 84,
+        "width": 4
+      },
+      {
+        "name": "DecalCollectionFileName",
+        "type": "AnsiString",
+        "offset": 96,
+        "width": 4
+      },
+      {
+        "name": "DecalCollectionMaterialFileName",
+        "type": "AnsiString",
+        "offset": 100,
+        "width": 4
+      },
+      {
+        "name": "EnvironmentFileName",
+        "type": "AnsiString",
+        "offset": 88,
+        "width": 4
+      },
+      {
+        "name": "ButtonCollectionFileName",
+        "type": "AnsiString",
+        "offset": 108,
+        "width": 4
+      },
+      {
+        "name": "ButtonCollectionMaterialFileName",
+        "type": "AnsiString",
+        "offset": 112,
+        "width": 4
+      },
+      {
+        "name": "CursorsCollectionFileName",
+        "type": "AnsiString",
+        "offset": 244,
+        "width": 4
+      },
+      {
+        "name": "FontsCollectionFileName",
+        "type": "AnsiString",
+        "offset": 252,
+        "width": 4
+      },
+      {
+        "name": "WideFontCollectionFileName",
+        "type": "AnsiString",
+        "offset": 260,
+        "width": 4
+      },
+      {
+        "name": "ProgressBarCollectionFileName",
+        "type": "AnsiString",
+        "offset": 268,
+        "width": 4
+      },
+      {
+        "name": "SoundManagerFileName",
+        "type": "AnsiString",
+        "offset": 116,
+        "width": 4
+      },
+      {
+        "name": "SoundLibraryCollectionFileName",
+        "type": "AnsiString",
+        "offset": 124,
+        "width": 4
+      },
+      {
+        "name": "SoundLibraryAmbientName",
+        "type": "AnsiString",
+        "offset": 128,
+        "width": 4
+      },
+      {
+        "name": "SoundLibraryVolumesName",
+        "type": "AnsiString",
+        "offset": 132,
+        "width": 4
+      },
+      {
+        "name": "PFXCollectionFileName",
+        "type": "AnsiString",
+        "offset": 140,
+        "width": 4
+      },
+      {
+        "name": "PFXSourceLibraryFileName",
+        "type": "AnsiString",
+        "offset": 148,
+        "width": 4
+      },
+      {
+        "name": "MaterialLibraryInterfaceCollectionFileName",
+        "type": "AnsiString",
+        "offset": 156,
+        "width": 4
+      },
+      {
+        "name": "LODActorLibraryFileName",
+        "type": "AnsiString",
+        "offset": 164,
+        "width": 4
+      },
+      {
+        "name": "LODActorAnimationGroupsRuleFileName",
+        "type": "AnsiString",
+        "offset": 168,
+        "width": 4
+      },
+      {
+        "name": "MiniMapFileName",
+        "type": "AnsiString",
+        "offset": 176,
+        "width": 4
+      },
+      {
+        "name": "BaseControlFileName",
+        "type": "AnsiString",
+        "offset": 184,
+        "width": 4
+      },
+      {
+        "name": "GenMapZonesFileName",
+        "type": "AnsiString",
+        "offset": 188,
+        "width": 4
+      },
+      {
+        "name": "GenClimaticZonesFileName",
+        "type": "AnsiString",
+        "offset": 192,
+        "width": 4
+      },
+      {
+        "name": "GenMapObjectsSettingsFileName",
+        "type": "AnsiString",
+        "offset": 196,
+        "width": 4
+      },
+      {
+        "name": "GenConfigFileName",
+        "type": "AnsiString",
+        "offset": 200,
+        "width": 4
+      },
+      {
+        "name": "TileGroupsFileName",
+        "type": "AnsiString",
+        "offset": 204,
+        "width": 4
+      },
+      {
+        "name": "TileSubgroupsFileName",
+        "type": "AnsiString",
+        "offset": 208,
+        "width": 4
+      },
+      {
+        "name": "ObjectGroupsFileName",
+        "type": "AnsiString",
+        "offset": 212,
+        "width": 4
+      },
+      {
+        "name": "ZoneTilesFileName",
+        "type": "AnsiString",
+        "offset": 216,
+        "width": 4
+      },
+      {
+        "name": "GenTerrainGlobalParamsFileName",
+        "type": "AnsiString",
+        "offset": 220,
+        "width": 4
+      },
+      {
+        "name": "GenTerrainLocalParamsFileName",
+        "type": "AnsiString",
+        "offset": 224,
+        "width": 4
+      },
+      {
+        "name": "MapCoverCollectionFileName",
+        "type": "AnsiString",
+        "offset": 228,
+        "width": 4
+      },
+      {
+        "name": "CastleTypesFileName",
+        "type": "AnsiString",
+        "offset": 232,
+        "width": 4
+      },
+      {
+        "name": "CastleVariationsFileName",
+        "type": "AnsiString",
+        "offset": 236,
+        "width": 4
+      },
+      {
+        "name": "TileCollisionTagCollectionFileName",
+        "type": "AnsiString",
+        "offset": 276,
+        "width": 4
+      },
+      {
+        "name": "AngleCollisionTagCollectionFileName",
+        "type": "AnsiString",
+        "offset": 284,
+        "width": 4
+      },
+      {
+        "name": "PatternCollectionFileName",
+        "type": "AnsiString",
+        "offset": 364,
+        "width": 4
+      },
+      {
+        "name": "PatternRootDir",
+        "type": "AnsiString",
+        "offset": 368,
+        "width": 4
+      },
+      {
+        "name": "PatternRootExt",
+        "type": "AnsiString",
+        "offset": 372,
+        "width": 4
+      },
+      {
+        "name": "TileSeasonLibraryFileName",
+        "type": "AnsiString",
+        "offset": 380,
+        "width": 4
+      },
+      {
+        "name": "DecalSetListFileName",
+        "type": "AnsiString",
+        "offset": 384,
+        "width": 4
+      },
+      {
+        "name": "RiverDecalManagerFileName",
+        "type": "AnsiString",
+        "offset": 388,
+        "width": 4
+      },
+      {
+        "name": "PreviewVideoLibraryFileName",
+        "type": "AnsiString",
+        "offset": 356,
+        "width": 4
+      },
+      {
+        "name": "SelectionBrushFileName",
+        "type": "AnsiString",
+        "offset": 288,
+        "width": 4
+      },
+      {
+        "name": "StretchBrushFileName",
+        "type": "AnsiString",
+        "offset": 292,
+        "width": 4
+      },
+      {
+        "name": "ArrowBrushFileName",
+        "type": "AnsiString",
+        "offset": 296,
+        "width": 4
+      },
+      {
+        "name": "CameraElasticFileName",
+        "type": "AnsiString",
+        "offset": 300,
+        "width": 4
+      },
+      {
+        "name": "ProgressBarLoadName",
+        "type": "AnsiString",
+        "offset": 304,
+        "width": 4
+      },
+      {
+        "name": "ProgressBarSaveName",
+        "type": "AnsiString",
+        "offset": 308,
+        "width": 4
+      },
+      {
+        "name": "DMScriptGlobalFileName",
+        "type": "AnsiString",
+        "offset": 328,
+        "width": 4
+      },
+      {
+        "name": "LightPatternsLibraryFileName",
+        "type": "AnsiString",
+        "offset": 396,
+        "width": 4
+      },
+      {
+        "name": "GlobalMapSettingsFileName",
+        "type": "AnsiString",
+        "offset": 400,
+        "width": 4
+      },
+      {
+        "name": "HelloScreenLocale",
+        "type": "AnsiString",
+        "offset": 408,
+        "width": 4
+      },
+      {
+        "name": "Owner",
+        "type": "TNativeResourceOwnerView",
+        "offset": 20,
+        "width": 4
+      },
+      {
+        "name": "Races",
+        "type": "Pointer",
+        "offset": 24,
+        "width": 4
+      },
+      {
+        "name": "TileMaterials",
+        "type": "TNativeMaterialLibraryView",
+        "offset": 32,
+        "width": 4
+      },
+      {
+        "name": "CliffLibrary",
+        "type": "Pointer",
+        "offset": 44,
+        "width": 4
+      },
+      {
+        "name": "TerrainLibrary",
+        "type": "Pointer",
+        "offset": 72,
+        "width": 4
+      },
+      {
+        "name": "SeasonLibrary",
+        "type": "Pointer",
+        "offset": 80,
+        "width": 4
+      },
+      {
+        "name": "Decals",
+        "type": "TNativeMaterialCollectionView",
+        "offset": 92,
+        "width": 4
+      },
+      {
+        "name": "Buttons",
+        "type": "TNativeMaterialCollectionView",
+        "offset": 104,
+        "width": 4
+      },
+      {
+        "name": "SoundLibraries",
+        "type": "Pointer",
+        "offset": 120,
+        "width": 4
+      },
+      {
+        "name": "Particles",
+        "type": "Pointer",
+        "offset": 136,
+        "width": 4
+      },
+      {
+        "name": "ParticleSources",
+        "type": "Pointer",
+        "offset": 144,
+        "width": 4
+      },
+      {
+        "name": "InterfaceMaterials",
+        "type": "Pointer",
+        "offset": 152,
+        "width": 4
+      },
+      {
+        "name": "ActorLibrary",
+        "type": "Pointer",
+        "offset": 160,
+        "width": 4
+      },
+      {
+        "name": "Minimap",
+        "type": "Pointer",
+        "offset": 172,
+        "width": 4
+      },
+      {
+        "name": "BaseControl",
+        "type": "Pointer",
+        "offset": 180,
+        "width": 4
+      },
+      {
+        "name": "Cursors",
+        "type": "Pointer",
+        "offset": 240,
+        "width": 4
+      },
+      {
+        "name": "Fonts",
+        "type": "Pointer",
+        "offset": 248,
+        "width": 4
+      },
+      {
+        "name": "WideFonts",
+        "type": "TNativeWideFontCollectionView",
+        "offset": 256,
+        "width": 4
+      },
+      {
+        "name": "ProgressBars",
+        "type": "Pointer",
+        "offset": 264,
+        "width": 4
+      },
+      {
+        "name": "TileCollision",
+        "type": "Pointer",
+        "offset": 272,
+        "width": 4
+      },
+      {
+        "name": "AngleCollision",
+        "type": "Pointer",
+        "offset": 280,
+        "width": 4
+      },
+      {
+        "name": "LocaleTable",
+        "type": "TNativeStringFileView",
+        "offset": 312,
+        "width": 4
+      },
+      {
+        "name": "LocaleTableList",
+        "type": "TNativeStringFileView",
+        "offset": 316,
+        "width": 4
+      },
+      {
+        "name": "WideTable",
+        "type": "TNativeWideTableView",
+        "offset": 320,
+        "width": 4
+      },
+      {
+        "name": "WideTableList",
+        "type": "TNativeStringFileView",
+        "offset": 324,
+        "width": 4
+      },
+      {
+        "name": "Animations",
+        "type": "Pointer",
+        "offset": 340,
+        "width": 4
+      },
+      {
+        "name": "TrackPoints",
+        "type": "Pointer",
+        "offset": 344,
+        "width": 4
+      },
+      {
+        "name": "GUITextureLibrary",
+        "type": "Pointer",
+        "offset": 348,
+        "width": 4
+      },
+      {
+        "name": "Patterns",
+        "type": "TNativePatternLibraryView",
+        "offset": 360,
+        "width": 4
+      },
+      {
+        "name": "TileSeasons",
+        "type": "Pointer",
+        "offset": 376,
+        "width": 4
+      },
+      {
+        "name": "LightPatterns",
+        "type": "Pointer",
+        "offset": 392,
+        "width": 4
+      },
+      {
+        "name": "DisplayMode",
+        "type": "Byte",
+        "offset": 412,
+        "width": 1
+      }
+    ],
+    "extent": 416,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TTerrainStampProfileView",
+    "unit": "TerrainUIProfiles",
+    "fields": [
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 20,
+        "default": "''",
+        "key": "Name",
+        "width": 4
+      },
+      {
+        "name": "Width",
+        "type": "Integer",
+        "offset": 28,
+        "default": "0",
+        "key": "Width",
+        "width": 4
+      },
+      {
+        "name": "Height",
+        "type": "Integer",
+        "offset": 32,
+        "default": "0",
+        "key": "Height",
+        "width": 4
+      },
+      {
+        "name": "TilesStand",
+        "type": "Boolean",
+        "offset": 24,
+        "default": "True",
+        "key": "TilesStand",
+        "width": 1
+      },
+      {
+        "name": "GameObjectsStand",
+        "type": "Boolean",
+        "offset": 25,
+        "default": "True",
+        "key": "GameObjectsStand",
+        "width": 1
+      },
+      {
+        "name": "DecalsStand",
+        "type": "Boolean",
+        "offset": 26,
+        "default": "True",
+        "key": "DecalsStand",
+        "width": 1
+      },
+      {
+        "name": "HeightFieldStand",
+        "type": "Boolean",
+        "offset": 57,
+        "default": "True",
+        "key": "HeightFieldStand",
+        "width": 1
+      },
+      {
+        "name": "HeightFieldReplace",
+        "type": "Boolean",
+        "offset": 58,
+        "default": "False",
+        "key": "HeightFieldReplace",
+        "width": 1
+      },
+      {
+        "name": "HeightFieldReplaceForWater",
+        "type": "Boolean",
+        "offset": 59,
+        "default": "False",
+        "key": "HeightFieldReplaceForWater",
+        "width": 1
+      },
+      {
+        "name": "HeightFieldUseRndScale",
+        "type": "Boolean",
+        "offset": 60,
+        "default": "False",
+        "key": "HeightFieldUseRndScale",
+        "width": 1
+      },
+      {
+        "name": "HeightFieldMinScale",
+        "type": "Single",
+        "offset": 64,
+        "default": "1.0",
+        "key": "HeightFieldMinScale",
+        "width": 4
+      },
+      {
+        "name": "HeightFieldMaxScale",
+        "type": "Single",
+        "offset": 68,
+        "default": "1.0",
+        "key": "HeightFieldMaxScale",
+        "width": 4
+      },
+      {
+        "name": "HeightFieldScale",
+        "type": "Single",
+        "offset": 72,
+        "default": "1.0",
+        "key": "HeightFieldScale",
+        "width": 4
+      },
+      {
+        "name": "TerrainScale",
+        "type": "Single",
+        "offset": 104,
+        "default": "1.0",
+        "key": "TerrainScale",
+        "width": 4
+      },
+      {
+        "name": "ObjectsScale",
+        "type": "Single",
+        "offset": 108,
+        "default": "1.0",
+        "key": "ObjectsScale",
+        "width": 4
+      },
+      {
+        "name": "RotationAngle",
+        "type": "Single",
+        "offset": 112,
+        "default": "1.0",
+        "key": "RotationAngle",
+        "width": 4
+      },
+      {
+        "name": "HeightFieldSmooth",
+        "type": "Boolean",
+        "offset": 76,
+        "default": "False",
+        "key": "HeightFieldSmooth",
+        "width": 1
+      },
+      {
+        "name": "HeightFieldSmoothRadius",
+        "type": "Integer",
+        "offset": 80,
+        "default": "0",
+        "key": "HeightFieldSmoothRadius",
+        "width": 4
+      },
+      {
+        "name": "HeightFieldSmoothFactor",
+        "type": "Integer",
+        "offset": 84,
+        "default": "0",
+        "key": "HeightFieldSmoothFactor",
+        "width": 4
+      },
+      {
+        "name": "HeightFieldSmoothOffset",
+        "type": "Integer",
+        "offset": 88,
+        "default": "2",
+        "key": "HeightFieldSmoothOffset",
+        "width": 4
+      },
+      {
+        "name": "PatternMaskStand",
+        "type": "Boolean",
+        "offset": 128,
+        "default": "False",
+        "key": "PatternMaskStand",
+        "width": 1
+      },
+      {
+        "name": "PatternMaskReverceStand",
+        "type": "Boolean",
+        "offset": 129,
+        "default": "False",
+        "key": "PatternMaskReverceStand",
+        "width": 1
+      },
+      {
+        "name": "CollisionStand",
+        "type": "Boolean",
+        "offset": 130,
+        "default": "True",
+        "key": "CollisionStand",
+        "width": 1
+      },
+      {
+        "name": "OffsetX",
+        "type": "Single",
+        "offset": 116,
+        "default": "0.0",
+        "key": "OffsetX",
+        "width": 4
+      },
+      {
+        "name": "OffsetZ",
+        "type": "Single",
+        "offset": 120,
+        "default": "0.0",
+        "key": "OffsetZ",
+        "width": 4
+      },
+      {
+        "name": "ObjectsOffset",
+        "type": "Boolean",
+        "offset": 124,
+        "default": "False",
+        "key": "ObjectsOffset",
+        "width": 1
+      },
+      {
+        "name": "ObjectsHeightOffset",
+        "type": "Boolean",
+        "offset": 125,
+        "default": "False",
+        "key": "ObjectsHeightOffset",
+        "width": 1
+      },
+      {
+        "name": "IgnoreMatrix",
+        "type": "Boolean",
+        "offset": 126,
+        "default": "False",
+        "key": "IgnoreMatrix",
+        "width": 1
+      },
+      {
+        "name": "ObjAutoOffset",
+        "type": "Boolean",
+        "offset": 127,
+        "default": "False",
+        "key": "ObjAutoOffset",
+        "width": 1
+      },
+      {
+        "name": "HeightFieldMin",
+        "type": "Single",
+        "offset": 92,
+        "default": "1.0",
+        "key": "HeightFieldMin",
+        "width": 4
+      },
+      {
+        "name": "HeightFieldMax",
+        "type": "Single",
+        "offset": 96,
+        "default": "1.0",
+        "key": "HeightFieldMax",
+        "width": 4
+      },
+      {
+        "name": "HeightFieldOffset",
+        "type": "Single",
+        "offset": 100,
+        "default": "0.0",
+        "key": "HeightFieldOffset",
+        "width": 4
+      },
+      {
+        "name": "NativeSeason",
+        "type": "Byte",
+        "offset": 132,
+        "width": 1
+      },
+      {
+        "name": "Summer",
+        "type": "Boolean",
+        "offset": 133,
+        "default": "True",
+        "key": "Summer",
+        "width": 1
+      },
+      {
+        "name": "Autumn",
+        "type": "Boolean",
+        "offset": 134,
+        "default": "True",
+        "key": "Autumn",
+        "width": 1
+      },
+      {
+        "name": "Winter",
+        "type": "Boolean",
+        "offset": 135,
+        "default": "True",
+        "key": "Winter",
+        "width": 1
+      },
+      {
+        "name": "Spring",
+        "type": "Boolean",
+        "offset": 136,
+        "default": "True",
+        "key": "Spring",
+        "width": 1
+      }
+    ],
+    "extent": 140,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TTerrainPatternProfileView",
+    "unit": "TerrainUIProfiles",
+    "fields": [
+      {
+        "name": "PatternName",
+        "type": "AnsiString",
+        "offset": 4,
+        "default": "''",
+        "key": "PatternName",
+        "width": 4
+      },
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 8,
+        "default": "Name",
+        "key": "Name",
+        "width": 4
+      },
+      {
+        "name": "MinHeight",
+        "type": "Single",
+        "offset": 16,
+        "default": "0.0",
+        "key": "MinHeight",
+        "width": 4
+      },
+      {
+        "name": "MaxHeight",
+        "type": "Single",
+        "offset": 20,
+        "default": "0.0",
+        "key": "MaxHeight",
+        "width": 4
+      },
+      {
+        "name": "Frequency",
+        "type": "Single",
+        "offset": 24,
+        "default": "0.0",
+        "key": "Frequency",
+        "width": 4
+      },
+      {
+        "name": "MaxMapCount",
+        "type": "Integer",
+        "offset": 28,
+        "default": "0",
+        "key": "MaxMapCount",
+        "width": 4
+      },
+      {
+        "name": "MaxBorderCount",
+        "type": "Integer",
+        "offset": 32,
+        "default": "0",
+        "key": "MaxBorderCount",
+        "width": 4
+      },
+      {
+        "name": "MinAngle",
+        "type": "Single",
+        "offset": 36,
+        "default": "0.0",
+        "key": "MinAngle",
+        "width": 4
+      },
+      {
+        "name": "MaxAngle",
+        "type": "Single",
+        "offset": 40,
+        "default": "0.0",
+        "key": "MaxAngle",
+        "width": 4
+      },
+      {
+        "name": "MinDeltaHeight",
+        "type": "Single",
+        "offset": 44,
+        "default": "MinDeltaHeight",
+        "key": "MinDeltaHeight",
+        "width": 4
+      },
+      {
+        "name": "MaxDeltaHeight",
+        "type": "Single",
+        "offset": 48,
+        "default": "MaxDeltaHeight",
+        "key": "MaxDeltaHeight",
+        "width": 4
+      },
+      {
+        "name": "MinObjectAngle",
+        "type": "Single",
+        "offset": 52,
+        "default": "MinObjectAngle",
+        "key": "MinObjectAngle",
+        "width": 4
+      },
+      {
+        "name": "MaxObjectAngle",
+        "type": "Single",
+        "offset": 56,
+        "default": "MaxObjectAngle",
+        "key": "MaxObjectAngle",
+        "width": 4
+      },
+      {
+        "name": "OnMap",
+        "type": "Boolean",
+        "offset": 60,
+        "default": "False",
+        "key": "OnMap",
+        "width": 1
+      },
+      {
+        "name": "OnBorder",
+        "type": "Boolean",
+        "offset": 61,
+        "default": "False",
+        "key": "OnBorder",
+        "width": 1
+      },
+      {
+        "name": "NoIntersect",
+        "type": "Boolean",
+        "offset": 62,
+        "default": "False",
+        "key": "NoIntersect",
+        "width": 1
+      },
+      {
+        "name": "NoObjectsOnBorder",
+        "type": "Boolean",
+        "offset": 63,
+        "default": "False",
+        "key": "NoObjectsOnBorder",
+        "width": 1
+      },
+      {
+        "name": "BorderIntersect",
+        "type": "Boolean",
+        "offset": 64,
+        "default": "True",
+        "key": "BorderIntersect",
+        "width": 1
+      },
+      {
+        "name": "ObjectAngleEnabled",
+        "type": "Boolean",
+        "offset": 65,
+        "default": "False",
+        "key": "ObjectAngleEnabled",
+        "width": 1
+      },
+      {
+        "name": "LastStand",
+        "type": "Boolean",
+        "offset": 66,
+        "default": "False",
+        "key": "LastStand",
+        "width": 1
+      },
+      {
+        "name": "RandomAngle",
+        "type": "Boolean",
+        "offset": 67,
+        "default": "True",
+        "key": "RandomAngle",
+        "width": 1
+      },
+      {
+        "name": "Hint",
+        "type": "AnsiString",
+        "offset": 88,
+        "default": "Hint",
+        "key": "Hint",
+        "width": 4
+      },
+      {
+        "name": "LocalZones",
+        "type": "Pointer",
+        "offset": 92,
+        "width": 4
+      }
+    ],
+    "extent": 96,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TCastlePlacementProfileView",
+    "unit": "TerrainUIProfiles",
+    "fields": [
+      {
+        "name": "CastleName",
+        "type": "AnsiString",
+        "offset": 4,
+        "default": "CastleName",
+        "key": "CastleName",
+        "width": 4
+      },
+      {
+        "name": "BlockName",
+        "type": "AnsiString",
+        "offset": 8,
+        "default": "BlockName",
+        "key": "BlockName",
+        "width": 4
+      },
+      {
+        "name": "Frequency",
+        "type": "Single",
+        "offset": 16,
+        "default": "Frequency",
+        "key": "Frequency",
+        "width": 4
+      },
+      {
+        "name": "MinHeight",
+        "type": "Single",
+        "offset": 20,
+        "default": "MinHeight",
+        "key": "MinHeight",
+        "width": 4
+      },
+      {
+        "name": "MaxHeight",
+        "type": "Single",
+        "offset": 24,
+        "default": "MaxHeight",
+        "key": "MaxHeight",
+        "width": 4
+      },
+      {
+        "name": "DeltaHeight",
+        "type": "Single",
+        "offset": 28,
+        "default": "DeltaHeight",
+        "key": "DeltaHeight",
+        "width": 4
+      },
+      {
+        "name": "PlateauRadius",
+        "type": "Single",
+        "offset": 32,
+        "default": "PlateauRadius",
+        "key": "PlateauRadius",
+        "width": 4
+      },
+      {
+        "name": "PlateauRadiusFactor",
+        "type": "Single",
+        "offset": 36,
+        "default": "PlateauRadiusFactor",
+        "key": "PlateauRadiusFactor",
+        "width": 4
+      },
+      {
+        "name": "SmoothRadius",
+        "type": "Single",
+        "offset": 40,
+        "default": "SmoothRadius",
+        "key": "SmoothRadius",
+        "width": 4
+      },
+      {
+        "name": "SmoothRadiusFactor",
+        "type": "Single",
+        "offset": 44,
+        "default": "SmoothRadiusFactor",
+        "key": "SmoothRadiusFactor",
+        "width": 4
+      },
+      {
+        "name": "SmoothPasses",
+        "type": "Integer",
+        "offset": 48,
+        "default": "SmoothPasses",
+        "key": "SmoothPasses",
+        "width": 4
+      },
+      {
+        "name": "FinalSmoothMinRadius",
+        "type": "Single",
+        "offset": 52,
+        "default": "FinalSmoothMinRadius",
+        "key": "FinalSmoothMinRadius",
+        "width": 4
+      },
+      {
+        "name": "FinalSmoothMaxRadius",
+        "type": "Single",
+        "offset": 56,
+        "default": "FinalSmoothMaxRadius",
+        "key": "FinalSmoothMaxRadius",
+        "width": 4
+      },
+      {
+        "name": "FinalSmoothPasses",
+        "type": "Integer",
+        "offset": 60,
+        "default": "FinalSmoothPasses",
+        "key": "FinalSmoothPasses",
+        "width": 4
+      },
+      {
+        "name": "PatternMaskRadius",
+        "type": "Integer",
+        "offset": 64,
+        "default": "PatternMaskRadius",
+        "key": "PatternMaskRadius",
+        "width": 4
+      },
+      {
+        "name": "Variations",
+        "type": "Pointer",
+        "offset": 68,
+        "width": 4
+      }
+    ],
+    "extent": 72,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TUIQueryProfileView",
+    "unit": "TerrainUIProfiles",
+    "fields": [
+      {
+        "name": "ID",
+        "type": "AnsiString",
+        "offset": 8,
+        "default": "''",
+        "key": "ID",
+        "width": 4
+      },
+      {
+        "name": "Table",
+        "type": "AnsiString",
+        "offset": 12,
+        "default": "''",
+        "key": "Table",
+        "width": 4
+      },
+      {
+        "name": "Key",
+        "type": "AnsiString",
+        "offset": 16,
+        "default": "''",
+        "key": "Key",
+        "width": 4
+      },
+      {
+        "name": "Enable",
+        "type": "Boolean",
+        "offset": 20,
+        "default": "True",
+        "key": "Enable",
+        "width": 1
+      },
+      {
+        "name": "Visible",
+        "type": "Boolean",
+        "offset": 21,
+        "default": "True",
+        "key": "Visible",
+        "width": 1
+      },
+      {
+        "name": "NextQuery",
+        "type": "AnsiString",
+        "offset": 24,
+        "default": "''",
+        "key": "NextQuery",
+        "width": 4
+      },
+      {
+        "name": "Icon",
+        "type": "AnsiString",
+        "offset": 28,
+        "default": "''",
+        "key": "Icon",
+        "width": 4
+      },
+      {
+        "name": "Style",
+        "type": "AnsiString",
+        "offset": 32,
+        "default": "''",
+        "key": "Style",
+        "width": 4
+      },
+      {
+        "name": "OnParser",
+        "type": "AnsiString",
+        "offset": 36,
+        "default": "''",
+        "key": "OnParser",
+        "width": 4
+      },
+      {
+        "name": "OnCreate",
+        "type": "AnsiString",
+        "offset": 40,
+        "default": "''",
+        "key": "OnCreate",
+        "width": 4
+      },
+      {
+        "name": "OnSelect",
+        "type": "AnsiString",
+        "offset": 44,
+        "default": "''",
+        "key": "OnSelect",
+        "width": 4
+      },
+      {
+        "name": "TagInteger",
+        "type": "Integer",
+        "offset": 48,
+        "default": "0",
+        "key": "TagInteger",
+        "width": 4
+      },
+      {
+        "name": "TagString",
+        "type": "AnsiString",
+        "offset": 52,
+        "default": "''",
+        "key": "TagString",
+        "width": 4
+      },
+      {
+        "name": "TagFloat",
+        "type": "Single",
+        "offset": 56,
+        "default": "0.0",
+        "key": "TagFloat",
+        "width": 4
+      },
+      {
+        "name": "TargetObject",
+        "type": "AnsiString",
+        "offset": 60,
+        "default": "''",
+        "key": "TargetObject",
+        "width": 4
+      },
+      {
+        "name": "TargetUniqID",
+        "type": "Integer",
+        "offset": 64,
+        "default": "0",
+        "key": "TargetUniqID",
+        "width": 4
+      },
+      {
+        "name": "TargetPlayerName",
+        "type": "AnsiString",
+        "offset": 68,
+        "default": "''",
+        "key": "TargetPlayerName",
+        "width": 4
+      },
+      {
+        "name": "TargetCustomName",
+        "type": "AnsiString",
+        "offset": 72,
+        "default": "''",
+        "key": "TargetCustomName",
+        "width": 4
+      },
+      {
+        "name": "TargetQueryID",
+        "type": "AnsiString",
+        "offset": 76,
+        "default": "''",
+        "key": "TargetQueryID",
+        "width": 4
+      },
+      {
+        "name": "TargetMarkerID",
+        "type": "Integer",
+        "offset": 80,
+        "default": "0",
+        "key": "TargetMarkerID",
+        "width": 4
+      },
+      {
+        "name": "TargetDoCollide",
+        "type": "Boolean",
+        "offset": 84,
+        "default": "False",
+        "key": "TargetDoCollide",
+        "width": 1
+      },
+      {
+        "name": "TargetDoUncollide",
+        "type": "Boolean",
+        "offset": 85,
+        "default": "False",
+        "key": "TargetDoUncollide",
+        "width": 1
+      },
+      {
+        "name": "TargetOnCollide",
+        "type": "AnsiString",
+        "offset": 88,
+        "default": "''",
+        "key": "TargetOnCollide",
+        "width": 4
+      },
+      {
+        "name": "TargetOnUncollide",
+        "type": "AnsiString",
+        "offset": 92,
+        "default": "''",
+        "key": "TargetOnUncollide",
+        "width": 4
+      },
+      {
+        "name": "DisableQueryID",
+        "type": "AnsiString",
+        "offset": 96,
+        "default": "''",
+        "key": "DisableQueryID",
+        "width": 4
+      },
+      {
+        "name": "DisableResultID",
+        "type": "AnsiString",
+        "offset": 100,
+        "default": "''",
+        "key": "DisableResultID",
+        "width": 4
+      },
+      {
+        "name": "NextResultID",
+        "type": "AnsiString",
+        "offset": 104,
+        "default": "''",
+        "key": "NextResultID",
+        "width": 4
+      },
+      {
+        "name": "Custom",
+        "type": "TOpaqueValueMap",
+        "offset": 108,
+        "width": 4
+      }
+    ],
+    "extent": 112,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TUIWindowProfileView",
+    "unit": "TerrainUIProfiles",
+    "fields": [
+      {
+        "name": "ID",
+        "type": "AnsiString",
+        "offset": 12,
+        "default": "''",
+        "key": "ID",
+        "width": 4
+      },
+      {
+        "name": "Table",
+        "type": "AnsiString",
+        "offset": 16,
+        "default": "''",
+        "key": "Table",
+        "width": 4
+      },
+      {
+        "name": "Key",
+        "type": "AnsiString",
+        "offset": 20,
+        "default": "''",
+        "key": "Key",
+        "width": 4
+      },
+      {
+        "name": "Clear",
+        "type": "Boolean",
+        "offset": 24,
+        "default": "True",
+        "key": "Clear",
+        "width": 1
+      },
+      {
+        "name": "History",
+        "type": "Boolean",
+        "offset": 25,
+        "default": "True",
+        "key": "History",
+        "width": 1
+      },
+      {
+        "name": "Icon",
+        "type": "AnsiString",
+        "offset": 28,
+        "default": "''",
+        "key": "Icon",
+        "width": 4
+      },
+      {
+        "name": "Style",
+        "type": "AnsiString",
+        "offset": 32,
+        "default": "''",
+        "key": "Style",
+        "width": 4
+      },
+      {
+        "name": "Caption",
+        "type": "AnsiString",
+        "offset": 36,
+        "default": "''",
+        "key": "Caption",
+        "width": 4
+      },
+      {
+        "name": "BackgroundImage",
+        "type": "AnsiString",
+        "offset": 40,
+        "default": "''",
+        "key": "BackgroundImage",
+        "width": 4
+      },
+      {
+        "name": "Priority",
+        "type": "Integer",
+        "offset": 44,
+        "default": "0",
+        "key": "Priority",
+        "width": 4
+      },
+      {
+        "name": "OnCreate",
+        "type": "AnsiString",
+        "offset": 48,
+        "default": "''",
+        "key": "OnCreate",
+        "width": 4
+      },
+      {
+        "name": "OnParser",
+        "type": "AnsiString",
+        "offset": 52,
+        "default": "''",
+        "key": "OnParser",
+        "width": 4
+      },
+      {
+        "name": "OnClose",
+        "type": "AnsiString",
+        "offset": 56,
+        "default": "''",
+        "key": "OnClose",
+        "width": 4
+      },
+      {
+        "name": "OnProgress",
+        "type": "AnsiString",
+        "offset": 60,
+        "default": "''",
+        "key": "OnProgress",
+        "width": 4
+      },
+      {
+        "name": "Enable",
+        "type": "Boolean",
+        "offset": 64,
+        "default": "True",
+        "key": "Enable",
+        "width": 1
+      },
+      {
+        "name": "Visible",
+        "type": "Boolean",
+        "offset": 65,
+        "default": "True",
+        "key": "Visible",
+        "width": 1
+      },
+      {
+        "name": "Unique",
+        "type": "Boolean",
+        "offset": 66,
+        "default": "False",
+        "key": "Unique",
+        "width": 1
+      },
+      {
+        "name": "UniqueEnable",
+        "type": "Boolean",
+        "offset": 67,
+        "default": "False",
+        "key": "UniqueEnable",
+        "width": 1
+      },
+      {
+        "name": "Custom",
+        "type": "TOpaqueValueMap",
+        "offset": 68,
+        "width": 4
+      },
+      {
+        "name": "Queries",
+        "type": "Pointer",
+        "offset": 8,
+        "width": 4
+      }
+    ],
+    "extent": 72,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TMaterialParameterView",
+    "unit": "MaterialPlacementProfiles",
+    "fields": [
+      {
+        "name": "Ambient",
+        "type": "TFloat4",
+        "offset": 4,
+        "default": "Ambient",
+        "key": "Ambient",
+        "width": 16
+      },
+      {
+        "name": "Diffuse",
+        "type": "TFloat4",
+        "offset": 20,
+        "default": "Diffuse",
+        "key": "Diffuse",
+        "width": 16
+      },
+      {
+        "name": "Emission",
+        "type": "TFloat4",
+        "offset": 36,
+        "default": "Emission",
+        "key": "Emission",
+        "width": 16
+      },
+      {
+        "name": "Specular",
+        "type": "TFloat4",
+        "offset": 52,
+        "default": "Specular",
+        "key": "Specular",
+        "width": 16
+      },
+      {
+        "name": "AlphaChannel",
+        "type": "Single",
+        "offset": 68,
+        "default": "AlphaChannel",
+        "key": "AlphaChannel",
+        "width": 4
+      },
+      {
+        "name": "Shininess",
+        "type": "Integer",
+        "offset": 72,
+        "default": "Shininess",
+        "key": "Shininess",
+        "width": 4
+      },
+      {
+        "name": "TexOffset",
+        "type": "TFloat3",
+        "offset": 76,
+        "default": "TexOffset",
+        "key": "TexOffset",
+        "width": 12
+      },
+      {
+        "name": "TexScale",
+        "type": "TFloat3",
+        "offset": 88,
+        "default": "TexScale",
+        "key": "TexScale",
+        "width": 12
+      },
+      {
+        "name": "Color",
+        "type": "TFloat4",
+        "offset": 100,
+        "default": "Color",
+        "key": "Color",
+        "width": 16
+      },
+      {
+        "name": "Time",
+        "type": "Single",
+        "offset": 116,
+        "default": "Time",
+        "key": "Time",
+        "width": 4
+      },
+      {
+        "name": "Power",
+        "type": "Single",
+        "offset": 120,
+        "default": "Power",
+        "key": "Power",
+        "width": 4
+      },
+      {
+        "name": "Sleep",
+        "type": "Single",
+        "offset": 124,
+        "default": "Sleep",
+        "key": "Sleep",
+        "width": 4
+      }
+    ],
+    "extent": 128,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TDecalPlacementProfileView",
+    "unit": "MaterialPlacementProfiles",
+    "fields": [
+      {
+        "name": "Width",
+        "type": "Single",
+        "offset": 4,
+        "default": "0.0",
+        "key": "Width",
+        "width": 4
+      },
+      {
+        "name": "Height",
+        "type": "Single",
+        "offset": 8,
+        "default": "0.0",
+        "key": "Height",
+        "width": 4
+      },
+      {
+        "name": "Position",
+        "type": "TFloat3",
+        "offset": 12,
+        "default": "DefaultPlacementVector",
+        "key": "Position",
+        "width": 12
+      },
+      {
+        "name": "TexOffset",
+        "type": "TFloat3",
+        "offset": 24,
+        "default": "DefaultPlacementVector",
+        "key": "TexOffset",
+        "width": 12
+      },
+      {
+        "name": "ScaleFactor",
+        "type": "TFloat3",
+        "offset": 36,
+        "default": "DefaultPlacementVector",
+        "key": "ScaleFactor",
+        "width": 12
+      },
+      {
+        "name": "TexScale",
+        "type": "TFloat3",
+        "offset": 48,
+        "default": "DefaultPlacementVector",
+        "key": "TexScale",
+        "width": 12
+      },
+      {
+        "name": "TexRollAngle",
+        "type": "Single",
+        "offset": 60,
+        "default": "0.0",
+        "key": "TexRollAngle",
+        "width": 4
+      },
+      {
+        "name": "Epsilon",
+        "type": "Single",
+        "offset": 64,
+        "default": "0.0",
+        "key": "Epsilon",
+        "width": 4
+      },
+      {
+        "name": "TexRotateEnable",
+        "type": "Boolean",
+        "offset": 68,
+        "default": "False",
+        "key": "TexRotateEnable",
+        "width": 1
+      },
+      {
+        "name": "TexScaleEnable",
+        "type": "Boolean",
+        "offset": 69,
+        "default": "False",
+        "key": "TexScaleEnable",
+        "width": 1
+      },
+      {
+        "name": "TexOffsetEnable",
+        "type": "Boolean",
+        "offset": 70,
+        "default": "False",
+        "key": "TexOffsetEnable",
+        "width": 1
+      },
+      {
+        "name": "TexOffsetByRotate",
+        "type": "Boolean",
+        "offset": 71,
+        "default": "False",
+        "key": "TexOffsetByRotate",
+        "width": 1
+      },
+      {
+        "name": "LibMaterialName",
+        "type": "AnsiString",
+        "offset": 72,
+        "default": "''",
+        "key": "LibMaterialName",
+        "width": 4
+      },
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 76,
+        "default": "''",
+        "key": "Name",
+        "width": 4
+      },
+      {
+        "name": "SummerLibMaterialName",
+        "type": "AnsiString",
+        "offset": 80,
+        "default": "''",
+        "key": "SummerLibMaterialName",
+        "width": 4
+      },
+      {
+        "name": "AutumnLibMaterialName",
+        "type": "AnsiString",
+        "offset": 84,
+        "default": "''",
+        "key": "AutumnLibMaterialName",
+        "width": 4
+      },
+      {
+        "name": "WinterLibMaterialName",
+        "type": "AnsiString",
+        "offset": 88,
+        "default": "''",
+        "key": "WinterLibMaterialName",
+        "width": 4
+      },
+      {
+        "name": "SpringLibMaterialName",
+        "type": "AnsiString",
+        "offset": 92,
+        "default": "''",
+        "key": "SpringLibMaterialName",
+        "width": 4
+      }
+    ],
+    "extent": 96,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TEnvironmentSkyProfileView",
+    "unit": "SkyParameters",
+    "fields": [
+      {
+        "name": "ID",
+        "type": "AnsiString",
+        "offset": 12,
+        "default": "''",
+        "key": "ID",
+        "width": 4
+      },
+      {
+        "name": "HDRIndex",
+        "type": "Integer",
+        "offset": 16,
+        "default": "0",
+        "key": "HDRIndex",
+        "width": 4
+      },
+      {
+        "name": "ColorTableIndex",
+        "type": "Integer",
+        "offset": 20,
+        "default": "0",
+        "key": "ColorTableIndex",
+        "width": 4
+      },
+      {
+        "name": "SkyDome",
+        "type": "AnsiString",
+        "offset": 24,
+        "default": "''",
+        "key": "SkyDome",
+        "width": 4
+      },
+      {
+        "name": "LensFlareFile",
+        "type": "AnsiString",
+        "offset": 28,
+        "default": "''",
+        "key": "LensFlareFile",
+        "width": 4
+      },
+      {
+        "name": "SkyVisible",
+        "type": "Boolean",
+        "offset": 36,
+        "default": "Sky.Visible",
+        "key": "SkyVisible",
+        "width": 1
+      },
+      {
+        "name": "SkyActive",
+        "type": "Boolean",
+        "offset": 37,
+        "default": "Sky.Active",
+        "key": "SkyActive",
+        "width": 1
+      },
+      {
+        "name": "SkyUpStartAngle",
+        "type": "Single",
+        "offset": 40,
+        "default": "Sky.Up.StartAngle",
+        "key": "SkyUpStartAngle",
+        "width": 4
+      },
+      {
+        "name": "SkyUpStopAngle",
+        "type": "Single",
+        "offset": 44,
+        "default": "Sky.Up.StopAngle",
+        "key": "SkyUpStopAngle",
+        "width": 4
+      },
+      {
+        "name": "SkyUpStartColor",
+        "type": "TFloat4",
+        "offset": 48,
+        "default": "Sky.Up.StartColor.Value",
+        "key": "SkyUpStartColor",
+        "width": 16
+      },
+      {
+        "name": "SkyUpStopColor",
+        "type": "TFloat4",
+        "offset": 64,
+        "default": "Sky.Up.StopColor.Value",
+        "key": "SkyUpStopColor",
+        "width": 16
+      },
+      {
+        "name": "SkyUpSlices",
+        "type": "Integer",
+        "offset": 80,
+        "default": "Sky.Up.Slices",
+        "key": "SkyUpSlices",
+        "width": 4
+      },
+      {
+        "name": "SkyUpStacks",
+        "type": "Integer",
+        "offset": 84,
+        "default": "Sky.Up.Stacks",
+        "key": "SkyUpStacks",
+        "width": 4
+      },
+      {
+        "name": "SkyUpStartAngleUV",
+        "type": "Single",
+        "offset": 88,
+        "default": "Sky.Up.StartAngleUV",
+        "key": "SkyUpStartAngleUV",
+        "width": 4
+      },
+      {
+        "name": "SkyUpStopAngleUV",
+        "type": "Single",
+        "offset": 92,
+        "default": "Sky.Up.StopAngleUV",
+        "key": "SkyUpStopAngleUV",
+        "width": 4
+      },
+      {
+        "name": "SkyDownStartAngle",
+        "type": "Single",
+        "offset": 96,
+        "default": "Sky.Down.StartAngle",
+        "key": "SkyDownStartAngle",
+        "width": 4
+      },
+      {
+        "name": "SkyDownStopAngle",
+        "type": "Single",
+        "offset": 100,
+        "default": "Sky.Down.StopAngle",
+        "key": "SkyDownStopAngle",
+        "width": 4
+      },
+      {
+        "name": "SkyDownStartColor",
+        "type": "TFloat4",
+        "offset": 104,
+        "default": "Sky.Down.StartColor.Value",
+        "key": "SkyDownStartColor",
+        "width": 16
+      },
+      {
+        "name": "SkyDownStopColor",
+        "type": "TFloat4",
+        "offset": 120,
+        "default": "Sky.Down.StopColor.Value",
+        "key": "SkyDownStopColor",
+        "width": 16
+      },
+      {
+        "name": "SkyDownSlices",
+        "type": "Integer",
+        "offset": 136,
+        "default": "Sky.Down.Slices",
+        "key": "SkyDownSlices",
+        "width": 4
+      },
+      {
+        "name": "SkyDownStacks",
+        "type": "Integer",
+        "offset": 140,
+        "default": "Sky.Down.Stacks",
+        "key": "SkyDownStacks",
+        "width": 4
+      },
+      {
+        "name": "SkyDownStartAngleUV",
+        "type": "Single",
+        "offset": 144,
+        "default": "Sky.Down.StartAngleUV",
+        "key": "SkyDownStartAngleUV",
+        "width": 4
+      },
+      {
+        "name": "SkyDownStopAngleUV",
+        "type": "Single",
+        "offset": 148,
+        "default": "Sky.Down.StopAngleUV",
+        "key": "SkyDownStopAngleUV",
+        "width": 4
+      },
+      {
+        "name": "SkyStarsVisible",
+        "type": "Boolean",
+        "offset": 152,
+        "default": "Sky.Stars.Visible",
+        "key": "SkyStarsVisible",
+        "width": 1
+      },
+      {
+        "name": "SkyStarsActive",
+        "type": "Boolean",
+        "offset": 153,
+        "default": "Sky.Stars.Active",
+        "key": "SkyStarsActive",
+        "width": 1
+      },
+      {
+        "name": "SkyStarsTwinkle",
+        "type": "Boolean",
+        "offset": 154,
+        "default": "Sky.Stars.Twinkle",
+        "key": "SkyStarsTwinkle",
+        "width": 1
+      },
+      {
+        "name": "SkyStarsRadius",
+        "type": "Single",
+        "offset": 156,
+        "default": "Sky.Stars.Radius",
+        "key": "SkyStarsRadius",
+        "width": 4
+      },
+      {
+        "name": "SkyStarsMaxStarsCount",
+        "type": "Integer",
+        "offset": 160,
+        "default": "Sky.Stars.MaxStarsCount",
+        "key": "SkyStarsMaxStarsCount",
+        "width": 4
+      },
+      {
+        "name": "SkyStarsStartHour",
+        "type": "Integer",
+        "offset": 164,
+        "default": "Sky.Stars.StartHour",
+        "key": "SkyStarsStartHour",
+        "width": 4
+      },
+      {
+        "name": "SkyStarsEndHour",
+        "type": "Integer",
+        "offset": 168,
+        "default": "Sky.Stars.EndHour",
+        "key": "SkyStarsEndHour",
+        "width": 4
+      },
+      {
+        "name": "SkyScaleFactor",
+        "type": "TFloat3",
+        "offset": 172,
+        "default": "TransformVector3(Sky.ScaleTransform)",
+        "key": "SkyScaleFactor",
+        "width": 12
+      },
+      {
+        "name": "SkyFocalLength",
+        "type": "Single",
+        "offset": 184,
+        "default": "Sky.FocalLength",
+        "key": "SkyFocalLength",
+        "width": 4
+      },
+      {
+        "name": "SkySceneScaleX",
+        "type": "Single",
+        "offset": 188,
+        "default": "Sky.SceneScaleX",
+        "key": "SkySceneScaleX",
+        "width": 4
+      },
+      {
+        "name": "SkySceneScaleY",
+        "type": "Single",
+        "offset": 192,
+        "default": "Sky.SceneScaleY",
+        "key": "SkySceneScaleY",
+        "width": 4
+      },
+      {
+        "name": "DateTimeYear",
+        "type": "Integer",
+        "offset": 196,
+        "default": "0",
+        "key": "DateTimeYear",
+        "width": 4
+      },
+      {
+        "name": "DateTimeMonth",
+        "type": "Integer",
+        "offset": 200,
+        "default": "0",
+        "key": "DateTimeMonth",
+        "width": 4
+      },
+      {
+        "name": "DateTimeDay",
+        "type": "Integer",
+        "offset": 204,
+        "default": "0",
+        "key": "DateTimeDay",
+        "width": 4
+      },
+      {
+        "name": "DateTimeHour",
+        "type": "Integer",
+        "offset": 208,
+        "default": "0",
+        "key": "DateTimeHour",
+        "width": 4
+      },
+      {
+        "name": "DateTimeMinute",
+        "type": "Integer",
+        "offset": 212,
+        "default": "0",
+        "key": "DateTimeMinute",
+        "width": 4
+      },
+      {
+        "name": "DateTimeSecond",
+        "type": "Integer",
+        "offset": 216,
+        "default": "0",
+        "key": "DateTimeSecond",
+        "width": 4
+      },
+      {
+        "name": "DateTimeEnable",
+        "type": "Boolean",
+        "offset": 220,
+        "default": "False",
+        "key": "DateTimeEnable",
+        "width": 1
+      },
+      {
+        "name": "CloudsBlockHorizon",
+        "type": "Single",
+        "offset": 224,
+        "default": "0.0",
+        "key": "CloudsBlockHorizon",
+        "width": 4
+      },
+      {
+        "name": "CloudsBlockHeight",
+        "type": "Single",
+        "offset": 228,
+        "default": "0.0",
+        "key": "CloudsBlockHeight",
+        "width": 4
+      },
+      {
+        "name": "CloudsBlockSpeedFactor",
+        "type": "Single",
+        "offset": 232,
+        "default": "0.0",
+        "key": "CloudsBlockSpeedFactor",
+        "width": 4
+      },
+      {
+        "name": "CloudsBlockFogDensity",
+        "type": "Single",
+        "offset": 236,
+        "default": "0.0",
+        "key": "CloudsBlockFogDensity",
+        "width": 4
+      },
+      {
+        "name": "CloudsBlockVisible",
+        "type": "Boolean",
+        "offset": 240,
+        "default": "False",
+        "key": "CloudsBlockVisible",
+        "width": 1
+      },
+      {
+        "name": "CloudsBlockActive",
+        "type": "Boolean",
+        "offset": 241,
+        "default": "False",
+        "key": "CloudsBlockActive",
+        "width": 1
+      },
+      {
+        "name": "AirActive",
+        "type": "Boolean",
+        "offset": 242,
+        "default": "False",
+        "key": "AirActive",
+        "width": 1
+      },
+      {
+        "name": "AirWeather",
+        "type": "Integer",
+        "offset": 244,
+        "default": "0",
+        "key": "AirWeather",
+        "width": 4
+      },
+      {
+        "name": "AirWeatherTarget",
+        "type": "Integer",
+        "offset": 248,
+        "default": "0",
+        "key": "AirWeatherTarget",
+        "width": 4
+      },
+      {
+        "name": "AirWeatherIntervalTarget",
+        "type": "Integer",
+        "offset": 252,
+        "default": "0",
+        "key": "AirWeatherIntervalTarget",
+        "width": 4
+      },
+      {
+        "name": "AirWeatherRandom",
+        "type": "Boolean",
+        "offset": 256,
+        "default": "False",
+        "key": "AirWeatherRandom",
+        "width": 1
+      },
+      {
+        "name": "AirWeatherRandomStart",
+        "type": "Integer",
+        "offset": 260,
+        "default": "0",
+        "key": "AirWeatherRandomStart",
+        "width": 4
+      },
+      {
+        "name": "AirWeatherRandomEnd",
+        "type": "Integer",
+        "offset": 264,
+        "default": "0",
+        "key": "AirWeatherRandomEnd",
+        "width": 4
+      },
+      {
+        "name": "AirWindRandom",
+        "type": "Boolean",
+        "offset": 268,
+        "default": "False",
+        "key": "AirWindRandom",
+        "width": 1
+      },
+      {
+        "name": "AirWindVector",
+        "type": "TFloat4",
+        "offset": 272,
+        "default": "MakeFloat4Reversed(0.0,0.0,0.0,0.0)",
+        "key": "AirWindVector",
+        "width": 16
+      },
+      {
+        "name": "AirWindVectorTarget",
+        "type": "TFloat4",
+        "offset": 288,
+        "default": "MakeFloat4Reversed(0.0,0.0,0.0,0.0)",
+        "key": "AirWindVectorTarget",
+        "width": 16
+      },
+      {
+        "name": "AirWindIntervalTarget",
+        "type": "Integer",
+        "offset": 304,
+        "default": "0",
+        "key": "AirWindIntervalTarget",
+        "width": 4
+      },
+      {
+        "name": "Owner",
+        "type": "TNativeEnvironmentOwnerView",
+        "offset": 4,
+        "width": 4
+      },
+      {
+        "name": "LightSources",
+        "type": "TLightSourceManagerView",
+        "offset": 32,
+        "width": 4
+      }
+    ],
+    "extent": 308,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TLightSourceManagerView",
+    "unit": "SkyParameters",
+    "fields": [
+      {
+        "name": "Native004",
+        "type": "Pointer",
+        "offset": 4,
+        "width": 4
+      },
+      {
+        "name": "MainIndex",
+        "type": "Integer",
+        "offset": 8,
+        "width": 4
+      },
+      {
+        "name": "ShadowIndex",
+        "type": "Integer",
+        "offset": 12,
+        "width": 4
+      },
+      {
+        "name": "LensFlareIndex",
+        "type": "Integer",
+        "offset": 16,
+        "width": 4
+      },
+      {
+        "name": "MoonIndex",
+        "type": "Integer",
+        "offset": 20,
+        "width": 4
+      },
+      {
+        "name": "Attached",
+        "type": "Boolean",
+        "offset": 24,
+        "width": 1
+      }
+    ],
+    "extent": 28,
+    "native_owning_size_proved": false
+  },
+  {
+    "class_name": "TWaterParameterView",
+    "unit": "WaterParameters",
+    "fields": [
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 4,
+        "default": "''",
+        "key": "Name",
+        "width": 4
+      },
+      {
+        "name": "MaxDepth",
+        "type": "Single",
+        "offset": 8,
+        "default": "0.0",
+        "key": "MaxDepth",
+        "width": 4
+      },
+      {
+        "name": "MinDepth",
+        "type": "Single",
+        "offset": 12,
+        "default": "0.0",
+        "key": "MinDepth",
+        "width": 4
+      },
+      {
+        "name": "MaxAlpha",
+        "type": "Single",
+        "offset": 16,
+        "default": "0.0",
+        "key": "MaxAlpha",
+        "width": 4
+      },
+      {
+        "name": "MinAlpha",
+        "type": "Single",
+        "offset": 20,
+        "default": "0.0",
+        "key": "MinAlpha",
+        "width": 4
+      },
+      {
+        "name": "DeepColor",
+        "type": "TFloat4",
+        "offset": 24,
+        "default": "MakeFloat4Reversed(0.0,0.0,0.0,0.5)",
+        "key": "DeepColor",
+        "width": 16
+      },
+      {
+        "name": "ShallowColor",
+        "type": "TFloat4",
+        "offset": 40,
+        "default": "MakeFloat4Reversed(0.0,0.0,0.0,0.5)",
+        "key": "ShallowColor",
+        "width": 16
+      },
+      {
+        "name": "ReflectionAmount",
+        "type": "Single",
+        "offset": 56,
+        "default": "0.0",
+        "key": "ReflectionAmount",
+        "width": 4
+      },
+      {
+        "name": "WaterAmount",
+        "type": "Single",
+        "offset": 60,
+        "default": "0.0",
+        "key": "WaterAmount",
+        "width": 4
+      },
+      {
+        "name": "FresnelPower",
+        "type": "Single",
+        "offset": 64,
+        "default": "0.0",
+        "key": "FresnelPower",
+        "width": 4
+      },
+      {
+        "name": "FresnelBias",
+        "type": "Single",
+        "offset": 68,
+        "default": "0.0",
+        "key": "FresnelBias",
+        "width": 4
+      },
+      {
+        "name": "HDRMultiplier",
+        "type": "Single",
+        "offset": 72,
+        "default": "0.0",
+        "key": "HDRMultiplier",
+        "width": 4
+      },
+      {
+        "name": "WaveFreq",
+        "type": "Single",
+        "offset": 76,
+        "default": "0.0",
+        "key": "WaveFreq",
+        "width": 4
+      },
+      {
+        "name": "WaveAmp",
+        "type": "Single",
+        "offset": 80,
+        "default": "0.0",
+        "key": "WaveAmp",
+        "width": 4
+      },
+      {
+        "name": "DistFactor",
+        "type": "Single",
+        "offset": 84,
+        "default": "0.0",
+        "key": "DistFactor",
+        "width": 4
+      },
+      {
+        "name": "BumpFactor",
+        "type": "Single",
+        "offset": 88,
+        "default": "0.0",
+        "key": "BumpFactor",
+        "width": 4
+      },
+      {
+        "name": "TexScaleS",
+        "type": "Single",
+        "offset": 92,
+        "default": "0.0",
+        "key": "TexScaleS",
+        "width": 4
+      },
+      {
+        "name": "TexScaleT",
+        "type": "Single",
+        "offset": 96,
+        "default": "0.0",
+        "key": "TexScaleT",
+        "width": 4
+      },
+      {
+        "name": "WaveDir0",
+        "type": "TFloat2",
+        "offset": 100,
+        "default": "MakeFloat2Reversed(-1.0,0.0)",
+        "key": "WaveDir0",
+        "width": 8
+      },
+      {
+        "name": "WaveDir1",
+        "type": "TFloat2",
+        "offset": 108,
+        "default": "MakeFloat2Reversed(-0.699999988079071,0.699999988079071)",
+        "key": "WaveDir1",
+        "width": 8
+      },
+      {
+        "name": "Speed",
+        "type": "Single",
+        "offset": 116,
+        "default": "0.0",
+        "key": "Speed",
+        "width": 4
+      },
+      {
+        "name": "NormalMapLibMaterialName",
+        "type": "AnsiString",
+        "offset": 120,
+        "default": "''",
+        "key": "NormalMapLibMaterialName",
+        "width": 4
+      },
+      {
+        "name": "DiffuseMapLibMaterialName",
+        "type": "AnsiString",
+        "offset": 124,
+        "default": "''",
+        "key": "DiffuseMapLibMaterialName",
+        "width": 4
+      },
+      {
+        "name": "Width",
+        "type": "Single",
+        "offset": 128,
+        "default": "0.0",
+        "key": "Width",
+        "width": 4
+      },
+      {
+        "name": "Height",
+        "type": "Single",
+        "offset": 132,
+        "default": "0.0",
+        "key": "Height",
+        "width": 4
+      },
+      {
+        "name": "Offset",
+        "type": "Single",
+        "offset": 136,
+        "default": "0.0",
+        "key": "Offset",
+        "width": 4
+      },
+      {
+        "name": "LayerCount",
+        "type": "Integer",
+        "offset": 140,
+        "default": "0",
+        "key": "LayerCount",
+        "width": 4
+      },
+      {
+        "name": "CustomEnable",
+        "type": "Boolean",
+        "offset": 144,
+        "default": "CustomEnable",
+        "key": "CustomEnable",
+        "width": 1
+      },
+      {
+        "name": "CustomShaderID",
+        "type": "Integer",
+        "offset": 148,
+        "default": "CustomShaderID",
+        "key": "CustomShaderID",
+        "width": 4
+      },
+      {
+        "name": "CustomReflection",
+        "type": "Boolean",
+        "offset": 156,
+        "default": "CustomReflection",
+        "key": "CustomReflection",
+        "width": 1
+      },
+      {
+        "name": "CustomReflectionUnit",
+        "type": "Integer",
+        "offset": 160,
+        "default": "CustomReflectionUnit",
+        "key": "CustomReflectionUnit",
+        "width": 4
+      },
+      {
+        "name": "CustomLibMaterialName",
+        "type": "AnsiString",
+        "offset": 164,
+        "default": "CustomLibMaterialName",
+        "key": "CustomLibMaterialName",
+        "width": 4
+      },
+      {
+        "name": "CustomTexCoord",
+        "type": "Boolean",
+        "offset": 168,
+        "default": "CustomTexCoord",
+        "key": "CustomTexCoord",
+        "width": 1
+      },
+      {
+        "name": "CustomTexCoordScale",
+        "type": "Single",
+        "offset": 172,
+        "default": "CustomTexCoordScale",
+        "key": "CustomTexCoordScale",
+        "width": 4
+      },
+      {
+        "name": "CustomTexReflectMatrix",
+        "type": "Boolean",
+        "offset": 176,
+        "default": "CustomTexReflectMatrix",
+        "key": "CustomTexReflectMatrix",
+        "width": 1
+      },
+      {
+        "name": "CustomTexReflectMatrixUnit",
+        "type": "Integer",
+        "offset": 180,
+        "default": "CustomTexReflectMatrixUnit",
+        "key": "CustomTexReflectMatrixUnit",
+        "width": 4
+      },
+      {
+        "name": "CustomUseUniforms",
+        "type": "Boolean",
+        "offset": 184,
+        "default": "CustomUseUniforms",
+        "key": "CustomUseUniforms",
+        "width": 1
+      },
+      {
+        "name": "HeightMapEnable",
+        "type": "Boolean",
+        "offset": 185,
+        "default": "HeightMapEnable",
+        "key": "HeightMapEnable",
+        "width": 1
+      },
+      {
+        "name": "HeightMapTexUnit",
+        "type": "Integer",
+        "offset": 188,
+        "default": "HeightMapTexUnit",
+        "key": "HeightMapTexUnit",
+        "width": 4
+      },
+      {
+        "name": "ShadowMapEnable",
+        "type": "Boolean",
+        "offset": 192,
+        "default": "ShadowMapEnable",
+        "key": "ShadowMapEnable",
+        "width": 1
+      },
+      {
+        "name": "MirrorTexUnit",
+        "type": "Integer",
+        "offset": 200,
+        "default": "MirrorTexUnit",
+        "key": "MirrorTexUnit",
+        "width": 4
+      },
+      {
+        "name": "NormalTexUnit",
+        "type": "Integer",
+        "offset": 204,
+        "default": "NormalTexUnit",
+        "key": "NormalTexUnit",
+        "width": 4
+      },
+      {
+        "name": "DiffuseTexUnit",
+        "type": "Integer",
+        "offset": 208,
+        "default": "DiffuseTexUnit",
+        "key": "DiffuseTexUnit",
+        "width": 4
+      },
+      {
+        "name": "BlendingMode",
+        "type": "Byte",
+        "offset": 212,
+        "width": 1
+      },
+      {
+        "name": "DiffuseTexScale0",
+        "type": "TFloat4",
+        "offset": 216,
+        "default": "DiffuseTexScale0",
+        "key": "DiffuseTexScale0",
+        "width": 16
+      },
+      {
+        "name": "DiffuseTexScale1",
+        "type": "TFloat4",
+        "offset": 232,
+        "default": "DiffuseTexScale1",
+        "key": "DiffuseTexScale1",
+        "width": 16
+      },
+      {
+        "name": "TextureCombiners",
+        "type": "AnsiString",
+        "offset": 248,
+        "default": "TextureCombiners",
+        "key": "TextureCombiners",
+        "width": 4
+      },
+      {
+        "name": "CustomUniforms",
+        "type": "Pointer",
+        "offset": 152,
+        "width": 4
+      },
+      {
+        "name": "ShaderUniforms",
+        "type": "Pointer",
+        "offset": 196,
+        "width": 4
+      }
+    ],
+    "extent": 252,
+    "native_owning_size_proved": false
+  }
+]

@@ -100,6 +100,8 @@
     "decomp/experiments/save-replay-42/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/scene-profiles-62/edit-demo.json": "decomp/experiments/scene-profiles-62/edit_demo.py",
     "decomp/experiments/scene-profiles-62/proof.json": "decomp/experiments/scene-profiles-62/verify.py",
+    "decomp/experiments/scene-resource-parameters-62/edit-demo.json": "decomp/experiments/scene-resource-parameters-62/edit_demo.py",
+    "decomp/experiments/scene-resource-parameters-62/proof.json": "decomp/experiments/scene-resource-parameters-62/verify.py",
     "decomp/experiments/script-api-58/edit-demo.json": "decomp/experiments/script-api-58/edit_demo.py",
     "decomp/experiments/script-api-58/proof.json": "decomp/experiments/script-api-58/verify.py",
     "decomp/experiments/script-gameplay-59/edit-demo.json": "decomp/experiments/script-gameplay-59/edit_demo.py",
@@ -207,6 +209,8 @@
     "decomp/experiments/save-replay-42/proof.json",
     "decomp/experiments/scene-profiles-62/edit-demo.json",
     "decomp/experiments/scene-profiles-62/proof.json",
+    "decomp/experiments/scene-resource-parameters-62/edit-demo.json",
+    "decomp/experiments/scene-resource-parameters-62/proof.json",
     "decomp/experiments/script-api-58/edit-demo.json",
     "decomp/experiments/script-api-58/proof.json",
     "decomp/experiments/script-gameplay-59/edit-demo.json",
@@ -27861,6 +27865,25 @@
     {
       "indexed_ranges": [
         [
+          6163660,
+          6164453
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          6163660,
+          6164466
+        ]
+      ],
+      "va": 6163660
+    },
+    {
+      "indexed_ranges": [
+        [
           6166960,
           6166967
         ]
@@ -27875,6 +27898,25 @@
         ]
       ],
       "va": 6166960
+    },
+    {
+      "indexed_ranges": [
+        [
+          6167988,
+          6168541
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          6167988,
+          6168554
+        ]
+      ],
+      "va": 6167988
     },
     {
       "indexed_ranges": [
@@ -80476,6 +80518,25 @@
     {
       "indexed_ranges": [
         [
+          7129132,
+          7129504
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          7129132,
+          7129504
+        ]
+      ],
+      "va": 7129132
+    },
+    {
+      "indexed_ranges": [
+        [
           7136244,
           7136247
         ]
@@ -90073,6 +90134,25 @@
     {
       "indexed_ranges": [
         [
+          7509404,
+          7509805
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          7509404,
+          7509805
+        ]
+      ],
+      "va": 7509404
+    },
+    {
+      "indexed_ranges": [
+        [
           7514012,
           7514227
         ]
@@ -90125,6 +90205,25 @@
         ]
       ],
       "va": 7533900
+    },
+    {
+      "indexed_ranges": [
+        [
+          7537816,
+          7538380
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          7537816,
+          7538396
+        ]
+      ],
+      "va": 7537816
     },
     {
       "indexed_ranges": [
@@ -92542,6 +92641,25 @@
     {
       "indexed_ranges": [
         [
+          7670896,
+          7677117
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          7670896,
+          7677131
+        ]
+      ],
+      "va": 7670896
+    },
+    {
+      "indexed_ranges": [
+        [
           7682040,
           7682059
         ]
@@ -92712,6 +92830,25 @@
     {
       "indexed_ranges": [
         [
+          7686092,
+          7686651
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          7686092,
+          7686666
+        ]
+      ],
+      "va": 7686092
+    },
+    {
+      "indexed_ranges": [
+        [
           7717744,
           7717751
         ]
@@ -92762,6 +92899,25 @@
         ]
       ],
       "va": 7717760
+    },
+    {
+      "indexed_ranges": [
+        [
+          7717768,
+          7718561
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          7717768,
+          7718576
+        ]
+      ],
+      "va": 7717768
     },
     {
       "indexed_ranges": [
@@ -99374,6 +99530,44 @@
     {
       "indexed_ranges": [
         [
+          8287584,
+          8288184
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          8287584,
+          8288198
+        ]
+      ],
+      "va": 8287584
+    },
+    {
+      "indexed_ranges": [
+        [
+          8294488,
+          8296122
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          8294488,
+          8296136
+        ]
+      ],
+      "va": 8294488
+    },
+    {
+      "indexed_ranges": [
+        [
           8312516,
           8312517
         ]
@@ -102331,6 +102525,25 @@
         ]
       ],
       "va": 8724584
+    },
+    {
+      "indexed_ranges": [
+        [
+          8725144,
+          8726501
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scene-resource-parameters-62/proof.json",
+        "recovered/project.json:set123"
+      ],
+      "ranges": [
+        [
+          8725144,
+          8726515
+        ]
+      ],
+      "va": 8725144
     },
     {
       "indexed_ranges": [
@@ -110944,11 +111157,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 20.543076371803828,
-    "full_proved_bytes": 628385,
-    "indexed_bytes": 615729,
-    "outside_index_bytes": 12656,
-    "unique_bodies": 5883,
-    "unique_indexed_bodies": 5825
+    "byte_percentage": 21.005065296347528,
+    "full_proved_bytes": 642360,
+    "indexed_bytes": 629576,
+    "outside_index_bytes": 12784,
+    "unique_bodies": 5894,
+    "unique_indexed_bodies": 5836
   }
 }

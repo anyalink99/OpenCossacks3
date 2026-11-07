@@ -641,7 +641,7 @@ report is modified, and no installed game, Steam files, audio library or device 
 ## Render settings62
 
 Current total: **5,872 bodies /609,256 indexed /621,844 owned bytes =20.327112314%**;
-main: **5,792 bodies /604,430 indexed /616,978 owned =20.166098481%**.
+main: **5,792 bodies /604,430 indexed /617,018 owned =20.166098481%**.
 Six real Pascal methods add4,634 indexed /40 outside-index cleanup bytes.
 Shader paths/caches, HDR scalar/colour and river properties expose borrowed
 views and explicit retained native boundaries.48 negative controls,3,605 source
@@ -653,7 +653,7 @@ checks and253,520 mapped checks per complete EXE passed.
 ## Scene profiles62
 
 Current total: **5,883 bodies /615,729 indexed /628,385 owned bytes =20.543076372%**;
-main: **5,803 bodies /610,903 indexed /623,519 owned =20.382062538%**.
+main: **5,803 bodies /610,903 indexed /623,559 owned =20.382062538%**.
 Eleven actual Pascal readers contribute6,473 indexed /68 outside-index cleanup
 bytes.104 negative controls,297,792 source CPU checks and411,095 mapped checks
 per complete baseline/edited EXE passed. The edit changes one fallback-field
@@ -661,3 +661,22 @@ offset byte. Read-only native flag data and parser/state/list/conversion service
 remain explicit boundaries. No installed function or old checker is patched.
 [API and limits](recovered/pascal-scene-profiles/README.md),
 [evidence](experiments/scene-profiles-62/README.md).
+
+
+## Scene resource parameters62
+
+Current total: **5,894 bodies /629,576 indexed /642,360 owned bytes =21.005065296%**;
+main: **5,814 bodies /624,750 indexed /637,534 owned =20.844051463%**.
+Eleven actual Pascal bodies add13,847 indexed /128 outside-index cleanup bytes.
+The task62 total is73 functions /50,406 new indexed /50,755 owned /349 outside.
+94 negative controls and151,070 owned source checks passed. A genuine Pascal
+default-field edit changes one complete-EXE byte; each mapped image passes
+508,213 checks of the whole6235-byte reader.112 explicit service/RTL callbacks
+and four global-cell redirections model retained dependencies; the selected
+target body is unchanged. No old checker/frozen report or installed game changes.
+[API and boundaries](recovered/pascal-scene-resource-parameters/README.md),
+[evidence and limitations](experiments/scene-resource-parameters-62/README.md).
+
+The earlier render/profile main-owned byte lines had an arithmetic typo of40
+bytes; they are corrected above to617,018 and623,559. Evidence and coverage are
+unchanged by that documentation correction.

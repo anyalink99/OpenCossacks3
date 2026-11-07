@@ -1,0 +1,36 @@
+{
+  "after": [
+    16
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    4
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    7671085
+  ],
+  "edited_sha256": "0f8d456c269c2612bd3169687f8591ce2af3dc63fc2b436889d47dd1ed014a99",
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 508213,
+      "file_services_are_models": true,
+      "resource_cases": 36
+    },
+    "boundary_entry_patches": 112,
+    "edited": {
+      "checks": 508213,
+      "file_services_are_models": true,
+      "resource_cases": 36
+    },
+    "retained_global_cell_redirections": 4,
+    "scope": "Actual6235-byte resource reader from each complete EXE; HIGHLOW relocation,36 owned graph/stream/parser cases, exact filenames/receivers, script-node visibility, font virtual callbacks,149 string temporaries and normal-path SEH/stack/four nonvolatile registers. Only explicit external service/RTL entries and four retained global reference cells are redirected. Selected resource function bytes stay unchanged. No PE entry, real VFS/scripts/engine/GPU, native owning lifetime, exception unwinding or game.",
+    "selected_function_patches": 0
+  },
+  "module": "scene-resource-parameters-62-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal Name fallback redirection to ProfileName changes one complete-EXE byte. The complete6235-byte resource reader executes in an owned graph, with explicit native/RTL service callbacks and four retained global-cell redirections. Selected target function bytes stay unchanged; no real VFS, scripts, PE entry, game or rendering",
+  "size": 5768048
+}

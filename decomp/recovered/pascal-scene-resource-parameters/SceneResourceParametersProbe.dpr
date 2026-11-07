@@ -1,0 +1,40 @@
+library SceneResourceParametersProbe;
+uses ResourceProfile,TerrainUIProfiles,MaterialPlacementProfiles,SkyParameters,WaterParameters;
+var Keep:array[0..10]of Pointer;
+ V0:TResourceProfileView;
+ V1:TTerrainStampProfileView;
+ V2:TTerrainPatternProfileView;
+ V3:TCastlePlacementProfileView;
+ V4:TUIQueryProfileView;
+ V5:TUIWindowProfileView;
+ V6:TMaterialParameterView;
+ V7:TDecalPlacementProfileView;
+ V8:TEnvironmentSkyProfileView;
+ V9:TLightSourceManagerView;
+ V10:TWaterParameterView;
+begin
+ Keep[0]:=Pointer(TResourceProfileView);
+ Keep[1]:=Pointer(TTerrainStampProfileView);
+ Keep[2]:=Pointer(TTerrainPatternProfileView);
+ Keep[3]:=Pointer(TCastlePlacementProfileView);
+ Keep[4]:=Pointer(TUIQueryProfileView);
+ Keep[5]:=Pointer(TUIWindowProfileView);
+ Keep[6]:=Pointer(TMaterialParameterView);
+ Keep[7]:=Pointer(TDecalPlacementProfileView);
+ Keep[8]:=Pointer(TEnvironmentSkyProfileView);
+ Keep[9]:=Pointer(TLightSourceManagerView);
+ Keep[10]:=Pointer(TWaterParameterView);
+ if ParamCount=-1 then begin
+ V0.LoadFromDefinition(nil,False);
+ V1.LoadFromValues(nil);
+ V2.LoadFromValues(nil);
+ V3.LoadFromValues(nil);
+ V4.LoadFromValues(nil);
+ V5.LoadFromValues(nil);
+ V6.LoadFromValues(nil);
+ V7.LoadFromValues(nil);
+ V8.LoadFromValues(nil);
+ V9.LoadFromValues(nil);
+ V10.LoadFromValues(nil);
+ end;
+end.

@@ -1,0 +1,2858 @@
+{
+  "resourceprofile62": {
+    "operations": [
+      {
+        "va": 7671028,
+        "source": " OnLoadScriptFileName:=ReadText(Values,'OnLoadScriptFileName',OnLoadScriptFileName);",
+        "key": "OnLoadScriptFileName"
+      },
+      {
+        "va": 7671028.5,
+        "source": " ActiveDefinitionValues:=Values;ExecuteScriptFile(GetScriptRoot,OnLoadScriptFileName);ActiveDefinitionValues:=nil;"
+      },
+      {
+        "va": 7671093,
+        "source": " Name:=ReadText(Values,'Name',Name);",
+        "key": "Name"
+      },
+      {
+        "va": 7671123,
+        "source": " ProfileName:=ReadText(Values,'ProfileName',ProfileName);",
+        "key": "ProfileName"
+      },
+      {
+        "va": 7671153,
+        "source": " DirPath:=ReadText(Values,'DirPath',DirPath);",
+        "key": "DirPath"
+      },
+      {
+        "va": 7671183,
+        "source": " RacesFileName:=ReadText(Values,'RacesFileName',RacesFileName);",
+        "key": "RacesFileName"
+      },
+      {
+        "va": 7671213,
+        "source": " TileBlocksLibMatFileName:=ReadText(Values,'TileBlocksLibMatFileName',TileBlocksLibMatFileName);",
+        "key": "TileBlocksLibMatFileName"
+      },
+      {
+        "va": 7671243,
+        "source": " TileBlockLibraryFileName:=ReadText(Values,'TileBlockLibraryFileName',TileBlockLibraryFileName);",
+        "key": "TileBlockLibraryFileName"
+      },
+      {
+        "va": 7671273,
+        "source": " CliffBlockSetLibraryFileName:=ReadText(Values,'CliffBlockSetLibraryFileName',CliffBlockSetLibraryFileName);",
+        "key": "CliffBlockSetLibraryFileName"
+      },
+      {
+        "va": 7671303,
+        "source": " CliffBlockSetLibraryMaterialsFileName:=ReadText(Values,'CliffBlockSetLibraryMaterialsFileName',CliffBlockSetLibraryMaterialsFileName);",
+        "key": "CliffBlockSetLibraryMaterialsFileName"
+      },
+      {
+        "va": 7671333,
+        "source": " WaterLibraryFileName:=ReadText(Values,'WaterLibraryFileName',WaterLibraryFileName);",
+        "key": "WaterLibraryFileName"
+      },
+      {
+        "va": 7671363,
+        "source": " CoverManagerFileName:=ReadText(Values,'CoverManagerFileName',CoverManagerFileName);",
+        "key": "CoverManagerFileName"
+      },
+      {
+        "va": 7671393,
+        "source": " BloomCollectionFileName:=ReadText(Values,'BloomCollectionFileName',BloomCollectionFileName);",
+        "key": "BloomCollectionFileName"
+      },
+      {
+        "va": 7671423,
+        "source": " HDRCollectionFileName:=ReadText(Values,'HDRCollectionFileName',HDRCollectionFileName);",
+        "key": "HDRCollectionFileName"
+      },
+      {
+        "va": 7671453,
+        "source": " TerrainSetLibraryFileName:=ReadText(Values,'TerrainSetLibraryFileName',TerrainSetLibraryFileName);",
+        "key": "TerrainSetLibraryFileName"
+      },
+      {
+        "va": 7671483,
+        "source": " SeasonSetLibraryFileName:=ReadText(Values,'SeasonSetLibraryFileName',SeasonSetLibraryFileName);",
+        "key": "SeasonSetLibraryFileName"
+      },
+      {
+        "va": 7671513,
+        "source": " DecalCollectionFileName:=ReadText(Values,'DecalCollectionFileName',DecalCollectionFileName);",
+        "key": "DecalCollectionFileName"
+      },
+      {
+        "va": 7671543,
+        "source": " DecalCollectionMaterialFileName:=ReadText(Values,'DecalCollectionMaterialFileName',DecalCollectionMaterialFileName);",
+        "key": "DecalCollectionMaterialFileName"
+      },
+      {
+        "va": 7671573,
+        "source": " EnvironmentFileName:=ReadText(Values,'EnvironmentFileName',EnvironmentFileName);",
+        "key": "EnvironmentFileName"
+      },
+      {
+        "va": 7671603,
+        "source": " ButtonCollectionFileName:=ReadText(Values,'ButtonCollectionFileName',ButtonCollectionFileName);",
+        "key": "ButtonCollectionFileName"
+      },
+      {
+        "va": 7671633,
+        "source": " ButtonCollectionMaterialFileName:=ReadText(Values,'ButtonCollectionMaterialFileName',ButtonCollectionMaterialFileName);",
+        "key": "ButtonCollectionMaterialFileName"
+      },
+      {
+        "va": 7671666,
+        "source": " CursorsCollectionFileName:=ReadText(Values,'CursorsCollectionFileName',CursorsCollectionFileName);",
+        "key": "CursorsCollectionFileName"
+      },
+      {
+        "va": 7671702,
+        "source": " FontsCollectionFileName:=ReadText(Values,'FontsCollectionFileName',FontsCollectionFileName);",
+        "key": "FontsCollectionFileName"
+      },
+      {
+        "va": 7671738,
+        "source": " WideFontCollectionFileName:=ReadText(Values,'WideFontCollectionFileName',WideFontCollectionFileName);",
+        "key": "WideFontCollectionFileName"
+      },
+      {
+        "va": 7671774,
+        "source": " ProgressBarCollectionFileName:=ReadText(Values,'ProgressBarCollectionFileName',ProgressBarCollectionFileName);",
+        "key": "ProgressBarCollectionFileName"
+      },
+      {
+        "va": 7671807,
+        "source": " SoundManagerFileName:=ReadText(Values,'SoundManagerFileName',SoundManagerFileName);",
+        "key": "SoundManagerFileName"
+      },
+      {
+        "va": 7671837,
+        "source": " SoundLibraryCollectionFileName:=ReadText(Values,'SoundLibraryCollectionFileName',SoundLibraryCollectionFileName);",
+        "key": "SoundLibraryCollectionFileName"
+      },
+      {
+        "va": 7671870,
+        "source": " SoundLibraryAmbientName:=ReadText(Values,'SoundLibraryAmbientName',SoundLibraryAmbientName);",
+        "key": "SoundLibraryAmbientName"
+      },
+      {
+        "va": 7671906,
+        "source": " SoundLibraryVolumesName:=ReadText(Values,'SoundLibraryVolumesName',SoundLibraryVolumesName);",
+        "key": "SoundLibraryVolumesName"
+      },
+      {
+        "va": 7671942,
+        "source": " PFXCollectionFileName:=ReadText(Values,'PFXCollectionFileName',PFXCollectionFileName);",
+        "key": "PFXCollectionFileName"
+      },
+      {
+        "va": 7671978,
+        "source": " PFXSourceLibraryFileName:=ReadText(Values,'PFXSourceLibraryFileName',PFXSourceLibraryFileName);",
+        "key": "PFXSourceLibraryFileName"
+      },
+      {
+        "va": 7672014,
+        "source": " MaterialLibraryInterfaceCollectionFileName:=ReadText(Values,'MaterialLibraryInterfaceCollectionFileName',MaterialLibraryInterfaceCollectionFileName);",
+        "key": "MaterialLibraryInterfaceCollectionFileName"
+      },
+      {
+        "va": 7672053,
+        "source": " LODActorLibraryFileName:=ReadText(Values,'LODActorLibraryFileName',LODActorLibraryFileName);",
+        "key": "LODActorLibraryFileName"
+      },
+      {
+        "va": 7672095,
+        "source": " LODActorAnimationGroupsRuleFileName:=ReadText(Values,'LODActorAnimationGroupsRuleFileName',LODActorAnimationGroupsRuleFileName);",
+        "key": "LODActorAnimationGroupsRuleFileName"
+      },
+      {
+        "va": 7672137,
+        "source": " MiniMapFileName:=ReadText(Values,'MiniMapFileName',MiniMapFileName);",
+        "key": "MiniMapFileName"
+      },
+      {
+        "va": 7672179,
+        "source": " BaseControlFileName:=ReadText(Values,'BaseControlFileName',BaseControlFileName);",
+        "key": "BaseControlFileName"
+      },
+      {
+        "va": 7672221,
+        "source": " GenMapZonesFileName:=ReadText(Values,'GenMapZonesFileName',GenMapZonesFileName);",
+        "key": "GenMapZonesFileName"
+      },
+      {
+        "va": 7672263,
+        "source": " GenClimaticZonesFileName:=ReadText(Values,'GenClimaticZonesFileName',GenClimaticZonesFileName);",
+        "key": "GenClimaticZonesFileName"
+      },
+      {
+        "va": 7672305,
+        "source": " GenMapObjectsSettingsFileName:=ReadText(Values,'GenMapObjectsSettingsFileName',GenMapObjectsSettingsFileName);",
+        "key": "GenMapObjectsSettingsFileName"
+      },
+      {
+        "va": 7672347,
+        "source": " GenConfigFileName:=ReadText(Values,'GenConfigFileName',GenConfigFileName);",
+        "key": "GenConfigFileName"
+      },
+      {
+        "va": 7672389,
+        "source": " TileGroupsFileName:=ReadText(Values,'TileGroupsFileName',TileGroupsFileName);",
+        "key": "TileGroupsFileName"
+      },
+      {
+        "va": 7672431,
+        "source": " TileSubgroupsFileName:=ReadText(Values,'TileSubgroupsFileName',TileSubgroupsFileName);",
+        "key": "TileSubgroupsFileName"
+      },
+      {
+        "va": 7672473,
+        "source": " GenMapZonesFileName:=ReadText(Values,'GenMapZonesFileName',GenMapZonesFileName);",
+        "key": "GenMapZonesFileName"
+      },
+      {
+        "va": 7672515,
+        "source": " GenClimaticZonesFileName:=ReadText(Values,'GenClimaticZonesFileName',GenClimaticZonesFileName);",
+        "key": "GenClimaticZonesFileName"
+      },
+      {
+        "va": 7672557,
+        "source": " GenMapObjectsSettingsFileName:=ReadText(Values,'GenMapObjectsSettingsFileName',GenMapObjectsSettingsFileName);",
+        "key": "GenMapObjectsSettingsFileName"
+      },
+      {
+        "va": 7672599,
+        "source": " GenConfigFileName:=ReadText(Values,'GenConfigFileName',GenConfigFileName);",
+        "key": "GenConfigFileName"
+      },
+      {
+        "va": 7672641,
+        "source": " TileGroupsFileName:=ReadText(Values,'TileGroupsFileName',TileGroupsFileName);",
+        "key": "TileGroupsFileName"
+      },
+      {
+        "va": 7672683,
+        "source": " TileSubgroupsFileName:=ReadText(Values,'TileSubgroupsFileName',TileSubgroupsFileName);",
+        "key": "TileSubgroupsFileName"
+      },
+      {
+        "va": 7672725,
+        "source": " ObjectGroupsFileName:=ReadText(Values,'ObjectGroupsFileName',ObjectGroupsFileName);",
+        "key": "ObjectGroupsFileName"
+      },
+      {
+        "va": 7672767,
+        "source": " ZoneTilesFileName:=ReadText(Values,'ZoneTilesFileName',ZoneTilesFileName);",
+        "key": "ZoneTilesFileName"
+      },
+      {
+        "va": 7672809,
+        "source": " GenTerrainGlobalParamsFileName:=ReadText(Values,'GenTerrainGlobalParamsFileName',GenTerrainGlobalParamsFileName);",
+        "key": "GenTerrainGlobalParamsFileName"
+      },
+      {
+        "va": 7672851,
+        "source": " GenTerrainLocalParamsFileName:=ReadText(Values,'GenTerrainLocalParamsFileName',GenTerrainLocalParamsFileName);",
+        "key": "GenTerrainLocalParamsFileName"
+      },
+      {
+        "va": 7672893,
+        "source": " MapCoverCollectionFileName:=ReadText(Values,'MapCoverCollectionFileName',MapCoverCollectionFileName);",
+        "key": "MapCoverCollectionFileName"
+      },
+      {
+        "va": 7673061,
+        "source": " CastleTypesFileName:=ReadText(Values,'CastleTypesFileName',CastleTypesFileName);",
+        "key": "CastleTypesFileName"
+      },
+      {
+        "va": 7673103,
+        "source": " CastleVariationsFileName:=ReadText(Values,'CastleVariationsFileName',CastleVariationsFileName);",
+        "key": "CastleVariationsFileName"
+      },
+      {
+        "va": 7673145,
+        "source": " TileCollisionTagCollectionFileName:=ReadText(Values,'TileCollisionTagCollectionFileName',TileCollisionTagCollectionFileName);",
+        "key": "TileCollisionTagCollectionFileName"
+      },
+      {
+        "va": 7673187,
+        "source": " AngleCollisionTagCollectionFileName:=ReadText(Values,'AngleCollisionTagCollectionFileName',AngleCollisionTagCollectionFileName);",
+        "key": "AngleCollisionTagCollectionFileName"
+      },
+      {
+        "va": 7673229,
+        "source": " PatternCollectionFileName:=ReadText(Values,'PatternCollectionFileName',PatternCollectionFileName);",
+        "key": "PatternCollectionFileName"
+      },
+      {
+        "va": 7673273,
+        "source": " PatternRootDir:=ReadText(Values,'PatternRootDir',DefaultPatternRootDir);",
+        "key": "PatternRootDir"
+      },
+      {
+        "va": 7673317,
+        "source": " PatternRootExt:=ReadText(Values,'PatternRootExt',DefaultPatternRootExt);",
+        "key": "PatternRootExt"
+      },
+      {
+        "va": 7673359,
+        "source": " TileSeasonLibraryFileName:=ReadText(Values,'TileSeasonLibraryFileName',TileSeasonLibraryFileName);",
+        "key": "TileSeasonLibraryFileName"
+      },
+      {
+        "va": 7673401,
+        "source": " DecalSetListFileName:=ReadText(Values,'DecalSetListFileName',DecalSetListFileName);",
+        "key": "DecalSetListFileName"
+      },
+      {
+        "va": 7673443,
+        "source": " RiverDecalManagerFileName:=ReadText(Values,'RiverDecalManagerFileName',RiverDecalManagerFileName);",
+        "key": "RiverDecalManagerFileName"
+      },
+      {
+        "va": 7673653,
+        "source": " PreviewVideoLibraryFileName:=ReadText(Values,'PreviewVideoLibraryFileName',PreviewVideoLibraryFileName);",
+        "key": "PreviewVideoLibraryFileName"
+      },
+      {
+        "va": 7673708,
+        "source": " SetBrushMaterialLibraryFileName(Self,ReadText(Values,'BrushMaterialLibraryFileName',GetBrushMaterialLibraryFileName(Self)));",
+        "key": "BrushMaterialLibraryFileName"
+      },
+      {
+        "va": 7673759,
+        "source": " SetPFXMaterialLibraryFileName(Self,ReadText(Values,'PFXMaterialLibraryFileName',GetPFXMaterialLibraryFileName(Self)));",
+        "key": "PFXMaterialLibraryFileName"
+      },
+      {
+        "va": 7673797,
+        "source": " SetSelectionBrushFileName(Self,ReadText(Values,'SelectionBrushFileName',SelectionBrushFileName));",
+        "key": "SelectionBrushFileName"
+      },
+      {
+        "va": 7673835,
+        "source": " SetStretchBrushFileName(Self,ReadText(Values,'StretchBrushFileName',StretchBrushFileName));",
+        "key": "StretchBrushFileName"
+      },
+      {
+        "va": 7673873,
+        "source": " SetArrowBrushFileName(Self,ReadText(Values,'ArrowBrushFileName',ArrowBrushFileName));",
+        "key": "ArrowBrushFileName"
+      },
+      {
+        "va": 7673911,
+        "source": " SetCameraElasticFileName(Self,ReadText(Values,'CameraElasticFileName',CameraElasticFileName));",
+        "key": "CameraElasticFileName"
+      },
+      {
+        "va": 7673949,
+        "source": " ProgressBarLoadName:=ReadText(Values,'ProgressBarLoadName',ProgressBarLoadName);",
+        "key": "ProgressBarLoadName"
+      },
+      {
+        "va": 7673991,
+        "source": " ProgressBarSaveName:=ReadText(Values,'ProgressBarSaveName',ProgressBarSaveName);",
+        "key": "ProgressBarSaveName"
+      },
+      {
+        "va": 7674046,
+        "source": " SetUserStateMachineFileName(Self,ReadText(Values,'UserStateMachineFileName',GetUserStateMachineFileName(Self)));",
+        "key": "UserStateMachineFileName"
+      },
+      {
+        "va": 7674087,
+        "source": " SetLocaleTableFileName(Self,ReadText(Values,'LocaleTableFileName',LocaleTable.FileName));",
+        "key": "LocaleTableFileName"
+      },
+      {
+        "va": 7674128,
+        "source": " SetWideTableFileName(Self,ReadText(Values,'WideTableFileName',WideTable.FileName));",
+        "key": "WideTableFileName"
+      },
+      {
+        "va": 7674166,
+        "source": " DMScriptGlobalFileName:=ReadText(Values,'DMScriptGlobalFileName',DMScriptGlobalFileName);",
+        "key": "DMScriptGlobalFileName"
+      },
+      {
+        "va": 7674204,
+        "source": " LoadTrackPoints(TrackPoints,ReadText(Values,'TrackPointLibraryFileName',''));",
+        "key": "TrackPointLibraryFileName"
+      },
+      {
+        "va": 7674242,
+        "source": " LoadAnimations(Animations,ReadText(Values,'AnimationsLibraryFileName',''));",
+        "key": "AnimationsLibraryFileName"
+      },
+      {
+        "va": 7674280,
+        "source": " SetLightShaderFileName(Self,ReadText(Values,'LightShaderFileName',''));",
+        "key": "LightShaderFileName"
+      },
+      {
+        "va": 7674318,
+        "source": " LightPatternsLibraryFileName:=ReadText(Values,'LightPatternsLibraryFileName',LightPatternsLibraryFileName);",
+        "key": "LightPatternsLibraryFileName"
+      },
+      {
+        "va": 7674360,
+        "source": " GlobalMapSettingsFileName:=ReadText(Values,'GlobalMapSettingsFileName',GlobalMapSettingsFileName);",
+        "key": "GlobalMapSettingsFileName"
+      },
+      {
+        "va": 7674405,
+        "source": " SetLocaleTableListFileName(Self,ReadText(Values,'LocaleTableListFileName',LocaleTableList.FileName));",
+        "key": "LocaleTableListFileName"
+      },
+      {
+        "va": 7674446,
+        "source": " SetWideTableListFileName(Self,ReadText(Values,'WideTableListFileName',WideTableList.FileName));",
+        "key": "WideTableListFileName"
+      },
+      {
+        "va": 7674497,
+        "source": " SetPHDRMaterialLibraryFileName(Self,ReadText(Values,'PHDRMaterialLibraryFileName',GetPHDRMaterialLibraryFileName(Self)));",
+        "key": "PHDRMaterialLibraryFileName"
+      },
+      {
+        "va": 7674548,
+        "source": " SetPHDRShaderLibFileName(Self,ReadText(Values,'PHDRShaderLibFileName',GetPHDRShaderLibFileName(Self)));",
+        "key": "PHDRShaderLibFileName"
+      },
+      {
+        "va": 7674586,
+        "source": " ObjectGroupsFileName:=ReadText(Values,'ObjectGroupsFileName',ObjectGroupsFileName);",
+        "key": "ObjectGroupsFileName"
+      },
+      {
+        "va": 7674641,
+        "source": " SetMapStateMachineFileName(Self,ReadText(Values,'MapStateMachineFileName',GetMapStateMachineFileName(Self)));",
+        "key": "MapStateMachineFileName"
+      },
+      {
+        "va": 7674692,
+        "source": " SetMapInitState(Self,ReadText(Values,'MapInitState',GetMapInitState(Self)));",
+        "key": "MapInitState"
+      },
+      {
+        "va": 7674743,
+        "source": " SetMapSaveState(Self,ReadText(Values,'MapSaveState',GetMapSaveState(Self)));",
+        "key": "MapSaveState"
+      },
+      {
+        "va": 7674794,
+        "source": " SetMapLoadState(Self,ReadText(Values,'MapLoadState',GetMapLoadState(Self)));",
+        "key": "MapLoadState"
+      },
+      {
+        "va": 7674845,
+        "source": " SetMapLoadFullState(Self,ReadText(Values,'MapLoadFullState',GetMapLoadFullState(Self)));",
+        "key": "MapLoadFullState"
+      },
+      {
+        "va": 7675033,
+        "source": " HelloScreenLocale:=ReadText(Values,'HelloScreenLocale',HelloScreenLocale);",
+        "key": "HelloScreenLocale"
+      },
+      {
+        "va": 7675073,
+        "source": " DisplayMode:=Byte(NameIndex(DisplayModeNames,ReadText(Values,'DisplayMode',''),0));",
+        "key": "DisplayMode"
+      },
+      {
+        "va": 7672927,
+        "source": " if Trim(GenTerrainGlobalParamsFileName)='' then GenTerrainGlobalParamsFileName:='.\\data\\generator\\globalparams.cfg';"
+      },
+      {
+        "va": 7672969,
+        "source": " if Trim(GenTerrainLocalParamsFileName)='' then GenTerrainLocalParamsFileName:='.\\data\\generator\\localparams.cfg';"
+      },
+      {
+        "va": 7673011,
+        "source": " if Trim(MapCoverCollectionFileName)='' then MapCoverCollectionFileName:='.\\data\\generator\\mapcover.cfg';"
+      },
+      {
+        "va": 7673477,
+        "source": " if Trim(PatternCollectionFileName)='' then PatternCollectionFileName:='.\\data\\pattern\\pattern.cfg';"
+      },
+      {
+        "va": 7673519,
+        "source": " if Trim(PatternRootDir)='' then PatternRootDir:='.\\data\\pattern\\';"
+      },
+      {
+        "va": 7673561,
+        "source": " if Trim(PatternRootExt)='' then PatternRootExt:='.pattern';"
+      },
+      {
+        "va": 7673603,
+        "source": " if Trim(TileSeasonLibraryFileName)='' then TileSeasonLibraryFileName:='.\\data\\tileseason\\tileseason.cfg';"
+      },
+      {
+        "va": 7674879,
+        "source": " SetMapStateMachineStore(Self,ReadBoolean(Values,'MapStateMachineStore',GetMapStateMachineStore(Self)));"
+      },
+      {
+        "va": 7674909,
+        "source": " SetMapStackStore(Self,ReadBoolean(Values,'MapStackStore',GetMapStackStore(Self)));"
+      },
+      {
+        "va": 7674939,
+        "source": " SetMapStateMachineReset(Self,ReadBoolean(Values,'MapStateMachineReset',GetMapStateMachineReset(Self)));"
+      },
+      {
+        "va": 7674969,
+        "source": " SetMapInfoStructStore(Self,ReadBoolean(Values,'MapInfoStructStore',GetMapInfoStructStore(Self)));"
+      },
+      {
+        "va": 7674999,
+        "source": " SetMapInfoStructReset(Self,ReadBoolean(Values,'MapInfoStructReset',GetMapInfoStructReset(Self)));"
+      }
+    ],
+    "classes": null
+  },
+  "terrainui62": {
+    "operations": null,
+    "classes": [
+      {
+        "va": 7717768,
+        "class_name": "TTerrainStampProfileView",
+        "fields": {
+          "20": {
+            "name": "Name",
+            "type": "AnsiString",
+            "offset": 20,
+            "default": "''",
+            "key": "Name",
+            "width": 4
+          },
+          "28": {
+            "name": "Width",
+            "type": "Integer",
+            "offset": 28,
+            "default": "0",
+            "key": "Width",
+            "width": 4
+          },
+          "32": {
+            "name": "Height",
+            "type": "Integer",
+            "offset": 32,
+            "default": "0",
+            "key": "Height",
+            "width": 4
+          },
+          "24": {
+            "name": "TilesStand",
+            "type": "Boolean",
+            "offset": 24,
+            "default": "True",
+            "key": "TilesStand",
+            "width": 1
+          },
+          "25": {
+            "name": "GameObjectsStand",
+            "type": "Boolean",
+            "offset": 25,
+            "default": "True",
+            "key": "GameObjectsStand",
+            "width": 1
+          },
+          "26": {
+            "name": "DecalsStand",
+            "type": "Boolean",
+            "offset": 26,
+            "default": "True",
+            "key": "DecalsStand",
+            "width": 1
+          },
+          "57": {
+            "name": "HeightFieldStand",
+            "type": "Boolean",
+            "offset": 57,
+            "default": "True",
+            "key": "HeightFieldStand",
+            "width": 1
+          },
+          "58": {
+            "name": "HeightFieldReplace",
+            "type": "Boolean",
+            "offset": 58,
+            "default": "False",
+            "key": "HeightFieldReplace",
+            "width": 1
+          },
+          "59": {
+            "name": "HeightFieldReplaceForWater",
+            "type": "Boolean",
+            "offset": 59,
+            "default": "False",
+            "key": "HeightFieldReplaceForWater",
+            "width": 1
+          },
+          "60": {
+            "name": "HeightFieldUseRndScale",
+            "type": "Boolean",
+            "offset": 60,
+            "default": "False",
+            "key": "HeightFieldUseRndScale",
+            "width": 1
+          },
+          "64": {
+            "name": "HeightFieldMinScale",
+            "type": "Single",
+            "offset": 64,
+            "default": "1.0",
+            "key": "HeightFieldMinScale",
+            "width": 4
+          },
+          "68": {
+            "name": "HeightFieldMaxScale",
+            "type": "Single",
+            "offset": 68,
+            "default": "1.0",
+            "key": "HeightFieldMaxScale",
+            "width": 4
+          },
+          "72": {
+            "name": "HeightFieldScale",
+            "type": "Single",
+            "offset": 72,
+            "default": "1.0",
+            "key": "HeightFieldScale",
+            "width": 4
+          },
+          "104": {
+            "name": "TerrainScale",
+            "type": "Single",
+            "offset": 104,
+            "default": "1.0",
+            "key": "TerrainScale",
+            "width": 4
+          },
+          "108": {
+            "name": "ObjectsScale",
+            "type": "Single",
+            "offset": 108,
+            "default": "1.0",
+            "key": "ObjectsScale",
+            "width": 4
+          },
+          "112": {
+            "name": "RotationAngle",
+            "type": "Single",
+            "offset": 112,
+            "default": "1.0",
+            "key": "RotationAngle",
+            "width": 4
+          },
+          "76": {
+            "name": "HeightFieldSmooth",
+            "type": "Boolean",
+            "offset": 76,
+            "default": "False",
+            "key": "HeightFieldSmooth",
+            "width": 1
+          },
+          "80": {
+            "name": "HeightFieldSmoothRadius",
+            "type": "Integer",
+            "offset": 80,
+            "default": "0",
+            "key": "HeightFieldSmoothRadius",
+            "width": 4
+          },
+          "84": {
+            "name": "HeightFieldSmoothFactor",
+            "type": "Integer",
+            "offset": 84,
+            "default": "0",
+            "key": "HeightFieldSmoothFactor",
+            "width": 4
+          },
+          "88": {
+            "name": "HeightFieldSmoothOffset",
+            "type": "Integer",
+            "offset": 88,
+            "default": "2",
+            "key": "HeightFieldSmoothOffset",
+            "width": 4
+          },
+          "128": {
+            "name": "PatternMaskStand",
+            "type": "Boolean",
+            "offset": 128,
+            "default": "False",
+            "key": "PatternMaskStand",
+            "width": 1
+          },
+          "129": {
+            "name": "PatternMaskReverceStand",
+            "type": "Boolean",
+            "offset": 129,
+            "default": "False",
+            "key": "PatternMaskReverceStand",
+            "width": 1
+          },
+          "130": {
+            "name": "CollisionStand",
+            "type": "Boolean",
+            "offset": 130,
+            "default": "True",
+            "key": "CollisionStand",
+            "width": 1
+          },
+          "116": {
+            "name": "OffsetX",
+            "type": "Single",
+            "offset": 116,
+            "default": "0.0",
+            "key": "OffsetX",
+            "width": 4
+          },
+          "120": {
+            "name": "OffsetZ",
+            "type": "Single",
+            "offset": 120,
+            "default": "0.0",
+            "key": "OffsetZ",
+            "width": 4
+          },
+          "124": {
+            "name": "ObjectsOffset",
+            "type": "Boolean",
+            "offset": 124,
+            "default": "False",
+            "key": "ObjectsOffset",
+            "width": 1
+          },
+          "125": {
+            "name": "ObjectsHeightOffset",
+            "type": "Boolean",
+            "offset": 125,
+            "default": "False",
+            "key": "ObjectsHeightOffset",
+            "width": 1
+          },
+          "126": {
+            "name": "IgnoreMatrix",
+            "type": "Boolean",
+            "offset": 126,
+            "default": "False",
+            "key": "IgnoreMatrix",
+            "width": 1
+          },
+          "127": {
+            "name": "ObjAutoOffset",
+            "type": "Boolean",
+            "offset": 127,
+            "default": "False",
+            "key": "ObjAutoOffset",
+            "width": 1
+          },
+          "92": {
+            "name": "HeightFieldMin",
+            "type": "Single",
+            "offset": 92,
+            "default": "1.0",
+            "key": "HeightFieldMin",
+            "width": 4
+          },
+          "96": {
+            "name": "HeightFieldMax",
+            "type": "Single",
+            "offset": 96,
+            "default": "1.0",
+            "key": "HeightFieldMax",
+            "width": 4
+          },
+          "100": {
+            "name": "HeightFieldOffset",
+            "type": "Single",
+            "offset": 100,
+            "default": "0.0",
+            "key": "HeightFieldOffset",
+            "width": 4
+          },
+          "132": {
+            "name": "NativeSeason",
+            "type": "Byte",
+            "offset": 132,
+            "width": 1
+          },
+          "133": {
+            "name": "Summer",
+            "type": "Boolean",
+            "offset": 133,
+            "default": "True",
+            "key": "Summer",
+            "width": 1
+          },
+          "134": {
+            "name": "Autumn",
+            "type": "Boolean",
+            "offset": 134,
+            "default": "True",
+            "key": "Autumn",
+            "width": 1
+          },
+          "135": {
+            "name": "Winter",
+            "type": "Boolean",
+            "offset": 135,
+            "default": "True",
+            "key": "Winter",
+            "width": 1
+          },
+          "136": {
+            "name": "Spring",
+            "type": "Boolean",
+            "offset": 136,
+            "default": "True",
+            "key": "Spring",
+            "width": 1
+          }
+        },
+        "operations": [
+          {
+            "va": 7717823,
+            "source": " Name:=ReadText(Values,'Name','');"
+          },
+          {
+            "va": 7717848,
+            "source": " Width:=ReadInteger(Values,'Width',0);"
+          },
+          {
+            "va": 7717865,
+            "source": " Height:=ReadInteger(Values,'Height',0);"
+          },
+          {
+            "va": 7717882,
+            "source": " TilesStand:=ReadBoolean(Values,'TilesStand',True);"
+          },
+          {
+            "va": 7717899,
+            "source": " GameObjectsStand:=ReadBoolean(Values,'GameObjectsStand',True);"
+          },
+          {
+            "va": 7717916,
+            "source": " DecalsStand:=ReadBoolean(Values,'DecalsStand',True);"
+          },
+          {
+            "va": 7717933,
+            "source": " HeightFieldStand:=ReadBoolean(Values,'HeightFieldStand',True);"
+          },
+          {
+            "va": 7717950,
+            "source": " HeightFieldReplace:=ReadBoolean(Values,'HeightFieldReplace',False);"
+          },
+          {
+            "va": 7717967,
+            "source": " HeightFieldReplaceForWater:=ReadBoolean(Values,'HeightFieldReplaceForWater',False);"
+          },
+          {
+            "va": 7717984,
+            "source": " HeightFieldUseRndScale:=ReadBoolean(Values,'HeightFieldUseRndScale',False);"
+          },
+          {
+            "va": 7718004,
+            "source": " HeightFieldMinScale:=ReadSingle(Values,'HeightFieldMinScale',1.0);"
+          },
+          {
+            "va": 7718025,
+            "source": " HeightFieldMaxScale:=ReadSingle(Values,'HeightFieldMaxScale',1.0);"
+          },
+          {
+            "va": 7718046,
+            "source": " HeightFieldScale:=ReadSingle(Values,'HeightFieldScale',1.0);"
+          },
+          {
+            "va": 7718067,
+            "source": " TerrainScale:=ReadSingle(Values,'TerrainScale',1.0);"
+          },
+          {
+            "va": 7718088,
+            "source": " ObjectsScale:=ReadSingle(Values,'ObjectsScale',1.0);"
+          },
+          {
+            "va": 7718109,
+            "source": " RotationAngle:=ReadSingle(Values,'RotationAngle',1.0);"
+          },
+          {
+            "va": 7718127,
+            "source": " HeightFieldSmooth:=ReadBoolean(Values,'HeightFieldSmooth',False);"
+          },
+          {
+            "va": 7718144,
+            "source": " HeightFieldSmoothRadius:=ReadInteger(Values,'HeightFieldSmoothRadius',0);"
+          },
+          {
+            "va": 7718161,
+            "source": " HeightFieldSmoothFactor:=ReadInteger(Values,'HeightFieldSmoothFactor',0);"
+          },
+          {
+            "va": 7718181,
+            "source": " HeightFieldSmoothOffset:=ReadInteger(Values,'HeightFieldSmoothOffset',2);"
+          },
+          {
+            "va": 7718198,
+            "source": " PatternMaskStand:=ReadBoolean(Values,'PatternMaskStand',False);"
+          },
+          {
+            "va": 7718218,
+            "source": " PatternMaskReverceStand:=ReadBoolean(Values,'PatternMaskReverceStand',False);"
+          },
+          {
+            "va": 7718238,
+            "source": " CollisionStand:=ReadBoolean(Values,'CollisionStand',True);"
+          },
+          {
+            "va": 7718258,
+            "source": " OffsetX:=ReadSingle(Values,'OffsetX',0.0);"
+          },
+          {
+            "va": 7718276,
+            "source": " OffsetZ:=ReadSingle(Values,'OffsetZ',0.0);"
+          },
+          {
+            "va": 7718294,
+            "source": " ObjectsOffset:=ReadBoolean(Values,'ObjectsOffset',False);"
+          },
+          {
+            "va": 7718311,
+            "source": " ObjectsHeightOffset:=ReadBoolean(Values,'ObjectsHeightOffset',False);"
+          },
+          {
+            "va": 7718328,
+            "source": " IgnoreMatrix:=ReadBoolean(Values,'IgnoreMatrix',False);"
+          },
+          {
+            "va": 7718345,
+            "source": " ObjAutoOffset:=ReadBoolean(Values,'ObjAutoOffset',False);"
+          },
+          {
+            "va": 7718365,
+            "source": " HeightFieldMin:=ReadSingle(Values,'HeightFieldMin',1.0);"
+          },
+          {
+            "va": 7718386,
+            "source": " HeightFieldMax:=ReadSingle(Values,'HeightFieldMax',1.0);"
+          },
+          {
+            "va": 7718404,
+            "source": " HeightFieldOffset:=ReadSingle(Values,'HeightFieldOffset',0.0);"
+          },
+          {
+            "va": 7718429,
+            "source": " NativeSeason:=DecodeSeason(ReadText(Values,'NativeSeason','Summer'));"
+          },
+          {
+            "va": 7718457,
+            "source": " Summer:=ReadBoolean(Values,'Summer',True);"
+          },
+          {
+            "va": 7718477,
+            "source": " Autumn:=ReadBoolean(Values,'Autumn',True);"
+          },
+          {
+            "va": 7718497,
+            "source": " Winter:=ReadBoolean(Values,'Winter',True);"
+          },
+          {
+            "va": 7718517,
+            "source": " Spring:=ReadBoolean(Values,'Spring',True);"
+          }
+        ],
+        "extent": 140
+      },
+      {
+        "va": 7537816,
+        "class_name": "TTerrainPatternProfileView",
+        "fields": {
+          "4": {
+            "name": "PatternName",
+            "type": "AnsiString",
+            "offset": 4,
+            "default": "''",
+            "key": "PatternName",
+            "width": 4
+          },
+          "8": {
+            "name": "Name",
+            "type": "AnsiString",
+            "offset": 8,
+            "default": "Name",
+            "key": "Name",
+            "width": 4
+          },
+          "16": {
+            "name": "MinHeight",
+            "type": "Single",
+            "offset": 16,
+            "default": "0.0",
+            "key": "MinHeight",
+            "width": 4
+          },
+          "20": {
+            "name": "MaxHeight",
+            "type": "Single",
+            "offset": 20,
+            "default": "0.0",
+            "key": "MaxHeight",
+            "width": 4
+          },
+          "24": {
+            "name": "Frequency",
+            "type": "Single",
+            "offset": 24,
+            "default": "0.0",
+            "key": "Frequency",
+            "width": 4
+          },
+          "28": {
+            "name": "MaxMapCount",
+            "type": "Integer",
+            "offset": 28,
+            "default": "0",
+            "key": "MaxMapCount",
+            "width": 4
+          },
+          "32": {
+            "name": "MaxBorderCount",
+            "type": "Integer",
+            "offset": 32,
+            "default": "0",
+            "key": "MaxBorderCount",
+            "width": 4
+          },
+          "36": {
+            "name": "MinAngle",
+            "type": "Single",
+            "offset": 36,
+            "default": "0.0",
+            "key": "MinAngle",
+            "width": 4
+          },
+          "40": {
+            "name": "MaxAngle",
+            "type": "Single",
+            "offset": 40,
+            "default": "0.0",
+            "key": "MaxAngle",
+            "width": 4
+          },
+          "44": {
+            "name": "MinDeltaHeight",
+            "type": "Single",
+            "offset": 44,
+            "default": "MinDeltaHeight",
+            "key": "MinDeltaHeight",
+            "width": 4
+          },
+          "48": {
+            "name": "MaxDeltaHeight",
+            "type": "Single",
+            "offset": 48,
+            "default": "MaxDeltaHeight",
+            "key": "MaxDeltaHeight",
+            "width": 4
+          },
+          "52": {
+            "name": "MinObjectAngle",
+            "type": "Single",
+            "offset": 52,
+            "default": "MinObjectAngle",
+            "key": "MinObjectAngle",
+            "width": 4
+          },
+          "56": {
+            "name": "MaxObjectAngle",
+            "type": "Single",
+            "offset": 56,
+            "default": "MaxObjectAngle",
+            "key": "MaxObjectAngle",
+            "width": 4
+          },
+          "60": {
+            "name": "OnMap",
+            "type": "Boolean",
+            "offset": 60,
+            "default": "False",
+            "key": "OnMap",
+            "width": 1
+          },
+          "61": {
+            "name": "OnBorder",
+            "type": "Boolean",
+            "offset": 61,
+            "default": "False",
+            "key": "OnBorder",
+            "width": 1
+          },
+          "62": {
+            "name": "NoIntersect",
+            "type": "Boolean",
+            "offset": 62,
+            "default": "False",
+            "key": "NoIntersect",
+            "width": 1
+          },
+          "63": {
+            "name": "NoObjectsOnBorder",
+            "type": "Boolean",
+            "offset": 63,
+            "default": "False",
+            "key": "NoObjectsOnBorder",
+            "width": 1
+          },
+          "64": {
+            "name": "BorderIntersect",
+            "type": "Boolean",
+            "offset": 64,
+            "default": "True",
+            "key": "BorderIntersect",
+            "width": 1
+          },
+          "65": {
+            "name": "ObjectAngleEnabled",
+            "type": "Boolean",
+            "offset": 65,
+            "default": "False",
+            "key": "ObjectAngleEnabled",
+            "width": 1
+          },
+          "66": {
+            "name": "LastStand",
+            "type": "Boolean",
+            "offset": 66,
+            "default": "False",
+            "key": "LastStand",
+            "width": 1
+          },
+          "67": {
+            "name": "RandomAngle",
+            "type": "Boolean",
+            "offset": 67,
+            "default": "True",
+            "key": "RandomAngle",
+            "width": 1
+          },
+          "88": {
+            "name": "Hint",
+            "type": "AnsiString",
+            "offset": 88,
+            "default": "Hint",
+            "key": "Hint",
+            "width": 4
+          },
+          "92": {
+            "name": "LocalZones",
+            "type": "Pointer",
+            "offset": 92,
+            "width": 4
+          }
+        },
+        "operations": [
+          {
+            "va": 7537867,
+            "source": " PatternName:=ReadText(Values,'PatternName','');"
+          },
+          {
+            "va": 7537897,
+            "source": " Name:=ReadText(Values,'Name',Name);"
+          },
+          {
+            "va": 7537922,
+            "source": " MinHeight:=ReadSingle(Values,'MinHeight',0.0);"
+          },
+          {
+            "va": 7537940,
+            "source": " MaxHeight:=ReadSingle(Values,'MaxHeight',0.0);"
+          },
+          {
+            "va": 7537958,
+            "source": " Frequency:=ReadSingle(Values,'Frequency',0.0);"
+          },
+          {
+            "va": 7537976,
+            "source": " MaxCount:=ReadInteger(Values,'MaxCount',0);"
+          },
+          {
+            "va": 7537992,
+            "source": " MaxMapCount:=ReadInteger(Values,'MaxMapCount',0);"
+          },
+          {
+            "va": 7538009,
+            "source": " MaxBorderCount:=ReadInteger(Values,'MaxBorderCount',0);"
+          },
+          {
+            "va": 7538026,
+            "source": " MinAngle:=ReadSingle(Values,'MinAngle',0.0);"
+          },
+          {
+            "va": 7538044,
+            "source": " MaxAngle:=ReadSingle(Values,'MaxAngle',0.0);"
+          },
+          {
+            "va": 7538063,
+            "source": " MinDeltaHeight:=ReadSingle(Values,'MinDeltaHeight',MinDeltaHeight);"
+          },
+          {
+            "va": 7538082,
+            "source": " MaxDeltaHeight:=ReadSingle(Values,'MaxDeltaHeight',MaxDeltaHeight);"
+          },
+          {
+            "va": 7538101,
+            "source": " MinObjectAngle:=ReadSingle(Values,'MinObjectAngle',MinObjectAngle);"
+          },
+          {
+            "va": 7538120,
+            "source": " MaxObjectAngle:=ReadSingle(Values,'MaxObjectAngle',MaxObjectAngle);"
+          },
+          {
+            "va": 7538138,
+            "source": " OnMap:=ReadBoolean(Values,'OnMap',False);"
+          },
+          {
+            "va": 7538155,
+            "source": " OnBorder:=ReadBoolean(Values,'OnBorder',False);"
+          },
+          {
+            "va": 7538172,
+            "source": " NoIntersect:=ReadBoolean(Values,'NoIntersect',False);"
+          },
+          {
+            "va": 7538189,
+            "source": " NoObjectsOnBorder:=ReadBoolean(Values,'NoObjectsOnBorder',False);"
+          },
+          {
+            "va": 7538206,
+            "source": " BorderIntersect:=ReadBoolean(Values,'BorderIntersect',True);"
+          },
+          {
+            "va": 7538223,
+            "source": " ObjectAngleEnabled:=ReadBoolean(Values,'ObjectAngleEnabled',False);"
+          },
+          {
+            "va": 7538240,
+            "source": " LastStand:=ReadBoolean(Values,'LastStand',False);"
+          },
+          {
+            "va": 7538257,
+            "source": " RandomAngle:=ReadBoolean(Values,'RandomAngle',True);"
+          },
+          {
+            "va": 7538279,
+            "source": " Hint:=ReadText(Values,'Hint',Hint);"
+          }
+        ],
+        "extent": 96
+      },
+      {
+        "va": 7509404,
+        "class_name": "TCastlePlacementProfileView",
+        "fields": {
+          "4": {
+            "name": "CastleName",
+            "type": "AnsiString",
+            "offset": 4,
+            "default": "CastleName",
+            "key": "CastleName",
+            "width": 4
+          },
+          "8": {
+            "name": "BlockName",
+            "type": "AnsiString",
+            "offset": 8,
+            "default": "BlockName",
+            "key": "BlockName",
+            "width": 4
+          },
+          "16": {
+            "name": "Frequency",
+            "type": "Single",
+            "offset": 16,
+            "default": "Frequency",
+            "key": "Frequency",
+            "width": 4
+          },
+          "20": {
+            "name": "MinHeight",
+            "type": "Single",
+            "offset": 20,
+            "default": "MinHeight",
+            "key": "MinHeight",
+            "width": 4
+          },
+          "24": {
+            "name": "MaxHeight",
+            "type": "Single",
+            "offset": 24,
+            "default": "MaxHeight",
+            "key": "MaxHeight",
+            "width": 4
+          },
+          "28": {
+            "name": "DeltaHeight",
+            "type": "Single",
+            "offset": 28,
+            "default": "DeltaHeight",
+            "key": "DeltaHeight",
+            "width": 4
+          },
+          "32": {
+            "name": "PlateauRadius",
+            "type": "Single",
+            "offset": 32,
+            "default": "PlateauRadius",
+            "key": "PlateauRadius",
+            "width": 4
+          },
+          "36": {
+            "name": "PlateauRadiusFactor",
+            "type": "Single",
+            "offset": 36,
+            "default": "PlateauRadiusFactor",
+            "key": "PlateauRadiusFactor",
+            "width": 4
+          },
+          "40": {
+            "name": "SmoothRadius",
+            "type": "Single",
+            "offset": 40,
+            "default": "SmoothRadius",
+            "key": "SmoothRadius",
+            "width": 4
+          },
+          "44": {
+            "name": "SmoothRadiusFactor",
+            "type": "Single",
+            "offset": 44,
+            "default": "SmoothRadiusFactor",
+            "key": "SmoothRadiusFactor",
+            "width": 4
+          },
+          "48": {
+            "name": "SmoothPasses",
+            "type": "Integer",
+            "offset": 48,
+            "default": "SmoothPasses",
+            "key": "SmoothPasses",
+            "width": 4
+          },
+          "52": {
+            "name": "FinalSmoothMinRadius",
+            "type": "Single",
+            "offset": 52,
+            "default": "FinalSmoothMinRadius",
+            "key": "FinalSmoothMinRadius",
+            "width": 4
+          },
+          "56": {
+            "name": "FinalSmoothMaxRadius",
+            "type": "Single",
+            "offset": 56,
+            "default": "FinalSmoothMaxRadius",
+            "key": "FinalSmoothMaxRadius",
+            "width": 4
+          },
+          "60": {
+            "name": "FinalSmoothPasses",
+            "type": "Integer",
+            "offset": 60,
+            "default": "FinalSmoothPasses",
+            "key": "FinalSmoothPasses",
+            "width": 4
+          },
+          "64": {
+            "name": "PatternMaskRadius",
+            "type": "Integer",
+            "offset": 64,
+            "default": "PatternMaskRadius",
+            "key": "PatternMaskRadius",
+            "width": 4
+          },
+          "68": {
+            "name": "Variations",
+            "type": "Pointer",
+            "offset": 68,
+            "width": 4
+          }
+        },
+        "operations": [
+          {
+            "va": 7509453,
+            "source": " CastleName:=ReadText(Values,'CastleName',CastleName);"
+          },
+          {
+            "va": 7509483,
+            "source": " BlockName:=ReadText(Values,'BlockName',BlockName);"
+          },
+          {
+            "va": 7509509,
+            "source": " Frequency:=ReadSingle(Values,'Frequency',Frequency);"
+          },
+          {
+            "va": 7509528,
+            "source": " MinHeight:=ReadSingle(Values,'MinHeight',MinHeight);"
+          },
+          {
+            "va": 7509547,
+            "source": " MaxHeight:=ReadSingle(Values,'MaxHeight',MaxHeight);"
+          },
+          {
+            "va": 7509566,
+            "source": " DeltaHeight:=ReadSingle(Values,'DeltaHeight',DeltaHeight);"
+          },
+          {
+            "va": 7509585,
+            "source": " PlateauRadius:=ReadSingle(Values,'PlateauRadius',PlateauRadius);"
+          },
+          {
+            "va": 7509604,
+            "source": " PlateauRadiusFactor:=ReadSingle(Values,'PlateauRadiusFactor',PlateauRadiusFactor);"
+          },
+          {
+            "va": 7509623,
+            "source": " SmoothRadius:=ReadSingle(Values,'SmoothRadius',SmoothRadius);"
+          },
+          {
+            "va": 7509642,
+            "source": " SmoothRadiusFactor:=ReadSingle(Values,'SmoothRadiusFactor',SmoothRadiusFactor);"
+          },
+          {
+            "va": 7509661,
+            "source": " SmoothPasses:=ReadInteger(Values,'SmoothPasses',SmoothPasses);"
+          },
+          {
+            "va": 7509679,
+            "source": " FinalSmoothMinRadius:=ReadSingle(Values,'FinalSmoothMinRadius',FinalSmoothMinRadius);"
+          },
+          {
+            "va": 7509698,
+            "source": " FinalSmoothMaxRadius:=ReadSingle(Values,'FinalSmoothMaxRadius',FinalSmoothMaxRadius);"
+          },
+          {
+            "va": 7509717,
+            "source": " FinalSmoothPasses:=ReadInteger(Values,'FinalSmoothPasses',FinalSmoothPasses);"
+          },
+          {
+            "va": 7509735,
+            "source": " PatternMaskRadius:=ReadInteger(Values,'PatternMaskRadius',PatternMaskRadius);"
+          }
+        ],
+        "extent": 72
+      },
+      {
+        "va": 6163660,
+        "class_name": "TUIQueryProfileView",
+        "fields": {
+          "8": {
+            "name": "ID",
+            "type": "AnsiString",
+            "offset": 8,
+            "default": "''",
+            "key": "ID",
+            "width": 4
+          },
+          "12": {
+            "name": "Table",
+            "type": "AnsiString",
+            "offset": 12,
+            "default": "''",
+            "key": "Table",
+            "width": 4
+          },
+          "16": {
+            "name": "Key",
+            "type": "AnsiString",
+            "offset": 16,
+            "default": "''",
+            "key": "Key",
+            "width": 4
+          },
+          "20": {
+            "name": "Enable",
+            "type": "Boolean",
+            "offset": 20,
+            "default": "True",
+            "key": "Enable",
+            "width": 1
+          },
+          "21": {
+            "name": "Visible",
+            "type": "Boolean",
+            "offset": 21,
+            "default": "True",
+            "key": "Visible",
+            "width": 1
+          },
+          "24": {
+            "name": "NextQuery",
+            "type": "AnsiString",
+            "offset": 24,
+            "default": "''",
+            "key": "NextQuery",
+            "width": 4
+          },
+          "28": {
+            "name": "Icon",
+            "type": "AnsiString",
+            "offset": 28,
+            "default": "''",
+            "key": "Icon",
+            "width": 4
+          },
+          "32": {
+            "name": "Style",
+            "type": "AnsiString",
+            "offset": 32,
+            "default": "''",
+            "key": "Style",
+            "width": 4
+          },
+          "36": {
+            "name": "OnParser",
+            "type": "AnsiString",
+            "offset": 36,
+            "default": "''",
+            "key": "OnParser",
+            "width": 4
+          },
+          "40": {
+            "name": "OnCreate",
+            "type": "AnsiString",
+            "offset": 40,
+            "default": "''",
+            "key": "OnCreate",
+            "width": 4
+          },
+          "44": {
+            "name": "OnSelect",
+            "type": "AnsiString",
+            "offset": 44,
+            "default": "''",
+            "key": "OnSelect",
+            "width": 4
+          },
+          "48": {
+            "name": "TagInteger",
+            "type": "Integer",
+            "offset": 48,
+            "default": "0",
+            "key": "TagInteger",
+            "width": 4
+          },
+          "52": {
+            "name": "TagString",
+            "type": "AnsiString",
+            "offset": 52,
+            "default": "''",
+            "key": "TagString",
+            "width": 4
+          },
+          "56": {
+            "name": "TagFloat",
+            "type": "Single",
+            "offset": 56,
+            "default": "0.0",
+            "key": "TagFloat",
+            "width": 4
+          },
+          "60": {
+            "name": "TargetObject",
+            "type": "AnsiString",
+            "offset": 60,
+            "default": "''",
+            "key": "TargetObject",
+            "width": 4
+          },
+          "64": {
+            "name": "TargetUniqID",
+            "type": "Integer",
+            "offset": 64,
+            "default": "0",
+            "key": "TargetUniqID",
+            "width": 4
+          },
+          "68": {
+            "name": "TargetPlayerName",
+            "type": "AnsiString",
+            "offset": 68,
+            "default": "''",
+            "key": "TargetPlayerName",
+            "width": 4
+          },
+          "72": {
+            "name": "TargetCustomName",
+            "type": "AnsiString",
+            "offset": 72,
+            "default": "''",
+            "key": "TargetCustomName",
+            "width": 4
+          },
+          "76": {
+            "name": "TargetQueryID",
+            "type": "AnsiString",
+            "offset": 76,
+            "default": "''",
+            "key": "TargetQueryID",
+            "width": 4
+          },
+          "80": {
+            "name": "TargetMarkerID",
+            "type": "Integer",
+            "offset": 80,
+            "default": "0",
+            "key": "TargetMarkerID",
+            "width": 4
+          },
+          "84": {
+            "name": "TargetDoCollide",
+            "type": "Boolean",
+            "offset": 84,
+            "default": "False",
+            "key": "TargetDoCollide",
+            "width": 1
+          },
+          "85": {
+            "name": "TargetDoUncollide",
+            "type": "Boolean",
+            "offset": 85,
+            "default": "False",
+            "key": "TargetDoUncollide",
+            "width": 1
+          },
+          "88": {
+            "name": "TargetOnCollide",
+            "type": "AnsiString",
+            "offset": 88,
+            "default": "''",
+            "key": "TargetOnCollide",
+            "width": 4
+          },
+          "92": {
+            "name": "TargetOnUncollide",
+            "type": "AnsiString",
+            "offset": 92,
+            "default": "''",
+            "key": "TargetOnUncollide",
+            "width": 4
+          },
+          "96": {
+            "name": "DisableQueryID",
+            "type": "AnsiString",
+            "offset": 96,
+            "default": "''",
+            "key": "DisableQueryID",
+            "width": 4
+          },
+          "100": {
+            "name": "DisableResultID",
+            "type": "AnsiString",
+            "offset": 100,
+            "default": "''",
+            "key": "DisableResultID",
+            "width": 4
+          },
+          "104": {
+            "name": "NextResultID",
+            "type": "AnsiString",
+            "offset": 104,
+            "default": "''",
+            "key": "NextResultID",
+            "width": 4
+          },
+          "108": {
+            "name": "Custom",
+            "type": "TOpaqueValueMap",
+            "offset": 108,
+            "width": 4
+          }
+        },
+        "operations": [
+          {
+            "va": 6163717,
+            "source": " ID:=ReadText(Values,'ID','');"
+          },
+          {
+            "va": 6163746,
+            "source": " Table:=ReadText(Values,'Table','');"
+          },
+          {
+            "va": 6163775,
+            "source": " Key:=ReadText(Values,'Key','');"
+          },
+          {
+            "va": 6163800,
+            "source": " Enable:=ReadBoolean(Values,'Enable',True);"
+          },
+          {
+            "va": 6163817,
+            "source": " Visible:=ReadBoolean(Values,'Visible',True);"
+          },
+          {
+            "va": 6163838,
+            "source": " NextQuery:=ReadText(Values,'NextQuery','');"
+          },
+          {
+            "va": 6163867,
+            "source": " Icon:=ReadText(Values,'Icon','');"
+          },
+          {
+            "va": 6163896,
+            "source": " Style:=ReadText(Values,'Style','');"
+          },
+          {
+            "va": 6163925,
+            "source": " OnParser:=ReadText(Values,'OnParser','');"
+          },
+          {
+            "va": 6163954,
+            "source": " OnCreate:=ReadText(Values,'OnCreate','');"
+          },
+          {
+            "va": 6163983,
+            "source": " OnSelect:=ReadText(Values,'OnSelect','');"
+          },
+          {
+            "va": 6164008,
+            "source": " TagInteger:=ReadInteger(Values,'TagInteger',0);"
+          },
+          {
+            "va": 6164029,
+            "source": " TagString:=ReadText(Values,'TagString','');"
+          },
+          {
+            "va": 6164054,
+            "source": " TagFloat:=ReadSingle(Values,'TagFloat',0.0);"
+          },
+          {
+            "va": 6164076,
+            "source": " TargetObject:=ReadText(Values,'TargetObject','');"
+          },
+          {
+            "va": 6164101,
+            "source": " TargetUniqID:=ReadInteger(Values,'TargetUniqID',0);"
+          },
+          {
+            "va": 6164122,
+            "source": " TargetPlayerName:=ReadText(Values,'TargetPlayerName','');"
+          },
+          {
+            "va": 6164151,
+            "source": " TargetCustomName:=ReadText(Values,'TargetCustomName','');"
+          },
+          {
+            "va": 6164180,
+            "source": " TargetQueryID:=ReadText(Values,'TargetQueryID','');"
+          },
+          {
+            "va": 6164205,
+            "source": " TargetMarkerID:=ReadInteger(Values,'TargetMarkerID',0);"
+          },
+          {
+            "va": 6164222,
+            "source": " TargetDoCollide:=ReadBoolean(Values,'TargetDoCollide',False);"
+          },
+          {
+            "va": 6164239,
+            "source": " TargetDoUncollide:=ReadBoolean(Values,'TargetDoUncollide',False);"
+          },
+          {
+            "va": 6164260,
+            "source": " TargetOnCollide:=ReadText(Values,'TargetOnCollide','');"
+          },
+          {
+            "va": 6164289,
+            "source": " TargetOnUncollide:=ReadText(Values,'TargetOnUncollide','');"
+          },
+          {
+            "va": 6164318,
+            "source": " DisableQueryID:=ReadText(Values,'DisableQueryID','');"
+          },
+          {
+            "va": 6164347,
+            "source": " DisableResultID:=ReadText(Values,'DisableResultID','');"
+          },
+          {
+            "va": 6164376,
+            "source": " NextResultID:=ReadText(Values,'NextResultID','');"
+          }
+        ],
+        "extent": 112
+      },
+      {
+        "va": 6167988,
+        "class_name": "TUIWindowProfileView",
+        "fields": {
+          "12": {
+            "name": "ID",
+            "type": "AnsiString",
+            "offset": 12,
+            "default": "''",
+            "key": "ID",
+            "width": 4
+          },
+          "16": {
+            "name": "Table",
+            "type": "AnsiString",
+            "offset": 16,
+            "default": "''",
+            "key": "Table",
+            "width": 4
+          },
+          "20": {
+            "name": "Key",
+            "type": "AnsiString",
+            "offset": 20,
+            "default": "''",
+            "key": "Key",
+            "width": 4
+          },
+          "24": {
+            "name": "Clear",
+            "type": "Boolean",
+            "offset": 24,
+            "default": "True",
+            "key": "Clear",
+            "width": 1
+          },
+          "25": {
+            "name": "History",
+            "type": "Boolean",
+            "offset": 25,
+            "default": "True",
+            "key": "History",
+            "width": 1
+          },
+          "28": {
+            "name": "Icon",
+            "type": "AnsiString",
+            "offset": 28,
+            "default": "''",
+            "key": "Icon",
+            "width": 4
+          },
+          "32": {
+            "name": "Style",
+            "type": "AnsiString",
+            "offset": 32,
+            "default": "''",
+            "key": "Style",
+            "width": 4
+          },
+          "36": {
+            "name": "Caption",
+            "type": "AnsiString",
+            "offset": 36,
+            "default": "''",
+            "key": "Caption",
+            "width": 4
+          },
+          "40": {
+            "name": "BackgroundImage",
+            "type": "AnsiString",
+            "offset": 40,
+            "default": "''",
+            "key": "BackgroundImage",
+            "width": 4
+          },
+          "44": {
+            "name": "Priority",
+            "type": "Integer",
+            "offset": 44,
+            "default": "0",
+            "key": "Priority",
+            "width": 4
+          },
+          "48": {
+            "name": "OnCreate",
+            "type": "AnsiString",
+            "offset": 48,
+            "default": "''",
+            "key": "OnCreate",
+            "width": 4
+          },
+          "52": {
+            "name": "OnParser",
+            "type": "AnsiString",
+            "offset": 52,
+            "default": "''",
+            "key": "OnParser",
+            "width": 4
+          },
+          "56": {
+            "name": "OnClose",
+            "type": "AnsiString",
+            "offset": 56,
+            "default": "''",
+            "key": "OnClose",
+            "width": 4
+          },
+          "60": {
+            "name": "OnProgress",
+            "type": "AnsiString",
+            "offset": 60,
+            "default": "''",
+            "key": "OnProgress",
+            "width": 4
+          },
+          "64": {
+            "name": "Enable",
+            "type": "Boolean",
+            "offset": 64,
+            "default": "True",
+            "key": "Enable",
+            "width": 1
+          },
+          "65": {
+            "name": "Visible",
+            "type": "Boolean",
+            "offset": 65,
+            "default": "True",
+            "key": "Visible",
+            "width": 1
+          },
+          "66": {
+            "name": "Unique",
+            "type": "Boolean",
+            "offset": 66,
+            "default": "False",
+            "key": "Unique",
+            "width": 1
+          },
+          "67": {
+            "name": "UniqueEnable",
+            "type": "Boolean",
+            "offset": 67,
+            "default": "False",
+            "key": "UniqueEnable",
+            "width": 1
+          },
+          "68": {
+            "name": "Custom",
+            "type": "TOpaqueValueMap",
+            "offset": 68,
+            "width": 4
+          },
+          "8": {
+            "name": "Queries",
+            "type": "Pointer",
+            "offset": 8,
+            "width": 4
+          }
+        },
+        "operations": [
+          {
+            "va": 6168045,
+            "source": " ID:=ReadText(Values,'ID','');"
+          },
+          {
+            "va": 6168074,
+            "source": " Table:=ReadText(Values,'Table','');"
+          },
+          {
+            "va": 6168103,
+            "source": " Key:=ReadText(Values,'Key','');"
+          },
+          {
+            "va": 6168128,
+            "source": " Clear:=ReadBoolean(Values,'Clear',True);"
+          },
+          {
+            "va": 6168145,
+            "source": " History:=ReadBoolean(Values,'History',True);"
+          },
+          {
+            "va": 6168166,
+            "source": " Icon:=ReadText(Values,'Icon','');"
+          },
+          {
+            "va": 6168195,
+            "source": " Style:=ReadText(Values,'Style','');"
+          },
+          {
+            "va": 6168224,
+            "source": " Caption:=ReadText(Values,'Caption','');"
+          },
+          {
+            "va": 6168253,
+            "source": " BackgroundImage:=ReadText(Values,'BackgroundImage','');"
+          },
+          {
+            "va": 6168278,
+            "source": " Priority:=ReadInteger(Values,'Priority',0);"
+          },
+          {
+            "va": 6168299,
+            "source": " OnCreate:=ReadText(Values,'OnCreate','');"
+          },
+          {
+            "va": 6168328,
+            "source": " OnParser:=ReadText(Values,'OnParser','');"
+          },
+          {
+            "va": 6168357,
+            "source": " OnClose:=ReadText(Values,'OnClose','');"
+          },
+          {
+            "va": 6168396,
+            "source": " OnProgress:=ReadText(Values,'OnProgress','');"
+          },
+          {
+            "va": 6168421,
+            "source": " Enable:=ReadBoolean(Values,'Enable',True);"
+          },
+          {
+            "va": 6168438,
+            "source": " Visible:=ReadBoolean(Values,'Visible',True);"
+          },
+          {
+            "va": 6168455,
+            "source": " Unique:=ReadBoolean(Values,'Unique',False);"
+          },
+          {
+            "va": 6168472,
+            "source": " UniqueEnable:=ReadBoolean(Values,'UniqueEnable',False);"
+          },
+          {
+            "va": 6168378,
+            "source": " LoadQueries(Queries,Values);"
+          }
+        ],
+        "extent": 72
+      }
+    ]
+  },
+  "materialplacement62": {
+    "operations": null,
+    "classes": [
+      {
+        "va": 7129132,
+        "class_name": "TMaterialParameterView",
+        "fields": {
+          "4": {
+            "name": "Ambient",
+            "type": "TFloat4",
+            "offset": 4,
+            "default": "Ambient",
+            "key": "Ambient",
+            "width": 16
+          },
+          "20": {
+            "name": "Diffuse",
+            "type": "TFloat4",
+            "offset": 20,
+            "default": "Diffuse",
+            "key": "Diffuse",
+            "width": 16
+          },
+          "36": {
+            "name": "Emission",
+            "type": "TFloat4",
+            "offset": 36,
+            "default": "Emission",
+            "key": "Emission",
+            "width": 16
+          },
+          "52": {
+            "name": "Specular",
+            "type": "TFloat4",
+            "offset": 52,
+            "default": "Specular",
+            "key": "Specular",
+            "width": 16
+          },
+          "68": {
+            "name": "AlphaChannel",
+            "type": "Single",
+            "offset": 68,
+            "default": "AlphaChannel",
+            "key": "AlphaChannel",
+            "width": 4
+          },
+          "72": {
+            "name": "Shininess",
+            "type": "Integer",
+            "offset": 72,
+            "default": "Shininess",
+            "key": "Shininess",
+            "width": 4
+          },
+          "76": {
+            "name": "TexOffset",
+            "type": "TFloat3",
+            "offset": 76,
+            "default": "TexOffset",
+            "key": "TexOffset",
+            "width": 12
+          },
+          "88": {
+            "name": "TexScale",
+            "type": "TFloat3",
+            "offset": 88,
+            "default": "TexScale",
+            "key": "TexScale",
+            "width": 12
+          },
+          "100": {
+            "name": "Color",
+            "type": "TFloat4",
+            "offset": 100,
+            "default": "Color",
+            "key": "Color",
+            "width": 16
+          },
+          "116": {
+            "name": "Time",
+            "type": "Single",
+            "offset": 116,
+            "default": "Time",
+            "key": "Time",
+            "width": 4
+          },
+          "120": {
+            "name": "Power",
+            "type": "Single",
+            "offset": 120,
+            "default": "Power",
+            "key": "Power",
+            "width": 4
+          },
+          "124": {
+            "name": "Sleep",
+            "type": "Single",
+            "offset": 124,
+            "default": "Sleep",
+            "key": "Sleep",
+            "width": 4
+          }
+        },
+        "operations": [
+          {
+            "va": 7129159,
+            "source": " Ambient:=ReadFloat4(Values,'Ambient',Ambient,4);"
+          },
+          {
+            "va": 7129194,
+            "source": " Diffuse:=ReadFloat4(Values,'Diffuse',Diffuse,4);"
+          },
+          {
+            "va": 7129229,
+            "source": " Emission:=ReadFloat4(Values,'Emission',Emission,4);"
+          },
+          {
+            "va": 7129264,
+            "source": " Specular:=ReadFloat4(Values,'Specular',Specular,4);"
+          },
+          {
+            "va": 7129292,
+            "source": " AlphaChannel:=ReadSingle(Values,'AlphaChannel',AlphaChannel);"
+          },
+          {
+            "va": 7129311,
+            "source": " Shininess:=ReadInteger(Values,'Shininess',Shininess);"
+          },
+          {
+            "va": 7129336,
+            "source": " TexOffset:=ReadFloat3(Values,'TexOffset',TexOffset,3);"
+          },
+          {
+            "va": 7129379,
+            "source": " TexScale:=ReadFloat3(Values,'TexScale',TexScale,3);"
+          },
+          {
+            "va": 7129422,
+            "source": " Color:=ReadFloat4(Values,'Color',Color,4);"
+          },
+          {
+            "va": 7129450,
+            "source": " Time:=ReadSingle(Values,'Time',Time);"
+          },
+          {
+            "va": 7129469,
+            "source": " Power:=ReadSingle(Values,'Power',Power);"
+          },
+          {
+            "va": 7129488,
+            "source": " Sleep:=ReadSingle(Values,'Sleep',Sleep);"
+          }
+        ],
+        "extent": 128
+      },
+      {
+        "va": 7686092,
+        "class_name": "TDecalPlacementProfileView",
+        "fields": {
+          "4": {
+            "name": "Width",
+            "type": "Single",
+            "offset": 4,
+            "default": "0.0",
+            "key": "Width",
+            "width": 4
+          },
+          "8": {
+            "name": "Height",
+            "type": "Single",
+            "offset": 8,
+            "default": "0.0",
+            "key": "Height",
+            "width": 4
+          },
+          "12": {
+            "name": "Position",
+            "type": "TFloat3",
+            "offset": 12,
+            "default": "DefaultPlacementVector",
+            "key": "Position",
+            "width": 12
+          },
+          "24": {
+            "name": "TexOffset",
+            "type": "TFloat3",
+            "offset": 24,
+            "default": "DefaultPlacementVector",
+            "key": "TexOffset",
+            "width": 12
+          },
+          "36": {
+            "name": "ScaleFactor",
+            "type": "TFloat3",
+            "offset": 36,
+            "default": "DefaultPlacementVector",
+            "key": "ScaleFactor",
+            "width": 12
+          },
+          "48": {
+            "name": "TexScale",
+            "type": "TFloat3",
+            "offset": 48,
+            "default": "DefaultPlacementVector",
+            "key": "TexScale",
+            "width": 12
+          },
+          "60": {
+            "name": "TexRollAngle",
+            "type": "Single",
+            "offset": 60,
+            "default": "0.0",
+            "key": "TexRollAngle",
+            "width": 4
+          },
+          "64": {
+            "name": "Epsilon",
+            "type": "Single",
+            "offset": 64,
+            "default": "0.0",
+            "key": "Epsilon",
+            "width": 4
+          },
+          "68": {
+            "name": "TexRotateEnable",
+            "type": "Boolean",
+            "offset": 68,
+            "default": "False",
+            "key": "TexRotateEnable",
+            "width": 1
+          },
+          "69": {
+            "name": "TexScaleEnable",
+            "type": "Boolean",
+            "offset": 69,
+            "default": "False",
+            "key": "TexScaleEnable",
+            "width": 1
+          },
+          "70": {
+            "name": "TexOffsetEnable",
+            "type": "Boolean",
+            "offset": 70,
+            "default": "False",
+            "key": "TexOffsetEnable",
+            "width": 1
+          },
+          "71": {
+            "name": "TexOffsetByRotate",
+            "type": "Boolean",
+            "offset": 71,
+            "default": "False",
+            "key": "TexOffsetByRotate",
+            "width": 1
+          },
+          "72": {
+            "name": "LibMaterialName",
+            "type": "AnsiString",
+            "offset": 72,
+            "default": "''",
+            "key": "LibMaterialName",
+            "width": 4
+          },
+          "76": {
+            "name": "Name",
+            "type": "AnsiString",
+            "offset": 76,
+            "default": "''",
+            "key": "Name",
+            "width": 4
+          },
+          "80": {
+            "name": "SummerLibMaterialName",
+            "type": "AnsiString",
+            "offset": 80,
+            "default": "''",
+            "key": "SummerLibMaterialName",
+            "width": 4
+          },
+          "84": {
+            "name": "AutumnLibMaterialName",
+            "type": "AnsiString",
+            "offset": 84,
+            "default": "''",
+            "key": "AutumnLibMaterialName",
+            "width": 4
+          },
+          "88": {
+            "name": "WinterLibMaterialName",
+            "type": "AnsiString",
+            "offset": 88,
+            "default": "''",
+            "key": "WinterLibMaterialName",
+            "width": 4
+          },
+          "92": {
+            "name": "SpringLibMaterialName",
+            "type": "AnsiString",
+            "offset": 92,
+            "default": "''",
+            "key": "SpringLibMaterialName",
+            "width": 4
+          }
+        },
+        "operations": [
+          {
+            "va": 7686145,
+            "source": " Width:=ReadSingle(Values,'Width',0.0);"
+          },
+          {
+            "va": 7686163,
+            "source": " Height:=ReadSingle(Values,'Height',0.0);"
+          },
+          {
+            "va": 7686191,
+            "source": " Position:=ReadFloat3(Values,'Position',DefaultPlacementVector,3);"
+          },
+          {
+            "va": 7686233,
+            "source": " TexOffset:=ReadFloat3(Values,'TexOffset',DefaultPlacementVector,3);"
+          },
+          {
+            "va": 7686275,
+            "source": " ScaleFactor:=ReadFloat3(Values,'ScaleFactor',DefaultPlacementVector,3);"
+          },
+          {
+            "va": 7686317,
+            "source": " TexScale:=ReadFloat3(Values,'TexScale',DefaultPlacementVector,3);"
+          },
+          {
+            "va": 7686349,
+            "source": " TexRollAngle:=ReadSingle(Values,'TexRollAngle',0.0);"
+          },
+          {
+            "va": 7686367,
+            "source": " Epsilon:=ReadSingle(Values,'Epsilon',0.0);"
+          },
+          {
+            "va": 7686385,
+            "source": " TexRotateEnable:=ReadBoolean(Values,'TexRotateEnable',False);"
+          },
+          {
+            "va": 7686402,
+            "source": " TexScaleEnable:=ReadBoolean(Values,'TexScaleEnable',False);"
+          },
+          {
+            "va": 7686419,
+            "source": " TexOffsetEnable:=ReadBoolean(Values,'TexOffsetEnable',False);"
+          },
+          {
+            "va": 7686436,
+            "source": " TexOffsetByRotate:=ReadBoolean(Values,'TexOffsetByRotate',False);"
+          },
+          {
+            "va": 7686457,
+            "source": " LibMaterialName:=ReadText(Values,'LibMaterialName','');"
+          },
+          {
+            "va": 7686486,
+            "source": " Name:=ReadText(Values,'Name','');"
+          },
+          {
+            "va": 7686515,
+            "source": " SummerLibMaterialName:=ReadText(Values,'SummerLibMaterialName','');"
+          },
+          {
+            "va": 7686544,
+            "source": " AutumnLibMaterialName:=ReadText(Values,'AutumnLibMaterialName','');"
+          },
+          {
+            "va": 7686573,
+            "source": " WinterLibMaterialName:=ReadText(Values,'WinterLibMaterialName','');"
+          },
+          {
+            "va": 7686602,
+            "source": " SpringLibMaterialName:=ReadText(Values,'SpringLibMaterialName','');"
+          }
+        ],
+        "extent": 96
+      }
+    ]
+  },
+  "sky62": {
+    "operations": [
+      {
+        "va": 8294547,
+        "source": " ID:=ReadText(Values,'ID','');"
+      },
+      {
+        "va": 8294572,
+        "source": " HDRIndex:=ReadInteger(Values,'HDRIndex',0);"
+      },
+      {
+        "va": 8294589,
+        "source": " ColorTableIndex:=ReadInteger(Values,'ColorTableIndex',0);"
+      },
+      {
+        "va": 8294610,
+        "source": " SkyDome:=ReadText(Values,'SkyDome','');"
+      },
+      {
+        "va": 8294639,
+        "source": " LensFlareFile:=ReadText(Values,'LensFlareFile','');"
+      },
+      {
+        "va": 8294639.5,
+        "source": " Sky:=GetSceneContext(Owner.SceneRoot).Sky;\n LightSources.LoadFromValues(FindChild(Values,'LightSourceManager'));"
+      },
+      {
+        "va": 8294707,
+        "source": " SkyVisible:=ReadBoolean(Values,'SkyVisible',Sky.Visible);"
+      },
+      {
+        "va": 8294728,
+        "source": " SkyActive:=ReadBoolean(Values,'SkyActive',Sky.Active);"
+      },
+      {
+        "va": 8294752,
+        "source": " SkyUpStartAngle:=ReadSingle(Values,'SkyUpStartAngle',Sky.Up.StartAngle);"
+      },
+      {
+        "va": 8294777,
+        "source": " SkyUpStopAngle:=ReadSingle(Values,'SkyUpStopAngle',Sky.Up.StopAngle);"
+      },
+      {
+        "va": 8294811,
+        "source": " SkyUpStartColor:=ReadFloat4(Values,'SkyUpStartColor',Sky.Up.StartColor.Value,4);"
+      },
+      {
+        "va": 8294855,
+        "source": " SkyUpStopColor:=ReadFloat4(Values,'SkyUpStopColor',Sky.Up.StopColor.Value,4);"
+      },
+      {
+        "va": 8294890,
+        "source": " SkyUpSlices:=ReadInteger(Values,'SkyUpSlices',Sky.Up.Slices);"
+      },
+      {
+        "va": 8294914,
+        "source": " SkyUpStacks:=ReadInteger(Values,'SkyUpStacks',Sky.Up.Stacks);"
+      },
+      {
+        "va": 8294938,
+        "source": " SkyUpStartAngleUV:=ReadSingle(Values,'SkyUpStartAngleUV',Sky.Up.StartAngleUV);"
+      },
+      {
+        "va": 8294963,
+        "source": " SkyUpStopAngleUV:=ReadSingle(Values,'SkyUpStopAngleUV',Sky.Up.StopAngleUV);"
+      },
+      {
+        "va": 8294988,
+        "source": " SkyDownStartAngle:=ReadSingle(Values,'SkyDownStartAngle',Sky.Down.StartAngle);"
+      },
+      {
+        "va": 8295013,
+        "source": " SkyDownStopAngle:=ReadSingle(Values,'SkyDownStopAngle',Sky.Down.StopAngle);"
+      },
+      {
+        "va": 8295047,
+        "source": " SkyDownStartColor:=ReadFloat4(Values,'SkyDownStartColor',Sky.Down.StartColor.Value,4);"
+      },
+      {
+        "va": 8295091,
+        "source": " SkyDownStopColor:=ReadFloat4(Values,'SkyDownStopColor',Sky.Down.StopColor.Value,4);"
+      },
+      {
+        "va": 8295126,
+        "source": " SkyDownSlices:=ReadInteger(Values,'SkyDownSlices',Sky.Down.Slices);"
+      },
+      {
+        "va": 8295153,
+        "source": " SkyDownStacks:=ReadInteger(Values,'SkyDownStacks',Sky.Down.Stacks);"
+      },
+      {
+        "va": 8295180,
+        "source": " SkyDownStartAngleUV:=ReadSingle(Values,'SkyDownStartAngleUV',Sky.Down.StartAngleUV);"
+      },
+      {
+        "va": 8295208,
+        "source": " SkyDownStopAngleUV:=ReadSingle(Values,'SkyDownStopAngleUV',Sky.Down.StopAngleUV);"
+      },
+      {
+        "va": 8295236,
+        "source": " SkyStarsVisible:=ReadBoolean(Values,'SkyStarsVisible',Sky.Stars.Visible);"
+      },
+      {
+        "va": 8295263,
+        "source": " SkyStarsActive:=ReadBoolean(Values,'SkyStarsActive',Sky.Stars.Active);"
+      },
+      {
+        "va": 8295290,
+        "source": " SkyStarsTwinkle:=ReadBoolean(Values,'SkyStarsTwinkle',Sky.Stars.Twinkle);"
+      },
+      {
+        "va": 8295317,
+        "source": " SkyStarsRadius:=ReadSingle(Values,'SkyStarsRadius',Sky.Stars.Radius);"
+      },
+      {
+        "va": 8295345,
+        "source": " SkyStarsMaxStarsCount:=ReadInteger(Values,'SkyStarsMaxStarsCount',Sky.Stars.MaxStarsCount);"
+      },
+      {
+        "va": 8295372,
+        "source": " SkyStarsStartHour:=ReadInteger(Values,'SkyStarsStartHour',Sky.Stars.StartHour);"
+      },
+      {
+        "va": 8295399,
+        "source": " SkyStarsEndHour:=ReadInteger(Values,'SkyStarsEndHour',Sky.Stars.EndHour);"
+      },
+      {
+        "va": 8295440,
+        "source": " SkyScaleFactor:=ReadFloat3(Values,'SkyScaleFactor',TransformVector3(Sky.ScaleTransform),3);"
+      },
+      {
+        "va": 8295485,
+        "source": " SkyFocalLength:=ReadSingle(Values,'SkyFocalLength',Sky.FocalLength);"
+      },
+      {
+        "va": 8295510,
+        "source": " SkySceneScaleX:=ReadSingle(Values,'SkySceneScaleX',Sky.SceneScaleX);"
+      },
+      {
+        "va": 8295535,
+        "source": " SkySceneScaleY:=ReadSingle(Values,'SkySceneScaleY',Sky.SceneScaleY);"
+      },
+      {
+        "va": 8295556,
+        "source": " DateTimeYear:=ReadInteger(Values,'DateTimeYear',0);"
+      },
+      {
+        "va": 8295576,
+        "source": " DateTimeMonth:=ReadInteger(Values,'DateTimeMonth',0);"
+      },
+      {
+        "va": 8295596,
+        "source": " DateTimeDay:=ReadInteger(Values,'DateTimeDay',0);"
+      },
+      {
+        "va": 8295616,
+        "source": " DateTimeHour:=ReadInteger(Values,'DateTimeHour',0);"
+      },
+      {
+        "va": 8295636,
+        "source": " DateTimeMinute:=ReadInteger(Values,'DateTimeMinute',0);"
+      },
+      {
+        "va": 8295656,
+        "source": " DateTimeSecond:=ReadInteger(Values,'DateTimeSecond',0);"
+      },
+      {
+        "va": 8295676,
+        "source": " DateTimeEnable:=ReadBoolean(Values,'DateTimeEnable',False);"
+      },
+      {
+        "va": 8295696,
+        "source": " CloudsBlockHorizon:=ReadSingle(Values,'CloudsBlockHorizon',0.0);"
+      },
+      {
+        "va": 8295717,
+        "source": " CloudsBlockHeight:=ReadSingle(Values,'CloudsBlockHeight',0.0);"
+      },
+      {
+        "va": 8295738,
+        "source": " CloudsBlockSpeedFactor:=ReadSingle(Values,'CloudsBlockSpeedFactor',0.0);"
+      },
+      {
+        "va": 8295759,
+        "source": " CloudsBlockFogDensity:=ReadSingle(Values,'CloudsBlockFogDensity',0.0);"
+      },
+      {
+        "va": 8295780,
+        "source": " CloudsBlockVisible:=ReadBoolean(Values,'CloudsBlockVisible',False);"
+      },
+      {
+        "va": 8295800,
+        "source": " CloudsBlockActive:=ReadBoolean(Values,'CloudsBlockActive',False);"
+      },
+      {
+        "va": 8295820,
+        "source": " AirActive:=ReadBoolean(Values,'AirActive',False);"
+      },
+      {
+        "va": 8295840,
+        "source": " AirWeather:=ReadInteger(Values,'AirWeather',0);"
+      },
+      {
+        "va": 8295860,
+        "source": " AirWeatherTarget:=ReadInteger(Values,'AirWeatherTarget',0);"
+      },
+      {
+        "va": 8295880,
+        "source": " AirWeatherIntervalTarget:=ReadInteger(Values,'AirWeatherIntervalTarget',0);"
+      },
+      {
+        "va": 8295900,
+        "source": " AirWeatherRandom:=ReadBoolean(Values,'AirWeatherRandom',False);"
+      },
+      {
+        "va": 8295920,
+        "source": " AirWeatherRandomStart:=ReadInteger(Values,'AirWeatherRandomStart',0);"
+      },
+      {
+        "va": 8295940,
+        "source": " AirWeatherRandomEnd:=ReadInteger(Values,'AirWeatherRandomEnd',0);"
+      },
+      {
+        "va": 8295960,
+        "source": " AirWindRandom:=ReadBoolean(Values,'AirWindRandom',False);"
+      },
+      {
+        "va": 8296003,
+        "source": " AirWindVector:=ReadFloat4(Values,'AirWindVector',MakeFloat4Reversed(0.0,0.0,0.0,0.0),4);"
+      },
+      {
+        "va": 8296055,
+        "source": " AirWindVectorTarget:=ReadFloat4(Values,'AirWindVectorTarget',MakeFloat4Reversed(0.0,0.0,0.0,0.0),4);"
+      },
+      {
+        "va": 8296084,
+        "source": " AirWindIntervalTarget:=ReadInteger(Values,'AirWindIntervalTarget',0);"
+      }
+    ],
+    "classes": null
+  },
+  "water62": {
+    "operations": [
+      {
+        "va": 8725204,
+        "source": " Name:=ReadText(Values,'Name','');"
+      },
+      {
+        "va": 8725229,
+        "source": " MaxDepth:=ReadSingle(Values,'MaxDepth',0.0);"
+      },
+      {
+        "va": 8725247,
+        "source": " MinDepth:=ReadSingle(Values,'MinDepth',0.0);"
+      },
+      {
+        "va": 8725265,
+        "source": " MaxAlpha:=ReadSingle(Values,'MaxAlpha',0.0);"
+      },
+      {
+        "va": 8725283,
+        "source": " MinAlpha:=ReadSingle(Values,'MinAlpha',0.0);"
+      },
+      {
+        "va": 8725327,
+        "source": " DeepColor:=ReadVector4(Values,'DeepColor',MakeFloat4Reversed(0.0,0.0,0.0,0.5),4);"
+      },
+      {
+        "va": 8725379,
+        "source": " ShallowColor:=ReadVector4(Values,'ShallowColor',MakeFloat4Reversed(0.0,0.0,0.0,0.5),4);"
+      },
+      {
+        "va": 8725405,
+        "source": " ReflectionAmount:=ReadSingle(Values,'ReflectionAmount',0.0);"
+      },
+      {
+        "va": 8725423,
+        "source": " WaterAmount:=ReadSingle(Values,'WaterAmount',0.0);"
+      },
+      {
+        "va": 8725441,
+        "source": " FresnelPower:=ReadSingle(Values,'FresnelPower',0.0);"
+      },
+      {
+        "va": 8725459,
+        "source": " FresnelBias:=ReadSingle(Values,'FresnelBias',0.0);"
+      },
+      {
+        "va": 8725477,
+        "source": " HDRMultiplier:=ReadSingle(Values,'HDRMultiplier',0.0);"
+      },
+      {
+        "va": 8725495,
+        "source": " WaveFreq:=ReadSingle(Values,'WaveFreq',0.0);"
+      },
+      {
+        "va": 8725513,
+        "source": " WaveAmp:=ReadSingle(Values,'WaveAmp',0.0);"
+      },
+      {
+        "va": 8725531,
+        "source": " DistFactor:=ReadSingle(Values,'DistFactor',0.0);"
+      },
+      {
+        "va": 8725549,
+        "source": " BumpFactor:=ReadSingle(Values,'BumpFactor',0.0);"
+      },
+      {
+        "va": 8725567,
+        "source": " TexScaleS:=ReadSingle(Values,'TexScaleS',0.0);"
+      },
+      {
+        "va": 8725585,
+        "source": " TexScaleT:=ReadSingle(Values,'TexScaleT',0.0);"
+      },
+      {
+        "va": 8725623,
+        "source": " WaveDir0:=ReadVector2(Values,'WaveDir0',MakeFloat2Reversed(-1.0,0.0));"
+      },
+      {
+        "va": 8725672,
+        "source": " WaveDir1:=ReadVector2(Values,'WaveDir1',MakeFloat2Reversed(-0.699999988079071,0.699999988079071));"
+      },
+      {
+        "va": 8725698,
+        "source": " Speed:=ReadSingle(Values,'Speed',0.0);"
+      },
+      {
+        "va": 8725720,
+        "source": " NormalMapLibMaterialName:=ReadText(Values,'NormalMapLibMaterialName','');"
+      },
+      {
+        "va": 8725749,
+        "source": " DiffuseMapLibMaterialName:=ReadText(Values,'DiffuseMapLibMaterialName','');"
+      },
+      {
+        "va": 8725774,
+        "source": " Width:=ReadSingle(Values,'Width',0.0);"
+      },
+      {
+        "va": 8725795,
+        "source": " Height:=ReadSingle(Values,'Height',0.0);"
+      },
+      {
+        "va": 8725816,
+        "source": " Offset:=ReadSingle(Values,'Offset',0.0);"
+      },
+      {
+        "va": 8725837,
+        "source": " LayerCount:=ReadInteger(Values,'LayerCount',0);"
+      },
+      {
+        "va": 8725861,
+        "source": " CustomEnable:=ReadBoolean(Values,'CustomEnable',CustomEnable);"
+      },
+      {
+        "va": 8725885,
+        "source": " CustomShaderID:=ReadInteger(Values,'CustomShaderID',CustomShaderID);"
+      },
+      {
+        "va": 8725934,
+        "source": " CustomReflection:=ReadBoolean(Values,'CustomReflection',CustomReflection);"
+      },
+      {
+        "va": 8725958,
+        "source": " CustomReflectionUnit:=ReadInteger(Values,'CustomReflectionUnit',CustomReflectionUnit);"
+      },
+      {
+        "va": 8725986,
+        "source": " CustomLibMaterialName:=ReadText(Values,'CustomLibMaterialName',CustomLibMaterialName);"
+      },
+      {
+        "va": 8726018,
+        "source": " CustomTexCoord:=ReadBoolean(Values,'CustomTexCoord',CustomTexCoord);"
+      },
+      {
+        "va": 8726042,
+        "source": " CustomTexCoordScale:=ReadSingle(Values,'CustomTexCoordScale',CustomTexCoordScale);"
+      },
+      {
+        "va": 8726067,
+        "source": " CustomTexReflectMatrix:=ReadBoolean(Values,'CustomTexReflectMatrix',CustomTexReflectMatrix);"
+      },
+      {
+        "va": 8726091,
+        "source": " CustomTexReflectMatrixUnit:=ReadInteger(Values,'CustomTexReflectMatrixUnit',CustomTexReflectMatrixUnit);"
+      },
+      {
+        "va": 8726115,
+        "source": " CustomUseUniforms:=ReadBoolean(Values,'CustomUseUniforms',CustomUseUniforms);"
+      },
+      {
+        "va": 8726139,
+        "source": " HeightMapEnable:=ReadBoolean(Values,'HeightMapEnable',HeightMapEnable);"
+      },
+      {
+        "va": 8726163,
+        "source": " HeightMapTexUnit:=ReadInteger(Values,'HeightMapTexUnit',HeightMapTexUnit);"
+      },
+      {
+        "va": 8726187,
+        "source": " ShadowMapEnable:=ReadBoolean(Values,'ShadowMapEnable',ShadowMapEnable);"
+      },
+      {
+        "va": 8726240,
+        "source": " MirrorTexUnit:=ReadInteger(Values,'MirrorTexUnit',MirrorTexUnit);"
+      },
+      {
+        "va": 8726264,
+        "source": " NormalTexUnit:=ReadInteger(Values,'NormalTexUnit',NormalTexUnit);"
+      },
+      {
+        "va": 8726288,
+        "source": " DiffuseTexUnit:=ReadInteger(Values,'DiffuseTexUnit',DiffuseTexUnit);"
+      },
+      {
+        "va": 8726321,
+        "source": " BlendingMode:=Byte(NameIndex(BlendModeNames,ReadText(Values,'BlendingMode',''),BlendingMode));"
+      },
+      {
+        "va": 8726369,
+        "source": " DiffuseTexScale0:=ReadFloat4(Values,'DiffuseTexScale0',DiffuseTexScale0,4);"
+      },
+      {
+        "va": 8726408,
+        "source": " DiffuseTexScale1:=ReadFloat4(Values,'DiffuseTexScale1',DiffuseTexScale1,4);"
+      },
+      {
+        "va": 8726447,
+        "source": " TextureCombiners:=ReadMultilineText(Values,'TextureCombiners',TextureCombiners,True);"
+      },
+      {
+        "va": 8725916,
+        "source": " LoadCustomUniforms(CustomUniforms,FindChild(Values,'CustomUniforms'));"
+      },
+      {
+        "va": 8726222,
+        "source": " Child:=FindChild(Values,'ShaderUniforms');if Child<>nil then LoadWaterUniformNames(ShaderUniforms,Child);"
+      }
+    ],
+    "classes": null
+  }
+}
