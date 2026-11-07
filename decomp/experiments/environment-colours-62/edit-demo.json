@@ -1,0 +1,33 @@
+{
+  "after": [
+    254
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    255
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    5790734
+  ],
+  "edited_sha256": "aca142330451fbe49c680322bf6419940e590cdbafafd51abcbc0814202abf23",
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 14325,
+      "entry_executed": false
+    },
+    "boundary_entry_patches": 1,
+    "edited": {
+      "checks": 14325,
+      "entry_executed": false
+    },
+    "installed_function_patches": 0,
+    "scope": "Actual complete EXE mapping, four installed Pascal bodies: ResetDefaults/ItemForHour/Initialise/MakeRGBA, all24 hours and68 arguments, preserved names/header/padding, stack/nonvolatile ABI, repeated8 times. Only retained native LStrClr entry redirects to owned string-clear callback. No PE entry/import initialization, VFS, natural game, renderer or native owning lifetime."
+  },
+  "module": "environment-colours-62-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Hour0 SkyDomeTop.R changes255 to254 through actual Pascal edit and complete EXE rebuild. Owned mapped execution checks all24 defaults and ABI. Explicit retained LStrClr callback; no game entry, assets, native owning lifetime or rendering",
+  "size": 5768048
+}

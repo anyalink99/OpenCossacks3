@@ -605,3 +605,19 @@ engine. Old frozen reports and checkers are unchanged.
 
 [API and ownership](recovered/pascal-regex/README.md),
 [proof and behavioral limits](experiments/regex-62/README.md).
+
+
+## Environment colours62
+
+Current total: **5,864 bodies /600,701 indexed /613,249 owned bytes =20.041684767%**;
+main: **5,784 bodies /595,875 indexed /608,423 owned =19.880670933%**.
+Six new source bodies contribute13,276 indexed and28 outside-index cleanup bytes.
+Both progress axes advance: actual source integration and a demonstrated edit to
+24-hour defaults, with borrowed native layouts and retained lifetime/VFS/rendering
+boundaries documented. Strict fresh proof,31 refused corruptions,3,355 source
+checks and14,325 mapped checks per complete baseline/edited EXE passed. One Pascal
+edit changes exactly one EXE byte. Only external LStrClr is an explicit owned
+callback; installed bodies and the installed game remain untouched in memory/disk.
+
+[Usable API/ownership](recovered/pascal-environment-colours/README.md),
+[evidence and limitations](experiments/environment-colours-62/README.md).
