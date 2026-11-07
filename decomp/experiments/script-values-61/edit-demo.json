@@ -1,0 +1,40 @@
+{
+  "after": [
+    126
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    124
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    6306532
+  ],
+  "edited_CPU": {
+    "checks": 1753,
+    "edited": true,
+    "exercised_APIs": [
+      "GetLightPatternID",
+      "SetLensFlareFileName",
+      "GameObjectMySwitchToState",
+      "PlayerControlModeName",
+      "AnimationModeName"
+    ],
+    "layout_checks": 1270,
+    "lookups": 16,
+    "managed_cleanup_paths": [
+      "normal",
+      "missing owner",
+      "native callback exception"
+    ],
+    "notifications": 32,
+    "scope": "Owned Win32 fixture; actual production getters and managed-string handlers, all declared field offsets/widths. Explicit uninstalled callback models; no game entry, VM, natural frame, renderer or native owning-object lifecycle."
+  },
+  "edited_sha256": "014183b5a908f7946653b2bba0a6414847e9b2b5427e350fe77745f6a054045c",
+  "functions": [],
+  "game_executed": false,
+  "module": "script-values-61-source-edit",
+  "schema": 1,
+  "scope": "GetLightPatternID rejects index0 as well as negative indices. Actual Pascal edit changes one full-EXE JL to JLE. Owned CPU checks updated string-return policy and unchanged managed cleanup behavior/layouts. Explicit uninstalled native service models; no game entry, VM, natural frame, renderer or native object allocation/lifetime.",
+  "size": 5768048
+}

@@ -1,0 +1,36 @@
+{
+  "CPU": {
+    "baseline": {
+      "checks": 540,
+      "entry_executed": false,
+      "lookups": 48
+    },
+    "callback_targets": [
+      7362884,
+      4349404,
+      8298036,
+      4215892,
+      4215808
+    ],
+    "edited": {
+      "checks": 492,
+      "entry_executed": false,
+      "lookups": 32
+    },
+    "full_image_entry_executed": false,
+    "game_executed": false,
+    "owned_processes": 2,
+    "scope": "Actual relocation-free GetLightPatternID bytes copied with each complete EXE into owned memory; five explicit relative callback substitutions outside the selected body. Selected code bytes remain unchanged. Signed index boundaries, missing world, returned strings and caller-scope refcount cleanup on real Win32 CPU. The rest of the image is not claimed as rebased/executable; PE entry/import initialization, game assets, VM, natural frames, renderer and native owning objects are not executed.",
+    "selected_entry": 6306508,
+    "selected_full_body_bytes": 101
+  },
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "changed_full_EXE_bytes": 1,
+  "edited_sha256": "014183b5a908f7946653b2bba0a6414847e9b2b5427e350fe77745f6a054045c",
+  "functions": [],
+  "installed_game_touched": false,
+  "module": "script-values-61-mapped-full-EXE-edit",
+  "schema": 1,
+  "selected_edited_sha256": "8f0d483be227cead270f65cfc1ccdd463435f0d3642e4582105dfdba6645d319",
+  "selected_native_sha256": "577567e3b7bec7d3c6b5670d32ba5b37ea10bb66612352705489bb85566c151b"
+}
