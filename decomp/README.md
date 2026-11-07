@@ -621,3 +621,18 @@ callback; installed bodies and the installed game remain untouched in memory/dis
 
 [Usable API/ownership](recovered/pascal-environment-colours/README.md),
 [evidence and limitations](experiments/environment-colours-62/README.md).
+
+
+## FMOD loader62
+
+Current total: **5,866 bodies /604,622 indexed /617,170 owned bytes =20.172504336%**;
+main: **5,786 bodies /599,796 indexed /612,344 owned =20.011490502%**.
+Two new actual Pascal bodies add3,921 indexed bytes. The226-entry loading API is
+installed, with twelve unknown export call signatures explicitly opaque and
+external DLL/real audio semantics retained.239 negative controls and466 source
+checks accompany a real full-EXE source edit and286,144 mapped checks per image.
+Only three retained DLL boundaries use owned callbacks. No old checker or frozen
+report is modified, and no installed game, Steam files, audio library or device runs.
+
+[API and ownership](recovered/pascal-audio-loader/README.md),
+[evidence and scope](experiments/audio-loader-62/README.md).

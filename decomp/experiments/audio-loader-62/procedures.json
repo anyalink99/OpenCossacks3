@@ -1,0 +1,1132 @@
+[
+  {
+    "export": "_FSOUND_SetOutput@4",
+    "slot": 9449688,
+    "symbol": "FSOUND_SetOutput"
+  },
+  {
+    "export": "_FSOUND_SetDriver@4",
+    "slot": 9449692,
+    "symbol": "FSOUND_SetDriver"
+  },
+  {
+    "export": "_FSOUND_SetMixer@4",
+    "slot": 9449696,
+    "symbol": "FSOUND_SetMixer"
+  },
+  {
+    "export": "_FSOUND_SetBufferSize@4",
+    "slot": 9449700,
+    "symbol": "FSOUND_SetBufferSize"
+  },
+  {
+    "export": "_FSOUND_SetHWND@4",
+    "slot": 9449704,
+    "symbol": "FSOUND_SetHWND"
+  },
+  {
+    "export": "_FSOUND_SetMinHardwareChannels@4",
+    "slot": 9449708,
+    "symbol": "FSOUND_SetMinHardwareChannels"
+  },
+  {
+    "export": "_FSOUND_SetMaxHardwareChannels@4",
+    "slot": 9449712,
+    "symbol": "FSOUND_SetMaxHardwareChannels"
+  },
+  {
+    "export": "_FSOUND_SetMemorySystem@20",
+    "slot": 9449716,
+    "symbol": "FSOUND_SetMemorySystem"
+  },
+  {
+    "export": "_FSOUND_Init@12",
+    "slot": 9449720,
+    "symbol": "FSOUND_Init"
+  },
+  {
+    "export": "_FSOUND_Close@0",
+    "slot": 9449724,
+    "symbol": "FSOUND_Close"
+  },
+  {
+    "export": "_FSOUND_Update@0",
+    "slot": 9449728,
+    "symbol": "FSOUND_Update"
+  },
+  {
+    "export": "_FSOUND_SetSpeakerMode@4",
+    "slot": 9449732,
+    "symbol": "FSOUND_SetSpeakerMode"
+  },
+  {
+    "export": "_FSOUND_SetSFXMasterVolume@4",
+    "slot": 9449736,
+    "symbol": "FSOUND_SetSFXMasterVolume"
+  },
+  {
+    "export": "_FSOUND_SetPanSeperation@4",
+    "slot": 9449740,
+    "symbol": "FSOUND_SetPanSeperation"
+  },
+  {
+    "export": "_FSOUND_GetError@0",
+    "slot": 9449748,
+    "symbol": "FSOUND_GetError"
+  },
+  {
+    "export": "_FSOUND_GetVersion@0",
+    "slot": 9449752,
+    "symbol": "FSOUND_GetVersion"
+  },
+  {
+    "export": "_FSOUND_GetOutput@0",
+    "slot": 9449756,
+    "symbol": "FSOUND_GetOutput"
+  },
+  {
+    "export": "_FSOUND_GetOutputHandle@0",
+    "slot": 9449760,
+    "symbol": "FSOUND_GetOutputHandle"
+  },
+  {
+    "export": "_FSOUND_GetDriver@0",
+    "slot": 9449764,
+    "symbol": "FSOUND_GetDriver"
+  },
+  {
+    "export": "_FSOUND_GetMixer@0",
+    "slot": 9449768,
+    "symbol": "FSOUND_GetMixer"
+  },
+  {
+    "export": "_FSOUND_GetNumDrivers@0",
+    "slot": 9449772,
+    "symbol": "FSOUND_GetNumDrivers"
+  },
+  {
+    "export": "_FSOUND_GetDriverName@4",
+    "slot": 9449776,
+    "symbol": "FSOUND_GetDriverName"
+  },
+  {
+    "export": "_FSOUND_GetDriverCaps@8",
+    "slot": 9449780,
+    "symbol": "FSOUND_GetDriverCaps"
+  },
+  {
+    "export": "_FSOUND_GetOutputRate@0",
+    "slot": 9449784,
+    "symbol": "FSOUND_GetOutputRate"
+  },
+  {
+    "export": "_FSOUND_GetMaxChannels@0",
+    "slot": 9449788,
+    "symbol": "FSOUND_GetMaxChannels"
+  },
+  {
+    "export": "_FSOUND_GetMaxSamples@0",
+    "slot": 9449792,
+    "symbol": "FSOUND_GetMaxSamples"
+  },
+  {
+    "export": "_FSOUND_GetSpeakerMode@0",
+    "slot": 9449796,
+    "symbol": "FSOUND_GetSpeakerMode"
+  },
+  {
+    "export": "_FSOUND_GetSFXMasterVolume@0",
+    "slot": 9449800,
+    "symbol": "FSOUND_GetSFXMasterVolume"
+  },
+  {
+    "export": "_FSOUND_GetNumHWChannels@12",
+    "slot": 9449804,
+    "symbol": "FSOUND_GetNumHWChannels"
+  },
+  {
+    "export": "_FSOUND_GetChannelsPlaying@0",
+    "slot": 9449808,
+    "symbol": "FSOUND_GetChannelsPlaying"
+  },
+  {
+    "export": "_FSOUND_GetCPUUsage@0",
+    "slot": 9449812,
+    "symbol": "FSOUND_GetCPUUsage"
+  },
+  {
+    "export": "_FSOUND_GetMemoryStats@8",
+    "slot": 9449816,
+    "symbol": "FSOUND_GetMemoryStats"
+  },
+  {
+    "export": "_FSOUND_Sample_Load@20",
+    "slot": 9449820,
+    "symbol": "FSOUND_Sample_Load"
+  },
+  {
+    "export": "_FSOUND_Sample_Alloc@28",
+    "slot": 9449824,
+    "symbol": "FSOUND_Sample_Alloc"
+  },
+  {
+    "export": "_FSOUND_Sample_Free@4",
+    "slot": 9449828,
+    "symbol": "FSOUND_Sample_Free"
+  },
+  {
+    "export": "_FSOUND_Sample_Upload@12",
+    "slot": 9449832,
+    "symbol": "FSOUND_Sample_Upload"
+  },
+  {
+    "export": "_FSOUND_Sample_Lock@28",
+    "slot": 9449836,
+    "symbol": "FSOUND_Sample_Lock"
+  },
+  {
+    "export": "_FSOUND_Sample_Unlock@20",
+    "slot": 9449840,
+    "symbol": "FSOUND_Sample_Unlock"
+  },
+  {
+    "export": "_FSOUND_Sample_SetMode@8",
+    "slot": 9449844,
+    "symbol": "FSOUND_Sample_SetMode"
+  },
+  {
+    "export": "_FSOUND_Sample_SetLoopPoints@12",
+    "slot": 9449848,
+    "symbol": "FSOUND_Sample_SetLoopPoints"
+  },
+  {
+    "export": "_FSOUND_Sample_SetDefaults@20",
+    "slot": 9449852,
+    "symbol": "FSOUND_Sample_SetDefaults"
+  },
+  {
+    "export": "_FSOUND_Sample_SetDefaultsEx@32",
+    "slot": 9449856,
+    "symbol": "FSOUND_Sample_SetDefaultsEx"
+  },
+  {
+    "export": "_FSOUND_Sample_SetMinMaxDistance@12",
+    "slot": 9449860,
+    "symbol": "FSOUND_Sample_SetMinMaxDistance"
+  },
+  {
+    "export": "_FSOUND_Sample_SetMaxPlaybacks@8",
+    "slot": 9449864,
+    "symbol": "FSOUND_Sample_SetMaxPlaybacks"
+  },
+  {
+    "export": "_FSOUND_Sample_Get@4",
+    "slot": 9449868,
+    "symbol": "FSOUND_Sample_Get"
+  },
+  {
+    "export": "_FSOUND_Sample_GetName@4",
+    "slot": 9449872,
+    "symbol": "FSOUND_Sample_GetName"
+  },
+  {
+    "export": "_FSOUND_Sample_GetLength@4",
+    "slot": 9449876,
+    "symbol": "FSOUND_Sample_GetLength"
+  },
+  {
+    "export": "_FSOUND_Sample_GetLoopPoints@12",
+    "slot": 9449880,
+    "symbol": "FSOUND_Sample_GetLoopPoints"
+  },
+  {
+    "export": "_FSOUND_Sample_GetDefaults@20",
+    "slot": 9449884,
+    "symbol": "FSOUND_Sample_GetDefaults"
+  },
+  {
+    "export": "_FSOUND_Sample_GetDefaultsEx@32",
+    "slot": 9449888,
+    "symbol": "FSOUND_Sample_GetDefaultsEx"
+  },
+  {
+    "export": "_FSOUND_Sample_GetMode@4",
+    "slot": 9449892,
+    "symbol": "FSOUND_Sample_GetMode"
+  },
+  {
+    "export": "_FSOUND_Sample_GetMinMaxDistance@12",
+    "slot": 9449896,
+    "symbol": "FSOUND_Sample_GetMinMaxDistance"
+  },
+  {
+    "export": "_FSOUND_PlaySound@8",
+    "slot": 9449900,
+    "symbol": "FSOUND_PlaySound"
+  },
+  {
+    "export": "_FSOUND_PlaySoundEx@16",
+    "slot": 9449904,
+    "symbol": "FSOUND_PlaySoundEx"
+  },
+  {
+    "export": "_FSOUND_StopSound@4",
+    "slot": 9449908,
+    "symbol": "FSOUND_StopSound"
+  },
+  {
+    "export": "_FSOUND_SetFrequency@8",
+    "slot": 9449912,
+    "symbol": "FSOUND_SetFrequency"
+  },
+  {
+    "export": "_FSOUND_SetVolume@8",
+    "slot": 9449916,
+    "symbol": "FSOUND_SetVolume"
+  },
+  {
+    "export": "_FSOUND_SetVolumeAbsolute@8",
+    "slot": 9449920,
+    "symbol": "FSOUND_SetVolumeAbsolute"
+  },
+  {
+    "export": "_FSOUND_SetPan@8",
+    "slot": 9449924,
+    "symbol": "FSOUND_SetPan"
+  },
+  {
+    "export": "_FSOUND_SetSurround@8",
+    "slot": 9449928,
+    "symbol": "FSOUND_SetSurround"
+  },
+  {
+    "export": "_FSOUND_SetMute@8",
+    "slot": 9449932,
+    "symbol": "FSOUND_SetMute"
+  },
+  {
+    "export": "_FSOUND_SetPriority@8",
+    "slot": 9449936,
+    "symbol": "FSOUND_SetPriority"
+  },
+  {
+    "export": "_FSOUND_SetReserved@8",
+    "slot": 9449940,
+    "symbol": "FSOUND_SetReserved"
+  },
+  {
+    "export": "_FSOUND_SetPaused@8",
+    "slot": 9449944,
+    "symbol": "FSOUND_SetPaused"
+  },
+  {
+    "export": "_FSOUND_SetLoopMode@8",
+    "slot": 9449948,
+    "symbol": "FSOUND_SetLoopMode"
+  },
+  {
+    "export": "_FSOUND_SetCurrentPosition@8",
+    "slot": 9449952,
+    "symbol": "FSOUND_SetCurrentPosition"
+  },
+  {
+    "export": "_FSOUND_3D_SetAttributes@12",
+    "slot": 9449956,
+    "symbol": "FSOUND_3D_SetAttributes"
+  },
+  {
+    "export": "_FSOUND_3D_SetMinMaxDistance@12",
+    "slot": 9449960,
+    "symbol": "FSOUND_3D_SetMinMaxDistance"
+  },
+  {
+    "export": "_FSOUND_IsPlaying@4",
+    "slot": 9449964,
+    "symbol": "FSOUND_IsPlaying"
+  },
+  {
+    "export": "_FSOUND_GetFrequency@4",
+    "slot": 9449968,
+    "symbol": "FSOUND_GetFrequency"
+  },
+  {
+    "export": "_FSOUND_GetVolume@4",
+    "slot": 9449972,
+    "symbol": "FSOUND_GetVolume"
+  },
+  {
+    "export": "_FSOUND_GetAmplitude@4",
+    "slot": 9449976,
+    "symbol": "FSOUND_GetAmplitude"
+  },
+  {
+    "export": "_FSOUND_GetPan@4",
+    "slot": 9449980,
+    "symbol": "FSOUND_GetPan"
+  },
+  {
+    "export": "_FSOUND_GetSurround@4",
+    "slot": 9449984,
+    "symbol": "FSOUND_GetSurround"
+  },
+  {
+    "export": "_FSOUND_GetMute@4",
+    "slot": 9449988,
+    "symbol": "FSOUND_GetMute"
+  },
+  {
+    "export": "_FSOUND_GetPriority@4",
+    "slot": 9449992,
+    "symbol": "FSOUND_GetPriority"
+  },
+  {
+    "export": "_FSOUND_GetReserved@4",
+    "slot": 9449996,
+    "symbol": "FSOUND_GetReserved"
+  },
+  {
+    "export": "_FSOUND_GetPaused@4",
+    "slot": 9450000,
+    "symbol": "FSOUND_GetPaused"
+  },
+  {
+    "export": "_FSOUND_GetLoopMode@4",
+    "slot": 9450004,
+    "symbol": "FSOUND_GetLoopMode"
+  },
+  {
+    "export": "_FSOUND_GetCurrentPosition@4",
+    "slot": 9450008,
+    "symbol": "FSOUND_GetCurrentPosition"
+  },
+  {
+    "export": "_FSOUND_GetCurrentSample@4",
+    "slot": 9450012,
+    "symbol": "FSOUND_GetCurrentSample"
+  },
+  {
+    "export": "_FSOUND_GetCurrentLevels@12",
+    "slot": 9450016,
+    "symbol": "FSOUND_GetCurrentLevels"
+  },
+  {
+    "export": "_FSOUND_GetNumSubChannels@4",
+    "slot": 9450020,
+    "symbol": "FSOUND_GetNumSubChannels"
+  },
+  {
+    "export": "_FSOUND_GetSubChannel@8",
+    "slot": 9450024,
+    "symbol": "FSOUND_GetSubChannel"
+  },
+  {
+    "export": "_FSOUND_3D_GetAttributes@12",
+    "slot": 9450028,
+    "symbol": "FSOUND_3D_GetAttributes"
+  },
+  {
+    "export": "_FSOUND_3D_GetMinMaxDistance@12",
+    "slot": 9450032,
+    "symbol": "FSOUND_3D_GetMinMaxDistance"
+  },
+  {
+    "export": "_FSOUND_3D_Listener_SetCurrent@8",
+    "slot": 9450036,
+    "symbol": "FSOUND_3D_Listener_SetCurrent"
+  },
+  {
+    "export": "_FSOUND_3D_Listener_SetAttributes@32",
+    "slot": 9450040,
+    "symbol": "FSOUND_3D_Listener_SetAttributes"
+  },
+  {
+    "export": "_FSOUND_3D_Listener_GetAttributes@32",
+    "slot": 9450044,
+    "symbol": "FSOUND_3D_Listener_GetAttributes"
+  },
+  {
+    "export": "_FSOUND_3D_SetDopplerFactor@4",
+    "slot": 9450048,
+    "symbol": "FSOUND_3D_SetDopplerFactor"
+  },
+  {
+    "export": "_FSOUND_3D_SetDistanceFactor@4",
+    "slot": 9450052,
+    "symbol": "FSOUND_3D_SetDistanceFactor"
+  },
+  {
+    "export": "_FSOUND_3D_SetRolloffFactor@4",
+    "slot": 9450056,
+    "symbol": "FSOUND_3D_SetRolloffFactor"
+  },
+  {
+    "export": "_FSOUND_FX_Enable@8",
+    "slot": 9450060,
+    "symbol": "FSOUND_FX_Enable"
+  },
+  {
+    "export": "_FSOUND_FX_Disable@4",
+    "slot": 9450064,
+    "symbol": "FSOUND_FX_Disable"
+  },
+  {
+    "export": "_FSOUND_FX_SetChorus@32",
+    "slot": 9450068,
+    "symbol": "FSOUND_FX_SetChorus"
+  },
+  {
+    "export": "_FSOUND_FX_SetCompressor@28",
+    "slot": 9450072,
+    "symbol": "FSOUND_FX_SetCompressor"
+  },
+  {
+    "export": "_FSOUND_FX_SetDistortion@24",
+    "slot": 9450076,
+    "symbol": "FSOUND_FX_SetDistortion"
+  },
+  {
+    "export": "_FSOUND_FX_SetEcho@24",
+    "slot": 9450080,
+    "symbol": "FSOUND_FX_SetEcho"
+  },
+  {
+    "export": "_FSOUND_FX_SetFlanger@32",
+    "slot": 9450084,
+    "symbol": "FSOUND_FX_SetFlanger"
+  },
+  {
+    "export": "_FSOUND_FX_SetGargle@12",
+    "slot": 9450088,
+    "symbol": "FSOUND_FX_SetGargle"
+  },
+  {
+    "export": "_FSOUND_FX_SetI3DL2Reverb@52",
+    "slot": 9450092,
+    "symbol": "FSOUND_FX_SetI3DL2Reverb"
+  },
+  {
+    "export": "_FSOUND_FX_SetParamEQ@16",
+    "slot": 9450096,
+    "symbol": "FSOUND_FX_SetParamEQ"
+  },
+  {
+    "export": "_FSOUND_FX_SetWavesReverb@20",
+    "slot": 9450100,
+    "symbol": "FSOUND_FX_SetWavesReverb"
+  },
+  {
+    "export": "_FSOUND_Stream_Open@16",
+    "slot": 9450108,
+    "symbol": "FSOUND_Stream_Open"
+  },
+  {
+    "export": "_FSOUND_Stream_Create@20",
+    "slot": 9450112,
+    "symbol": "FSOUND_Stream_Create"
+  },
+  {
+    "export": "_FSOUND_Stream_Close@4",
+    "slot": 9450116,
+    "symbol": "FSOUND_Stream_Close"
+  },
+  {
+    "export": "_FSOUND_Stream_Play@8",
+    "slot": 9450120,
+    "symbol": "FSOUND_Stream_Play"
+  },
+  {
+    "export": "_FSOUND_Stream_PlayEx@16",
+    "slot": 9450124,
+    "symbol": "FSOUND_Stream_PlayEx"
+  },
+  {
+    "export": "_FSOUND_Stream_Stop@4",
+    "slot": 9450128,
+    "symbol": "FSOUND_Stream_Stop"
+  },
+  {
+    "export": "_FSOUND_Stream_SetEndCallback@12",
+    "slot": 9450184,
+    "symbol": "FSOUND_Stream_SetEndCallback"
+  },
+  {
+    "export": "_FSOUND_Stream_SetSyncCallback@12",
+    "slot": 9450188,
+    "symbol": "FSOUND_Stream_SetSyncCallback"
+  },
+  {
+    "export": "_FSOUND_Stream_GetSample@4",
+    "slot": 9450176,
+    "symbol": "FSOUND_Stream_GetSample"
+  },
+  {
+    "export": "_FSOUND_Stream_CreateDSP@16",
+    "slot": 9450180,
+    "symbol": "FSOUND_Stream_CreateDSP"
+  },
+  {
+    "export": "_FSOUND_Stream_SetBufferSize@4",
+    "slot": 9450104,
+    "symbol": "FSOUND_Stream_SetBufferSize"
+  },
+  {
+    "export": "_FSOUND_Stream_SetPosition@8",
+    "slot": 9450132,
+    "symbol": "FSOUND_Stream_SetPosition"
+  },
+  {
+    "export": "_FSOUND_Stream_GetPosition@4",
+    "slot": 9450136,
+    "symbol": "FSOUND_Stream_GetPosition"
+  },
+  {
+    "export": "_FSOUND_Stream_SetTime@8",
+    "slot": 9450140,
+    "symbol": "FSOUND_Stream_SetTime"
+  },
+  {
+    "export": "_FSOUND_Stream_GetTime@4",
+    "slot": 9450144,
+    "symbol": "FSOUND_Stream_GetTime"
+  },
+  {
+    "export": "_FSOUND_Stream_GetLength@4",
+    "slot": 9450148,
+    "symbol": "FSOUND_Stream_GetLength"
+  },
+  {
+    "export": "_FSOUND_Stream_GetLengthMs@4",
+    "slot": 9450152,
+    "symbol": "FSOUND_Stream_GetLengthMs"
+  },
+  {
+    "export": "_FSOUND_Stream_SetMode@8",
+    "slot": 9450156,
+    "symbol": "FSOUND_Stream_SetMode"
+  },
+  {
+    "export": "_FSOUND_Stream_GetMode@4",
+    "slot": 9450160,
+    "symbol": "FSOUND_Stream_GetMode"
+  },
+  {
+    "export": "_FSOUND_Stream_SetLoopPoints@12",
+    "slot": 9450164,
+    "symbol": "FSOUND_Stream_SetLoopPoints"
+  },
+  {
+    "export": "_FSOUND_Stream_SetLoopCount@8",
+    "slot": 9450168,
+    "symbol": "FSOUND_Stream_SetLoopCount"
+  },
+  {
+    "export": "_FSOUND_Stream_GetOpenState@4",
+    "slot": 9450172,
+    "symbol": "FSOUND_Stream_GetOpenState"
+  },
+  {
+    "export": "_FSOUND_Stream_AddSyncPoint@12",
+    "slot": 9450192,
+    "symbol": "FSOUND_Stream_AddSyncPoint"
+  },
+  {
+    "export": "_FSOUND_Stream_DeleteSyncPoint@4",
+    "slot": 9450196,
+    "symbol": "FSOUND_Stream_DeleteSyncPoint"
+  },
+  {
+    "export": "_FSOUND_Stream_GetNumSyncPoints@4",
+    "slot": 9450200,
+    "symbol": "FSOUND_Stream_GetNumSyncPoints"
+  },
+  {
+    "export": "_FSOUND_Stream_GetSyncPoint@8",
+    "slot": 9450204,
+    "symbol": "FSOUND_Stream_GetSyncPoint"
+  },
+  {
+    "export": "_FSOUND_Stream_GetSyncPointInfo@8",
+    "slot": 9450208,
+    "symbol": "FSOUND_Stream_GetSyncPointInfo"
+  },
+  {
+    "export": "_FSOUND_Stream_SetSubStream@8",
+    "slot": 9450212,
+    "symbol": "FSOUND_Stream_SetSubStream"
+  },
+  {
+    "export": "_FSOUND_Stream_GetNumSubStreams@4",
+    "slot": 9450216,
+    "symbol": "FSOUND_Stream_GetNumSubStreams"
+  },
+  {
+    "export": "_FSOUND_Stream_SetSubStreamSentence@12",
+    "slot": 9450220,
+    "symbol": "FSOUND_Stream_SetSubStreamSentence"
+  },
+  {
+    "export": "_FSOUND_Stream_GetNumTagFields@8",
+    "slot": 9450224,
+    "symbol": "FSOUND_Stream_GetNumTagFields"
+  },
+  {
+    "export": "_FSOUND_Stream_GetTagField@24",
+    "slot": 9450228,
+    "symbol": "FSOUND_Stream_GetTagField"
+  },
+  {
+    "export": "_FSOUND_Stream_FindTagField@20",
+    "slot": 9450232,
+    "symbol": "FSOUND_Stream_FindTagField"
+  },
+  {
+    "export": "_FSOUND_Stream_Net_SetProxy@4",
+    "slot": 9450236,
+    "symbol": "FSOUND_Stream_Net_SetProxy"
+  },
+  {
+    "export": "_FSOUND_Stream_Net_GetLastServerStatus@0",
+    "slot": 9450240,
+    "symbol": "FSOUND_Stream_Net_GetLastServerStatus"
+  },
+  {
+    "export": "_FSOUND_Stream_Net_SetBufferProperties@12",
+    "slot": 9450244,
+    "symbol": "FSOUND_Stream_Net_SetBufferProperties"
+  },
+  {
+    "export": "_FSOUND_Stream_Net_GetBufferProperties@12",
+    "slot": 9450248,
+    "symbol": "FSOUND_Stream_Net_GetBufferProperties"
+  },
+  {
+    "export": "_FSOUND_Stream_Net_SetMetadataCallback@12",
+    "slot": 9450252,
+    "symbol": "FSOUND_Stream_Net_SetMetadataCallback"
+  },
+  {
+    "export": "_FSOUND_Stream_Net_GetStatus@20",
+    "slot": 9450256,
+    "symbol": "FSOUND_Stream_Net_GetStatus"
+  },
+  {
+    "export": "_FSOUND_CD_Play@8",
+    "slot": 9450260,
+    "symbol": "FSOUND_CD_Play"
+  },
+  {
+    "export": "_FSOUND_CD_SetPlayMode@8",
+    "slot": 9450264,
+    "symbol": "FSOUND_CD_SetPlayMode"
+  },
+  {
+    "export": "_FSOUND_CD_Stop@4",
+    "slot": 9450268,
+    "symbol": "FSOUND_CD_Stop"
+  },
+  {
+    "export": "_FSOUND_CD_SetPaused@8",
+    "slot": 9450272,
+    "symbol": "FSOUND_CD_SetPaused"
+  },
+  {
+    "export": "_FSOUND_CD_SetVolume@8",
+    "slot": 9450276,
+    "symbol": "FSOUND_CD_SetVolume"
+  },
+  {
+    "export": "_FSOUND_CD_SetTrackTime@8",
+    "slot": 9450280,
+    "symbol": "FSOUND_CD_SetTrackTime"
+  },
+  {
+    "export": "_FSOUND_CD_OpenTray@8",
+    "slot": 9450284,
+    "symbol": "FSOUND_CD_OpenTray"
+  },
+  {
+    "export": "_FSOUND_CD_GetPaused@4",
+    "slot": 9450288,
+    "symbol": "FSOUND_CD_GetPaused"
+  },
+  {
+    "export": "_FSOUND_CD_GetTrack@4",
+    "slot": 9450292,
+    "symbol": "FSOUND_CD_GetTrack"
+  },
+  {
+    "export": "_FSOUND_CD_GetNumTracks@4",
+    "slot": 9450296,
+    "symbol": "FSOUND_CD_GetNumTracks"
+  },
+  {
+    "export": "_FSOUND_CD_GetVolume@4",
+    "slot": 9450300,
+    "symbol": "FSOUND_CD_GetVolume"
+  },
+  {
+    "export": "_FSOUND_CD_GetTrackLength@8",
+    "slot": 9450304,
+    "symbol": "FSOUND_CD_GetTrackLength"
+  },
+  {
+    "export": "_FSOUND_CD_GetTrackTime@4",
+    "slot": 9450308,
+    "symbol": "FSOUND_CD_GetTrackTime"
+  },
+  {
+    "export": "_FSOUND_DSP_Create@12",
+    "slot": 9450312,
+    "symbol": "FSOUND_DSP_Create"
+  },
+  {
+    "export": "_FSOUND_DSP_Free@4",
+    "slot": 9450316,
+    "symbol": "FSOUND_DSP_Free"
+  },
+  {
+    "export": "_FSOUND_DSP_SetPriority@8",
+    "slot": 9450320,
+    "symbol": "FSOUND_DSP_SetPriority"
+  },
+  {
+    "export": "_FSOUND_DSP_GetPriority@4",
+    "slot": 9450324,
+    "symbol": "FSOUND_DSP_GetPriority"
+  },
+  {
+    "export": "_FSOUND_DSP_SetActive@8",
+    "slot": 9450328,
+    "symbol": "FSOUND_DSP_SetActive"
+  },
+  {
+    "export": "_FSOUND_DSP_GetActive@4",
+    "slot": 9450332,
+    "symbol": "FSOUND_DSP_GetActive"
+  },
+  {
+    "export": "_FSOUND_DSP_GetClearUnit@0",
+    "slot": 9450336,
+    "symbol": "FSOUND_DSP_GetClearUnit"
+  },
+  {
+    "export": "_FSOUND_DSP_GetSFXUnit@0",
+    "slot": 9450340,
+    "symbol": "FSOUND_DSP_GetSFXUnit"
+  },
+  {
+    "export": "_FSOUND_DSP_GetMusicUnit@0",
+    "slot": 9450344,
+    "symbol": "FSOUND_DSP_GetMusicUnit"
+  },
+  {
+    "export": "_FSOUND_DSP_GetClipAndCopyUnit@0",
+    "slot": 9450348,
+    "symbol": "FSOUND_DSP_GetClipAndCopyUnit"
+  },
+  {
+    "export": "_FSOUND_DSP_GetFFTUnit@0",
+    "slot": 9450352,
+    "symbol": "FSOUND_DSP_GetFFTUnit"
+  },
+  {
+    "export": "_FSOUND_DSP_MixBuffers@28",
+    "slot": 9450356,
+    "symbol": "FSOUND_DSP_MixBuffers"
+  },
+  {
+    "export": "_FSOUND_DSP_ClearMixBuffer@0",
+    "slot": 9450360,
+    "symbol": "FSOUND_DSP_ClearMixBuffer"
+  },
+  {
+    "export": "_FSOUND_DSP_GetBufferLength@0",
+    "slot": 9450364,
+    "symbol": "FSOUND_DSP_GetBufferLength"
+  },
+  {
+    "export": "_FSOUND_DSP_GetBufferLengthTotal@0",
+    "slot": 9450368,
+    "symbol": "FSOUND_DSP_GetBufferLengthTotal"
+  },
+  {
+    "export": "_FSOUND_DSP_GetSpectrum@0",
+    "slot": 9450372,
+    "symbol": "FSOUND_DSP_GetSpectrum"
+  },
+  {
+    "export": "_FSOUND_Reverb_SetProperties@4",
+    "slot": 9450376,
+    "symbol": "FSOUND_Reverb_SetProperties"
+  },
+  {
+    "export": "_FSOUND_Reverb_GetProperties@4",
+    "slot": 9450380,
+    "symbol": "FSOUND_Reverb_GetProperties"
+  },
+  {
+    "export": "_FSOUND_Reverb_SetChannelProperties@8",
+    "slot": 9450384,
+    "symbol": "FSOUND_Reverb_SetChannelProperties"
+  },
+  {
+    "export": "_FSOUND_Reverb_GetChannelProperties@8",
+    "slot": 9450388,
+    "symbol": "FSOUND_Reverb_GetChannelProperties"
+  },
+  {
+    "export": "_FSOUND_Record_SetDriver@4",
+    "slot": 9450392,
+    "symbol": "FSOUND_Record_SetDriver"
+  },
+  {
+    "export": "_FSOUND_Record_GetNumDrivers@0",
+    "slot": 9450396,
+    "symbol": "FSOUND_Record_GetNumDrivers"
+  },
+  {
+    "export": "_FSOUND_Record_GetDriverName@4",
+    "slot": 9450400,
+    "symbol": "FSOUND_Record_GetDriverName"
+  },
+  {
+    "export": "_FSOUND_Record_GetDriver@0",
+    "slot": 9450404,
+    "symbol": "FSOUND_Record_GetDriver"
+  },
+  {
+    "export": "_FSOUND_Record_StartSample@8",
+    "slot": 9450408,
+    "symbol": "FSOUND_Record_StartSample"
+  },
+  {
+    "export": "_FSOUND_Record_Stop@0",
+    "slot": 9450412,
+    "symbol": "FSOUND_Record_Stop"
+  },
+  {
+    "export": "_FSOUND_Record_GetPosition@0",
+    "slot": 9450416,
+    "symbol": "FSOUND_Record_GetPosition"
+  },
+  {
+    "export": "_FSOUND_File_SetCallbacks@20",
+    "slot": 9449744,
+    "symbol": "FSOUND_File_SetCallbacks"
+  },
+  {
+    "export": "_FMUSIC_LoadSong@4",
+    "slot": 9450420,
+    "symbol": "FMUSIC_LoadSong"
+  },
+  {
+    "export": "_FMUSIC_LoadSongEx@24",
+    "slot": 9450424,
+    "symbol": "FMUSIC_LoadSongEx"
+  },
+  {
+    "export": "_FMUSIC_GetOpenState@4",
+    "slot": 9450428,
+    "symbol": "FMUSIC_GetOpenState"
+  },
+  {
+    "export": "_FMUSIC_FreeSong@4",
+    "slot": 9450432,
+    "symbol": "FMUSIC_FreeSong"
+  },
+  {
+    "export": "_FMUSIC_PlaySong@4",
+    "slot": 9450436,
+    "symbol": "FMUSIC_PlaySong"
+  },
+  {
+    "export": "_FMUSIC_StopSong@4",
+    "slot": 9450440,
+    "symbol": "FMUSIC_StopSong"
+  },
+  {
+    "export": "_FMUSIC_StopAllSongs@0",
+    "slot": 9450444,
+    "symbol": "FMUSIC_StopAllSongs"
+  },
+  {
+    "export": "_FMUSIC_SetZxxCallback@8",
+    "slot": 9450448,
+    "symbol": "FMUSIC_SetZxxCallback"
+  },
+  {
+    "export": "_FMUSIC_SetRowCallback@12",
+    "slot": 9450452,
+    "symbol": "FMUSIC_SetRowCallback"
+  },
+  {
+    "export": "_FMUSIC_SetOrderCallback@12",
+    "slot": 9450456,
+    "symbol": "FMUSIC_SetOrderCallback"
+  },
+  {
+    "export": "_FMUSIC_SetInstCallback@12",
+    "slot": 9450460,
+    "symbol": "FMUSIC_SetInstCallback"
+  },
+  {
+    "export": "_FMUSIC_SetSample@12",
+    "slot": 9450464,
+    "symbol": "FMUSIC_SetSample"
+  },
+  {
+    "export": "_FMUSIC_SetUserData@8",
+    "slot": 9450468,
+    "symbol": "FMUSIC_SetUserData"
+  },
+  {
+    "export": "_FMUSIC_OptimizeChannels@12",
+    "slot": 9450472,
+    "symbol": "FMUSIC_OptimizeChannels"
+  },
+  {
+    "export": "_FMUSIC_SetReverb@4",
+    "slot": 9450476,
+    "symbol": "FMUSIC_SetReverb"
+  },
+  {
+    "export": "_FMUSIC_SetLooping@8",
+    "slot": 9450480,
+    "symbol": "FMUSIC_SetLooping"
+  },
+  {
+    "export": "_FMUSIC_SetOrder@8",
+    "slot": 9450484,
+    "symbol": "FMUSIC_SetOrder"
+  },
+  {
+    "export": "_FMUSIC_SetPaused@8",
+    "slot": 9450488,
+    "symbol": "FMUSIC_SetPaused"
+  },
+  {
+    "export": "_FMUSIC_SetMasterVolume@8",
+    "slot": 9450492,
+    "symbol": "FMUSIC_SetMasterVolume"
+  },
+  {
+    "export": "_FMUSIC_SetMasterSpeed@8",
+    "slot": 9450496,
+    "symbol": "FMUSIC_SetMasterSpeed"
+  },
+  {
+    "export": "_FMUSIC_SetPanSeperation@8",
+    "slot": 9450500,
+    "symbol": "FMUSIC_SetPanSeperation"
+  },
+  {
+    "export": "_FMUSIC_GetName@4",
+    "slot": 9450504,
+    "symbol": "FMUSIC_GetName"
+  },
+  {
+    "export": "_FMUSIC_GetType@4",
+    "slot": 9450508,
+    "symbol": "FMUSIC_GetType"
+  },
+  {
+    "export": "_FMUSIC_GetNumOrders@4",
+    "slot": 9450512,
+    "symbol": "FMUSIC_GetNumOrders"
+  },
+  {
+    "export": "_FMUSIC_GetNumPatterns@4",
+    "slot": 9450516,
+    "symbol": "FMUSIC_GetNumPatterns"
+  },
+  {
+    "export": "_FMUSIC_GetNumInstruments@4",
+    "slot": 9450520,
+    "symbol": "FMUSIC_GetNumInstruments"
+  },
+  {
+    "export": "_FMUSIC_GetNumSamples@4",
+    "slot": 9450524,
+    "symbol": "FMUSIC_GetNumSamples"
+  },
+  {
+    "export": "_FMUSIC_GetNumChannels@4",
+    "slot": 9450528,
+    "symbol": "FMUSIC_GetNumChannels"
+  },
+  {
+    "export": "_FMUSIC_GetSample@8",
+    "slot": 9450532,
+    "symbol": "FMUSIC_GetSample"
+  },
+  {
+    "export": "_FMUSIC_GetPatternLength@8",
+    "slot": 9450536,
+    "symbol": "FMUSIC_GetPatternLength"
+  },
+  {
+    "export": "_FMUSIC_IsFinished@4",
+    "slot": 9450540,
+    "symbol": "FMUSIC_IsFinished"
+  },
+  {
+    "export": "_FMUSIC_IsPlaying@4",
+    "slot": 9450544,
+    "symbol": "FMUSIC_IsPlaying"
+  },
+  {
+    "export": "_FMUSIC_GetMasterVolume@4",
+    "slot": 9450548,
+    "symbol": "FMUSIC_GetMasterVolume"
+  },
+  {
+    "export": "_FMUSIC_GetGlobalVolume@4",
+    "slot": 9450552,
+    "symbol": "FMUSIC_GetGlobalVolume"
+  },
+  {
+    "export": "_FMUSIC_GetOrder@4",
+    "slot": 9450556,
+    "symbol": "FMUSIC_GetOrder"
+  },
+  {
+    "export": "_FMUSIC_GetPattern@4",
+    "slot": 9450560,
+    "symbol": "FMUSIC_GetPattern"
+  },
+  {
+    "export": "_FMUSIC_GetSpeed@4",
+    "slot": 9450564,
+    "symbol": "FMUSIC_GetSpeed"
+  },
+  {
+    "export": "_FMUSIC_GetBPM@4",
+    "slot": 9450568,
+    "symbol": "FMUSIC_GetBPM"
+  },
+  {
+    "export": "_FMUSIC_GetRow@4",
+    "slot": 9450572,
+    "symbol": "FMUSIC_GetRow"
+  },
+  {
+    "export": "_FMUSIC_GetPaused@4",
+    "slot": 9450576,
+    "symbol": "FMUSIC_GetPaused"
+  },
+  {
+    "export": "_FMUSIC_GetTime@4",
+    "slot": 9450580,
+    "symbol": "FMUSIC_GetTime"
+  },
+  {
+    "export": "_FMUSIC_GetRealChannel@8",
+    "slot": 9450584,
+    "symbol": "FMUSIC_GetRealChannel"
+  },
+  {
+    "export": "_FMUSIC_GetUserData@4",
+    "slot": 9450588,
+    "symbol": "FMUSIC_GetUserData"
+  }
+]

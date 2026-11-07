@@ -1,0 +1,33 @@
+{
+  "after": [
+    116
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    117
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    5680955
+  ],
+  "edited_sha256": "f5c52ae178a722b56c2b4cf7d1196b27fc2221ade22068f90aa126589c090945",
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 286144,
+      "entry_executed": false
+    },
+    "boundary_entry_patches": 3,
+    "edited": {
+      "checks": 286144,
+      "entry_executed": false
+    },
+    "installed_function_patches": 0,
+    "scope": "Actual two installed loader/unloader bodies from each full EXE, PE HIGHLOW relocation, failure/default/custom/reload/unload, all226 decorated names and slots, stack/nonvolatile ABI,8 repeats. Explicit owned GetAddress/LoadLibrary/FreeLibrary callbacks; no DLL, audio, device, PE entry, game, assets or native engine lifetime."
+  },
+  "module": "audio-loader-62-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Counterfactual Pascal fallback-routing branch inversion changes exactly one full-EXE byte. Owned mapped code verifies default/custom/nil routing with all226 lookups and ABI. Explicit DLL callbacks, no real library or game. Demonstration is a regression witness, not a recommended runtime policy",
+  "size": 5768048
+}

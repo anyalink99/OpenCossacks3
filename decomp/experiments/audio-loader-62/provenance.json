@@ -1,0 +1,33 @@
+{
+  "source": "GLScene historical SVN trunk/Source/SoundAPIs/fmod.pas snapshot2003-12-31; original Firelight Pascal copyright/license retained",
+  "upstream_source_sha256": "d3d4b0c2b3ff080969f2866a122f81377dbba0b539057ad3c0f73fcc164f58d2",
+  "adaptation": "Native226-entry sequence reconstructed by exact null-terminated decorated export names; historical216-entry source updated in loader only;12 additional signatures remain opaque Pointer slots. No signature or external DLL source credit.",
+  "ghidra": {
+    "program": "cossacks.exe-b4b865",
+    "reads": [
+      {
+        "va": 5680668,
+        "size": 32,
+        "sha256": "d52db0db37210832580c5e68ac8e720b7f7afbd40909bac0453a07a1bb43fb36",
+        "matches_pinned_image": true
+      },
+      {
+        "va": 5680936,
+        "size": 32,
+        "sha256": "89cf7bbcce1388241e0d66884180525e83fe4669de2701830da2b18e32d2781b",
+        "matches_pinned_image": true
+      },
+      {
+        "va": 5691008,
+        "size": 32,
+        "sha256": "606a55ef094de8083e1924a4bfb7b36ed006c97c5939c2a5dd37fa8cf4bf76b7",
+        "matches_pinned_image": true
+      }
+    ],
+    "whole_project_reanalysis": false
+  },
+  "carrier_adaptations": [
+    "Uninstalled GetAddress support body omits path-dependent assertion text; retained native implementation including failure handling is still called by the installed loader.",
+    "Documentation phrase in accurate mode avoids a quoted in-expression falsely resembling a source include to the unchanged conservative inventory scanner. Neither change receives source credit."
+  ]
+}

@@ -43,15 +43,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 7 ноября 2026.** Проверенный Pascal покрывает **20,041684767% байтов
+**Обновлено: 7 ноября 2026.** Проверенный Pascal покрывает **20,172504336% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 5 784 | 595 875 | 19,880670933% |
+| Pascal в основной сборке `recovered/` | 5 786 | 599 796 | 20,011490502% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 864** | **600 701** | **20,041684767%** |
+| **Всего проверено из Pascal, без повторов** | **5 866** | **604 622** | **20,172504336%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -88,7 +88,7 @@ Environment colours62 adds28 complete finally continuation bytes.
 Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 12 548 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 613 249 байт;
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 617 170 байт;
 внеиндексированные 12 548 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
@@ -97,7 +97,7 @@ Environment colours62 adds28 complete finally continuation bytes.
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-20,041684767% нельзя считать точным процентом восстановления всего EXE.
+20,172504336% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1662,3 +1662,18 @@ The historical CSV MoonAmbient alpha-column27 behavior is preserved.
 
 [API and ownership](decomp/recovered/pascal-environment-colours/README.md),
 [fresh evidence and behavior scope](decomp/experiments/environment-colours-62/README.md).
+
+
+## FMOD loader62
+
+Two complete Pascal bodies /3,921 new indexed bytes: a named226-export loader
+and an idempotent module unloader. All names/terminators/slots/initial states are
+pinned, with239 refused corruptions and466 owned source checks. An actual Pascal
+fallback-branch edit changes one full-EXE byte; each mapped image passes286,144
+checks including PE HIGHLOW relocation,226 lookup names/slots and ABI. DLL services
+are three explicit owned callbacks; no real library, game, audio or device runs.
+Twelve additional exports remain opaque Pointer signatures. The regression edit
+is counterfactual, not a recommended deployed loading policy.
+
+[API and boundaries](decomp/recovered/pascal-audio-loader/README.md),
+[fresh evidence](decomp/experiments/audio-loader-62/README.md).

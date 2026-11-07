@@ -16,6 +16,8 @@
     "decomp/experiments/3ds-payload-48/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/3ds-support-47/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/3ds-support-47/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/audio-loader-62/edit-demo.json": "decomp/experiments/audio-loader-62/edit_demo.py",
+    "decomp/experiments/audio-loader-62/proof.json": "decomp/experiments/audio-loader-62/verify.py",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/environment-colours-62/edit-demo.json": "decomp/experiments/environment-colours-62/edit_demo.py",
@@ -117,6 +119,8 @@
     "decomp/experiments/3ds-payload-48/proof.json",
     "decomp/experiments/3ds-support-47/edit-demo.json",
     "decomp/experiments/3ds-support-47/proof.json",
+    "decomp/experiments/audio-loader-62/edit-demo.json",
+    "decomp/experiments/audio-loader-62/proof.json",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
     "decomp/experiments/bitmap-exchange-45/proof.json",
     "decomp/experiments/environment-colours-62/edit-demo.json",
@@ -23125,6 +23129,44 @@
         ]
       ],
       "va": 5680384
+    },
+    {
+      "indexed_ranges": [
+        [
+          5680936,
+          5684829
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/audio-loader-62/proof.json",
+        "recovered/project.json:set120"
+      ],
+      "ranges": [
+        [
+          5680936,
+          5684829
+        ]
+      ],
+      "va": 5680936
+    },
+    {
+      "indexed_ranges": [
+        [
+          5691008,
+          5691036
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/audio-loader-62/proof.json",
+        "recovered/project.json:set120"
+      ],
+      "ranges": [
+        [
+          5691008,
+          5691036
+        ]
+      ],
+      "va": 5691008
     },
     {
       "indexed_ranges": [
@@ -110571,11 +110613,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 20.041684766543288,
-    "full_proved_bytes": 613249,
-    "indexed_bytes": 600701,
+    "byte_percentage": 20.172504335629434,
+    "full_proved_bytes": 617170,
+    "indexed_bytes": 604622,
     "outside_index_bytes": 12548,
-    "unique_bodies": 5864,
-    "unique_indexed_bodies": 5806
+    "unique_bodies": 5866,
+    "unique_indexed_bodies": 5808
   }
 }
