@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "saved_Ghidra_program": "cossacks.exe-b4b865",
+  "program_reanalyzed": false,
+  "pinned_image_reads": [
+    {
+      "va": 4903144,
+      "size": 32,
+      "sha256": "03869a7e615cc6f80b7e57d27f85ea33b330fb7b5efd2bbaefa6c192ccc93061",
+      "matches_pinned_image": true
+    },
+    {
+      "va": 4901896,
+      "size": 32,
+      "sha256": "be4e5dcbae8a7c7c87ae722cdb4dfa82954a73ba9833a6e182506dfa73111593",
+      "matches_pinned_image": true
+    },
+    {
+      "va": 4900504,
+      "size": 32,
+      "sha256": "d394c0cb4331f88f9ee8de2bc18c704244e34eb48f10010436d588e7b270ce73",
+      "matches_pinned_image": true
+    },
+    {
+      "va": 4897640,
+      "size": 32,
+      "sha256": "dfcc7209327dba21d6d4aa9142e1f3261ac79a29c64b072bafec0818a98f0f73",
+      "matches_pinned_image": true
+    }
+  ],
+  "scoped_function_definition_succeeded": true,
+  "decompile_succeeded": true,
+  "upstream": {
+    "url": "https://github.com/andgineer/TRegExpr",
+    "commit": "34fef69ededf05cbb98a00b062eb79df19f6a3bc",
+    "path": "Source/RegExpr.pas"
+  },
+  "adaptations": [
+    "Legacy opcodes without word boundaries; OPEN37",
+    "Pre0.950 SetExpression uses StrPCopy",
+    "Pre0.948 Tail uses direct signed pointer difference",
+    "Pre0.944 CompileRegExpr omits final bookkeeping assignment"
+  ],
+  "ownership": "Unchanged native index plus complete ordinary CFG/finally proof or the unchanged dense-case profile. Source class VMTs and unproved helpers are not installed."
+}

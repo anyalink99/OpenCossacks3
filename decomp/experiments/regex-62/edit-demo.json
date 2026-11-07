@@ -1,0 +1,36 @@
+{
+  "after": [
+    49
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    48
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    4901955
+  ],
+  "edited_sha256": "42f484af23041c2c961d83be38176b3c8fa95860e0b9f9a11fde3c6c8f5502a5",
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 16166,
+      "entry_executed": false,
+      "error_callbacks": 1872,
+      "inputs": 2048
+    },
+    "edited": {
+      "checks": 16166,
+      "entry_executed": false,
+      "error_callbacks": 1872,
+      "inputs": 2048
+    },
+    "image_code_patches": 0,
+    "scope": "Actual 72 HexDig bytes from each complete owned EXE; all 256 byte inputs repeated eight times, integer results, hidden static-link/frame ABI, error108 virtual callback, stack and callee-saved registers. Image bytes stay unchanged. The error callback is an explicit owned data/VMT model. PE entry/import initialization, other image routines, game/VM/renderer and native owning lifetime are not executed."
+  },
+  "module": "regex-62-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "HexDig valid-digit result decreases by one; invalid digits still dispatch error108 and return0. Actual Pascal edit, complete EXE rebuild, owned execution of all256 byte inputs and ABI checks. Only this stated behavior is demonstrated; other native engine paths and game execution are not claimed.",
+  "size": 5768048
+}

@@ -582,3 +582,26 @@ Native VM/compiler, owning objects, natural frames/rendering остаются na
 
 [API, типы и границы](recovered/pascal-script-values/README.md),
 [полное evidence и ограничения](experiments/script-values-61/README.md).
+
+
+## Regex compiler/parser ? increment62
+
+Installed37 complete Pascal bodies /8,255 unique indexed /8,340 owned bytes.
+The85 additional bytes are57 cleanup/code bytes and28 dense-case table bytes.
+Current total: **5,858 bodies /587,425 indexed /599,945 owned bytes =19.598746588%**;
+main: **5,778 bodies /582,599 indexed =19.437732754%**. The fixed denominator
+2,997,258 stays unchanged.
+
+Fresh source/MAP/CFG/SEH/relocation proof includes complete typed bit-set/META
+identities and native/source class sizes336/20.173 rejected mutations and650
+owned source integration checks accompany a real Pascal edit: the complete
+baseline EXE is byte-exact and the edited EXE changes only004ACC43. Each full
+image's actual72-byte HexDig runs16,166 checks, including all256 byte inputs,
+hidden static link, error108 callback, stack and saved registers; no image code
+is patched and the PE entry is not executed. Uninstalled support methods and
+native construction/matcher/lifetime remain explicit boundaries. This is a
+compiler/property increment, not completion of the whole regular-expression
+engine. Old frozen reports and checkers are unchanged.
+
+[API and ownership](recovered/pascal-regex/README.md),
+[proof and behavioral limits](experiments/regex-62/README.md).
