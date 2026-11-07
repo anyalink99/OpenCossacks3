@@ -1,0 +1,496 @@
+{
+  "definitions": [
+    {
+      "key": "FilterFP",
+      "owner": 8,
+      "offset": 116
+    },
+    {
+      "key": "FilterVP",
+      "owner": 8,
+      "offset": 112
+    },
+    {
+      "key": "GaussFP",
+      "owner": 4,
+      "offset": 88
+    },
+    {
+      "key": "GaussVP",
+      "owner": 4,
+      "offset": 84
+    },
+    {
+      "key": "ToneFP",
+      "owner": 12,
+      "offset": 236
+    },
+    {
+      "key": "ToneVP",
+      "owner": 12,
+      "offset": 156
+    },
+    {
+      "key": "ToneContFP",
+      "owner": 12,
+      "offset": 240
+    },
+    {
+      "key": "ToneContVP",
+      "owner": 12,
+      "offset": 160
+    },
+    {
+      "key": "ToneGammaFP",
+      "owner": 12,
+      "offset": 244
+    },
+    {
+      "key": "ToneGammaVP",
+      "owner": 12,
+      "offset": 164
+    },
+    {
+      "key": "ToneContGammaFP",
+      "owner": 12,
+      "offset": 248
+    },
+    {
+      "key": "ToneContGammaVP",
+      "owner": 12,
+      "offset": 168
+    },
+    {
+      "key": "ToneDOFFP",
+      "owner": 12,
+      "offset": 252
+    },
+    {
+      "key": "ToneDOFVP",
+      "owner": 12,
+      "offset": 172
+    },
+    {
+      "key": "ToneDOFContFP",
+      "owner": 12,
+      "offset": 256
+    },
+    {
+      "key": "ToneDOFContVP",
+      "owner": 12,
+      "offset": 176
+    },
+    {
+      "key": "ToneDOFGammaFP",
+      "owner": 12,
+      "offset": 260
+    },
+    {
+      "key": "ToneDOFGammaVP",
+      "owner": 12,
+      "offset": 180
+    },
+    {
+      "key": "ToneDOFContGammaFP",
+      "owner": 12,
+      "offset": 264
+    },
+    {
+      "key": "ToneDOFContGammaVP",
+      "owner": 12,
+      "offset": 184
+    },
+    {
+      "key": "ToneDOFSSAOFP",
+      "owner": 12,
+      "offset": 268
+    },
+    {
+      "key": "ToneDOFSSAOVP",
+      "owner": 12,
+      "offset": 188
+    },
+    {
+      "key": "ToneDOFContSSAOFP",
+      "owner": 12,
+      "offset": 272
+    },
+    {
+      "key": "ToneDOFContSSAOVP",
+      "owner": 12,
+      "offset": 192
+    },
+    {
+      "key": "ToneDOFGammaSSAOFP",
+      "owner": 12,
+      "offset": 276
+    },
+    {
+      "key": "ToneDOFGammaSSAOVP",
+      "owner": 12,
+      "offset": 196
+    },
+    {
+      "key": "ToneDOFContGammaSSAOFP",
+      "owner": 12,
+      "offset": 280
+    },
+    {
+      "key": "ToneDOFContGammaSSAOVP",
+      "owner": 12,
+      "offset": 200
+    },
+    {
+      "key": "ToneDOFFXAAFP",
+      "owner": 12,
+      "offset": 284
+    },
+    {
+      "key": "ToneDOFFXAAVP",
+      "owner": 12,
+      "offset": 204
+    },
+    {
+      "key": "ToneDOFContFXAAFP",
+      "owner": 12,
+      "offset": 288
+    },
+    {
+      "key": "ToneDOFContFXAAVP",
+      "owner": 12,
+      "offset": 208
+    },
+    {
+      "key": "ToneDOFGammaFXAAFP",
+      "owner": 12,
+      "offset": 292
+    },
+    {
+      "key": "ToneDOFGammaFXAAVP",
+      "owner": 12,
+      "offset": 212
+    },
+    {
+      "key": "ToneDOFContGammaFXAAFP",
+      "owner": 12,
+      "offset": 296
+    },
+    {
+      "key": "ToneDOFContGammaFXAAVP",
+      "owner": 12,
+      "offset": 216
+    },
+    {
+      "key": "ToneDOFSSAOFXAAFP",
+      "owner": 12,
+      "offset": 300
+    },
+    {
+      "key": "ToneDOFSSAOFXAAVP",
+      "owner": 12,
+      "offset": 220
+    },
+    {
+      "key": "ToneDOFContSSAOFXAAFP",
+      "owner": 12,
+      "offset": 304
+    },
+    {
+      "key": "ToneDOFContSSAOFXAAVP",
+      "owner": 12,
+      "offset": 224
+    },
+    {
+      "key": "ToneDOFGammaSSAOFXAAFP",
+      "owner": 12,
+      "offset": 308
+    },
+    {
+      "key": "ToneDOFGammaSSAOFXAAVP",
+      "owner": 12,
+      "offset": 228
+    },
+    {
+      "key": "ToneDOFContGammaSSAOFXAAFP",
+      "owner": 12,
+      "offset": 312
+    },
+    {
+      "key": "ToneDOFContGammaSSAOFXAAVP",
+      "owner": 12,
+      "offset": 232
+    }
+  ],
+  "reloads": {
+    "4": [
+      {
+        "source_offset": 84,
+        "dest_offset": 92,
+        "source_field": "GaussVPFileName",
+        "dest_field": "GaussVPSource"
+      },
+      {
+        "source_offset": 88,
+        "dest_offset": 96,
+        "source_field": "GaussFPFileName",
+        "dest_field": "GaussFPSource"
+      }
+    ],
+    "8": [
+      {
+        "source_offset": 112,
+        "dest_offset": 120,
+        "source_field": "FilterVPFileName",
+        "dest_field": "FilterVPSource"
+      },
+      {
+        "source_offset": 116,
+        "dest_offset": 124,
+        "source_field": "FilterFPFileName",
+        "dest_field": "FilterFPSource"
+      }
+    ],
+    "12": [
+      {
+        "source_offset": 156,
+        "dest_offset": 316,
+        "source_field": "ToneVPFileName",
+        "dest_field": "ToneVPSource"
+      },
+      {
+        "source_offset": 160,
+        "dest_offset": 320,
+        "source_field": "ToneContVPFileName",
+        "dest_field": "ToneContVPSource"
+      },
+      {
+        "source_offset": 164,
+        "dest_offset": 324,
+        "source_field": "ToneGammaVPFileName",
+        "dest_field": "ToneGammaVPSource"
+      },
+      {
+        "source_offset": 168,
+        "dest_offset": 328,
+        "source_field": "ToneContGammaVPFileName",
+        "dest_field": "ToneContGammaVPSource"
+      },
+      {
+        "source_offset": 172,
+        "dest_offset": 332,
+        "source_field": "ToneDOFVPFileName",
+        "dest_field": "ToneDOFVPSource"
+      },
+      {
+        "source_offset": 176,
+        "dest_offset": 336,
+        "source_field": "ToneDOFContVPFileName",
+        "dest_field": "ToneDOFContVPSource"
+      },
+      {
+        "source_offset": 180,
+        "dest_offset": 340,
+        "source_field": "ToneDOFGammaVPFileName",
+        "dest_field": "ToneDOFGammaVPSource"
+      },
+      {
+        "source_offset": 184,
+        "dest_offset": 344,
+        "source_field": "ToneDOFContGammaVPFileName",
+        "dest_field": "ToneDOFContGammaVPSource"
+      },
+      {
+        "source_offset": 188,
+        "dest_offset": 348,
+        "source_field": "ToneDOFSSAOVPFileName",
+        "dest_field": "ToneDOFSSAOVPSource"
+      },
+      {
+        "source_offset": 192,
+        "dest_offset": 352,
+        "source_field": "ToneDOFContSSAOVPFileName",
+        "dest_field": "ToneDOFContSSAOVPSource"
+      },
+      {
+        "source_offset": 196,
+        "dest_offset": 356,
+        "source_field": "ToneDOFGammaSSAOVPFileName",
+        "dest_field": "ToneDOFGammaSSAOVPSource"
+      },
+      {
+        "source_offset": 200,
+        "dest_offset": 360,
+        "source_field": "ToneDOFContGammaSSAOVPFileName",
+        "dest_field": "ToneDOFContGammaSSAOVPSource"
+      },
+      {
+        "source_offset": 204,
+        "dest_offset": 364,
+        "source_field": "ToneDOFFXAAVPFileName",
+        "dest_field": "ToneDOFFXAAVPSource"
+      },
+      {
+        "source_offset": 208,
+        "dest_offset": 368,
+        "source_field": "ToneDOFContFXAAVPFileName",
+        "dest_field": "ToneDOFContFXAAVPSource"
+      },
+      {
+        "source_offset": 212,
+        "dest_offset": 372,
+        "source_field": "ToneDOFGammaFXAAVPFileName",
+        "dest_field": "ToneDOFGammaFXAAVPSource"
+      },
+      {
+        "source_offset": 216,
+        "dest_offset": 376,
+        "source_field": "ToneDOFContGammaFXAAVPFileName",
+        "dest_field": "ToneDOFContGammaFXAAVPSource"
+      },
+      {
+        "source_offset": 220,
+        "dest_offset": 380,
+        "source_field": "ToneDOFSSAOFXAAVPFileName",
+        "dest_field": "ToneDOFSSAOFXAAVPSource"
+      },
+      {
+        "source_offset": 224,
+        "dest_offset": 384,
+        "source_field": "ToneDOFContSSAOFXAAVPFileName",
+        "dest_field": "ToneDOFContSSAOFXAAVPSource"
+      },
+      {
+        "source_offset": 228,
+        "dest_offset": 388,
+        "source_field": "ToneDOFGammaSSAOFXAAVPFileName",
+        "dest_field": "ToneDOFGammaSSAOFXAAVPSource"
+      },
+      {
+        "source_offset": 232,
+        "dest_offset": 392,
+        "source_field": "ToneDOFContGammaSSAOFXAAVPFileName",
+        "dest_field": "ToneDOFContGammaSSAOFXAAVPSource"
+      },
+      {
+        "source_offset": 236,
+        "dest_offset": 396,
+        "source_field": "ToneFPFileName",
+        "dest_field": "ToneFPSource"
+      },
+      {
+        "source_offset": 240,
+        "dest_offset": 400,
+        "source_field": "ToneContFPFileName",
+        "dest_field": "ToneContFPSource"
+      },
+      {
+        "source_offset": 244,
+        "dest_offset": 404,
+        "source_field": "ToneGammaFPFileName",
+        "dest_field": "ToneGammaFPSource"
+      },
+      {
+        "source_offset": 248,
+        "dest_offset": 408,
+        "source_field": "ToneContGammaFPFileName",
+        "dest_field": "ToneContGammaFPSource"
+      },
+      {
+        "source_offset": 252,
+        "dest_offset": 412,
+        "source_field": "ToneDOFFPFileName",
+        "dest_field": "ToneDOFFPSource"
+      },
+      {
+        "source_offset": 256,
+        "dest_offset": 416,
+        "source_field": "ToneDOFContFPFileName",
+        "dest_field": "ToneDOFContFPSource"
+      },
+      {
+        "source_offset": 260,
+        "dest_offset": 420,
+        "source_field": "ToneDOFGammaFPFileName",
+        "dest_field": "ToneDOFGammaFPSource"
+      },
+      {
+        "source_offset": 264,
+        "dest_offset": 424,
+        "source_field": "ToneDOFContGammaFPFileName",
+        "dest_field": "ToneDOFContGammaFPSource"
+      },
+      {
+        "source_offset": 268,
+        "dest_offset": 428,
+        "source_field": "ToneDOFSSAOFPFileName",
+        "dest_field": "ToneDOFSSAOFPSource"
+      },
+      {
+        "source_offset": 272,
+        "dest_offset": 432,
+        "source_field": "ToneDOFContSSAOFPFileName",
+        "dest_field": "ToneDOFContSSAOFPSource"
+      },
+      {
+        "source_offset": 276,
+        "dest_offset": 436,
+        "source_field": "ToneDOFGammaSSAOFPFileName",
+        "dest_field": "ToneDOFGammaSSAOFPSource"
+      },
+      {
+        "source_offset": 280,
+        "dest_offset": 440,
+        "source_field": "ToneDOFContGammaSSAOFPFileName",
+        "dest_field": "ToneDOFContGammaSSAOFPSource"
+      },
+      {
+        "source_offset": 284,
+        "dest_offset": 444,
+        "source_field": "ToneDOFFXAAFPFileName",
+        "dest_field": "ToneDOFFXAAFPSource"
+      },
+      {
+        "source_offset": 288,
+        "dest_offset": 448,
+        "source_field": "ToneDOFContFXAAFPFileName",
+        "dest_field": "ToneDOFContFXAAFPSource"
+      },
+      {
+        "source_offset": 292,
+        "dest_offset": 452,
+        "source_field": "ToneDOFGammaFXAAFPFileName",
+        "dest_field": "ToneDOFGammaFXAAFPSource"
+      },
+      {
+        "source_offset": 296,
+        "dest_offset": 456,
+        "source_field": "ToneDOFContGammaFXAAFPFileName",
+        "dest_field": "ToneDOFContGammaFXAAFPSource"
+      },
+      {
+        "source_offset": 300,
+        "dest_offset": 460,
+        "source_field": "ToneDOFSSAOFXAAFPFileName",
+        "dest_field": "ToneDOFSSAOFXAAFPSource"
+      },
+      {
+        "source_offset": 304,
+        "dest_offset": 464,
+        "source_field": "ToneDOFContSSAOFXAAFPFileName",
+        "dest_field": "ToneDOFContSSAOFXAAFPSource"
+      },
+      {
+        "source_offset": 308,
+        "dest_offset": 468,
+        "source_field": "ToneDOFGammaSSAOFXAAFPFileName",
+        "dest_field": "ToneDOFGammaSSAOFXAAFPSource"
+      },
+      {
+        "source_offset": 312,
+        "dest_offset": 472,
+        "source_field": "ToneDOFContGammaSSAOFXAAFPFileName",
+        "dest_field": "ToneDOFContGammaSSAOFXAAFPSource"
+      }
+    ]
+  }
+}

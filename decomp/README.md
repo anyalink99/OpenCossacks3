@@ -636,3 +636,15 @@ report is modified, and no installed game, Steam files, audio library or device 
 
 [API and ownership](recovered/pascal-audio-loader/README.md),
 [evidence and scope](experiments/audio-loader-62/README.md).
+
+
+## Render settings62
+
+Current total: **5,872 bodies /609,256 indexed /621,844 owned bytes =20.327112314%**;
+main: **5,792 bodies /604,430 indexed /616,978 owned =20.166098481%**.
+Six real Pascal methods add4,634 indexed /40 outside-index cleanup bytes.
+Shader paths/caches, HDR scalar/colour and river properties expose borrowed
+views and explicit retained native boundaries.48 negative controls,3,605 source
+checks and253,520 mapped checks per complete EXE passed.
+[API](recovered/pascal-render-settings/README.md),
+[evidence and limits](experiments/render-settings-62/README.md).

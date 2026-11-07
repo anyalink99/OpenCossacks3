@@ -1,0 +1,203 @@
+{
+  "operations": [
+    {
+      "va": 6117191,
+      "source": " Name:=ReadText(Values,'Name','HDRDefName');"
+    },
+    {
+      "va": 6117216,
+      "source": " Enabled:=ReadBoolean(Values,'Enabled',True);"
+    },
+    {
+      "va": 6117236,
+      "source": " BlurOffset:=ReadSingle(Values,'BlurOffset',0.00390625);"
+    },
+    {
+      "va": 6117257,
+      "source": " BlurNumPasses:=ReadInteger(Values,'BlurNumPasses',5);"
+    },
+    {
+      "va": 6117277,
+      "source": " HDRNumPasses:=ReadInteger(Values,'HDRNumPasses',5);"
+    },
+    {
+      "va": 6117297,
+      "source": " ContrastBright:=ReadSingle(Values,'ContrastBright',1.0);"
+    },
+    {
+      "va": 6117318,
+      "source": " ContrastSaturate:=ReadSingle(Values,'ContrastSaturate',1.0);"
+    },
+    {
+      "va": 6117339,
+      "source": " ContrastContrast:=ReadSingle(Values,'ContrastContrast',1.0);"
+    },
+    {
+      "va": 6117360,
+      "source": " ContrastAvgLumR:=ReadSingle(Values,'ContrastAvgLumR',0.5);"
+    },
+    {
+      "va": 6117381,
+      "source": " ContrastAvgLumG:=ReadSingle(Values,'ContrastAvgLumG',0.5);"
+    },
+    {
+      "va": 6117402,
+      "source": " ContrastAvgLumB:=ReadSingle(Values,'ContrastAvgLumB',0.5);"
+    },
+    {
+      "va": 6117420,
+      "source": " ContrastAfterBlur:=ReadSingle(Values,'ContrastAfterBlur',0.0);"
+    },
+    {
+      "va": 6117441,
+      "source": " ContrastVignetteInner:=ReadSingle(Values,'ContrastVignetteInner',2.0);"
+    },
+    {
+      "va": 6117462,
+      "source": " ContrastVignetteOuter:=ReadSingle(Values,'ContrastVignetteOuter',2.0);"
+    },
+    {
+      "va": 6117483,
+      "source": " ContrastVignetteAdjust:=ReadSingle(Values,'ContrastVignetteAdjust',1.0);"
+    },
+    {
+      "va": 6117504,
+      "source": " TMBlurOpacity:=ReadSingle(Values,'TMBlurOpacity',0.4000000059604645);"
+    },
+    {
+      "va": 6117525,
+      "source": " TMHDRIntencity:=ReadSingle(Values,'TMHDRIntencity',0.699999988079071);"
+    },
+    {
+      "va": 6117582,
+      "source": " TMBrightMax:=ReadSingle(Values,'TMBrightMax',0.699999988079071);"
+    },
+    {
+      "va": 6117600,
+      "source": " DOFEnable:=ReadBoolean(Values,'DOFEnable',False);"
+    },
+    {
+      "va": 6117620,
+      "source": " FocalLength:=ReadSingle(Values,'FocalLength',128.0);"
+    },
+    {
+      "va": 6117641,
+      "source": " FocalDNear:=ReadSingle(Values,'FocalDNear',256.0);"
+    },
+    {
+      "va": 6117662,
+      "source": " FocalDFar:=ReadSingle(Values,'FocalDFar',256.0);"
+    },
+    {
+      "va": 6117680,
+      "source": " SSAOEnable:=ReadBoolean(Values,'SSAOEnable',False);"
+    },
+    {
+      "va": 6117703,
+      "source": " SSAODepthMul:=ReadSingle(Values,'SSAODepthMul',0.25);"
+    },
+    {
+      "va": 6117724,
+      "source": " SSAODepthTolerance:=ReadSingle(Values,'SSAODepthTolerance',0.0);"
+    },
+    {
+      "va": 6117748,
+      "source": " SSAOCap:=ReadSingle(Values,'SSAOCap',1.0);"
+    },
+    {
+      "va": 6117772,
+      "source": " SSAOMultiplier:=ReadSingle(Values,'SSAOMultiplier',500.0);"
+    },
+    {
+      "va": 6117796,
+      "source": " SSAORange:=ReadSingle(Values,'SSAORange',20.0);"
+    },
+    {
+      "va": 6117820,
+      "source": " SSAOToneHDRIntMul:=ReadSingle(Values,'SSAOToneHDRIntMul',1.2000000476837158);"
+    },
+    {
+      "va": 6117892,
+      "source": " FXAAEnable:=ReadBoolean(Values,'FXAAEnable',False);"
+    },
+    {
+      "va": 6117970,
+      "source": " HDRFilterStart:=ReadSingle(Values,'HDRFilterStart',0.0);"
+    },
+    {
+      "va": 6117991,
+      "source": " HDRFilterEnd:=ReadSingle(Values,'HDRFilterEnd',1.0);"
+    },
+    {
+      "va": 6118015,
+      "source": " HDRSmoothStart:=ReadSingle(Values,'HDRSmoothStart',0.5);"
+    },
+    {
+      "va": 6118039,
+      "source": " HDRSmoothEnd:=ReadSingle(Values,'HDRSmoothEnd',1.0);"
+    },
+    {
+      "va": 6118060,
+      "source": " ContrastEnabled:=ReadBoolean(Values,'ContrastEnabled',False);"
+    },
+    {
+      "va": 6118080,
+      "source": " TwoSideHDREnabled:=ReadBoolean(Values,'TwoSideHDREnabled',False);"
+    },
+    {
+      "va": 6118101,
+      "source": " SecondHDRIndex:=ReadInteger(Values,'SecondHDRIndex',-1);"
+    },
+    {
+      "va": 6118121,
+      "source": " GammaEnabled:=ReadBoolean(Values,'GammaEnabled',False);"
+    },
+    {
+      "va": 6118144,
+      "source": " GammaFade:=ReadSingle(Values,'GammaFade',1.0);"
+    },
+    {
+      "va": 6118169,
+      "source": " NativeSetGammaTextureName(Self,ReadText(Values,'GammaTexName',''));"
+    },
+    {
+      "va": 6117553,
+      "source": " TMMulColor:=ReadColor4(Values,'TMMulColor',DefaultToneMul,4);"
+    },
+    {
+      "va": 6117851,
+      "source": " SSAOColor:=ReadColor3(Values,'SSAOColor',DefaultSSAOColor,3);"
+    },
+    {
+      "va": 6117944,
+      "source": " HDRFilterColor:=ReadColor4(Values,'HDRFilterColor',MakeColor4Reversed(0.125,0.0,1.0,1.0),4);"
+    }
+  ],
+  "vector_defaults": [
+    {
+      "name": "DefaultToneMul",
+      "native_slot": 9422536,
+      "native_data": 9390836,
+      "size": 16,
+      "hex": "0000803f0000803f0000803f0000803f",
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "DefaultSSAOColor",
+      "native_slot": 9423732,
+      "native_data": 9402656,
+      "size": 12,
+      "hex": "00000000cdcccc3dcdcc4c3e",
+      "values": [
+        0.0,
+        0.10000000149011612,
+        0.20000000298023224
+      ]
+    }
+  ]
+}

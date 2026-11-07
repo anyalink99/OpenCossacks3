@@ -1,0 +1,37 @@
+{
+  "after": [
+    252
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    172
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    6098353
+  ],
+  "edited_sha256": "49ceff9c1b6c4b6ec467108d461df3626d84ab2ec9acebaf5ee8d7ce1439b71d",
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 253520,
+      "entry_executed": false,
+      "file_reads": 320,
+      "source_assignments": 320
+    },
+    "boundary_entry_patches": 3,
+    "edited": {
+      "checks": 253520,
+      "entry_executed": false,
+      "file_reads": 320,
+      "source_assignments": 320
+    },
+    "installed_function_patches": 0,
+    "scope": "Actual1242-byte Tone shader-source reload from each complete EXE, HIGHLOW relocation and canonical normal-path SEH frame;40 paths/caches,320 reads/assignments, string temporary/refcount ownership, headers/prefix/guards, stack/FS/nonvolatile ABI and unchanged installed bytes. Explicit VFS text/ANSI assignment/array-clear callbacks. No resource filesystem, PE entry, exception unwinding, native owning lifetime, camera/GPU/game/renderer."
+  },
+  "module": "render-settings-62-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal VP-cache source redirection to the matching FP filename changes one full-EXE field-offset byte. Owned mapped reload checks40 resources/caches, managed strings and normal-path SEH/ABI. Explicit native-boundary callbacks; no real VFS, GPU, PE entry, game or rendering",
+  "size": 5768048
+}
