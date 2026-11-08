@@ -1,0 +1,114 @@
+unit GroupContacts73;
+interface
+uses SysUtils;
+type
+ TContactLane=packed record case Byte of
+ 0:(Distance:Single);1:(Quarter:Byte);2:(Handle:Pointer);
+ end;
+ TContactLanes=array[0..134217726]of TContactLane;
+ PContactLanes=^TContactLanes;
+ PContactBufferView=^TContactBufferView;
+ TContactBufferView=packed record
+ NativeVMT:Pointer;Reserved004:Integer;Data:PContactLanes;LaneCount:Integer;
+ end;
+ TGroupView=class
+ Reserved004:array[0..275]of Byte;
+ Enemies,Friends:PContactBufferView;
+ MinEnemyIndex,MinFriendIndex:Integer;
+ function EnemyCount:Integer;
+ function EnemyHandle(Index:Integer):Pointer;
+ function EnemyDistance(Index:Integer):Single;
+ function EnemyQuarter(Index:Integer):Byte;
+ function EnemyOtherQuarter(Index:Integer):Byte;
+ function FriendHandle(Index:Integer):Pointer;
+ function FriendOtherQuarter(Index:Integer):Byte;
+ function MinEnemyDistance:Single;
+ function MinFriendDistance:Single;
+ function MinEnemyHandle:Pointer;
+ function MinFriendHandle:Pointer;
+ function FriendCount:Integer;
+ function FriendDistance(Index:Integer):Single;
+ function FriendQuarter(Index:Integer):Byte;
+ end;
+function CountFriendsInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Integer;
+function NearestFriendInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Integer;
+function CountEnemiesInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Integer;
+function NearestEnemyInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Integer;
+function NearestFriend(Owner:TGroupView;MaxDistance:Single):Integer;
+function NearestEnemy(Owner:TGroupView;MaxDistance:Single):Integer;
+function ExistsFriend(Owner:TGroupView;MaxDistance:Single):Boolean;
+function ExistsEnemy(Owner:TGroupView;MaxDistance:Single):Boolean;
+function ExistsFriendInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Boolean;
+function ExistsEnemyInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Boolean;
+implementation
+function TGroupView.EnemyCount:Integer;
+begin Result:=Enemies^.LaneCount div 4;end;
+function TGroupView.EnemyHandle(Index:Integer):Pointer;
+begin if Index*4<=Enemies^.LaneCount-4 then Result:=Enemies^.Data^[Index*4].Handle else Result:=nil;end;
+function TGroupView.EnemyDistance(Index:Integer):Single;
+begin if Index*4+1<=Enemies^.LaneCount-3 then Result:=Enemies^.Data^[Index*4+1].Distance else Result:=3.4e38;end;
+function TGroupView.EnemyQuarter(Index:Integer):Byte;
+begin if Index*4+2<=Enemies^.LaneCount-2 then Result:=Enemies^.Data^[Index*4+2].Quarter else Result:=0;end;
+function TGroupView.EnemyOtherQuarter(Index:Integer):Byte;
+begin if Index*4+3<=Enemies^.LaneCount-1 then Result:=Enemies^.Data^[Index*4+3].Quarter else Result:=0;end;
+function TGroupView.FriendHandle(Index:Integer):Pointer;
+begin if (Index>=0) and (Index*4<=Friends^.LaneCount-4) then Result:=Friends^.Data^[Index*4].Handle else Result:=nil;end;
+function TGroupView.FriendOtherQuarter(Index:Integer):Byte;
+begin if Index*4+3<=Friends^.LaneCount-1 then Result:=Friends^.Data^[Index*4+3].Quarter else Result:=0;end;
+function TGroupView.MinEnemyDistance:Single;
+begin if MinEnemyIndex<EnemyCount then Result:=EnemyDistance(MinEnemyIndex) else Result:=3.4e38;end;
+function TGroupView.MinFriendDistance:Single;
+begin if MinFriendIndex<FriendCount then Result:=FriendDistance(MinFriendIndex) else Result:=3.4e38;end;
+function TGroupView.MinEnemyHandle:Pointer;
+begin if MinEnemyIndex<EnemyCount then Result:=EnemyHandle(MinEnemyIndex) else Result:=nil;end;
+function TGroupView.MinFriendHandle:Pointer;
+begin if MinFriendIndex<FriendCount then Result:=FriendHandle(MinFriendIndex) else Result:=nil;end;
+function TGroupView.FriendCount:Integer;
+begin Result:=Friends^.LaneCount div 4;end;
+function TGroupView.FriendDistance(Index:Integer):Single;
+begin if Index*4+1<=Friends^.LaneCount-3 then Result:=Friends^.Data^[Index*4+1].Distance else Result:=3.4e38;end;
+function TGroupView.FriendQuarter(Index:Integer):Byte;
+begin if Index*4+2<=Friends^.LaneCount-2 then Result:=Friends^.Data^[Index*4+2].Quarter else Result:=0;end;
+function CountFriendsInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Integer;
+var I:Integer;G:TGroupView;
+begin G:=Owner;Result:=0;for I:=0 to G.FriendCount-1 do if (G.FriendDistance(I)<=MaxDistance) and (G.FriendQuarter(I)=Quarter) then Inc(Result);end;
+function NearestFriendInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Integer;
+var I:Integer;G:TGroupView;Best:Single;
+begin G:=Owner;Result:=-1;Best:=3.4e38;for I:=0 to G.FriendCount-1 do
+ if (G.FriendDistance(I)<Best) and (G.FriendDistance(I)<=MaxDistance) and
+ (G.FriendQuarter(I)=Quarter) then begin Result:=I;Best:=G.FriendDistance(I);end;
+end;
+
+function CountEnemiesInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Integer;
+var I:Integer;G:TGroupView;
+begin G:=Owner;Result:=0;for I:=0 to G.EnemyCount-1 do if (G.EnemyDistance(I)<=MaxDistance) and (G.EnemyQuarter(I)=Quarter) then Inc(Result);
+end;
+function NearestEnemyInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Integer;
+var I:Integer;G:TGroupView;Best:Single;
+begin G:=Owner;Result:=-1;Best:=3.4e38;for I:=0 to G.EnemyCount-1 do if (G.EnemyDistance(I)<Best) and (G.EnemyDistance(I)<=MaxDistance) and (G.EnemyQuarter(I)=Quarter) then begin Result:=I;Best:=G.EnemyDistance(I);end;
+end;
+function NearestFriend(Owner:TGroupView;MaxDistance:Single):Integer;
+var I:Integer;G:TGroupView;Best:Single;
+begin G:=Owner;Result:=-1;Best:=3.4e38;for I:=0 to G.FriendCount-1 do if (G.FriendDistance(I)<Best) and (G.FriendDistance(I)<=MaxDistance) then begin Result:=I;Best:=G.FriendDistance(I);end;
+end;
+function NearestEnemy(Owner:TGroupView;MaxDistance:Single):Integer;
+var I:Integer;G:TGroupView;Best:Single;
+begin G:=Owner;Result:=-1;Best:=3.4e38;for I:=0 to G.EnemyCount-1 do if (G.EnemyDistance(I)<Best) and (G.EnemyDistance(I)<=MaxDistance) then begin Result:=I;Best:=G.EnemyDistance(I);end;
+end;
+function ExistsFriend(Owner:TGroupView;MaxDistance:Single):Boolean;
+var I:Integer;G:TGroupView;
+begin G:=Owner;Result:=False;for I:=0 to G.FriendCount-1 do if G.FriendDistance(I)<=MaxDistance then begin Result:=True;Break;end;
+end;
+function ExistsEnemy(Owner:TGroupView;MaxDistance:Single):Boolean;
+var I:Integer;G:TGroupView;
+begin G:=Owner;Result:=False;for I:=0 to G.EnemyCount-1 do if G.EnemyDistance(I)<=MaxDistance then begin Result:=True;Break;end;
+end;
+function ExistsFriendInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Boolean;
+var I:Integer;G:TGroupView;
+begin G:=Owner;Result:=False;for I:=0 to G.FriendCount-1 do if (G.FriendDistance(I)<=MaxDistance) and (G.FriendQuarter(I)=Quarter) then begin Result:=True;Break;end;
+end;
+function ExistsEnemyInQuarter(Owner:TGroupView;Quarter:Byte;MaxDistance:Single):Boolean;
+var I:Integer;G:TGroupView;
+begin G:=Owner;Result:=False;for I:=0 to G.EnemyCount-1 do if (G.EnemyDistance(I)<=MaxDistance) and (G.EnemyQuarter(I)=Quarter) then begin Result:=True;Break;end;
+end;
+end.

@@ -1,0 +1,32 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "changed_bytes": 3,
+  "changed_vas": [
+    8070615,
+    8070616,
+    8070617
+  ],
+  "edited_sha256": "42b69b441f46081fed609230e35dc153bc4f722c750f078df402f349b97aab83",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 698876,
+      "reused_functions": 1,
+      "source_functions": 23
+    },
+    "boundary_models": 0,
+    "edited": {
+      "checks": 698876,
+      "reused_functions": 1,
+      "source_functions": 23
+    },
+    "native_entry_patches": 0,
+    "scope": "All 23 new installed pure functions and one zero-credit reused helper from each owned relocated full image over guarded contact buffers; finite oracle, out-of-range edited default, four nonvolatile registers and stack/FS around all ten selectors. No function/native entry patch or service model. PE entry, game, native table production/ownership, invalid pointers/negative indices and non-finite floating inputs excluded."
+  },
+  "module": "group-contacts-73-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal out-of-range distance default3.4e38->3.3e38 changes exactly three complete-EXE bytes. Real installed pure helpers/selectors execute from both owned images with no native-entry patches or service models; finite buffers only, native production/ownership and game not executed.",
+  "size": 5768048
+}

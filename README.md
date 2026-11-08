@@ -45,15 +45,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,546493495% байтов
+**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,595838596% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 5 860 | 640 978 | 21,385479662% |
+| Pascal в основной сборке `recovered/` | 5 883 | 642 457 | 21,434824763% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 940** | **645 804** | **21,546493495%** |
+| **Всего проверено из Pascal, без повторов** | **5 963** | **647 283** | **21,595838596%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -99,7 +99,7 @@ Environment colours62 adds28 complete finally continuation bytes.
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-21,546493495% нельзя считать точным процентом восстановления всего EXE.
+21,595838596% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1835,3 +1835,27 @@ platform/Steam/camera APIs, native owning lifetime, PE entry and game are not ex
 This completes the selected bounded catalog family, not the Script API implementation.
 [API and ownership](decomp/recovered/pascal-script-registry-71/README.md),
 [proofs and behavior limits](decomp/experiments/script-registry-71/README.md).
+
+
+### XGroup cached contact queries (batch73)
+
+The connected table-reader and selector family adds **23 complete source bodies /
+1,479 unique indexed and owned bytes**. Total **5,963 bodies /647,283 indexed /
+660,321 owned =21.595838596%**; main build **5,883 bodies /642,457 indexed /
+655,495 owned =21.434824763%**. The fixed denominator and outside-index total are unchanged.
+One existing 47-byte friend-handle method is freshly re-proved as a zero-credit
+alias and is not installed twice. TXGroup native identity and borrowed prefix
+extents are checked; source VMTs and owning lifetime remain native boundaries.
+
+All 23 full Pascal/MAP/CFG/relocation proofs pass, with89 negative checks and
+303,271 owned source CPU assertions. A freshly compiled nested-if
+equivalent is refused for register-byte differences: the accepted combined `and`
+form reproduces native allocation without register normalization. A real Pascal
+distance-fallback edit changes exactly three complete-EXE bytes; both owned images
+pass698,876 mapped assertions on actual installed functions, with no entry patches
+or service models. Stack/FS/four nonvolatile registers are checked around all ten
+selectors. Finite stable buffer fixtures do not establish negative-index safety,
+nonfinite behavior, native production/geometry, owning lifetime or game execution.
+This completes the selected pure cached-contact API, not the whole XGroup subsystem.
+[API and ownership](decomp/recovered/pascal-group-contacts-73/README.md),
+[proof and behavior scope](decomp/experiments/group-contacts-73/README.md).

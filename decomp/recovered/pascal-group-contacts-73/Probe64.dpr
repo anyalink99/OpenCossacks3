@@ -1,0 +1,27 @@
+library Probe64;uses GroupContacts73;var Keep:array[0..24]of Pointer;begin
+Keep[0]:=@TGroupView.FriendCount;
+Keep[1]:=@TGroupView.FriendDistance;
+Keep[2]:=@TGroupView.FriendQuarter;
+Keep[3]:=@CountFriendsInQuarter;
+Keep[4]:=@NearestFriendInQuarter;
+Keep[5]:=@TGroupView.EnemyCount;
+Keep[6]:=@TGroupView.EnemyHandle;
+Keep[7]:=@TGroupView.EnemyDistance;
+Keep[8]:=@TGroupView.EnemyQuarter;
+Keep[9]:=@TGroupView.EnemyOtherQuarter;
+Keep[10]:=@TGroupView.FriendOtherQuarter;
+Keep[11]:=@TGroupView.MinEnemyDistance;
+Keep[12]:=@TGroupView.MinFriendDistance;
+Keep[13]:=@TGroupView.MinEnemyHandle;
+Keep[14]:=@TGroupView.MinFriendHandle;
+Keep[15]:=@CountEnemiesInQuarter;
+Keep[16]:=@NearestEnemyInQuarter;
+Keep[17]:=@NearestFriend;
+Keep[18]:=@NearestEnemy;
+Keep[19]:=@ExistsFriend;
+Keep[20]:=@ExistsEnemy;
+Keep[21]:=@ExistsFriendInQuarter;
+Keep[22]:=@ExistsEnemyInQuarter;
+Keep[23]:=@TGroupView.FriendHandle;
+Keep[24]:=Pointer(TGroupView);
+end.
