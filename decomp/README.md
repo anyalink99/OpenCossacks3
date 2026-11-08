@@ -746,3 +746,24 @@ stated behavior checks. Native graphics/audio services and owning lifetimes
 remain unexecuted boundaries. The smaller coherent API closes before20–50k;
 accepted siblings and native boundaries receive no new source credit.
 [API](recovered/pascal-project-options-66/README.md), [evidence](experiments/project-options-66/README.md).
+
+
+### Archive file-loading template transfer (batch70)
+
+Nineteen complete filename-loading methods add **1,874 indexed /2,007 owned bytes**,
+including133 separately owned finally-epilogue bytes. Total: **5,938 bodies /
+640,261 indexed /653,299 owned =21.361557797%**. Main build: **5,858 bodies /
+635,435 indexed /648,473 owned =21.200543964%**. The fixed denominator is unchanged.
+Address-qualified borrowed views expose the exact managed filename fields and
+retained class-specific stream loaders; native class names and owning types remain
+unresolved. Views cannot be allocated, copied or destroyed as native objects.
+No facade bodies, source VMTs or identity data are installed or credited.
+
+All nineteen complete source/MAP/CFG/SEH/HIGHLOW proofs,157 corrupt-input refusals
+and29,013 source CPU checks pass. An actual Pascal open-mode edit changes one byte
+in the complete EXE; each owned mapped image passes256,092 checks across all nineteen
+wrappers. Native filesystem/decoder/owning lifetime and mapped exception unwinding
+are outside this behavior claim; source fixtures separately check open/load exceptions.
+This is the full small template family, not a20–50k mass-recovery claim.
+[API and ownership](recovered/pascal-archive-loaders-70/README.md),
+[proofs and limits](experiments/archive-loaders-70/README.md).

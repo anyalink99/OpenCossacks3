@@ -45,15 +45,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,153601058% байтов
+**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,361557797% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 5 839 | 633 561 | 21,138020150% |
+| Pascal в основной сборке `recovered/` | 5 858 | 635 435 | 21,200543964% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 919** | **638 387** | **21,299033984%** |
+| **Всего проверено из Pascal, без повторов** | **5 938** | **640 261** | **21,361557797%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -99,7 +99,7 @@ Environment colours62 adds28 complete finally continuation bytes.
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-21,153601058% нельзя считать точным процентом восстановления всего EXE.
+21,361557797% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1791,3 +1791,24 @@ stated behavior checks. Native graphics/audio services and owning lifetimes
 remain unexecuted boundaries. The smaller coherent API closes before20–50k;
 accepted siblings and native boundaries receive no new source credit.
 [API](decomp/recovered/pascal-project-options-66/README.md), [evidence](decomp/experiments/project-options-66/README.md).
+
+
+### Archive file-loading template transfer (batch70)
+
+Nineteen complete filename-loading methods add **1,874 indexed /2,007 owned bytes**,
+including133 separately owned finally-epilogue bytes. Total: **5,938 bodies /
+640,261 indexed /653,299 owned =21.361557797%**. Main build: **5,858 bodies /
+635,435 indexed /648,473 owned =21.200543964%**. The fixed denominator is unchanged.
+Address-qualified borrowed views expose the exact managed filename fields and
+retained class-specific stream loaders; native class names and owning types remain
+unresolved. Views cannot be allocated, copied or destroyed as native objects.
+No facade bodies, source VMTs or identity data are installed or credited.
+
+All nineteen complete source/MAP/CFG/SEH/HIGHLOW proofs,157 corrupt-input refusals
+and29,013 source CPU checks pass. An actual Pascal open-mode edit changes one byte
+in the complete EXE; each owned mapped image passes256,092 checks across all nineteen
+wrappers. Native filesystem/decoder/owning lifetime and mapped exception unwinding
+are outside this behavior claim; source fixtures separately check open/load exceptions.
+This is the full small template family, not a20–50k mass-recovery claim.
+[API and ownership](decomp/recovered/pascal-archive-loaders-70/README.md),
+[proofs and limits](decomp/experiments/archive-loaders-70/README.md).

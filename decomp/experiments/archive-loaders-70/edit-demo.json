@@ -1,0 +1,36 @@
+{
+  "after": [
+    33
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    32
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    5810293
+  ],
+  "edited_sha256": "67e9fd97b58393043a956bb3465fd3b634bba8add993f9d76dd50bde50755023",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 256092,
+      "entry_executed": false,
+      "invocations": 38
+    },
+    "boundary_entry_models": 23,
+    "edited": {
+      "checks": 256092,
+      "entry_executed": false,
+      "invocations": 38
+    },
+    "installed_function_patches": 0,
+    "scope": "All nineteen complete mapped wrappers from each full EXE, absent/success paths, stream cleanup, post-load commit, guarded fields, stack/FS and four nonvolatile registers. Existence/open/load/assignment/free entry models are explicit. Exception unwinding is checked in source fixtures, not in mapped native code. Native filesystem/decoders, native owning objects and PE entry excluded."
+  },
+  "module": "archive-loaders-70-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal first-wrapper open-mode edit changes one full-EXE byte; all nineteen wrappers execute absent/success paths in both owned mapped images. Explicit native boundary models. Source fixtures separately check load/open exceptions. No game, filesystem, native decoder or native owning lifetime execution.",
+  "size": 5768048
+}
