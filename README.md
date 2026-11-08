@@ -45,15 +45,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,595838596% байтов
+**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,626600046% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 5 883 | 642 457 | 21,434824763% |
+| Pascal в основной сборке `recovered/` | 5 886 | 643 379 | 21,465586212% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 963** | **647 283** | **21,595838596%** |
+| **Всего проверено из Pascal, без повторов** | **5 966** | **648 205** | **21,626600046%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -99,7 +99,7 @@ Environment colours62 adds28 complete finally continuation bytes.
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-21,595838596% нельзя считать точным процентом восстановления всего EXE.
+21,626600046% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1859,3 +1859,32 @@ nonfinite behavior, native production/geometry, owning lifetime or game executio
 This completes the selected pure cached-contact API, not the whole XGroup subsystem.
 [API and ownership](decomp/recovered/pascal-group-contacts-73/README.md),
 [proof and behavior scope](decomp/experiments/group-contacts-73/README.md).
+
+
+### XGroup enemy/friend contact production (batch74)
+
+Three complete Pascal bodies add **922 unique indexed and owned bytes**: enemy
+producer390, nested player visitor360 and friend producer172. Total **5,966 bodies /
+648,205 indexed /661,243 owned =21.626600046%**; main build **5,886 bodies /643,379
+indexed /656,417 owned =21.465586212%**. The denominator and outside-index total are
+unchanged. Two existing20-byte count helpers are freshly proved zero-credit aliases.
+The large24432-byte state updater is separate and contributes no credit here.
+
+The increment integrates editable table production with typed borrowed layouts,
+timestamp caching, first-minimum ordering, raw distance/quarter lanes and explicit
+native player/geometry/container boundaries. The nested Pascal visitor has its own
+MAP/CFG/body proof and real parent static-link context. Full strict proofs,
+29 negative cases and176,449 source checks pass. Retained clock-cell identity and
+HIGHLOW controls are fresh; a compiled packed-lane mutation is refused for changed
+stack offsets. Historical checkers and frozen evidence are preserved.
+
+A real Pascal enemy-threshold edit (`<=` to `<`) changes one complete-EXE byte;
+both owned images pass240 table/cache/guard/ABI scenarios (419,426/419,309 assertions).
+All three installed bodies execute; no installed source entry is replaced.
+There are twelve explicit native service models (eleven entry callbacks and one
+owned virtual Clear) and one owned clock-cell redirect. Native geometry/discovery,
+collection allocation, owning lifetime, nonfinite inputs, native exception
+unwinding, PE entry and game execution are not established. This closes the selected
+contact production family, not the full XGroup updater or subsystem.
+[API and ownership](decomp/recovered/pascal-group-producer-74/README.md),
+[proof and behavior scope](decomp/experiments/group-producer-74/README.md).

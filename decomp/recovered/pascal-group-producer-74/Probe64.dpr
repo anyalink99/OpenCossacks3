@@ -1,0 +1,1 @@
+library Probe64;uses GroupProducer74;var Keep:array[0..6]of Pointer;begin Keep[0]:=@TGroupView.RebuildEnemies;Keep[1]:=@ClockCell;Keep[2]:=Pointer(TGroupView);Keep[3]:=Pointer(TBufferView);Keep[4]:=Pointer(TPlayerView);Keep[5]:=Pointer(TGroupListView);Keep[6]:=@TGroupView.RebuildFriends;end.

@@ -34,6 +34,8 @@
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/group-contacts-73/edit-demo.json": "decomp/experiments/group-contacts-73/edit_demo.py",
     "decomp/experiments/group-contacts-73/proof.json": "decomp/experiments/group-contacts-73/verify.py",
+    "decomp/experiments/group-producer-74/edit-demo.json": "decomp/experiments/group-producer-74/edit_demo.py",
+    "decomp/experiments/group-producer-74/proof.json": "decomp/experiments/group-producer-74/verify.py",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/md2-model-52/edit-demo.json": "decomp/experiments/md2-model-52/edit_demo.py",
     "decomp/experiments/md2-model-52/proof.json": "decomp/experiments/md2-model-52/verify.py",
@@ -157,6 +159,8 @@
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
     "decomp/experiments/group-contacts-73/edit-demo.json",
     "decomp/experiments/group-contacts-73/proof.json",
+    "decomp/experiments/group-producer-74/edit-demo.json",
+    "decomp/experiments/group-producer-74/proof.json",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
     "decomp/experiments/md2-model-52/edit-demo.json",
     "decomp/experiments/md2-model-52/proof.json",
@@ -96962,6 +96966,25 @@
     {
       "indexed_ranges": [
         [
+          8069376,
+          8069766
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/group-producer-74/proof.json",
+        "recovered/project.json:set130"
+      ],
+      "ranges": [
+        [
+          8069376,
+          8069766
+        ]
+      ],
+      "va": 8069376
+    },
+    {
+      "indexed_ranges": [
+        [
           8069768,
           8069788
         ]
@@ -97053,6 +97076,44 @@
         ]
       ],
       "va": 8069928
+    },
+    {
+      "indexed_ranges": [
+        [
+          8069972,
+          8070332
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/group-producer-74/proof.json",
+        "recovered/project.json:set130"
+      ],
+      "ranges": [
+        [
+          8069972,
+          8070332
+        ]
+      ],
+      "va": 8069972
+    },
+    {
+      "indexed_ranges": [
+        [
+          8070332,
+          8070504
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/group-producer-74/proof.json",
+        "recovered/project.json:set130"
+      ],
+      "ranges": [
+        [
+          8070332,
+          8070504
+        ]
+      ],
+      "va": 8070332
     },
     {
       "indexed_ranges": [
@@ -112572,11 +112633,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 21.59583859647718,
-    "full_proved_bytes": 660321,
-    "indexed_bytes": 647283,
+    "byte_percentage": 21.62660004577517,
+    "full_proved_bytes": 661243,
+    "indexed_bytes": 648205,
     "outside_index_bytes": 13038,
-    "unique_bodies": 5963,
-    "unique_indexed_bodies": 5905
+    "unique_bodies": 5966,
+    "unique_indexed_bodies": 5908
   }
 }

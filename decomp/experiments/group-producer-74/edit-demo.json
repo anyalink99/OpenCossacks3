@@ -1,0 +1,35 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "changed_bytes": 1,
+  "changed_vas": [
+    8069576
+  ],
+  "edited_sha256": "0b125adc62cff52f1b996354543576f20be77b9e296d6381a425d10a29351184",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 419426,
+      "native_service_models": 12,
+      "new_functions": 3,
+      "scenarios": 240
+    },
+    "boundary_models": 12,
+    "edited": {
+      "checks": 419309,
+      "native_service_models": 12,
+      "new_functions": 3,
+      "scenarios": 240
+    },
+    "installed_source_entry_patches": 0,
+    "native_service_entry_patches": 11,
+    "owned_clock_cell_redirects": 1,
+    "owned_virtual_callbacks": 1,
+    "scope": "All three installed producer bodies and two existing count helpers execute from both owned full images. Eleven native service entries and the receiver Clear callback use explicit fixture models; one clock cell points to owned data. Stack/FS/four nonvolatile registers checked on every call. Native geometry, discovery, allocation/lifetime, PE entry and game excluded."
+  },
+  "module": "group-producer-74-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Pascal inclusive-distance threshold changed to strict; exactly one complete EXE byte changes. Actual producer executes from owned images with twelve explicit native service models, one owned clock cell and no replacement of installed source entries. This does not establish native geometry, discovery, allocation/owning lifetime or game behavior.",
+  "size": 5768048
+}

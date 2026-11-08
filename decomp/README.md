@@ -814,3 +814,32 @@ nonfinite behavior, native production/geometry, owning lifetime or game executio
 This completes the selected pure cached-contact API, not the whole XGroup subsystem.
 [API and ownership](recovered/pascal-group-contacts-73/README.md),
 [proof and behavior scope](experiments/group-contacts-73/README.md).
+
+
+### XGroup enemy/friend contact production (batch74)
+
+Three complete Pascal bodies add **922 unique indexed and owned bytes**: enemy
+producer390, nested player visitor360 and friend producer172. Total **5,966 bodies /
+648,205 indexed /661,243 owned =21.626600046%**; main build **5,886 bodies /643,379
+indexed /656,417 owned =21.465586212%**. The denominator and outside-index total are
+unchanged. Two existing20-byte count helpers are freshly proved zero-credit aliases.
+The large24432-byte state updater is separate and contributes no credit here.
+
+The increment integrates editable table production with typed borrowed layouts,
+timestamp caching, first-minimum ordering, raw distance/quarter lanes and explicit
+native player/geometry/container boundaries. The nested Pascal visitor has its own
+MAP/CFG/body proof and real parent static-link context. Full strict proofs,
+29 negative cases and176,449 source checks pass. Retained clock-cell identity and
+HIGHLOW controls are fresh; a compiled packed-lane mutation is refused for changed
+stack offsets. Historical checkers and frozen evidence are preserved.
+
+A real Pascal enemy-threshold edit (`<=` to `<`) changes one complete-EXE byte;
+both owned images pass240 table/cache/guard/ABI scenarios (419,426/419,309 assertions).
+All three installed bodies execute; no installed source entry is replaced.
+There are twelve explicit native service models (eleven entry callbacks and one
+owned virtual Clear) and one owned clock-cell redirect. Native geometry/discovery,
+collection allocation, owning lifetime, nonfinite inputs, native exception
+unwinding, PE entry and game execution are not established. This closes the selected
+contact production family, not the full XGroup updater or subsystem.
+[API and ownership](recovered/pascal-group-producer-74/README.md),
+[proof and behavior scope](experiments/group-producer-74/README.md).
