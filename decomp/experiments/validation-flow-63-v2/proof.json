@@ -1,0 +1,69 @@
+{
+  "append_only_project_supported": true,
+  "compatibility_regressions": {
+    "passed": true,
+    "tests": 3
+  },
+  "epoch62_preservation": {
+    "epoch": "fab1b2ddee30237da6d6b3e9df327244bba51c12",
+    "historical_scripts": [
+      "decomp/experiments/3ds-material-50/archive.py",
+      "decomp/experiments/3ds-material-50/edit_demo.py",
+      "decomp/experiments/3ds-material-50/verify.py",
+      "decomp/experiments/3ds-mesh-51/edit_demo.py",
+      "decomp/experiments/3ds-mesh-51/verify.py",
+      "decomp/experiments/audio-loader-62/edit_demo.py",
+      "decomp/experiments/audio-loader-62/verify.py",
+      "decomp/experiments/environment-colours-62/edit_demo.py",
+      "decomp/experiments/environment-colours-62/verify.py",
+      "decomp/experiments/geometry-math-56/edit_demo.py",
+      "decomp/experiments/geometry-math-56/verify.py",
+      "decomp/experiments/md2-model-52/edit_demo.py",
+      "decomp/experiments/md2-model-52/verify.py",
+      "decomp/experiments/model-assets-55/edit_demo.py",
+      "decomp/experiments/model-assets-55/verify.py",
+      "decomp/experiments/model-formats-53/edit_demo.py",
+      "decomp/experiments/model-formats-53/verify.py",
+      "decomp/experiments/opengl-loader-57/edit_demo.py",
+      "decomp/experiments/opengl-loader-57/verify.py",
+      "decomp/experiments/regex-62/edit_demo.py",
+      "decomp/experiments/regex-62/verify.py",
+      "decomp/experiments/render-settings-62/edit_demo.py",
+      "decomp/experiments/render-settings-62/verify.py",
+      "decomp/experiments/scene-profiles-62/edit_demo.py",
+      "decomp/experiments/scene-profiles-62/verify.py",
+      "decomp/experiments/scene-resource-parameters-62/edit_demo.py",
+      "decomp/experiments/scene-resource-parameters-62/verify.py",
+      "decomp/experiments/script-api-58/edit_demo.py",
+      "decomp/experiments/script-api-58/verify.py",
+      "decomp/experiments/script-gameplay-59/edit_demo.py",
+      "decomp/experiments/script-gameplay-59/verify.py",
+      "decomp/experiments/script-numeric-60/edit_demo.py",
+      "decomp/experiments/script-numeric-60/verify.py",
+      "decomp/experiments/script-values-61/edit_demo.py",
+      "decomp/experiments/script-values-61/mapped_edit.py",
+      "decomp/experiments/script-values-61/verify.py",
+      "decomp/experiments/validation-cache-54/verify.py"
+    ],
+    "old_source_functions": 5894,
+    "protected_digest": "9ebae53fc04e97accc88a4b2b72271c9b77c7890afad4ccd84c10f3d8301b50b",
+    "protected_files": 6268,
+    "tree": "be9cca6692217d90bdb9707b00717becb6c034eb"
+  },
+  "functions": [],
+  "legacy_regressions": {
+    "coverage_credit": 0,
+    "passed": true,
+    "tests": 23
+  },
+  "module": "validation-flow-63-v2",
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "schema": 1,
+  "scope": "Versioned append compatibility. Original v1 checker/proof/code unchanged and freshly replayed at original checkpoint; current old-source/project/ledger prefix remains independently protected. New obligations remain fresh. Zero source credit.",
+  "unchanged_orchestration_code": true,
+  "v1_checkpoint": "ed76ef672659c43739d638967ce9bf43daf117ca",
+  "v1_inputs_sha256": "c6231df590ada5d89e7cef36fe6d42967adecc4c2b651c509ee0e6b64e3b9f9e"
+}

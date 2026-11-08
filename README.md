@@ -11,7 +11,7 @@ Cossacks 3.
 Порог покрытия не означает завершение всей подсистемы.
 
 **Как присоединиться:** [инструменты, setup и совместный workflow](CONTRIBUTING.md).
-Для следующих порций используйте [ограничения разведки, фазовый журнал и новый validation runner](RECOVERY_WORKFLOW.md).
+Для следующих порций используйте [ограничения разведки, фазовый журнал и новый validation runner](decomp/experiments/validation-flow-63-v2/README.md).
 
 Repo-owned [agent instructions](AGENTS.md), [skill](.agents/skills/cossacks-recovery/SKILL.md),
 [accepted ledger](recovery/accepted.json) и pinned installer входят в репозиторий.
@@ -1734,3 +1734,10 @@ cache54 остаётся на прежней эпохе. Отдельный opt-
 Профили окружения, личные пути, лаунчеры и runtime-отчёты остаются в ignored .local.
 Покрытие неизменно:629576 /2997258 =21,005065296%,5894 тела.
 [Правила и команды](RECOVERY_WORKFLOW.md), [аудит и ограничения](decomp/experiments/validation-flow-63/README.md).
+
+
+Validation flow63 v2 сохраняет исходный v1 checker/proof в immutable checkpoint
+и проверяет текущий append-only префикс отдельно. Новые Pascal-слои не требуют
+перезаписи старых frozen evidence. Для дальнейшей работы используйте
+[versioned v2 driver](decomp/experiments/validation-flow-63-v2/README.md); epoch62
+сертифицируется только полным свежим запуском, а новые obligations остаются fresh.

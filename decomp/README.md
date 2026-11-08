@@ -690,3 +690,9 @@ required obligation. It bounds discovery, records phases, scopes edit workspaces
 shares only authenticated artifacts and one immutable archive, and removes each
 independent verifier snapshot immediately. Original53 remains unchanged; separate epoch62 certification requires a complete fresh graph.
 See [workflow](../RECOVERY_WORKFLOW.md) and [audit](experiments/validation-flow-63/README.md).
+
+
+Validation flow63 v2 adds append compatibility without changing v1 evidence.
+The unchanged v1 verifier is freshly replayed at its immutable checkpoint; the
+current prefix is audited independently. Use [v2](experiments/validation-flow-63-v2/README.md).
+Coverage remains21.005065296% /629576 indexed bytes /5894 bodies, zero new credit.
