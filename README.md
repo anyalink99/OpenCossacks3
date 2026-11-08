@@ -11,6 +11,8 @@ Cossacks 3.
 Порог покрытия не означает завершение всей подсистемы.
 
 **Как присоединиться:** [инструменты, setup и совместный workflow](CONTRIBUTING.md).
+Для следующих порций используйте [ограничения разведки, фазовый журнал и новый validation runner](RECOVERY_WORKFLOW.md).
+
 Repo-owned [agent instructions](AGENTS.md), [skill](.agents/skills/cossacks-recovery/SKILL.md),
 [accepted ledger](recovery/accepted.json) и pinned installer входят в репозиторий.
 Подписки недостаточно без локальных инструментов, доступа Git и законных assets.
@@ -1718,3 +1720,17 @@ GPU/owning-lifetime/exception behavior and natural game frames remain unverified
 
 [API, ownership and limits](decomp/recovered/pascal-scene-resource-parameters/README.md),
 [fresh evidence](decomp/experiments/scene-resource-parameters-62/README.md).
+
+
+## Validation flow63
+
+Обслуживание без прироста покрытия: ограничение разведки, пилот перед масштабированием,
+фазовый журнал, resource-aware scheduling, отдельные короткие workspace шести
+демонстраций, один архив HEAD и немедленная очистка независимых snapshots.
+Все прежние checkers, frozen evidence и Pascal-исходники сохранены; historical
+cache54 остаётся на прежней эпохе. Отдельный opt-in аудит epoch62 допускает
+сертификат только после полного свежего прогона и сохраняет новые проверки свежими.
+Холодный cache53 требует явного запуска.
+Профили окружения, личные пути, лаунчеры и runtime-отчёты остаются в ignored .local.
+Покрытие неизменно:629576 /2997258 =21,005065296%,5894 тела.
+[Правила и команды](RECOVERY_WORKFLOW.md), [аудит и ограничения](decomp/experiments/validation-flow-63/README.md).

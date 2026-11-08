@@ -3,6 +3,7 @@ import copy,importlib.util,io,json,subprocess,sys,tarfile,tempfile,types,unittes
 from pathlib import Path
 from unittest.mock import patch
 import flow
+import epoch62
 backend=flow.backend
 spec=importlib.util.spec_from_file_location('recovery_task63',flow.ROOT/'tools/recovery_task.py')
 task=importlib.util.module_from_spec(spec);spec.loader.exec_module(task)
@@ -224,9 +225,47 @@ class Checks(unittest.TestCase):
                 with self.assertRaises(ValueError):flow.adapter('fixture.py',root/'cache')
 
     def test_optimized_execution_refused(self):
-        for script in ['tools/recovery_flow.py','tools/recovery_task.py']:
+        for script in ['tools/recovery_flow.py','tools/recovery_task.py','tools/recovery_epoch.py']:
             result=subprocess.run([sys.executable,'-O',str(flow.ROOT/script)],capture_output=True,text=True)
             self.assertNotEqual(result.returncode,0);self.assertIn('Flow63 requires assertions',result.stderr)
+
+    def test_epoch_metadata_prefix_and_new_obligation_refusals(self):
+        project=dict(pascal_layers=[{'module':'old'}],native='fixed')
+        ledger=dict(functions=[{'va':1,'ranges':[[1,2]]}],binary_sha256='a',index_sha256='b',denominator=10,experiments=['proof'],experiment_verifiers={'proof':'old.py'})
+        current=copy.deepcopy(ledger);current['functions'].append({'va':2,'ranges':[[2,3]]});current['experiments'].append('new');current['experiment_verifiers']['new']='new.py'
+        appended=copy.deepcopy(project);appended['pascal_layers'].append({'module':'new'})
+        self.assertEqual(epoch62.metadata(project,appended,ledger,current),['old.py'])
+        for mutate in [lambda q:q['functions'][0].update(ranges=[[1,3]]),lambda q:q.update(denominator=11),lambda q:q.update(binary_sha256='x'),lambda q:q.update(index_sha256='x'),lambda q:q['experiment_verifiers'].update(proof='changed.py'),lambda q:q['experiment_verifiers'].update(new='old.py'),lambda q:q['experiments'].remove('proof'),lambda q:q['functions'].append(q['functions'][0])]:
+            bad=copy.deepcopy(current);mutate(bad)
+            with self.assertRaises(ValueError):epoch62.metadata(project,appended,ledger,bad)
+        bad=copy.deepcopy(appended);bad['pascal_layers'][0]['module']='changed'
+        with self.assertRaises(ValueError):epoch62.metadata(project,bad,ledger,current)
+
+    def test_epoch_old_source_blob_and_shadow_files(self):
+        with tempfile.TemporaryDirectory()as name:
+            root=Path(name);source=root/'old/unit.pas';source.parent.mkdir();source.write_bytes(b'fixed')
+            identity=__import__('hashlib').sha1(b'blob 5\0fixed').hexdigest()
+            epoch62.blob(source,identity);source.write_bytes(b'wrong')
+            with self.assertRaises(ValueError):epoch62.blob(source,identity)
+            source.write_bytes(b'fixed');entries={'old/unit.pas':identity}
+            epoch62.additions(root,entries,lambda p:False,{'old'})
+            shadow=root/'old/new/helper.pas';shadow.parent.mkdir();shadow.write_bytes(b'shadow')
+            with self.assertRaises(ValueError):epoch62.additions(root,entries,lambda p:False,{'old'})
+            shadow.unlink();other=root/'new-module';other.mkdir();(other/'source.pas').write_bytes(b'new')
+            epoch62.additions(root,entries,lambda p:False,{'old'})
+            (root/'old/unit.dcu').write_bytes(b'paired');epoch62.additions(root,entries,lambda p:False,{'old'})
+            (root/'old/foreign.dcu').write_bytes(b'unpaired')
+            with self.assertRaises(ValueError):epoch62.additions(root,entries,lambda p:False,{'old'})
+
+    def test_epoch_certificate_inventory_and_baseline(self):
+        native=json.loads((flow.ROOT/'decomp/recovered/project.json').read_bytes())['original_sha256']
+        rows=[dict(kind='fresh',script='new.py',exit_code=0,isolated_snapshot=True,output_sha256='a'*64)]
+        row=dict(passed=True,epoch=epoch62.BASE,historical_scripts=['new.py','old.py'],ledger_checked=True,fresh_projection=rows,history53_reused=True,full_EXE_sha256=native)
+        with patch.object(flow.legacy,'epoch_ledger',return_value={'experiment_verifiers':{'p':'old.py'}}):
+            epoch62.certificate(row,['new.py','old.py'])
+            for key,value in [('passed',False),('ledger_checked',False),('epoch','wrong'),('fresh_projection',[]),('fresh_projection',rows+rows),('history53_reused',False),('full_EXE_sha256','0'*64)]:
+                bad=copy.deepcopy(row);bad[key]=value
+                with self.assertRaises(ValueError):epoch62.certificate(bad,['new.py','old.py'])
 
 def run():
     suite=unittest.defaultTestLoader.loadTestsFromTestCase(Checks)

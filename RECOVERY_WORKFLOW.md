@@ -95,6 +95,38 @@ the original authentication, preservation and environment checks. A new epoch or
 additional adapter requires a separate versioned audit. Never silently promote a
 partial/failed result, waive a negative test or weaken Pascal/MAP/CFG/SEH/HIGHLOW.
 
+## Separately audited epoch62
+
+`tools/recovery_epoch.py` is an additional opt-in route; it preserves the original
+53 certificate and every old script. Its immutable base is recovery62 commit
+`fab1b2ddee30237da6d6b3e9df327244bba51c12`. An immutable Git snapshot is checked
+against every actual blob before loading its output-role contract. Current old
+source/checker/frozen evidence, project layer prefix, accepted intervals, binary,
+index, denominator and verifier assignments must be preserved. Old compiler and
+checker directories cannot gain shadow inputs. Typed generated outputs remain
+separate from immutable inputs. Runtime/tool/reference inventories and the sealed
+environment are still exact cache inputs. Machine-local values never enter Git.
+
+    python tools/recovery_epoch.py audit --cache LOCAL_CACHE --storage OWNED_STORAGE
+    python tools/recovery_epoch.py validate --claim CLAIM --cache LOCAL_CACHE --storage OWNED_STORAGE --workers 2 --certify
+    python tools/recovery_epoch.py validate --claim CLAIM --cache LOCAL_CACHE --storage OWNED_STORAGE --workers 2
+
+The first certification explicitly executes the complete current graph, including
+all28 post53 obligations fresh, original authenticated53 history, the new audit
+verifier, exact full baseline and ledger check. Only a complete successful
+in-process execution with identical before/after source/runtime contexts can
+create the original store's authenticated `history62` certificate. An existing
+plain JSON receipt, benchmark or partial pilot cannot create it.
+
+Warm reuse freshly validates source/runtime preservation and the complete
+authenticated certificate. All current obligations outside the immutable37-script
+base remain fresh, including this maintenance verifier and new recovery code.
+New proof reports cannot be assigned to historical verifiers to hide new work.
+Corrupt/missing certificates do not pass; without explicit `--certify`, a cache
+miss executes the full fresh graph without promoting an epoch. Changed historical
+inputs refuse this route; the original full flow remains available for separately
+reviewed changes. This opt-in certificate is not a portable proof service.
+
 Cold or corrupt history refuses execution by default before baseline/archive
 work. It cannot silently start the long historical archive. A deliberately
 requested original cold run requires explicit `--allow-cold-history` under the

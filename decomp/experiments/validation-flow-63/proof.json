@@ -1,0 +1,105 @@
+{
+  "audited_edit_adapters": 6,
+  "epoch62_preservation": {
+    "epoch": "fab1b2ddee30237da6d6b3e9df327244bba51c12",
+    "historical_scripts": [
+      "decomp/experiments/3ds-material-50/archive.py",
+      "decomp/experiments/3ds-material-50/edit_demo.py",
+      "decomp/experiments/3ds-material-50/verify.py",
+      "decomp/experiments/3ds-mesh-51/edit_demo.py",
+      "decomp/experiments/3ds-mesh-51/verify.py",
+      "decomp/experiments/audio-loader-62/edit_demo.py",
+      "decomp/experiments/audio-loader-62/verify.py",
+      "decomp/experiments/environment-colours-62/edit_demo.py",
+      "decomp/experiments/environment-colours-62/verify.py",
+      "decomp/experiments/geometry-math-56/edit_demo.py",
+      "decomp/experiments/geometry-math-56/verify.py",
+      "decomp/experiments/md2-model-52/edit_demo.py",
+      "decomp/experiments/md2-model-52/verify.py",
+      "decomp/experiments/model-assets-55/edit_demo.py",
+      "decomp/experiments/model-assets-55/verify.py",
+      "decomp/experiments/model-formats-53/edit_demo.py",
+      "decomp/experiments/model-formats-53/verify.py",
+      "decomp/experiments/opengl-loader-57/edit_demo.py",
+      "decomp/experiments/opengl-loader-57/verify.py",
+      "decomp/experiments/regex-62/edit_demo.py",
+      "decomp/experiments/regex-62/verify.py",
+      "decomp/experiments/render-settings-62/edit_demo.py",
+      "decomp/experiments/render-settings-62/verify.py",
+      "decomp/experiments/scene-profiles-62/edit_demo.py",
+      "decomp/experiments/scene-profiles-62/verify.py",
+      "decomp/experiments/scene-resource-parameters-62/edit_demo.py",
+      "decomp/experiments/scene-resource-parameters-62/verify.py",
+      "decomp/experiments/script-api-58/edit_demo.py",
+      "decomp/experiments/script-api-58/verify.py",
+      "decomp/experiments/script-gameplay-59/edit_demo.py",
+      "decomp/experiments/script-gameplay-59/verify.py",
+      "decomp/experiments/script-numeric-60/edit_demo.py",
+      "decomp/experiments/script-numeric-60/verify.py",
+      "decomp/experiments/script-values-61/edit_demo.py",
+      "decomp/experiments/script-values-61/mapped_edit.py",
+      "decomp/experiments/script-values-61/verify.py",
+      "decomp/experiments/validation-cache-54/verify.py"
+    ],
+    "old_source_functions": 5894,
+    "protected_digest": "9ebae53fc04e97accc88a4b2b72271c9b77c7890afad4ccd84c10f3d8301b50b",
+    "protected_files": 6268,
+    "tree": "be9cca6692217d90bdb9707b00717becb6c034eb"
+  },
+  "functions": [],
+  "independent_snapshots": true,
+  "maximum_workers": 2,
+  "module": "validation-flow-63",
+  "opt_in_epoch62_audited": true,
+  "original_checker_base": "fab1b2ddee30237da6d6b3e9df327244bba51c12",
+  "original_checkers_preserved": true,
+  "pilot": {
+    "comparison_limit": "Pilot is partial; reference is a full earlier HEAD with the identical Pascal project. Final full flow adds one maintenance verifier. No full-run speedup is claimed from pilot timing; no new epoch is certified.",
+    "complete": false,
+    "concurrency_overlap_lower_bound_seconds": 173.148,
+    "execution_seconds": 664.171,
+    "flow_sha256": "b96beb36320e02e9a6e63afb989fa0b260a6e0ef3f98f9eca54e0e267654142c",
+    "full_EXE_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "history_reused": true,
+    "max_live_snapshots_bound": 2,
+    "passed": true,
+    "pilot_head": "2a6848d1836d86867b06f4a34e3fd0853c231fd7",
+    "reference_serial": {
+      "execution_seconds": 4211.47,
+      "fresh_obligations": 28,
+      "head": "fab1b2ddee30237da6d6b3e9df327244bba51c12",
+      "historical_commands": 12
+    },
+    "runner_sha256": "c0f7c008a26d948bdc89c45f64790ba6d493ffb809f5b9a310bd23d3c56d64b1",
+    "schema": 1,
+    "scripts": [
+      {
+        "original_run_code_unchanged": true,
+        "proof_sha256": "f6fb24865bf50fbab5b389b171b28d97479d6cf3f89655884d139451dca47120",
+        "script": "decomp/experiments/audio-loader-62/edit_demo.py",
+        "seconds": 267.157,
+        "workspace_identity": "0afe88e605482560"
+      },
+      {
+        "original_run_code_unchanged": true,
+        "proof_sha256": "28bda95c753eb9fc3bd7560f96eb80e5a5518f8cf0120c45608f8277df9b138b",
+        "script": "decomp/experiments/environment-colours-62/edit_demo.py",
+        "seconds": 570.162,
+        "workspace_identity": "147472e39b4c2aa1"
+      }
+    ],
+    "snapshots_remaining": 0,
+    "source_project_sha256": "654e07c57816ab2ecb649d493894b280ae8f31df60fbba10d1e0b1b2b2b3ab00"
+  },
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "regressions": {
+    "coverage_credit": 0,
+    "passed": true,
+    "tests": 23
+  },
+  "schema": 1,
+  "scope": "Operational scheduling, explicit workspace services, owned snapshots and bounded workflow. Separate opt-in epoch62 audit: explicit complete fresh certification, authenticated prefix/runtime reuse; all new obligations remain fresh. Original53 checks preserved. No source credit or environment data in Git."
+}

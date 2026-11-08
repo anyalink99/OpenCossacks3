@@ -680,3 +680,13 @@ target body is unchanged. No old checker/frozen report or installed game changes
 The earlier render/profile main-owned byte lines had an arithmetic typo of40
 bytes; they are corrected above to617,018 and623,559. Evidence and coverage are
 unchanged by that documentation correction.
+
+
+## Validation flow63 maintenance
+
+Zero source credit;5894 bodies /629576 unique indexed bytes =21.005065296% unchanged.
+Versioned opt-in orchestration preserves old source/checkers/evidence and every
+required obligation. It bounds discovery, records phases, scopes edit workspaces,
+shares only authenticated artifacts and one immutable archive, and removes each
+independent verifier snapshot immediately. Original53 remains unchanged; separate epoch62 certification requires a complete fresh graph.
+See [workflow](../RECOVERY_WORKFLOW.md) and [audit](experiments/validation-flow-63/README.md).
