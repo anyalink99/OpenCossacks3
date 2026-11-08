@@ -100,11 +100,3 @@ python decomp/decomp.py batch init --source recovered --project .local/my-work
 [Paired map/script/player state](pascal-map-state/README.md): 37 complete bodies / 6 036 indexed + 44 outside-index bytes. Full map read/write, full and partial player writes, season records/selection and script global/callback order are installed. Native children, scene/environment and the player reader remain open. This and the preceding packet/state increment form a 137-function delivery.
 
 [Bounded environment serialization](pascal-environment-state/README.md): 38 complete functions / 9 438 indexed + 98 outside-index = 9 536 full native bytes, within the user cap of 10 000. Calendar, sky/fog, air/wind, cloud/light and container pairs are installed. Owned fixture and native backend boundaries remain explicit.
-
-
-[Typed profile readers](pascal-scene-profile-readers/README.md): eight complete
-readers /2,975 indexed +60 outside-index bytes. Seasonal texture, camera,
-spatial motion, animation, shader distance, trace, joint and extent views have
-explicit borrowed ownership, retained native services and live-global boundaries.
-Source CPU tests cover all eight; a full-EXE edit executes the seasonal reader
-from both complete images in an owned mapper, without PE entry/game execution.
