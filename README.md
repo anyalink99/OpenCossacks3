@@ -45,15 +45,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 7 ноября 2026.** Проверенный Pascal покрывает **21,005065296% байтов
+**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,104322684% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 5 814 | 624 750 | 20,844051463% |
+| Pascal в основной сборке `recovered/` | 5 822 | 627 725 | 20,943308851% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 894** | **629 576** | **21,005065296%** |
+| **Всего проверено из Pascal, без повторов** | **5 902** | **632 551** | **21,104322684%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -87,11 +87,11 @@ Batch61 adds86 complete managed-string/finally continuation bytes outside the in
 Regex62 adds85 owned bytes outside the index:57 cleanup/code and28 dense-case table bytes.
 Environment colours62 adds28 complete finally continuation bytes.
 
-Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 12 784 байт вне индекса: 30 байт прежних
+Процент считается по уникальным байтам, а не по количеству функций. Кроме индексированных байтов доказаны 12 844 байт вне индекса: 30 байт прежних
 хвостов, 43 байта finally-хвостов GLScene, 172 байта обработчиков путей и сохранений
 и полный кадровый обработчик `007A6430` / 664 байта, а также 130 байт обработчиков
-и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 642 360 байт;
-внеиндексированные 12 784 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
+и продолжений map IO, а также 1 333 байта основного загрузчика карты и 328 байт первой пачки графа замков/стен, а также 136 байт импорта вариаций и OSW-узлов и 14 байт импортера пресетов и 161 байт OSW reader/conversion и 336 байт OSW graph (210 байт полных VMT-деструкторов и 126 байт продолжений) и 16 байт продолжения расширенного поиска и 49 байт очистки токенов/индексов, а также 270 байт case tables/finally этапа typed persistence и 28 байт finally продолжений жизненного цикла и 48 байт finally продолжений схем массивов и 21 байт finally продолжений топологических потоков и 17 байт finally-продолжения сглаживателя. Batch32 adds 14 finally/epilogue bytes. Всего Pascal охватывает 645 395 байт;
+внеиндексированные 12 844 байт исключены из процента. Повторно восстановленный `GetCameraInfoManager` засчитан
 один раз. Камера перенесена в основные Pascal-слои; остальные экспериментальные
 тела учитываются отдельно. [Интерфейс и границы камеры](decomp/recovered/CAMERA.md).
 Индекс заведомо неполон: `007A6430` отсутствует, хотя принадлежность кадрового
@@ -99,7 +99,7 @@ Environment colours62 adds28 complete finally continuation bytes.
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-21,005065296% нельзя считать точным процентом восстановления всего EXE.
+21,104322684% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1741,3 +1741,18 @@ Validation flow63 v2 сохраняет исходный v1 checker/proof в imm
 перезаписи старых frozen evidence. Для дальнейшей работы используйте
 [versioned v2 driver](decomp/experiments/validation-flow-63-v2/README.md); epoch62
 сертифицируется только полным свежим запуском, а новые obligations остаются fresh.
+
+
+## Typed profile readers64
+
+Eight complete readers add 2,975 indexed and 60 outside-index bytes.
+Total: **5,902 bodies /632,551 indexed /645,395 owned bytes =21.104322684%**.
+Main build: **5,822 bodies /627,725 indexed /640,569 owned =20.943308851%**.
+Typed seasonal/camera/motion/animation/shader/trace/joint/extent APIs, borrowed
+ownership and retained parser/setter/live-global boundaries are documented.
+Strict proofs and source CPU tests cover all eight; the full-EXE mapped edit
+demonstration covers the seasonal reader. Other native behavior remains bounded
+by the explicit service models. This smaller batch stops before the requested
+20–50k checkpoint because candidate yield did not justify expansion.
+[API](decomp/recovered/pascal-scene-profile-readers/README.md),
+[evidence and limits](decomp/experiments/scene-profile-readers-64/README.md).

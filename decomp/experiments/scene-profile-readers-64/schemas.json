@@ -1,0 +1,469 @@
+{
+  "reader64-pilot": {
+    "operations": [
+      " TexName:=ReadText(Values,'TexName','');",
+      " Summer:=ReadText(Values,'Summer','');",
+      " Autumn:=ReadText(Values,'Autumn','');",
+      " Winter:=ReadText(Values,'Winter','');",
+      " Spring:=ReadText(Values,'Spring','');"
+    ]
+  },
+  "camera64-probe": {
+    "operations": [
+      {
+        "key": "HeightTarget",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.10000000149011612",
+        "offset": 664,
+        "source": " HeightTarget:=ReadSingle(Section,'HeightTarget',0.10000000149011612);"
+      },
+      {
+        "key": "HeightTargetMin",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.10000000149011612",
+        "offset": 512,
+        "source": " HeightTargetMin:=ReadSingle(Section,'HeightTargetMin',0.10000000149011612);"
+      },
+      {
+        "key": "SphereHeight",
+        "owner": "Section",
+        "type": "Single",
+        "default": "10.0",
+        "offset": 516,
+        "source": " SphereHeight:=ReadSingle(Section,'SphereHeight',10.0);"
+      },
+      {
+        "key": "SphereHeightMin",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.5",
+        "offset": 520,
+        "source": " SphereHeightMin:=ReadSingle(Section,'SphereHeightMin',0.5);"
+      },
+      {
+        "key": "SphereLength",
+        "owner": "Section",
+        "type": "Single",
+        "default": "10.0",
+        "offset": 524,
+        "source": " SphereLength:=ReadSingle(Section,'SphereLength',10.0);"
+      },
+      {
+        "key": "SphereLengthMin",
+        "owner": "Section",
+        "type": "Single",
+        "default": "1.0",
+        "offset": 528,
+        "source": " SphereLengthMin:=ReadSingle(Section,'SphereLengthMin',1.0);"
+      },
+      {
+        "key": "MoveVelocity",
+        "owner": "Section",
+        "type": "Single",
+        "default": "1.0",
+        "offset": 536,
+        "source": " MoveVelocity:=ReadSingle(Section,'MoveVelocity',1.0);"
+      },
+      {
+        "key": "HeightVelocityFactor",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.0",
+        "offset": 532,
+        "source": " HeightVelocityFactor:=ReadSingle(Section,'HeightVelocityFactor',0.0);"
+      },
+      {
+        "key": "RotationVelocity",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.20000000298023224",
+        "offset": 540,
+        "source": " RotationVelocity:=ReadSingle(Section,'RotationVelocity',0.20000000298023224);"
+      },
+      {
+        "key": "TargetOffset",
+        "owner": "Section",
+        "type": "Single",
+        "default": "-0.20000000298023224",
+        "offset": 544,
+        "source": " TargetOffset:=ReadSingle(Section,'TargetOffset',-0.20000000298023224);"
+      },
+      {
+        "key": "CameraOffset",
+        "owner": "Section",
+        "type": "Single",
+        "default": "2.0",
+        "offset": 548,
+        "source": " CameraOffset:=ReadSingle(Section,'CameraOffset',2.0);"
+      },
+      {
+        "key": "IntervalTime",
+        "owner": "Section",
+        "type": "Integer",
+        "default": "500",
+        "offset": 552,
+        "source": " IntervalTime:=ReadInteger(Section,'IntervalTime',500);"
+      },
+      {
+        "key": "StepTimeMove",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.05000000074505806",
+        "offset": 556,
+        "source": " StepTimeMove:=ReadSingle(Section,'StepTimeMove',0.05000000074505806);"
+      },
+      {
+        "key": "StepTimeMoveDirection",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.05000000074505806",
+        "offset": 560,
+        "source": " StepTimeMoveDirection:=ReadSingle(Section,'StepTimeMoveDirection',0.05000000074505806);"
+      },
+      {
+        "key": "StepTimeMoveAccel",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.05000000074505806",
+        "offset": 564,
+        "source": " StepTimeMoveAccel:=ReadSingle(Section,'StepTimeMoveAccel',0.05000000074505806);"
+      },
+      {
+        "key": "StepTimeMoveDecel",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.05000000074505806",
+        "offset": 568,
+        "source": " StepTimeMoveDecel:=ReadSingle(Section,'StepTimeMoveDecel',0.05000000074505806);"
+      },
+      {
+        "key": "StepTimeRotation",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.05000000074505806",
+        "offset": 572,
+        "source": " StepTimeRotation:=ReadSingle(Section,'StepTimeRotation',0.05000000074505806);"
+      },
+      {
+        "key": "StepTimeTargetRaycast",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.05000000074505806",
+        "offset": 576,
+        "source": " StepTimeTargetRaycast:=ReadSingle(Section,'StepTimeTargetRaycast',0.05000000074505806);"
+      },
+      {
+        "key": "StepTimeCameraRaycast",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.05000000074505806",
+        "offset": 580,
+        "source": " StepTimeCameraRaycast:=ReadSingle(Section,'StepTimeCameraRaycast',0.05000000074505806);"
+      },
+      {
+        "key": "StepTimeCameraDistance",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.05000000074505806",
+        "offset": 584,
+        "source": " StepTimeCameraDistance:=ReadSingle(Section,'StepTimeCameraDistance',0.05000000074505806);"
+      },
+      {
+        "key": "MinHeightMinAngle",
+        "owner": "Section",
+        "type": "Single",
+        "default": "-20.0",
+        "offset": 588,
+        "source": " MinHeightMinAngle:=ReadSingle(Section,'MinHeightMinAngle',-20.0);"
+      },
+      {
+        "key": "MinHeightMaxAngle",
+        "owner": "Section",
+        "type": "Single",
+        "default": "80.0",
+        "offset": 592,
+        "source": " MinHeightMaxAngle:=ReadSingle(Section,'MinHeightMaxAngle',80.0);"
+      },
+      {
+        "key": "MaxHeightMinAngle",
+        "owner": "Section",
+        "type": "Single",
+        "default": "-60.0",
+        "offset": 596,
+        "source": " MaxHeightMinAngle:=ReadSingle(Section,'MaxHeightMinAngle',-60.0);"
+      },
+      {
+        "key": "MaxHeightMaxAngle",
+        "owner": "Section",
+        "type": "Single",
+        "default": "40.0",
+        "offset": 600,
+        "source": " MaxHeightMaxAngle:=ReadSingle(Section,'MaxHeightMaxAngle',40.0);"
+      },
+      {
+        "key": "AngleLerpPower",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.30000001192092896",
+        "offset": 604,
+        "source": " AngleLerpPower:=ReadSingle(Section,'AngleLerpPower',0.30000001192092896);"
+      },
+      {
+        "key": "MinDistToTargetObject",
+        "owner": "Section",
+        "type": "Single",
+        "default": "4.0",
+        "offset": 608,
+        "source": " MinDistToTargetObject:=ReadSingle(Section,'MinDistToTargetObject',4.0);"
+      },
+      {
+        "key": "MaxDistToTargetObject",
+        "owner": "Section",
+        "type": "Single",
+        "default": "10.0",
+        "offset": 612,
+        "source": " MaxDistToTargetObject:=ReadSingle(Section,'MaxDistToTargetObject',10.0);"
+      },
+      {
+        "key": "MaxHeightLerpFactor",
+        "owner": "Section",
+        "type": "Single",
+        "default": "0.10000000149011612",
+        "offset": 616,
+        "source": " MaxHeightLerpFactor:=ReadSingle(Section,'MaxHeightLerpFactor',0.10000000149011612);"
+      },
+      {
+        "key": "Bounded",
+        "owner": "Values",
+        "type": "Boolean",
+        "default": "False",
+        "offset": 796,
+        "source": " Bounded:=ReadBoolean(Values,'Bounded',False);"
+      },
+      {
+        "key": "DistToGroups",
+        "owner": "Values",
+        "type": "Single",
+        "default": "10.0",
+        "offset": 824,
+        "source": " DistToGroups:=ReadSingle(Values,'DistToGroups',10.0);"
+      },
+      {
+        "key": "MinFocalLength",
+        "owner": "Values",
+        "type": "Single",
+        "default": "30.0",
+        "offset": 848,
+        "source": " MinFocalLength:=ReadSingle(Values,'MinFocalLength',30.0);"
+      },
+      {
+        "key": "MaxFocalLength",
+        "owner": "Values",
+        "type": "Single",
+        "default": "50.0",
+        "offset": 852,
+        "source": " MaxFocalLength:=ReadSingle(Values,'MaxFocalLength',50.0);"
+      },
+      {
+        "key": "FocalLengthPower",
+        "owner": "Values",
+        "type": "Single",
+        "default": "0.5",
+        "offset": 864,
+        "source": " FocalLengthPower:=ReadSingle(Values,'FocalLengthPower',0.5);"
+      },
+      {
+        "key": "FreeRotationMode",
+        "owner": "Values",
+        "type": "Boolean",
+        "default": "False",
+        "offset": null,
+        "source": " SetFreeRotationMode(ReadBoolean(Values,'FreeRotationMode',False));"
+      },
+      {
+        "key": "ElasticTargetRaycastMode",
+        "owner": "Values",
+        "type": "Boolean",
+        "default": "True",
+        "offset": null,
+        "source": " SetElasticTargetRaycastMode(ReadBoolean(Values,'ElasticTargetRaycastMode',True));"
+      },
+      {
+        "key": "ElasticCameraRaycastMode",
+        "owner": "Values",
+        "type": "Boolean",
+        "default": "True",
+        "offset": null,
+        "source": " SetElasticCameraRaycastMode(ReadBoolean(Values,'ElasticCameraRaycastMode',True));"
+      },
+      {
+        "key": "PowerDOF",
+        "owner": "Values",
+        "type": "Single",
+        "default": "0.5",
+        "offset": 872,
+        "source": " PowerDOF:=ReadSingle(Values,'PowerDOF',0.5);"
+      },
+      {
+        "key": "MinLengthDOF",
+        "owner": "Values",
+        "type": "Single",
+        "default": "128.0",
+        "offset": 880,
+        "source": " MinLengthDOF:=ReadSingle(Values,'MinLengthDOF',128.0);"
+      },
+      {
+        "key": "MaxLengthDOF",
+        "owner": "Values",
+        "type": "Single",
+        "default": "128.0",
+        "offset": 884,
+        "source": " MaxLengthDOF:=ReadSingle(Values,'MaxLengthDOF',128.0);"
+      },
+      {
+        "key": "MinNearDOF",
+        "owner": "Values",
+        "type": "Single",
+        "default": "256.0",
+        "offset": 900,
+        "source": " MinNearDOF:=ReadSingle(Values,'MinNearDOF',256.0);"
+      },
+      {
+        "key": "MaxNearDOF",
+        "owner": "Values",
+        "type": "Single",
+        "default": "256.0",
+        "offset": 904,
+        "source": " MaxNearDOF:=ReadSingle(Values,'MaxNearDOF',256.0);"
+      },
+      {
+        "key": "MinFarDOF",
+        "owner": "Values",
+        "type": "Single",
+        "default": "256.0",
+        "offset": 920,
+        "source": " MinFarDOF:=ReadSingle(Values,'MinFarDOF',256.0);"
+      },
+      {
+        "key": "MaxFarDOF",
+        "owner": "Values",
+        "type": "Single",
+        "default": "256.0",
+        "offset": 924,
+        "source": " MaxFarDOF:=ReadSingle(Values,'MaxFarDOF',256.0);"
+      },
+      {
+        "key": "DynFogDepth",
+        "owner": "Values",
+        "type": "Boolean",
+        "default": "False",
+        "offset": 956,
+        "source": " DynFogDepth:=ReadBoolean(Values,'DynFogDepth',False);"
+      },
+      {
+        "key": "DynFogStart",
+        "owner": "Values",
+        "type": "Single",
+        "default": "1.0",
+        "offset": 960,
+        "source": " DynFogStart:=ReadSingle(Values,'DynFogStart',1.0);"
+      },
+      {
+        "key": "DynFogEnd",
+        "owner": "Values",
+        "type": "Single",
+        "default": "1.0",
+        "offset": 964,
+        "source": " DynFogEnd:=ReadSingle(Values,'DynFogEnd',1.0);"
+      },
+      {
+        "key": "DynFogDensity",
+        "owner": "Values",
+        "type": "Single",
+        "default": "1.0",
+        "offset": 968,
+        "source": " DynFogDensity:=ReadSingle(Values,'DynFogDensity',1.0);"
+      },
+      {
+        "key": "DynFogPower",
+        "owner": "Values",
+        "type": "Single",
+        "default": "0.5",
+        "offset": 972,
+        "source": " DynFogPower:=ReadSingle(Values,'DynFogPower',0.5);"
+      },
+      {
+        "key": "DynFogOffset",
+        "owner": "Values",
+        "type": "Single",
+        "default": "0.0",
+        "offset": 976,
+        "source": " DynFogOffset:=ReadSingle(Values,'DynFogOffset',0.0);"
+      }
+    ],
+    "sections": [
+      {
+        "key": "RestrictInfo",
+        "end": 8042426
+      },
+      {
+        "key": "ElasticInfo",
+        "end": 8042780
+      },
+      {
+        "key": "FreeRotationInfo",
+        "end": 8042976
+      }
+    ]
+  },
+  "named64-probe": {
+    "operations": [
+      " SetNativeName(ReadText(Values,'Name',Name));",
+      " Speed:=ReadSingle(Values,'Speed',Speed);",
+      " Deceleration:=ReadSingle(Values,'Deceleration',Deceleration);",
+      " VSpeed:=ReadSingle(Values,'VSpeed',VSpeed);",
+      " VSpeedSign:=ReadInteger(Values,'VSpeedSign',VSpeedSign);",
+      " VDeceleration:=ReadSingle(Values,'VDeceleration',VDeceleration);",
+      " Height:=ReadSingle(Values,'Height',Height);",
+      " HSign:=ReadInteger(Values,'HSign',HSign);",
+      " ProgressDeltaTime:=ReadSingle(Values,'ProgressDeltaTime',ProgressDeltaTime);",
+      " Gravity:=ReadSingle(Values,'Gravity',Gravity);",
+      " EnergyLoss:=ReadSingle(Values,'EnergyLoss',EnergyLoss);",
+      " RotationSpeed:=ReadSingle(Values,'RotationSpeed',RotationSpeed);",
+      " Rotate:=ReadBoolean(Values,'Rotate',Rotate);",
+      " Enabled:=ReadBoolean(Values,'Enabled',Enabled);",
+      " FreeWhenDone:=ReadBoolean(Values,'FreeWhenDone',FreeWhenDone);",
+      " DeltaTime:=ReadSingle(Values,'DeltaTime',DeltaTime);"
+    ]
+  },
+  "animation64-probe": {
+    "operations": [
+      " MoveStep:=ReadSingle(Values,'MoveStep',MoveStep);",
+      " TurnRadius:=ReadSingle(Values,'TurnRadius',TurnRadius);",
+      " IntervalMin:=ReadSingle(Values,'IntervalMin',IntervalMin);",
+      " IntervalMax:=ReadSingle(Values,'IntervalMax',IntervalMax);",
+      " AccelStart:=ReadSingle(Values,'AccelStart',AccelStart);",
+      " AccelStop:=ReadSingle(Values,'AccelStop',AccelStop);",
+      " MaxTurnAngle:=ReadSingle(Values,'MaxTurnAngle',MaxTurnAngle);",
+      " SetAnimCycle(ReadText(Values,'AnimCycle',AnimCycle));",
+      " SetAnimStart(ReadText(Values,'AnimStart',AnimStart));",
+      " SetAnimStop(ReadText(Values,'AnimStop',AnimStop));",
+      " SetAnimInc(ReadText(Values,'AnimInc',AnimInc));",
+      " SetAnimDec(ReadText(Values,'AnimDec',AnimDec));",
+      " SetAnimTLeft(ReadText(Values,'AnimTLeft',AnimTLeft));",
+      " SetAnimTRight(ReadText(Values,'AnimTRight',AnimTRight));"
+    ],
+    "setters": {
+      "SetAnimCycle": 8855076,
+      "SetAnimStart": 8855160,
+      "SetAnimStop": 8855188,
+      "SetAnimInc": 8855132,
+      "SetAnimDec": 8855104,
+      "SetAnimTLeft": 8855216,
+      "SetAnimTRight": 8855244
+    }
+  },
+  "compact64-probe": {}
+}

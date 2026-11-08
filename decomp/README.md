@@ -696,3 +696,18 @@ Validation flow63 v2 adds append compatibility without changing v1 evidence.
 The unchanged v1 verifier is freshly replayed at its immutable checkpoint; the
 current prefix is audited independently. Use [v2](experiments/validation-flow-63-v2/README.md).
 Coverage remains21.005065296% /629576 indexed bytes /5894 bodies, zero new credit.
+
+
+## Typed profile readers64
+
+Eight new installed source bodies /2,975 indexed +60 outside-index =3,035 owned
+bytes. Current total: **5,902 bodies /632,551 indexed /645,395 owned =21.104322684%**;
+main: **5,822 bodies /627,725 indexed /640,569 owned =20.943308851%**.
+The eight readers have fresh complete Pascal/MAP/CFG/SEH/relocation proofs,
+corruption refusals and owned source CPU tests. Actual source edit -> full EXE
+-> mapped behavior is demonstrated for SeasonalTextures only. Native parser,
+setter internals, object lifetimes and game behavior remain explicit boundaries.
+The rejected camera-preset helper has zero credit. Smaller delivery is intentional:
+measured yield did not support scaling to the requested byte checkpoint.
+[API](recovered/pascal-scene-profile-readers/README.md),
+[reproduction and limitations](experiments/scene-profile-readers-64/README.md).

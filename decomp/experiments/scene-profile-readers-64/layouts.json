@@ -1,0 +1,780 @@
+[
+  {
+    "unit": "SeasonalTextures64",
+    "class_name": "TSeasonalTextureProfileView",
+    "extent": 24,
+    "fields": [
+      {
+        "name": "TexName",
+        "type": "AnsiString",
+        "offset": 4,
+        "default": "''",
+        "key": "TexName",
+        "width": 4
+      },
+      {
+        "name": "Summer",
+        "type": "AnsiString",
+        "offset": 8,
+        "default": "''",
+        "key": "Summer",
+        "width": 4
+      },
+      {
+        "name": "Autumn",
+        "type": "AnsiString",
+        "offset": 12,
+        "default": "''",
+        "key": "Autumn",
+        "width": 4
+      },
+      {
+        "name": "Winter",
+        "type": "AnsiString",
+        "offset": 16,
+        "default": "''",
+        "key": "Winter",
+        "width": 4
+      },
+      {
+        "name": "Spring",
+        "type": "AnsiString",
+        "offset": 20,
+        "default": "''",
+        "key": "Spring",
+        "width": 4
+      }
+    ],
+    "result": "undefined for nonnil; ignore result"
+  },
+  {
+    "unit": "CameraConfiguration64",
+    "class_name": "TCameraConfigurationView",
+    "extent": 980,
+    "fields": [
+      {
+        "name": "HeightTarget",
+        "type": "Single",
+        "offset": 664,
+        "width": 4
+      },
+      {
+        "name": "HeightTargetMin",
+        "type": "Single",
+        "offset": 512,
+        "width": 4
+      },
+      {
+        "name": "SphereHeight",
+        "type": "Single",
+        "offset": 516,
+        "width": 4
+      },
+      {
+        "name": "SphereHeightMin",
+        "type": "Single",
+        "offset": 520,
+        "width": 4
+      },
+      {
+        "name": "SphereLength",
+        "type": "Single",
+        "offset": 524,
+        "width": 4
+      },
+      {
+        "name": "SphereLengthMin",
+        "type": "Single",
+        "offset": 528,
+        "width": 4
+      },
+      {
+        "name": "MoveVelocity",
+        "type": "Single",
+        "offset": 536,
+        "width": 4
+      },
+      {
+        "name": "HeightVelocityFactor",
+        "type": "Single",
+        "offset": 532,
+        "width": 4
+      },
+      {
+        "name": "RotationVelocity",
+        "type": "Single",
+        "offset": 540,
+        "width": 4
+      },
+      {
+        "name": "TargetOffset",
+        "type": "Single",
+        "offset": 544,
+        "width": 4
+      },
+      {
+        "name": "CameraOffset",
+        "type": "Single",
+        "offset": 548,
+        "width": 4
+      },
+      {
+        "name": "IntervalTime",
+        "type": "Integer",
+        "offset": 552,
+        "width": 4
+      },
+      {
+        "name": "StepTimeMove",
+        "type": "Single",
+        "offset": 556,
+        "width": 4
+      },
+      {
+        "name": "StepTimeMoveDirection",
+        "type": "Single",
+        "offset": 560,
+        "width": 4
+      },
+      {
+        "name": "StepTimeMoveAccel",
+        "type": "Single",
+        "offset": 564,
+        "width": 4
+      },
+      {
+        "name": "StepTimeMoveDecel",
+        "type": "Single",
+        "offset": 568,
+        "width": 4
+      },
+      {
+        "name": "StepTimeRotation",
+        "type": "Single",
+        "offset": 572,
+        "width": 4
+      },
+      {
+        "name": "StepTimeTargetRaycast",
+        "type": "Single",
+        "offset": 576,
+        "width": 4
+      },
+      {
+        "name": "StepTimeCameraRaycast",
+        "type": "Single",
+        "offset": 580,
+        "width": 4
+      },
+      {
+        "name": "StepTimeCameraDistance",
+        "type": "Single",
+        "offset": 584,
+        "width": 4
+      },
+      {
+        "name": "MinHeightMinAngle",
+        "type": "Single",
+        "offset": 588,
+        "width": 4
+      },
+      {
+        "name": "MinHeightMaxAngle",
+        "type": "Single",
+        "offset": 592,
+        "width": 4
+      },
+      {
+        "name": "MaxHeightMinAngle",
+        "type": "Single",
+        "offset": 596,
+        "width": 4
+      },
+      {
+        "name": "MaxHeightMaxAngle",
+        "type": "Single",
+        "offset": 600,
+        "width": 4
+      },
+      {
+        "name": "AngleLerpPower",
+        "type": "Single",
+        "offset": 604,
+        "width": 4
+      },
+      {
+        "name": "MinDistToTargetObject",
+        "type": "Single",
+        "offset": 608,
+        "width": 4
+      },
+      {
+        "name": "MaxDistToTargetObject",
+        "type": "Single",
+        "offset": 612,
+        "width": 4
+      },
+      {
+        "name": "MaxHeightLerpFactor",
+        "type": "Single",
+        "offset": 616,
+        "width": 4
+      },
+      {
+        "name": "Bounded",
+        "type": "Boolean",
+        "offset": 796,
+        "width": 1
+      },
+      {
+        "name": "DistToGroups",
+        "type": "Single",
+        "offset": 824,
+        "width": 4
+      },
+      {
+        "name": "MinFocalLength",
+        "type": "Single",
+        "offset": 848,
+        "width": 4
+      },
+      {
+        "name": "MaxFocalLength",
+        "type": "Single",
+        "offset": 852,
+        "width": 4
+      },
+      {
+        "name": "FocalLengthPower",
+        "type": "Single",
+        "offset": 864,
+        "width": 4
+      },
+      {
+        "name": "PowerDOF",
+        "type": "Single",
+        "offset": 872,
+        "width": 4
+      },
+      {
+        "name": "MinLengthDOF",
+        "type": "Single",
+        "offset": 880,
+        "width": 4
+      },
+      {
+        "name": "MaxLengthDOF",
+        "type": "Single",
+        "offset": 884,
+        "width": 4
+      },
+      {
+        "name": "MinNearDOF",
+        "type": "Single",
+        "offset": 900,
+        "width": 4
+      },
+      {
+        "name": "MaxNearDOF",
+        "type": "Single",
+        "offset": 904,
+        "width": 4
+      },
+      {
+        "name": "MinFarDOF",
+        "type": "Single",
+        "offset": 920,
+        "width": 4
+      },
+      {
+        "name": "MaxFarDOF",
+        "type": "Single",
+        "offset": 924,
+        "width": 4
+      },
+      {
+        "name": "DynFogDepth",
+        "type": "Boolean",
+        "offset": 956,
+        "width": 1
+      },
+      {
+        "name": "DynFogStart",
+        "type": "Single",
+        "offset": 960,
+        "width": 4
+      },
+      {
+        "name": "DynFogEnd",
+        "type": "Single",
+        "offset": 964,
+        "width": 4
+      },
+      {
+        "name": "DynFogDensity",
+        "type": "Single",
+        "offset": 968,
+        "width": 4
+      },
+      {
+        "name": "DynFogPower",
+        "type": "Single",
+        "offset": 972,
+        "width": 4
+      },
+      {
+        "name": "DynFogOffset",
+        "type": "Single",
+        "offset": 976,
+        "width": 4
+      },
+      {
+        "name": "FocalLength",
+        "type": "Single",
+        "offset": 160,
+        "width": 4
+      }
+    ],
+    "height_angles": [
+      {
+        "name": "MinHeightMinAngle",
+        "type": "Single",
+        "offset": 588,
+        "width": 4
+      },
+      {
+        "name": "MinHeightMaxAngle",
+        "type": "Single",
+        "offset": 592,
+        "width": 4
+      },
+      {
+        "name": "MaxHeightMinAngle",
+        "type": "Single",
+        "offset": 596,
+        "width": 4
+      },
+      {
+        "name": "MaxHeightMaxAngle",
+        "type": "Single",
+        "offset": 600,
+        "width": 4
+      },
+      {
+        "name": "AngleLerpPower",
+        "type": "Single",
+        "offset": 604,
+        "width": 4
+      },
+      {
+        "name": "MinDistToTargetObject",
+        "type": "Single",
+        "offset": 608,
+        "width": 4
+      },
+      {
+        "name": "MaxDistToTargetObject",
+        "type": "Single",
+        "offset": 612,
+        "width": 4
+      },
+      {
+        "name": "MaxHeightLerpFactor",
+        "type": "Single",
+        "offset": 616,
+        "width": 4
+      }
+    ]
+  },
+  {
+    "unit": "NamedSpatialProfiles64",
+    "class_name": "TNamedSpatialProfileView",
+    "extent": 76,
+    "fields": [
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 8,
+        "width": 4
+      },
+      {
+        "name": "Speed",
+        "type": "Single",
+        "offset": 12,
+        "width": 4
+      },
+      {
+        "name": "Deceleration",
+        "type": "Single",
+        "offset": 16,
+        "width": 4
+      },
+      {
+        "name": "VSpeed",
+        "type": "Single",
+        "offset": 20,
+        "width": 4
+      },
+      {
+        "name": "VSpeedSign",
+        "type": "Integer",
+        "offset": 24,
+        "width": 4
+      },
+      {
+        "name": "VDeceleration",
+        "type": "Single",
+        "offset": 28,
+        "width": 4
+      },
+      {
+        "name": "Height",
+        "type": "Single",
+        "offset": 32,
+        "width": 4
+      },
+      {
+        "name": "HSign",
+        "type": "Integer",
+        "offset": 36,
+        "width": 4
+      },
+      {
+        "name": "ProgressDeltaTime",
+        "type": "Single",
+        "offset": 56,
+        "width": 4
+      },
+      {
+        "name": "Gravity",
+        "type": "Single",
+        "offset": 60,
+        "width": 4
+      },
+      {
+        "name": "EnergyLoss",
+        "type": "Single",
+        "offset": 64,
+        "width": 4
+      },
+      {
+        "name": "RotationSpeed",
+        "type": "Single",
+        "offset": 68,
+        "width": 4
+      },
+      {
+        "name": "Rotate",
+        "type": "Boolean",
+        "offset": 72,
+        "width": 1
+      },
+      {
+        "name": "Enabled",
+        "type": "Boolean",
+        "offset": 73,
+        "width": 1
+      },
+      {
+        "name": "FreeWhenDone",
+        "type": "Boolean",
+        "offset": 74,
+        "width": 1
+      },
+      {
+        "name": "DeltaTime",
+        "type": "Single",
+        "offset": 52,
+        "width": 4
+      }
+    ],
+    "virtual_name_setter_slot": 12
+  },
+  {
+    "unit": "MovementAnimation64",
+    "class_name": "TMovementAnimationProfileView",
+    "extent": 96,
+    "fields": [
+      {
+        "name": "MoveStep",
+        "type": "Single",
+        "offset": 12,
+        "width": 4
+      },
+      {
+        "name": "TurnRadius",
+        "type": "Single",
+        "offset": 16,
+        "width": 4
+      },
+      {
+        "name": "IntervalMin",
+        "type": "Single",
+        "offset": 20,
+        "width": 4
+      },
+      {
+        "name": "IntervalMax",
+        "type": "Single",
+        "offset": 24,
+        "width": 4
+      },
+      {
+        "name": "AccelStart",
+        "type": "Single",
+        "offset": 28,
+        "width": 4
+      },
+      {
+        "name": "AccelStop",
+        "type": "Single",
+        "offset": 32,
+        "width": 4
+      },
+      {
+        "name": "MaxTurnAngle",
+        "type": "Single",
+        "offset": 36,
+        "width": 4
+      },
+      {
+        "name": "AnimCycle",
+        "type": "AnsiString",
+        "offset": 44,
+        "width": 4
+      },
+      {
+        "name": "AnimStart",
+        "type": "AnsiString",
+        "offset": 52,
+        "width": 4
+      },
+      {
+        "name": "AnimStop",
+        "type": "AnsiString",
+        "offset": 60,
+        "width": 4
+      },
+      {
+        "name": "AnimInc",
+        "type": "AnsiString",
+        "offset": 68,
+        "width": 4
+      },
+      {
+        "name": "AnimDec",
+        "type": "AnsiString",
+        "offset": 76,
+        "width": 4
+      },
+      {
+        "name": "AnimTLeft",
+        "type": "AnsiString",
+        "offset": 84,
+        "width": 4
+      },
+      {
+        "name": "AnimTRight",
+        "type": "AnsiString",
+        "offset": 92,
+        "width": 4
+      }
+    ],
+    "setters": {
+      "SetAnimCycle": 8855076,
+      "SetAnimStart": 8855160,
+      "SetAnimStop": 8855188,
+      "SetAnimInc": 8855132,
+      "SetAnimDec": 8855104,
+      "SetAnimTLeft": 8855216,
+      "SetAnimTRight": 8855244
+    }
+  },
+  {
+    "class_name": "TShaderDistanceProfileView",
+    "fields": [
+      {
+        "name": "ShaderID",
+        "type": "Integer",
+        "offset": 4,
+        "width": 4
+      },
+      {
+        "name": "ShaderIDNoBones",
+        "type": "Integer",
+        "offset": 8,
+        "width": 4
+      },
+      {
+        "name": "ShaderIDIM",
+        "type": "Integer",
+        "offset": 12,
+        "width": 4
+      },
+      {
+        "name": "MatDisableInIMMode",
+        "type": "Boolean",
+        "offset": 16,
+        "width": 1
+      },
+      {
+        "name": "NoRenderInIMMode",
+        "type": "Boolean",
+        "offset": 17,
+        "width": 1
+      }
+    ],
+    "operations": [
+      " ShaderID:=ReadInteger(Values,'ShaderID',4294967295);",
+      " ShaderIDNoBones:=ReadInteger(Values,'ShaderIDNoBones',4294967295);",
+      " ShaderIDIM:=ReadInteger(Values,'ShaderIDIM',4294967294);",
+      " MatDisableInIMMode:=ReadBoolean(Values,'MatDisableInIMMode',False);",
+      " NoRenderInIMMode:=ReadBoolean(Values,'NoRenderInIMMode',False);",
+      " SetMinDist(ReadSingle(Values,'MinDist',0.0));",
+      " SetMaxDist(ReadSingle(Values,'MaxDist',0.0));",
+      " SetMinDistIM(ReadSingle(Values,'MinDistIM',0.0));",
+      " SetMaxDistIM(ReadSingle(Values,'MaxDistIM',0.0));"
+    ],
+    "extent": 20,
+    "unit": "CompactProfiles64"
+  },
+  {
+    "class_name": "TParticleTraceProfileView",
+    "fields": [
+      {
+        "name": "Color",
+        "type": "TFloat4",
+        "offset": 4,
+        "width": 16
+      },
+      {
+        "name": "LifeTime",
+        "type": "Single",
+        "offset": 20,
+        "width": 4
+      },
+      {
+        "name": "MatTileLength",
+        "type": "Single",
+        "offset": 24,
+        "width": 4
+      },
+      {
+        "name": "TraceSize",
+        "type": "Single",
+        "offset": 28,
+        "width": 4
+      },
+      {
+        "name": "WaveLength",
+        "type": "Single",
+        "offset": 32,
+        "width": 4
+      },
+      {
+        "name": "Amplitude",
+        "type": "Single",
+        "offset": 36,
+        "width": 4
+      },
+      {
+        "name": "ScaleRotation",
+        "type": "Single",
+        "offset": 40,
+        "width": 4
+      },
+      {
+        "name": "Rotation",
+        "type": "Single",
+        "offset": 44,
+        "width": 4
+      }
+    ],
+    "operations": [
+      " Color:=ReadVector4(Values,'Color',NativeTraceDefaultColour,4);",
+      " LifeTime:=ReadSingle(Values,'LifeTime',1.0);",
+      " MatTileLength:=ReadSingle(Values,'MatTileLength',1.0);",
+      " TraceSize:=ReadSingle(Values,'TraceSize',0.5);",
+      " WaveLength:=ReadSingle(Values,'WaveLength',0.0);",
+      " Amplitude:=ReadSingle(Values,'Amplitude',0.0);",
+      " ScaleRotation:=ReadSingle(Values,'ScaleRotation',0.0);",
+      " Rotation:=ReadSingle(Values,'Rotation',0.0);"
+    ],
+    "extent": 48,
+    "unit": "CompactProfiles64"
+  },
+  {
+    "class_name": "TJointLimitProfileView",
+    "fields": [
+      {
+        "name": "Position",
+        "type": "TFloat3",
+        "offset": 4,
+        "width": 12
+      },
+      {
+        "name": "Min",
+        "type": "Single",
+        "offset": 28,
+        "width": 4
+      },
+      {
+        "name": "Max",
+        "type": "Single",
+        "offset": 32,
+        "width": 4
+      },
+      {
+        "name": "Stiffness",
+        "type": "Single",
+        "offset": 36,
+        "width": 4
+      }
+    ],
+    "operations": [
+      " Position:=ReadFloat3(Values,'Position',Position,3);",
+      " Min:=ReadSingle(Values,'Min',Min);",
+      " Max:=ReadSingle(Values,'Max',Max);",
+      " Stiffness:=ReadSingle(Values,'Stiffness',Stiffness);"
+    ],
+    "extent": 40,
+    "unit": "CompactProfiles64"
+  },
+  {
+    "class_name": "TNamedExtentProfileView",
+    "fields": [
+      {
+        "name": "Name",
+        "type": "AnsiString",
+        "offset": 4,
+        "width": 4
+      },
+      {
+        "name": "Width",
+        "type": "Single",
+        "offset": 8,
+        "width": 4
+      },
+      {
+        "name": "Height",
+        "type": "Single",
+        "offset": 12,
+        "width": 4
+      },
+      {
+        "name": "Position",
+        "type": "TFloat3",
+        "offset": 16,
+        "width": 12
+      }
+    ],
+    "operations": [
+      " Name:=ReadText(Values,'Name',Name);",
+      " Width:=ReadSingle(Values,'Width',Width);",
+      " Height:=ReadSingle(Values,'Height',Height);",
+      " Position:=ReadFloat3(Values,'Position',NativeExtentDefaultPosition,3);"
+    ],
+    "extent": 28,
+    "unit": "CompactProfiles64"
+  }
+]

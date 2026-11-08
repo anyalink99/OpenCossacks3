@@ -1,0 +1,40 @@
+{
+  "after": [
+    133
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    132
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    6157342
+  ],
+  "edited_sha256": "860315e4bc721217f7f843b28d73738c9ae5690ada51088138c086d056181e80",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "array_cleanup": 1024,
+      "checks": 539100,
+      "entry_executed": false,
+      "reader_invocations": 1024,
+      "text_reads": 2560
+    },
+    "boundary_entry_models": 3,
+    "edited": {
+      "array_cleanup": 1024,
+      "checks": 539100,
+      "entry_executed": false,
+      "reader_invocations": 1024,
+      "text_reads": 2560
+    },
+    "installed_function_patches": 0,
+    "scope": "Actual231-byte reader from both complete EXEs, HIGHLOW relocation, nil/default/override with all256 ANSI bytes; five ordered keys, owned managed-string assignment/cleanup models, four preserved registers, stack/FS, field layout and guards. No PE entry/native parser/exception-unwind/game/lifetime claim; nonnil result is unspecified and ignored."
+  },
+  "module": "scene-profile-readers-64-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal nil-guard reversal changes exactly one full-EXE branch byte. Both complete images execute the unchanged mapped SeasonalTextures reader with explicit ReadText/AnsiString RTL entry models. All eight baseline bodies equal native bytes. Other readers have source CPU fixtures and strict byte/CFG/SEH proofs; no mapped parser, game, object ownership or native exception-unwind claim.",
+  "size": 5768048
+}
