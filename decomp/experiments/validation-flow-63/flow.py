@@ -43,7 +43,12 @@ class WorkspaceStore:
             raise ValueError('Invalid workspace identity')
         self.parent=parent
         target=parent.root/'s63'/identity if base is None else Path(base)/identity[:4]
-        existed=target.exists();self.scope=Store(target)
+        existed=target.exists()
+        # Resolve only existing paths. On Windows a first-use resolve racing
+        # with directory creation can retain an extended prefix; that breaks
+        # legacy asm/../include paths and D7's path buffers.
+        target.mkdir(parents=True,exist_ok=True)
+        self.scope=Store(target)
         if base is not None:
             routing=target/'routing.json'
             expected=dict(schema=1,identity=identity,cache_sha256=SHA(str(parent.root.resolve()).encode()))
@@ -86,6 +91,10 @@ def adapter(script,cache):
     # Keep physical paths no longer than the original cache root: D7 has fixed
     # path/search buffers. Full identities in routing.json reject short collisions.
     scoped=WorkspaceStore(parent,SHA(script.encode())[:16],base=parent.root.parent/'s63')
+    workspace=scoped.root/'workspaces/environment62-edit'
+    if workspace.is_symlink()or (workspace.exists()and getattr(workspace.lstat(),'st_file_attributes',0)&0x400):
+        raise ValueError('Linked workspace refused')
+    workspace.mkdir(parents=True,exist_ok=True)
     def configure(path):
         if Path(path).resolve()!=Path(cache).resolve():raise ValueError('Cache redirection')
         backend._store=scoped
@@ -249,7 +258,18 @@ def run(cache,storage,workers=2,include=(),allow_cold=False):
         if len(include)!=len(set(include))or not set(include)<=set(selected['additional_fresh']):raise ValueError('Unknown/duplicate pilot obligation')
         scripts=list(include)
     else:scripts=list(selected['additional_fresh'])
-    for script in scripts:audit_adapter(script)
+    adapted=[script for script in scripts if audit_adapter(script)]
+    short_ids=[SHA(script.encode())[:4]for script in adapted]
+    if len(short_ids)!=len(set(short_ids)):raise ValueError('Short workspace namespace collision')
+    # Establish canonical existing paths sequentially before any worker starts.
+    # This also catches foreign/colliding namespaces before expensive work.
+    for script in adapted:
+        scope=WorkspaceStore(backend.store(),SHA(script.encode())[:16],base=backend.store().root.parent/'s63')
+        if len(str(scope.root))>len(str(backend.store().root)):
+            raise ValueError('Use a cache directory name of at least8 characters for D7 workspace routing')
+        workspace=scope.root/'workspaces/environment62-edit'
+        if workspace.is_symlink()or(workspace.exists()and getattr(workspace.lstat(),'st_file_attributes',0)&0x400):raise ValueError('Linked workspace')
+        workspace.mkdir(parents=True,exist_ok=True)
     begin=time.perf_counter();run_root=storage/('f63-'+uuid.uuid4().hex[:10]);logs=ROOT/'.local'/('flow63-'+run_root.name)
     logs.mkdir(parents=True)
     (logs/'status.json').write_bytes(ENC(dict(state='started',head=head,obligations=len(scripts),budget=budget)))

@@ -50,6 +50,26 @@ def save_state(path,state):
     finally:
         if temporary.exists():temporary.unlink()
 
+def report(state,journal):
+    rows=[json.loads(line)for line in journal.read_text(encoding='utf8').splitlines()]
+    index=max(i for i,row in enumerate(rows)if row.get('event')=='start');rows=rows[index:]
+    phases={};start=datetime.datetime.fromisoformat(state['started'])
+    end=datetime.datetime.fromisoformat(state.get('finished',NOW()))
+    for row in rows:
+        if row.get('event')=='phase':
+            phases[row['phase']]=phases.get(row['phase'],0)+row['seconds']
+            if row.get('started'):start=min(start,datetime.datetime.fromisoformat(row['started']))
+    active=None
+    if not state.get('finished'):
+        boundaries=[row for row in rows if row.get('event')in ('phase-start','phase')and row.get('phase')not in ('bootstrap-implementation','pilot-diagnosis')]
+        if boundaries and boundaries[-1]['event']=='phase-start':
+            row=boundaries[-1];active=dict(phase=row['phase'],label=row.get('label',''),seconds=(end-datetime.datetime.fromisoformat(row['utc'])).total_seconds())
+    total=(end-start).total_seconds();recorded=sum(phases.values())
+    return dict(phase_seconds=phases,total_seconds=total,recorded_seconds=recorded,in_progress=active,
+                unattributed_seconds=max(0,total-recorded-(active['seconds']if active else 0)),
+                failed_commands=sum(row.get('event')=='phase'and row.get('exit_code',0)!=0 for row in rows),
+                reported_indexed_bytes=state.get('indexed_bytes',0))
+
 def gate(state,phase):
     if state.get('kind')=='maintenance':return
     if phase in ('discovery','recover')and state.get('last_progress'):
@@ -105,7 +125,7 @@ def main():
     decision=sub.add_parser('decision');decision.add_argument('--family',required=True);decision.add_argument('--reason',required=True)
     abandon=sub.add_parser('abandon');abandon.add_argument('--label',required=True);abandon.add_argument('--reason',required=True)
     progress=sub.add_parser('progress');progress.add_argument('--indexed-bytes',type=int,required=True);progress.add_argument('--evidence',type=Path,required=True)
-    sub.add_parser('status');sub.add_parser('finish')
+    sub.add_parser('status');sub.add_parser('report');sub.add_parser('finish')
     a=p.parse_args();journal=local_path(a.journal);state_path=local_path(journal.with_suffix('.state.json'))
     if a.action=='start':
         if journal.exists()or state_path.exists():
@@ -134,6 +154,7 @@ def main():
         elif a.action=='status':
             elapsed=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(state['last_progress'])).total_seconds()
             print(json.dumps(dict(state=state,no_progress_seconds=elapsed,change_approach=state['kind']=='recovery'and elapsed>=3600)));return 0
+        elif a.action=='report':print(json.dumps(report(state,journal),indent=2));return 0
     save_state(state_path,state);return 0
 
 if __name__=='__main__':raise SystemExit(main())

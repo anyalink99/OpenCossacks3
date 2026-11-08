@@ -54,6 +54,9 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError):flow.WorkspaceStore(parent,'../escape')
             short=flow.WorkspaceStore(parent,'a'*16,base=Path(name)/'short')
             self.assertEqual(short.root.name,'aaaa')
+            self.assertFalse(str(short.root).startswith('\\\\?\\'))
+            workspace=short.root/'workspaces/environment62-edit';workspace.mkdir(parents=True)
+            self.assertFalse(str(flow.legacy.Workspace(workspace).root).startswith('\\\\?\\'))
             with self.assertRaises(ValueError):flow.WorkspaceStore(parent,'a'*15+'b',base=Path(name)/'short')
 
     def test_cold_or_corrupt_history_never_starts_producer(self):
@@ -185,6 +188,17 @@ class Checks(unittest.TestCase):
             journal=Path(name)/'journal';stamp=task.NOW()
             task.emit(journal,dict(event='start',utc=stamp))
             self.assertEqual(json.loads(journal.read_bytes())['utc'],stamp)
+
+    def test_phase_report_exposes_unattributed_time(self):
+        with tempfile.TemporaryDirectory()as name:
+            journal=Path(name)/'journal'
+            state=dict(started='2020-01-01T00:00:00+00:00',finished='2020-01-01T00:00:10+00:00')
+            task.emit(journal,dict(event='start',utc=state['started']))
+            task.emit(journal,dict(event='phase',phase='proof',seconds=3,exit_code=1))
+            task.emit(journal,dict(event='phase',phase='validate',seconds=2,exit_code=0))
+            result=task.report(state,journal)
+            self.assertEqual(result['unattributed_seconds'],5);self.assertEqual(result['failed_commands'],1)
+            self.assertEqual(result['phase_seconds'],{'proof':3,'validate':2})
 
     def test_implementation_audit_before_expensive_work(self):
         with tempfile.TemporaryDirectory()as name:

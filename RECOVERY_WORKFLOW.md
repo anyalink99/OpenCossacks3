@@ -45,7 +45,10 @@ The ignored JSONL journal records phase starts, elapsed time, actual exit status
 timeouts, decisions and command fingerprints. It does not store environment
 values. Keep the overall `.local/task-times.tsv` row too; close it only after a
 successful guarded validation of the exact clean final HEAD. Report useful work,
-failed attempts and validation separately. `finish` closes the phase journal.
+failed attempts and validation separately. `report` sums durations by phase,
+shows failed attempts/current work and explicitly exposes unattributed wall time.
+`finish` closes the phase journal. State writes are atomic; existing foreign
+journals/profiles and mismatched state files are refused before writing.
 
 ## Validation
 

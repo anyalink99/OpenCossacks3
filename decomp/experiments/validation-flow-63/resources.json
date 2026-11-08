@@ -156,11 +156,15 @@
     "sha256": "9df115c8b57206332062e7c4fd3440acff0fed5189313b083fa1146643e57794"
   },
   "decomp/experiments/script-values-61/edit_demo.py": {
-    "resources": null,
+    "resources": [
+      "workspace:values61-edit"
+    ],
     "sha256": "e597852f73920682167a200c16e6b9c61d394f09d14d2cceb71b6a6d713d9962"
   },
   "decomp/experiments/script-values-61/mapped_edit.py": {
-    "resources": null,
+    "resources": [
+      "workspace:values61-mapped-edit"
+    ],
     "sha256": "ce109912a11cc07e5a97ab5d357bc942b68d1fa2cd3773e914109068db9af3bc"
   },
   "decomp/experiments/script-values-61/verify.py": {
