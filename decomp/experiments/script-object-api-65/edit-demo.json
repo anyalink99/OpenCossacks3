@@ -1,0 +1,36 @@
+{
+  "after": [
+    133
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    132
+  ],
+  "changed_bytes": 1,
+  "changed_vas": [
+    6613804
+  ],
+  "edited_sha256": "268c5df01fbfc00733eb2cea680f961bd9622e4fa72c582be059ab46767b5f38",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "callback_invocations": 24576,
+      "checks": 22880743,
+      "entry_executed": false
+    },
+    "boundary_entry_models": 14,
+    "edited": {
+      "callback_invocations": 24576,
+      "checks": 22880743,
+      "entry_executed": false
+    },
+    "installed_function_patches": 0,
+    "scope": "Actual complete 405-byte stdcall PFX callback from both full EXEs. All nine manager kinds plus 0/10/255, all context/manager/hit combinations and all 256 ANSI bytes; dispatch arguments/counts, Boolean result, stack/FS/four nonvolatile registers, borrowed layouts and guards. Fourteen explicit retained entry models; no PE entry, game, PFX creation/rendering, native manager internals or native owning lifetime claim."
+  },
+  "module": "script-object-api-65-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal current-context guard reversal changes exactly one full-EXE branch byte. Both complete images execute the complete 405-byte PFX lookup callback with fourteen explicit service entry models. All eleven baseline bodies equal native bytes; all eleven have source CPU tests and strict byte/CFG/relocation proofs. Other ten callbacks are not claimed as mapped native end-to-end execution. No PE entry/game/PFX creation/rendering/native owning-lifetime claim.",
+  "size": 5768048
+}

@@ -1,0 +1,21 @@
+library Probe64;uses ScriptObjectNative65,ScriptObjectEffects65,ScriptObjectState65;var Keep:array[0..18]of Pointer;begin
+ Keep[0]:=@ScriptObjectEffects65.MyGameObjectPFXIsCreated;
+ Keep[1]:=@ScriptObjectState65.SetGameObjectMyStatesTagForceUpdate;
+ Keep[2]:=@ScriptObjectState65.SetGameObjectStatesTagForceUpdateByHandle;
+ Keep[3]:=@ScriptObjectState65.SetGameObjectStatesTagUpdateSTOByHandle;
+ Keep[4]:=@ScriptObjectState65.SetGameObjectStatesTagUpdateSTPByHandle;
+ Keep[5]:=@ScriptObjectState65.SetGameObjectStatesTagUpdateSTAByHandle;
+ Keep[6]:=@ScriptObjectState65.SetGameObjectStatesTagUpdateTSByHandle;
+ Keep[7]:=@ScriptObjectState65.SetGameObjectStatesTagUpdateRECByHandle;
+ Keep[8]:=@ScriptObjectEffects65.GameObjectPFXScaleByHandle;
+ Keep[9]:=@ScriptObjectEffects65.MyGameObjectPFXScale;
+ Keep[10]:=@ScriptObjectState65.GetGameObjectDirectionByHandle;
+ Keep[11]:=Pointer(TCoordinatesView);
+ Keep[12]:=Pointer(TSourcePFXEffectView);
+ Keep[13]:=Pointer(TGameObjectView);
+ Keep[14]:=Pointer(TPfxManagerView);
+ Keep[15]:=Pointer(TPfxManagerListView);
+ Keep[16]:=Pointer(TSceneLibrariesView);
+ Keep[17]:=Pointer(TSceneWorldView);
+ Keep[18]:=Pointer(TScriptRuntimeView);
+end.

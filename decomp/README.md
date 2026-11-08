@@ -711,3 +711,20 @@ The rejected camera-preset helper has zero credit. Smaller delivery is intention
 measured yield did not support scaling to the requested byte checkpoint.
 [API](recovered/pascal-scene-profile-readers/README.md),
 [reproduction and limitations](experiments/scene-profile-readers-64/README.md).
+
+
+## Script object PFX/state API65
+
+Eleven complete callbacks add1,477 unique indexed/owned bytes, with no new
+outside-index credit. Total: **5,913 bodies /634,028 indexed /646,872 owned =21.153601058%**.
+Main build: **5,833 bodies /629,202 indexed /642,046 owned =20.992587225%**.
+Typed stdcall PFX lookup/scaling, direction snapshots and byte-sized state tags
+are integrated.83 negatives and21,594,770 source checks passed. A Pascal guard
+edit changes one complete-EXE byte; each image executes24,576 PFX lookup calls
+and22,880,743 mapped checks with14 explicit service models. Other callbacks have
+source CPU tests and strict complete-body proofs. Native engine/PFX creation,
+rendering, owning lifetimes and exceptional scaling inputs remain boundaries.
+The smaller increment stops before20–50k because measured family yield did not
+justify scaling; the refused visual-transition body has zero credit.
+[API](recovered/pascal-script-object-api-65/README.md),
+[evidence and limitations](experiments/script-object-api-65/README.md).

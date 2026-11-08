@@ -1,0 +1,115 @@
+[
+  {
+    "symbol": "ScriptObjectState65.SetGameObjectMyStatesTagForceUpdate",
+    "va": 6615296,
+    "offset": 400,
+    "mask": 8,
+    "byhandle": false,
+    "flag": null,
+    "params": []
+  },
+  {
+    "symbol": "ScriptObjectState65.SetGameObjectStatesTagForceUpdateByHandle",
+    "va": 6615356,
+    "offset": 400,
+    "mask": 8,
+    "byhandle": true,
+    "flag": null,
+    "params": [
+      [
+        "gohandle",
+        "Integer"
+      ]
+    ]
+  },
+  {
+    "symbol": "ScriptObjectState65.SetGameObjectStatesTagUpdateSTOByHandle",
+    "va": 6615480,
+    "offset": 400,
+    "mask": 1,
+    "byhandle": true,
+    "flag": "val",
+    "params": [
+      [
+        "gohnd",
+        "Integer"
+      ],
+      [
+        "val",
+        "Boolean"
+      ]
+    ]
+  },
+  {
+    "symbol": "ScriptObjectState65.SetGameObjectStatesTagUpdateSTPByHandle",
+    "va": 6615596,
+    "offset": 400,
+    "mask": 2,
+    "byhandle": true,
+    "flag": "val",
+    "params": [
+      [
+        "gohnd",
+        "Integer"
+      ],
+      [
+        "val",
+        "Boolean"
+      ]
+    ]
+  },
+  {
+    "symbol": "ScriptObjectState65.SetGameObjectStatesTagUpdateSTAByHandle",
+    "va": 6615712,
+    "offset": 400,
+    "mask": 4,
+    "byhandle": true,
+    "flag": "val",
+    "params": [
+      [
+        "gohnd",
+        "Integer"
+      ],
+      [
+        "val",
+        "Boolean"
+      ]
+    ]
+  },
+  {
+    "symbol": "ScriptObjectState65.SetGameObjectStatesTagUpdateTSByHandle",
+    "va": 6615828,
+    "offset": 400,
+    "mask": 8,
+    "byhandle": true,
+    "flag": "val",
+    "params": [
+      [
+        "gohnd",
+        "Integer"
+      ],
+      [
+        "val",
+        "Boolean"
+      ]
+    ]
+  },
+  {
+    "symbol": "ScriptObjectState65.SetGameObjectStatesTagUpdateRECByHandle",
+    "va": 6615944,
+    "offset": 400,
+    "mask": 16,
+    "byhandle": true,
+    "flag": "val",
+    "params": [
+      [
+        "gohnd",
+        "Integer"
+      ],
+      [
+        "val",
+        "Boolean"
+      ]
+    ]
+  }
+]
