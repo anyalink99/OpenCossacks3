@@ -38,15 +38,42 @@ def audit_adapter(script,root=ROOT):
 
 class WorkspaceStore:
     """Only workspace roots/locks are scoped. Authenticated artifacts stay shared."""
-    def __init__(self,parent,identity):
+    def __init__(self,parent,identity,base=None):
         if len(identity)!=16 or any(c not in '0123456789abcdef'for c in identity):
             raise ValueError('Invalid workspace identity')
         self.parent=parent
-        self.scope=Store(parent.root/'s63'/identity)
+        target=parent.root/'s63'/identity if base is None else Path(base)/identity[:4]
+        existed=target.exists();self.scope=Store(target)
+        if base is not None:
+            routing=target/'routing.json'
+            expected=dict(schema=1,identity=identity,cache_sha256=SHA(str(parent.root.resolve()).encode()))
+            if routing.exists():
+                if json.loads(routing.read_bytes())!=expected:raise ValueError('Workspace namespace collision/foreign cache')
+            elif existed:raise ValueError('Unowned short workspace namespace')
+            else:routing.write_bytes(ENC(expected))
         self.root=self.scope.root
     def lock(self,kind,key):
         return (self.scope if kind=='workspace'else self.parent).lock(kind,key)
     def __getattr__(self,name):return getattr(self.parent,name)
+
+class WarmHistory:
+    """Original authentication/preservation; missing history cannot start cold work."""
+    def __init__(self,parent):self.parent=parent
+    def __getattr__(self,name):return getattr(self.parent,name)
+    def get(self,kind,inputs,producer):
+        if kind!='history':raise ValueError('Unexpected history cache request')
+        begin=time.perf_counter();key=self.parent.key(kind,inputs)
+        hit=self.parent.read(self.parent.root/'entries'/kind/key,kind,key,inputs)
+        if hit is None:raise RuntimeError('No authenticated warm history; explicit guarded warm-up required')
+        self.parent.event(kind,'hit',time.perf_counter()-begin,key)
+        result,files=hit
+        return result,files,True
+
+def history(allow_cold=False):
+    if allow_cold:return legacy.history()
+    parent=backend.store();backend._store=WarmHistory(parent)
+    try:return legacy.history()
+    finally:backend._store=parent
 
 def adapter(script,cache):
     """Same run code, real __file__, original frozen comparison; explicit service only."""
@@ -56,7 +83,9 @@ def adapter(script,cache):
         raise ValueError('Unexpected builder service')
     original=module.run
     parent=backend.configure(cache)
-    scoped=WorkspaceStore(parent,SHA(script.encode())[:16])
+    # Keep physical paths no longer than the original cache root: D7 has fixed
+    # path/search buffers. Full identities in routing.json reject short collisions.
+    scoped=WorkspaceStore(parent,SHA(script.encode())[:16],base=parent.root.parent/'s63')
     def configure(path):
         if Path(path).resolve()!=Path(cache).resolve():raise ValueError('Cache redirection')
         backend._store=scoped
@@ -131,8 +160,13 @@ class Archive:
         self.root=Path(root).resolve();self.root.mkdir()
         self.head=head or git('rev-parse','HEAD').decode().strip()
         self.path=self.root/'current.tar'
-        with self.path.open('wb')as out:
-            subprocess.run(['git','archive','--format=tar',self.head],cwd=ROOT,stdout=out,check=True)
+        (self.root/'owner.json').write_bytes(ENC(dict(schema=1,purpose='validation-flow63',head=self.head)))
+        try:
+            with self.path.open('wb')as out:
+                subprocess.run(['git','archive','--format=tar',self.head],cwd=ROOT,stdout=out,check=True)
+        except BaseException:
+            if self.path.exists():self.path.unlink()
+            raise
         self.sha256=digest(self.path)
         self.size=self.path.stat().st_size
         (self.root/'owner.json').write_bytes(ENC(dict(schema=1,purpose='validation-flow63',head=self.head,archive_sha256=self.sha256)))
@@ -174,6 +208,10 @@ def verifier(script,archive,cache,logs):
         with log.open('w',encoding='utf8')as target:
             setup=subprocess.run([sys.executable,'tools/recovery.py','setup','--skip-venv'],cwd=out,stdout=target,stderr=subprocess.STDOUT)
             if setup.returncode:raise RuntimeError('Verifier setup failed: '+script)
+            # Setup rewrites its known configuration fields. Restore this supported
+            # local cache setting before unchanged demos resolve cache_location().
+            config=out/'.local/recovery-config.json';settings=json.loads(config.read_bytes())
+            settings['validation_cache']=str(Path(cache).resolve());config.write_bytes(ENC(settings))
             args=([sys.executable,'tools/recovery_flow.py','worker','--cache',str(cache),'--script',script]
                   if audit_adapter(script)else[sys.executable,script])
             result=subprocess.run(args,cwd=out,stdout=target,stderr=subprocess.STDOUT)
@@ -199,7 +237,7 @@ def audit_implementation(required=True):
         if not source.resolve().is_relative_to(ROOT)or source.is_symlink()or digest(source)!=expected:
             raise ValueError('Flow63 implementation/input changed: '+name)
 
-def run(cache,storage,workers=2,include=()):
+def run(cache,storage,workers=2,include=(),allow_cold=False):
     audit_implementation(required=not bool(include))
     fixed_image_cached.configure(cache)
     storage=Path(storage).resolve();storage.mkdir(parents=True,exist_ok=True)
@@ -208,7 +246,7 @@ def run(cache,storage,workers=2,include=()):
     selected=legacy.plan()
     if include:
         # Pilot is explicitly partial and cannot produce a complete-validation result.
-        if not set(include)<=set(selected['additional_fresh']):raise ValueError('Unknown pilot obligation')
+        if len(include)!=len(set(include))or not set(include)<=set(selected['additional_fresh']):raise ValueError('Unknown/duplicate pilot obligation')
         scripts=list(include)
     else:scripts=list(selected['additional_fresh'])
     for script in scripts:audit_adapter(script)
@@ -217,16 +255,20 @@ def run(cache,storage,workers=2,include=()):
     (logs/'status.json').write_bytes(ENC(dict(state='started',head=head,obligations=len(scripts),budget=budget)))
     results=[]
     print('flow63: authenticated history',flush=True)
-    results.append(legacy.history())
-    print('flow63: exact full EXE baseline',flush=True)
-    with backend.store().lock('workspace','canonical-edit'):
-        workspace=legacy.Workspace(backend.store().root/'workspaces/edit');workspace.prepare()
-        project=workspace.root/'recovered'
-        shutil.copytree(ROOT/'decomp/recovered',project,ignore=shutil.ignore_patterns('build','__pycache__'))
-        baseline=backend.build_project(project,project/'tools/nasm.exe')
-    if not baseline['whole_file_byte_exact']:raise ValueError('Baseline differs')
-    archive=Archive(run_root,head)
-    pending=list(scripts);running={};failure=None
+    try:
+        results.append(history(allow_cold))
+        print('flow63: exact full EXE baseline',flush=True)
+        with backend.store().lock('workspace','canonical-edit'):
+            workspace=legacy.Workspace(backend.store().root/'workspaces/edit');workspace.prepare()
+            project=workspace.root/'recovered'
+            shutil.copytree(ROOT/'decomp/recovered',project,ignore=shutil.ignore_patterns('build','__pycache__'))
+            baseline=backend.build_project(project,project/'tools/nasm.exe')
+        if not baseline['whole_file_byte_exact']:raise ValueError('Baseline differs')
+        archive=Archive(run_root,head)
+    except BaseException as error:
+        (logs/'status.json').write_bytes(ENC(dict(state='failed',head=head,error_type=type(error).__name__)))
+        raise
+    pending=list(scripts);running={};failure=None;passed=False
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers)as pool:
             while pending or running:
@@ -258,9 +300,9 @@ def run(cache,storage,workers=2,include=()):
                     full_EXE_sha256=baseline['sha256'],seconds=time.perf_counter()-begin,budget=budget,
                     archive_sha256=archive.sha256,snapshot_archive_creations=1,snapshots_removed=len(scripts),
                     old_checkers_unchanged=True,new_epoch_promoted=False,cache=backend.store().summary())
-        (logs/'result.json').write_bytes(ENC(record));return record
+        (logs/'result.json').write_bytes(ENC(record));passed=True;return record
     finally:
         # Remove only this run's archive and already-owned snapshots. Keep all logs.
         for child in run_root.glob('s-*'):safe_remove(child,run_root)
         if archive.path.exists():archive.path.unlink()
-        (logs/'status.json').write_bytes(ENC(dict(state='finished'if failure is None else'failed',head=head)))
+        (logs/'status.json').write_bytes(ENC(dict(state='passed'if passed else'failed',head=head,complete=passed and not bool(include))))

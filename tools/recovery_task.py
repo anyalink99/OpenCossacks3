@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local phase journal and bounded discovery. Never awards source coverage."""
-import argparse,datetime,hashlib,json,os,signal,subprocess,sys,time
+import argparse,datetime,hashlib,json,os,signal,subprocess,sys,time,uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if sys.flags.optimize:raise RuntimeError('Flow63 requires assertions')
@@ -28,7 +28,27 @@ def local_path(path):
     return path
 
 def emit(path,event):
-    with path.open('a',encoding='utf8',newline='\n')as out:out.write(json.dumps(dict(utc=NOW(),**event),sort_keys=True)+'\n')
+    with path.open('a',encoding='utf8',newline='\n')as out:out.write(json.dumps({'utc':NOW(),**event},sort_keys=True)+'\n')
+
+def read_state(state_path,journal):
+    state=json.loads(state_path.read_bytes())
+    starts=[row for row in (json.loads(line)for line in journal.read_text(encoding='utf8').splitlines())if row.get('event')=='start']
+    if not starts or any(starts[-1].get(key)!=state.get(key)for key in ['name','kind']):
+        raise ValueError('Foreign/mismatched journal or state')
+    if starts[-1].get('utc')!=state.get('started'):
+        delta=abs((datetime.datetime.fromisoformat(starts[-1]['utc'])-datetime.datetime.fromisoformat(state['started'])).total_seconds())
+        if state.get('schema')or delta>=1:raise ValueError('Journal/state start mismatch')
+        # Version0 emitted its start timestamp a few microseconds after state creation.
+        state['started']=starts[-1]['utc']
+    state['schema']=1
+    return state
+
+def save_state(path,state):
+    temporary=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
+    try:
+        temporary.write_text(json.dumps(state,indent=2)+'\n',encoding='utf8');os.replace(temporary,path)
+    finally:
+        if temporary.exists():temporary.unlink()
 
 def gate(state,phase):
     if state.get('kind')=='maintenance':return
@@ -88,17 +108,19 @@ def main():
     sub.add_parser('status');sub.add_parser('finish')
     a=p.parse_args();journal=local_path(a.journal);state_path=local_path(journal.with_suffix('.state.json'))
     if a.action=='start':
-        if state_path.exists()and not json.loads(state_path.read_bytes()).get('finished'):raise ValueError('Task already active')
-        state=dict(kind=a.kind,name=a.name,started=NOW(),dead_ends=0,pilot=[],last_progress=NOW(),indexed_bytes=0)
-        emit(journal,dict(event='start',kind=a.kind,name=a.name))
+        if journal.exists()or state_path.exists():
+            if not journal.exists()or not state_path.exists():raise ValueError('Existing unowned journal/state refused')
+            if not read_state(state_path,journal).get('finished'):raise ValueError('Task already active')
+        state=dict(schema=1,kind=a.kind,name=a.name,started=NOW(),dead_ends=0,pilot=[],last_progress=NOW(),indexed_bytes=0)
+        emit(journal,dict(event='start',kind=a.kind,name=a.name,utc=state['started']))
     else:
-        state=json.loads(state_path.read_bytes())
+        state=read_state(state_path,journal)
         if state.get('finished'):raise ValueError('Task already finished')
         if a.action=='run':
             command=a.command[1:]if a.command[:1]==['--']else a.command
             emit(journal,dict(event='phase-start',phase=a.phase,label=a.label))
             event=run_phase(state,a.phase,command,a.claim,a.seconds,a.label);emit(journal,event)
-            state_path.write_text(json.dumps(state,indent=2)+'\n',encoding='utf8');print(json.dumps(event));return event['exit_code']
+            save_state(state_path,state);print(json.dumps(event));return event['exit_code']
         if a.action=='decision':
             state['dead_ends']=0;state['last_decision']=NOW();emit(journal,dict(event='decision',family=a.family,reason=a.reason))
         elif a.action=='abandon':
@@ -112,6 +134,6 @@ def main():
         elif a.action=='status':
             elapsed=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(state['last_progress'])).total_seconds()
             print(json.dumps(dict(state=state,no_progress_seconds=elapsed,change_approach=state['kind']=='recovery'and elapsed>=3600)));return 0
-    state_path.write_text(json.dumps(state,indent=2)+'\n',encoding='utf8');return 0
+    save_state(state_path,state);return 0
 
 if __name__=='__main__':raise SystemExit(main())

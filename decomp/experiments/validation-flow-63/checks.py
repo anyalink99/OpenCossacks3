@@ -52,6 +52,21 @@ class Checks(unittest.TestCase):
             self.assertEqual(len(calls),1);self.assertFalse(first[2]);self.assertTrue(second[2])
             self.assertEqual(first[:2],second[:2])
             with self.assertRaises(ValueError):flow.WorkspaceStore(parent,'../escape')
+            short=flow.WorkspaceStore(parent,'a'*16,base=Path(name)/'short')
+            self.assertEqual(short.root.name,'aaaa')
+            with self.assertRaises(ValueError):flow.WorkspaceStore(parent,'a'*15+'b',base=Path(name)/'short')
+
+    def test_cold_or_corrupt_history_never_starts_producer(self):
+        with tempfile.TemporaryDirectory()as name:
+            store=flow.Store(name);readonly=flow.WarmHistory(store);calls=[]
+            def producer():calls.append(1);return {'passed':True},{'receipt.bin':b'original'}
+            with self.assertRaises(RuntimeError):readonly.get('history',{'key':1},producer)
+            self.assertFalse(calls)
+            store.get('history',{'key':1},producer)
+            self.assertTrue(readonly.get('history',{'key':1},producer)[2]);self.assertEqual(len(calls),1)
+            key=store.key('history',{'key':1});(store.root/'entries/history'/key/'receipt.bin').write_bytes(b'corrupt')
+            with self.assertRaises(RuntimeError):readonly.get('history',{'key':1},producer)
+            self.assertEqual(len(calls),1)
 
     def test_disk_refusal_before_work(self):
         with self.assertRaises(OSError):flow.preflight('.',2,free=1,inventory=100)
@@ -152,6 +167,24 @@ class Checks(unittest.TestCase):
         def failed(*args):raise OSError('fixture')
         row=task.run_phase(state,'proof',['fixture'],'claim',runner=failed)
         self.assertEqual(row['exit_code'],130);self.assertEqual(row['error_type'],'OSError')
+
+    def test_private_state_cannot_claim_foreign_journal(self):
+        with tempfile.TemporaryDirectory()as name:
+            root=Path(name);journal=root/'journal.jsonl';state_path=root/'journal.state.json'
+            state=dict(schema=1,name='fixture',kind='maintenance',started=task.NOW())
+            journal.write_text('{"environment":"foreign profile"}\n')
+            task.save_state(state_path,state)
+            with self.assertRaises(ValueError):task.read_state(state_path,journal)
+            journal.write_text(json.dumps(dict(event='start',name='fixture',kind='maintenance',utc=state['started']))+'\n')
+            self.assertEqual(task.read_state(state_path,journal),state)
+            state['name']='different';task.save_state(state_path,state)
+            with self.assertRaises(ValueError):task.read_state(state_path,journal)
+
+    def test_start_event_uses_supplied_timestamp(self):
+        with tempfile.TemporaryDirectory()as name:
+            journal=Path(name)/'journal';stamp=task.NOW()
+            task.emit(journal,dict(event='start',utc=stamp))
+            self.assertEqual(json.loads(journal.read_bytes())['utc'],stamp)
 
     def test_implementation_audit_before_expensive_work(self):
         with tempfile.TemporaryDirectory()as name:

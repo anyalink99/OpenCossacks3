@@ -91,3 +91,10 @@ new verifier results are not cached. Historical epoch53 remains unchanged, with
 the original authentication, preservation and environment checks. A new epoch or
 additional adapter requires a separate versioned audit. Never silently promote a
 partial/failed result, waive a negative test or weaken Pascal/MAP/CFG/SEH/HIGHLOW.
+
+Cold or corrupt history refuses execution by default before baseline/archive
+work. It cannot silently start the long historical archive. A deliberately
+requested original cold run requires explicit `--allow-cold-history` under the
+existing claim guard. The sealed local launcher should also check its profile
+before invoking this runner. Per-snapshot setup restores the supported local
+`validation_cache` setting so unchanged demos use the shared authenticated cache.

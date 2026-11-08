@@ -11,6 +11,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['execute','validate','worker','pilot','check'])
     p.add_argument('--cache',type=Path,required=True);p.add_argument('--storage',type=Path)
     p.add_argument('--claim');p.add_argument('--workers',type=int,default=2);p.add_argument('--script',action='append',default=[])
+    p.add_argument('--allow-cold-history',action='store_true')
     a=p.parse_args()
     if a.action=='worker':
         if len(a.script)!=1:raise ValueError('One worker script required')
@@ -22,7 +23,7 @@ def main():
     if not a.storage:raise ValueError('Owned storage required')
     if a.action in ('execute','pilot'):
         if a.action=='pilot'and not a.script:raise ValueError('Explicit pilot scripts required')
-        result=flow.run(a.cache,a.storage,a.workers,a.script if a.action=='pilot'else())
+        result=flow.run(a.cache,a.storage,a.workers,a.script if a.action=='pilot'else(),a.allow_cold_history)
         (ROOT/'.local'/('flow63-pilot.json'if a.action=='pilot'else'flow63-execution.json')).write_bytes(flow.ENC(result))
         print(json.dumps(dict(passed=result['passed'],complete=result['complete'],seconds=result['seconds'],fresh=len(result['results'])-1)));return
     if not a.claim:raise ValueError('Owned maintenance/source claim required')
@@ -45,6 +46,7 @@ def main():
               [sys.executable,'tools/recovery_flow.py','check','--cache',str(a.cache)],
               [sys.executable,'tools/recovery_flow.py','execute','--cache',str(a.cache),'--storage',str(storage),'--workers',str(a.workers)],
               [sys.executable,'tools/recovery.py','ledger','--check']]
+    if a.allow_cold_history:commands[2].append('--allow-cold-history')
     result=repo.validate(a.claim,commands)
     execution=json.loads((Path(result['worktree'])/'.local/flow63-execution.json').read_bytes())
     if not execution['passed']or not execution['complete']or execution['head']!=result['head']:raise ValueError('Incomplete execution')
