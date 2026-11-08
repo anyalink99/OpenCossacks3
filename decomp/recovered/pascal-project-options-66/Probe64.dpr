@@ -1,0 +1,24 @@
+library Probe64; uses OptionsNative66, ProjectOptions66; var Keep:array[0..21] of Pointer; begin
+Keep[0]:=@SetProjectOptionAsString;
+Keep[1]:=@GetProjectOptionAsString;
+Keep[2]:=Pointer(TShader);
+Keep[3]:=Pointer(TShadows);
+Keep[4]:=Pointer(TCover);
+Keep[5]:=Pointer(TTerrain);
+Keep[6]:=Pointer(THorizon);
+Keep[7]:=Pointer(TBorders);
+Keep[8]:=Pointer(TProject);
+Keep[9]:=Pointer(TPfx);
+Keep[10]:=Pointer(TLibraries);
+Keep[11]:=Pointer(TRenderContext);
+Keep[12]:=Pointer(TWaterSettings);
+Keep[13]:=Pointer(TWater);
+Keep[14]:=Pointer(TActiveSound);
+Keep[15]:=Pointer(TSound);
+Keep[16]:=Pointer(TWorld);
+Keep[17]:=Pointer(TRuntime);
+Keep[18]:=@SetProjectOptionAsFloat;
+Keep[19]:=@GetProjectOptionAsInteger;
+Keep[20]:=@GetProjectOptionAsBoolean;
+Keep[21]:=@GetProjectOptionAsFloat;
+end.

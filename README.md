@@ -51,9 +51,9 @@ Shared claims проверены на локальном bare remote и двух
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 5 833 | 629 202 | 20,992587225% |
+| Pascal в основной сборке `recovered/` | 5 839 | 633 561 | 21,138020150% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 913** | **634 028** | **21,153601058%** |
+| **Всего проверено из Pascal, без повторов** | **5 919** | **638 387** | **21,299033984%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -1773,3 +1773,21 @@ The smaller increment stops before20–50k because measured family yield did not
 justify scaling; the refused visual-transition body has zero credit.
 [API](decomp/recovered/pascal-script-object-api-65/README.md),
 [evidence and limitations](decomp/experiments/script-object-api-65/README.md).
+
+
+## Project options66
+
+Six complete callbacks add4,359 unique indexed /4,420 owned /61 outside-index
+bytes. Current total: **5,919 bodies /638,387 indexed /651,292 owned =21.299033984%**.
+Main build: **5,839 bodies /633,561 indexed /646,466 owned =21.138020150%**.
+The 31-key string dispatcher and four remaining conversion wrappers expose
+borrowed typed views and explicit retained graphics/audio/resource boundaries.
+Fresh strict Pascal/MAP/CFG/SEH/relocation and negative checks are mandatory.
+A Pascal DOF fallback edit changes exactly two bytes of the complete EXE;
+baseline and edited images execute both complete dispatch callbacks in owned
+mapped fixtures with explicit entry models and stack/FS/nonvolatile guards.
+Only DOF/SSAO/FXAA, unknown-key paths and source conversion wrappers have the
+stated behavior checks. Native graphics/audio services and owning lifetimes
+remain unexecuted boundaries. The smaller coherent API closes before20–50k;
+accepted siblings and native boundaries receive no new source credit.
+[API](decomp/recovered/pascal-project-options-66/README.md), [evidence](decomp/experiments/project-options-66/README.md).

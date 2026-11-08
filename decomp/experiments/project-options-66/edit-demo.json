@@ -1,0 +1,37 @@
+{
+  "after": [
+    51,
+    210
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    178,
+    1
+  ],
+  "changed_bytes": 2,
+  "changed_vas": [
+    6999895,
+    6999896
+  ],
+  "edited_sha256": "741de36e1946436418781e0a0468fb16a98a8599d7e81b4d70657eb509dd5323",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 256104,
+      "entry_executed": false
+    },
+    "boundary_entry_models": 6,
+    "edited": {
+      "checks": 256104,
+      "entry_executed": false
+    },
+    "installed_function_patches": 0,
+    "scope": "Both complete callbacks from owned full images: DOF/SSAO/FXAA and unknown-key branches, explicit Runtime/Project/RTL entry models, guarded borrowed buffers. Other branches, native resource services, PE entry, game and native owning lifetime are not executed."
+  },
+  "module": "project-options-66-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal DOF fallback edit changes exactly two full-EXE bytes (MOV DL,1 to XOR EDX,EDX). Both complete string callbacks execute DOF/SSAO/FXAA and unknown-key branches in owned mapped images with six explicit boundary models. All six baseline bodies equal native bytes; full strict proof covers all 31 keys and four conversion wrappers. Other option branches, native graphics/audio services, native owning lifetime, PE entry and game execution are excluded.",
+  "size": 5768048
+}
