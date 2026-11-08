@@ -116,6 +116,8 @@
     "decomp/experiments/script-numeric-60/proof.json": "decomp/experiments/script-numeric-60/verify.py",
     "decomp/experiments/script-object-api-65/edit-demo.json": "decomp/experiments/script-object-api-65/edit_demo.py",
     "decomp/experiments/script-object-api-65/proof.json": "decomp/experiments/script-object-api-65/verify.py",
+    "decomp/experiments/script-registry-71/edit-demo.json": "decomp/experiments/script-registry-71/edit_demo.py",
+    "decomp/experiments/script-registry-71/proof.json": "decomp/experiments/script-registry-71/verify.py",
     "decomp/experiments/script-values-61/edit-demo.json": "decomp/experiments/script-values-61/edit_demo.py",
     "decomp/experiments/script-values-61/mapped-edit-demo.json": "decomp/experiments/script-values-61/mapped_edit.py",
     "decomp/experiments/script-values-61/proof.json": "decomp/experiments/script-values-61/verify.py",
@@ -235,6 +237,8 @@
     "decomp/experiments/script-numeric-60/proof.json",
     "decomp/experiments/script-object-api-65/edit-demo.json",
     "decomp/experiments/script-object-api-65/proof.json",
+    "decomp/experiments/script-registry-71/edit-demo.json",
+    "decomp/experiments/script-registry-71/proof.json",
     "decomp/experiments/script-values-61/edit-demo.json",
     "decomp/experiments/script-values-61/mapped-edit-demo.json",
     "decomp/experiments/script-values-61/proof.json",
@@ -29394,6 +29398,25 @@
         ]
       ],
       "va": 6273128
+    },
+    {
+      "indexed_ranges": [
+        [
+          6273224,
+          6275783
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/script-registry-71/proof.json",
+        "recovered/project.json:set128"
+      ],
+      "ranges": [
+        [
+          6273224,
+          6275783
+        ]
+      ],
+      "va": 6273224
     },
     {
       "indexed_ranges": [
@@ -88505,6 +88528,25 @@
     {
       "indexed_ranges": [
         [
+          7291616,
+          7294600
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/script-registry-71/proof.json",
+        "recovered/project.json:set128"
+      ],
+      "ranges": [
+        [
+          7291616,
+          7294600
+        ]
+      ],
+      "va": 7291616
+    },
+    {
+      "indexed_ranges": [
+        [
           7358264,
           7358295
         ]
@@ -112089,11 +112131,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 21.361557797159936,
-    "full_proved_bytes": 653299,
-    "indexed_bytes": 640261,
+    "byte_percentage": 21.54649349505448,
+    "full_proved_bytes": 658842,
+    "indexed_bytes": 645804,
     "outside_index_bytes": 13038,
-    "unique_bodies": 5938,
-    "unique_indexed_bodies": 5880
+    "unique_bodies": 5940,
+    "unique_indexed_bodies": 5882
   }
 }

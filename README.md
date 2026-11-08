@@ -45,15 +45,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,361557797% байтов
+**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,546493495% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 5 858 | 635 435 | 21,200543964% |
+| Pascal в основной сборке `recovered/` | 5 860 | 640 978 | 21,385479662% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 938** | **640 261** | **21,361557797%** |
+| **Всего проверено из Pascal, без повторов** | **5 940** | **645 804** | **21,546493495%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -99,7 +99,7 @@ Environment colours62 adds28 complete finally continuation bytes.
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-21,361557797% нельзя считать точным процентом восстановления всего EXE.
+21,546493495% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1812,3 +1812,26 @@ are outside this behavior claim; source fixtures separately check open/load exce
 This is the full small template family, not a20–50k mass-recovery claim.
 [API and ownership](decomp/recovered/pascal-archive-loaders-70/README.md),
 [proofs and limits](decomp/experiments/archive-loaders-70/README.md).
+
+
+### Additional Script API declaration catalogs (batch71)
+
+Two complete registration bodies add **5,543 unique indexed/owned Pascal bytes**
+and expose325 ordered declarations. Total: **5,940 bodies /645,804 indexed /
+658,842 owned =21.546493495%**. Main build: **5,860 bodies /640,978 indexed /
+654,016 owned =21.385479662%**. No outside-index increment; the denominator remains fixed.
+The increment recovers declaration registration only. All325 retained native
+handlers, linkage cells, source registrar VMTs and fixture code remain uninstalled
+and receive zero source credit. Existing registrar ABI and native callback boundaries
+are explicit; script declarations do not establish native callback signatures.
+
+Complete Pascal/MAP/CFG/HIGHLOW proofs,58 corruption refusals, an independent
+native argument/CALL oracle and3,275 actual source CPU checks pass. Source fixtures
+check exact declarations/handler identities/order/status and first/last registration
+abort propagation. A real Pascal completion-status edit changes two full-EXE bytes;
+both full images pass247271 mapped checks across all325 registrations.
+The only receiver is an owned recording registrar VMT. Native callbacks, VM,
+platform/Steam/camera APIs, native owning lifetime, PE entry and game are not executed.
+This completes the selected bounded catalog family, not the Script API implementation.
+[API and ownership](decomp/recovered/pascal-script-registry-71/README.md),
+[proofs and behavior limits](decomp/experiments/script-registry-71/README.md).

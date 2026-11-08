@@ -1,0 +1,43 @@
+{
+  "after": [
+    51,
+    192
+  ],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "before": [
+    176,
+    1
+  ],
+  "changed_bytes": 2,
+  "changed_vas": [
+    7294595,
+    7294596
+  ],
+  "edited_sha256": "2a6cc7d8756408dd836319839821562a9e293de6c4a0985a7bd3eb7f37269ed4",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 247271,
+      "entry_executed": false,
+      "functions": 2,
+      "registrations": 325
+    },
+    "callback_bodies_executed": 0,
+    "edited": {
+      "checks": 247271,
+      "entry_executed": false,
+      "functions": 2,
+      "registrations": 325
+    },
+    "explicit_registrar_VMT_model": 1,
+    "installed_function_patches": 0,
+    "native_entry_patches": 0,
+    "scope": "Both complete installed registry bodies in each owned relocated full image; all 325 declaration bytes, native handler addresses and order, status, unchanged body bytes, stack/FS and four nonvolatile registers. A source-owned registrar VMT receives registrations. No native callback dereference/execution, VM/platform/Steam/camera APIs, native owning registrar lifetime, exception unwind, PE entry or game."
+  },
+  "module": "script-registry-71-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal registration-result edit changes two full-EXE bytes. Both complete registry chains execute from each owned mapped image, recording all 325 exact declarations, native callback identities and order through one explicit registrar VMT model. Callback bodies, VM, platform APIs, PE entry and game never execute. Source fixtures separately check registration abort propagation.",
+  "size": 5768048
+}

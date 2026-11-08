@@ -767,3 +767,26 @@ are outside this behavior claim; source fixtures separately check open/load exce
 This is the full small template family, not a20–50k mass-recovery claim.
 [API and ownership](recovered/pascal-archive-loaders-70/README.md),
 [proofs and limits](experiments/archive-loaders-70/README.md).
+
+
+### Additional Script API declaration catalogs (batch71)
+
+Two complete registration bodies add **5,543 unique indexed/owned Pascal bytes**
+and expose325 ordered declarations. Total: **5,940 bodies /645,804 indexed /
+658,842 owned =21.546493495%**. Main build: **5,860 bodies /640,978 indexed /
+654,016 owned =21.385479662%**. No outside-index increment; the denominator remains fixed.
+The increment recovers declaration registration only. All325 retained native
+handlers, linkage cells, source registrar VMTs and fixture code remain uninstalled
+and receive zero source credit. Existing registrar ABI and native callback boundaries
+are explicit; script declarations do not establish native callback signatures.
+
+Complete Pascal/MAP/CFG/HIGHLOW proofs,58 corruption refusals, an independent
+native argument/CALL oracle and3,275 actual source CPU checks pass. Source fixtures
+check exact declarations/handler identities/order/status and first/last registration
+abort propagation. A real Pascal completion-status edit changes two full-EXE bytes;
+both full images pass247271 mapped checks across all325 registrations.
+The only receiver is an owned recording registrar VMT. Native callbacks, VM,
+platform/Steam/camera APIs, native owning lifetime, PE entry and game are not executed.
+This completes the selected bounded catalog family, not the Script API implementation.
+[API and ownership](recovered/pascal-script-registry-71/README.md),
+[proofs and behavior limits](experiments/script-registry-71/README.md).
