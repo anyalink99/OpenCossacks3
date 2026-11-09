@@ -1,0 +1,173 @@
+{
+  "scope": "Remaining members of this reserved queue; not a global ranking",
+  "functions": [
+    {
+      "va": 6417220,
+      "indexed_bytes": 481,
+      "native_owner": [
+        "TXRotationBehaviour"
+      ],
+      "reason": "Retained global scene lookup, RTTI and versioned lookup/rebinding; native class cell and lookup ownership are not yet proved.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 6417716,
+      "indexed_bytes": 403,
+      "native_owner": [
+        "TXRotationBehaviour"
+      ],
+      "reason": "RTTI is-check against native classcell7C3160 and two scene-object identity/name APIs; requires owning-class identity proof and role coverage.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 6457424,
+      "indexed_bytes": 187,
+      "native_owner": [
+        "TXDecalChildrenBehaviour"
+      ],
+      "reason": "Retained global8FC414 scene registry plus model-owned child factory/add629C6C and12-byte buffer; factory ownership and live-cell proof absent.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 7115424,
+      "indexed_bytes": 494,
+      "native_owner": [
+        "TXAlphaFadeAnimationEffect"
+      ],
+      "reason": "Versioned alpha-animation reader has several managed-name setters, nested color/curve readers and owner-dependent lookups; typed child-state ownership not established.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 7130520,
+      "indexed_bytes": 683,
+      "native_owner": [
+        "TXLifeColorEffect"
+      ],
+      "reason": "LifeColor writer uses owned child list and repeated name/child-serialization boundaries; child element layouts and ownership not established.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 8326672,
+      "indexed_bytes": 2172,
+      "native_owner": [
+        "TOSWBAnimatedSpriteFX"
+      ],
+      "reason": "Animation reader pairs with accepted writer but allocates/looks up resource and section/child/vector objects; partial borrowed views may not be constructed as owning objects.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 8361284,
+      "indexed_bytes": 1528,
+      "native_owner": [
+        "TOSWBSpriteFX"
+      ],
+      "reason": "Sprite reader creates/looks up manager and nested curve/color objects; factory ABI and owning transfer proof needed.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 8388720,
+      "indexed_bytes": 506,
+      "native_owner": [
+        "TOSWBAtmosphereFX"
+      ],
+      "reason": "Atmosphere reader uses global manager8FBFA0 and native scene RTTI/global8FC414; live-cell/class proof not established.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 8402468,
+      "indexed_bytes": 627,
+      "native_owner": [
+        "TOSWBTrailFX"
+      ],
+      "reason": "Trail reader uses global manager8FBFA0 and several nested native factory/state boundaries; owning transfer proof needed.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 8888536,
+      "indexed_bytes": 732,
+      "native_owner": [
+        "TOSWBFountainFX"
+      ],
+      "reason": "Fountain reader uses global manager and nested state factories; index evidence extends finally handler by14 bytes, which must remain explicit rather than truncating to old return.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 8913112,
+      "indexed_bytes": 528,
+      "native_owner": [
+        "TOSWBThorFX"
+      ],
+      "reason": "Thor reader uses global manager lookup plus nested coordinates/color readers and native setters; live-cell/ownership proof absent.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 8940468,
+      "indexed_bytes": 200,
+      "native_owner": [
+        "TOSWBFireFX"
+      ],
+      "reason": "Particle manager reader uses global8FBFA0 and collection enum-kind lookup; live-reference cell and actual type discriminator boundary need proof.",
+      "status": "deferred_not_accepted"
+    },
+    {
+      "va": 9036328,
+      "indexed_bytes": 316,
+      "native_owner": [
+        "TSkeletonFrameList",
+        "TSkeletonColliderList",
+        "TMeshObjectList",
+        "TMeshMorphTargetList",
+        "TFaceGroups",
+        "TVectorFileFormatsList",
+        "TOSWSoundEmittersList",
+        "TDSList",
+        "TDSBaseObjectList",
+        "TXTileBlockLibrary",
+        "TXPatternFreqs",
+        "TXBridgePatternFreqs",
+        "TXSchemeTowerList",
+        "TXSchemeDonjonList",
+        "TXCastleSchemeList",
+        "TXSerialProcList",
+        "TXTileMapSchemesList",
+        "TXRiverColorList",
+        "TXColorPatternsList",
+        "TXTileChallengeList",
+        "TXBridgeInfoList",
+        "TXTownChildList",
+        "TXTownList",
+        "TXFractionList",
+        "TXCastleBlockSet",
+        "TXCastleBlockSetList",
+        "TXDonjonColorList",
+        "TXGlobalPatternList",
+        "TXGlobalTileList",
+        "TXTileSmoothList",
+        "TXPatternLocalZonesList",
+        "TXPatternCoverList",
+        "TXTerrainLocalPreset",
+        "TXTerrainLocalPresetList",
+        "TXLightPatternList",
+        "TXClimaticZoneParamsList",
+        "TXStretchGroupInfoList",
+        "TXCell",
+        "TXTrackNodeList",
+        "TXTrackNodeSet",
+        "TXDecalTrackNodeList",
+        "TXRiverKeyPointsList",
+        "TXDecalInfoList",
+        "TXDecalSetList",
+        "TXRiverDecalInfoList",
+        "TXRiverDecalSet",
+        "TXRiverDecalSetList",
+        "TXTransitionDecalSet",
+        "TXSpaceSector",
+        "TXTerrainSetLibrary",
+        "TXAStarList",
+        "TPersistentObjectList"
+      ],
+      "reason": "Persistent-list writer owns temporary TList, native RTTI class cells and two finally frames. Current strict one-frame profile refuses multi-frame ownership; use an existing strict multi-frame approach or a separate reviewed extension, never weaken it.",
+      "status": "deferred_not_accepted"
+    }
+  ]
+}

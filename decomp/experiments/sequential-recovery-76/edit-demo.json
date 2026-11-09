@@ -1,0 +1,33 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "changed_bytes": 1,
+  "changed_vas": [
+    4887953
+  ],
+  "edited_sha256": "873faa94fd944fe75921bdec4175caf6a906de8394f2d6cf206f46a7f273a5af",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 273361,
+      "entry_executed": false,
+      "scenarios": 114
+    },
+    "edited": {
+      "checks": 273370,
+      "entry_executed": false,
+      "scenarios": 114
+    },
+    "installed_source_entry_patches": 0,
+    "native_object_entry_models": 31,
+    "owned_virtual_capacity_model": true,
+    "owned_virtual_reader_model": true,
+    "real_pinned_RTL_bridges": 15,
+    "scope": "All selected installed source bodies execute. Retained object/error/accessor/factory/registry boundaries are explicit models; RTL bridges execute real pinned stream methods. Empty-list raw-read edit changes the expected callback count. Natural engine graph/lifetime/helper semantics, native exception unwinding, PE entry and installed game excluded."
+  },
+  "module": "sequential-recovery-76-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal Count>0 changed to Count>=0; exactly one complete EXE byte changes. All 26 installed bodies execute with real pinned RTL stream methods and explicit object/error/accessor models. Empty records now issue one zero-byte raw read; positive records and all serializers retain their wire behavior. No natural engine/lifetime/helper semantics or installed game execution.",
+  "size": 5768048
+}

@@ -869,3 +869,36 @@ PE entry and installed game execution are excluded. Prior producer tests retain
 their explicitly documented service models.
 [API/ownership/commands](recovered/pascal-contact-geometry-75/README.md),
 [proof and exact behavior scope](experiments/contact-geometry-75/README.md).
+
+
+### Sequential serializers and persistent-list fixups (batch76)
+
+26 complete Pascal methods add **3,842 unique indexed and owned bytes**. Total
+**5,993 bodies /652,561 indexed /665,599 owned =21.771932880%**; main build
+**5,913 bodies /647,735 indexed /660,773 owned =21.610919047%**. The fixed denominator
+and13,038 outside-index bytes are unchanged. Two exact empty base filer methods
+are fresh zero-credit dependencies. No aliases, unproved helpers or placeholders
+earn source credit.
+
+This sequential mixed queue delivers list owner-reference fixups, face material
+versions and index-mode extension, movement/state/physical serializers, an animated
+sprite writer, decal-child export and particle-effect scale. Fresh full
+Pascal/MAP/CFG/SEH/HIGHLOW proofs and119 negative controls pass. Source CPU passes
+114 scenarios /273,408 assertions using real pinned RTL streams
+and31 explicit retained object/accessor/error/factory/registry boundary models.
+Additional virtual filer/capacity/index-list callbacks are explicit owned models.
+The selected26 source entries are never replaced by models in mapped execution.
+
+Actual Pascal `Count>0`→`Count>=0` changes exactly one full EXE byte at004A9591.
+Both images pass114 scenarios; empty records gain one zero-byte raw read while
+positive payloads and other serializers retain expected wire behavior. Baseline
+matches the pinned complete EXE SHA. These are owned-buffer tests, not natural
+engine/lifetime/factory semantics, full native exception unwinding, rendered game
+frames or PE-entry execution.
+
+The39-member reserved queue was reviewed;13 methods /8,857 bytes remain deferred
+for native global/RTTI identity, nested owning factories/child layouts or two-frame
+finally ownership. Per-VA reasons are recorded without accepting those bodies.
+This bounded increment does not complete the corresponding subsystems.
+[API/types/ownership/edit commands](recovered/pascal-recovery-queue-76/README.md),
+[proof scope and deferred queue](experiments/sequential-recovery-76/README.md).

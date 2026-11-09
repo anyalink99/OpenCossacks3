@@ -127,6 +127,8 @@
     "decomp/experiments/script-values-61/edit-demo.json": "decomp/experiments/script-values-61/edit_demo.py",
     "decomp/experiments/script-values-61/mapped-edit-demo.json": "decomp/experiments/script-values-61/mapped_edit.py",
     "decomp/experiments/script-values-61/proof.json": "decomp/experiments/script-values-61/verify.py",
+    "decomp/experiments/sequential-recovery-76/edit-demo.json": "decomp/experiments/sequential-recovery-76/edit_demo.py",
+    "decomp/experiments/sequential-recovery-76/proof.json": "decomp/experiments/sequential-recovery-76/verify.py",
     "decomp/experiments/validation-cache-54/proof.json": "decomp/experiments/validation-cache-54/verify.py",
     "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/validation-flow-63-v2/proof.json": "decomp/experiments/validation-flow-63-v2/verify.py",
@@ -254,6 +256,8 @@
     "decomp/experiments/script-values-61/edit-demo.json",
     "decomp/experiments/script-values-61/mapped-edit-demo.json",
     "decomp/experiments/script-values-61/proof.json",
+    "decomp/experiments/sequential-recovery-76/edit-demo.json",
+    "decomp/experiments/sequential-recovery-76/proof.json",
     "decomp/experiments/validation-cache-54/proof.json",
     "decomp/experiments/validation-dag-01/proof.json",
     "decomp/experiments/validation-flow-63-v2/proof.json",
@@ -2830,6 +2834,25 @@
         ]
       ],
       "va": 4887820
+    },
+    {
+      "indexed_ranges": [
+        [
+          4887892,
+          4887986
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          4887892,
+          4887986
+        ]
+      ],
+      "va": 4887892
     },
     {
       "indexed_ranges": [
@@ -9156,6 +9179,44 @@
     {
       "indexed_ranges": [
         [
+          5031324,
+          5031345
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5031324,
+          5031345
+        ]
+      ],
+      "va": 5031324
+    },
+    {
+      "indexed_ranges": [
+        [
+          5031348,
+          5031367
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5031348,
+          5031367
+        ]
+      ],
+      "va": 5031348
+    },
+    {
+      "indexed_ranges": [
+        [
           5031368,
           5031382
         ]
@@ -9314,6 +9375,44 @@
         ]
       ],
       "va": 5031828
+    },
+    {
+      "indexed_ranges": [
+        [
+          5032272,
+          5032309
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5032272,
+          5032309
+        ]
+      ],
+      "va": 5032272
+    },
+    {
+      "indexed_ranges": [
+        [
+          5032312,
+          5032353
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5032312,
+          5032353
+        ]
+      ],
+      "va": 5032312
     },
     {
       "indexed_ranges": [
@@ -12830,6 +12929,82 @@
     {
       "indexed_ranges": [
         [
+          5210988,
+          5211031
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5210988,
+          5211031
+        ]
+      ],
+      "va": 5210988
+    },
+    {
+      "indexed_ranges": [
+        [
+          5211324,
+          5211345
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5211324,
+          5211345
+        ]
+      ],
+      "va": 5211324
+    },
+    {
+      "indexed_ranges": [
+        [
+          5211348,
+          5211415
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5211348,
+          5211415
+        ]
+      ],
+      "va": 5211348
+    },
+    {
+      "indexed_ranges": [
+        [
+          5211600,
+          5211621
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5211600,
+          5211621
+        ]
+      ],
+      "va": 5211600
+    },
+    {
+      "indexed_ranges": [
+        [
           5212640,
           5212649
         ]
@@ -14003,6 +14178,44 @@
     {
       "indexed_ranges": [
         [
+          5267752,
+          5267830
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5267752,
+          5267830
+        ]
+      ],
+      "va": 5267752
+    },
+    {
+      "indexed_ranges": [
+        [
+          5267832,
+          5267972
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5267832,
+          5267972
+        ]
+      ],
+      "va": 5267832
+    },
+    {
+      "indexed_ranges": [
+        [
           5268244,
           5268245
         ]
@@ -14035,6 +14248,82 @@
         ]
       ],
       "va": 5268248
+    },
+    {
+      "indexed_ranges": [
+        [
+          5268372,
+          5268421
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5268372,
+          5268421
+        ]
+      ],
+      "va": 5268372
+    },
+    {
+      "indexed_ranges": [
+        [
+          5268424,
+          5268485
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5268424,
+          5268485
+        ]
+      ],
+      "va": 5268424
+    },
+    {
+      "indexed_ranges": [
+        [
+          5274516,
+          5274599
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5274516,
+          5274599
+        ]
+      ],
+      "va": 5274516
+    },
+    {
+      "indexed_ranges": [
+        [
+          5279760,
+          5279803
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          5279760,
+          5279803
+        ]
+      ],
+      "va": 5279760
     },
     {
       "indexed_ranges": [
@@ -31482,6 +31771,44 @@
     {
       "indexed_ranges": [
         [
+          6314488,
+          6314646
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          6314488,
+          6314646
+        ]
+      ],
+      "va": 6314488
+    },
+    {
+      "indexed_ranges": [
+        [
+          6314648,
+          6314758
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          6314648,
+          6314758
+        ]
+      ],
+      "va": 6314648
+    },
+    {
+      "indexed_ranges": [
+        [
           6315588,
           6315591
         ]
@@ -32710,6 +33037,25 @@
     {
       "indexed_ranges": [
         [
+          6389384,
+          6389548
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          6389384,
+          6389548
+        ]
+      ],
+      "va": 6389384
+    },
+    {
+      "indexed_ranges": [
+        [
           6390260,
           6390263
         ]
@@ -32724,6 +33070,25 @@
         ]
       ],
       "va": 6390260
+    },
+    {
+      "indexed_ranges": [
+        [
+          6392612,
+          6392832
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          6392612,
+          6392832
+        ]
+      ],
+      "va": 6392612
     },
     {
       "indexed_ranges": [
@@ -32850,6 +33215,44 @@
         ]
       ],
       "va": 6419568
+    },
+    {
+      "indexed_ranges": [
+        [
+          6423132,
+          6423309
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          6423132,
+          6423309
+        ]
+      ],
+      "va": 6423132
+    },
+    {
+      "indexed_ranges": [
+        [
+          6423312,
+          6423497
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          6423312,
+          6423497
+        ]
+      ],
+      "va": 6423312
     },
     {
       "indexed_ranges": [
@@ -33031,6 +33434,25 @@
         ]
       ],
       "va": 6452660
+    },
+    {
+      "indexed_ranges": [
+        [
+          6457284,
+          6457423
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          6457284,
+          6457423
+        ]
+      ],
+      "va": 6457284
     },
     {
       "indexed_ranges": [
@@ -101042,6 +101464,25 @@
     {
       "indexed_ranges": [
         [
+          8324896,
+          8326671
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          8324896,
+          8326671
+        ]
+      ],
+      "va": 8324896
+    },
+    {
+      "indexed_ranges": [
+        [
           8330988,
           8330991
         ]
@@ -106071,6 +106512,44 @@
         ]
       ],
       "va": 8949988
+    },
+    {
+      "indexed_ranges": [
+        [
+          8950528,
+          8950575
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          8950528,
+          8950575
+        ]
+      ],
+      "va": 8950528
+    },
+    {
+      "indexed_ranges": [
+        [
+          8950576,
+          8950612
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          8950576,
+          8950612
+        ]
+      ],
+      "va": 8950576
     },
     {
       "indexed_ranges": [
@@ -111250,6 +111729,25 @@
     {
       "indexed_ranges": [
         [
+          9037124,
+          9037137
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sequential-recovery-76/proof.json",
+        "recovered/project.json:set132"
+      ],
+      "ranges": [
+        [
+          9037124,
+          9037137
+        ]
+      ],
+      "va": 9037124
+    },
+    {
+      "indexed_ranges": [
+        [
           9037140,
           9037141
         ]
@@ -112656,11 +113154,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 21.643749053301384,
-    "full_proved_bytes": 661757,
-    "indexed_bytes": 648719,
+    "byte_percentage": 21.77193287998564,
+    "full_proved_bytes": 665599,
+    "indexed_bytes": 652561,
     "outside_index_bytes": 13038,
-    "unique_bodies": 5967,
-    "unique_indexed_bodies": 5909
+    "unique_bodies": 5993,
+    "unique_indexed_bodies": 5935
   }
 }
