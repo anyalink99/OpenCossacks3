@@ -1,0 +1,655 @@
+library ScriptProbe80;
+uses ScriptNative80,ScriptGuiNative80,ScriptGlobals80,ScriptObjects80;
+var KeepClasses:array[0..144]of TClass;
+KeepWideLength:Integer;
+exports
+ SetGameObjectMyCurrentFrame,
+ SetGameObjectCurrentFrameByHandle,
+ GetGameObjectAnimationModeIntByHandle,
+ GetGameObjectMyTrackPointMovementModeInt,
+ GetGameObjectTrackPointMovementModeIntByHandle,
+ GetGameObjectTrackPointRaycastArrow,
+ GameObjectMyTrackPointAdd,
+ GameObjectMyTrackPointInsert,
+ SetGameObjectMyStateTargetPosition,
+ SetGameObjectMyVirtualDirection,
+ GameObjectMyMoveAround,
+ GameObjectMoveAroundByHandle,
+ GameObjectMyPointTo,
+ GameObjectPointToByHandle,
+ GetGameObjectMyTransformedVirtualDirectionX,
+ GetGameObjectMyTransformedVirtualDirectionY,
+ GetGameObjectMyTransformedVirtualDirectionZ,
+ GetGameObjectRotatingTargetVectorByHandle,
+ GetGameObjectTrackPointIndexDirectionXByHandle,
+ GetGameObjectTrackPointIndexDirectionYByHandle,
+ GetGameObjectTrackPointIndexDirectionZByHandle,
+ SetGameObjectMyVirtualUp,
+ GetGameObjectMyRotatingTargetCoords,
+ GetGameObjectRotatingTargetCoordsByHandle,
+ GameObjectTrackPointSetByHandle,
+ GetGameObjectVectorTransformByHandle,
+ GetGameObjectAbsoluteVectorTransformByHandle,
+ SetGameObjectMyTrackPointUseAnimationCycles,
+ SetGameObjectTrackPointUseAnimationCyclesByHandle,
+ SetGameObjectTrackPointRaycastArrow,
+ GetGameObjectGOHandleChildByHandle,
+ GetGameObjectGOHandleChildByBaseName,
+ GetGameObjectGOHandleChildByCustomName,
+ GetGameObjectRelativeQuarterIntByHandleToPoint,
+ GetGameObjectMyRelativeQuarterIntByHandle,
+ GetGameObjectMyRelativeQuarterIntExtByHandle,
+ GetGameObjectRelativeQuarterIntByHandle,
+ GetGameObjectMyEnemyUnit,
+ GetGameObjectTLFTransformedPositionZByHandle,
+ GetGameObjectTLFTransformedPositionLocalByHandle,
+ GetGameObjectTLFPositionByHandle,
+ GetGameObjectMyFromGroupDirectionX,
+ GetGameObjectMyFromGroupDirectionY,
+ GetGameObjectMyFromGroupDirectionZ,
+ GetGameObjectBaseNameByIndex,
+ GetGameObjectCustomNameByIndex,
+ GetGameObjectRelativeQuarterIntExtByHandle,
+ GameObjectPFXVelocityModeByHandle,
+ GameObjectPFXDispersionModeByHandle,
+ MyGameObjectPFXVelocityMode,
+ MyGameObjectPFXDispersionMode,
+ GameObjectPFXProgressModeByHandle,
+ MyGameObjectPFXProgressMode,
+ GameObjectMySwitchToAnimationCycles,
+ GameObjectSwitchToAnimationCyclesByHandle,
+ GameObjectMySwitchToTreeAnimationCycles,
+ GameObjectSwitchToTreeAnimationCyclesByHandle,
+ GameObjectMySwitchToFBAnimationCycles,
+ GameObjectSwitchToFBAnimationCyclesByHandle,
+ GameObjectSwitchToFBAnimationCyclesDefaultByHandle,
+ GameObjectMySwitchToFrameAnimationBlend,
+ GameObjectSwitchToFrameAnimationBlendByHandle,
+ GameObjectMySwitchToAnimationCyclesBlend,
+ GameObjectSwitchToAnimationCyclesBlendByHandle,
+ GameObjectMySwitchToFBAnimationCyclesBlend,
+ GameObjectSwitchToFBAnimationCyclesBlendByHandle,
+ GameObjectMySwitchToTreeAnimationCyclesBlend,
+ GameObjectSwitchToTreeAnimationCyclesBlendByHandle,
+ GameObjectMySwitchToAnimationCyclesBlendDefault,
+ GameObjectSwitchToAnimationCyclesBlendDefaultByHandle,
+ GameObjectMySwitchToFBAnimationCyclesBlendDefault,
+ GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle,
+ GetGameObjectStringPropertyClassificationValueByKey,
+ GetGameObjectStringPropertyClassificationValueByIndex,
+ GetGameObjectStringPropertyClassificationsCount,
+ GetGameObjectStringPropertyTag,
+ GetGameObjectFrameAnimationSynchronizeOptionByHandle,
+ SetGameObjectFrameAnimationSynchronizeOptionByHandle,
+ GetGameObjectDefaultFrameAnimationCyclesNameByHandle,
+ GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle,
+ GetGameObjectTrackPointCurrentPresetByHandle,
+ GetGameObjectTrackPointNewPresetByHandle,
+ SetGameObjectTrackPointPresetForceUpdate,
+ GameObjectDoFastFrmAnimProgressChildrenByHandle,
+ SetGameObjectMyArrowTargetCoords,
+ SetGameObjectArrowTargetCoordsByHandle,
+ SetGameObjectMyArrowTargetCoordsAngle,
+ SetGameObjectArrowTargetCoordsAngleByHandle,
+ SetGameObjectArrowTargetCoordsAngleExByHandle,
+ SetGameObjectPositionByHandle,
+ SetGameObjectPickedByHandle,
+ SetGameObjectMyPicked,
+ GetGameObjectSelectionSizeByHandle,
+ GetGameObjectDelayExecuteStateNameByHandle,
+ GetValidGameObjectHandle,
+ GetGameObjectStateMachineHandle,
+ GetGameObjectHandleByCustomName,
+ GetGameObjectHandleByIndex,
+ GetGameObjectMyLODActorNameExists,
+ GetGameObjectLODActorNameExistsByHandle,
+ ReloadGameObjectProperties,
+ GameObjectDelayExecuteStateByHandle,
+ GameObjectMyDelayExecuteState,
+ GetGameObjectQuarterDistanceByHandleToPoint,
+ GetGameObjectCollidedGOHandleByHandle,
+ GetGameObjectSTOHandleByHandle,
+ GetGameObjectSTOTypeByHandle,
+ GetGameObjectAllChildByCustomNameToArrayByHandle,
+ SetGameObjectMyChildVisibleByBaseName,
+ GameObjectLocalToAbsoluteByHandle,
+ GameObjectAbsoluteToLocalByHandle,
+ SetGameObjectPCBFullProgressByHandle,
+ GetGameObjectPCBFullProgressByHandle,
+ GameObjectPCBDeletePOByHandle,
+ GameObjectPCBRemovePOByHandle,
+ GameObjectPCBClearPOByHandle,
+ GameObjectPCBCountPOByHandle,
+ GameObjectPCBGetPOByHandle,
+ GameObjectPCBAddPOByHandle,
+ GameObjectPCBIndexOfPOByHandle,
+ SetGameObjectUniform1f,
+ SetGameObjectMyUniform1f,
+ SetGameObjectUniform4f,
+ SetGameObjectMyUniform4f,
+ SetGameObjectUniform1fByHandle,
+ SetGameObjectUniform3fByHandle,
+ SetGameObjectUniform4fByHandle,
+ GetGameObjectUniform1fByHandle,
+ GetGameObjectUniform3fByHandle,
+ GetGameObjectUniform4fByHandle,
+ SetGameObjectRayCastIntersectEnabledByHandle,
+ GetGameObjectBoundingModeByHandle,
+ GetGameObjectBoundingDataByHandle,
+ GetGameObjectBoundingSpaceByHandle,
+ SetGameObjectCustomBoundingAABBByHandle,
+ GetGameObjectRayCastUsingTLFByHandle,
+ GetGameObjectRayCastNotifyStateByHandle,
+ SetGameObjectRayCastNotifyStateByHandle,
+ GetGameObjectMyMoveRelativeQuarter,
+ GetGameObjectMoveRelativeQuarterByHandle,
+ GameObjectDestroyByHandle,
+ GameObjectRestartAutoChildrenProperty,
+ GameObjectMyResetDirUp,
+ GameObjectResetDirUpByHandle,
+ GetGameObjectAxisAlignedDimensionsByHandle,
+ SetGameObjectPlayerHandleByHandle,
+ SetGameObjectBVRayCastIntersectEnabledByHandle,
+ SetGameObjectStartFrameByHandle,
+ SetGameObjectEndFrameByHandle,
+ SetGameObjectCurrentFrameBlendByHandle,
+ SetGameObjectStartFrameBlendByHandle,
+ SetGameObjectEndFrameBlendByHandle,
+ SetGameObjectCurrentFrameDeltaByHandle,
+ GameObjectDeattachDecalByHandle,
+ GetGameObjectAbsolutePositionByHandle,
+ GetGameObjectAbsoluteScaleByHandle,
+ SetGameObjectAbsolutePositionByHandle,
+ GameObjectSetupIdentityRecTransformationByHandle,
+ GameObjectRootSetupIdentityRecTransformationByHandle,
+ GameObjectResetProgressLastTimeByHandle,
+ GetGameObjectCollisionMaskWidthByHandle,
+ GetGameObjectCollisionMaskHeightByHandle,
+ GetGameObjectCollisionMaskReflectByHandle,
+ SetGameObjectCollisionMaskReflectByHandle,
+ GetGameObjectCollisionMaskValueByHandle,
+ SetGameObjectTrackPointTagByIndexByHandle,
+ GetGroupGOHandleByGOIndexByHandle,
+ RemoveGroupByHandle,
+ GetGroupNearestGameObjectByHandle,
+ GroupGameObjectsGridRebuildExtDefaultByHandle,
+ GetGroupGameObjectsGridIsGameObjectInRowByHandle,
+ GetGroupGameObjectsGridIsGameObjectInColByHandle,
+ GetGroupGameObjectHandleByGridColRow,
+ GetGroupGameObjectHandleByGridColRowNearest,
+ GetGroupNearestObjectsByHandle,
+ GroupGameObjectsGridGetCountNullCellsHandle,
+ GetGroupSTOTypeByHandle,
+ GetGroupRelativeQuarterExtByHandle,
+ GetGroupRelativeQuarterPointExtByHandle,
+ GetGroupPlayerHandleByHandle,
+ SetGroupCollisionStateNamesByHandle,
+ SetGroupGameObjectsCurrentPointByHandle,
+ SetGroupGameObjectsTrackPointClearByHandle,
+ SetGroupGameObjectsIntValueByHandle,
+ SetGroupGameObjectsFloatValueByHandle,
+ SetGroupGameObjectsBoolValueByHandle,
+ SetGroupGameObjectsValueByHandle,
+ SetGroupGameObjectsIntValueIndByHandle,
+ SetGroupGameObjectsFloatValueIndByHandle,
+ SetGroupGameObjectsValueIndByHandle,
+ SetGroupGameObjectsBoolValueIndByHandle,
+ SetGroupGameObjectsExecuteStateResetTrackPointByHandle,
+ GetGroupBetweenCoordsHandle,
+ GroupGetCenterFirstRowByHandle,
+ GroupGetCenterLastRowByHandle,
+ GroupGetCenterFirstColByHandle,
+ GroupGetCenterLastColByHandle,
+ GetGroupEnemyGroupDataMyRQByHandle,
+ GetGroupEnemyGroupDataHisRQByHandle,
+ GetGroupFriendGroupDataMyRQByHandle,
+ GetGroupFriendGroupDataHisRQByHandle,
+ ProcessPlayerSLogicFrmClassicDefence,
+ ProcessPlayerSLogicFrmClassicAttack,
+ ProcessPlayerSLogicFrmDeepDefence,
+ ProcessPlayerSLogicFrmDeepAttack,
+ ProcessPlayerSLogicFrmRightFlankDefence,
+ ProcessPlayerSLogicFrmRightFlankAttack,
+ ProcessPlayerSLogicFrmLeftFlankDefence,
+ ProcessPlayerSLogicFrmLeftFlankAttack,
+ ProcessPlayerSLogicFrmLine,
+ ProcessPlayerSLogicFrmPoint,
+ ProcessPlayerSLogicFrmPointDot,
+ ProcessPlayerStretchBrushLogicLines,
+ ProcessPlayerSLogicFrmRotate,
+ GetGroupExtPointsBuild,
+ GetGroupExtPointsMinDist,
+ GetGroupExtPointsMaxDist,
+ GetGroupExtPointsAngle,
+ GetGroupCenterDirectionByHandle,
+ GetGroupRetreatVector,
+ GetGroupEvadeFromGroupByHandle,
+ GetGroupComeToGroupByHandle,
+ GetGroupComeToGroupNoTestByHandle,
+ GetGroupUnitsMinMaxDistanceByHandle,
+ CalcGroupUnitsMinMaxDistanceByHandle,
+ GetGroupDelayExecuteStateNameByHandle,
+ GroupDelayExecuteStateByHandle,
+ PlayerCalcRectanglesInArmiesByHandle,
+ PlayerCalcRectangleInArmyByHandle,
+ PlayerCalcRectanglesInArmiesExtByHandle,
+ PlayerCalcRectangleInArmyExtByHandle,
+ PlayerCalcGroupsInArmiesByHandle,
+ GetPlayerArmyDistanceByHandle,
+ GetPlayerArmyRelativeQuarterByHandle,
+ GetPlayerArmyRelativeQuarterToGroupByHandle,
+ GetPlayerArmyIndexOfNameByHandle,
+ GetPlayerArmyNameOfIndex,
+ GetPlayerGroupsCountInArmyByHandle,
+ GetPlayerGRHandleInArmyByHandle,
+ GetPlayerArmyPositionByHandle,
+ GetPlayerArmyDirectionByHandle,
+ GetPlayerArmyWidthByHandle,
+ GetPlayerArmyHeightByHandle,
+ GetPlayerArmyValueByHandle,
+ SetPlayerArmyValueByHandle,
+ SetPlayerArmyValueIndByHandle,
+ GetPlayerArmyValueIndByHandle,
+ PlayerSaveCurrentArmiesRectanglesByHandle,
+ GetPlayerArmyFrontCenterDistToArmyByHandle,
+ GetPlayerArmyFrontCenterByHandle,
+ PlayerAddArmyByHandle,
+ PlayerArmySetNameByHandle,
+ GetPlayerArmyDistAndDirToArmyByHandle,
+ GetPlayerArmyRelativeQuarterToEnemyArmyByHandle,
+ GetPlayerArmyDistAndDirToEnemyArmyByHandle,
+ GetPlayerArmyStretchPosDistAndDirToEnemyArmy,
+ SetPlayerArmyStretchPosByHandle,
+ GetPlayerArmyStretchPosByHandle,
+ SetPlayerStretchBrushRestrictLTPoint,
+ SetPlayerStretchBrushRestrictRBPoint,
+ GetPlayerStretchBrushRestrictLTPoint,
+ GetPlayerStretchBrushRestrictRBPoint,
+ GetPlayerArmyValueIndExistedByHandle,
+ PlayerAddGroupToArmyByHandle,
+ PlayerArmyCheckLineToEnemyArmy,
+ PlayerArmyCheckLineToPoint,
+ PlayerArmyTestLineToEnemyArmy,
+ PlayerArmyTestLineToPoint,
+ GetPlayerFloatValueByHandle,
+ PlayerExecuteStateByHandle,
+ PlayerGameObjectsSwitchToState,
+ PlayerGameObjectByBaseNameSwitchToState,
+ GetPlayerHandleByIndex,
+ GetPlayerNameByControlMode,
+ CreatePlayerGameObjectHandle,
+ CreatePlayerGameObjectHandleByHandle,
+ GetGroupNameByIndex,
+ GetGRHandleByPlayerHandleByIndex,
+ GetPlayerArmyDirectionToArmyByHandle,
+ GetPlayerArmyFrontCenterDirToArmyByHandle,
+ GetPlayerArmyDirectionToEnemyArmyByHandle,
+ GetPlayerArmyFrontCenterDirToEnemyArmyByHandle,
+ GetGameObjectCollisionExecAsFuncByHandle,
+ SetGameObjectMyCollisionRadius,
+ GetGameObjectTrackPointCoordsByIndexByHandle,
+ GetGameObjectMyTrackPointCoordsByIndex,
+ GameObjectMySwitchToTreeAnimationCyclesBlendDefault,
+ GameObjectCalcPathExtByHandle,
+ SetGameObjectMyExecuteStateCollidedGameObjects,
+ SetGameObjectExecuteStateCollidedGameObjectsByHandle,
+ GameObjectMyFriendCollidedObjectsExecState,
+ SetGroupGameObjectsExecuteStateByHandle,
+ SetGroupGameObjectsExecuteStateByCollideTagByHandle,
+ GetGameObjectDoProcessFriendsStateLogic3,
+ GetGameObjectDoProcessFriendsStateLogic0,
+ SetPlayerArmyTagByHandle,
+ GetPlayerArmyTagByHandle,
+ GetPlayerArmyStackCountByHandle,
+ GetPlayerArmyValueKeyExistedByHandle,
+ GetPlayerCountOfGroupsByName,
+ GetCastlePlayerBounds,
+ GameObjectDestroyTLFAnimationChildrenBehaviour,
+ GameObjectDestroyTLFAnimationBehaviour,
+ GetPlayerArmyIntValueByHandle,
+ SetPlayerArmyIntValueByHandle,
+ GetPlayerArmyFloatValueByHandle,
+ SetPlayerArmyFloatValueByHandle,
+ GetGameObjectFrameAnimationDataByHandle,
+ GetGameObjectAnimationCycleCountFrameByHandle,
+ GetGameObjectAnimationCyclesListByHandle,
+ GetGameObjectRayCastCustAABBByHandle,
+ GameObjectAnimationControllerStatesInclude,
+ GameObjectAnimationControllerStatesExclude,
+ GetGameObjectLibMaterialByHandle,
+ GameObjectCheckLine,
+ GetGUIElementScale,
+ SetGUIElementVAlign,
+ SetGUIElementHAlign,
+ SetGUIElementAlign,
+ SetGUIElementTextAlign,
+ GetGUIElementAlignPosition,
+ GetGUIElementBlinkMode,
+ SetGUIElementLogicRect,
+ SetGUIElementAllRect,
+ SetGUIElementLogicPositionRect,
+ SetGUIElementAllPositionRect,
+ SetGUIElementColor,
+ SetGUIElementBlinkColor,
+ SetGUIElementUserColor,
+ SetGUIElementColorAttention,
+ SetGUIElementColorInfo,
+ SetGUIElementColorExtraInfo,
+ GetGUIElementChildrenByIndex,
+ GetGUIElementIndexByNameParent,
+ GetGUIElementTopIndexByName,
+ DestroyGUIElement,
+ RemoveGUIChildren,
+ DestroyGUIChildren,
+ GetGUIElementTextRect,
+ SetGUIElementFadingTimes,
+ SetGUIElementFadeInEnabled,
+ SetGUIElementFadeOutEnabled,
+ SetGUIElementFreezeEnabled,
+ GetGUIAllowEvents,
+ SetGUIElementMaterial,
+ GetGUIElementFontHeight,
+ SetGUIElementFontHeight,
+ GetGUIFontCharOffsetX,
+ SetGUIFontCharOffsetX,
+ GetGUIFontCharWidth,
+ GetGUIElementFontTextRect,
+ GetGUIElementFontTextFormatRect,
+ SetGUIElementColorWarning,
+ GUIDelayTimeExecGet,
+ GetGUIProgressControlPriority,
+ GUIAddDataViewerZoneColor,
+ GUISetDataViewerZoneColor,
+ GUIAddDataViewerZoneColorExt,
+ GUISetDataViewerZoneColorExt,
+ SetGroupCollidedStateNameByHandle,
+ SetGroupUncollidedStateNameByHandle,
+ SetGroupGameObjectsSwitchToStateByHandle,
+ GetGroupFastDistanceToGroupByHandle,
+ GetGroupUncollidedPositionByHandle,
+ SetGroupHDefragHoleMode,
+ SetGroupVDefragHoleMode,
+ SetGroupHDefragBalanceMode,
+ SetGroupVDefragBalanceMode,
+ GetGroupDefragHoleModes,
+ GetGroupDefragBalanceModes,
+ GroupGameObjectsGridGetGameObjectHandlePosition,
+ GroupGameObjectsGridSetGameObjectHandlePosition,
+ GetGroupActionValueByName,
+ GetGroupActionIntValueByName,
+ GetGroupActionBoolValueByName,
+ GetGroupActionFloatValueByName,
+ SetGroupActionFloatValueByName,
+ GroupGetTrackPositionByIndex,
+ GetGroupTrackTargetProp,
+ GroupSetPickedByHandle,
+ GUIAddGroupDataViewer,
+ GUIAddGroupDataViewerFixed,
+ GUIGetGroupDataViewerCurrentSelectionExist,
+ GUICurrentGroupDataViewerSelectionBorderColorInside,
+ GUICurrentGroupDataViewerSelectionBorderColorOutside,
+ SetGUIGroupHUDAutoDestroy,
+ SetGUIGroupHUDAlwaysShow,
+ GUIAddPlayerWithColorDataViewerZone,
+ GUIMiniMapExcludePlayersAdd,
+ GUIMiniMapIncludePlayersAdd,
+ CreatePoolGameObjectHandle,
+ CreatePlayerGameObject2,
+ GetPlayerProgressSectionAutoClear,
+ GetProgressPlayersPriority,
+ GameObjectDestroyDecalByHandle,
+ SetGameObjectDecalHandleByHandle,
+ GetStretchGridValueByGroupHandle,
+ SetStretchGridValueByGroupHandle,
+ DeleteUserStretchGroupByGroupHandle,
+ GetGameObjectRayCastByIndex,
+ GetGameObjectListByIndex,
+ GetAIRegionPlayerNameByIndex,
+ GetAIRegionPlayerNameByGroupIndex,
+ GetAIRegionGroupNameByGroupIndex,
+ SetGUICursorByName,
+ SetGUIMiniMapPrimitiveName,
+ SetGUIMiniMapPrimitiveBlink,
+ GetGUIMiniMapPrimitiveIndexOfTag,
+ GetGUIPreviousMouseCoord,
+ GetGUICurrentMouseCoord,
+ SetGUIElementButtonStyle,
+ SetGUIElementFocusedHandle,
+ SetGUIElementBackgroundTextureOffset,
+ SetGUIElementCurrentProperty,
+ SetGUIElementVisibleProperties,
+ SetGameObjectColIntMaskOptionsByHandle,
+ SetGameObjectColIntMaskTestTypeOptionByHandle,
+ SetGameObjectColIntMaskTestPriorityOptionByHandle,
+ SetGroupTestPriorityOptionByHandle,
+ GetGroupTestPriorityOptionByHandle,
+ GameObjectThorFXCoreBlendingMode,
+ GameObjectThorFXGlowBlendingMode,
+ SetPlayerProgressSectionMax,
+ SetGUIListBoxMouseTrackFontColor,
+ GUIListBoxAddWideItem,
+ GUIListBoxInsertItem,
+ GUIListBoxInsertWideItem,
+ SetGUIListBoxItemWideValue,
+ GetGUIPageControlAddNewPage,
+ GetGUIListBoxTabProperty,
+ SetGUIListBoxItemsFromActiveParser,
+ GetGUIElementFontWideTextRect,
+ GetGUIElementFontWideTextFormatRect,
+ GetGameObjectChildStrExistsBaseNameByHandle,
+ GetGameObjectMyChildStrExistsBaseName,
+ GetGameObjectsBetweenGroupHandle,
+ GetPlayerArmyStretchPosDistAndDirToArmy,
+ FormatGetGUIElementTextPosData,
+ FormatGetGUIElementTextRefData,
+ FormatGetGUIElementTextTagData,
+ SetGameObjectMyArrow,
+ IsGameObjectWithTLF,
+ SetGroupCollisionDetectionByHandle,
+ GetGameObjectEulerFromMatrixByHandle,
+ GameObjectCreateProgressStateMachineBehaviour,
+ GameObjectDestroyProgressStateMachineBehaviour,
+ ScriptAbs,
+ ScriptSqrt,
+ ScriptSqr,
+ ScriptSin,
+ ScriptCos,
+ ScriptArcTan,
+ ScriptLn,
+ ScriptExp,
+ ScriptMaxFloat,
+ ScriptMinFloat,
+ ScriptInc,
+ ScriptDec,
+ ScriptIsInRange,
+ ScriptIsInRangeInt,
+ ScriptChr,
+ ScriptOrd,
+ ScriptStrToInt,
+ ScriptStrToBool,
+ ScriptStrToFloat,
+ ScriptFloatToStr,
+ ScriptBoolToStr,
+ ScriptVectorAngle,
+ ScriptVectorDot,
+ ScriptVectorDistance,
+ ScriptVectorCross,
+ ScriptVectorRotateX,
+ ScriptVectorRotateY,
+ ScriptVectorRotateZ,
+ ScriptVectorRotateAxis,
+ ScriptVectorReflect,
+ ScriptPointInSector,
+ ScriptPointLineClosestPoint,
+ ScriptGetTriangleArea,
+ WideStringLoadToString,
+ WideStringAssignString,
+ ScriptWideStringAssign,
+ ScriptWideStringAdd,
+ ScriptRegExprCreate,
+ ScriptRegExprFree,
+ ScriptRegExprExpression,
+ ScriptRegExprExec,
+ ScriptRegExprExecNext,
+ ScriptRegExprMatchCount,
+ ScriptRegExprMatchPos,
+ ScriptRegExprMatchLen,
+ ScriptRegExprMatch,
+ ScriptRegExprExecPos,
+ ScriptOpenFileStreamForRead,
+ ScriptOpenFileStreamForWrite,
+ ScriptCloseFileStream,
+ ScriptFileStreamWriteInteger,
+ ScriptFileStreamReadInteger,
+ ScriptIsDelimiterCharExists,
+ ScriptGetDelimiterStringCount,
+ ScriptGetDelimiterStringByIndex,
+ GetGUIClickStretchLogicIndex;
+begin
+KeepClasses[0]:=TTrackPointView;
+KeepClasses[1]:=TCycleStepView;
+KeepClasses[2]:=TCyclesView;
+KeepClasses[3]:=TAnimationCycleLibraryView;
+KeepClasses[4]:=TAnimationLibraryListView;
+KeepClasses[5]:=TFrameCycleView;
+KeepClasses[6]:=TFrameCyclesView;
+KeepClasses[7]:=TAnimatorView;
+KeepClasses[8]:=TGroupGridView;
+KeepClasses[9]:=TGroupView;
+KeepClasses[10]:=TScriptVariablesView;
+KeepClasses[11]:=TStateMachineView;
+KeepClasses[12]:=TPcbView;
+KeepClasses[13]:=TPropertyRootView;
+KeepClasses[14]:=TBaseEntryView;
+KeepClasses[15]:=TBaseListView;
+KeepClasses[16]:=TRaceView;
+KeepClasses[17]:=TFileServiceView;
+KeepClasses[18]:=TAttachedCollectionView;
+KeepClasses[19]:=TProgressScriptManagerView;
+KeepClasses[20]:=TProgressStateBehaviour;
+KeepClasses[21]:=TChildrenAnimationBehaviour;
+KeepClasses[22]:=TAnimationBehaviour;
+KeepClasses[23]:=TFrameMeshView;
+KeepClasses[24]:=TMaterialView;
+KeepClasses[25]:=TDampingView;
+KeepClasses[26]:=TInertiaView;
+KeepClasses[27]:=TModelView;
+KeepClasses[28]:=TStateInstanceView;
+KeepClasses[29]:=TCoordinatesView;
+KeepClasses[30]:=TTrackView;
+KeepClasses[31]:=TCollisionMaskView;
+KeepClasses[32]:=TGridSpaceView;
+KeepClasses[33]:=TPathMaskView;
+KeepClasses[34]:=TPathRunnerView;
+KeepClasses[35]:=TCollisionView;
+KeepClasses[36]:=TDecalView;
+KeepClasses[37]:=TAnimationListView;
+KeepClasses[38]:=TAnimationView;
+KeepClasses[39]:=TArmyValuesView;
+KeepClasses[40]:=TArmyGroupListView;
+KeepClasses[41]:=TArmyView;
+KeepClasses[42]:=TArmyListView;
+KeepClasses[43]:=TPlayerGroupsView;
+KeepClasses[44]:=TPlayerBrushView;
+KeepClasses[45]:=TFormationView;
+KeepClasses[46]:=TLineFormationView;
+KeepClasses[47]:=TPlayerProgressEntryView;
+KeepClasses[48]:=TPlayerProgressView;
+KeepClasses[49]:=TPlayerView;
+KeepClasses[50]:=TPlayersView;
+KeepClasses[51]:=TClassificationListView;
+KeepClasses[52]:=TStringPropertiesView;
+KeepClasses[53]:=TFrameAnimationView;
+KeepClasses[54]:=TCustomBoundsView;
+KeepClasses[55]:=TRotationPropertyView;
+KeepClasses[56]:=TRayCastPropertyView;
+KeepClasses[57]:=TScalePropertiesView;
+KeepClasses[58]:=TSelectionDefinitionView;
+KeepClasses[59]:=TLogicPropertyView;
+KeepClasses[60]:=TPropertiesView;
+KeepClasses[61]:=TUniformView;
+KeepClasses[62]:=TUniformListView;
+KeepClasses[63]:=TGameObjectView;
+KeepClasses[64]:=TThorEffectView;
+KeepClasses[65]:=TSourcePFX80;
+KeepClasses[66]:=TPfxManagerListView;
+KeepClasses[67]:=TLibrariesView;
+KeepClasses[68]:=TVirtualSelectionListView;
+KeepClasses[69]:=TConcreteSelectionListView;
+KeepClasses[70]:=TPrimarySceneView;
+KeepClasses[71]:=TSecondarySceneView;
+KeepClasses[72]:=TClockView;
+KeepClasses[73]:=TPathThreadsView;
+KeepClasses[74]:=TWorldGridView;
+KeepClasses[75]:=TCastlePartView;
+KeepClasses[76]:=TCastlePartsView;
+KeepClasses[77]:=TCastleDefinitionView;
+KeepClasses[78]:=TCastleDefinitionsView;
+KeepClasses[79]:=TCastleBarrierView;
+KeepClasses[80]:=TCastleBarriersView;
+KeepClasses[81]:=TCastleManagerView;
+KeepClasses[82]:=TDecalManagerView;
+KeepClasses[83]:=TWorldView;
+KeepClasses[84]:=TResultBufferView;
+KeepClasses[85]:=TContextView;
+KeepClasses[86]:=TScriptRegexView;
+KeepClasses[87]:=TScriptStreamView;
+KeepClasses[88]:=TScriptStreamContextView;
+KeepClasses[89]:=TStretchEntryView;
+KeepClasses[90]:=TStretchEntriesView;
+KeepClasses[91]:=TStretchSetupView;
+KeepClasses[92]:=TUserStretchListView;
+KeepClasses[93]:=TStretchSceneView;
+KeepClasses[94]:=TScriptObjectListView;
+KeepClasses[95]:=TScriptListsContextView;
+KeepClasses[96]:=TRegionObjectView;
+KeepClasses[97]:=TRegionView;
+KeepClasses[98]:=TRegionsView;
+KeepClasses[99]:=TAIControllerView;
+KeepClasses[100]:=TGuiCoordinatesView;
+KeepClasses[101]:=TGuiElementView;
+KeepClasses[102]:=TGuiTextView;
+KeepClasses[103]:=TGuiMaterialView;
+KeepClasses[104]:=TGuiVisualPropertyView;
+KeepClasses[105]:=TGuiSelectionHookView;
+KeepClasses[106]:=TGuiListContainerView;
+KeepClasses[107]:=TGuiListBoxView;
+KeepClasses[108]:=TGuiPageView;
+KeepClasses[109]:=TGuiPagesView;
+KeepClasses[110]:=TGuiParserItemView;
+KeepClasses[111]:=TGuiParserView;
+KeepClasses[112]:=TGuiParserContextView;
+KeepClasses[113]:=TGuiEnabledView;
+KeepClasses[114]:=TGuiScrollView;
+KeepClasses[115]:=TGuiBackgroundView;
+KeepClasses[116]:=TBitmapFontView;
+KeepClasses[117]:=TBitmapFontEntryView;
+KeepClasses[118]:=TBitmapFontsView;
+KeepClasses[119]:=TVectorFontView;
+KeepClasses[120]:=TVectorFontEntryView;
+KeepClasses[121]:=TVectorFontsView;
+KeepClasses[122]:=TGuiLibrariesView;
+KeepClasses[123]:=TGuiDelayEntryView;
+KeepClasses[124]:=TGuiZoneView;
+KeepClasses[125]:=TGuiZonesView;
+KeepClasses[126]:=TGuiGroupViewerView;
+KeepClasses[127]:=TGuiGroupViewersView;
+KeepClasses[128]:=TGuiSelectionView;
+KeepClasses[129]:=TGuiSelectionColorsView;
+KeepClasses[130]:=TGuiHUDCollectionView;
+KeepClasses[131]:=TGuiHUDView;
+KeepClasses[132]:=TGuiPlayerNamesView;
+KeepClasses[133]:=TGuiCursorEntryView;
+KeepClasses[134]:=TGuiCursorsView;
+KeepClasses[135]:=TGuiPresetView;
+KeepClasses[136]:=TGuiPresetsView;
+KeepClasses[137]:=TGuiPrimitiveView;
+KeepClasses[138]:=TGuiMiniMapView;
+KeepClasses[139]:=TGuiHintsView;
+KeepClasses[140]:=TScriptHandleSetView;
+KeepClasses[141]:=TScriptFogStateView;
+KeepClasses[142]:=TScriptFogDefinitionView;
+KeepClasses[143]:=TGuiScenePropertiesView;
+KeepClasses[144]:=TGuiManagerView;
+KeepWideLength:=Length(ScriptObjects80.LocalWideArguments[0]);
+end.
