@@ -1,5 +1,7 @@
 # cossacks-deep
 
+Validation checkpoint76 (opt-in): [commands, certification and preservation scope](decomp/experiments/validation-cutoff-77/README.md).
+
 Закрытое рабочее пространство для глубокого reverse-engineering движка
 Cossacks 3.
 

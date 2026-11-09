@@ -902,3 +902,7 @@ finally ownership. Per-VA reasons are recorded without accepting those bodies.
 This bounded increment does not complete the corresponding subsystems.
 [API/types/ownership/edit commands](recovered/pascal-recovery-queue-76/README.md),
 [proof scope and deferred queue](experiments/sequential-recovery-76/README.md).
+# Validation checkpoint76 (opt-in)
+
+See [commands, certification and preservation scope](experiments/validation-cutoff-77/README.md).
+
