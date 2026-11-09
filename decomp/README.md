@@ -987,3 +987,30 @@ VM/compiler, native owning lifetime or game execution is claimed. SynEdit79 and
 unmatched methods remain deferred, with zero added credit.
 
 [Proof and editing commands](experiments/script-state-80/README.md).
+
+
+## Map, track, terrain and region source increment 81
+
+308 complete installed Pascal bodies: **50,112 indexed /50,453 full bytes**,
+including341 separately owned outside-index continuation bytes.168 registered
+stdcall callbacks and140 native methods/helpers cover connected graph paths,
+height/tile/pattern grids, water, AI regions, profile catalogs and resource APIs.
+The existing catalog was overlaid with accepted/claimed intervals; no global
+rescan, checker weakening, partial-body credit or denominator change was used.
+
+Current unique Pascal union: **6,975 bodies /770,547 indexed /784,523 full bytes
+= 25.708397475%**. Main build: **6,895 bodies /765,721 indexed /779,697 full bytes
+= 25.547383642%**. Outside-index total13,976 bytes, separate from the fixed
+2,997,258-byte denominator. This is an editable increment, not subsystem closure.
+
+Two fresh source qualification compiles agree. Full native/MAP/CFG/SEH/HIGHLOW
+proof, 1403 corrupt-input refusals and 117 real-source layout tests
+accompany the exact full baseline and one-byte Pascal edit. Both full images
+execute twelve installed bodies in owned CPU fixtures (4,424 calls and
+293,787 checks per image). Context/lookups/math/string/range helpers are explicit
+models; natural game/VM/GUI, driver calls and native owning lifetimes remain
+untested. Fresh camera_contract also passed105 actual layout checks.
+
+[API, types, ownership and editing](recovered/pascal-script-map-81/README.md)
+and [proof scope](experiments/script-map-81/README.md). Unmatched methods
+and SynEdit79 remain native/deferred with zero added credit. No source push.

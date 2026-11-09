@@ -1,0 +1,2802 @@
+[
+  {
+    "declarations": [
+      " function GetTrackNodeHandleByIndex(const index : Integer) : Integer"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "function GetTrackNodeHandleByIndex(Index:Integer):Integer;stdcall;",
+    "size": 61,
+    "symbol": "ScriptMap81.GetTrackNodeHandleByIndex",
+    "va": 6858352
+  },
+  {
+    "declarations": [
+      " function GetTrackNodeHandleByPosition(const x, y, z : Float) : Integer"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "function GetTrackNodeHandleByPosition(X,Y,Z:Single):Integer;stdcall;",
+    "size": 61,
+    "symbol": "ScriptMap81.GetTrackNodeHandleByPosition",
+    "va": 6858416
+  },
+  {
+    "declarations": [
+      "procedure GetTrackNodePositionByIndex(const index : Integer; var x, y, z : Float)"
+    ],
+    "indexed_bytes": 121,
+    "prototype": "procedure GetTrackNodePositionByIndex(Index:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 121,
+    "symbol": "ScriptMap81.GetTrackNodePositionByIndex",
+    "va": 6858480
+  },
+  {
+    "declarations": [
+      " function GetTrackNodeNeighbourHandleByHandleByIndex(const tnhandle, index : Integer) : Integer"
+    ],
+    "indexed_bytes": 43,
+    "prototype": "function GetTrackNodeNeighbourHandleByHandleByIndex(Handle,Index:Integer):Integer;stdcall;",
+    "size": 43,
+    "symbol": "ScriptMap81.GetTrackNodeNeighbourHandleByHandleByIndex",
+    "va": 6858956
+  },
+  {
+    "declarations": [
+      "procedure GetTrackNodePositionByHandle(const tnhandle : Integer; var x, y, z : Float)"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "procedure GetTrackNodePositionByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 68,
+    "symbol": "ScriptMap81.GetTrackNodePositionByHandle",
+    "va": 6859000
+  },
+  {
+    "declarations": [
+      " function GetMapUniqueId : String"
+    ],
+    "indexed_bytes": 29,
+    "prototype": "function GetMapUniqueId:AnsiString;stdcall;",
+    "size": 29,
+    "symbol": "ScriptMap81.GetMapUniqueId",
+    "va": 6858144
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 74,
+    "prototype": "function TMapTrackNodesView.ByPosition(Position:TMapVector3):TMapTrackNodeView;",
+    "size": 74,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.ByPosition",
+    "va": 8277292
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 58,
+    "prototype": "function TMapTrackNodesView.IndexOfCached(Node:TMapTrackNodeView):Integer;",
+    "size": 58,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.IndexOfCached",
+    "va": 8277100
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 48,
+    "prototype": "function TMapTrackNodesView.IndexOf(Node:TMapTrackNodeView):Integer;",
+    "size": 48,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.IndexOf",
+    "va": 8277368
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 27,
+    "prototype": "procedure TMapTrackNodesView.Reindex;",
+    "size": 27,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.Reindex",
+    "va": 8276732
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 54,
+    "prototype": "function TMapTrackNodesView.Distance(First,Last:TMapTrackNodeView):Single;",
+    "size": 54,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.Distance",
+    "va": 8278636
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 55,
+    "prototype": "function TMapTrackNodesView.CountByTag(Tag:Integer):Integer;",
+    "size": 55,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.CountByTag",
+    "va": 8281316
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 85,
+    "prototype": "procedure TMapTrackNodesView.ConnectBoth(First,Last:TMapTrackNodeView);",
+    "size": 85,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.ConnectBoth",
+    "va": 8281176
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 51,
+    "prototype": "procedure TMapTrackNodesView.ConnectOneWay(First,Last:TMapTrackNodeView);",
+    "size": 51,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.ConnectOneWay",
+    "va": 8281264
+  },
+  {
+    "declarations": [
+      " function GetTrackNodeHandleByGOHandle(const gohandle : Integer) : Integer"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "function GetTrackNodeHandleByGOHandle(Handle:Integer):Integer;stdcall;",
+    "size": 80,
+    "symbol": "ScriptMap81.GetTrackNodeHandleByGOHandle",
+    "va": 6858604
+  },
+  {
+    "declarations": [
+      "procedure GetTrackNodeTPByIndex(const tpIndex : Integer; var x, y : Float)"
+    ],
+    "indexed_bytes": 108,
+    "prototype": "procedure GetTrackNodeTPByIndex(Index:Integer;var X,Y:Single);stdcall;",
+    "size": 108,
+    "symbol": "ScriptMap81.GetTrackNodeTPByIndex",
+    "va": 6860024
+  },
+  {
+    "declarations": [
+      " function GetOrCreateTrackNodeList(index : Integer) : Integer"
+    ],
+    "indexed_bytes": 62,
+    "prototype": "function GetOrCreateTrackNodeList(Index:Integer):Integer;stdcall;",
+    "size": 62,
+    "symbol": "ScriptMap81.GetOrCreateTrackNodeList",
+    "va": 6860716
+  },
+  {
+    "declarations": [
+      "procedure SetActiveTrackNodeList(index : Integer)"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "procedure SetActiveTrackNodeList(Index:Integer);stdcall;",
+    "size": 42,
+    "symbol": "ScriptMap81.SetActiveTrackNodeList",
+    "va": 6860780
+  },
+  {
+    "declarations": [
+      " function GetAIRegionCustomNameByIndex(const name: String; index: Integer): String"
+    ],
+    "indexed_bytes": 93,
+    "prototype": "function GetAIRegionCustomNameByIndex(const Name:AnsiString;Index:Integer):AnsiString;stdcall;",
+    "size": 93,
+    "symbol": "ScriptMap81.GetAIRegionCustomNameByIndex",
+    "va": 6987492
+  },
+  {
+    "declarations": [
+      "procedure GetAIRegionExtends(const name: String; var minx, miny, maxx, maxy: Float)"
+    ],
+    "indexed_bytes": 109,
+    "prototype": "procedure GetAIRegionExtends(const Name:AnsiString;var MinX,MinY,MaxX,MaxY:Single);stdcall;",
+    "size": 109,
+    "symbol": "ScriptMap81.GetAIRegionExtends",
+    "va": 6988604
+  },
+  {
+    "declarations": [
+      "procedure GetAIRegionExtendsByHandle(const reghnd: Integer; var minx, miny, maxx, maxy: Float)"
+    ],
+    "indexed_bytes": 83,
+    "prototype": "procedure GetAIRegionExtendsByHandle(Handle:Integer;var MinX,MinY,MaxX,MaxY:Single);stdcall;",
+    "size": 83,
+    "symbol": "ScriptMap81.GetAIRegionExtendsByHandle",
+    "va": 7008944
+  },
+  {
+    "declarations": [
+      "procedure GenerateMapNeeded(const filename, zonename, presetname: String; const w, h, c, k0, k1, seasind, watind: Integer; const mapinffile, trigfile, sndvolfile, ambsndfile, inimachfile, inimachstate, guifile, guistate, lightname: String)"
+    ],
+    "indexed_bytes": 476,
+    "prototype": "procedure GenerateMapNeeded(const FileName,ZoneName,PresetName:AnsiString;W,H,C,K0,K1:Integer;SeasInd,WatInd:Integer;const MapInfFile,TrigFile,SndVolFile,AmbSndFile,IniMachFile,IniMachState,GuiFile,GuiState,LightName:AnsiString);stdcall;",
+    "size": 476,
+    "symbol": "ScriptMap81.GenerateMapNeeded",
+    "va": 6993980
+  },
+  {
+    "declarations": [
+      "procedure GenerateMapNeededExt(const filename, zonename, presetname: String; const w,h,c,k0,k1,setind,seasind,watind: Integer; const mapinffile, trigfile, sndvolfile, ambsndfile, inimachfile, inimachstate, guifile, guistate, lightname, casttype: String)"
+    ],
+    "indexed_bytes": 463,
+    "prototype": "procedure GenerateMapNeededExt(const FileName,ZoneName,PresetName:AnsiString;W,H,C,K0,K1:Integer;SetInd:Integer;SeasInd,WatInd:Integer;const MapInfFile,TrigFile,SndVolFile,AmbSndFile,IniMachFile,IniMachState,GuiFile,GuiState,LightName,CastType:AnsiString);stdcall;",
+    "size": 463,
+    "symbol": "ScriptMap81.GenerateMapNeededExt",
+    "va": 6994456
+  },
+  {
+    "declarations": [
+      "procedure GenerateMapNeededExtBorder(filename,zonename,presetname:String;w,h,c,k0,k1,setind,seasind,watind:Integer;mapinffile,trigfile,sndvolfile,ambsndfile,inimachfile,inimachstate,guifile,guistate,lightname,casttype,poststate:String; border: Boolean)"
+    ],
+    "indexed_bytes": 468,
+    "prototype": "procedure GenerateMapNeededExtBorder(const FileName,ZoneName,PresetName:AnsiString;W,H,C,K0,K1:Integer;SetInd:Integer;SeasInd,WatInd:Integer;const MapInfFile,TrigFile,SndVolFile,AmbSndFile,IniMachFile,IniMachState,GuiFile,GuiState,LightName,CastType:AnsiString;const PostState:AnsiString;Border:Boolean);stdcall;",
+    "size": 468,
+    "symbol": "ScriptMap81.GenerateMapNeededExtBorder",
+    "va": 6994920
+  },
+  {
+    "declarations": [
+      "procedure GetMapNeeded(var filen,zonen,presetn:String;var w,h,c,k0,k1,setind,seasind,watind:Integer;var mapinffile,trigfile,sndvolfile,ambsndfile,inimachfile,inimachstate,guifile,guistate,lightname,casttype,poststate:String;var border,needed:Boolean)"
+    ],
+    "indexed_bytes": 498,
+    "prototype": "procedure GetMapNeeded(var FileName,ZoneName,PresetName:AnsiString;var W,H,C,K0,K1,SetInd,SeasInd,WatInd:Integer;var MapInfFile,TrigFile,SndVolFile,AmbSndFile,IniMachFile,IniMachState,GuiFile,GuiState,LightName,CastType,PostState:AnsiString;var Border,Needed:Boolean);stdcall;",
+    "size": 498,
+    "symbol": "ScriptMap81.GetMapNeeded",
+    "va": 6995388
+  },
+  {
+    "declarations": [
+      "procedure GenerateMapRandKey(var randkey0: Integer; var randkey1: Integer)"
+    ],
+    "indexed_bytes": 31,
+    "prototype": "procedure GenerateMapRandKey(var K0,K1:Integer);stdcall;",
+    "size": 31,
+    "symbol": "ScriptMap81.GenerateMapRandKey",
+    "va": 6996548
+  },
+  {
+    "declarations": [
+      "procedure GetMapGeneratorRandomKey(var randkey0: Integer; var randkey1: Integer)"
+    ],
+    "indexed_bytes": 38,
+    "prototype": "procedure GetGeneratorRandomKey(var K0,K1:Integer);stdcall;",
+    "size": 38,
+    "symbol": "ScriptMap81.GetGeneratorRandomKey",
+    "va": 6996580
+  },
+  {
+    "declarations": [
+      "procedure SetMapGeneratorRandomKey(const randkey0, randkey1: Integer)"
+    ],
+    "indexed_bytes": 40,
+    "prototype": "procedure SetGeneratorRandomKey(K0,K1:Integer);stdcall;",
+    "size": 40,
+    "symbol": "ScriptMap81.SetGeneratorRandomKey",
+    "va": 6996620
+  },
+  {
+    "declarations": [
+      "procedure GetGlobalMapGeneratorRandomKey(var randkey0: Integer; var randkey1: Integer)"
+    ],
+    "indexed_bytes": 44,
+    "prototype": "procedure GetGlobalGeneratorRandomKey(var K0,K1:Integer);stdcall;",
+    "size": 44,
+    "symbol": "ScriptMap81.GetGlobalGeneratorRandomKey",
+    "va": 6996660
+  },
+  {
+    "declarations": [
+      "procedure SetGlobalMapGeneratorRandomKey(const randkey0, randkey1: Integer)"
+    ],
+    "indexed_bytes": 46,
+    "prototype": "procedure SetGlobalGeneratorRandomKey(K0,K1:Integer);stdcall;",
+    "size": 46,
+    "symbol": "ScriptMap81.SetGlobalGeneratorRandomKey",
+    "va": 6996704
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 59,
+    "prototype": "procedure TMapTrackNodeView.SetPosition(Value:TMapVector3);",
+    "size": 59,
+    "symbol": "ScriptMapNative81.TMapTrackNodeView.SetPosition",
+    "va": 8275800
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 63,
+    "prototype": "procedure TMapTrackNodeView.RemoveNeighbour(Node:TMapTrackNodeView);",
+    "size": 63,
+    "symbol": "ScriptMapNative81.TMapTrackNodeView.RemoveNeighbour",
+    "va": 8276308
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 150,
+    "prototype": "procedure TMapTrackNodesView.RemoveIndex(Index:Integer);",
+    "size": 150,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.RemoveIndex",
+    "va": 8276580
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 75,
+    "prototype": "procedure TMapTrackNodesView.RemoveCategory(const Category:AnsiString);",
+    "size": 75,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.RemoveCategory",
+    "va": 8278560
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 64,
+    "prototype": "function TMapTrackNodesView.PathBetween(First,Last:TMapTrackNodeView;Option:Boolean):Boolean;",
+    "size": 64,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.PathBetween",
+    "va": 8279740
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 91,
+    "prototype": "function TMapTrackNodesView.TaggedItem(Tag,Index:Integer):TMapTrackNodeView;",
+    "size": 91,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.TaggedItem",
+    "va": 8281372
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 62,
+    "prototype": "function TMapTrackNodesView.CountCategory(const Category:AnsiString):Integer;",
+    "size": 62,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.CountCategory",
+    "va": 8281636
+  },
+  {
+    "declarations": [
+      " function WaterFieldAdd(const name : String; const tx, tz, bx, bz, offsety : Float) : Integer"
+    ],
+    "indexed_bytes": 109,
+    "prototype": "function WaterFieldAdd(const Name:AnsiString;MinX,MinZ,MaxX,MaxZ,OffsetY:Single):Integer;stdcall;",
+    "size": 109,
+    "symbol": "ScriptMap81.WaterFieldAdd",
+    "va": 6307120
+  },
+  {
+    "declarations": [
+      "procedure WaterFieldGetPosition(const index : Integer; var x : Float; var y : Float; var z : Float)"
+    ],
+    "indexed_bytes": 98,
+    "prototype": "procedure WaterFieldGetPosition(Index:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 98,
+    "symbol": "ScriptMap81.WaterFieldGetPosition",
+    "va": 6307752
+  },
+  {
+    "declarations": [
+      "procedure WaterFieldGetCoord(const index : Integer; var minx : Float; var minz : Float; var maxx : Float; var maxz : Float; var offsety : Float)"
+    ],
+    "indexed_bytes": 167,
+    "prototype": "procedure WaterFieldGetCoord(Index:Integer;var MinX,MinZ,MaxX,MaxZ,OffsetY:Single);stdcall;",
+    "size": 167,
+    "symbol": "ScriptMap81.WaterFieldGetCoord",
+    "va": 6307376
+  },
+  {
+    "declarations": [
+      " function GetAIRegionGOHandleByGOIndexByHandle(const reghnd, index: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetAIRegionGOHandleByGOIndexByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptMap81.GetAIRegionGOHandleByGOIndexByHandle",
+    "va": 7008544
+  },
+  {
+    "declarations": [
+      " function GetMapAverageHeight(const x, y: Integer; const rad: Float): Float"
+    ],
+    "indexed_bytes": 610,
+    "prototype": "function GetMapAverageHeight(X,Y:Integer;Radius:Single):Single;stdcall;",
+    "size": 610,
+    "symbol": "ScriptMap81.GetMapAverageHeight",
+    "va": 7012968
+  },
+  {
+    "declarations": [
+      " function GetMapMinHeight(const x, y: Integer; const rad: Float): Float"
+    ],
+    "indexed_bytes": 620,
+    "prototype": "function GetMapMinHeight(X,Y:Integer;Radius:Single):Single;stdcall;",
+    "size": 620,
+    "symbol": "ScriptMap81.GetMapMinHeight",
+    "va": 7013580
+  },
+  {
+    "declarations": [
+      " function GetMapMaxHeight(const x, y: Integer; const rad: Float): Float"
+    ],
+    "indexed_bytes": 620,
+    "prototype": "function GetMapMaxHeight(X,Y:Integer;Radius:Single):Single;stdcall;",
+    "size": 620,
+    "symbol": "ScriptMap81.GetMapMaxHeight",
+    "va": 7014200
+  },
+  {
+    "declarations": [
+      "procedure GetMapMinMaxHeight(const x, y: Integer; const rad: Float; var minh, maxh: Float)"
+    ],
+    "indexed_bytes": 712,
+    "prototype": "procedure GetMapMinMaxHeight(X,Y:Integer;Radius:Single;var MinH,MaxH:Single);stdcall;",
+    "size": 712,
+    "symbol": "ScriptMap81.GetMapMinMaxHeight",
+    "va": 7014820
+  },
+  {
+    "declarations": [
+      " function GetMapAverageHeightInRect(const minx, miny, maxx, maxy: Float): Float"
+    ],
+    "indexed_bytes": 423,
+    "prototype": "function GetMapAverageHeightInRect(MinX,MinY,MaxX,MaxY:Single):Single;stdcall;",
+    "size": 423,
+    "symbol": "ScriptMap81.GetMapAverageHeightInRect",
+    "va": 7016620
+  },
+  {
+    "declarations": [
+      " function GetMapMinHeightInRect(const minx, miny, maxx, maxy: Float): Float"
+    ],
+    "indexed_bytes": 467,
+    "prototype": "function GetMapMinHeightInRect(MinX,MinY,MaxX,MaxY:Single):Single;stdcall;",
+    "size": 467,
+    "symbol": "ScriptMap81.GetMapMinHeightInRect",
+    "va": 7017044
+  },
+  {
+    "declarations": [
+      " function GetMapMaxHeightInRect(const minx, miny, maxx, maxy: Float): Float"
+    ],
+    "indexed_bytes": 467,
+    "prototype": "function GetMapMaxHeightInRect(MinX,MinY,MaxX,MaxY:Single):Single;stdcall;",
+    "size": 467,
+    "symbol": "ScriptMap81.GetMapMaxHeightInRect",
+    "va": 7017524
+  },
+  {
+    "declarations": [
+      " function GetHeightData(const x, y: Integer): Float"
+    ],
+    "indexed_bytes": 313,
+    "prototype": "function GetHeightData(X,Y:Integer):Single;stdcall;",
+    "size": 313,
+    "symbol": "ScriptMap81.GetHeightData",
+    "va": 7025092
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 114,
+    "prototype": "function TMapTrackNodesView.ByName(Name:AnsiString):TMapTrackNodeView;",
+    "size": 131,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.ByName",
+    "va": 8277160
+  },
+  {
+    "declarations": [
+      "procedure SetMapNeeded(filen,zonen,presetn:String;w,h,c,k0,k1,setind,seasind,watind:Integer;mapinffile,trigfile,sndvolfile,ambsndfile,inimachfile,inimachstate,guifile,guistate,lightname,casttype,poststate:String;border,needed:Boolean)"
+    ],
+    "indexed_bytes": 632,
+    "prototype": "procedure SetMapNeeded(FileName,ZoneName,PresetName:AnsiString;W,H,C,K0,K1,SetInd,SeasInd,WatInd:Integer;MapInfFile,TrigFile,SndVolFile,AmbSndFile,IniMachFile,IniMachState,GuiFile,GuiState,LightName,CastType,PostState:AnsiString;Border,Needed:Boolean);stdcall;",
+    "size": 643,
+    "symbol": "ScriptMap81.SetMapNeeded",
+    "va": 6995888
+  },
+  {
+    "declarations": [
+      "procedure GetTerrainColorData(const x, y: Integer; var r: Float; var g: Float; var b: Float; var a: Float)"
+    ],
+    "indexed_bytes": 339,
+    "prototype": "procedure GetTerrainColorData(X,Y:Integer;var R,G,B,A:Single);stdcall;",
+    "size": 339,
+    "symbol": "ScriptMap81.GetTerrainColorData",
+    "va": 7025796
+  },
+  {
+    "declarations": [
+      "procedure SetTerrainColorData(const x, y: Integer; const r, g, b, a: Float)"
+    ],
+    "indexed_bytes": 327,
+    "prototype": "procedure SetTerrainColorData(X,Y:Integer;R,G,B,A:Single);stdcall;",
+    "size": 327,
+    "symbol": "ScriptMap81.SetTerrainColorData",
+    "va": 7026136
+  },
+  {
+    "declarations": [
+      " function GetTileIndex(const i, j: Integer): Integer"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "function GetTileIndex(I,J:Integer):Integer;stdcall;",
+    "size": 66,
+    "symbol": "ScriptMap81.GetTileIndex",
+    "va": 7019788
+  },
+  {
+    "declarations": [
+      " function GetRiverMapValue(const i, j: Integer): Boolean"
+    ],
+    "indexed_bytes": 105,
+    "prototype": "function GetRiverMapValue(I,J:Integer):Boolean;stdcall;",
+    "size": 105,
+    "symbol": "ScriptMap81.GetRiverMapValue",
+    "va": 7021188
+  },
+  {
+    "declarations": [
+      " function RayCastHeight(x, y: Float): Float"
+    ],
+    "indexed_bytes": 34,
+    "prototype": "function RayCastHeight(X,Y:Single):Single;stdcall;",
+    "size": 34,
+    "symbol": "ScriptMap81.RayCastHeight",
+    "va": 7011748
+  },
+  {
+    "declarations": [
+      " function RayCastWater(x, y: Float; var h: Float): Boolean"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "function RayCastWater(X,Y:Single;var Height:Single):Boolean;stdcall;",
+    "size": 73,
+    "symbol": "ScriptMap81.RayCastWater",
+    "va": 7011968
+  },
+  {
+    "declarations": [
+      " function IsPositionInMapWorld(x: Float; y: Float; z: Float): Boolean"
+    ],
+    "indexed_bytes": 175,
+    "prototype": "function IsPositionInMapWorld(X,Y,Z:Single):Boolean;stdcall;",
+    "size": 175,
+    "symbol": "ScriptMap81.IsPositionInMapWorld",
+    "va": 6997664
+  },
+  {
+    "declarations": [
+      " function RayCastTerrain(x1, y1, z1, x2, y2, z2: Float; var xres, yres, zres: Float): Boolean"
+    ],
+    "indexed_bytes": 180,
+    "prototype": "function RayCastTerrain(X1,Y1,Z1,X2,Y2,Z2:Single;var RX,RY,RZ:Single):Boolean;stdcall;",
+    "size": 180,
+    "symbol": "ScriptMap81.RayCastTerrain",
+    "va": 7011784
+  },
+  {
+    "declarations": [
+      "procedure GetLibActorMeshPoolDataByHandle(libactorhandle: Integer; var pooled: Boolean; var childpooled: Integer; var poolmindist: Float; var poolmaxdist: Float; var childpoolmaxdist: Float)"
+    ],
+    "indexed_bytes": 81,
+    "prototype": "procedure GetLibActorMeshPoolDataByHandle(Handle:Integer;var Pooled:Boolean;var ChildPooled:Integer;var MinDistance,MaxDistance,ChildMaxDistance:Single);stdcall;",
+    "size": 81,
+    "symbol": "ScriptMap81.GetLibActorMeshPoolDataByHandle",
+    "va": 7033096
+  },
+  {
+    "declarations": [
+      "procedure SetLibActorMeshPoolDataByHandle(libactorhandle: Integer; pooled: Boolean; childpooled: Integer; poolmindist, poolmaxdist, childpoolmaxdist: Float)"
+    ],
+    "indexed_bytes": 307,
+    "prototype": "procedure SetLibActorMeshPoolDataByHandle(Handle:Integer;Pooled:Boolean;ChildPooled:Integer;MinDistance,MaxDistance,ChildMaxDistance:Single);stdcall;",
+    "size": 307,
+    "symbol": "ScriptMap81.SetLibActorMeshPoolDataByHandle",
+    "va": 7033180
+  },
+  {
+    "declarations": [
+      "procedure GetLibActorShaderLODListDataByHandle(libactorhandle: Integer; var enabled: Boolean; var childpooled: Integer; var childpoolmax: Float)"
+    ],
+    "indexed_bytes": 58,
+    "prototype": "procedure GetLibActorShaderLODListDataByHandle(Handle:Integer;var OutEnabled:Boolean;var OutChildPooled:Integer;var OutChildMaxDistance:Single);stdcall;",
+    "size": 58,
+    "symbol": "ScriptMap81.GetLibActorShaderLODListDataByHandle",
+    "va": 7033488
+  },
+  {
+    "declarations": [
+      "procedure SetLibActorShaderLODListDataByHandle(libactorhandle: Integer; enabled: Boolean; childpooled: Integer; childpoolmax: Float)"
+    ],
+    "indexed_bytes": 279,
+    "prototype": "procedure SetLibActorShaderLODListDataByHandle(Handle:Integer;Enabled:Boolean;ChildPooled:Integer;ChildMaxDistance:Single);stdcall;",
+    "size": 279,
+    "symbol": "ScriptMap81.SetLibActorShaderLODListDataByHandle",
+    "va": 7033548
+  },
+  {
+    "declarations": [
+      "procedure GetLibActorShaderLODDataByHandleByIndex(libactorhnd, shaderlodlistind: Integer; var shaderid, shaderidnobones, shaderidim: Integer; var matdisableinimmode, norenderinimmode: Boolean; var mindist, maxdist, mindistim, maxdistim: Float)"
+    ],
+    "indexed_bytes": 137,
+    "prototype": "procedure GetLibActorShaderLODDataByHandleByIndex(Handle,Index:Integer;var ShaderID,ShaderIDNoBones,ShaderIDIm:Integer;var MaterialDisabled,NoRender:Boolean;var MinDistance,MaxDistance,MinImDistance,MaxImDistance:Single);stdcall;",
+    "size": 137,
+    "symbol": "ScriptMap81.GetLibActorShaderLODDataByHandleByIndex",
+    "va": 7033960
+  },
+  {
+    "declarations": [
+      "procedure SetLibActorShaderLODDataByHandleByIndex(libactorhnd, shaderlodlistind: Integer; var shaderid, shaderidnobones, shaderidim: Integer; var matdisableinimmode, norenderinimmode: Boolean; var mindist, maxdist, mindistim, maxdistim: Float)"
+    ],
+    "indexed_bytes": 424,
+    "prototype": "procedure SetLibActorShaderLODDataByHandleByIndex(Handle,Index:Integer;var ShaderID,ShaderIDNoBones,ShaderIDIm:Integer;var MaterialDisabled,NoRender:Boolean;var MinDistance,MaxDistance,MinImDistance,MaxImDistance:Single);stdcall;",
+    "size": 424,
+    "symbol": "ScriptMap81.SetLibActorShaderLODDataByHandleByIndex",
+    "va": 7034100
+  },
+  {
+    "declarations": [
+      " function LibActorShaderLODListAddByHandle(libactorhandle: Integer): Integer"
+    ],
+    "indexed_bytes": 56,
+    "prototype": "function LibActorShaderLODListAddByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 56,
+    "symbol": "ScriptMap81.LibActorShaderLODListAddByHandle",
+    "va": 7033864
+  },
+  {
+    "declarations": [
+      "procedure LibActorDynamicUniformsClearByHandle(libactorhandle: Integer)"
+    ],
+    "indexed_bytes": 44,
+    "prototype": "procedure LibActorDynamicUniformsClearByHandle(Handle:Integer);stdcall;",
+    "size": 44,
+    "symbol": "ScriptMap81.LibActorDynamicUniformsClearByHandle",
+    "va": 7034524
+  },
+  {
+    "declarations": [
+      " function LibActorDynamicUniformsAddByHandle(libactorhandle: Integer): Integer"
+    ],
+    "indexed_bytes": 65,
+    "prototype": "function LibActorDynamicUniformsAddByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 65,
+    "symbol": "ScriptMap81.LibActorDynamicUniformsAddByHandle",
+    "va": 7034568
+  },
+  {
+    "declarations": [
+      " function GetLibActorDynamicUniformsCountByHandle(libactorhandle: Integer): Integer"
+    ],
+    "indexed_bytes": 48,
+    "prototype": "function GetLibActorDynamicUniformsCountByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 48,
+    "symbol": "ScriptMap81.GetLibActorDynamicUniformsCountByHandle",
+    "va": 7034636
+  },
+  {
+    "declarations": [
+      "procedure GetLibActorDynamicUniformsDataByHandleByIndex(libactorhandle, dynuniind: Integer; var ui: Integer; var uv0x, uv0y, uv0z, uv0w, uv1x, uv1y, uv1z, uv1w, uv2x, uv2y, uv2z, uv2w, uv3x, uv3y, uv3z, uv3w: Float)"
+    ],
+    "indexed_bytes": 226,
+    "prototype": "procedure GetLibActorDynamicUniformsDataByHandleByIndex(Handle,Index:Integer;var UniformIndex:Integer;var V0X,V0Y,V0Z,V0W,V1X,V1Y,V1Z,V1W,V2X,V2Y,V2Z,V2W,V3X,V3Y,V3Z,V3W:Single);stdcall;",
+    "size": 226,
+    "symbol": "ScriptMap81.GetLibActorDynamicUniformsDataByHandleByIndex",
+    "va": 7034684
+  },
+  {
+    "declarations": [
+      "procedure SetLibActorDynamicUniformsDataByHandleByIndex(libactorhandle, dynuniind: Integer; ui: Integer; uv0x, uv0y, uv0z, uv0w, uv1x, uv1y, uv1z, uv1w, uv2x, uv2y, uv2z, uv2w, uv3x, uv3y, uv3z, uv3w: Float)"
+    ],
+    "indexed_bytes": 194,
+    "prototype": "procedure SetLibActorDynamicUniformsDataByHandleByIndex(Handle,Index,UniformIndex:Integer;V0X,V0Y,V0Z,V0W,V1X,V1Y,V1Z,V1W,V2X,V2Y,V2Z,V2W,V3X,V3Y,V3Z,V3W:Single);stdcall;",
+    "size": 194,
+    "symbol": "ScriptMap81.SetLibActorDynamicUniformsDataByHandleByIndex",
+    "va": 7034912
+  },
+  {
+    "declarations": [
+      "procedure SetLibActorLODActorCollectionImpostoredByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer; impostored: Boolean)"
+    ],
+    "indexed_bytes": 296,
+    "prototype": "procedure SetLibActorLODActorCollectionImpostoredByHandleByIndex(Handle,Index:Integer;Impostored:Boolean);stdcall;",
+    "size": 296,
+    "symbol": "ScriptMap81.SetLibActorLODActorCollectionImpostoredByHandleByIndex",
+    "va": 7035208
+  },
+  {
+    "declarations": [
+      " function GetLibActorImpCoronasAddByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer): Integer"
+    ],
+    "indexed_bytes": 104,
+    "prototype": "function GetLibActorImpCoronasAddByHandleByIndex(Handle,Index:Integer):Integer;stdcall;",
+    "size": 104,
+    "symbol": "ScriptMap81.GetLibActorImpCoronasAddByHandleByIndex",
+    "va": 7036668
+  },
+  {
+    "declarations": [
+      " function GetLibActorImpCoronasCountByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer): Integer"
+    ],
+    "indexed_bytes": 88,
+    "prototype": "function GetLibActorImpCoronasCountByHandleByIndex(Handle,Index:Integer):Integer;stdcall;",
+    "size": 88,
+    "symbol": "ScriptMap81.GetLibActorImpCoronasCountByHandleByIndex",
+    "va": 7036772
+  },
+  {
+    "declarations": [
+      " function GetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer): Float"
+    ],
+    "indexed_bytes": 100,
+    "prototype": "function GetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex(Handle,Index:Integer):Single;stdcall;",
+    "size": 100,
+    "symbol": "ScriptMap81.GetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex",
+    "va": 7037140
+  },
+  {
+    "declarations": [
+      "procedure GetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer; var x: Integer; var y: Integer)"
+    ],
+    "indexed_bytes": 94,
+    "prototype": "procedure GetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex(Handle,Index:Integer;var X,Y:Integer);stdcall;",
+    "size": 94,
+    "symbol": "ScriptMap81.GetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex",
+    "va": 7037240
+  },
+  {
+    "declarations": [
+      "procedure GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer; var x: Integer; var y: Integer)"
+    ],
+    "indexed_bytes": 94,
+    "prototype": "procedure GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIndex(Handle,Index:Integer;var X,Y:Integer);stdcall;",
+    "size": 94,
+    "symbol": "ScriptMap81.GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIndex",
+    "va": 7037336
+  },
+  {
+    "declarations": [
+      "procedure GetLibActorImpCoronasDataByHandleByIndex(libactorhandle, lodactorcollectionindex, coronasindex: Integer; var elevation: Float; var samples: Integer)"
+    ],
+    "indexed_bytes": 137,
+    "prototype": "procedure GetLibActorImpCoronasDataByHandleByIndex(Handle,Index,CoronaIndex:Integer;var Elevation:Single;var Samples:Integer);stdcall;",
+    "size": 137,
+    "symbol": "ScriptMap81.GetLibActorImpCoronasDataByHandleByIndex",
+    "va": 7036860
+  },
+  {
+    "declarations": [
+      "procedure SetLibActorImpCoronasDataByHandleByIndex(libactorhandle, lodactorcollectionindex, coronasindex: Integer; elevation: Float; samples: Integer)"
+    ],
+    "indexed_bytes": 137,
+    "prototype": "procedure SetLibActorImpCoronasDataByHandleByIndex(Handle,Index,CoronaIndex:Integer;Elevation:Single;Samples:Integer);stdcall;",
+    "size": 137,
+    "symbol": "ScriptMap81.SetLibActorImpCoronasDataByHandleByIndex",
+    "va": 7037000
+  },
+  {
+    "declarations": [
+      " function GetLibActorLODActorCollectionDistanceMinByHandleByIndex(libactorhandle, lodactorcollectionindex, lodindex: Integer): Float"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "function GetLibActorLODActorCollectionDistanceMinByHandleByIndex(Handle,Index,LODIndex:Integer):Single;stdcall;",
+    "size": 113,
+    "symbol": "ScriptMap81.GetLibActorLODActorCollectionDistanceMinByHandleByIndex",
+    "va": 7037500
+  },
+  {
+    "declarations": [
+      " function GetLibActorLODActorCollectionDistanceMaxByHandleByIndex(libactorhandle, lodactorcollectionindex, lodindex: Integer): Float"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "function GetLibActorLODActorCollectionDistanceMaxByHandleByIndex(Handle,Index,LODIndex:Integer):Single;stdcall;",
+    "size": 113,
+    "symbol": "ScriptMap81.GetLibActorLODActorCollectionDistanceMaxByHandleByIndex",
+    "va": 7037616
+  },
+  {
+    "declarations": [
+      "procedure SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex(libactorhandle, lodactorcollectionindex, lodindex: Integer; min, max: Float)"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "procedure SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex(Handle,Index,LODIndex:Integer;MinDistance,MaxDistance:Single);stdcall;",
+    "size": 113,
+    "symbol": "ScriptMap81.SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex",
+    "va": 7037732
+  },
+  {
+    "declarations": [
+      "procedure ResourceLODActorLibraryFullRequestPools"
+    ],
+    "indexed_bytes": 136,
+    "prototype": "procedure ResourceLODActorLibraryFullRequestPools;stdcall;",
+    "size": 136,
+    "symbol": "ScriptMap81.ResourceLODActorLibraryFullRequestPools",
+    "va": 7030652
+  },
+  {
+    "declarations": [
+      "procedure ResourceLODActorLibraryFullReload"
+    ],
+    "indexed_bytes": 330,
+    "prototype": "procedure ResourceLODActorLibraryFullReload;stdcall;",
+    "size": 330,
+    "symbol": "ScriptMap81.ResourceLODActorLibraryFullReload",
+    "va": 7030788
+  },
+  {
+    "declarations": [
+      " function GetLibActorHandleByLibActorName(libactorname: String): Integer"
+    ],
+    "indexed_bytes": 84,
+    "prototype": "function GetLibActorHandleByLibActorName(Name:AnsiString):Integer;stdcall;",
+    "size": 98,
+    "symbol": "ScriptMap81.GetLibActorHandleByLibActorName",
+    "va": 7031816
+  },
+  {
+    "declarations": [
+      "procedure LibActorReloadByHandle(libactorhandle: Integer)"
+    ],
+    "indexed_bytes": 278,
+    "prototype": "procedure LibActorReloadByHandle(Handle:Integer);stdcall;",
+    "size": 278,
+    "symbol": "ScriptMap81.LibActorReloadByHandle",
+    "va": 7031916
+  },
+  {
+    "declarations": [
+      "procedure LibActorRequestPoolsByHandle(libactorhandle: Integer)"
+    ],
+    "indexed_bytes": 250,
+    "prototype": "procedure LibActorRequestPoolsByHandle(Handle:Integer);stdcall;",
+    "size": 250,
+    "symbol": "ScriptMap81.LibActorRequestPoolsByHandle",
+    "va": 7032196
+  },
+  {
+    "declarations": [
+      "procedure LibActorLoadByHandle(libactorhandle: Integer; filename: String)"
+    ],
+    "indexed_bytes": 346,
+    "prototype": "procedure LibActorLoadByHandle(Handle:Integer;FileName:AnsiString);stdcall;",
+    "size": 346,
+    "symbol": "ScriptMap81.LibActorLoadByHandle",
+    "va": 7032448
+  },
+  {
+    "declarations": [
+      "procedure GetLibActorImpDataByHndByInd(hnd,ind: Integer; var fr,smpsz,light,ref,comp,magf,minf: Integer; var imblend,imalpha,impers,imrot: Boolean; var smpratbias,smpalpscale, bckr,bckg,bckb,bcka, boffx,boffy,boffz, alptresh, mindist: Float)"
+    ],
+    "indexed_bytes": 315,
+    "prototype": "procedure GetLibActorImpDataByHndByInd(Handle,Index:Integer;var OutFrequency,OutSampleSize,OutLighting,OutReflection,OutCompression,OutMagnification,OutMinification:Integer;var OutBlend,OutAlpha,OutPerspective,OutRotation:Boolean;var OutSampleRatioBias,OutSampleAlphaScale,OutBackgroundR,OutBackgroundG,OutBackgroundB,OutBackgroundA,OutOffsetX,OutOffsetY,OutOffsetZ,OutAlphaThreshold,OutMinDistance:Single);stdcall;",
+    "size": 315,
+    "symbol": "ScriptMap81.GetLibActorImpDataByHndByInd",
+    "va": 7035504
+  },
+  {
+    "declarations": [
+      "procedure SetLibActorImpDataByHndByInd(hnd,ind: Integer; fr,smpsz,light,ref,comp,magf,minf: Integer; imblend,imalpha,impers,imrot: Boolean; smpratbias,smpalpscale, bckr,bckg,bckb,bcka, boffx,boffy,boffz, alptresh, mindist: Float)"
+    ],
+    "indexed_bytes": 829,
+    "prototype": "procedure SetLibActorImpDataByHndByInd(Handle,Index:Integer;Frequency,SampleSize,Lighting,Reflection,InputCompression,InputMagnification,InputMinification:Integer;Blend,Alpha,Perspective,Rotation:Boolean;SampleRatioBias,SampleAlphaScale,BackgroundR,BackgroundG,BackgroundB,BackgroundA,OffsetX,OffsetY,OffsetZ,AlphaThreshold,MinDistance:Single);stdcall;",
+    "size": 829,
+    "symbol": "ScriptMap81.SetLibActorImpDataByHndByInd",
+    "va": 7035820
+  },
+  {
+    "declarations": [
+      " function MapGetTileIndexByTileBlock(const tile : String): Integer"
+    ],
+    "indexed_bytes": 111,
+    "prototype": "function MapGetTileIndexByTileBlock(const Name:AnsiString):Integer;stdcall;",
+    "size": 111,
+    "symbol": "ScriptMap81.MapGetTileIndexByTileBlock",
+    "va": 6862428
+  },
+  {
+    "declarations": [
+      " function GetTileName(const i, j: Integer): String"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "function GetTileName(I,J:Integer):AnsiString;stdcall;",
+    "size": 113,
+    "symbol": "ScriptMap81.GetTileName",
+    "va": 7019908
+  },
+  {
+    "declarations": [
+      " function GetMapMostFrequentTile(const x, y: Integer; const rad: Float): String"
+    ],
+    "indexed_bytes": 868,
+    "prototype": "function GetMapMostFrequentTile(X,Y:Integer;Radius:Single):AnsiString;stdcall;",
+    "size": 884,
+    "symbol": "ScriptMap81.GetMapMostFrequentTile",
+    "va": 7012084
+  },
+  {
+    "declarations": [
+      " function GetWater(const i, j: Integer): Boolean"
+    ],
+    "indexed_bytes": 587,
+    "prototype": "function GetWater(I,J:Integer):Boolean;stdcall;",
+    "size": 587,
+    "symbol": "ScriptMap81.GetWater",
+    "va": 7020024
+  },
+  {
+    "declarations": [
+      " function GetWaterExt(const x, y: Float; var woffset: Float): Boolean"
+    ],
+    "indexed_bytes": 565,
+    "prototype": "function GetWaterExt(X,Y:Single;var Offset:Single):Boolean;stdcall;",
+    "size": 565,
+    "symbol": "ScriptMap81.GetWaterExt",
+    "va": 7020616
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 75,
+    "prototype": "function TMapHeightValuesView.CenteredBounds(X,Y:Integer):Boolean;",
+    "size": 75,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.CenteredBounds",
+    "va": 8579840
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 57,
+    "prototype": "function TMapHeightValuesView.DoubleBounds(X,Y:Integer):Boolean;",
+    "size": 57,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.DoubleBounds",
+    "va": 8579916
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 53,
+    "prototype": "function TMapHeightValuesView.CellBounds(X,Y:Integer):Boolean;",
+    "size": 53,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.CellBounds",
+    "va": 8579976
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 76,
+    "prototype": "function TMapHeightValuesView.Color(X,Y:Integer):TMapVector4;",
+    "size": 76,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.Color",
+    "va": 8580032
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 77,
+    "prototype": "procedure TMapHeightValuesView.SetColor(X,Y:Integer;Color:TMapVector4);",
+    "size": 77,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.SetColor",
+    "va": 8580108
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 84,
+    "prototype": "procedure TMapHeightValuesView.SetCell(X,Y:Integer;Cell:TMapTerrainCell);",
+    "size": 84,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.SetCell",
+    "va": 8580268
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 117,
+    "prototype": "procedure TMapHeightValuesView.SetValue(X,Y:Integer;Height:Single);",
+    "size": 117,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.SetValue",
+    "va": 8580612
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 102,
+    "prototype": "function TMapHeightValuesView.BlockMin(X,Y:Integer):Single;",
+    "size": 102,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.BlockMin",
+    "va": 8580732
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 103,
+    "prototype": "function TMapHeightValuesView.BlockMax(X,Y:Integer):Single;",
+    "size": 103,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.BlockMax",
+    "va": 8580836
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 273,
+    "prototype": "procedure TMapHeightValuesView.RefreshBlock(X,Y:Integer);",
+    "size": 273,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.RefreshBlock",
+    "va": 8580940
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 177,
+    "prototype": "function TMapHeightValuesView.MinHeight:Single;",
+    "size": 177,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.MinHeight",
+    "va": 8581216
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 177,
+    "prototype": "function TMapHeightValuesView.MaxHeight:Single;",
+    "size": 177,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.MaxHeight",
+    "va": 8581396
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 151,
+    "prototype": "procedure TMapHeightValuesView.ClearCells(Value:Byte);",
+    "size": 151,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.ClearCells",
+    "va": 8581728
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 150,
+    "prototype": "procedure TMapHeightValuesView.FillHeight(Value:Single);",
+    "size": 150,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.FillHeight",
+    "va": 8582136
+  },
+  {
+    "declarations": [
+      " function GetMapAverageAngle(const x, y: Integer; const rad: Float): Float"
+    ],
+    "indexed_bytes": 1085,
+    "prototype": "function GetMapAverageAngle(X,Y:Integer;Radius:Single):Single;stdcall;",
+    "size": 1085,
+    "symbol": "ScriptMap81.GetMapAverageAngle",
+    "va": 7015532
+  },
+  {
+    "declarations": [
+      "procedure GetMapMinMaxHeightInRect(const minx, miny, maxx, maxy: Float; var minh, maxh: Float)"
+    ],
+    "indexed_bytes": 623,
+    "prototype": "procedure GetMapMinMaxHeightInRect(MinX,MinY,MaxX,MaxY:Single;var MinH,MaxH:Single);stdcall;",
+    "size": 623,
+    "symbol": "ScriptMap81.GetMapMinMaxHeightInRect",
+    "va": 7018004
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 38,
+    "prototype": "procedure TMapWaterView.SetOffset(Value:Single);",
+    "size": 38,
+    "symbol": "ScriptMapNative81.TMapWaterView.SetOffset",
+    "va": 7580496
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 15,
+    "prototype": "function TMapWaterView.Offset:Single;",
+    "size": 15,
+    "symbol": "ScriptMapNative81.TMapWaterView.Offset",
+    "va": 7580536
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 102,
+    "prototype": "procedure TMapWaterView.SetBounds(MinX,MinZ,MaxX,MaxZ:Single);",
+    "size": 102,
+    "symbol": "ScriptMapNative81.TMapWaterView.SetBounds",
+    "va": 7583100
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 113,
+    "prototype": "function TMapWaterView.Contains(X,Z:Single):Boolean;",
+    "size": 113,
+    "symbol": "ScriptMapNative81.TMapWaterView.Contains",
+    "va": 7583208
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 17,
+    "prototype": "function TMapWaterView.SurfaceEffect:TMapSurfaceEffectView;",
+    "size": 17,
+    "symbol": "ScriptMapNative81.TMapWaterView.SurfaceEffect",
+    "va": 7583400
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 69,
+    "prototype": "function TMapWaterView.SurfaceHeight:Single;",
+    "size": 69,
+    "symbol": "ScriptMapNative81.TMapWaterView.SurfaceHeight",
+    "va": 7583328
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 66,
+    "prototype": "procedure TMapWaterView.SetDepth(Value:Single);",
+    "size": 66,
+    "symbol": "ScriptMapNative81.TMapWaterView.SetDepth",
+    "va": 7580360
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 66,
+    "prototype": "procedure TMapWaterView.SetWidth(Value:Single);",
+    "size": 66,
+    "symbol": "ScriptMapNative81.TMapWaterView.SetWidth",
+    "va": 7580428
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 77,
+    "prototype": "function TMapWaterListView.FindIndex(const Name:AnsiString):Integer;",
+    "size": 77,
+    "symbol": "ScriptMapNative81.TMapWaterListView.FindIndex",
+    "va": 7584168
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 20,
+    "prototype": "procedure TMapHeightValuesView.NotifyChanging;",
+    "size": 20,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.NotifyChanging",
+    "va": 8595288
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 23,
+    "prototype": "procedure TMapHeightValuesView.Changed(X,Y:Integer);",
+    "size": 23,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.Changed",
+    "va": 8595308
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 1193,
+    "prototype": "function TMapTerrainView.SampleHeight(X,Z:Single):Single;",
+    "size": 1193,
+    "symbol": "ScriptMapNative81.TMapTerrainView.SampleHeight",
+    "va": 8454112
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 1225,
+    "prototype": "function TMapTerrainView.AlternateHeight(X,Z:Single):Single;",
+    "size": 1225,
+    "symbol": "ScriptMapNative81.TMapTerrainView.AlternateHeight",
+    "va": 8455320
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 254,
+    "prototype": "procedure TMapHeightValuesView.ClearPatterns(Value:Byte);",
+    "size": 254,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.ClearPatterns",
+    "va": 8581880
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 197,
+    "prototype": "function TMapHeightValuesView.LowestNearbyPattern(X,Y:Integer):ShortInt;",
+    "size": 197,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.LowestNearbyPattern",
+    "va": 8586892
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 212,
+    "prototype": "procedure TMapHeightValuesView.ClampPatternVertices(X,Y:Integer);",
+    "size": 212,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.ClampPatternVertices",
+    "va": 8587496
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 203,
+    "prototype": "function TMapHeightValuesView.NearbySlopesValid(X,Y:Integer;Radius:Byte):Boolean;",
+    "size": 203,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.NearbySlopesValid",
+    "va": 8587708
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 112,
+    "prototype": "procedure TMapHeightValuesView.ClearInvalidThreshold(X,Y:Integer);",
+    "size": 112,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.ClearInvalidThreshold",
+    "va": 8588280
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 292,
+    "prototype": "procedure TMapHeightValuesView.AddPatternHeight(X,Y:Integer;Value:Byte;Delta:ShortInt);",
+    "size": 292,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.AddPatternHeight",
+    "va": 8588392
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 233,
+    "prototype": "procedure TMapHeightValuesView.SetPatternHeight(X,Y:Integer;Value:Byte;Height:ShortInt);",
+    "size": 233,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.SetPatternHeight",
+    "va": 8588684
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 188,
+    "prototype": "procedure TMapHeightValuesView.SetPatternThreshold(X,Y:Integer;Low,High:ShortInt);",
+    "size": 188,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.SetPatternThreshold",
+    "va": 8588920
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 139,
+    "prototype": "function TMapProfileCatalogView.ReplayIndex(const Name:AnsiString):Integer;",
+    "size": 154,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.ReplayIndex",
+    "va": 7568588
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 139,
+    "prototype": "function TMapProfileCatalogView.SecondaryMapIndex(const Name:AnsiString):Integer;",
+    "size": 154,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.SecondaryMapIndex",
+    "va": 7568968
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 139,
+    "prototype": "function TMapProfileCatalogView.MapIndex(const Name:AnsiString):Integer;",
+    "size": 154,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.MapIndex",
+    "va": 7569532
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 179,
+    "prototype": "function TMapProfileCatalogView.ReplayName(Index:Integer):AnsiString;",
+    "size": 179,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.ReplayName",
+    "va": 7568760
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 179,
+    "prototype": "function TMapProfileCatalogView.SecondaryMapName(Index:Integer):AnsiString;",
+    "size": 179,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.SecondaryMapName",
+    "va": 7569140
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 179,
+    "prototype": "function TMapProfileCatalogView.MapName(Index:Integer):AnsiString;",
+    "size": 179,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.MapName",
+    "va": 7569336
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 9,
+    "prototype": "function TMapProfileCatalogView.ReplayCount:Integer;",
+    "size": 9,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.ReplayCount",
+    "va": 7568576
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 9,
+    "prototype": "function TMapProfileCatalogView.SecondaryMapCount:Integer;",
+    "size": 9,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.SecondaryMapCount",
+    "va": 7568956
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 9,
+    "prototype": "function TMapProfileCatalogView.MapCount:Integer;",
+    "size": 9,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.MapCount",
+    "va": 7569704
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 9,
+    "prototype": "function TMapProfileCatalogView.ProfileCount:Integer;",
+    "size": 9,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.ProfileCount",
+    "va": 7570744
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 50,
+    "prototype": "function TMapProfileCatalogView.ProfileName(Index:Integer):AnsiString;",
+    "size": 50,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.ProfileName",
+    "va": 7570604
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 72,
+    "prototype": "function TMapProfileCatalogView.ProfileIndex(const Name:AnsiString):Integer;",
+    "size": 86,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.ProfileIndex",
+    "va": 7570656
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 86,
+    "prototype": "function TMapProfileCatalogView.ValidName(const Name:AnsiString):Boolean;",
+    "size": 101,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.ValidName",
+    "va": 7566372
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 149,
+    "prototype": "function TMapProfileCatalogView.CreateProfile(const Name:AnsiString):Boolean;",
+    "size": 164,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.CreateProfile",
+    "va": 7566664
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 78,
+    "prototype": "function TMapProfileCatalogView.RemoveProfile(const Name:AnsiString):Boolean;",
+    "size": 93,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.RemoveProfile",
+    "va": 7567332
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 200,
+    "prototype": "function TMapProfileCatalogView.RenameProfile(const Name:AnsiString):Boolean;",
+    "size": 216,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.RenameProfile",
+    "va": 7567428
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 25,
+    "prototype": "function TMapRegionView.ObjectItem(Index:Integer):TMapGameObjectView;",
+    "size": 25,
+    "symbol": "ScriptMapNative81.TMapRegionView.ObjectItem",
+    "va": 7761120
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 25,
+    "prototype": "function TMapRegionView.GroupItem(Index:Integer):TMapGroupView;",
+    "size": 25,
+    "symbol": "ScriptMapNative81.TMapRegionView.GroupItem",
+    "va": 7761148
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 17,
+    "prototype": "function TMapRegionView.World:TMapWorldView;",
+    "size": 17,
+    "symbol": "ScriptMapNative81.TMapRegionView.World",
+    "va": 7761188
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 17,
+    "prototype": "function TMapRegionView.Players:TMapPlayersView;",
+    "size": 17,
+    "symbol": "ScriptMapNative81.TMapRegionView.Players",
+    "va": 7761208
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 32,
+    "prototype": "function TMapRegionView.CurrentPlayer:TMapPlayerView;",
+    "size": 32,
+    "symbol": "ScriptMapNative81.TMapRegionView.CurrentPlayer",
+    "va": 7761228
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 60,
+    "prototype": "function TMapRegionView.Player:TMapPlayerView;",
+    "size": 60,
+    "symbol": "ScriptMapNative81.TMapRegionView.Player",
+    "va": 7761292
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 42,
+    "prototype": "procedure TMapRegionView.SetPlayer(Value:TMapPlayerView);",
+    "size": 42,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetPlayer",
+    "va": 7761352
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 24,
+    "prototype": "procedure TMapRegionView.SetPlayerName(const Value:AnsiString);",
+    "size": 24,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetPlayerName",
+    "va": 7761396
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 49,
+    "prototype": "procedure TMapRegionView.SetEnterState(const Value:AnsiString);",
+    "size": 49,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetEnterState",
+    "va": 7765436
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 49,
+    "prototype": "procedure TMapRegionView.SetLeaveState(const Value:AnsiString);",
+    "size": 49,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetLeaveState",
+    "va": 7765488
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 94,
+    "prototype": "function TMapRegionView.AddGroup(Group:TMapGroupView):Boolean;",
+    "size": 94,
+    "symbol": "ScriptMapNative81.TMapRegionView.AddGroup",
+    "va": 7766228
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 94,
+    "prototype": "function TMapRegionView.RemoveGroupAt(Index:Integer):Boolean;",
+    "size": 94,
+    "symbol": "ScriptMapNative81.TMapRegionView.RemoveGroupAt",
+    "va": 7766324
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 37,
+    "prototype": "function TMapRegionView.RemoveGroup(Group:TMapGroupView):Boolean;",
+    "size": 37,
+    "symbol": "ScriptMapNative81.TMapRegionView.RemoveGroup",
+    "va": 7766420
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 85,
+    "prototype": "function TMapRegionView.RemoveObjectAt(Index:Integer):Boolean;",
+    "size": 85,
+    "symbol": "ScriptMapNative81.TMapRegionView.RemoveObjectAt",
+    "va": 7766108
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 66,
+    "prototype": "function TMapRegionView.IndexOfGroupPlayer(Player:TMapPlayerView):Integer;",
+    "size": 66,
+    "symbol": "ScriptMapNative81.TMapRegionView.IndexOfGroupPlayer",
+    "va": 7769324
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 47,
+    "prototype": "function TMapRegionView.IndexOfObjectPlayerName(const Name:AnsiString):Integer;",
+    "size": 47,
+    "symbol": "ScriptMapNative81.TMapRegionView.IndexOfObjectPlayerName",
+    "va": 7768808
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 47,
+    "prototype": "function TMapRegionView.IndexOfGroupPlayerName(const Name:AnsiString):Integer;",
+    "size": 47,
+    "symbol": "ScriptMapNative81.TMapRegionView.IndexOfGroupPlayerName",
+    "va": 7769148
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 22,
+    "prototype": "function TMapRegionView.HasObjectPlayer(const Name:AnsiString):Boolean;",
+    "size": 22,
+    "symbol": "ScriptMapNative81.TMapRegionView.HasObjectPlayer",
+    "va": 7768756
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 22,
+    "prototype": "function TMapRegionView.HasGroupPlayer(const Name:AnsiString):Boolean;",
+    "size": 22,
+    "symbol": "ScriptMapNative81.TMapRegionView.HasGroupPlayer",
+    "va": 7769096
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 51,
+    "prototype": "procedure TMapRegionView.Enter(Obj:TMapGameObjectView);",
+    "size": 51,
+    "symbol": "ScriptMapNative81.TMapRegionView.Enter",
+    "va": 7767184
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 51,
+    "prototype": "procedure TMapRegionView.Leave(Obj:TMapGameObjectView);",
+    "size": 51,
+    "symbol": "ScriptMapNative81.TMapRegionView.Leave",
+    "va": 7767236
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 38,
+    "prototype": "function TMapRegionsView.Item(Index:Integer):TMapRegionView;",
+    "size": 38,
+    "symbol": "ScriptMapNative81.TMapRegionsView.Item",
+    "va": 7769392
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 81,
+    "prototype": "function TMapRegionsView.Find(const Name:AnsiString):TMapRegionView;",
+    "size": 81,
+    "symbol": "ScriptMapNative81.TMapRegionsView.Find",
+    "va": 7769604
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 58,
+    "prototype": "procedure TMapRegionsView.ClearCodeCache;",
+    "size": 58,
+    "symbol": "ScriptMapNative81.TMapRegionsView.ClearCodeCache",
+    "va": 7769688
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 545,
+    "prototype": "function TMapSyncPoolView.ReadReferences(Stream:TMapSyncReaderView):Boolean;",
+    "size": 561,
+    "symbol": "ScriptMapNative81.TMapSyncPoolView.ReadReferences",
+    "va": 7557180
+  },
+  {
+    "declarations": [
+      " function GetYear(): Integer"
+    ],
+    "indexed_bytes": 36,
+    "prototype": "function GetYear:Integer;stdcall;",
+    "size": 36,
+    "symbol": "ScriptMap81.GetYear",
+    "va": 6983740
+  },
+  {
+    "declarations": [
+      " function GetMonth(): Integer"
+    ],
+    "indexed_bytes": 36,
+    "prototype": "function GetMonth:Integer;stdcall;",
+    "size": 36,
+    "symbol": "ScriptMap81.GetMonth",
+    "va": 6983816
+  },
+  {
+    "declarations": [
+      " function GetDay(): Integer"
+    ],
+    "indexed_bytes": 36,
+    "prototype": "function GetDay:Integer;stdcall;",
+    "size": 36,
+    "symbol": "ScriptMap81.GetDay",
+    "va": 6983892
+  },
+  {
+    "declarations": [
+      " function GetHour(): Integer"
+    ],
+    "indexed_bytes": 36,
+    "prototype": "function GetHour:Integer;stdcall;",
+    "size": 36,
+    "symbol": "ScriptMap81.GetHour",
+    "va": 6983968
+  },
+  {
+    "declarations": [
+      " function GetMinute(): Integer"
+    ],
+    "indexed_bytes": 36,
+    "prototype": "function GetMinute:Integer;stdcall;",
+    "size": 36,
+    "symbol": "ScriptMap81.GetMinute",
+    "va": 6984044
+  },
+  {
+    "declarations": [
+      " function GetSecond(): Integer"
+    ],
+    "indexed_bytes": 36,
+    "prototype": "function GetSecond:Integer;stdcall;",
+    "size": 36,
+    "symbol": "ScriptMap81.GetSecond",
+    "va": 6984120
+  },
+  {
+    "declarations": [
+      "procedure SetDateTimeManagerEnabled(enabled: Boolean)"
+    ],
+    "indexed_bytes": 18,
+    "prototype": "procedure SetDateTimeManagerEnabled(Enabled:Boolean);stdcall;",
+    "size": 18,
+    "symbol": "ScriptMap81.SetDateTimeManagerEnabled",
+    "va": 7010720
+  },
+  {
+    "declarations": [
+      " function GetDateTimeManagerEnabled: Boolean"
+    ],
+    "indexed_bytes": 9,
+    "prototype": "function GetDateTimeManagerEnabled:Boolean;stdcall;",
+    "size": 9,
+    "symbol": "ScriptMap81.GetDateTimeManagerEnabled",
+    "va": 7010740
+  },
+  {
+    "declarations": [
+      "procedure SetTimeSpeedFactor(factor: Float)"
+    ],
+    "indexed_bytes": 48,
+    "prototype": "procedure SetTimeSpeedFactor(Factor:Single);stdcall;",
+    "size": 48,
+    "symbol": "ScriptMap81.SetTimeSpeedFactor",
+    "va": 6997508
+  },
+  {
+    "declarations": [
+      " function GetTotalTime(): Float"
+    ],
+    "indexed_bytes": 122,
+    "prototype": "function GetTotalTime:Single;stdcall;",
+    "size": 122,
+    "symbol": "ScriptMap81.GetTotalTime",
+    "va": 6997880
+  },
+  {
+    "declarations": [
+      " function GetGameTime(): Float"
+    ],
+    "indexed_bytes": 60,
+    "prototype": "function GetGameTime:Single;stdcall;",
+    "size": 60,
+    "symbol": "ScriptMap81.GetGameTime",
+    "va": 6998004
+  },
+  {
+    "declarations": [
+      "procedure SetGameTime(val: Float)"
+    ],
+    "indexed_bytes": 52,
+    "prototype": "procedure SetGameTime(Value:Single);stdcall;",
+    "size": 52,
+    "symbol": "ScriptMap81.SetGameTime",
+    "va": 6998064
+  },
+  {
+    "declarations": [
+      " function GetCadencerTimeMultiplier: Float"
+    ],
+    "indexed_bytes": 44,
+    "prototype": "function GetCadencerTimeMultiplier:Single;stdcall;",
+    "size": 44,
+    "symbol": "ScriptMap81.GetCadencerTimeMultiplier",
+    "va": 7027812
+  },
+  {
+    "declarations": [
+      "procedure SetCadencerTimeMultiplier(v: Float)"
+    ],
+    "indexed_bytes": 44,
+    "prototype": "procedure SetCadencerTimeMultiplier(Value:Single);stdcall;",
+    "size": 44,
+    "symbol": "ScriptMap81.SetCadencerTimeMultiplier",
+    "va": 7027856
+  },
+  {
+    "declarations": [
+      " function GetCadencerMode: Integer"
+    ],
+    "indexed_bytes": 33,
+    "prototype": "function GetCadencerMode:Integer;stdcall;",
+    "size": 33,
+    "symbol": "ScriptMap81.GetCadencerMode",
+    "va": 7027900
+  },
+  {
+    "declarations": [
+      "procedure GetPerformanceView(var atotal, arender, aprogress, alansend, alanrecv: Boolean)"
+    ],
+    "indexed_bytes": 115,
+    "prototype": "procedure GetPerformanceView(var OutTotal,OutRender,OutProgress,OutSend,OutReceive:Boolean);stdcall;",
+    "size": 115,
+    "symbol": "ScriptMap81.GetPerformanceView",
+    "va": 7028140
+  },
+  {
+    "declarations": [
+      "procedure SetFOWColor(r, g, b, a: Float)"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "procedure SetFOWColor(R,G,B,A:Single);stdcall;",
+    "size": 68,
+    "symbol": "ScriptMap81.SetFOWColor",
+    "va": 7046368
+  },
+  {
+    "declarations": [
+      "procedure AddFOWPlayers(hnd: Integer)"
+    ],
+    "indexed_bytes": 89,
+    "prototype": "procedure AddFOWPlayers(Handle:Integer);stdcall;",
+    "size": 89,
+    "symbol": "ScriptMap81.AddFOWPlayers",
+    "va": 7045736
+  },
+  {
+    "declarations": [
+      "procedure AddFOWObjects(hnd: Integer)"
+    ],
+    "indexed_bytes": 89,
+    "prototype": "procedure AddFOWObjects(Handle:Integer);stdcall;",
+    "size": 89,
+    "symbol": "ScriptMap81.AddFOWObjects",
+    "va": 7045864
+  },
+  {
+    "declarations": [
+      " function IsSegmentWallsIntersect(const x0, y0, x1, y1: Float; var xres, yres: Float): Boolean"
+    ],
+    "indexed_bytes": 106,
+    "prototype": "function IsSegmentWallsIntersect(X0,Y0,X1,Y1:Single;var RX,RY:Single):Boolean;stdcall;",
+    "size": 106,
+    "symbol": "ScriptMap81.IsSegmentWallsIntersect",
+    "va": 7021940
+  },
+  {
+    "declarations": [
+      " function GetWallExtentsByIndex(wallindex: Integer; var leftx, leftz, rightx, rightz: Float): Boolean"
+    ],
+    "indexed_bytes": 202,
+    "prototype": "function GetWallExtentsByIndex(Index:Integer;var LX,LZ,RX,RZ:Single):Boolean;stdcall;",
+    "size": 202,
+    "symbol": "ScriptMap81.GetWallExtentsByIndex",
+    "va": 7021736
+  },
+  {
+    "declarations": [
+      "procedure GetWallNearestPoint(const posx, posy: Float; var resx, resy: Float)"
+    ],
+    "indexed_bytes": 213,
+    "prototype": "procedure GetWallNearestPoint(X,Y:Single;var RX,RY:Single);stdcall;",
+    "size": 213,
+    "symbol": "ScriptMap81.GetWallNearestPoint",
+    "va": 7022048
+  },
+  {
+    "declarations": [
+      "procedure GetWallNearestPointAndIndex(const posx, posy: Float; var resx, resy: Float; var index: Integer)"
+    ],
+    "indexed_bytes": 231,
+    "prototype": "procedure GetWallNearestPointAndIndex(X,Y:Single;var RX,RY:Single;var Index:Integer);stdcall;",
+    "size": 231,
+    "symbol": "ScriptMap81.GetWallNearestPointAndIndex",
+    "va": 7022264
+  },
+  {
+    "declarations": [
+      " function IsPointInsideCastle(const posx, posy: Float): Boolean"
+    ],
+    "indexed_bytes": 67,
+    "prototype": "function IsPointInsideCastle(X,Y:Single):Boolean;stdcall;",
+    "size": 67,
+    "symbol": "ScriptMap81.IsPointInsideCastle",
+    "va": 7022496
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 19,
+    "prototype": "function TMapRegionView.ProgressName:AnsiString;",
+    "size": 19,
+    "symbol": "ScriptMapNative81.TMapRegionView.ProgressName",
+    "va": 7761260
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 9,
+    "prototype": "procedure TMapRegionView.SetProgressName(const Value:AnsiString);",
+    "size": 9,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetProgressName",
+    "va": 7761280
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 396,
+    "prototype": "procedure TMapRegionView.SaveBinary(Stream:TStream;Version:Integer);",
+    "size": 396,
+    "symbol": "ScriptMapNative81.TMapRegionView.SaveBinary",
+    "va": 7762276
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 570,
+    "prototype": "procedure TMapRegionView.LoadBinary(Stream:TStream;Version:Integer);",
+    "size": 584,
+    "symbol": "ScriptMapNative81.TMapRegionView.LoadBinary",
+    "va": 7762672
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 425,
+    "prototype": "procedure TMapRegionView.SaveText(Node:TMapRegionTextView);",
+    "size": 425,
+    "symbol": "ScriptMapNative81.TMapRegionView.SaveText",
+    "va": 7764564
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 805,
+    "prototype": "procedure TMapRegionView.LoadText(Node:TMapRegionTextView);",
+    "size": 818,
+    "symbol": "ScriptMapNative81.TMapRegionView.LoadText",
+    "va": 7763256
+  },
+  {
+    "declarations": [
+      "procedure GetDecalPositionByHandle(dechnd: Integer; var x, z: Float)"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "procedure GetDecalPositionByHandle(Handle:Integer;var OutX,OutZ:Single);stdcall;",
+    "size": 45,
+    "symbol": "ScriptMap81.GetDecalPositionByHandle",
+    "va": 7029596
+  },
+  {
+    "declarations": [
+      "procedure SetDecalPositionByHandle(dechnd: Integer; x, z: Float)"
+    ],
+    "indexed_bytes": 65,
+    "prototype": "procedure SetDecalPositionByHandle(Handle:Integer;X,Z:Single);stdcall;",
+    "size": 65,
+    "symbol": "ScriptMap81.SetDecalPositionByHandle",
+    "va": 7029644
+  },
+  {
+    "declarations": [
+      "procedure SetDecalParentHndByHandle(dechnd, parenthnd: Integer)"
+    ],
+    "indexed_bytes": 88,
+    "prototype": "procedure SetDecalParentHndByHandle(Handle,ParentHandle:Integer);stdcall;",
+    "size": 88,
+    "symbol": "ScriptMap81.SetDecalParentHndByHandle",
+    "va": 7029896
+  },
+  {
+    "declarations": [
+      " function PutDecalByName(const x, y: Float; const decalname: String): Integer"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "function PutDecalByName(X,Z:Single;const Name:AnsiString):Integer;stdcall;",
+    "size": 70,
+    "symbol": "ScriptMap81.PutDecalByName",
+    "va": 7026660
+  },
+  {
+    "declarations": [
+      "procedure GetDecalDataByHandle(dechnd: Integer; var w, h, x, z, texoff0, texoff1, scale0, scale1, texscale0, texscale1, texang, eps: Float; var texrot, texscale, texoff, texoffrot: Boolean; var libmat, decname: String)"
+    ],
+    "indexed_bytes": 238,
+    "prototype": "procedure GetDecalDataByHandle(Handle:Integer;var W,H,OutX,OutZ,OffsetX,OffsetY,ScaleX,ScaleY,TextureX,TextureY,Angle,Epsilon:Single;var Rotate,Scaling,Offset,OffsetRotation:Boolean;var MaterialName,Name:AnsiString);stdcall;",
+    "size": 238,
+    "symbol": "ScriptMap81.GetDecalDataByHandle",
+    "va": 7028844
+  },
+  {
+    "declarations": [
+      "procedure SetDecalDataByHandle(dechnd: Integer; w, h, x, z, texoff0, texoff1, scale0, scale1, texscale0, texscale1, texang, eps: Float; texrot, texscale, texoff, texoffrot: Boolean; libmat, decname: String)"
+    ],
+    "indexed_bytes": 344,
+    "prototype": "procedure SetDecalDataByHandle(Handle:Integer;W,H,X,Z,OffsetX,OffsetY,ScaleX,ScaleY,TextureX,TextureY,Angle,Epsilon:Single;Rotate,Scaling,Offset,OffsetRotation:Boolean;MaterialName,Name:AnsiString);stdcall;",
+    "size": 358,
+    "symbol": "ScriptMap81.SetDecalDataByHandle",
+    "va": 7029084
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 32,
+    "prototype": "function MapRegionContains(X,Y,MinX,MinY,MaxX,MaxY:Integer):Boolean;",
+    "size": 32,
+    "symbol": "ScriptMapNative81.MapRegionContains",
+    "va": 7761088
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 30,
+    "prototype": "procedure TMapRegionView.SetMaxX(Value:Single);",
+    "size": 30,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetMaxX",
+    "va": 7765540
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 30,
+    "prototype": "procedure TMapRegionView.SetMaxY(Value:Single);",
+    "size": 30,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetMaxY",
+    "va": 7765572
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 30,
+    "prototype": "procedure TMapRegionView.SetMinX(Value:Single);",
+    "size": 30,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetMinX",
+    "va": 7765604
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 30,
+    "prototype": "procedure TMapRegionView.SetMinY(Value:Single);",
+    "size": 30,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetMinY",
+    "va": 7765636
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 98,
+    "prototype": "function TMapRegionView.AddObject(Obj:TMapGameObjectView;CheckExisting:Boolean):Boolean;",
+    "size": 98,
+    "symbol": "ScriptMapNative81.TMapRegionView.AddObject",
+    "va": 7766008
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 130,
+    "prototype": "function TMapRegionView.Qualifies(Collision:TMapObjectCollisionView):Boolean;",
+    "size": 130,
+    "symbol": "ScriptMapNative81.TMapRegionView.Qualifies",
+    "va": 7767288
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 171,
+    "prototype": "function TMapRegionView.IndexOfNamedObject(const PlayerName,ObjectName:AnsiString):Integer;",
+    "size": 188,
+    "symbol": "ScriptMapNative81.TMapRegionView.IndexOfNamedObject",
+    "va": 7768856
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 128,
+    "prototype": "function TMapRegionView.IndexOfNamedGroup(const PlayerName,GroupName:AnsiString):Integer;",
+    "size": 128,
+    "symbol": "ScriptMapNative81.TMapRegionView.IndexOfNamedGroup",
+    "va": 7769196
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 28,
+    "prototype": "function TMapRegionView.HasNamedObject(const PlayerName,Name:AnsiString):Boolean;",
+    "size": 28,
+    "symbol": "ScriptMapNative81.TMapRegionView.HasNamedObject",
+    "va": 7768780
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 28,
+    "prototype": "function TMapRegionView.HasNamedGroup(const PlayerName,Name:AnsiString):Boolean;",
+    "size": 28,
+    "symbol": "ScriptMapNative81.TMapRegionView.HasNamedGroup",
+    "va": 7769120
+  },
+  {
+    "declarations": [
+      " function GetCountMeshesOfObjectByIndex(const racename: String; index: Integer): Integer"
+    ],
+    "indexed_bytes": 88,
+    "prototype": "function GetCountMeshesOfObjectByIndex(const RaceName:AnsiString;Index:Integer):Integer;stdcall;",
+    "size": 88,
+    "symbol": "ScriptMap81.GetCountMeshesOfObjectByIndex",
+    "va": 6989756
+  },
+  {
+    "declarations": [
+      " function GetMeshNameOfObjectByIndex(const racename: String; index: Integer; indexmesh: Integer): String"
+    ],
+    "indexed_bytes": 111,
+    "prototype": "function GetMeshNameOfObjectByIndex(const RaceName:AnsiString;Index:Integer;MeshIndex:Integer):AnsiString;stdcall;",
+    "size": 111,
+    "symbol": "ScriptMap81.GetMeshNameOfObjectByIndex",
+    "va": 6989892
+  },
+  {
+    "declarations": [
+      " function GetMeshUseableOfObjectByIndex(const racename: String; index: Integer; indexmesh: Integer): Boolean"
+    ],
+    "indexed_bytes": 95,
+    "prototype": "function GetMeshUseableOfObjectByIndex(const RaceName:AnsiString;Index:Integer;MeshIndex:Integer):Boolean;stdcall;",
+    "size": 95,
+    "symbol": "ScriptMap81.GetMeshUseableOfObjectByIndex",
+    "va": 6990004
+  },
+  {
+    "declarations": [
+      " function GetCountUseableMaterialsOfObjectByIndex(const racename: String; index: Integer; indexmesh: Integer): Integer"
+    ],
+    "indexed_bytes": 126,
+    "prototype": "function GetCountUseableMaterialsOfObjectByIndex(const RaceName:AnsiString;Index:Integer;MeshIndex:Integer):Integer;stdcall;",
+    "size": 126,
+    "symbol": "ScriptMap81.GetCountUseableMaterialsOfObjectByIndex",
+    "va": 6990100
+  },
+  {
+    "declarations": [
+      " function GetVisibleAtDesignTimeOfObjectByIndex(const racename: String; index: Integer): Boolean"
+    ],
+    "indexed_bytes": 95,
+    "prototype": "function GetVisibleAtDesignTimeOfObjectByIndex(const RaceName:AnsiString;Index:Integer):Boolean;stdcall;",
+    "size": 95,
+    "symbol": "ScriptMap81.GetVisibleAtDesignTimeOfObjectByIndex",
+    "va": 6990408
+  },
+  {
+    "declarations": [
+      " function GetUseableMaterialNameOfObjectByIndex(const racename: String; index: Integer; indexmesh: Integer; indexmaterial: Integer): String"
+    ],
+    "indexed_bytes": 178,
+    "prototype": "function GetUseableMaterialNameOfObjectByIndex(const RaceName:AnsiString;Index:Integer;MeshIndex,MaterialIndex:Integer):AnsiString;stdcall;",
+    "size": 178,
+    "symbol": "ScriptMap81.GetUseableMaterialNameOfObjectByIndex",
+    "va": 6990228
+  },
+  {
+    "declarations": [
+      "procedure SetTextureFilteringQuality(const val: String)"
+    ],
+    "indexed_bytes": 116,
+    "prototype": "procedure SetTextureFilteringQuality(const Value:AnsiString);stdcall;",
+    "size": 116,
+    "symbol": "ScriptMap81.SetTextureFilteringQuality",
+    "va": 7011296
+  },
+  {
+    "declarations": [
+      "procedure SetAntiAliasing(const val: String)"
+    ],
+    "indexed_bytes": 53,
+    "prototype": "procedure SetAntiAliasing(const Value:AnsiString);stdcall;",
+    "size": 53,
+    "symbol": "ScriptMap81.SetAntiAliasing",
+    "va": 7011412
+  },
+  {
+    "declarations": [
+      "procedure SetVSyncMode(const val: String)"
+    ],
+    "indexed_bytes": 56,
+    "prototype": "procedure SetVSyncMode(const Value:AnsiString);stdcall;",
+    "size": 56,
+    "symbol": "ScriptMap81.SetVSyncMode",
+    "va": 7011616
+  },
+  {
+    "declarations": [
+      " function GetTextureFilteringQuality: String"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "function GetTextureFilteringQuality:AnsiString;stdcall;",
+    "size": 75,
+    "symbol": "ScriptMap81.GetTextureFilteringQuality",
+    "va": 7011468
+  },
+  {
+    "declarations": [
+      " function GetAntiAliasing: String"
+    ],
+    "indexed_bytes": 72,
+    "prototype": "function GetAntiAliasing:AnsiString;stdcall;",
+    "size": 72,
+    "symbol": "ScriptMap81.GetAntiAliasing",
+    "va": 7011544
+  },
+  {
+    "declarations": [
+      " function GetVSyncMode: String"
+    ],
+    "indexed_bytes": 76,
+    "prototype": "function GetVSyncMode:AnsiString;stdcall;",
+    "size": 76,
+    "symbol": "ScriptMap81.GetVSyncMode",
+    "va": 7011672
+  },
+  {
+    "declarations": [
+      "procedure SetDisplayMode(const mode: String)"
+    ],
+    "indexed_bytes": 63,
+    "prototype": "procedure SetDisplayMode(const Value:AnsiString);stdcall;",
+    "size": 63,
+    "symbol": "ScriptMap81.SetDisplayMode",
+    "va": 7007740
+  },
+  {
+    "declarations": [
+      " function GetDisplayMode: String"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetDisplayMode:AnsiString;stdcall;",
+    "size": 42,
+    "symbol": "ScriptMap81.GetDisplayMode",
+    "va": 7007804
+  },
+  {
+    "declarations": [
+      "procedure SetSeasonType(index: integer)"
+    ],
+    "indexed_bytes": 103,
+    "prototype": "procedure SetSeasonType(Index:Integer);stdcall;",
+    "size": 103,
+    "symbol": "ScriptMap81.SetSeasonType",
+    "va": 6998172
+  },
+  {
+    "declarations": [
+      "procedure SetProjectModeInt(const mode: Integer)"
+    ],
+    "indexed_bytes": 161,
+    "prototype": "procedure SetProjectModeInt(Value:Integer);stdcall;",
+    "size": 161,
+    "symbol": "ScriptMap81.SetProjectModeInt",
+    "va": 6989096
+  },
+  {
+    "declarations": [
+      "procedure SetProjectMode(const mode: String)"
+    ],
+    "indexed_bytes": 203,
+    "prototype": "procedure SetProjectMode(const Value:AnsiString);stdcall;",
+    "size": 203,
+    "symbol": "ScriptMap81.SetProjectMode",
+    "va": 6988860
+  },
+  {
+    "declarations": [
+      " function ApplicationInvalidate(const framespersecond: Float): Boolean"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "function ApplicationInvalidate(FramesPerSecond:Single):Boolean;stdcall;",
+    "size": 87,
+    "symbol": "ScriptMap81.ApplicationInvalidate",
+    "va": 7030408
+  },
+  {
+    "declarations": [
+      " function GetStretchBrushAngleByDir(dirx, diry: Float): Float"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "function GetStretchBrushAngleByDir(X,Y:Single):Single;stdcall;",
+    "size": 87,
+    "symbol": "ScriptMap81.GetStretchBrushAngleByDir",
+    "va": 6992172
+  },
+  {
+    "declarations": [
+      "procedure GetStretchBrushDirByAngle(angle: Float; var dirx: Float; var diry: Float)"
+    ],
+    "indexed_bytes": 90,
+    "prototype": "procedure GetStretchBrushDirByAngle(Angle:Single;var X,Y:Single);stdcall;",
+    "size": 90,
+    "symbol": "ScriptMap81.GetStretchBrushDirByAngle",
+    "va": 6992260
+  },
+  {
+    "declarations": [
+      " function GetStretchBrushTestPriorityOption: String"
+    ],
+    "indexed_bytes": 86,
+    "prototype": "function GetStretchBrushTestPriorityOption:AnsiString;stdcall;",
+    "size": 86,
+    "symbol": "ScriptMap81.GetStretchBrushTestPriorityOption",
+    "va": 6992456
+  },
+  {
+    "declarations": [
+      "procedure SetStretchBrushTestPriorityOption(val: String)"
+    ],
+    "indexed_bytes": 127,
+    "prototype": "procedure SetStretchBrushTestPriorityOption(Value:AnsiString);stdcall;",
+    "size": 127,
+    "symbol": "ScriptMap81.SetStretchBrushTestPriorityOption",
+    "va": 6992544
+  },
+  {
+    "declarations": [
+      " function GetLocaleTableListItemByIndex(const ind: Integer; const skey: String): String"
+    ],
+    "indexed_bytes": 60,
+    "prototype": "function GetLocaleTableListItemByIndex(Index:Integer;const Key:AnsiString):AnsiString;stdcall;",
+    "size": 60,
+    "symbol": "ScriptMap81.GetLocaleTableListItemByIndex",
+    "va": 7005904
+  },
+  {
+    "declarations": [
+      " function GetLocaleTableListItemByID(const sid, skey: String): String"
+    ],
+    "indexed_bytes": 60,
+    "prototype": "function GetLocaleTableListItemByID(const Id,Key:AnsiString):AnsiString;stdcall;",
+    "size": 60,
+    "symbol": "ScriptMap81.GetLocaleTableListItemByID",
+    "va": 7005964
+  },
+  {
+    "declarations": [
+      "procedure SaveLocaleTableList(const ind: Integer; const filename: String)"
+    ],
+    "indexed_bytes": 314,
+    "prototype": "procedure SaveLocaleTableList(Index:Integer;const FileName:AnsiString);stdcall;",
+    "size": 328,
+    "symbol": "ScriptMap81.SaveLocaleTableList",
+    "va": 7006300
+  },
+  {
+    "declarations": [
+      "function GetCurrentAIRegionHandle: Integer)"
+    ],
+    "indexed_bytes": 33,
+    "prototype": "function GetCurrentAIRegionHandle:Integer;stdcall;",
+    "size": 33,
+    "symbol": "ScriptMap81.GetCurrentAIRegionHandle",
+    "va": 7008040
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 309,
+    "prototype": "procedure TMapRegionView.SetBounds(X0,Y0,X1,Y1:Single);",
+    "size": 309,
+    "symbol": "ScriptMapNative81.TMapRegionView.SetBounds",
+    "va": 7765668
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 265,
+    "prototype": "function TMapTrackNodesView.Reachable(First,Last:TMapTrackNodeView):Boolean;",
+    "size": 265,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.Reachable",
+    "va": 8279804
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 141,
+    "prototype": "function TMapTrackNodesView.ConeContains(Node:TMapTrackNodeView;X,Z:Single):Boolean;",
+    "size": 141,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.ConeContains",
+    "va": 8281700
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 188,
+    "prototype": "function TMapTrackNodesView.Nearest(Tag:Integer;X,Z:Single):TMapTrackNodeView;",
+    "size": 188,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.Nearest",
+    "va": 8280208
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 195,
+    "prototype": "procedure TMapTrackNodesView.MakeBidirectional;",
+    "size": 195,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.MakeBidirectional",
+    "va": 8277812
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 1035,
+    "prototype": "function TMapTrackNodesView.FindPath(First,Last:Integer;Option:Boolean):Boolean;",
+    "size": 1035,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.FindPath",
+    "va": 8278692
+  },
+  {
+    "declarations": [
+      "procedure GetResourceTexturesLODBias(matname, matlib: String; gohnd: Integer; var enabled: Boolean; var min, max: Float; var baselevel, maxlevel: Integer)"
+    ],
+    "indexed_bytes": 235,
+    "prototype": "procedure GetResourceTexturesLODBias(Name,LibraryName:AnsiString;Handle:Integer;var Enabled:Boolean;var Minimum,Maximum:Single;var BaseLevel,MaxLevel:Integer);stdcall;",
+    "size": 235,
+    "symbol": "ScriptMap81.GetResourceTexturesLODBias",
+    "va": 7031296
+  },
+  {
+    "declarations": [
+      "procedure SetResourceTexturesLODBias(matname, matlib: String; gohnd: Integer; enabled: Boolean; min, max: Float; baselevel, maxlevel: Integer)"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "procedure SetResourceTexturesLODBias(Name,LibraryName:AnsiString;Handle:Integer;Enabled:Boolean;Minimum,Maximum:Single;BaseLevel,MaxLevel:Integer);stdcall;",
+    "size": 245,
+    "symbol": "ScriptMap81.SetResourceTexturesLODBias",
+    "va": 7031532
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 667,
+    "prototype": "procedure TMapHeightValuesView.RefreshTexture;",
+    "size": 667,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.RefreshTexture",
+    "va": 8582604
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 158,
+    "prototype": "procedure TMapHeightValuesView.SetCornerTile(X,Y:Integer;Value:Byte);",
+    "size": 158,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.SetCornerTile",
+    "va": 8595128
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 77,
+    "prototype": "procedure TMapGridView.SetCellSize(Value:Single);",
+    "size": 77,
+    "symbol": "ScriptMapNative81.TMapGridView.SetCellSize",
+    "va": 7573664
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 375,
+    "prototype": "procedure TMapGridView.SetDimensions(Width,Height:Integer;Resolution:Byte;UnusedCellSize:Single);",
+    "size": 375,
+    "symbol": "ScriptMapNative81.TMapGridView.SetDimensions",
+    "va": 7575692
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 358,
+    "prototype": "procedure TMapGridView.ResetDimensions(Width,Height:Integer;Resolution:Byte;UnusedCellSize:Single);",
+    "size": 358,
+    "symbol": "ScriptMapNative81.TMapGridView.ResetDimensions",
+    "va": 7576068
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 105,
+    "prototype": "procedure TMapGridView.RefreshDimensions(Width,Height:Integer;Option:Boolean);",
+    "size": 105,
+    "symbol": "ScriptMapNative81.TMapGridView.RefreshDimensions",
+    "va": 7576428
+  },
+  {
+    "declarations": [
+      "procedure GetGroupsListInArea(x: Float; y: Float; width: Float; height: Float)"
+    ],
+    "indexed_bytes": 126,
+    "prototype": "procedure GetGroupsListInArea(X,Y,Width,Height:Single);stdcall;",
+    "size": 126,
+    "symbol": "ScriptMap81.GetGroupsListInArea",
+    "va": 6704196
+  },
+  {
+    "declarations": [
+      " function GetGroupsListGroupHandleByIndex(aindex: Integer): Integer"
+    ],
+    "indexed_bytes": 53,
+    "prototype": "function GetGroupsListGroupHandleByIndex(Index:Integer):Integer;stdcall;",
+    "size": 53,
+    "symbol": "ScriptMap81.GetGroupsListGroupHandleByIndex",
+    "va": 6704340
+  },
+  {
+    "declarations": [
+      " function MapUniqueGOListByIndex(index : Integer) : Integer"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "function MapUniqueGOListByIndex(Index:Integer):Integer;stdcall;",
+    "size": 70,
+    "symbol": "ScriptMap81.MapUniqueGOListByIndex",
+    "va": 6861304
+  },
+  {
+    "declarations": [
+      " function GetMapNextUniqId: Integer"
+    ],
+    "indexed_bytes": 160,
+    "prototype": "function GetMapNextUniqId:Integer;stdcall;",
+    "size": 160,
+    "symbol": "ScriptMap81.GetMapNextUniqId",
+    "va": 6861376
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectsInArea(const x, y: Integer; const rad: Float; playername: String)"
+    ],
+    "indexed_bytes": 173,
+    "prototype": "procedure GetGameObjectsInArea(X,Y:Integer;Radius:Single;PlayerName:AnsiString);stdcall;",
+    "size": 173,
+    "symbol": "ScriptMap81.GetGameObjectsInArea",
+    "va": 7018700
+  },
+  {
+    "declarations": [
+      " function IsChildInCircle(const centerx, centery, radius: Float; const playername, basename: String): Boolean"
+    ],
+    "indexed_bytes": 88,
+    "prototype": "function IsChildInCircle(X,Y,Radius:Single;const PlayerName,Base:AnsiString):Boolean;stdcall;",
+    "size": 88,
+    "symbol": "ScriptMap81.IsChildInCircle",
+    "va": 7019500
+  },
+  {
+    "declarations": [
+      " function IsDecalInCircle(const centerx, centery, radius: Float; const materialname: String): Boolean"
+    ],
+    "indexed_bytes": 63,
+    "prototype": "function IsDecalInCircle(X,Y,Radius:Single;const Material:AnsiString):Boolean;stdcall;",
+    "size": 63,
+    "symbol": "ScriptMap81.IsDecalInCircle",
+    "va": 7019592
+  },
+  {
+    "declarations": [
+      "procedure GetDecalsInArea(const x, y: Integer; const rad: Float)"
+    ],
+    "indexed_bytes": 202,
+    "prototype": "procedure GetDecalsInArea(X,Y:Integer;Radius:Single);stdcall;",
+    "size": 202,
+    "symbol": "ScriptMap81.GetDecalsInArea",
+    "va": 7019292
+  },
+  {
+    "declarations": [
+      " function GetMapCollisionTag(x, y : Float; buselayers: Boolean): Integer"
+    ],
+    "indexed_bytes": 306,
+    "prototype": "function GetMapCollisionTag(X,Y:Single;UseLayers:Boolean):Integer;stdcall;",
+    "size": 306,
+    "symbol": "ScriptMap81.GetMapCollisionTag",
+    "va": 6855716
+  },
+  {
+    "declarations": [
+      "procedure StandPatternWithAngle(const plhandle: Integer; const patternname: String; const standx, standz, rotangle, minangle, maxangle: Float)"
+    ],
+    "indexed_bytes": 94,
+    "prototype": "procedure StandPatternWithAngle(Handle:Integer;const PatternName:AnsiString;X,Z,Angle,MinAngle,MaxAngle:Single);stdcall;",
+    "size": 94,
+    "symbol": "ScriptMap81.StandPatternWithAngle",
+    "va": 7022712
+  },
+  {
+    "declarations": [
+      " function StandPatternAdv(const plhandle: Integer; const patternname: String; const standx, standz, rotangle: Float; makegr, movetopar: Boolean; grname, parbase: String; parind: Integer): Integer"
+    ],
+    "indexed_bytes": 525,
+    "prototype": "function StandPatternAdv(Handle:Integer;const PatternName:AnsiString;X,Z,Angle:Single;MakeGroup,MoveToParent:Boolean;GroupName,ParentBase:AnsiString;ParentIndex:Integer):Integer;stdcall;",
+    "size": 543,
+    "symbol": "ScriptMap81.StandPatternAdv",
+    "va": 7022896
+  },
+  {
+    "declarations": [
+      " function StandPatternWithAngleAdv(const plhandle: Integer; const patternname: String; const standx, standz, rotangle, minangle, maxangle: Float; makegr, movetopar: Boolean; grname, parbase: String; parind: Integer): Integer"
+    ],
+    "indexed_bytes": 531,
+    "prototype": "function StandPatternWithAngleAdv(Handle:Integer;const PatternName:AnsiString;X,Z,Angle,MinAngle,MaxAngle:Single;MakeGroup,MoveToParent:Boolean;GroupName,ParentBase:AnsiString;ParentIndex:Integer):Integer;stdcall;",
+    "size": 549,
+    "symbol": "ScriptMap81.StandPatternWithAngleAdv",
+    "va": 7023456
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 21,
+    "prototype": "procedure TMapRegionView.ClearGroups;",
+    "size": 21,
+    "symbol": "ScriptMapNative81.TMapRegionView.ClearGroups",
+    "va": 7766196
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 89,
+    "prototype": "procedure TMapRegionsView.LoadText(Node:TMapRegionTextView);",
+    "size": 89,
+    "symbol": "ScriptMapNative81.TMapRegionsView.LoadText",
+    "va": 7769928
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 84,
+    "prototype": "procedure TMapRegionsView.SaveText(Node:TMapRegionTextView);",
+    "size": 84,
+    "symbol": "ScriptMapNative81.TMapRegionsView.SaveText",
+    "va": 7770040
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 52,
+    "prototype": "procedure TMapAIView.LoadText(Node:TMapRegionTextView);",
+    "size": 52,
+    "symbol": "ScriptMapNative81.TMapAIView.LoadText",
+    "va": 7770664
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 46,
+    "prototype": "procedure TMapAIView.SaveText(Node:TMapRegionTextView);",
+    "size": 46,
+    "symbol": "ScriptMapNative81.TMapAIView.SaveText",
+    "va": 7770756
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 79,
+    "prototype": "procedure TMapAIView.RemoveObjectGroups(Obj:TMapGameObjectView);",
+    "size": 79,
+    "symbol": "ScriptMapNative81.TMapAIView.RemoveObjectGroups",
+    "va": 7770972
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 60,
+    "prototype": "procedure TMapAIView.UpdateObject(Obj:TMapGameObjectView;Notify:Boolean);",
+    "size": 60,
+    "symbol": "ScriptMapNative81.TMapAIView.UpdateObject",
+    "va": 7771052
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 80,
+    "prototype": "procedure TMapAIView.ScanRegions;",
+    "size": 80,
+    "symbol": "ScriptMapNative81.TMapAIView.ScanRegions",
+    "va": 7771112
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 150,
+    "prototype": "function TMapProfileCatalogView.NormalizeName(const Name:AnsiString):AnsiString;",
+    "size": 150,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.NormalizeName",
+    "va": 7566212
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 103,
+    "prototype": "function TMapProfileCatalogView.BasePath:AnsiString;",
+    "size": 114,
+    "symbol": "ScriptMapNative81.TMapProfileCatalogView.BasePath",
+    "va": 7566488
+  },
+  {
+    "declarations": [
+      " function GetRadiusBoxOfObjectByIndex(const racename: String; index: Integer): Float"
+    ],
+    "indexed_bytes": 239,
+    "prototype": "function GetRadiusBoxOfObjectByIndex(const RaceName:AnsiString;Index:Integer):Single;stdcall;",
+    "size": 239,
+    "symbol": "ScriptMap81.GetRadiusBoxOfObjectByIndex",
+    "va": 6989516
+  },
+  {
+    "declarations": [
+      "procedure ProjectLoadLodActorsAndMaterials(const race, base: String)"
+    ],
+    "indexed_bytes": 295,
+    "prototype": "procedure ProjectLoadLodActorsAndMaterials(const RaceName,Base:AnsiString);stdcall;",
+    "size": 310,
+    "symbol": "ScriptMap81.ProjectLoadLodActorsAndMaterials",
+    "va": 6998352
+  },
+  {
+    "declarations": [
+      "procedure ProjectLoadPFXMaterial(const libmat: String)"
+    ],
+    "indexed_bytes": 128,
+    "prototype": "procedure ProjectLoadPFXMaterial(const Name:AnsiString);stdcall;",
+    "size": 128,
+    "symbol": "ScriptMap81.ProjectLoadPFXMaterial",
+    "va": 6998708
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSortRayCastList"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "procedure GameObjectSortRayCastList;stdcall;",
+    "size": 70,
+    "symbol": "ScriptMap81.GameObjectSortRayCastList",
+    "va": 6991148
+  },
+  {
+    "declarations": [
+      " function GameObjectRayCastMouseRay: Integer"
+    ],
+    "indexed_bytes": 163,
+    "prototype": "function GameObjectRayCastMouseRay:Integer;stdcall;",
+    "size": 163,
+    "symbol": "ScriptMap81.GameObjectRayCastMouseRay",
+    "va": 6990640
+  },
+  {
+    "declarations": [
+      "function GetRayCastIntersectGameObject(start_x, start_y, start_z: Float; end_x, end_y, end_z: Float; var int_x, int_y, int_z: Float): Integer"
+    ],
+    "indexed_bytes": 166,
+    "prototype": "function GetRayCastIntersectGameObject(X0,Y0,Z0,X1,Y1,Z1:Single;var HitX,HitY,HitZ:Single):Integer;stdcall;",
+    "size": 166,
+    "symbol": "ScriptMap81.GetRayCastIntersectGameObject",
+    "va": 6991576
+  },
+  {
+    "declarations": [
+      "function GetRayCastIntersectGameObjectFromMouseRay(): Integer"
+    ],
+    "indexed_bytes": 257,
+    "prototype": "function GetRayCastIntersectGameObjectFromMouseRay:Integer;stdcall;",
+    "size": 257,
+    "symbol": "ScriptMap81.GetRayCastIntersectGameObjectFromMouseRay",
+    "va": 6991316
+  },
+  {
+    "declarations": [
+      "procedure ScreenToWorldRayCast(ascreenx, ascreeny: Integer; var arayx, arayy, arayz: Float)"
+    ],
+    "indexed_bytes": 343,
+    "prototype": "procedure ScreenToWorldRayCast(X,Y:Integer;var HitX,HitY,HitZ:Single);stdcall;",
+    "size": 343,
+    "symbol": "ScriptMap81.ScreenToWorldRayCast",
+    "va": 6990804
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 191,
+    "prototype": "procedure TMapTrackNodesView.BuildLinks;",
+    "size": 204,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.BuildLinks",
+    "va": 8277608
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 130,
+    "prototype": "function TMapTrackNodesView.PathForPoints(const First,Last:TMapVector3;Append:Boolean;FirstTag,LastTag:Integer):Boolean;",
+    "size": 130,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.PathForPoints",
+    "va": 8280076
+  },
+  {
+    "declarations": [
+      "procedure DecalSetManagerBuildConnections(decalsetname: String; switched, modifypatternmap, updatehorizontexture: Boolean; randkey: Integer)"
+    ],
+    "indexed_bytes": 179,
+    "prototype": "procedure DecalSetManagerBuildConnections(Name:AnsiString;Switched,ModifyPattern,UpdateHorizon:Boolean;Key:Integer);stdcall;",
+    "size": 179,
+    "symbol": "ScriptMap81.DecalSetManagerBuildConnections",
+    "va": 7028296
+  },
+  {
+    "declarations": [
+      "procedure DecalSetManagerBuildConnections64(decalsetname: String; switched, modifypatternmap, updatehorizontexture: Boolean; randkey0, randkey1: Integer)"
+    ],
+    "indexed_bytes": 194,
+    "prototype": "procedure DecalSetManagerBuildConnections64(Name:AnsiString;Switched,ModifyPattern,UpdateHorizon:Boolean;Low,High:Integer);stdcall;",
+    "size": 194,
+    "symbol": "ScriptMap81.DecalSetManagerBuildConnections64",
+    "va": 7028476
+  },
+  {
+    "declarations": [
+      "procedure ResetPatternMap(const val: Boolean)"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "procedure ResetPatternMap(Value:Boolean);stdcall;",
+    "size": 113,
+    "symbol": "ScriptMap81.ResetPatternMap",
+    "va": 7024540
+  },
+  {
+    "declarations": [
+      "procedure PaintTerrain(const x, y: Float; const tilebrush, cliffbrush, waterbrush: Integer; const ramp: Boolean; const cliffapply, level, size: Integer; const round, reproduce: Boolean)"
+    ],
+    "indexed_bytes": 107,
+    "prototype": "procedure PaintTerrain(X,Y:Single;Tile,Cliff,Water:Integer;Ramp:Boolean;CliffApply,Level,Size:Integer;Round,Reproduce:Boolean);stdcall;",
+    "size": 107,
+    "symbol": "ScriptMap81.PaintTerrain",
+    "va": 7024984
+  },
+  {
+    "declarations": [
+      " function GetArrowAngle(startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordsx: Float; targetcoordsy: Float; targetcoordsz: Float; speed: Float): Float"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "function GetArrowAngle(X0,Y0,Z0,X1,Y1,Z1,Speed:Single):Single;stdcall;",
+    "size": 75,
+    "symbol": "ScriptMap81.GetArrowAngle",
+    "va": 6987720
+  },
+  {
+    "declarations": [
+      "procedure DestroyDecalByHandle(const dhandle: Integer)"
+    ],
+    "indexed_bytes": 31,
+    "prototype": "procedure DestroyDecalByHandle(Handle:Integer);stdcall;",
+    "size": 31,
+    "symbol": "ScriptMap81.DestroyDecalByHandle",
+    "va": 7026732
+  },
+  {
+    "declarations": [
+      "procedure SLogicFrmRotateGetPosition(var posx: Float; var posy: Float; var posz: Float)"
+    ],
+    "indexed_bytes": 104,
+    "prototype": "procedure SLogicFrmRotateGetPosition(var X,Y,Z:Single);stdcall;",
+    "size": 104,
+    "symbol": "ScriptMap81.SLogicFrmRotateGetPosition",
+    "va": 6919944
+  },
+  {
+    "declarations": [
+      "procedure SLogicFrmRotateGetDirection(var dirx: Float; var diry: Float; var dirz: Float)"
+    ],
+    "indexed_bytes": 104,
+    "prototype": "procedure SLogicFrmRotateGetDirection(var X,Y,Z:Single);stdcall;",
+    "size": 104,
+    "symbol": "ScriptMap81.SLogicFrmRotateGetDirection",
+    "va": 6920464
+  },
+  {
+    "declarations": [
+      "procedure SLogicGetTrackPointByIndex(const ind: Integer; var posx, posy: Float)"
+    ],
+    "indexed_bytes": 135,
+    "prototype": "procedure SLogicGetTrackPointByIndex(const Index:Integer;var X,Y:Single);stdcall;",
+    "size": 135,
+    "symbol": "ScriptMap81.SLogicGetTrackPointByIndex",
+    "va": 6919520
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 157,
+    "prototype": "procedure TMapTrackNodesView.TrimStart(const First:TMapVector3);",
+    "size": 157,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.TrimStart",
+    "va": 8281464
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 146,
+    "prototype": "procedure TMapTrackNodesView.RandomizeOriginalPositions;",
+    "size": 146,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.RandomizeOriginalPositions",
+    "va": 8280396
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 187,
+    "prototype": "function TMapTrackNodesView.AddAtPosition(const Category:AnsiString;Tag:Integer;X,Y,Z:Single;Merge:Boolean):TMapTrackNodeView;",
+    "size": 187,
+    "symbol": "ScriptMapNative81.TMapTrackNodesView.AddAtPosition",
+    "va": 8276900
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 360,
+    "prototype": "function TMapHeightValuesView.PatternSlope(X,Y,Step:Integer):Single;",
+    "size": 360,
+    "symbol": "ScriptMapNative81.TMapHeightValuesView.PatternSlope",
+    "va": 8595648
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 38,
+    "prototype": "function PatternRadius(Radius:Byte):Integer;",
+    "size": 38,
+    "symbol": "ScriptMapNative81.PatternRadius",
+    "va": 8576968
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 55,
+    "prototype": "procedure PatternSpan(Index:Integer;Radius:Byte;var First,Last:Integer);",
+    "size": 55,
+    "symbol": "ScriptMapNative81.PatternSpan",
+    "va": 8577012
+  },
+  {
+    "declarations": [],
+    "indexed_bytes": 54,
+    "prototype": "function PatternCenter(Index:Integer):Single;",
+    "size": 54,
+    "symbol": "ScriptMapNative81.PatternCenter",
+    "va": 8577068
+  }
+]
