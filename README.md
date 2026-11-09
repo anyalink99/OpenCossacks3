@@ -45,15 +45,15 @@ Shared claims проверены на локальном bare remote и двух
 
 ## Прогресс восстановления
 
-**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,626600046% байтов
+**Обновлено: 8 ноября 2026.** Проверенный Pascal покрывает **21,643749053% байтов
 индексированных функций** с учётом отдельных экспериментов. Это точная метрика покрытия исходниками, а не процент
 затраченного времени или готовности всей игры.
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля байтов индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке `recovered/` | 5 886 | 643 379 | 21,465586212% |
+| Pascal в основной сборке `recovered/` | 5 887 | 643 893 | 21,482735220% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161% |
-| **Всего проверено из Pascal, без повторов** | **5 966** | **648 205** | **21,626600046%** |
+| **Всего проверено из Pascal, без повторов** | **5 967** | **648 719** | **21,643749053%** |
 | Готовые библиотечные DCU, отдельно от восстановленных исходников | 94 | 4 115 | 0,137% |
 | Весь текущий индекс функций | 22 368 | 2 997 258 | 100% |
 
@@ -99,7 +99,7 @@ Environment colours62 adds28 complete finally continuation bytes.
 Полный обход 22 368 входов и точная пересборка EXE не доказывают полноту обнаружения
 функций. Аудит и версионирование индекса — отдельная будущая задача; текущий
 порог использует прежний знаменатель. За пределами индекса остаются код и данные, поэтому
-21,626600046% нельзя считать точным процентом восстановления всего EXE.
+21,643749053% нельзя считать точным процентом восстановления всего EXE.
 
 Новая пачка сохранений и повторов добавляет **100 полное тело / 4 296 indexed bytes**:
 пакетные кодеки и конструктор, загрузку записи повтора, сброс менеджера, пул пакетов,
@@ -1888,3 +1888,29 @@ unwinding, PE entry and game execution are not established. This closes the sele
 contact production family, not the full XGroup updater or subsystem.
 [API and ownership](decomp/recovered/pascal-group-producer-74/README.md),
 [proof and behavior scope](decomp/experiments/group-producer-74/README.md).
+
+
+### Group contact distance and real native geometry pilot (batch75)
+
+One complete Pascal body adds **514 unique indexed and owned bytes**. Total
+**5,967 bodies /648,719 indexed /661,757 owned =21.643749053%**; main build
+**5,887 bodies /643,893 indexed /656,931 owned =21.482735220%**. Four existing232-byte
+corners are freshly re-proved zero-credit dependencies. The denominator and13,038
+outside-index bytes are unchanged. Quarter298 and plane77 remain deferred for
+strict stack-frame mismatches; no unproved body or placeholder receives credit.
+
+The distance API reuses existing typed borrowed views, with fresh size/offset,
+native TXGroup432-byte ownership-boundary, full Pascal/MAP/CFG/SEH/HIGHLOW and
+10 negative controls. Fresh source CPU passes970 finite scenarios /1,363,382
+assertions using eight source-only bridges to real native helpers, no geometry
+result models. Owned full-image execution patches no function entry or clock cell.
+A real Pascal overlap-class edit changes exactly two complete EXE bytes; the
+altitude-overlap result changes0→5. Both complete images pass970 scenarios.
+
+This is a bounded real-native pilot, not whole-subsystem completion: only scalar,
+finite, precomputed/zero-grid frames are established. Active grid recomputation,
+owning lifetime, nonfinite/degenerate inputs, exception unwinding, natural frames,
+PE entry and installed game execution are excluded. Prior producer tests retain
+their explicitly documented service models.
+[API/ownership/commands](decomp/recovered/pascal-contact-geometry-75/README.md),
+[proof and exact behavior scope](decomp/experiments/contact-geometry-75/README.md).

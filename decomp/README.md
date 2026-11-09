@@ -843,3 +843,29 @@ unwinding, PE entry and game execution are not established. This closes the sele
 contact production family, not the full XGroup updater or subsystem.
 [API and ownership](recovered/pascal-group-producer-74/README.md),
 [proof and behavior scope](experiments/group-producer-74/README.md).
+
+
+### Group contact distance and real native geometry pilot (batch75)
+
+One complete Pascal body adds **514 unique indexed and owned bytes**. Total
+**5,967 bodies /648,719 indexed /661,757 owned =21.643749053%**; main build
+**5,887 bodies /643,893 indexed /656,931 owned =21.482735220%**. Four existing232-byte
+corners are freshly re-proved zero-credit dependencies. The denominator and13,038
+outside-index bytes are unchanged. Quarter298 and plane77 remain deferred for
+strict stack-frame mismatches; no unproved body or placeholder receives credit.
+
+The distance API reuses existing typed borrowed views, with fresh size/offset,
+native TXGroup432-byte ownership-boundary, full Pascal/MAP/CFG/SEH/HIGHLOW and
+10 negative controls. Fresh source CPU passes970 finite scenarios /1,363,382
+assertions using eight source-only bridges to real native helpers, no geometry
+result models. Owned full-image execution patches no function entry or clock cell.
+A real Pascal overlap-class edit changes exactly two complete EXE bytes; the
+altitude-overlap result changes0→5. Both complete images pass970 scenarios.
+
+This is a bounded real-native pilot, not whole-subsystem completion: only scalar,
+finite, precomputed/zero-grid frames are established. Active grid recomputation,
+owning lifetime, nonfinite/degenerate inputs, exception unwinding, natural frames,
+PE entry and installed game execution are excluded. Prior producer tests retain
+their explicitly documented service models.
+[API/ownership/commands](recovered/pascal-contact-geometry-75/README.md),
+[proof and exact behavior scope](experiments/contact-geometry-75/README.md).
