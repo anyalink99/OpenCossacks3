@@ -902,7 +902,10 @@ finally ownership. Per-VA reasons are recorded without accepting those bodies.
 This bounded increment does not complete the corresponding subsystems.
 [API/types/ownership/edit commands](recovered/pascal-recovery-queue-76/README.md),
 [proof scope and deferred queue](experiments/sequential-recovery-76/README.md).
-# Validation checkpoint76 (opt-in)
+### Validation checkpoint76 (opt-in)
 
 See [commands, certification and preservation scope](experiments/validation-cutoff-77/README.md).
-
+Same-HEAD execution:2976.714s explicit certification ->349.682s authenticated reuse
+(8.513x), with the existing warm artifact cache in both. The historical verifier
+set becomes57; the maintenance audit and all newly appended obligations stay
+fresh. Outer guarded setup/check/worktree time is additional. Coverage unchanged.

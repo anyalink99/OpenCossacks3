@@ -2,6 +2,14 @@
 
 Validation checkpoint76 (opt-in): [commands, certification and preservation scope](decomp/experiments/validation-cutoff-77/README.md).
 
+Same-HEAD checkpoint77 execution measurement: explicit certification **2976.714 s**
+(37 authenticated epoch62 verifiers plus21 fresh obligations) versus authenticated
+reuse **349.682 s** (57 historical verifiers plus1 fresh maintenance audit),
+**8.513x**. Both used the existing warm compiler/artifact cache and exact full-EXE
+baseline checks. These are execution-stage timings, excluding outer guarded
+setup/check/worktree creation; they are not cold-cache or new-source throughput.
+New/changed post-checkpoint code still receives its fresh applicable proofs.
+
 Закрытое рабочее пространство для глубокого reverse-engineering движка
 Cossacks 3.
 
