@@ -1,0 +1,2908 @@
+{
+  "schema": 1,
+  "bodies": [
+    {
+      "symbol": "System.@LStrOfChar",
+      "map_ordinal": 0,
+      "va": 4217520,
+      "size": 42,
+      "native_upper": 4217562,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Types.Rect",
+      "map_ordinal": 0,
+      "va": 4226624,
+      "size": 26,
+      "native_upper": 4226650,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Types.Point",
+      "map_ordinal": 0,
+      "va": 4226652,
+      "size": 6,
+      "native_upper": 4226658,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Classes.Point",
+      "map_ordinal": 0,
+      "va": 4339328,
+      "size": 24,
+      "native_upper": 4339352,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Classes.Rect",
+      "map_ordinal": 0,
+      "va": 4339368,
+      "size": 38,
+      "native_upper": 4339408,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Classes.TCollection.Add",
+      "map_ordinal": 0,
+      "va": 4349036,
+      "size": 32,
+      "native_upper": 4349068,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Classes.TStrings.BeginUpdate",
+      "map_ordinal": 0,
+      "va": 4350804,
+      "size": 23,
+      "native_upper": 4350827,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Classes.TStrings.EndUpdate",
+      "map_ordinal": 0,
+      "va": 4350992,
+      "size": 17,
+      "native_upper": 4351009,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Math.Min",
+      "map_ordinal": 0,
+      "va": 4432188,
+      "size": 7,
+      "native_upper": 4432196,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Math.Max",
+      "map_ordinal": 0,
+      "va": 4432372,
+      "size": 7,
+      "native_upper": 4432380,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Math.Max",
+      "map_ordinal": 1,
+      "va": 4432380,
+      "size": 64,
+      "native_upper": 4432444,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Menus.ShortCut",
+      "map_ordinal": 0,
+      "va": 4721124,
+      "size": 56,
+      "native_upper": 4721180,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TControl.GetClientWidth",
+      "map_ordinal": 0,
+      "va": 4764984,
+      "size": 24,
+      "native_upper": 4765008,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TControl.GetClientHeight",
+      "map_ordinal": 0,
+      "va": 4765052,
+      "size": 24,
+      "native_upper": 4765076,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TWinControl.HandleNeeded",
+      "map_ordinal": 0,
+      "va": 4793088,
+      "size": 36,
+      "native_upper": 4793124,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TWinControl.GetHandle",
+      "map_ordinal": 0,
+      "va": 4793124,
+      "size": 18,
+      "native_upper": 4793142,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TWinControl.HandleAllocated",
+      "map_ordinal": 0,
+      "va": 4793896,
+      "size": 11,
+      "native_upper": 4793907,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditTypes.DisplayCoord",
+      "map_ordinal": 0,
+      "va": 9048836,
+      "size": 6,
+      "native_upper": 9048842,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.Assign",
+      "map_ordinal": 0,
+      "va": 9049936,
+      "size": 61,
+      "native_upper": 9049997,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.AssignColorAndStyle",
+      "map_ordinal": 0,
+      "va": 9050000,
+      "size": 66,
+      "native_upper": 9050066,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.InternalSaveDefaultValues",
+      "map_ordinal": 0,
+      "va": 9050276,
+      "size": 19,
+      "native_upper": 9050295,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.Get",
+      "map_ordinal": 0,
+      "va": 9050296,
+      "size": 77,
+      "native_upper": 9050373,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SetBackground",
+      "map_ordinal": 0,
+      "va": 9052716,
+      "size": 14,
+      "native_upper": 9052730,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SetForeground",
+      "map_ordinal": 0,
+      "va": 9052732,
+      "size": 14,
+      "native_upper": 9052746,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SetStyle",
+      "map_ordinal": 0,
+      "va": 9052748,
+      "size": 31,
+      "native_upper": 9052779,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.GetStyleFromInt",
+      "map_ordinal": 0,
+      "va": 9053344,
+      "size": 45,
+      "native_upper": 9053389,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SetStyleFromInt",
+      "map_ordinal": 0,
+      "va": 9053392,
+      "size": 117,
+      "native_upper": 9053509,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.FreeHighlighterAttributes",
+      "map_ordinal": 0,
+      "va": 9053764,
+      "size": 58,
+      "native_upper": 9053822,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.EnumUserSettings",
+      "map_ordinal": 0,
+      "va": 9054184,
+      "size": 8,
+      "native_upper": 9054192,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.AddAttribute",
+      "map_ordinal": 0,
+      "va": 9054628,
+      "size": 16,
+      "native_upper": 9054644,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.GetAttribCount",
+      "map_ordinal": 0,
+      "va": 9054676,
+      "size": 9,
+      "native_upper": 9054685,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.GetCapabilities",
+      "map_ordinal": 0,
+      "va": 9054732,
+      "size": 6,
+      "native_upper": 9054738,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.GetDefaultFilter",
+      "map_ordinal": 0,
+      "va": 9054744,
+      "size": 19,
+      "native_upper": 9054763,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.GetLanguageName",
+      "map_ordinal": 0,
+      "va": 9054852,
+      "size": 17,
+      "native_upper": 9054869,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.GetSampleSource",
+      "map_ordinal": 0,
+      "va": 9054896,
+      "size": 12,
+      "native_upper": 9054908,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.NextToEol",
+      "map_ordinal": 0,
+      "va": 9054940,
+      "size": 25,
+      "native_upper": 9054965,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.SetAttributesOnChange",
+      "map_ordinal": 0,
+      "va": 9054972,
+      "size": 66,
+      "native_upper": 9055038,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.SetSampleSource",
+      "map_ordinal": 0,
+      "va": 9055120,
+      "size": 40,
+      "native_upper": 9055160,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.MinMax",
+      "map_ordinal": 0,
+      "va": 9055812,
+      "size": 19,
+      "native_upper": 9055832,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.SwapInt",
+      "map_ordinal": 0,
+      "va": 9055832,
+      "size": 11,
+      "native_upper": 9055843,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.MinPoint",
+      "map_ordinal": 0,
+      "va": 9055844,
+      "size": 49,
+      "native_upper": 9055893,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.GetHasTabs",
+      "map_ordinal": 0,
+      "va": 9055896,
+      "size": 34,
+      "native_upper": 9055930,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditMiscProcs.ConvertTabs1Ex",
+      "map_ordinal": 0,
+      "va": 9055932,
+      "size": 79,
+      "native_upper": 9056012,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditMiscProcs.ConvertTabs2nEx",
+      "map_ordinal": 0,
+      "va": 9056012,
+      "size": 216,
+      "native_upper": 9056228,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.ConvertTabsEx",
+      "map_ordinal": 0,
+      "va": 9056228,
+      "size": 207,
+      "native_upper": 9056435,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.IsPowerOfTwo",
+      "map_ordinal": 0,
+      "va": 9056436,
+      "size": 25,
+      "native_upper": 9056461,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.GetBestConvertTabsProcEx",
+      "map_ordinal": 0,
+      "va": 9056464,
+      "size": 40,
+      "native_upper": 9056504,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.GetExpandedLength",
+      "map_ordinal": 0,
+      "va": 9056504,
+      "size": 51,
+      "native_upper": 9056555,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.CharIndex2CaretPos",
+      "map_ordinal": 0,
+      "va": 9056556,
+      "size": 120,
+      "native_upper": 9056676,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.GetEOL",
+      "map_ordinal": 0,
+      "va": 9057136,
+      "size": 24,
+      "native_upper": 9057160,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGutter.RealGutterWidth",
+      "map_ordinal": 0,
+      "va": 9061452,
+      "size": 39,
+      "native_upper": 9061491,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGutter.SetFont",
+      "map_ordinal": 0,
+      "va": 9061548,
+      "size": 13,
+      "native_upper": 9061561,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGutter.SetDigitCount",
+      "map_ordinal": 0,
+      "va": 9061584,
+      "size": 52,
+      "native_upper": 9061636,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGutter.SetLeftOffset",
+      "map_ordinal": 0,
+      "va": 9061664,
+      "size": 37,
+      "native_upper": 9061701,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGutter.SetShowLineNumbers",
+      "map_ordinal": 0,
+      "va": 9061744,
+      "size": 28,
+      "native_upper": 9061772,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGutter.SetWidth",
+      "map_ordinal": 0,
+      "va": 9061828,
+      "size": 37,
+      "native_upper": 9061865,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGutter.SetLineNumberStart",
+      "map_ordinal": 0,
+      "va": 9061920,
+      "size": 55,
+      "native_upper": 9061975,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGlyph.SetGlyph",
+      "map_ordinal": 0,
+      "va": 9063052,
+      "size": 13,
+      "native_upper": 9063065,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynGlyph.GetWidth",
+      "map_ordinal": 0,
+      "va": 9063144,
+      "size": 43,
+      "native_upper": 9063187,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscClasses.TSynNotifyEventChain.DoFire",
+      "map_ordinal": 0,
+      "va": 9064200,
+      "size": 13,
+      "native_upper": 9064213,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditFiler.SetBufferSize",
+      "map_ordinal": 0,
+      "va": 9066232,
+      "size": 27,
+      "native_upper": 9066259,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditFileWriter.Write",
+      "map_ordinal": 0,
+      "va": 9066496,
+      "size": 84,
+      "native_upper": 9066580,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditFileWriter.WriteLine",
+      "map_ordinal": 0,
+      "va": 9066580,
+      "size": 145,
+      "native_upper": 9066725,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.ExpandString",
+      "map_ordinal": 0,
+      "va": 9068088,
+      "size": 114,
+      "native_upper": 9068202,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.GetExpandedString",
+      "map_ordinal": 0,
+      "va": 9068260,
+      "size": 72,
+      "native_upper": 9068332,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.GetExpandedStringLength",
+      "map_ordinal": 0,
+      "va": 9068332,
+      "size": 118,
+      "native_upper": 9068450,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.GetLengthOfLongestLine",
+      "map_ordinal": 0,
+      "va": 9068452,
+      "size": 177,
+      "native_upper": 9068629,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.GetRange",
+      "map_ordinal": 0,
+      "va": 9068656,
+      "size": 23,
+      "native_upper": 9068679,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.Grow",
+      "map_ordinal": 0,
+      "va": 9068724,
+      "size": 41,
+      "native_upper": 9068765,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.InsertItem",
+      "map_ordinal": 0,
+      "va": 9068844,
+      "size": 145,
+      "native_upper": 9068989,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.SetTabWidth",
+      "map_ordinal": 0,
+      "va": 9070636,
+      "size": 78,
+      "native_upper": 9070716,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditUndoItem.Assign",
+      "map_ordinal": 0,
+      "va": 9070760,
+      "size": 94,
+      "native_upper": 9070854,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.BeginBlock",
+      "map_ordinal": 0,
+      "va": 9071372,
+      "size": 10,
+      "native_upper": 9071382,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.GetCanUndo",
+      "map_ordinal": 0,
+      "va": 9071580,
+      "size": 11,
+      "native_upper": 9071591,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.Lock",
+      "map_ordinal": 0,
+      "va": 9071600,
+      "size": 4,
+      "native_upper": 9071604,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.Assign",
+      "map_ordinal": 0,
+      "va": 9074936,
+      "size": 94,
+      "native_upper": 9075030,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.GetShortCut",
+      "map_ordinal": 0,
+      "va": 9075240,
+      "size": 13,
+      "native_upper": 9075253,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetCommand",
+      "map_ordinal": 0,
+      "va": 9075256,
+      "size": 11,
+      "native_upper": 9075267,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetKey",
+      "map_ordinal": 0,
+      "va": 9075268,
+      "size": 11,
+      "native_upper": 9075279,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetShift",
+      "map_ordinal": 0,
+      "va": 9075280,
+      "size": 24,
+      "native_upper": 9075304,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetKey2",
+      "map_ordinal": 0,
+      "va": 9075496,
+      "size": 11,
+      "native_upper": 9075507,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetShift2",
+      "map_ordinal": 0,
+      "va": 9075508,
+      "size": 24,
+      "native_upper": 9075532,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.GetShortCut2",
+      "map_ordinal": 0,
+      "va": 9075724,
+      "size": 13,
+      "native_upper": 9075737,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditKeyCmds.TSynEditKeyStrokes.Add",
+      "map_ordinal": 0,
+      "va": 9075740,
+      "size": 12,
+      "native_upper": 9075752,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.DisplayToBufferPos",
+      "map_ordinal": 0,
+      "va": 9080536,
+      "size": 254,
+      "native_upper": 9080790,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.GrowLines",
+      "map_ordinal": 0,
+      "va": 9080908,
+      "size": 56,
+      "native_upper": 9080964,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.GrowRows",
+      "map_ordinal": 0,
+      "va": 9080964,
+      "size": 53,
+      "native_upper": 9081017,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.MoveLines",
+      "map_ordinal": 0,
+      "va": 9081368,
+      "size": 42,
+      "native_upper": 9081410,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.MoveRows",
+      "map_ordinal": 0,
+      "va": 9081412,
+      "size": 47,
+      "native_upper": 9081459,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.RowCount",
+      "map_ordinal": 0,
+      "va": 9082852,
+      "size": 18,
+      "native_upper": 9082870,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.SetEmpty",
+      "map_ordinal": 0,
+      "va": 9082872,
+      "size": 11,
+      "native_upper": 9082883,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.TrimArrays",
+      "map_ordinal": 0,
+      "va": 9082884,
+      "size": 52,
+      "native_upper": 9082936,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TrimTrailingSpaces",
+      "map_ordinal": 0,
+      "va": 9090080,
+      "size": 54,
+      "native_upper": 9090134,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.PixelsToNearestRowColumn",
+      "map_ordinal": 0,
+      "va": 9090136,
+      "size": 147,
+      "native_upper": 9090283,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.PixelsToRowColumn",
+      "map_ordinal": 0,
+      "va": 9090284,
+      "size": 94,
+      "native_upper": 9090378,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.RowColumnToPixels",
+      "map_ordinal": 0,
+      "va": 9090380,
+      "size": 40,
+      "native_upper": 9090420,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetBlockBegin",
+      "map_ordinal": 0,
+      "va": 9093392,
+      "size": 78,
+      "native_upper": 9093470,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetBlockEnd",
+      "map_ordinal": 0,
+      "va": 9093472,
+      "size": 78,
+      "native_upper": 9093550,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetLineText",
+      "map_ordinal": 0,
+      "va": 9093580,
+      "size": 66,
+      "native_upper": 9093646,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetSelAvail",
+      "map_ordinal": 0,
+      "va": 9093648,
+      "size": 43,
+      "native_upper": 9093691,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetSelTabBlock",
+      "map_ordinal": 0,
+      "va": 9093692,
+      "size": 29,
+      "native_upper": 9093721,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetSelTabLine",
+      "map_ordinal": 0,
+      "va": 9093724,
+      "size": 147,
+      "native_upper": 9093871,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.CopyAndForward",
+      "map_ordinal": 0,
+      "va": 9093872,
+      "size": 96,
+      "native_upper": 9093968,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.CopyPaddedAndForward",
+      "map_ordinal": 0,
+      "va": 9093968,
+      "size": 95,
+      "native_upper": 9094063,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SynGetText",
+      "map_ordinal": 0,
+      "va": 9095320,
+      "size": 22,
+      "native_upper": 9095342,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.HideCaret",
+      "map_ordinal": 0,
+      "va": 9095460,
+      "size": 39,
+      "native_upper": 9095499,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.IncPaintLock",
+      "map_ordinal": 0,
+      "va": 9095868,
+      "size": 7,
+      "native_upper": 9095875,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InvalidateGutter",
+      "map_ordinal": 0,
+      "va": 9095876,
+      "size": 12,
+      "native_upper": 9095888,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InvalidateGutterLines",
+      "map_ordinal": 0,
+      "va": 9095888,
+      "size": 384,
+      "native_upper": 9096272,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InvalidateLines",
+      "map_ordinal": 0,
+      "va": 9096272,
+      "size": 435,
+      "native_upper": 9096708,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InvalidateSelection",
+      "map_ordinal": 0,
+      "va": 9096708,
+      "size": 48,
+      "native_upper": 9096756,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.LeftSpaces",
+      "map_ordinal": 0,
+      "va": 9097100,
+      "size": 8,
+      "native_upper": 9097108,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.LeftSpacesEx",
+      "map_ordinal": 0,
+      "va": 9097108,
+      "size": 59,
+      "native_upper": 9097167,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetLeftSpacing",
+      "map_ordinal": 0,
+      "va": 9097168,
+      "size": 175,
+      "native_upper": 9097343,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.LinesChanging",
+      "map_ordinal": 0,
+      "va": 9097344,
+      "size": 13,
+      "native_upper": 9097357,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.colEditorBG",
+      "map_ordinal": 0,
+      "va": 9102408,
+      "size": 98,
+      "native_upper": 9102506,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.ComputeSelectionInfo",
+      "map_ordinal": 0,
+      "va": 9102508,
+      "size": 457,
+      "native_upper": 9102965,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.ColumnToXValue",
+      "map_ordinal": 0,
+      "va": 9103100,
+      "size": 30,
+      "native_upper": 9103130,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.AdjustEndRect",
+      "map_ordinal": 0,
+      "va": 9103892,
+      "size": 121,
+      "native_upper": 9104013,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TokenIsSpaces",
+      "map_ordinal": 0,
+      "va": 9104992,
+      "size": 95,
+      "native_upper": 9105087,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetBlockBegin",
+      "map_ordinal": 0,
+      "va": 9110032,
+      "size": 493,
+      "native_upper": 9110525,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InternalSetCaretX",
+      "map_ordinal": 0,
+      "va": 9111188,
+      "size": 29,
+      "native_upper": 9111217,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InternalSetCaretY",
+      "map_ordinal": 0,
+      "va": 9111220,
+      "size": 29,
+      "native_upper": 9111249,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetCaretXY",
+      "map_ordinal": 0,
+      "va": 9111252,
+      "size": 18,
+      "native_upper": 9111270,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetDisplayX",
+      "map_ordinal": 0,
+      "va": 9111272,
+      "size": 22,
+      "native_upper": 9111294,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetDisplayY",
+      "map_ordinal": 0,
+      "va": 9111296,
+      "size": 42,
+      "native_upper": 9111338,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetDisplayXY",
+      "map_ordinal": 0,
+      "va": 9111340,
+      "size": 88,
+      "native_upper": 9111428,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InternalSetCaretXY",
+      "map_ordinal": 0,
+      "va": 9111608,
+      "size": 15,
+      "native_upper": 9111623,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.UpdateLastCaretX",
+      "map_ordinal": 0,
+      "va": 9111624,
+      "size": 25,
+      "native_upper": 9111649,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.CaretInView",
+      "map_ordinal": 0,
+      "va": 9112228,
+      "size": 76,
+      "native_upper": 9112304,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetGutterWidth",
+      "map_ordinal": 0,
+      "va": 9112596,
+      "size": 140,
+      "native_upper": 9112736,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetLeftChar",
+      "map_ordinal": 0,
+      "va": 9112736,
+      "size": 343,
+      "native_upper": 9113079,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetLines",
+      "map_ordinal": 0,
+      "va": 9113088,
+      "size": 16,
+      "native_upper": 9113104,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.CountLines",
+      "map_ordinal": 0,
+      "va": 9114336,
+      "size": 33,
+      "native_upper": 9114369,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SynSetText",
+      "map_ordinal": 0,
+      "va": 9117200,
+      "size": 12,
+      "native_upper": 9117212,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetTopLine",
+      "map_ordinal": 0,
+      "va": 9117212,
+      "size": 177,
+      "native_upper": 9117389,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.ShowCaret",
+      "map_ordinal": 0,
+      "va": 9117396,
+      "size": 51,
+      "native_upper": 9117447,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.UpdateCaret",
+      "map_ordinal": 0,
+      "va": 9117448,
+      "size": 281,
+      "native_upper": 9117729,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.UpdateScrollBars",
+      "map_ordinal": 0,
+      "va": 9117732,
+      "size": 966,
+      "native_upper": 9118698,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.WMEraseBkgnd",
+      "map_ordinal": 0,
+      "va": 9119160,
+      "size": 8,
+      "native_upper": 9119168,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.WMGetTextLength",
+      "map_ordinal": 0,
+      "va": 9119324,
+      "size": 93,
+      "native_upper": 9119417,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetCanUndo",
+      "map_ordinal": 0,
+      "va": 9123408,
+      "size": 40,
+      "native_upper": 9123448,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.LinesHookChanged",
+      "map_ordinal": 0,
+      "va": 9129156,
+      "size": 56,
+      "native_upper": 9129212,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetInsertMode",
+      "map_ordinal": 0,
+      "va": 9130916,
+      "size": 46,
+      "native_upper": 9130962,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InitializeCaret",
+      "map_ordinal": 0,
+      "va": 9130968,
+      "size": 311,
+      "native_upper": 9131279,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetMaxScrollWidth",
+      "map_ordinal": 0,
+      "va": 9131320,
+      "size": 59,
+      "native_upper": 9131379,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.DoOnProcessCommand",
+      "map_ordinal": 0,
+      "va": 9141960,
+      "size": 84,
+      "native_upper": 9142044,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetSelectionMode",
+      "map_ordinal": 0,
+      "va": 9143260,
+      "size": 20,
+      "native_upper": 9143280,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetActiveSelectionMode",
+      "map_ordinal": 0,
+      "va": 9143280,
+      "size": 73,
+      "native_upper": 9143353,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetGutter",
+      "map_ordinal": 0,
+      "va": 9144216,
+      "size": 16,
+      "native_upper": 9144232,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetTabWidth",
+      "map_ordinal": 0,
+      "va": 9144708,
+      "size": 85,
+      "native_upper": 9144793,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.IsPointInSelection",
+      "map_ordinal": 0,
+      "va": 9146388,
+      "size": 199,
+      "native_upper": 9146587,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetOptions",
+      "map_ordinal": 0,
+      "va": 9146896,
+      "size": 9,
+      "native_upper": 9146905,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.StatusChanged",
+      "map_ordinal": 0,
+      "va": 9149352,
+      "size": 55,
+      "native_upper": 9149407,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.GetDelLen",
+      "map_ordinal": 0,
+      "va": 9154608,
+      "size": 80,
+      "native_upper": 9154688,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InvalidateLine",
+      "map_ordinal": 0,
+      "va": 9156340,
+      "size": 213,
+      "native_upper": 9156553,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetHighlighterAttriAtRowCol",
+      "map_ordinal": 0,
+      "va": 9157396,
+      "size": 31,
+      "native_upper": 9157427,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetHighlighterAttriAtRowColEx",
+      "map_ordinal": 0,
+      "va": 9157428,
+      "size": 398,
+      "native_upper": 9157826,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetHookedCommandHandlersCount",
+      "map_ordinal": 0,
+      "va": 9157828,
+      "size": 17,
+      "native_upper": 9157845,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.DoOnReplaceText",
+      "map_ordinal": 0,
+      "va": 9158348,
+      "size": 59,
+      "native_upper": 9158407,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.DoOnStatusChange",
+      "map_ordinal": 0,
+      "va": 9158408,
+      "size": 49,
+      "native_upper": 9158457,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.BufferToDisplayPos",
+      "map_ordinal": 0,
+      "va": 9158584,
+      "size": 237,
+      "native_upper": 9158821,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.CharIndexToRowCol",
+      "map_ordinal": 0,
+      "va": 9160084,
+      "size": 172,
+      "native_upper": 9160256,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.RowColToCharIndex",
+      "map_ordinal": 0,
+      "va": 9160256,
+      "size": 164,
+      "native_upper": 9160420,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetWordWrap",
+      "map_ordinal": 0,
+      "va": 9161952,
+      "size": 11,
+      "native_upper": 9161963,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetDisplayLineCount",
+      "map_ordinal": 0,
+      "va": 9162212,
+      "size": 57,
+      "native_upper": 9162269,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.LineToRow",
+      "map_ordinal": 0,
+      "va": 9162272,
+      "size": 58,
+      "native_upper": 9162332,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetWordWrapGlyph",
+      "map_ordinal": 0,
+      "va": 9162536,
+      "size": 12,
+      "native_upper": 9162548,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.MakeIdentTable",
+      "map_ordinal": 0,
+      "va": 9164216,
+      "size": 115,
+      "native_upper": 9164331,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.InitIdent",
+      "map_ordinal": 0,
+      "va": 9164332,
+      "size": 1197,
+      "native_upper": 9165529,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.KeyHash",
+      "map_ordinal": 0,
+      "va": 9165532,
+      "size": 71,
+      "native_upper": 9165603,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.KeyComp",
+      "map_ordinal": 0,
+      "va": 9165604,
+      "size": 89,
+      "native_upper": 9165693,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func15",
+      "map_ordinal": 0,
+      "va": 9165696,
+      "size": 27,
+      "native_upper": 9165736,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func19",
+      "map_ordinal": 0,
+      "va": 9165736,
+      "size": 47,
+      "native_upper": 9165808,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func20",
+      "map_ordinal": 0,
+      "va": 9165808,
+      "size": 27,
+      "native_upper": 9165848,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func21",
+      "map_ordinal": 0,
+      "va": 9165848,
+      "size": 27,
+      "native_upper": 9165888,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func23",
+      "map_ordinal": 0,
+      "va": 9165888,
+      "size": 51,
+      "native_upper": 9165964,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func25",
+      "map_ordinal": 0,
+      "va": 9165964,
+      "size": 27,
+      "native_upper": 9166004,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func27",
+      "map_ordinal": 0,
+      "va": 9166004,
+      "size": 36,
+      "native_upper": 9166056,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func28",
+      "map_ordinal": 0,
+      "va": 9166056,
+      "size": 73,
+      "native_upper": 9166176,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func29",
+      "map_ordinal": 0,
+      "va": 9166176,
+      "size": 27,
+      "native_upper": 9166216,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func32",
+      "map_ordinal": 0,
+      "va": 9166216,
+      "size": 67,
+      "native_upper": 9166328,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func33",
+      "map_ordinal": 0,
+      "va": 9166328,
+      "size": 81,
+      "native_upper": 9166452,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func35",
+      "map_ordinal": 0,
+      "va": 9166452,
+      "size": 67,
+      "native_upper": 9166556,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func37",
+      "map_ordinal": 0,
+      "va": 9166556,
+      "size": 27,
+      "native_upper": 9166600,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func38",
+      "map_ordinal": 0,
+      "va": 9166600,
+      "size": 27,
+      "native_upper": 9166644,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func39",
+      "map_ordinal": 0,
+      "va": 9166644,
+      "size": 47,
+      "native_upper": 9166716,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func40",
+      "map_ordinal": 0,
+      "va": 9166716,
+      "size": 27,
+      "native_upper": 9166760,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func41",
+      "map_ordinal": 0,
+      "va": 9166760,
+      "size": 47,
+      "native_upper": 9166836,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func42",
+      "map_ordinal": 0,
+      "va": 9166836,
+      "size": 36,
+      "native_upper": 9166888,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func44",
+      "map_ordinal": 0,
+      "va": 9166888,
+      "size": 56,
+      "native_upper": 9166972,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func45",
+      "map_ordinal": 0,
+      "va": 9166972,
+      "size": 27,
+      "native_upper": 9167012,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func46",
+      "map_ordinal": 0,
+      "va": 9167012,
+      "size": 36,
+      "native_upper": 9167064,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func47",
+      "map_ordinal": 0,
+      "va": 9167064,
+      "size": 27,
+      "native_upper": 9167108,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func49",
+      "map_ordinal": 0,
+      "va": 9167108,
+      "size": 27,
+      "native_upper": 9167148,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func52",
+      "map_ordinal": 0,
+      "va": 9167148,
+      "size": 47,
+      "native_upper": 9167228,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func54",
+      "map_ordinal": 0,
+      "va": 9167228,
+      "size": 27,
+      "native_upper": 9167272,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func55",
+      "map_ordinal": 0,
+      "va": 9167272,
+      "size": 27,
+      "native_upper": 9167316,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func56",
+      "map_ordinal": 0,
+      "va": 9167316,
+      "size": 56,
+      "native_upper": 9167400,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func57",
+      "map_ordinal": 0,
+      "va": 9167400,
+      "size": 67,
+      "native_upper": 9167512,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func59",
+      "map_ordinal": 0,
+      "va": 9167512,
+      "size": 36,
+      "native_upper": 9167568,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func60",
+      "map_ordinal": 0,
+      "va": 9167568,
+      "size": 27,
+      "native_upper": 9167612,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func61",
+      "map_ordinal": 0,
+      "va": 9167612,
+      "size": 36,
+      "native_upper": 9167664,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func63",
+      "map_ordinal": 0,
+      "va": 9167664,
+      "size": 107,
+      "native_upper": 9167848,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func64",
+      "map_ordinal": 0,
+      "va": 9167848,
+      "size": 76,
+      "native_upper": 9167972,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func65",
+      "map_ordinal": 0,
+      "va": 9167972,
+      "size": 27,
+      "native_upper": 9168016,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func66",
+      "map_ordinal": 0,
+      "va": 9168016,
+      "size": 27,
+      "native_upper": 9168060,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func69",
+      "map_ordinal": 0,
+      "va": 9168060,
+      "size": 67,
+      "native_upper": 9168176,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func71",
+      "map_ordinal": 0,
+      "va": 9168176,
+      "size": 56,
+      "native_upper": 9168264,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func73",
+      "map_ordinal": 0,
+      "va": 9168264,
+      "size": 27,
+      "native_upper": 9168308,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func75",
+      "map_ordinal": 0,
+      "va": 9168308,
+      "size": 33,
+      "native_upper": 9168360,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func76",
+      "map_ordinal": 0,
+      "va": 9168360,
+      "size": 27,
+      "native_upper": 9168404,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func79",
+      "map_ordinal": 0,
+      "va": 9168404,
+      "size": 27,
+      "native_upper": 9168448,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func81",
+      "map_ordinal": 0,
+      "va": 9168448,
+      "size": 82,
+      "native_upper": 9168588,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func84",
+      "map_ordinal": 0,
+      "va": 9168588,
+      "size": 27,
+      "native_upper": 9168636,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func85",
+      "map_ordinal": 0,
+      "va": 9168636,
+      "size": 47,
+      "native_upper": 9168716,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func87",
+      "map_ordinal": 0,
+      "va": 9168716,
+      "size": 27,
+      "native_upper": 9168760,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func88",
+      "map_ordinal": 0,
+      "va": 9168760,
+      "size": 27,
+      "native_upper": 9168804,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func91",
+      "map_ordinal": 0,
+      "va": 9168804,
+      "size": 47,
+      "native_upper": 9168884,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func92",
+      "map_ordinal": 0,
+      "va": 9168884,
+      "size": 56,
+      "native_upper": 9168980,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func94",
+      "map_ordinal": 0,
+      "va": 9168980,
+      "size": 62,
+      "native_upper": 9169084,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func95",
+      "map_ordinal": 0,
+      "va": 9169084,
+      "size": 56,
+      "native_upper": 9169180,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func96",
+      "map_ordinal": 0,
+      "va": 9169180,
+      "size": 47,
+      "native_upper": 9169268,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func97",
+      "map_ordinal": 0,
+      "va": 9169268,
+      "size": 36,
+      "native_upper": 9169324,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func98",
+      "map_ordinal": 0,
+      "va": 9169324,
+      "size": 53,
+      "native_upper": 9169416,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func99",
+      "map_ordinal": 0,
+      "va": 9169416,
+      "size": 27,
+      "native_upper": 9169464,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func100",
+      "map_ordinal": 0,
+      "va": 9169464,
+      "size": 36,
+      "native_upper": 9169520,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func101",
+      "map_ordinal": 0,
+      "va": 9169520,
+      "size": 56,
+      "native_upper": 9169616,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func102",
+      "map_ordinal": 0,
+      "va": 9169616,
+      "size": 27,
+      "native_upper": 9169664,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func103",
+      "map_ordinal": 0,
+      "va": 9169664,
+      "size": 27,
+      "native_upper": 9169708,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func105",
+      "map_ordinal": 0,
+      "va": 9169708,
+      "size": 27,
+      "native_upper": 9169756,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func106",
+      "map_ordinal": 0,
+      "va": 9169756,
+      "size": 27,
+      "native_upper": 9169804,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func108",
+      "map_ordinal": 0,
+      "va": 9169804,
+      "size": 36,
+      "native_upper": 9169860,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func112",
+      "map_ordinal": 0,
+      "va": 9169860,
+      "size": 36,
+      "native_upper": 9169916,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func117",
+      "map_ordinal": 0,
+      "va": 9169916,
+      "size": 31,
+      "native_upper": 9169964,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func126",
+      "map_ordinal": 0,
+      "va": 9169964,
+      "size": 42,
+      "native_upper": 9170028,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func129",
+      "map_ordinal": 0,
+      "va": 9170028,
+      "size": 36,
+      "native_upper": 9170088,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func132",
+      "map_ordinal": 0,
+      "va": 9170088,
+      "size": 36,
+      "native_upper": 9170144,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func133",
+      "map_ordinal": 0,
+      "va": 9170144,
+      "size": 31,
+      "native_upper": 9170196,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func136",
+      "map_ordinal": 0,
+      "va": 9170196,
+      "size": 36,
+      "native_upper": 9170256,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func141",
+      "map_ordinal": 0,
+      "va": 9170256,
+      "size": 42,
+      "native_upper": 9170320,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func143",
+      "map_ordinal": 0,
+      "va": 9170320,
+      "size": 27,
+      "native_upper": 9170368,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func166",
+      "map_ordinal": 0,
+      "va": 9170368,
+      "size": 47,
+      "native_upper": 9170460,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func168",
+      "map_ordinal": 0,
+      "va": 9170460,
+      "size": 27,
+      "native_upper": 9170512,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.Func191",
+      "map_ordinal": 0,
+      "va": 9170512,
+      "size": 65,
+      "native_upper": 9170632,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.AltFunc",
+      "map_ordinal": 0,
+      "va": 9170628,
+      "size": 3,
+      "native_upper": 9170632,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.IdentKind",
+      "map_ordinal": 0,
+      "va": 9170632,
+      "size": 47,
+      "native_upper": 9170679,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.BorProc",
+      "map_ordinal": 0,
+      "va": 9172452,
+      "size": 153,
+      "native_upper": 9172605,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.CRProc",
+      "map_ordinal": 0,
+      "va": 9172700,
+      "size": 35,
+      "native_upper": 9172735,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.LFProc",
+      "map_ordinal": 0,
+      "va": 9172868,
+      "size": 14,
+      "native_upper": 9172882,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.NullProc",
+      "map_ordinal": 0,
+      "va": 9172924,
+      "size": 8,
+      "native_upper": 9172932,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.AnsiProc",
+      "map_ordinal": 0,
+      "va": 9173148,
+      "size": 137,
+      "native_upper": 9173285,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.GetEol",
+      "map_ordinal": 0,
+      "va": 9173876,
+      "size": 11,
+      "native_upper": 9173887,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.GetToken",
+      "map_ordinal": 0,
+      "va": 9173888,
+      "size": 32,
+      "native_upper": 9173920,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.GetTokenID",
+      "map_ordinal": 0,
+      "va": 9173920,
+      "size": 48,
+      "native_upper": 9173968,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.GetTokenAttribute",
+      "map_ordinal": 0,
+      "va": 9173968,
+      "size": 193,
+      "native_upper": 9174161,
+      "profile": "dense_case",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.GetTokenKind",
+      "map_ordinal": 0,
+      "va": 9174164,
+      "size": 15,
+      "native_upper": 9174179,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynHighlighterPas.TSynPasSyn.GetCapabilities",
+      "map_ordinal": 0,
+      "va": 9176108,
+      "size": 24,
+      "native_upper": 9176132,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditSearch.TSynEditSearch.MakeCompTable",
+      "map_ordinal": 0,
+      "va": 9176728,
+      "size": 44,
+      "native_upper": 9176772,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditSearch.TSynEditSearch.MakeDelimiterTable",
+      "map_ordinal": 0,
+      "va": 9176772,
+      "size": 46,
+      "native_upper": 9176818,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditSearch.TSynEditSearch.TestWholeWord",
+      "map_ordinal": 0,
+      "va": 9177120,
+      "size": 68,
+      "native_upper": 9177188,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditSearch.TSynEditSearch.Next",
+      "map_ordinal": 0,
+      "va": 9177188,
+      "size": 249,
+      "native_upper": 9177437,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditSearch.TSynEditSearch.SetSensitive",
+      "map_ordinal": 0,
+      "va": 9177540,
+      "size": 33,
+      "native_upper": 9177573,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditSearch.TSynEditSearch.Replace",
+      "map_ordinal": 0,
+      "va": 9177644,
+      "size": 21,
+      "native_upper": 9177665,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditSearch.TSynEditSearch.GetPattern",
+      "map_ordinal": 0,
+      "va": 9177784,
+      "size": 22,
+      "native_upper": 9177806,
+      "profile": "ordinary",
+      "selected": true
+    }
+  ],
+  "terminals": [
+    {
+      "symbol": "System.@LStrAsg",
+      "va": 4215892,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrAsg"
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.CharLowerBuff",
+      "va": 4229108,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "CharLowerBuffA",
+          "compiled_iat": 4699892,
+          "native_iat": 9468412
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.IsCharAlphaNumeric",
+      "va": 4230052,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "IsCharAlphaNumericA",
+          "compiled_iat": 4699532,
+          "native_iat": 9467944
+        }
+      ]
+    },
+    {
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.GetCapabilities",
+      "va": 9054732,
+      "evidence": [
+        {
+          "kind": "named_native_VMT_slot",
+          "name": "TSynCustomHighlighter",
+          "slot": 22,
+          "native_vmt": 9049340
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrFromPCharLen",
+      "va": 4216048,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrFromPCharLen"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrLen",
+      "va": 4216512,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrLen"
+        }
+      ]
+    },
+    {
+      "symbol": "System.UpCase",
+      "va": 4207584,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.UpCase"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrClr",
+      "va": 4215808,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrClr"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@HandleFinally",
+      "va": 4214044,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@HandleFinally"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrArrayClr",
+      "va": 4215844,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrArrayClr"
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.UnionRect",
+      "va": 4230804,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "UnionRect",
+          "compiled_iat": 4699260,
+          "native_iat": 9467588
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrSetLength",
+      "va": 4217420,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrSetLength"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrToPChar",
+      "va": 4217024,
+      "evidence": [
+        {
+          "kind": "certified_historical_explicit_ABI_boundary",
+          "symbol": "System.@LStrToPChar",
+          "files": [
+            "experiments\\regex-62\\build.py:16",
+            "experiments\\save-replay-04\\build.py:53"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "System.@UniqueStringA",
+      "va": 4217112,
+      "evidence": [
+        {
+          "kind": "certified_historical_explicit_ABI_boundary",
+          "symbol": "System.@UniqueStringA",
+          "files": [
+            "experiments\\save-replay-04\\build.py:53"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.MulDiv",
+      "va": 4227988,
+      "evidence": [
+        {
+          "kind": "unit_named_complete6byte_import_thunk_identity",
+          "dll": "kernel32.dll",
+          "entry": "MulDiv",
+          "compiled_iat": 4698744,
+          "native_iat": 9466832
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.ShowScrollBar",
+      "va": 4230740,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "ShowScrollBar",
+          "compiled_iat": 4699288,
+          "native_iat": 9467620
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.SetScrollInfo",
+      "va": 4230596,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "SetScrollInfo",
+          "compiled_iat": 4699332,
+          "native_iat": 9467684
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.EnableScrollBar",
+      "va": 4229428,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "EnableScrollBar",
+          "compiled_iat": 4699772,
+          "native_iat": 9468248
+        }
+      ]
+    },
+    {
+      "symbol": "System.@CallDynaInst",
+      "va": 4212604,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@CallDynaInst"
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.CreateCaret",
+      "va": 4229204,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "CreateCaret",
+          "compiled_iat": 4699860,
+          "native_iat": 9468356
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.SetCaretPos",
+      "va": 4230484,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "SetCaretPos",
+          "compiled_iat": 4699376,
+          "native_iat": 9467740
+        }
+      ]
+    },
+    {
+      "symbol": "Imm.ImmGetContext",
+      "va": 4435816,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "imm32.dll",
+          "entry": "ImmGetContext",
+          "compiled_iat": 4700072,
+          "native_iat": 9468664
+        }
+      ]
+    },
+    {
+      "symbol": "Imm.ImmSetCompositionWindow",
+      "va": 4435848,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "imm32.dll",
+          "entry": "ImmSetCompositionWindow",
+          "compiled_iat": 4700056,
+          "native_iat": 9468648
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.HideCaret",
+      "va": 4229996,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "HideCaret",
+          "compiled_iat": 4699556,
+          "native_iat": 9467972
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.ShowCaret",
+      "va": 4230716,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "ShowCaret",
+          "compiled_iat": 4699300,
+          "native_iat": 9467632
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.ScrollWindow",
+      "va": 4230428,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "ScrollWindow",
+          "compiled_iat": 4699392,
+          "native_iat": 9467764
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.GetCharABCWidths",
+      "va": 4228500,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "gdi32.dll",
+          "entry": "GetCharABCWidthsA",
+          "compiled_iat": 4699148,
+          "native_iat": 9467404
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.GetCharWidth",
+      "va": 4228508,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "gdi32.dll",
+          "entry": "GetCharWidthA",
+          "compiled_iat": 4699144,
+          "native_iat": 9467400
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrCat3",
+      "va": 4216588,
+      "evidence": [
+        {
+          "kind": "certified_historical_explicit_ABI_boundary",
+          "symbol": "System.@LStrCat3",
+          "files": [
+            "experiments\\save-replay-08\\build.py:30",
+            "experiments\\save-replay-09\\build.py:29",
+            "experiments\\save-replay-10\\build.py:29",
+            "experiments\\save-replay-11\\build.py:29",
+            "experiments\\save-replay-12\\build.py:29",
+            "experiments\\save-replay-13\\build.py:34",
+            "experiments\\save-replay-14\\build.py:33",
+            "experiments\\save-replay-15\\build.py:35",
+            "experiments\\save-replay-16\\build.py:34",
+            "experiments\\scene-resource-parameters-62\\build.py:19",
+            "experiments\\script-gameplay-59\\build.py:14"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "System.@NewAnsiString",
+      "va": 4216004,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@NewAnsiString"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@FillChar",
+      "va": 4209132,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@FillChar"
+        }
+      ]
+    },
+    {
+      "symbol": "System.Move",
+      "va": 4206852,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.Move"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@ROUND",
+      "va": 4207712,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@ROUND"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrCopy",
+      "va": 4217120,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrCopy"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@ReallocMem",
+      "va": 4206284,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@ReallocMem"
+        }
+      ]
+    },
+    {
+      "symbol": null,
+      "va": 9072160,
+      "evidence": [
+        {
+          "kind": "same_named_class_cell",
+          "name": "TSynEditKeyStroke"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@IsClass",
+      "va": 4212492,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@IsClass"
+        }
+      ]
+    },
+    {
+      "symbol": "Classes.TPersistent.Assign",
+      "va": 4347544,
+      "evidence": [
+        {
+          "kind": "named_native_VMT_slot",
+          "name": "TPersistent",
+          "slot": 2,
+          "native_vmt": 4334800
+        },
+        {
+          "kind": "named_native_VMT_slot",
+          "name": "TSynEditSearchCustom",
+          "slot": 2,
+          "native_vmt": 9060332
+        },
+        {
+          "kind": "named_native_VMT_slot",
+          "name": "TCustomSynEdit",
+          "slot": 2,
+          "native_vmt": 9085860
+        },
+        {
+          "kind": "named_native_VMT_slot",
+          "name": "TSynEdit",
+          "slot": 2,
+          "native_vmt": 9086604
+        },
+        {
+          "kind": "named_native_VMT_slot",
+          "name": "TSynEditSearch",
+          "slot": 2,
+          "native_vmt": 9176472
+        }
+      ]
+    },
+    {
+      "symbol": null,
+      "va": 9065644,
+      "evidence": [
+        {
+          "kind": "same_named_class_cell",
+          "name": "TSynEditUndoItem"
+        }
+      ]
+    },
+    {
+      "symbol": "System.TObject.Free",
+      "va": 4212084,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.TObject.Free"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrPos",
+      "va": 4217348,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrPos"
+        }
+      ]
+    },
+    {
+      "symbol": null,
+      "va": 9048956,
+      "evidence": [
+        {
+          "kind": "same_named_class_cell",
+          "name": "TSynHighlighterAttributes"
+        }
+      ]
+    }
+  ]
+}

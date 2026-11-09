@@ -1,0 +1,29 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "changed_bytes": 1,
+  "changed_vas": [
+    9076418
+  ],
+  "edited_sha256": "3b267841e4234e500bd4abc33aa8e26f3117bfcbf7b6c1eee475eff6416344ab",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 255799,
+      "entry_executed": false,
+      "scenarios": 129
+    },
+    "edited": {
+      "checks": 255799,
+      "entry_executed": false,
+      "scenarios": 129
+    },
+    "scope": "Actual three installed entries in owned full EXEs; HIGHLOW relocation and real RTL bridges. Same explicit retained-boundary models and exclusions as source checks. One default key changes in edited EXE.",
+    "source_entry_models": 0
+  },
+  "module": "native-tools78-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal first default key changes fromUp26h toDown28h; one fullEXE byte changes. All3installed bodies execute with real wire streams and explicit retained-boundary models. No game/PE-entry/native helper lifecycle/exception unwinding.",
+  "size": 5768048
+}

@@ -909,3 +909,58 @@ Same-HEAD execution:2976.714s explicit certification ->349.682s authenticated re
 (8.513x), with the existing warm artifact cache in both. The historical verifier
 set becomes57; the maintenance audit and all newly appended obligations stay
 fresh. Outer guarded setup/check/worktree time is additional. Coverage unchanged.
+
+
+### Default editor keys and live-manager readers (batch78)
+
+Three complete Pascal bodies add **2,666 unique indexed=owned bytes**. Total
+**5,996 bodies /655,227 indexed /668,265 owned =21.860880845%**; main build
+**5,916 bodies /650,401 indexed /663,439 owned =21.699867012%**. The fixed denominator
+and13,038 outside-index bytes remain unchanged. Carrier stubs/VMTs, runtime
+aliases, models, DCUs and other unproved library candidates earn no source credit.
+
+This bounded source increment supplies82 default editor command/key/modifier
+entries and the FireFX/FountainFX manager-rebinding readers. Complete fresh
+Pascal/MAP/CFG/finally/relocation proofs and34 corrupt-input refusals pass.
+Source CPU checks129 scenarios /255,641 assertions. The actual Pascal first-key
+edit changes one byte at008A7EC2; both complete EXEs pass129 mapped scenarios /
+255,799 assertions. Baseline equals the pinned full EXE SHA.
+
+Borrowed Fire/Fountain prefixes are24/48 and260/296 bytes. The manager reference
+is the proved pointer-to-live-variable8FBFA0 ->8F4D4C, published by native
+constructor76072C. Native lookup/kind/base/setter/completion/collection behavior
+remains explicit retained boundaries; fixtures use owned models for them and real
+Delphi streams. No PE entry, game, Steam, real helper lifecycle, native game
+exception unwinding or rendered frames are tested. This is an integrated source
+increment, not completion of these subsystems or their owning data/lifecycle.
+[API/types/edit scope](recovered/pascal-native-tools78/README.md),
+[proof and behavior scope](experiments/native-tools-78/README.md).
+
+
+### Selected SynEdit 2.0.6 source (batch78)
+
+**169 complete Pascal entries /14,648 new unique indexed bytes /14,840 full
+bytes** are installed in the main build. The192 outside-index bytes are separate;
+the fixed2,997,258-byte denominator is unchanged. Combined with the three
+native-tools entries, this source task adds172 bodies /17,314 indexed bytes.
+Total **6,165 bodies /669,875 indexed /683,105 full =22.349594196%**; main build
+**6,085 bodies /665,049 indexed /678,279 full =22.188580362%**. Total outside-index
+ownership is13,230bytes. Stock DCUs, aliases, imports, VMTs and models earn no
+source credit; the shared coordinate alias is counted once.
+
+Official upstream source supplies selected coordinate/tab/text-buffer/undo,
+word-wrap, highlighter/search and editor/caret/selection/scroll methods. A minimal
+fresh ABI closure replaces the broad discovery survey in routine validation;
+old experiment build/verify entry points are not nested. Complete strict
+Pascal/MAP/CFG/SEH/case-table/HIGHLOW proof and corrupt-input controls remain
+mandatory. Native static character-table ownership has an independent unit-root
+and full writer proof plus compiler BSS extents.
+
+The real Pascal tab-policy edit changes one byte at008A30B5. Both complete EXEs
+pass66,101 owned scenarios each, with explicit stack/FS/EBX/ESI/EDI/EBP checks,
+guarded data and an unchanged complete CODE section; no selected or dependency
+entry is patched. Full baseline SHA remains pinned. Native editor objects,
+framework lifetime and initialization remain native. Interactive editor windows,
+gameplay and exception unwinding are untested: this does not complete SynEdit.
+[Installed API, ownership and edit scope](recovered/pascal-synedit78/README.md),
+[proof and behavior evidence](experiments/synedit-78/README.md).

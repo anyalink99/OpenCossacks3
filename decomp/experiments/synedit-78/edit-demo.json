@@ -1,0 +1,36 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "changed_bytes": 1,
+  "changed_vas": [
+    9056437
+  ],
+  "edited_sha256": "91482878ba802bd28e5c12cf04fcaa996429dda4febf6058ed68c71b02bd1746",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "CODE_unchanged": true,
+      "checks": 777886,
+      "dependency_patches": 0,
+      "entry_executed": false,
+      "scenarios": 66101,
+      "selected_entry_patches": 0,
+      "stack_FS_four_registers_checked": true
+    },
+    "edited": {
+      "CODE_unchanged": true,
+      "checks": 777886,
+      "dependency_patches": 0,
+      "entry_executed": false,
+      "scenarios": 66101,
+      "selected_entry_patches": 0,
+      "stack_FS_four_registers_checked": true
+    },
+    "scope": "Eight installed pure helper/table/key-comparison bodies in two owned full EXEs; no selected/dependency patches, PE entry, imports, windows, native editor construction/destruction or exception unwinding. Native Math.Min/Max, System.UpCase and string-length leaf dependencies execute on owned values only. Other installed editor methods have complete byte/CFG proof; their interactive GUI behavior is untested."
+  },
+  "module": "synedit78-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal IsPowerOfTwo initial candidate2->4 removes width2 from the fast-tab policy; one fullEXE byte changes. Eight pure installed APIs execute on owned buffers/strings in both images. Interactive editor windows, lifetime and exception paths remain untested.",
+  "size": 5768048
+}

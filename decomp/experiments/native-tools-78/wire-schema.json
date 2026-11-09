@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "source": "Independent addressed native instruction inventory; source field declarations are not the wire oracle",
+  "base_reader": "retained model consumes one integer sentinel only; actual native base wire semantics excluded",
+  "fountain": [
+    {
+      "offset": 24,
+      "kind": "boolean",
+      "width": 1,
+      "native_read": 8888675,
+      "native_store": 8888680
+    },
+    {
+      "offset": 32,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888685,
+      "native_store": 8888690
+    },
+    {
+      "offset": 36,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888695,
+      "native_store": 8888700
+    },
+    {
+      "offset": 40,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888705,
+      "native_store": 8888710
+    },
+    {
+      "offset": 44,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888715,
+      "native_store": 8888720
+    },
+    {
+      "offset": 48,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888725,
+      "native_store": 8888730
+    },
+    {
+      "offset": 56,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888735,
+      "native_store": 8888740
+    },
+    {
+      "offset": 52,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888745,
+      "native_store": 8888750
+    },
+    {
+      "offset": 60,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888755,
+      "native_store": 8888760
+    },
+    {
+      "offset": 64,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888766,
+      "native_store": 8888771
+    },
+    {
+      "offset": 68,
+      "kind": "raw",
+      "width": 12,
+      "native_read": 8888785,
+      "native_buffer_lea": 8888775
+    },
+    {
+      "offset": 80,
+      "kind": "raw",
+      "width": 12,
+      "native_read": 8888800,
+      "native_buffer_lea": 8888790
+    },
+    {
+      "offset": 92,
+      "kind": "raw",
+      "width": 12,
+      "native_read": 8888815,
+      "native_buffer_lea": 8888805
+    },
+    {
+      "offset": 104,
+      "kind": "raw",
+      "width": 16,
+      "native_read": 8888830,
+      "native_buffer_lea": 8888820
+    },
+    {
+      "offset": 120,
+      "kind": "raw",
+      "width": 16,
+      "native_read": 8888845,
+      "native_buffer_lea": 8888835
+    },
+    {
+      "offset": 136,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888852,
+      "native_store": 8888857
+    },
+    {
+      "offset": 140,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888866,
+      "native_store": 8888871
+    },
+    {
+      "offset": 144,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888880,
+      "native_store": 8888885
+    },
+    {
+      "offset": 148,
+      "kind": "integer",
+      "width": 4,
+      "native_read": 8888893,
+      "native_store": 8888898
+    },
+    {
+      "offset": 156,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888906,
+      "native_store": 8888911
+    },
+    {
+      "offset": 152,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888920,
+      "native_store": 8888925
+    },
+    {
+      "offset": 160,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888934,
+      "native_store": 8888939
+    },
+    {
+      "offset": 164,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888948,
+      "native_store": 8888953
+    },
+    {
+      "offset": 168,
+      "kind": "double_from_single",
+      "width": 8,
+      "native_read": 8888962,
+      "native_store": 8888967
+    },
+    {
+      "offset": 176,
+      "kind": "double_from_single",
+      "width": 8,
+      "native_read": 8888976,
+      "native_store": 8888981
+    },
+    {
+      "offset": 184,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8888990,
+      "native_store": 8888995
+    },
+    {
+      "offset": 188,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8889004,
+      "native_store": 8889009
+    },
+    {
+      "offset": 192,
+      "kind": "boolean",
+      "width": 1,
+      "native_read": 8889018,
+      "native_store": 8889023
+    },
+    {
+      "offset": 193,
+      "kind": "boolean",
+      "width": 1,
+      "native_read": 8889031,
+      "native_store": 8889036
+    },
+    {
+      "offset": 196,
+      "kind": "raw",
+      "width": 16,
+      "native_read": 8889055,
+      "native_buffer_lea": 8889042
+    },
+    {
+      "offset": 212,
+      "kind": "raw",
+      "width": 16,
+      "native_read": 8889073,
+      "native_buffer_lea": 8889060
+    },
+    {
+      "offset": 228,
+      "kind": "boolean",
+      "width": 1,
+      "native_read": 8889080,
+      "native_store": 8889085
+    },
+    {
+      "offset": 229,
+      "kind": "boolean",
+      "width": 1,
+      "native_read": 8889093,
+      "native_store": 8889098
+    },
+    {
+      "offset": 230,
+      "kind": "byte",
+      "width": 1,
+      "native_read": 8889106,
+      "native_store": 8889111
+    },
+    {
+      "offset": 231,
+      "kind": "byte",
+      "width": 1,
+      "native_read": 8889119,
+      "native_store": 8889124
+    },
+    {
+      "kind": "state_name_callback",
+      "native_call": 8889145
+    },
+    {
+      "offset": 240,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8889152,
+      "native_store": 8889157
+    },
+    {
+      "offset": 244,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8889166,
+      "native_store": 8889171
+    },
+    {
+      "offset": 248,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8889180,
+      "native_store": 8889185
+    },
+    {
+      "offset": 252,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8889194,
+      "native_store": 8889199
+    },
+    {
+      "offset": 256,
+      "kind": "single",
+      "width": 4,
+      "native_read": 8889208,
+      "native_store": 8889213
+    }
+  ],
+  "fire": [
+    {
+      "offset": 20,
+      "kind": "boolean",
+      "width": 1
+    },
+    {
+      "offset": 21,
+      "kind": "boolean",
+      "width": 1
+    },
+    {
+      "offset": 22,
+      "kind": "boolean",
+      "width": 1
+    }
+  ]
+}
