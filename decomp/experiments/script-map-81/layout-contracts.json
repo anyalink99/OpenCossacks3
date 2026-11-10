@@ -1,0 +1,587 @@
+[
+  {
+    "name": "size_TMapVector3",
+    "expression": "SizeOf(TMapVector3)",
+    "expected": 12
+  },
+  {
+    "name": "size_TMapVector4",
+    "expression": "SizeOf(TMapVector4)",
+    "expected": 16
+  },
+  {
+    "name": "size_TMapTerrainCell",
+    "expression": "SizeOf(TMapTerrainCell)",
+    "expected": 24
+  },
+  {
+    "name": "size_TMapPatternCell",
+    "expression": "SizeOf(TMapPatternCell)",
+    "expected": 13
+  },
+  {
+    "name": "size_TMapHeightBlock",
+    "expression": "SizeOf(TMapHeightBlock)",
+    "expected": 12
+  },
+  {
+    "name": "size_TMapMatrix4",
+    "expression": "SizeOf(TMapMatrix4)",
+    "expected": 64
+  },
+  {
+    "name": "size_TAlignVector3",
+    "expression": "SizeOf(TAlignVector3)",
+    "expected": 16
+  },
+  {
+    "name": "size_TAlignVector4",
+    "expression": "SizeOf(TAlignVector4)",
+    "expected": 20
+  },
+  {
+    "name": "alignment_Vector3",
+    "expression": "Cardinal(@PAlignVector3($10000)^.Value)-$10000",
+    "expected": 4
+  },
+  {
+    "name": "alignment_Vector4",
+    "expression": "Cardinal(@PAlignVector4($10000)^.Value)-$10000",
+    "expected": 4
+  },
+  {
+    "name": "TMapTrackNodeView.Index",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Index)-$10000",
+    "expected": 4
+  },
+  {
+    "name": "TMapTrackNodeView.Name",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Name)-$10000",
+    "expected": 8
+  },
+  {
+    "name": "TMapTrackNodeView.Category",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Category)-$10000",
+    "expected": 12
+  },
+  {
+    "name": "TMapTrackNodeView.Position",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Position)-$10000",
+    "expected": 16
+  },
+  {
+    "name": "TMapTrackNodeView.CostMultiplier",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).CostMultiplier)-$10000",
+    "expected": 28
+  },
+  {
+    "name": "TMapTrackNodeView.Tag",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Tag)-$10000",
+    "expected": 32
+  },
+  {
+    "name": "TMapTrackNodeView.LinkNames",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).LinkNames)-$10000",
+    "expected": 36
+  },
+  {
+    "name": "TMapTrackNodeView.Neighbours",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Neighbours)-$10000",
+    "expected": 40
+  },
+  {
+    "name": "TMapTrackNodeView.ConeEnabled",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).ConeEnabled)-$10000",
+    "expected": 44
+  },
+  {
+    "name": "TMapTrackNodeView.ConeCenter",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).ConeCenter)-$10000",
+    "expected": 48
+  },
+  {
+    "name": "TMapTrackNodeView.ConeDirection",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).ConeDirection)-$10000",
+    "expected": 60
+  },
+  {
+    "name": "TMapTrackNodeView.ConeAngle",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).ConeAngle)-$10000",
+    "expected": 72
+  },
+  {
+    "name": "TMapTrackNodeView.Enabled",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Enabled)-$10000",
+    "expected": 76
+  },
+  {
+    "name": "TMapTrackNodeView.OriginalPosition",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).OriginalPosition)-$10000",
+    "expected": 80
+  },
+  {
+    "name": "TMapTrackNodeView.PathDistance",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).PathDistance)-$10000",
+    "expected": 92
+  },
+  {
+    "name": "TMapTrackNodeView.Visited",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Visited)-$10000",
+    "expected": 96
+  },
+  {
+    "name": "TMapTrackNodeView.Previous",
+    "expression": "Cardinal(@TMapTrackNodeView(Pointer($10000)).Previous)-$10000",
+    "expected": 100
+  },
+  {
+    "name": "TMapTrackNodesView.Items",
+    "expression": "Cardinal(@TMapTrackNodesView(Pointer($10000)).Items)-$10000",
+    "expected": 8
+  },
+  {
+    "name": "TMapTrackNodesView.Count",
+    "expression": "Cardinal(@TMapTrackNodesView(Pointer($10000)).Count)-$10000",
+    "expected": 12
+  },
+  {
+    "name": "TMapTrackNodesView.TPPoints",
+    "expression": "Cardinal(@TMapTrackNodesView(Pointer($10000)).TPPoints)-$10000",
+    "expected": 28
+  },
+  {
+    "name": "TMapTrackNodesView.RandomRadius",
+    "expression": "Cardinal(@TMapTrackNodesView(Pointer($10000)).RandomRadius)-$10000",
+    "expected": 32
+  },
+  {
+    "name": "TMapTrackNodesView.PathCost",
+    "expression": "Cardinal(@TMapTrackNodesView(Pointer($10000)).PathCost)-$10000",
+    "expected": 36
+  },
+  {
+    "name": "TMapTPPointsView.Count",
+    "expression": "Cardinal(@TMapTPPointsView(Pointer($10000)).Count)-$10000",
+    "expected": 8
+  },
+  {
+    "name": "TMapGridOwnerView.Width",
+    "expression": "Cardinal(@TMapGridOwnerView(Pointer($10000)).Width)-$10000",
+    "expected": 4
+  },
+  {
+    "name": "TMapGridOwnerView.Height",
+    "expression": "Cardinal(@TMapGridOwnerView(Pointer($10000)).Height)-$10000",
+    "expected": 8
+  },
+  {
+    "name": "TMapGridOwnerView.Cells",
+    "expression": "Cardinal(@TMapGridOwnerView(Pointer($10000)).Cells)-$10000",
+    "expected": 12
+  },
+  {
+    "name": "TMapGridOwnerView.Path",
+    "expression": "Cardinal(@TMapGridOwnerView(Pointer($10000)).Path)-$10000",
+    "expected": 36
+  },
+  {
+    "name": "TMapGridOwnerView.TrackArchive",
+    "expression": "Cardinal(@TMapGridOwnerView(Pointer($10000)).TrackArchive)-$10000",
+    "expected": 92
+  },
+  {
+    "name": "TMapWaterView.Coordinates",
+    "expression": "Cardinal(@TMapWaterView(Pointer($10000)).Coordinates)-$10000",
+    "expected": 68
+  },
+  {
+    "name": "TMapWaterView.RenderParent",
+    "expression": "Cardinal(@TMapWaterView(Pointer($10000)).RenderParent)-$10000",
+    "expected": 152
+  },
+  {
+    "name": "TMapWaterView.Name",
+    "expression": "Cardinal(@TMapWaterView(Pointer($10000)).Name)-$10000",
+    "expected": 160
+  },
+  {
+    "name": "TMapWaterView.Depth",
+    "expression": "Cardinal(@TMapWaterView(Pointer($10000)).Depth)-$10000",
+    "expected": 164
+  },
+  {
+    "name": "TMapWaterView.Width",
+    "expression": "Cardinal(@TMapWaterView(Pointer($10000)).Width)-$10000",
+    "expected": 168
+  },
+  {
+    "name": "TMapWaterView.SurfaceLink",
+    "expression": "Cardinal(@TMapWaterView(Pointer($10000)).SurfaceLink)-$10000",
+    "expected": 172
+  },
+  {
+    "name": "TMapHeightValuesView.Width",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).Width)-$10000",
+    "expected": 4
+  },
+  {
+    "name": "TMapHeightValuesView.Height",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).Height)-$10000",
+    "expected": 8
+  },
+  {
+    "name": "TMapHeightValuesView.BlockSize",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).BlockSize)-$10000",
+    "expected": 12
+  },
+  {
+    "name": "TMapHeightValuesView.Cells",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).Cells)-$10000",
+    "expected": 20
+  },
+  {
+    "name": "TMapHeightValuesView.Vertices",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).Vertices)-$10000",
+    "expected": 24
+  },
+  {
+    "name": "TMapHeightValuesView.Blocks",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).Blocks)-$10000",
+    "expected": 28
+  },
+  {
+    "name": "TMapHeightValuesView.Patterns",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).Patterns)-$10000",
+    "expected": 32
+  },
+  {
+    "name": "TMapHeightValuesView.TextureData",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).TextureData)-$10000",
+    "expected": 72
+  },
+  {
+    "name": "TMapHeightValuesView.TextureTarget",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).TextureTarget)-$10000",
+    "expected": 80
+  },
+  {
+    "name": "TMapHeightValuesView.TextureMode",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).TextureMode)-$10000",
+    "expected": 84
+  },
+  {
+    "name": "TMapHeightValuesView.Texture",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).Texture)-$10000",
+    "expected": 88
+  },
+  {
+    "name": "TMapHeightValuesView.TextureWidth",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).TextureWidth)-$10000",
+    "expected": 92
+  },
+  {
+    "name": "TMapHeightValuesView.TextureHeight",
+    "expression": "Cardinal(@TMapHeightValuesView(Pointer($10000)).TextureHeight)-$10000",
+    "expected": 96
+  },
+  {
+    "name": "TMapGridView.Owner",
+    "expression": "Cardinal(@TMapGridView(Pointer($10000)).Owner)-$10000",
+    "expected": 4
+  },
+  {
+    "name": "TMapGridView.Width",
+    "expression": "Cardinal(@TMapGridView(Pointer($10000)).Width)-$10000",
+    "expected": 8
+  },
+  {
+    "name": "TMapGridView.Height",
+    "expression": "Cardinal(@TMapGridView(Pointer($10000)).Height)-$10000",
+    "expected": 12
+  },
+  {
+    "name": "TMapGridView.Resolution",
+    "expression": "Cardinal(@TMapGridView(Pointer($10000)).Resolution)-$10000",
+    "expected": 20
+  },
+  {
+    "name": "TMapGridView.TileLibrary",
+    "expression": "Cardinal(@TMapGridView(Pointer($10000)).TileLibrary)-$10000",
+    "expected": 24
+  },
+  {
+    "name": "TMapGridView.CellSize",
+    "expression": "Cardinal(@TMapGridView(Pointer($10000)).CellSize)-$10000",
+    "expected": 28
+  },
+  {
+    "name": "TMapGridView.UniqueIdLength",
+    "expression": "Cardinal(@TMapGridView(Pointer($10000)).UniqueIdLength)-$10000",
+    "expected": 100
+  },
+  {
+    "name": "TMapContextView.World",
+    "expression": "Cardinal(@TMapContextView(Pointer($10000)).World)-$10000",
+    "expected": 76
+  },
+  {
+    "name": "TMapWorldView.Libraries",
+    "expression": "Cardinal(@TMapWorldView(Pointer($10000)).Libraries)-$10000",
+    "expected": 80
+  },
+  {
+    "name": "TMapWorldView.Grid",
+    "expression": "Cardinal(@TMapWorldView(Pointer($10000)).Grid)-$10000",
+    "expected": 92
+  },
+  {
+    "name": "TMapWorldView.Players",
+    "expression": "Cardinal(@TMapWorldView(Pointer($10000)).Players)-$10000",
+    "expected": 96
+  },
+  {
+    "name": "TMapWorldView.Editor",
+    "expression": "Cardinal(@TMapWorldView(Pointer($10000)).Editor)-$10000",
+    "expected": 104
+  },
+  {
+    "name": "TMapWorldView.CurrentMapFile",
+    "expression": "Cardinal(@TMapWorldView(Pointer($10000)).CurrentMapFile)-$10000",
+    "expected": 124
+  },
+  {
+    "name": "TMapWorldView.Walls",
+    "expression": "Cardinal(@TMapWorldView(Pointer($10000)).Walls)-$10000",
+    "expected": 360
+  },
+  {
+    "name": "TMapGameObjectView.Coordinates",
+    "expression": "Cardinal(@TMapGameObjectView(Pointer($10000)).Coordinates)-$10000",
+    "expected": 68
+  },
+  {
+    "name": "TMapGameObjectView.Collision",
+    "expression": "Cardinal(@TMapGameObjectView(Pointer($10000)).Collision)-$10000",
+    "expected": 152
+  },
+  {
+    "name": "TMapGameObjectView.Player",
+    "expression": "Cardinal(@TMapGameObjectView(Pointer($10000)).Player)-$10000",
+    "expected": 168
+  },
+  {
+    "name": "TMapGameObjectView.Group",
+    "expression": "Cardinal(@TMapGameObjectView(Pointer($10000)).Group)-$10000",
+    "expected": 172
+  },
+  {
+    "name": "TMapGameObjectView.Decal",
+    "expression": "Cardinal(@TMapGameObjectView(Pointer($10000)).Decal)-$10000",
+    "expected": 216
+  },
+  {
+    "name": "TMapGameObjectView.SyncFlags",
+    "expression": "Cardinal(@TMapGameObjectView(Pointer($10000)).SyncFlags)-$10000",
+    "expected": 400
+  },
+  {
+    "name": "TMapRegionView.Name",
+    "expression": "Cardinal(@TMapRegionView(Pointer($10000)).Name)-$10000",
+    "expected": 12
+  },
+  {
+    "name": "TMapRegionView.Enabled",
+    "expression": "Cardinal(@TMapRegionView(Pointer($10000)).Enabled)-$10000",
+    "expected": 16
+  },
+  {
+    "name": "TMapRegionView.Objects",
+    "expression": "Cardinal(@TMapRegionView(Pointer($10000)).Objects)-$10000",
+    "expected": 52
+  },
+  {
+    "name": "TMapRegionView.Groups",
+    "expression": "Cardinal(@TMapRegionView(Pointer($10000)).Groups)-$10000",
+    "expected": 56
+  },
+  {
+    "name": "TMapRegionView.Counts",
+    "expression": "Cardinal(@TMapRegionView(Pointer($10000)).Counts)-$10000",
+    "expected": 60
+  },
+  {
+    "name": "TMapRegionView.StateMachine",
+    "expression": "Cardinal(@TMapRegionView(Pointer($10000)).StateMachine)-$10000",
+    "expected": 64
+  },
+  {
+    "name": "TMapRegionView.CachedPlayer",
+    "expression": "Cardinal(@TMapRegionView(Pointer($10000)).CachedPlayer)-$10000",
+    "expected": 80
+  },
+  {
+    "name": "TMapRegionView.UseGroups",
+    "expression": "Cardinal(@TMapRegionView(Pointer($10000)).UseGroups)-$10000",
+    "expected": 109
+  },
+  {
+    "name": "TMapRotateFormationView.Direction",
+    "expression": "Cardinal(@TMapRotateFormationView(Pointer($10000)).Direction)-$10000",
+    "expected": 16
+  },
+  {
+    "name": "TMapRotateFormationView.Position",
+    "expression": "Cardinal(@TMapRotateFormationView(Pointer($10000)).Position)-$10000",
+    "expected": 40
+  },
+  {
+    "name": "TMapFormationPlayersView.Rotate",
+    "expression": "Cardinal(@TMapFormationPlayersView(Pointer($10000)).Rotate)-$10000",
+    "expected": 124
+  },
+  {
+    "name": "borrowed_prefix_TMapWaterRenderView",
+    "expression": "TMapWaterRenderView.InstanceSize",
+    "expected": 4
+  },
+  {
+    "name": "borrowed_prefix_TMapGameObjectView",
+    "expression": "TMapGameObjectView.InstanceSize",
+    "expected": 404
+  },
+  {
+    "name": "borrowed_prefix_TMapDecalView",
+    "expression": "TMapDecalView.InstanceSize",
+    "expected": 276
+  },
+  {
+    "name": "borrowed_prefix_TMapWaterView",
+    "expression": "TMapWaterView.InstanceSize",
+    "expected": 176
+  },
+  {
+    "name": "width_ScriptMapGlobals81.DefaultTerrainCell",
+    "expression": "SizeOf(ScriptMapGlobals81.DefaultTerrainCell)",
+    "expected": 24
+  },
+  {
+    "name": "width_ScriptMapGlobals81.YAxis",
+    "expression": "SizeOf(ScriptMapGlobals81.YAxis)",
+    "expected": 12
+  },
+  {
+    "name": "width_ScriptMapGlobals81.FilteringNames",
+    "expression": "SizeOf(ScriptMapGlobals81.FilteringNames)",
+    "expected": 24
+  },
+  {
+    "name": "width_ScriptMapGlobals81.AntiAliasingNames",
+    "expression": "SizeOf(ScriptMapGlobals81.AntiAliasingNames)",
+    "expected": 24
+  },
+  {
+    "name": "width_ScriptMapGlobals81.VSyncNames",
+    "expression": "SizeOf(ScriptMapGlobals81.VSyncNames)",
+    "expected": 8
+  },
+  {
+    "name": "width_ScriptMapGlobals81.DisplayModeNames",
+    "expression": "SizeOf(ScriptMapGlobals81.DisplayModeNames)",
+    "expected": 16
+  },
+  {
+    "name": "width_ScriptMapGlobals81.BrushPriorityNames",
+    "expression": "SizeOf(ScriptMapGlobals81.BrushPriorityNames)",
+    "expected": 32
+  },
+  {
+    "name": "width_ScriptMapGlobals81.RectangleTextureSupported",
+    "expression": "SizeOf(ScriptMapGlobals81.RectangleTextureSupported)",
+    "expected": 1
+  },
+  {
+    "name": "width_ScriptMapGlobals81.LastMouseRayX",
+    "expression": "SizeOf(ScriptMapGlobals81.LastMouseRayX)",
+    "expected": 4
+  },
+  {
+    "name": "width_ScriptMapGlobals81.LastMouseRayY",
+    "expression": "SizeOf(ScriptMapGlobals81.LastMouseRayY)",
+    "expected": 4
+  },
+  {
+    "name": "width_ScriptMapGlobals81.LastMouseRayZ",
+    "expression": "SizeOf(ScriptMapGlobals81.LastMouseRayZ)",
+    "expected": 4
+  },
+  {
+    "name": "width_ScriptMapGlobals81.XAxis",
+    "expression": "SizeOf(ScriptMapGlobals81.XAxis)",
+    "expected": 12
+  },
+  {
+    "name": "sizeof_paint",
+    "expression": "SizeOf(TMapTerrainPaint)",
+    "expected": 20
+  },
+  {
+    "name": "camera_FarClip",
+    "expression": "Cardinal(@TMapCameraView(Pointer($10000)).FarClip)-$10000",
+    "expected": 164
+  },
+  {
+    "name": "camera_borrowed_prefix",
+    "expression": "TMapCameraView.InstanceSize",
+    "expected": 168
+  },
+  {
+    "name": "track_node_borrowed_prefix",
+    "expression": "TMapTrackNodeView.InstanceSize",
+    "expected": 104
+  },
+  {
+    "name": "paint_Tile",
+    "expression": "Cardinal(@PPaint($10000)^.Tile)-$10000",
+    "expected": 0
+  },
+  {
+    "name": "paint_Cliff",
+    "expression": "Cardinal(@PPaint($10000)^.Cliff)-$10000",
+    "expected": 2
+  },
+  {
+    "name": "paint_Water",
+    "expression": "Cardinal(@PPaint($10000)^.Water)-$10000",
+    "expected": 4
+  },
+  {
+    "name": "paint_Ramp",
+    "expression": "Cardinal(@PPaint($10000)^.Ramp)-$10000",
+    "expected": 6
+  },
+  {
+    "name": "paint_CliffApply",
+    "expression": "Cardinal(@PPaint($10000)^.CliffApply)-$10000",
+    "expected": 7
+  },
+  {
+    "name": "paint_Level",
+    "expression": "Cardinal(@PPaint($10000)^.Level)-$10000",
+    "expected": 8
+  },
+  {
+    "name": "paint_Size",
+    "expression": "Cardinal(@PPaint($10000)^.Size)-$10000",
+    "expected": 9
+  },
+  {
+    "name": "paint_Round",
+    "expression": "Cardinal(@PPaint($10000)^.Round)-$10000",
+    "expected": 10
+  },
+  {
+    "name": "paint_OpaqueTail",
+    "expression": "Cardinal(@PPaint($10000)^.OpaqueTail)-$10000",
+    "expected": 11
+  }
+]

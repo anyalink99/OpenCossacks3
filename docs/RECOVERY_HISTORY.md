@@ -1660,3 +1660,57 @@ framework lifetime and initialization remain native. Interactive editor windows,
 gameplay and exception unwinding are untested: this does not complete SynEdit.
 [Installed API, ownership and edit scope](../decomp/recovered/pascal-synedit78/README.md),
 [proof and behavior evidence](../decomp/experiments/synedit-78/README.md).
+
+
+### Script API state/property callbacks (batch80)
+
+**502 complete installed bodies /50,560 indexed /50,965 full bytes**, including405
+separately owned outside-index bytes. No global binary scan was repeated: the
+existing catalog was overlaid with current accepted/claimed intervals, then
+related API methods were recovered with existing strict checkers. Unmatched ABI,
+captured-frame, register-allocation and managed-lifetime cases remain native.
+Two fresh qualification compiles agreed before integration; no historical
+checker/report or index denominator was changed.
+
+Unique source union: **6,667 bodies /720,435 indexed /734,070 full bytes =
+24.036469333%** of2,997,258 indexed bytes. Outside-index total:13,635 bytes.
+Main mixed build: **6,587 bodies /715,609 indexed /729,244 full bytes =
+23.875455500%**. This is partial editable API recovery, not completion of GUI,
+gameplay or scripting.
+
+The complete baseline EXE matches its pinned SHA-256. A real Pascal comparison
+edit changes one EXE byte and its behavior. Each owned image fixture executes
+4,626 calls of12 installed callbacks with387,265 assertions; Context/Resolve are
+explicit models.163 real-source layout checks and2,285 corrupt-input refusals
+accompany the complete native/MAP/CFG/SEH/HIGHLOW proof. No game, PE entry,
+Steam, installed profile/mod change or source remote push is involved.
+
+[Editable API/types/ownership](../decomp/recovered/pascal-script-state-80/README.md),
+[proof and behavior scope](../decomp/experiments/script-state-80/README.md).
+
+
+## Map, track, terrain and region source increment 81
+
+308 complete installed Pascal bodies: **50,112 indexed /50,453 full bytes**,
+including341 separately owned outside-index continuation bytes.168 registered
+stdcall callbacks and140 native methods/helpers cover connected graph paths,
+height/tile/pattern grids, water, AI regions, profile catalogs and resource APIs.
+The existing catalog was overlaid with accepted/claimed intervals; no global
+rescan, checker weakening, partial-body credit or denominator change was used.
+
+Current unique Pascal union: **6,975 bodies /770,547 indexed /784,523 full bytes
+= 25.708397475%**. Main build: **6,895 bodies /765,721 indexed /779,697 full bytes
+= 25.547383642%**. Outside-index total13,976 bytes, separate from the fixed
+2,997,258-byte denominator. This is an editable increment, not subsystem closure.
+
+Two fresh source qualification compiles agree. Full native/MAP/CFG/SEH/HIGHLOW
+proof, 1403 corrupt-input refusals and 117 real-source layout tests
+accompany the exact full baseline and one-byte Pascal edit. Both full images
+execute twelve installed bodies in owned CPU fixtures (4,424 calls and
+293,787 checks per image). Context/lookups/math/string/range helpers are explicit
+models; natural game/VM/GUI, driver calls and native owning lifetimes remain
+untested. Fresh camera_contract also passed105 actual layout checks.
+
+[API, types, ownership and editing](../decomp/recovered/pascal-script-map-81/README.md)
+and [proof scope](../decomp/experiments/script-map-81/README.md). Unmatched methods
+and SynEdit79 remain native/deferred with zero added credit. No source push.

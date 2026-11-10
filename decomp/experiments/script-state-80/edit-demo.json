@@ -1,0 +1,38 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "changed_bytes": 1,
+  "changed_vas": [
+    6349425
+  ],
+  "edited_sha256": "58f1205ed91b5b64af0e681b7b957ff3727d47d3453962d38c0708f297af2124",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "baseline": {
+      "checks": 387265,
+      "entry_executed": false,
+      "game_executed": false,
+      "installed_calls": 4626,
+      "modeled_context_calls": 4112
+    },
+    "edited": {
+      "checks": 387265,
+      "entry_executed": false,
+      "game_executed": false,
+      "installed_calls": 4626,
+      "modeled_context_calls": 4112
+    },
+    "installed_bodies_exercised": 12,
+    "modeled_native_entries": [
+      7362884,
+      7364752
+    ],
+    "scope": "Actual12 installed bodies from each complete EXE; pure scalar math plus valid/nil-handle/nil-frame-property and byte-truncation paths for animation synchronization. Guards, stack/FS/nonvolatile registers and unchanged selected code checked. Context/Resolve are explicit models. No VM execution, real game objects, natural frames, GUI rendering, managed engine lifetime or PE entry.",
+    "selected_entry_patches": 0
+  },
+  "module": "script-state80-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Editable Pascal ScriptMaxFloat comparison changes from greater-than to less-than; exactly one byte changes in the full EXE. Twelve installed callbacks execute from both EXEs in owned CPU fixtures. This is not natural GUI/VM/game execution.",
+  "size": 5768048
+}

@@ -1,0 +1,5022 @@
+[
+  {
+    "declarations": [
+      "procedure SetGameObjectMyCurrentFrame(currentframe: Integer)"
+    ],
+    "indexed_bytes": 104,
+    "prototype": "procedure SetGameObjectMyCurrentFrame(CurrentFrame:Integer);stdcall;",
+    "size": 104,
+    "symbol": "ScriptObjects80.SetGameObjectMyCurrentFrame",
+    "va": 6577416
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectCurrentFrameByHandle(gohandle: Integer; currentframe: Integer)"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "procedure SetGameObjectCurrentFrameByHandle(Handle,CurrentFrame:Integer);stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.SetGameObjectCurrentFrameByHandle",
+    "va": 6577520
+  },
+  {
+    "declarations": [
+      " function GetGameObjectAnimationModeIntByHandle(hnd: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGameObjectAnimationModeIntByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGameObjectAnimationModeIntByHandle",
+    "va": 6577812
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyTrackPointMovementModeInt(): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGameObjectMyTrackPointMovementModeInt:Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGameObjectMyTrackPointMovementModeInt",
+    "va": 6578848
+  },
+  {
+    "declarations": [
+      " function GetGameObjectTrackPointMovementModeIntByHandle(gohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 46,
+    "prototype": "function GetGameObjectTrackPointMovementModeIntByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 46,
+    "symbol": "ScriptObjects80.GetGameObjectTrackPointMovementModeIntByHandle",
+    "va": 6578892
+  },
+  {
+    "declarations": [
+      " function GetGameObjectTrackPointRaycastArrow(gohandle: Integer): Boolean"
+    ],
+    "indexed_bytes": 43,
+    "prototype": "function GetGameObjectTrackPointRaycastArrow(Handle:Integer):Boolean;stdcall;",
+    "size": 43,
+    "symbol": "ScriptObjects80.GetGameObjectTrackPointRaycastArrow",
+    "va": 6580096
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMyTrackPointAdd(x: Float; y: Float; z: Float)"
+    ],
+    "indexed_bytes": 90,
+    "prototype": "procedure GameObjectMyTrackPointAdd(X,Y,Z:Single);stdcall;",
+    "size": 90,
+    "symbol": "ScriptObjects80.GameObjectMyTrackPointAdd",
+    "va": 6580264
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMyTrackPointInsert(ind: Integer; x: Float; y: Float; z: Float)"
+    ],
+    "indexed_bytes": 93,
+    "prototype": "procedure GameObjectMyTrackPointInsert(Index:Integer;X,Y,Z:Single);stdcall;",
+    "size": 93,
+    "symbol": "ScriptObjects80.GameObjectMyTrackPointInsert",
+    "va": 6580432
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyStateTargetPosition(x: Float; y: Float; z: Float)"
+    ],
+    "indexed_bytes": 63,
+    "prototype": "procedure SetGameObjectMyStateTargetPosition(X,Y,Z:Single);stdcall;",
+    "size": 63,
+    "symbol": "ScriptObjects80.SetGameObjectMyStateTargetPosition",
+    "va": 6586208
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyVirtualDirection(x: Float; y: Float; z: Float)"
+    ],
+    "indexed_bytes": 63,
+    "prototype": "procedure SetGameObjectMyVirtualDirection(X,Y,Z:Single);stdcall;",
+    "size": 63,
+    "symbol": "ScriptObjects80.SetGameObjectMyVirtualDirection",
+    "va": 6587976
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMyMoveAround(pitchdelta: Float; turndelta: Float; anx: Float; any: Float; anz: Float)"
+    ],
+    "indexed_bytes": 71,
+    "prototype": "procedure GameObjectMyMoveAround(Pitch,Turn,X,Y,Z:Single);stdcall;",
+    "size": 71,
+    "symbol": "ScriptObjects80.GameObjectMyMoveAround",
+    "va": 6582436
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMoveAroundByHandle(gohandle: Integer; pitchdelta: Float; turndelta: Float; anx: Float; any: Float; anz: Float)"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "procedure GameObjectMoveAroundByHandle(Handle:Integer;Pitch,Turn,X,Y,Z:Single);stdcall;",
+    "size": 68,
+    "symbol": "ScriptObjects80.GameObjectMoveAroundByHandle",
+    "va": 6582508
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMyPointTo(px: Float; py: Float; pz: Float; upx: Float; upy: Float; upz: Float)"
+    ],
+    "indexed_bytes": 89,
+    "prototype": "procedure GameObjectMyPointTo(X,Y,Z,UX,UY,UZ:Single);stdcall;",
+    "size": 89,
+    "symbol": "ScriptObjects80.GameObjectMyPointTo",
+    "va": 6583104
+  },
+  {
+    "declarations": [
+      "procedure GameObjectPointToByHandle(gohandle: Integer; px: Float; py: Float; pz: Float; upx: Float; upy: Float; upz: Float)"
+    ],
+    "indexed_bytes": 86,
+    "prototype": "procedure GameObjectPointToByHandle(Handle:Integer;X,Y,Z,UX,UY,UZ:Single);stdcall;",
+    "size": 86,
+    "symbol": "ScriptObjects80.GameObjectPointToByHandle",
+    "va": 6583196
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyTransformedVirtualDirectionX(): Float"
+    ],
+    "indexed_bytes": 50,
+    "prototype": "function GetGameObjectMyTransformedVirtualDirectionX:Single;stdcall;",
+    "size": 50,
+    "symbol": "ScriptObjects80.GetGameObjectMyTransformedVirtualDirectionX",
+    "va": 6593668
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyTransformedVirtualDirectionY(): Float"
+    ],
+    "indexed_bytes": 50,
+    "prototype": "function GetGameObjectMyTransformedVirtualDirectionY:Single;stdcall;",
+    "size": 50,
+    "symbol": "ScriptObjects80.GetGameObjectMyTransformedVirtualDirectionY",
+    "va": 6593720
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyTransformedVirtualDirectionZ(): Float"
+    ],
+    "indexed_bytes": 50,
+    "prototype": "function GetGameObjectMyTransformedVirtualDirectionZ:Single;stdcall;",
+    "size": 50,
+    "symbol": "ScriptObjects80.GetGameObjectMyTransformedVirtualDirectionZ",
+    "va": 6593772
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectRotatingTargetVectorByHandle(gohandle: Integer; var x: Float; var y: Float; var z: Float)"
+    ],
+    "indexed_bytes": 71,
+    "prototype": "procedure GetGameObjectRotatingTargetVectorByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 71,
+    "symbol": "ScriptObjects80.GetGameObjectRotatingTargetVectorByHandle",
+    "va": 6591544
+  },
+  {
+    "declarations": [
+      " function GetGameObjectTrackPointIndexDirectionXByHandle(gohandle: Integer; index: Integer): Float"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "function GetGameObjectTrackPointIndexDirectionXByHandle(Handle,Index:Integer):Single;stdcall;",
+    "size": 68,
+    "symbol": "ScriptObjects80.GetGameObjectTrackPointIndexDirectionXByHandle",
+    "va": 6602560
+  },
+  {
+    "declarations": [
+      " function GetGameObjectTrackPointIndexDirectionYByHandle(gohandle: Integer; index: Integer): Float"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "function GetGameObjectTrackPointIndexDirectionYByHandle(Handle,Index:Integer):Single;stdcall;",
+    "size": 66,
+    "symbol": "ScriptObjects80.GetGameObjectTrackPointIndexDirectionYByHandle",
+    "va": 6602628
+  },
+  {
+    "declarations": [
+      " function GetGameObjectTrackPointIndexDirectionZByHandle(gohandle: Integer; index: Integer): Float"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "function GetGameObjectTrackPointIndexDirectionZByHandle(Handle,Index:Integer):Single;stdcall;",
+    "size": 66,
+    "symbol": "ScriptObjects80.GetGameObjectTrackPointIndexDirectionZByHandle",
+    "va": 6602696
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyVirtualUp(x: Float; y: Float; z: Float)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGameObjectMyVirtualUp(X,Y,Z:Single);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGameObjectMyVirtualUp",
+    "va": 6585760
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectMyRotatingTargetCoords(var x: Float;var y: Float;var  z: Float)"
+    ],
+    "indexed_bytes": 93,
+    "prototype": "procedure GetGameObjectMyRotatingTargetCoords(var X,Y,Z:Single);stdcall;",
+    "size": 93,
+    "symbol": "ScriptObjects80.GetGameObjectMyRotatingTargetCoords",
+    "va": 6591784
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectRotatingTargetCoordsByHandle(gohandle: Integer; var x: Float; var y: Float; var z: Float)"
+    ],
+    "indexed_bytes": 86,
+    "prototype": "procedure GetGameObjectRotatingTargetCoordsByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 86,
+    "symbol": "ScriptObjects80.GetGameObjectRotatingTargetCoordsByHandle",
+    "va": 6591880
+  },
+  {
+    "declarations": [
+      "procedure GameObjectTrackPointSetByHandle(gohandle: Integer; ind: Integer; x: Float; y: Float; z: Float)"
+    ],
+    "indexed_bytes": 116,
+    "prototype": "procedure GameObjectTrackPointSetByHandle(Handle,Index:Integer;X,Y,Z:Single);stdcall;",
+    "size": 116,
+    "symbol": "ScriptObjects80.GameObjectTrackPointSetByHandle",
+    "va": 6580608
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectVectorTransformByHandle(gohnd: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 120,
+    "prototype": "procedure GetGameObjectVectorTransformByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 120,
+    "symbol": "ScriptObjects80.GetGameObjectVectorTransformByHandle",
+    "va": 6581596
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectAbsoluteVectorTransformByHandle(gohnd: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 120,
+    "prototype": "procedure GetGameObjectAbsoluteVectorTransformByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 120,
+    "symbol": "ScriptObjects80.GetGameObjectAbsoluteVectorTransformByHandle",
+    "va": 6581716
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyTrackPointUseAnimationCycles(useanimationcycles: Boolean)"
+    ],
+    "indexed_bytes": 82,
+    "prototype": "procedure SetGameObjectMyTrackPointUseAnimationCycles(Value:Boolean);stdcall;",
+    "size": 82,
+    "symbol": "ScriptObjects80.SetGameObjectMyTrackPointUseAnimationCycles",
+    "va": 6579688
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer; useanimationcycles: Boolean)"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "procedure SetGameObjectTrackPointUseAnimationCyclesByHandle(Handle:Integer;Value:Boolean);stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.SetGameObjectTrackPointUseAnimationCyclesByHandle",
+    "va": 6579776
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectTrackPointRaycastArrow(gohandle: Integer; araycast: Boolean)"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "procedure SetGameObjectTrackPointRaycastArrow(Handle:Integer;Value:Boolean);stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.SetGameObjectTrackPointRaycastArrow",
+    "va": 6580016
+  },
+  {
+    "declarations": [
+      " function GetGameObjectGOHandleChildByHandle(gohandle: Integer; index: Integer): Integer"
+    ],
+    "indexed_bytes": 40,
+    "prototype": "function GetGameObjectGOHandleChildByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 40,
+    "symbol": "ScriptObjects80.GetGameObjectGOHandleChildByHandle",
+    "va": 6602072
+  },
+  {
+    "declarations": [
+      " function GetGameObjectGOHandleChildByBaseName(gohandle: Integer; const arace: String; const abase: String): Integer"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGameObjectGOHandleChildByBaseName(Handle:Integer;const Race,Base:AnsiString):Integer;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGameObjectGOHandleChildByBaseName",
+    "va": 6602112
+  },
+  {
+    "declarations": [
+      " function GetGameObjectGOHandleChildByCustomName(gohandle: Integer; const aname: String): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGameObjectGOHandleChildByCustomName(Handle:Integer;const Name:AnsiString):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGameObjectGOHandleChildByCustomName",
+    "va": 6602160
+  },
+  {
+    "declarations": [
+      " function GetGameObjectRelativeQuarterIntByHandleToPoint(gohandle: Integer; x, y, z, fov: Float): Integer"
+    ],
+    "indexed_bytes": 54,
+    "prototype": "function GetGameObjectRelativeQuarterIntByHandleToPoint(Handle:Integer;X,Y,Z,Fov:Single):Integer;stdcall;",
+    "size": 54,
+    "symbol": "ScriptObjects80.GetGameObjectRelativeQuarterIntByHandleToPoint",
+    "va": 6603696
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyRelativeQuarterIntByHandle(targetgohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 72,
+    "prototype": "function GetGameObjectMyRelativeQuarterIntByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 72,
+    "symbol": "ScriptObjects80.GetGameObjectMyRelativeQuarterIntByHandle",
+    "va": 6603940
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyRelativeQuarterIntExtByHandle(targetgohandle: Integer; fov: Float): Integer"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "function GetGameObjectMyRelativeQuarterIntExtByHandle(Handle:Integer;Fov:Single):Integer;stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.GetGameObjectMyRelativeQuarterIntExtByHandle",
+    "va": 6605148
+  },
+  {
+    "declarations": [
+      " function GetGameObjectRelativeQuarterIntByHandle(gohandle: Integer; targetgohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 67,
+    "prototype": "function GetGameObjectRelativeQuarterIntByHandle(Handle,TargetHandle:Integer):Integer;stdcall;",
+    "size": 67,
+    "symbol": "ScriptObjects80.GetGameObjectRelativeQuarterIntByHandle",
+    "va": 6604080
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyEnemyUnit(enemygohandle: Integer): Boolean"
+    ],
+    "indexed_bytes": 77,
+    "prototype": "function GetGameObjectMyEnemyUnit(Handle:Integer):Boolean;stdcall;",
+    "size": 77,
+    "symbol": "ScriptObjects80.GetGameObjectMyEnemyUnit",
+    "va": 6604148
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectTLFTransformedPositionZByHandle(gohandle: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 181,
+    "prototype": "procedure GetGameObjectTLFTransformedPositionZByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 181,
+    "symbol": "ScriptObjects80.GetGameObjectTLFTransformedPositionZByHandle",
+    "va": 6581068
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectTLFTransformedPositionLocalByHandle(gohnd: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 192,
+    "prototype": "procedure GetGameObjectTLFTransformedPositionLocalByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 192,
+    "symbol": "ScriptObjects80.GetGameObjectTLFTransformedPositionLocalByHandle",
+    "va": 6581252
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectTLFPositionByHandle(gohnd: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 150,
+    "prototype": "procedure GetGameObjectTLFPositionByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 150,
+    "symbol": "ScriptObjects80.GetGameObjectTLFPositionByHandle",
+    "va": 6581444
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyFromGroupDirectionX(): Float"
+    ],
+    "indexed_bytes": 50,
+    "prototype": "function GetGameObjectMyFromGroupDirectionX:Single;stdcall;",
+    "size": 50,
+    "symbol": "ScriptObjects80.GetGameObjectMyFromGroupDirectionX",
+    "va": 6606284
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyFromGroupDirectionY(): Float"
+    ],
+    "indexed_bytes": 50,
+    "prototype": "function GetGameObjectMyFromGroupDirectionY:Single;stdcall;",
+    "size": 50,
+    "symbol": "ScriptObjects80.GetGameObjectMyFromGroupDirectionY",
+    "va": 6606336
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyFromGroupDirectionZ(): Float"
+    ],
+    "indexed_bytes": 50,
+    "prototype": "function GetGameObjectMyFromGroupDirectionZ:Single;stdcall;",
+    "size": 50,
+    "symbol": "ScriptObjects80.GetGameObjectMyFromGroupDirectionZ",
+    "va": 6606388
+  },
+  {
+    "declarations": [
+      " function GetGameObjectBaseNameByIndex(const playername: String; index: Integer): String"
+    ],
+    "indexed_bytes": 92,
+    "prototype": "function GetGameObjectBaseNameByIndex(const PlayerName:AnsiString;Index:Integer):AnsiString;stdcall;",
+    "size": 92,
+    "symbol": "ScriptObjects80.GetGameObjectBaseNameByIndex",
+    "va": 6587312
+  },
+  {
+    "declarations": [
+      " function GetGameObjectCustomNameByIndex(const playername: String; index: Integer): String"
+    ],
+    "indexed_bytes": 92,
+    "prototype": "function GetGameObjectCustomNameByIndex(const PlayerName:AnsiString;Index:Integer):AnsiString;stdcall;",
+    "size": 92,
+    "symbol": "ScriptObjects80.GetGameObjectCustomNameByIndex",
+    "va": 6587680
+  },
+  {
+    "declarations": [
+      " function GetGameObjectRelativeQuarterIntExtByHandle(gohandle: Integer; targetgohandle: Integer; fov: Float): Integer"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "function GetGameObjectRelativeQuarterIntExtByHandle(Handle,TargetHandle:Integer;Fov:Single):Integer;stdcall;",
+    "size": 70,
+    "symbol": "ScriptObjects80.GetGameObjectRelativeQuarterIntExtByHandle",
+    "va": 6605296
+  },
+  {
+    "declarations": [
+      "procedure GameObjectPFXVelocityModeByHandle(gohandle: Integer; const managername: String; const key: String; const velocitymode: String)"
+    ],
+    "indexed_bytes": 91,
+    "prototype": "procedure GameObjectPFXVelocityModeByHandle(Handle:Integer;const ManagerName,Key,Value:AnsiString);stdcall;",
+    "size": 91,
+    "symbol": "ScriptObjects80.GameObjectPFXVelocityModeByHandle",
+    "va": 6599716
+  },
+  {
+    "declarations": [
+      "procedure GameObjectPFXDispersionModeByHandle(gohandle: Integer; const managername: String; const key: String; const dispersionmode: String)"
+    ],
+    "indexed_bytes": 91,
+    "prototype": "procedure GameObjectPFXDispersionModeByHandle(Handle:Integer;const ManagerName,Key,Value:AnsiString);stdcall;",
+    "size": 91,
+    "symbol": "ScriptObjects80.GameObjectPFXDispersionModeByHandle",
+    "va": 6599808
+  },
+  {
+    "declarations": [
+      "procedure MyGameObjectPFXVelocityMode(const managername: String; const key: String; const velocitymode: String)"
+    ],
+    "indexed_bytes": 96,
+    "prototype": "procedure MyGameObjectPFXVelocityMode(const ManagerName,Key,Value:AnsiString);stdcall;",
+    "size": 96,
+    "symbol": "ScriptObjects80.MyGameObjectPFXVelocityMode",
+    "va": 6600824
+  },
+  {
+    "declarations": [
+      "procedure MyGameObjectPFXDispersionMode(const managername: String; const key: String; const dispersionmode: String)"
+    ],
+    "indexed_bytes": 96,
+    "prototype": "procedure MyGameObjectPFXDispersionMode(const ManagerName,Key,Value:AnsiString);stdcall;",
+    "size": 96,
+    "symbol": "ScriptObjects80.MyGameObjectPFXDispersionMode",
+    "va": 6600920
+  },
+  {
+    "declarations": [
+      "procedure GameObjectPFXProgressModeByHandle(gohandle: Integer; const managername: String; const key: String; const progressmode: String)"
+    ],
+    "indexed_bytes": 91,
+    "prototype": "procedure GameObjectPFXProgressModeByHandle(Handle:Integer;const ManagerName,Key,Value:AnsiString);stdcall;",
+    "size": 91,
+    "symbol": "ScriptObjects80.GameObjectPFXProgressModeByHandle",
+    "va": 6622640
+  },
+  {
+    "declarations": [
+      "procedure MyGameObjectPFXProgressMode(const managername: String; const key: String; const progressmode: String)"
+    ],
+    "indexed_bytes": 106,
+    "prototype": "procedure MyGameObjectPFXProgressMode(const ManagerName,Key,Value:AnsiString);stdcall;",
+    "size": 106,
+    "symbol": "ScriptObjects80.MyGameObjectPFXProgressMode",
+    "va": 6623068
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean)"
+    ],
+    "indexed_bytes": 83,
+    "prototype": "procedure GameObjectMySwitchToAnimationCycles(const Name:AnsiString;RandomCycles,RandomFrame:Boolean);stdcall;",
+    "size": 83,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToAnimationCycles",
+    "va": 6616300
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean)"
+    ],
+    "indexed_bytes": 65,
+    "prototype": "procedure GameObjectSwitchToAnimationCyclesByHandle(Handle:Integer;const Name:AnsiString;RandomCycles,RandomFrame:Boolean);stdcall;",
+    "size": 65,
+    "symbol": "ScriptObjects80.GameObjectSwitchToAnimationCyclesByHandle",
+    "va": 6616384
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToTreeAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean; randomfbcycles: Boolean; randomfbframe: Boolean)"
+    ],
+    "indexed_bytes": 123,
+    "prototype": "procedure GameObjectMySwitchToTreeAnimationCycles(const Name:AnsiString;RandomCycles,RandomFrame,RandomFBCycles,RandomFBFrame:Boolean);stdcall;",
+    "size": 123,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToTreeAnimationCycles",
+    "va": 6616452
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToTreeAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean; randomfbcycles: Boolean; randomfbframe: Boolean)"
+    ],
+    "indexed_bytes": 104,
+    "prototype": "procedure GameObjectSwitchToTreeAnimationCyclesByHandle(Handle:Integer;const Name:AnsiString;RandomCycles,RandomFrame,RandomFBCycles,RandomFBFrame:Boolean);stdcall;",
+    "size": 104,
+    "symbol": "ScriptObjects80.GameObjectSwitchToTreeAnimationCyclesByHandle",
+    "va": 6616576
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToFBAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean)"
+    ],
+    "indexed_bytes": 83,
+    "prototype": "procedure GameObjectMySwitchToFBAnimationCycles(const Name:AnsiString;RandomCycles,RandomFrame:Boolean);stdcall;",
+    "size": 83,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToFBAnimationCycles",
+    "va": 6616680
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToFBAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean)"
+    ],
+    "indexed_bytes": 65,
+    "prototype": "procedure GameObjectSwitchToFBAnimationCyclesByHandle(Handle:Integer;const Name:AnsiString;RandomCycles,RandomFrame:Boolean);stdcall;",
+    "size": 65,
+    "symbol": "ScriptObjects80.GameObjectSwitchToFBAnimationCyclesByHandle",
+    "va": 6616764
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToFBAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)"
+    ],
+    "indexed_bytes": 38,
+    "prototype": "procedure GameObjectSwitchToFBAnimationCyclesDefaultByHandle(Handle:Integer;const Name:AnsiString);stdcall;",
+    "size": 38,
+    "symbol": "ScriptObjects80.GameObjectSwitchToFBAnimationCyclesDefaultByHandle",
+    "va": 6617084
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToFrameAnimationBlend(const name: String; const randomframe, smooth: Boolean; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 120,
+    "prototype": "procedure GameObjectMySwitchToFrameAnimationBlend(const Name:AnsiString;RandomFrame,Smooth:Boolean;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 120,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToFrameAnimationBlend",
+    "va": 6617124
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToFrameAnimationBlendByHandle(const gohnd: Integer; const name: String; const randomframe, smooth: Boolean; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "procedure GameObjectSwitchToFrameAnimationBlendByHandle(Handle:Integer;const Name:AnsiString;RandomFrame,Smooth:Boolean;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 113,
+    "symbol": "ScriptObjects80.GameObjectSwitchToFrameAnimationBlendByHandle",
+    "va": 6617244
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToAnimationCyclesBlend(const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 156,
+    "prototype": "procedure GameObjectMySwitchToAnimationCyclesBlend(const Name:AnsiString;RandomCycles,RandomFrame:Boolean;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 156,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToAnimationCyclesBlend",
+    "va": 6617360
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 142,
+    "prototype": "procedure GameObjectSwitchToAnimationCyclesBlendByHandle(Handle:Integer;const Name:AnsiString;RandomCycles,RandomFrame:Boolean;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 142,
+    "symbol": "ScriptObjects80.GameObjectSwitchToAnimationCyclesBlendByHandle",
+    "va": 6617516
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToFBAnimationCyclesBlend(const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 156,
+    "prototype": "procedure GameObjectMySwitchToFBAnimationCyclesBlend(const Name:AnsiString;RandomCycles,RandomFrame:Boolean;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 156,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToFBAnimationCyclesBlend",
+    "va": 6617660
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToFBAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 142,
+    "prototype": "procedure GameObjectSwitchToFBAnimationCyclesBlendByHandle(Handle:Integer;const Name:AnsiString;RandomCycles,RandomFrame:Boolean;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 142,
+    "symbol": "ScriptObjects80.GameObjectSwitchToFBAnimationCyclesBlendByHandle",
+    "va": 6617816
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToTreeAnimationCyclesBlend(const name: String; const randomcycles, randomframe, randomfbcycles, randomfbframe: Boolean; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 200,
+    "prototype": "procedure GameObjectMySwitchToTreeAnimationCyclesBlend(const Name:AnsiString;RandomCycles,RandomFrame,RandomFBCycles,RandomFBFrame:Boolean;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 200,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToTreeAnimationCyclesBlend",
+    "va": 6617960
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToTreeAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe, randomfbcycles, randomfbframe: Boolean; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 186,
+    "prototype": "procedure GameObjectSwitchToTreeAnimationCyclesBlendByHandle(Handle:Integer;const Name:AnsiString;RandomCycles,RandomFrame,RandomFBCycles,RandomFBFrame:Boolean;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 186,
+    "symbol": "ScriptObjects80.GameObjectSwitchToTreeAnimationCyclesBlendByHandle",
+    "va": 6618160
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 117,
+    "prototype": "procedure GameObjectMySwitchToAnimationCyclesBlendDefault(const Name:AnsiString;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 117,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToAnimationCyclesBlendDefault",
+    "va": 6618348
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 110,
+    "prototype": "procedure GameObjectSwitchToAnimationCyclesBlendDefaultByHandle(Handle:Integer;const Name:AnsiString;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 110,
+    "symbol": "ScriptObjects80.GameObjectSwitchToAnimationCyclesBlendDefaultByHandle",
+    "va": 6618468
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToFBAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 117,
+    "prototype": "procedure GameObjectMySwitchToFBAnimationCyclesBlendDefault(const Name:AnsiString;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 117,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToFBAnimationCyclesBlendDefault",
+    "va": 6618580
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 110,
+    "prototype": "procedure GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle(Handle:Integer;const Name:AnsiString;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 110,
+    "symbol": "ScriptObjects80.GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle",
+    "va": 6618700
+  },
+  {
+    "declarations": [
+      " function GetGameObjectStringPropertyClassificationValueByKey(gohandle: Integer; const akey: String): String"
+    ],
+    "indexed_bytes": 76,
+    "prototype": "function GetGameObjectStringPropertyClassificationValueByKey(Handle:Integer;const Key:AnsiString):AnsiString;stdcall;",
+    "size": 76,
+    "symbol": "ScriptObjects80.GetGameObjectStringPropertyClassificationValueByKey",
+    "va": 6619416
+  },
+  {
+    "declarations": [
+      " function GetGameObjectStringPropertyClassificationValueByIndex(gohandle: Integer; const aindex: Integer): String"
+    ],
+    "indexed_bytes": 123,
+    "prototype": "function GetGameObjectStringPropertyClassificationValueByIndex(Handle:Integer;const Index:Integer):AnsiString;stdcall;",
+    "size": 123,
+    "symbol": "ScriptObjects80.GetGameObjectStringPropertyClassificationValueByIndex",
+    "va": 6619492
+  },
+  {
+    "declarations": [
+      " function GetGameObjectStringPropertyClassificationsCount(gohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 57,
+    "prototype": "function GetGameObjectStringPropertyClassificationsCount(Handle:Integer):Integer;stdcall;",
+    "size": 57,
+    "symbol": "ScriptObjects80.GetGameObjectStringPropertyClassificationsCount",
+    "va": 6619616
+  },
+  {
+    "declarations": [
+      " function GetGameObjectStringPropertyTag(gohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 52,
+    "prototype": "function GetGameObjectStringPropertyTag(Handle:Integer):Integer;stdcall;",
+    "size": 52,
+    "symbol": "ScriptObjects80.GetGameObjectStringPropertyTag",
+    "va": 6619676
+  },
+  {
+    "declarations": [
+      " function GetGameObjectFrameAnimationSynchronizeOptionByHandle(gohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 53,
+    "prototype": "function GetGameObjectFrameAnimationSynchronizeOptionByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 53,
+    "symbol": "ScriptObjects80.GetGameObjectFrameAnimationSynchronizeOptionByHandle",
+    "va": 6619728
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectFrameAnimationSynchronizeOptionByHandle(gohandle: Integer; option: Integer)"
+    ],
+    "indexed_bytes": 51,
+    "prototype": "procedure SetGameObjectFrameAnimationSynchronizeOptionByHandle(Handle,Option:Integer);stdcall;",
+    "size": 51,
+    "symbol": "ScriptObjects80.SetGameObjectFrameAnimationSynchronizeOptionByHandle",
+    "va": 6619784
+  },
+  {
+    "declarations": [
+      " function GetGameObjectDefaultFrameAnimationCyclesNameByHandle(gohandle: Integer): String"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "function GetGameObjectDefaultFrameAnimationCyclesNameByHandle(Handle:Integer):AnsiString;stdcall;",
+    "size": 73,
+    "symbol": "ScriptObjects80.GetGameObjectDefaultFrameAnimationCyclesNameByHandle",
+    "va": 6619052
+  },
+  {
+    "declarations": [
+      "procedure GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 114,
+    "prototype": "procedure GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle(Handle:Integer;const Name:AnsiString;MinFrame,MaxFrame:Integer);stdcall;",
+    "size": 114,
+    "symbol": "ScriptObjects80.GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle",
+    "va": 6618936
+  },
+  {
+    "declarations": [
+      " function GetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer): String"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "function GetGameObjectTrackPointCurrentPresetByHandle(Handle:Integer):AnsiString;stdcall;",
+    "size": 66,
+    "symbol": "ScriptObjects80.GetGameObjectTrackPointCurrentPresetByHandle",
+    "va": 6620520
+  },
+  {
+    "declarations": [
+      " function GetGameObjectTrackPointNewPresetByHandle(gohandle: Integer): String"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "function GetGameObjectTrackPointNewPresetByHandle(Handle:Integer):AnsiString;stdcall;",
+    "size": 66,
+    "symbol": "ScriptObjects80.GetGameObjectTrackPointNewPresetByHandle",
+    "va": 6620656
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectTrackPointPresetForceUpdate(gohandle: Integer)"
+    ],
+    "indexed_bytes": 50,
+    "prototype": "procedure SetGameObjectTrackPointPresetForceUpdate(Handle:Integer);stdcall;",
+    "size": 50,
+    "symbol": "ScriptObjects80.SetGameObjectTrackPointPresetForceUpdate",
+    "va": 6620724
+  },
+  {
+    "declarations": [
+      "procedure GameObjectDoFastFrmAnimProgressChildrenByHandle(gohandle: Integer)"
+    ],
+    "indexed_bytes": 62,
+    "prototype": "procedure GameObjectDoFastFrmAnimProgressChildrenByHandle(Handle:Integer);stdcall;",
+    "size": 62,
+    "symbol": "ScriptObjects80.GameObjectDoFastFrmAnimProgressChildrenByHandle",
+    "va": 6619128
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyArrowTargetCoords(startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; speed: Float; time: Float)"
+    ],
+    "indexed_bytes": 271,
+    "prototype": "procedure SetGameObjectMyArrowTargetCoords(startpositionx: Single; startpositiony: Single; startpositionz: Single; targetcoordx: Single; targetcoordy: Single; targetcoordz: Single; speed: Single; time: Single);stdcall;",
+    "size": 271,
+    "symbol": "ScriptObjects80.SetGameObjectMyArrowTargetCoords",
+    "va": 6594820
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectArrowTargetCoordsByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; speed: Float; time: Float)"
+    ],
+    "indexed_bytes": 264,
+    "prototype": "procedure SetGameObjectArrowTargetCoordsByHandle(gohandle: Integer; startpositionx: Single; startpositiony: Single; startpositionz: Single; targetcoordx: Single; targetcoordy: Single; targetcoordz: Single; speed: Single; time: Single);stdcall;",
+    "size": 264,
+    "symbol": "ScriptObjects80.SetGameObjectArrowTargetCoordsByHandle",
+    "va": 6595092
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyArrowTargetCoordsAngle(startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float)"
+    ],
+    "indexed_bytes": 296,
+    "prototype": "procedure SetGameObjectMyArrowTargetCoordsAngle(startpositionx: Single; startpositiony: Single; startpositionz: Single; targetcoordx: Single; targetcoordy: Single; targetcoordz: Single; angle: Single; time: Single);stdcall;",
+    "size": 296,
+    "symbol": "ScriptObjects80.SetGameObjectMyArrowTargetCoordsAngle",
+    "va": 6595356
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectArrowTargetCoordsAngleByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float)"
+    ],
+    "indexed_bytes": 289,
+    "prototype": "procedure SetGameObjectArrowTargetCoordsAngleByHandle(gohandle: Integer; startpositionx: Single; startpositiony: Single; startpositionz: Single; targetcoordx: Single; targetcoordy: Single; targetcoordz: Single; angle: Single; time: Single);stdcall;",
+    "size": 289,
+    "symbol": "ScriptObjects80.SetGameObjectArrowTargetCoordsAngleByHandle",
+    "va": 6595656
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectArrowTargetCoordsAngleExByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float; visiblespeed: Float)"
+    ],
+    "indexed_bytes": 286,
+    "prototype": "procedure SetGameObjectArrowTargetCoordsAngleExByHandle(gohandle: Integer; startpositionx: Single; startpositiony: Single; startpositionz: Single; targetcoordx: Single; targetcoordy: Single; targetcoordz: Single; angle: Single; time: Single; visiblespeed: Single);stdcall;",
+    "size": 286,
+    "symbol": "ScriptObjects80.SetGameObjectArrowTargetCoordsAngleExByHandle",
+    "va": 6595952
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectPositionByHandle(gohandle: Integer; x: Float; y: Float; z: Float)"
+    ],
+    "indexed_bytes": 79,
+    "prototype": "procedure SetGameObjectPositionByHandle(Handle:Integer;X,Y,Z:Single);stdcall;",
+    "size": 79,
+    "symbol": "ScriptObjects80.SetGameObjectPositionByHandle",
+    "va": 6581980
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectPickedByHandle(gohandle: Integer; picked: Boolean)"
+    ],
+    "indexed_bytes": 201,
+    "prototype": "procedure SetGameObjectPickedByHandle(Handle:Integer;Picked:Boolean);stdcall;",
+    "size": 201,
+    "symbol": "ScriptObjects80.SetGameObjectPickedByHandle",
+    "va": 6598208
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyPicked(picked: Boolean)"
+    ],
+    "indexed_bytes": 248,
+    "prototype": "procedure SetGameObjectMyPicked(Picked:Boolean);stdcall;",
+    "size": 248,
+    "symbol": "ScriptObjects80.SetGameObjectMyPicked",
+    "va": 6598412
+  },
+  {
+    "declarations": [
+      " function GetGameObjectSelectionSizeByHandle(gohandle: Integer): Float"
+    ],
+    "indexed_bytes": 82,
+    "prototype": "function GetGameObjectSelectionSizeByHandle(Handle:Integer):Single;stdcall;",
+    "size": 82,
+    "symbol": "ScriptObjects80.GetGameObjectSelectionSizeByHandle",
+    "va": 6611920
+  },
+  {
+    "declarations": [
+      " function GetGameObjectDelayExecuteStateNameByHandle(gohandle: Integer): String"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "function GetGameObjectDelayExecuteStateNameByHandle(Handle:Integer):AnsiString;stdcall;",
+    "size": 70,
+    "symbol": "ScriptObjects80.GetGameObjectDelayExecuteStateNameByHandle",
+    "va": 6597164
+  },
+  {
+    "declarations": [
+      " function GetValidGameObjectHandle(gohandle: Integer): Boolean"
+    ],
+    "indexed_bytes": 30,
+    "prototype": "function GetValidGameObjectHandle(Handle:Integer):Boolean;stdcall;",
+    "size": 30,
+    "symbol": "ScriptObjects80.GetValidGameObjectHandle",
+    "va": 7090740
+  },
+  {
+    "declarations": [
+      " function GetGameObjectStateMachineHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 39,
+    "prototype": "function GetGameObjectStateMachineHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 39,
+    "symbol": "ScriptObjects80.GetGameObjectStateMachineHandle",
+    "va": 7099100
+  },
+  {
+    "declarations": [
+      " function GetGameObjectHandleByCustomName(const name: String; plhandle: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGameObjectHandleByCustomName(const Name:AnsiString;PlayerHandle:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGameObjectHandleByCustomName",
+    "va": 6612616
+  },
+  {
+    "declarations": [
+      " function GetGameObjectHandleByIndex(index: Integer; plhandle: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGameObjectHandleByIndex(Index,PlayerHandle:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGameObjectHandleByIndex",
+    "va": 6612660
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyLODActorNameExists(const inputstr: String): Boolean"
+    ],
+    "indexed_bytes": 126,
+    "prototype": "function GetGameObjectMyLODActorNameExists(const Input:AnsiString):Boolean;stdcall;",
+    "size": 142,
+    "symbol": "ScriptObjects80.GetGameObjectMyLODActorNameExists",
+    "va": 6602764
+  },
+  {
+    "declarations": [
+      " function GetGameObjectLODActorNameExistsByHandle(gohandle: Integer; const inputstr: String): Boolean"
+    ],
+    "indexed_bytes": 124,
+    "prototype": "function GetGameObjectLODActorNameExistsByHandle(Handle:Integer;const Input:AnsiString):Boolean;stdcall;",
+    "size": 141,
+    "symbol": "ScriptObjects80.GetGameObjectLODActorNameExistsByHandle",
+    "va": 6602908
+  },
+  {
+    "declarations": [
+      "procedure ReloadGameObjectProperties(gohandle: Integer; const aracename, anewbase: String)"
+    ],
+    "indexed_bytes": 214,
+    "prototype": "procedure ReloadGameObjectProperties(Handle:Integer;const RaceName,NewBase:AnsiString);stdcall;",
+    "size": 214,
+    "symbol": "ScriptObjects80.ReloadGameObjectProperties",
+    "va": 6586772
+  },
+  {
+    "declarations": [
+      "procedure GameObjectDelayExecuteStateByHandle(gohandle: Integer; const state: String; ftime: Float)"
+    ],
+    "indexed_bytes": 156,
+    "prototype": "procedure GameObjectDelayExecuteStateByHandle(Handle:Integer;const State:AnsiString;Time:Single);stdcall;",
+    "size": 156,
+    "symbol": "ScriptObjects80.GameObjectDelayExecuteStateByHandle",
+    "va": 6597236
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMyDelayExecuteState(const state: String; ftime: Float)"
+    ],
+    "indexed_bytes": 167,
+    "prototype": "procedure GameObjectMyDelayExecuteState(const State:AnsiString;Time:Single);stdcall;",
+    "size": 167,
+    "symbol": "ScriptObjects80.GameObjectMyDelayExecuteState",
+    "va": 6597396
+  },
+  {
+    "declarations": [
+      " function GetGameObjectQuarterDistanceByHandleToPoint(gohandle: Integer; x, y, z: Float): Float"
+    ],
+    "indexed_bytes": 115,
+    "prototype": "function GetGameObjectQuarterDistanceByHandleToPoint(Handle:Integer;X,Y,Z:Single):Single;stdcall;",
+    "size": 115,
+    "symbol": "ScriptObjects80.GetGameObjectQuarterDistanceByHandleToPoint",
+    "va": 6603752
+  },
+  {
+    "declarations": [
+      " function GetGameObjectCollidedGOHandleByHandle(gohandle: Integer; index: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGameObjectCollidedGOHandleByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGameObjectCollidedGOHandleByHandle",
+    "va": 6605484
+  },
+  {
+    "declarations": [
+      " function GetGameObjectSTOHandleByHandle(gohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 63,
+    "prototype": "function GetGameObjectSTOHandleByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 63,
+    "symbol": "ScriptObjects80.GetGameObjectSTOHandleByHandle",
+    "va": 6605528
+  },
+  {
+    "declarations": [
+      " function GetGameObjectSTOTypeByHandle(gohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 90,
+    "prototype": "function GetGameObjectSTOTypeByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 90,
+    "symbol": "ScriptObjects80.GetGameObjectSTOTypeByHandle",
+    "va": 6605664
+  },
+  {
+    "declarations": [
+      " function GetGameObjectAllChildByCustomNameToArrayByHandle(gohandle: Integer; const scustom: String): Integer"
+    ],
+    "indexed_bytes": 190,
+    "prototype": "function GetGameObjectAllChildByCustomNameToArrayByHandle(Handle:Integer;const Name:AnsiString):Integer;stdcall;",
+    "size": 208,
+    "symbol": "ScriptObjects80.GetGameObjectAllChildByCustomNameToArrayByHandle",
+    "va": 6601828
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyChildVisibleByBaseName(const basename: String; visible: Boolean)"
+    ],
+    "indexed_bytes": 171,
+    "prototype": "procedure SetGameObjectMyChildVisibleByBaseName(const BaseName:AnsiString;Visible:Boolean);stdcall;",
+    "size": 171,
+    "symbol": "ScriptObjects80.SetGameObjectMyChildVisibleByBaseName",
+    "va": 6608728
+  },
+  {
+    "declarations": [
+      "procedure GameObjectLocalToAbsoluteByHandle(gohandle: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 110,
+    "prototype": "procedure GameObjectLocalToAbsoluteByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 110,
+    "symbol": "ScriptObjects80.GameObjectLocalToAbsoluteByHandle",
+    "va": 6619192
+  },
+  {
+    "declarations": [
+      "procedure GameObjectAbsoluteToLocalByHandle(gohandle: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 110,
+    "prototype": "procedure GameObjectAbsoluteToLocalByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 110,
+    "symbol": "ScriptObjects80.GameObjectAbsoluteToLocalByHandle",
+    "va": 6619304
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectPCBFullProgressByHandle(gohandle: Integer; const fullprogress: Boolean)"
+    ],
+    "indexed_bytes": 58,
+    "prototype": "procedure SetGameObjectPCBFullProgressByHandle(Handle:Integer;const FullProgress:Boolean);stdcall;",
+    "size": 58,
+    "symbol": "ScriptObjects80.SetGameObjectPCBFullProgressByHandle",
+    "va": 6622016
+  },
+  {
+    "declarations": [
+      " function GetGameObjectPCBFullProgressByHandle(gohandle: Integer): Boolean"
+    ],
+    "indexed_bytes": 59,
+    "prototype": "function GetGameObjectPCBFullProgressByHandle(Handle:Integer):Boolean;stdcall;",
+    "size": 59,
+    "symbol": "ScriptObjects80.GetGameObjectPCBFullProgressByHandle",
+    "va": 6622076
+  },
+  {
+    "declarations": [
+      "procedure GameObjectPCBDeletePOByHandle(gohandle: Integer; const index: Integer)"
+    ],
+    "indexed_bytes": 60,
+    "prototype": "procedure GameObjectPCBDeletePOByHandle(Handle:Integer;const Index:Integer);stdcall;",
+    "size": 60,
+    "symbol": "ScriptObjects80.GameObjectPCBDeletePOByHandle",
+    "va": 6622228
+  },
+  {
+    "declarations": [
+      " function GameObjectPCBRemovePOByHandle(gohandle: Integer; const go: Integer): Integer"
+    ],
+    "indexed_bytes": 64,
+    "prototype": "function GameObjectPCBRemovePOByHandle(Handle:Integer;const Go:Integer):Integer;stdcall;",
+    "size": 64,
+    "symbol": "ScriptObjects80.GameObjectPCBRemovePOByHandle",
+    "va": 6622288
+  },
+  {
+    "declarations": [
+      "procedure GameObjectPCBClearPOByHandle(gohandle: Integer)"
+    ],
+    "indexed_bytes": 57,
+    "prototype": "procedure GameObjectPCBClearPOByHandle(Handle:Integer);stdcall;",
+    "size": 57,
+    "symbol": "ScriptObjects80.GameObjectPCBClearPOByHandle",
+    "va": 6622352
+  },
+  {
+    "declarations": [
+      " function GameObjectPCBCountPOByHandle(gohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "function GameObjectPCBCountPOByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 61,
+    "symbol": "ScriptObjects80.GameObjectPCBCountPOByHandle",
+    "va": 6622412
+  },
+  {
+    "declarations": [
+      " function GameObjectPCBGetPOByHandle(gohandle: Integer; const index: integer): Integer"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "function GameObjectPCBGetPOByHandle(Handle:Integer;const Index:Integer):Integer;stdcall;",
+    "size": 70,
+    "symbol": "ScriptObjects80.GameObjectPCBGetPOByHandle",
+    "va": 6622568
+  },
+  {
+    "declarations": [
+      " function GameObjectPCBAddPOByHandle(gohandle: Integer; const go: Integer): Integer"
+    ],
+    "indexed_bytes": 91,
+    "prototype": "function GameObjectPCBAddPOByHandle(Handle:Integer;const Go:Integer):Integer;stdcall;",
+    "size": 91,
+    "symbol": "ScriptObjects80.GameObjectPCBAddPOByHandle",
+    "va": 6622136
+  },
+  {
+    "declarations": [
+      " function GameObjectPCBIndexOfPOByHandle(gohandle: Integer; const go: Integer): Integer"
+    ],
+    "indexed_bytes": 91,
+    "prototype": "function GameObjectPCBIndexOfPOByHandle(Handle:Integer;const Go:Integer):Integer;stdcall;",
+    "size": 91,
+    "symbol": "ScriptObjects80.GameObjectPCBIndexOfPOByHandle",
+    "va": 6622476
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectUniform1f(const gohandle, i: Integer; f: Float; children: Boolean)"
+    ],
+    "indexed_bytes": 187,
+    "prototype": "procedure SetGameObjectUniform1f(const Handle:Integer;const Index:Integer;F:Single;Children:Boolean);stdcall;",
+    "size": 187,
+    "symbol": "ScriptObjects80.SetGameObjectUniform1f",
+    "va": 6624596
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyUniform1f(const i: Integer; f: Float; children: Boolean)"
+    ],
+    "indexed_bytes": 202,
+    "prototype": "procedure SetGameObjectMyUniform1f(const Index:Integer;F:Single;Children:Boolean);stdcall;",
+    "size": 202,
+    "symbol": "ScriptObjects80.SetGameObjectMyUniform1f",
+    "va": 6624784
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectUniform4f(const gohandle, i: Integer; x, y, z, w: Float; children: Boolean)"
+    ],
+    "indexed_bytes": 207,
+    "prototype": "procedure SetGameObjectUniform4f(const Handle:Integer;const Index:Integer;X,Y,Z,W:Single;Children:Boolean);stdcall;",
+    "size": 207,
+    "symbol": "ScriptObjects80.SetGameObjectUniform4f",
+    "va": 6624988
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyUniform4f(const i: Integer; x, y, z, w: Float; children: Boolean)"
+    ],
+    "indexed_bytes": 222,
+    "prototype": "procedure SetGameObjectMyUniform4f(const Index:Integer;X,Y,Z,W:Single;Children:Boolean);stdcall;",
+    "size": 222,
+    "symbol": "ScriptObjects80.SetGameObjectMyUniform4f",
+    "va": 6625196
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectUniform1fByHandle(hnd, ind: Integer; f: Float; children: Boolean)"
+    ],
+    "indexed_bytes": 187,
+    "prototype": "procedure SetGameObjectUniform1fByHandle(const Handle:Integer;const Index:Integer;F:Single;Children:Boolean);stdcall;",
+    "size": 187,
+    "symbol": "ScriptObjects80.SetGameObjectUniform1fByHandle",
+    "va": 6625420
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectUniform3fByHandle(hnd, ind: Integer; x, y, z: Float; children: Boolean)"
+    ],
+    "indexed_bytes": 225,
+    "prototype": "procedure SetGameObjectUniform3fByHandle(const Handle:Integer;const Index:Integer;X,Y,Z:Single;Children:Boolean);stdcall;",
+    "size": 225,
+    "symbol": "ScriptObjects80.SetGameObjectUniform3fByHandle",
+    "va": 6625704
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectUniform4fByHandle(hnd, ind: Integer; x, y, z, w: Float; children: Boolean)"
+    ],
+    "indexed_bytes": 231,
+    "prototype": "procedure SetGameObjectUniform4fByHandle(const Handle:Integer;const Index:Integer;X,Y,Z,W:Single;Children:Boolean);stdcall;",
+    "size": 231,
+    "symbol": "ScriptObjects80.SetGameObjectUniform4fByHandle",
+    "va": 6626068
+  },
+  {
+    "declarations": [
+      " function GetGameObjectUniform1fByHandle(hnd, ind: Integer): Float"
+    ],
+    "indexed_bytes": 95,
+    "prototype": "function GetGameObjectUniform1fByHandle(Handle,Index:Integer):Single;stdcall;",
+    "size": 95,
+    "symbol": "ScriptObjects80.GetGameObjectUniform1fByHandle",
+    "va": 6625608
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectUniform3fByHandle(hnd, ind: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 135,
+    "prototype": "procedure GetGameObjectUniform3fByHandle(Handle,Index:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 135,
+    "symbol": "ScriptObjects80.GetGameObjectUniform3fByHandle",
+    "va": 6625932
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectUniform4fByHandle(hnd, ind: Integer; var x, y, z, w: Float)"
+    ],
+    "indexed_bytes": 137,
+    "prototype": "procedure GetGameObjectUniform4fByHandle(Handle,Index:Integer;var X,Y,Z,W:Single);stdcall;",
+    "size": 137,
+    "symbol": "ScriptObjects80.GetGameObjectUniform4fByHandle",
+    "va": 6626300
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer; val: Boolean)"
+    ],
+    "indexed_bytes": 65,
+    "prototype": "procedure SetGameObjectRayCastIntersectEnabledByHandle(const Handle:Integer;Value:Boolean);stdcall;",
+    "size": 65,
+    "symbol": "ScriptObjects80.SetGameObjectRayCastIntersectEnabledByHandle",
+    "va": 6627156
+  },
+  {
+    "declarations": [
+      " function GetGameObjectBoundingModeByHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 63,
+    "prototype": "function GetGameObjectBoundingModeByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 63,
+    "symbol": "ScriptObjects80.GetGameObjectBoundingModeByHandle",
+    "va": 6627224
+  },
+  {
+    "declarations": [
+      " function GetGameObjectBoundingDataByHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 63,
+    "prototype": "function GetGameObjectBoundingDataByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 63,
+    "symbol": "ScriptObjects80.GetGameObjectBoundingDataByHandle",
+    "va": 6627364
+  },
+  {
+    "declarations": [
+      " function GetGameObjectBoundingSpaceByHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 63,
+    "prototype": "function GetGameObjectBoundingSpaceByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 63,
+    "symbol": "ScriptObjects80.GetGameObjectBoundingSpaceByHandle",
+    "va": 6627504
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectCustomBoundingAABBByHandle(const gohnd: Integer; const minx, miny, minz, maxx, maxy, maxz: Float)"
+    ],
+    "indexed_bytes": 115,
+    "prototype": "procedure SetGameObjectCustomBoundingAABBByHandle(const Handle:Integer;const MinX,MinY,MinZ,MaxX,MaxY,MaxZ:Single);stdcall;",
+    "size": 115,
+    "symbol": "ScriptObjects80.SetGameObjectCustomBoundingAABBByHandle",
+    "va": 6627792
+  },
+  {
+    "declarations": [
+      " function GetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer): Boolean"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "function GetGameObjectRayCastUsingTLFByHandle(const Handle:Integer):Boolean;stdcall;",
+    "size": 66,
+    "symbol": "ScriptObjects80.GetGameObjectRayCastUsingTLFByHandle",
+    "va": 6629184
+  },
+  {
+    "declarations": [
+      " function GetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer): String"
+    ],
+    "indexed_bytes": 83,
+    "prototype": "function GetGameObjectRayCastNotifyStateByHandle(const Handle:Integer):AnsiString;stdcall;",
+    "size": 83,
+    "symbol": "ScriptObjects80.GetGameObjectRayCastNotifyStateByHandle",
+    "va": 6629376
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer; val: String)"
+    ],
+    "indexed_bytes": 121,
+    "prototype": "procedure SetGameObjectRayCastNotifyStateByHandle(const Handle:Integer;Value:AnsiString);stdcall;",
+    "size": 121,
+    "symbol": "ScriptObjects80.SetGameObjectRayCastNotifyStateByHandle",
+    "va": 6629460
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyMoveRelativeQuarter: Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGameObjectMyMoveRelativeQuarter:Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGameObjectMyMoveRelativeQuarter",
+    "va": 6630524
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMoveRelativeQuarterByHandle(const gohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 46,
+    "prototype": "function GetGameObjectMoveRelativeQuarterByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 46,
+    "symbol": "ScriptObjects80.GetGameObjectMoveRelativeQuarterByHandle",
+    "va": 6630568
+  },
+  {
+    "declarations": [
+      "procedure GameObjectDestroyByHandle(const gohandle: Integer)"
+    ],
+    "indexed_bytes": 31,
+    "prototype": "procedure GameObjectDestroyByHandle(const Handle:Integer);stdcall;",
+    "size": 31,
+    "symbol": "ScriptObjects80.GameObjectDestroyByHandle",
+    "va": 6633624
+  },
+  {
+    "declarations": [
+      "procedure GameObjectRestartAutoChildrenProperty(const gohandle: Integer)"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "procedure GameObjectRestartAutoChildrenProperty(const Handle:Integer);stdcall;",
+    "size": 66,
+    "symbol": "ScriptObjects80.GameObjectRestartAutoChildrenProperty",
+    "va": 6634588
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMyResetDirUp"
+    ],
+    "indexed_bytes": 91,
+    "prototype": "procedure GameObjectMyResetDirUp;stdcall;",
+    "size": 91,
+    "symbol": "ScriptObjects80.GameObjectMyResetDirUp",
+    "va": 6631548
+  },
+  {
+    "declarations": [
+      "procedure GameObjectResetDirUpByHandle(const gohandle: Integer)"
+    ],
+    "indexed_bytes": 90,
+    "prototype": "procedure GameObjectResetDirUpByHandle(const Handle:Integer);stdcall;",
+    "size": 90,
+    "symbol": "ScriptObjects80.GameObjectResetDirUpByHandle",
+    "va": 6631640
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectAxisAlignedDimensionsByHandle(const gohandle: Integer; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 88,
+    "prototype": "procedure GetGameObjectAxisAlignedDimensionsByHandle(const Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 88,
+    "symbol": "ScriptObjects80.GetGameObjectAxisAlignedDimensionsByHandle",
+    "va": 6642140
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectPlayerHandleByHandle(const gohandle, newplayerhandle: Integer)"
+    ],
+    "indexed_bytes": 69,
+    "prototype": "procedure SetGameObjectPlayerHandleByHandle(const Handle,NewPlayer:Integer);stdcall;",
+    "size": 69,
+    "symbol": "ScriptObjects80.SetGameObjectPlayerHandleByHandle",
+    "va": 6642360
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer; const cenabled: Boolean)"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "procedure SetGameObjectBVRayCastIntersectEnabledByHandle(const Handle:Integer;const Value:Boolean);stdcall;",
+    "size": 68,
+    "symbol": "ScriptObjects80.SetGameObjectBVRayCastIntersectEnabledByHandle",
+    "va": 6643128
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectStartFrameByHandle(const gohandle, startframe: Integer)"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "procedure SetGameObjectStartFrameByHandle(const Handle,Value:Integer);stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.SetGameObjectStartFrameByHandle",
+    "va": 6643528
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectEndFrameByHandle(const gohandle, endframe: Integer)"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "procedure SetGameObjectEndFrameByHandle(const Handle,Value:Integer);stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.SetGameObjectEndFrameByHandle",
+    "va": 6643640
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectCurrentFrameBlendByHandle(const gohandle, currentframeblend: Integer)"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "procedure SetGameObjectCurrentFrameBlendByHandle(const Handle,Value:Integer);stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.SetGameObjectCurrentFrameBlendByHandle",
+    "va": 6643752
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectStartFrameBlendByHandle(const gohandle, startframeblend: Integer)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGameObjectStartFrameBlendByHandle(const Handle:Integer;const Value:Integer);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGameObjectStartFrameBlendByHandle",
+    "va": 6644028
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectEndFrameBlendByHandle(const gohandle, endframeblend: Integer)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGameObjectEndFrameBlendByHandle(const Handle:Integer;const Value:Integer);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGameObjectEndFrameBlendByHandle",
+    "va": 6644148
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectCurrentFrameDeltaByHandle(const gohandle: Integer; const delta: Float)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGameObjectCurrentFrameDeltaByHandle(const Handle:Integer;const Value:Single);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGameObjectCurrentFrameDeltaByHandle",
+    "va": 6644320
+  },
+  {
+    "declarations": [
+      "procedure GameObjectDeattachDecalByHandle(const gohnd: Integer)"
+    ],
+    "indexed_bytes": 52,
+    "prototype": "procedure GameObjectDeattachDecalByHandle(const Handle:Integer);stdcall;",
+    "size": 52,
+    "symbol": "ScriptObjects80.GameObjectDeattachDecalByHandle",
+    "va": 6647332
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectAbsolutePositionByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure GetGameObjectAbsolutePositionByHandle(const Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.GetGameObjectAbsolutePositionByHandle",
+    "va": 6647384
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectAbsoluteScaleByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure GetGameObjectAbsoluteScaleByHandle(const Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.GetGameObjectAbsoluteScaleByHandle",
+    "va": 6647548
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectAbsolutePositionByHandle(const gohnd: Integer; const x, y, z: Float)"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "procedure SetGameObjectAbsolutePositionByHandle(const Handle:Integer;const X,Y,Z:Single);stdcall;",
+    "size": 73,
+    "symbol": "ScriptObjects80.SetGameObjectAbsolutePositionByHandle",
+    "va": 6647472
+  },
+  {
+    "declarations": [
+      " function GameObjectSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GameObjectSetupIdentityRecTransformationByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GameObjectSetupIdentityRecTransformationByHandle",
+    "va": 6647668
+  },
+  {
+    "declarations": [
+      " function GameObjectRootSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 53,
+    "prototype": "function GameObjectRootSetupIdentityRecTransformationByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 53,
+    "symbol": "ScriptObjects80.GameObjectRootSetupIdentityRecTransformationByHandle",
+    "va": 6647712
+  },
+  {
+    "declarations": [
+      "procedure GameObjectResetProgressLastTimeByHandle(const gohnd: Integer)"
+    ],
+    "indexed_bytes": 57,
+    "prototype": "procedure GameObjectResetProgressLastTimeByHandle(const Handle:Integer);stdcall;",
+    "size": 57,
+    "symbol": "ScriptObjects80.GameObjectResetProgressLastTimeByHandle",
+    "va": 6647876
+  },
+  {
+    "declarations": [
+      " function GetGameObjectCollisionMaskWidthByHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "function GetGameObjectCollisionMaskWidthByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 61,
+    "symbol": "ScriptObjects80.GetGameObjectCollisionMaskWidthByHandle",
+    "va": 6648136
+  },
+  {
+    "declarations": [
+      " function GetGameObjectCollisionMaskHeightByHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "function GetGameObjectCollisionMaskHeightByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 61,
+    "symbol": "ScriptObjects80.GetGameObjectCollisionMaskHeightByHandle",
+    "va": 6648200
+  },
+  {
+    "declarations": [
+      " function GetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer): Boolean"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "function GetGameObjectCollisionMaskReflectByHandle(const Handle:Integer):Boolean;stdcall;",
+    "size": 61,
+    "symbol": "ScriptObjects80.GetGameObjectCollisionMaskReflectByHandle",
+    "va": 6648356
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer; val: Boolean)"
+    ],
+    "indexed_bytes": 60,
+    "prototype": "procedure SetGameObjectCollisionMaskReflectByHandle(const Handle:Integer;Value:Boolean);stdcall;",
+    "size": 60,
+    "symbol": "ScriptObjects80.SetGameObjectCollisionMaskReflectByHandle",
+    "va": 6648420
+  },
+  {
+    "declarations": [
+      " function GetGameObjectCollisionMaskValueByHandle(const gohnd, row, col: Integer): Boolean"
+    ],
+    "indexed_bytes": 91,
+    "prototype": "function GetGameObjectCollisionMaskValueByHandle(const Handle,Row,Col:Integer):Boolean;stdcall;",
+    "size": 91,
+    "symbol": "ScriptObjects80.GetGameObjectCollisionMaskValueByHandle",
+    "va": 6648264
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer; const val: Byte)"
+    ],
+    "indexed_bytes": 71,
+    "prototype": "procedure SetGameObjectTrackPointTagByIndexByHandle(const Handle,Index:Integer;const Value:Byte);stdcall;",
+    "size": 71,
+    "symbol": "ScriptObjects80.SetGameObjectTrackPointTagByIndexByHandle",
+    "va": 6649348
+  },
+  {
+    "declarations": [
+      " function GetGroupGOHandleByGOIndexByHandle(grhandle: Integer; gameobjectindex: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGroupGOHandleByGOIndexByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGroupGOHandleByGOIndexByHandle",
+    "va": 6688200
+  },
+  {
+    "declarations": [
+      "procedure RemoveGroupByHandle(grhandle: Integer)"
+    ],
+    "indexed_bytes": 31,
+    "prototype": "procedure RemoveGroupByHandle(Handle:Integer);stdcall;",
+    "size": 31,
+    "symbol": "ScriptObjects80.RemoveGroupByHandle",
+    "va": 6688244
+  },
+  {
+    "declarations": [
+      " function GetGroupNearestGameObjectByHandle(gohandle: Integer; resgrhandle: Integer): Integer"
+    ],
+    "indexed_bytes": 62,
+    "prototype": "function GetGroupNearestGameObjectByHandle(ObjectHandle,GroupHandle:Integer):Integer;stdcall;",
+    "size": 62,
+    "symbol": "ScriptObjects80.GetGroupNearestGameObjectByHandle",
+    "va": 6689292
+  },
+  {
+    "declarations": [
+      "procedure GroupGameObjectsGridRebuildExtDefaultByHandle(grhandle: Integer)"
+    ],
+    "indexed_bytes": 40,
+    "prototype": "procedure GroupGameObjectsGridRebuildExtDefaultByHandle(Handle:Integer);stdcall;",
+    "size": 40,
+    "symbol": "ScriptObjects80.GroupGameObjectsGridRebuildExtDefaultByHandle",
+    "va": 6690420
+  },
+  {
+    "declarations": [
+      " function GetGroupGameObjectsGridIsGameObjectInRowByHandle(grhandle: Integer; gohandle: Integer; index: Integer): Boolean"
+    ],
+    "indexed_bytes": 64,
+    "prototype": "function GetGroupGameObjectsGridIsGameObjectInRowByHandle(GroupHandle,ObjectHandle,Index:Integer):Boolean;stdcall;",
+    "size": 64,
+    "symbol": "ScriptObjects80.GetGroupGameObjectsGridIsGameObjectInRowByHandle",
+    "va": 6692316
+  },
+  {
+    "declarations": [
+      " function GetGroupGameObjectsGridIsGameObjectInColByHandle(grhandle: Integer; gohandle: Integer; index: Integer): Boolean"
+    ],
+    "indexed_bytes": 64,
+    "prototype": "function GetGroupGameObjectsGridIsGameObjectInColByHandle(GroupHandle,ObjectHandle,Index:Integer):Boolean;stdcall;",
+    "size": 64,
+    "symbol": "ScriptObjects80.GetGroupGameObjectsGridIsGameObjectInColByHandle",
+    "va": 6692380
+  },
+  {
+    "declarations": [
+      " function GetGroupGameObjectHandleByGridColRow(grhandle: Integer; col: Integer; row: Integer): Integer"
+    ],
+    "indexed_bytes": 46,
+    "prototype": "function GetGroupGameObjectHandleByGridColRow(Handle,Col,Row:Integer):Integer;stdcall;",
+    "size": 46,
+    "symbol": "ScriptObjects80.GetGroupGameObjectHandleByGridColRow",
+    "va": 6692444
+  },
+  {
+    "declarations": [
+      " function GetGroupGameObjectHandleByGridColRowNearest(grhandle: Integer; col: Integer; row: Integer; colnearest: Boolean; rownearest: Boolean): Integer"
+    ],
+    "indexed_bytes": 54,
+    "prototype": "function GetGroupGameObjectHandleByGridColRowNearest(Handle,Col,Row:Integer;ColNearest,RowNearest:Boolean):Integer;stdcall;",
+    "size": 54,
+    "symbol": "ScriptObjects80.GetGroupGameObjectHandleByGridColRowNearest",
+    "va": 6692492
+  },
+  {
+    "declarations": [
+      " function GetGroupNearestObjectsByHandle(grhandle: Integer; index: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGroupNearestObjectsByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGroupNearestObjectsByHandle",
+    "va": 6693328
+  },
+  {
+    "declarations": [
+      " function GroupGameObjectsGridGetCountNullCellsHandle(grhandle: Integer): Integer"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GroupGameObjectsGridGetCountNullCellsHandle(Handle:Integer):Integer;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GroupGameObjectsGridGetCountNullCellsHandle",
+    "va": 6693532
+  },
+  {
+    "declarations": [
+      " function GetGroupSTOTypeByHandle(grhandle: Integer): Integer"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "function GetGroupSTOTypeByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.GetGroupSTOTypeByHandle",
+    "va": 6694924
+  },
+  {
+    "declarations": [
+      " function GetGroupRelativeQuarterExtByHandle(grhandle1: integer; grhandle2: integer; fov: Float): integer"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "function GetGroupRelativeQuarterExtByHandle(Handle,OtherHandle:Integer;Fov:Single):Integer;stdcall;",
+    "size": 68,
+    "symbol": "ScriptObjects80.GetGroupRelativeQuarterExtByHandle",
+    "va": 6695444
+  },
+  {
+    "declarations": [
+      " function GetGroupRelativeQuarterPointExtByHandle(grhandle: integer; x: Float; y: Float; fov: Float): integer"
+    ],
+    "indexed_bytes": 51,
+    "prototype": "function GetGroupRelativeQuarterPointExtByHandle(Handle:Integer;X,Y,Fov:Single):Integer;stdcall;",
+    "size": 51,
+    "symbol": "ScriptObjects80.GetGroupRelativeQuarterPointExtByHandle",
+    "va": 6695512
+  },
+  {
+    "declarations": [
+      " function GetGroupPlayerHandleByHandle(grhandle: integer): integer"
+    ],
+    "indexed_bytes": 39,
+    "prototype": "function GetGroupPlayerHandleByHandle(Handle:Integer):Integer;stdcall;",
+    "size": 39,
+    "symbol": "ScriptObjects80.GetGroupPlayerHandleByHandle",
+    "va": 6695564
+  },
+  {
+    "declarations": [
+      "procedure SetGroupCollisionStateNamesByHandle(grhandle: Integer; const collidedstatename: String; const uncollidedstatename: String)"
+    ],
+    "indexed_bytes": 89,
+    "prototype": "procedure SetGroupCollisionStateNamesByHandle(Handle:Integer;const Collided,Uncollided:AnsiString);stdcall;",
+    "size": 89,
+    "symbol": "ScriptObjects80.SetGroupCollisionStateNamesByHandle",
+    "va": 6696356
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsCurrentPointByHandle(grhandle: Integer; index: Integer)"
+    ],
+    "indexed_bytes": 78,
+    "prototype": "procedure SetGroupGameObjectsCurrentPointByHandle(Handle,Index:Integer);stdcall;",
+    "size": 78,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsCurrentPointByHandle",
+    "va": 6696520
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsTrackPointClearByHandle(grhandle: Integer)"
+    ],
+    "indexed_bytes": 71,
+    "prototype": "procedure SetGroupGameObjectsTrackPointClearByHandle(Handle:Integer);stdcall;",
+    "size": 71,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsTrackPointClearByHandle",
+    "va": 6697832
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsIntValueByHandle(grhandle: Integer; const key: String; value: Integer)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGroupGameObjectsIntValueByHandle(Handle:Integer;const Key:AnsiString;Value:Integer);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsIntValueByHandle",
+    "va": 6698032
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsFloatValueByHandle(grhandle: Integer; const key: String; value: Float)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGroupGameObjectsFloatValueByHandle(Handle:Integer;const Key:AnsiString;Value:Single);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsFloatValueByHandle",
+    "va": 6698112
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsBoolValueByHandle(grhandle: Integer; const key: String; value: Boolean)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGroupGameObjectsBoolValueByHandle(Handle:Integer;const Key:AnsiString;Value:Boolean);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsBoolValueByHandle",
+    "va": 6698192
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsValueByHandle(grhandle: Integer; const key: String; const value: String)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGroupGameObjectsValueByHandle(Handle:Integer;const Key:AnsiString;const Value:AnsiString);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsValueByHandle",
+    "va": 6698272
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsIntValueIndByHandle(grhandle: Integer; index: Integer; value: Integer)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGroupGameObjectsIntValueIndByHandle(Handle:Integer;Index:Integer;Value:Integer);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsIntValueIndByHandle",
+    "va": 6698352
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsFloatValueIndByHandle(grhandle: Integer; index: Integer; value: Float)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGroupGameObjectsFloatValueIndByHandle(Handle:Integer;Index:Integer;Value:Single);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsFloatValueIndByHandle",
+    "va": 6698432
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsValueIndByHandle(grhandle: Integer; index: Integer; const value: String)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGroupGameObjectsValueIndByHandle(Handle:Integer;Index:Integer;const Value:AnsiString);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsValueIndByHandle",
+    "va": 6698512
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsBoolValueIndByHandle(grhandle: Integer; index: Integer; value: Boolean)"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "procedure SetGroupGameObjectsBoolValueIndByHandle(Handle:Integer;Index:Integer;Value:Boolean);stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsBoolValueIndByHandle",
+    "va": 6698592
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsExecuteStateResetTrackPointByHandle(grhandle: Integer; const statename: String)"
+    ],
+    "indexed_bytes": 114,
+    "prototype": "procedure SetGroupGameObjectsExecuteStateResetTrackPointByHandle(Handle:Integer;const State:AnsiString);stdcall;",
+    "size": 114,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsExecuteStateResetTrackPointByHandle",
+    "va": 6698672
+  },
+  {
+    "declarations": [
+      " function GetGroupBetweenCoordsHandle(grhandle: Integer; startx, startz, endx, endz: Float): Integer"
+    ],
+    "indexed_bytes": 89,
+    "prototype": "function GetGroupBetweenCoordsHandle(Handle:Integer;FirstX,FirstZ,LastX,LastZ:Single):Integer;stdcall;",
+    "size": 89,
+    "symbol": "ScriptObjects80.GetGroupBetweenCoordsHandle",
+    "va": 6701208
+  },
+  {
+    "declarations": [
+      "procedure GroupGetCenterFirstRowByHandle(grhandle: Integer; var x: Float; var z: Float)"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "procedure GroupGetCenterFirstRowByHandle(Handle:Integer;var X,Z:Single);stdcall;",
+    "size": 73,
+    "symbol": "ScriptObjects80.GroupGetCenterFirstRowByHandle",
+    "va": 6701592
+  },
+  {
+    "declarations": [
+      "procedure GroupGetCenterLastRowByHandle(grhandle: Integer; var x: Float; var z: Float)"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "procedure GroupGetCenterLastRowByHandle(Handle:Integer;var X,Z:Single);stdcall;",
+    "size": 73,
+    "symbol": "ScriptObjects80.GroupGetCenterLastRowByHandle",
+    "va": 6701668
+  },
+  {
+    "declarations": [
+      "procedure GroupGetCenterFirstColByHandle(grhandle: Integer; var x: Float; var z: Float)"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "procedure GroupGetCenterFirstColByHandle(Handle:Integer;var X,Z:Single);stdcall;",
+    "size": 73,
+    "symbol": "ScriptObjects80.GroupGetCenterFirstColByHandle",
+    "va": 6701744
+  },
+  {
+    "declarations": [
+      "procedure GroupGetCenterLastColByHandle(grhandle: Integer; var x: Float; var z: Float)"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "procedure GroupGetCenterLastColByHandle(Handle:Integer;var X,Z:Single);stdcall;",
+    "size": 73,
+    "symbol": "ScriptObjects80.GroupGetCenterLastColByHandle",
+    "va": 6701820
+  },
+  {
+    "declarations": [
+      " function GetGroupEnemyGroupDataMyRQByHandle(grhandle: Integer; index: Integer): Integer"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGroupEnemyGroupDataMyRQByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGroupEnemyGroupDataMyRQByHandle",
+    "va": 6700212
+  },
+  {
+    "declarations": [
+      " function GetGroupEnemyGroupDataHisRQByHandle(grhandle: Integer; index: Integer): Integer"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGroupEnemyGroupDataHisRQByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGroupEnemyGroupDataHisRQByHandle",
+    "va": 6700260
+  },
+  {
+    "declarations": [
+      " function GetGroupFriendGroupDataMyRQByHandle(grhandle: Integer; index: Integer): Integer"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGroupFriendGroupDataMyRQByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGroupFriendGroupDataMyRQByHandle",
+    "va": 6700472
+  },
+  {
+    "declarations": [
+      " function GetGroupFriendGroupDataHisRQByHandle(grhandle: Integer; index: Integer): Integer"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGroupFriendGroupDataHisRQByHandle(Handle,Index:Integer):Integer;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGroupFriendGroupDataHisRQByHandle",
+    "va": 6700520
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmClassicDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmClassicDefence(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmClassicDefence",
+    "va": 6903032
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmClassicAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmClassicAttack(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmClassicAttack",
+    "va": 6903280
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmDeepDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmDeepDefence(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmDeepDefence",
+    "va": 6903528
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmDeepAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmDeepAttack(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmDeepAttack",
+    "va": 6903776
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmRightFlankDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmRightFlankDefence(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmRightFlankDefence",
+    "va": 6904024
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmRightFlankAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmRightFlankAttack(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmRightFlankAttack",
+    "va": 6904272
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmLeftFlankDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmLeftFlankDefence(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmLeftFlankDefence",
+    "va": 6904520
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmLeftFlankAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmLeftFlankAttack(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmLeftFlankAttack",
+    "va": 6904768
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmLine(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmLine(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmLine",
+    "va": 6905016
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmPoint(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean"
+    ],
+    "indexed_bytes": 245,
+    "prototype": "function ProcessPlayerSLogicFrmPoint(Handle:Integer;X,Z:Single;UseDirection:Boolean;DirX,DirZ:Single):Boolean;stdcall;",
+    "size": 245,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmPoint",
+    "va": 6905264
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerSLogicFrmPointDot(plhandle: Integer; posx: Float; posy: Float): Boolean"
+    ],
+    "indexed_bytes": 141,
+    "prototype": "function ProcessPlayerSLogicFrmPointDot(Handle:Integer;X,Z:Single):Boolean;stdcall;",
+    "size": 141,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmPointDot",
+    "va": 6905512
+  },
+  {
+    "declarations": [
+      " function ProcessPlayerStretchBrushLogicLines(plhandle: Integer; fromx: Float; fromy: Float; tox: Float; toy: Float): Boolean"
+    ],
+    "indexed_bytes": 200,
+    "prototype": "function ProcessPlayerStretchBrushLogicLines(Handle:Integer;FirstX,FirstZ,LastX,LastZ:Single):Boolean;stdcall;",
+    "size": 200,
+    "symbol": "ScriptObjects80.ProcessPlayerStretchBrushLogicLines",
+    "va": 6905716
+  },
+  {
+    "declarations": [
+      "procedure ProcessPlayerSLogicFrmRotate(plhandle: Integer; posx: Float; posy: Float; dirx: Float; diry: Float; changepos: Boolean)"
+    ],
+    "indexed_bytes": 129,
+    "prototype": "procedure ProcessPlayerSLogicFrmRotate(Handle:Integer;X,Z,DirX,DirZ:Single;ChangePosition:Boolean);stdcall;",
+    "size": 129,
+    "symbol": "ScriptObjects80.ProcessPlayerSLogicFrmRotate",
+    "va": 6905916
+  },
+  {
+    "declarations": [
+      "function GetGroupExtPointsBuild(grhandle: Integer): Boolean)"
+    ],
+    "indexed_bytes": 34,
+    "prototype": "function GetGroupExtPointsBuild(Handle:Integer):Boolean;stdcall;",
+    "size": 34,
+    "symbol": "ScriptObjects80.GetGroupExtPointsBuild",
+    "va": 6704944
+  },
+  {
+    "declarations": [
+      "function GetGroupExtPointsMinDist(grhandle: Integer): Float)"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGroupExtPointsMinDist(Handle:Integer):Single;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGroupExtPointsMinDist",
+    "va": 6704980
+  },
+  {
+    "declarations": [
+      "function GetGroupExtPointsMaxDist(grhandle: Integer): Float)"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGroupExtPointsMaxDist(Handle:Integer):Single;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGroupExtPointsMaxDist",
+    "va": 6705028
+  },
+  {
+    "declarations": [
+      "function GetGroupExtPointsAngle(grhandle: Integer): Float)"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGroupExtPointsAngle(Handle:Integer):Single;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGroupExtPointsAngle",
+    "va": 6705076
+  },
+  {
+    "declarations": [
+      "procedure GetGroupCenterDirectionByHandle(grhandle: Integer; var x: Float; var y: Float; var z: Float)"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "procedure GetGroupCenterDirectionByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 70,
+    "symbol": "ScriptObjects80.GetGroupCenterDirectionByHandle",
+    "va": 6703504
+  },
+  {
+    "declarations": [
+      "procedure GetGroupRetreatVector(grhandle: Integer; radius, retreatdistance: Float; var x,y,z: Float)"
+    ],
+    "indexed_bytes": 94,
+    "prototype": "procedure GetGroupRetreatVector(Handle:Integer;Radius,Distance:Single;var X,Y,Z:Single);stdcall;",
+    "size": 94,
+    "symbol": "ScriptObjects80.GetGroupRetreatVector",
+    "va": 6705760
+  },
+  {
+    "declarations": [
+      "procedure GetGroupEvadeFromGroupByHandle(grhandle: Integer; fromgrhandle: Integer; maxevadedist: Float; var x: Float; var z: Float)"
+    ],
+    "indexed_bytes": 100,
+    "prototype": "procedure GetGroupEvadeFromGroupByHandle(Handle,OtherHandle:Integer;Distance:Single;var X,Z:Single);stdcall;",
+    "size": 100,
+    "symbol": "ScriptObjects80.GetGroupEvadeFromGroupByHandle",
+    "va": 6702972
+  },
+  {
+    "declarations": [
+      "procedure GetGroupComeToGroupByHandle(grhandle: Integer; togrhandle: Integer; maxcomedist: Float; var x: Float; var z: Float)"
+    ],
+    "indexed_bytes": 85,
+    "prototype": "procedure GetGroupComeToGroupByHandle(Handle,OtherHandle:Integer;Distance:Single;var X,Z:Single);stdcall;",
+    "size": 85,
+    "symbol": "ScriptObjects80.GetGroupComeToGroupByHandle",
+    "va": 6703184
+  },
+  {
+    "declarations": [
+      "procedure GetGroupComeToGroupNoTestByHandle(grhandle: Integer; togrhandle: Integer; maxcomedist: Float; var x: Float; var z: Float)"
+    ],
+    "indexed_bytes": 85,
+    "prototype": "procedure GetGroupComeToGroupNoTestByHandle(Handle,OtherHandle:Integer;Distance:Single;var X,Z:Single);stdcall;",
+    "size": 85,
+    "symbol": "ScriptObjects80.GetGroupComeToGroupNoTestByHandle",
+    "va": 6703272
+  },
+  {
+    "declarations": [
+      " function GetGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax: Float): Boolean"
+    ],
+    "indexed_bytes": 111,
+    "prototype": "function GetGroupUnitsMinMaxDistanceByHandle(Handle:Integer;var Min,Max:Single):Boolean;stdcall;",
+    "size": 111,
+    "symbol": "ScriptObjects80.GetGroupUnitsMinMaxDistanceByHandle",
+    "va": 6706992
+  },
+  {
+    "declarations": [
+      "procedure CalcGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax: Float)"
+    ],
+    "indexed_bytes": 256,
+    "prototype": "procedure CalcGroupUnitsMinMaxDistanceByHandle(Handle:Integer;var Min,Max:Single);stdcall;",
+    "size": 256,
+    "symbol": "ScriptObjects80.CalcGroupUnitsMinMaxDistanceByHandle",
+    "va": 6707104
+  },
+  {
+    "declarations": [
+      " function GetGroupDelayExecuteStateNameByHandle(grhandle: Integer): String"
+    ],
+    "indexed_bytes": 67,
+    "prototype": "function GetGroupDelayExecuteStateNameByHandle(Handle:Integer):AnsiString;stdcall;",
+    "size": 67,
+    "symbol": "ScriptObjects80.GetGroupDelayExecuteStateNameByHandle",
+    "va": 6707832
+  },
+  {
+    "declarations": [
+      "procedure GroupDelayExecuteStateByHandle(grhandle: Integer; const state: String; ftime: Float)"
+    ],
+    "indexed_bytes": 151,
+    "prototype": "procedure GroupDelayExecuteStateByHandle(Handle:Integer;const State:AnsiString;Time:Single);stdcall;",
+    "size": 151,
+    "symbol": "ScriptObjects80.GroupDelayExecuteStateByHandle",
+    "va": 6707900
+  },
+  {
+    "declarations": [
+      "procedure PlayerCalcRectanglesInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)"
+    ],
+    "indexed_bytes": 52,
+    "prototype": "procedure PlayerCalcRectanglesInArmiesByHandle(Handle:Integer;Enemy:Boolean);stdcall;",
+    "size": 52,
+    "symbol": "ScriptObjects80.PlayerCalcRectanglesInArmiesByHandle",
+    "va": 6906708
+  },
+  {
+    "declarations": [
+      "procedure PlayerCalcRectangleInArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean)"
+    ],
+    "indexed_bytes": 55,
+    "prototype": "procedure PlayerCalcRectangleInArmyByHandle(Handle:Integer;Index:Integer;Enemy:Boolean);stdcall;",
+    "size": 55,
+    "symbol": "ScriptObjects80.PlayerCalcRectangleInArmyByHandle",
+    "va": 6906760
+  },
+  {
+    "declarations": [
+      "procedure PlayerCalcRectanglesInArmiesExtByHandle(plhandle: Integer; enemyarmies: Boolean; usedirection: Boolean)"
+    ],
+    "indexed_bytes": 54,
+    "prototype": "procedure PlayerCalcRectanglesInArmiesExtByHandle(Handle:Integer;Enemy:Boolean;UseDirection:Boolean);stdcall;",
+    "size": 54,
+    "symbol": "ScriptObjects80.PlayerCalcRectanglesInArmiesExtByHandle",
+    "va": 6906816
+  },
+  {
+    "declarations": [
+      "procedure PlayerCalcRectangleInArmyExtByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; usedirection: Boolean)"
+    ],
+    "indexed_bytes": 57,
+    "prototype": "procedure PlayerCalcRectangleInArmyExtByHandle(Handle:Integer;Index:Integer;Enemy:Boolean;UseDirection:Boolean);stdcall;",
+    "size": 57,
+    "symbol": "ScriptObjects80.PlayerCalcRectangleInArmyExtByHandle",
+    "va": 6906872
+  },
+  {
+    "declarations": [
+      "procedure PlayerCalcGroupsInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)"
+    ],
+    "indexed_bytes": 48,
+    "prototype": "procedure PlayerCalcGroupsInArmiesByHandle(Handle:Integer;Enemy:Boolean);stdcall;",
+    "size": 48,
+    "symbol": "ScriptObjects80.PlayerCalcGroupsInArmiesByHandle",
+    "va": 6906660
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyDistanceByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Float"
+    ],
+    "indexed_bytes": 82,
+    "prototype": "function GetPlayerArmyDistanceByHandle(Handle,Index,OtherHandle,OtherIndex:Integer):Single;stdcall;",
+    "size": 82,
+    "symbol": "ScriptObjects80.GetPlayerArmyDistanceByHandle",
+    "va": 6906932
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyRelativeQuarterByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; fov: Float): Integer"
+    ],
+    "indexed_bytes": 80,
+    "prototype": "function GetPlayerArmyRelativeQuarterByHandle(Handle,Index,OtherHandle,OtherIndex:Integer;Fov:Single):Integer;stdcall;",
+    "size": 80,
+    "symbol": "ScriptObjects80.GetPlayerArmyRelativeQuarterByHandle",
+    "va": 6907016
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyRelativeQuarterToGroupByHandle(plhandle: Integer; armyindex: Integer; togrhandle: Integer; fov: Float; enemyarmy: Boolean): Integer"
+    ],
+    "indexed_bytes": 102,
+    "prototype": "function GetPlayerArmyRelativeQuarterToGroupByHandle(Handle,Index,GroupHandle:Integer;Fov:Single;Enemy:Boolean):Integer;stdcall;",
+    "size": 102,
+    "symbol": "ScriptObjects80.GetPlayerArmyRelativeQuarterToGroupByHandle",
+    "va": 6907096
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyIndexOfNameByHandle(plhandle: Integer; const name: String; enemyarmy: Boolean): Integer"
+    ],
+    "indexed_bytes": 111,
+    "prototype": "function GetPlayerArmyIndexOfNameByHandle(Handle:Integer;const Name:AnsiString;Enemy:Boolean):Integer;stdcall;",
+    "size": 126,
+    "symbol": "ScriptObjects80.GetPlayerArmyIndexOfNameByHandle",
+    "va": 6907200
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyNameOfIndex(plhandle, armyindex: Integer; enemyarmy: Boolean): String"
+    ],
+    "indexed_bytes": 98,
+    "prototype": "function GetPlayerArmyNameOfIndex(Handle,Index:Integer;Enemy:Boolean):AnsiString;stdcall;",
+    "size": 98,
+    "symbol": "ScriptObjects80.GetPlayerArmyNameOfIndex",
+    "va": 6907328
+  },
+  {
+    "declarations": [
+      " function GetPlayerGroupsCountInArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Integer"
+    ],
+    "indexed_bytes": 55,
+    "prototype": "function GetPlayerGroupsCountInArmyByHandle(Handle,Index:Integer;Enemy:Boolean):Integer;stdcall;",
+    "size": 55,
+    "symbol": "ScriptObjects80.GetPlayerGroupsCountInArmyByHandle",
+    "va": 6907480
+  },
+  {
+    "declarations": [
+      " function GetPlayerGRHandleInArmyByHandle(plhandle: Integer; armyindex: Integer; groupindex: Integer; enemyarmy: Boolean): Integer"
+    ],
+    "indexed_bytes": 84,
+    "prototype": "function GetPlayerGRHandleInArmyByHandle(Handle,Index,GroupIndex:Integer;Enemy:Boolean):Integer;stdcall;",
+    "size": 84,
+    "symbol": "ScriptObjects80.GetPlayerGRHandleInArmyByHandle",
+    "va": 6907536
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyPositionByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posy: Float)"
+    ],
+    "indexed_bytes": 105,
+    "prototype": "procedure GetPlayerArmyPositionByHandle(Handle,Index:Integer;Enemy:Boolean;var X,Z:Single);stdcall;",
+    "size": 105,
+    "symbol": "ScriptObjects80.GetPlayerArmyPositionByHandle",
+    "va": 6908368
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyDirectionByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var dirx: Float; var diry: Float)"
+    ],
+    "indexed_bytes": 83,
+    "prototype": "procedure GetPlayerArmyDirectionByHandle(Handle,Index:Integer;Enemy:Boolean;var X,Z:Single);stdcall;",
+    "size": 83,
+    "symbol": "ScriptObjects80.GetPlayerArmyDirectionByHandle",
+    "va": 6908700
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyWidthByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Float"
+    ],
+    "indexed_bytes": 109,
+    "prototype": "function GetPlayerArmyWidthByHandle(Handle,Index:Integer;Enemy:Boolean):Single;stdcall;",
+    "size": 109,
+    "symbol": "ScriptObjects80.GetPlayerArmyWidthByHandle",
+    "va": 6908476
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyHeightByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Float"
+    ],
+    "indexed_bytes": 109,
+    "prototype": "function GetPlayerArmyHeightByHandle(Handle,Index:Integer;Enemy:Boolean):Single;stdcall;",
+    "size": 109,
+    "symbol": "ScriptObjects80.GetPlayerArmyHeightByHandle",
+    "va": 6908588
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): String"
+    ],
+    "indexed_bytes": 153,
+    "prototype": "function GetPlayerArmyValueByHandle(Handle,Index:Integer;Enemy:Boolean;const Key:AnsiString):AnsiString;stdcall;",
+    "size": 153,
+    "symbol": "ScriptObjects80.GetPlayerArmyValueByHandle",
+    "va": 6908784
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; const value: String)"
+    ],
+    "indexed_bytes": 162,
+    "prototype": "procedure SetPlayerArmyValueByHandle(Handle,Index:Integer;Enemy:Boolean;const Key,Value:AnsiString);stdcall;",
+    "size": 162,
+    "symbol": "ScriptObjects80.SetPlayerArmyValueByHandle",
+    "va": 6908940
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; const value: String)"
+    ],
+    "indexed_bytes": 145,
+    "prototype": "procedure SetPlayerArmyValueIndByHandle(Handle,Index:Integer;Enemy:Boolean;ValueIndex:Integer;const Value:AnsiString);stdcall;",
+    "size": 145,
+    "symbol": "ScriptObjects80.SetPlayerArmyValueIndByHandle",
+    "va": 6909804
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): String"
+    ],
+    "indexed_bytes": 98,
+    "prototype": "function GetPlayerArmyValueIndByHandle(Handle,Index:Integer;Enemy:Boolean;ValueIndex:Integer):AnsiString;stdcall;",
+    "size": 98,
+    "symbol": "ScriptObjects80.GetPlayerArmyValueIndByHandle",
+    "va": 6909952
+  },
+  {
+    "declarations": [
+      "procedure PlayerSaveCurrentArmiesRectanglesByHandle(plhandle: Integer; enemyarmies: Boolean)"
+    ],
+    "indexed_bytes": 48,
+    "prototype": "procedure PlayerSaveCurrentArmiesRectanglesByHandle(Handle:Integer;Enemy:Boolean);stdcall;",
+    "size": 48,
+    "symbol": "ScriptObjects80.PlayerSaveCurrentArmiesRectanglesByHandle",
+    "va": 6911016
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyFrontCenterDistToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Float"
+    ],
+    "indexed_bytes": 82,
+    "prototype": "function GetPlayerArmyFrontCenterDistToArmyByHandle(Handle,Index,OtherHandle,OtherIndex:Integer):Single;stdcall;",
+    "size": 82,
+    "symbol": "ScriptObjects80.GetPlayerArmyFrontCenterDistToArmyByHandle",
+    "va": 6911116
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyFrontCenterByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posz: Float)"
+    ],
+    "indexed_bytes": 92,
+    "prototype": "procedure GetPlayerArmyFrontCenterByHandle(Handle,Index:Integer;Enemy:Boolean;var X,Z:Single);stdcall;",
+    "size": 92,
+    "symbol": "ScriptObjects80.GetPlayerArmyFrontCenterByHandle",
+    "va": 6911200
+  },
+  {
+    "declarations": [
+      " function PlayerAddArmyByHandle(plhandle: Integer; enemyarmy: Boolean): integer"
+    ],
+    "indexed_bytes": 78,
+    "prototype": "function PlayerAddArmyByHandle(Handle:Integer;Enemy:Boolean):Integer;stdcall;",
+    "size": 78,
+    "symbol": "ScriptObjects80.PlayerAddArmyByHandle",
+    "va": 6911656
+  },
+  {
+    "declarations": [
+      "procedure PlayerArmySetNameByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; name: string)"
+    ],
+    "indexed_bytes": 126,
+    "prototype": "procedure PlayerArmySetNameByHandle(Handle,Index:Integer;Enemy:Boolean;Name:AnsiString);stdcall;",
+    "size": 126,
+    "symbol": "ScriptObjects80.PlayerArmySetNameByHandle",
+    "va": 6911880
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyDistAndDirToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)"
+    ],
+    "indexed_bytes": 115,
+    "prototype": "procedure GetPlayerArmyDistAndDirToArmyByHandle(Handle,Index,OtherHandle,OtherIndex:Integer;var Distance,X,Z:Single);stdcall;",
+    "size": 115,
+    "symbol": "ScriptObjects80.GetPlayerArmyDistAndDirToArmyByHandle",
+    "va": 6912008
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyRelativeQuarterToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; fov: Float): Integer"
+    ],
+    "indexed_bytes": 52,
+    "prototype": "function GetPlayerArmyRelativeQuarterToEnemyArmyByHandle(Handle,Index,EnemyIndex:Integer;Fov:Single):Integer;stdcall;",
+    "size": 52,
+    "symbol": "ScriptObjects80.GetPlayerArmyRelativeQuarterToEnemyArmyByHandle",
+    "va": 6912224
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyDistAndDirToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)"
+    ],
+    "indexed_bytes": 90,
+    "prototype": "procedure GetPlayerArmyDistAndDirToEnemyArmyByHandle(Handle,Index,OtherIndex:Integer;var Distance,X,Z:Single);stdcall;",
+    "size": 90,
+    "symbol": "ScriptObjects80.GetPlayerArmyDistAndDirToEnemyArmyByHandle",
+    "va": 6912876
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyStretchPosDistAndDirToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)"
+    ],
+    "indexed_bytes": 90,
+    "prototype": "procedure GetPlayerArmyStretchPosDistAndDirToEnemyArmy(Handle,Index,OtherIndex:Integer;var Distance,X,Z:Single);stdcall;",
+    "size": 90,
+    "symbol": "ScriptObjects80.GetPlayerArmyStretchPosDistAndDirToEnemyArmy",
+    "va": 6913268
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; posx: Float; posz: Float)"
+    ],
+    "indexed_bytes": 107,
+    "prototype": "procedure SetPlayerArmyStretchPosByHandle(Handle,Index:Integer;Enemy:Boolean;X,Z:Single);stdcall;",
+    "size": 107,
+    "symbol": "ScriptObjects80.SetPlayerArmyStretchPosByHandle",
+    "va": 6912968
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posz: Float)"
+    ],
+    "indexed_bytes": 106,
+    "prototype": "procedure GetPlayerArmyStretchPosByHandle(Handle,Index:Integer;Enemy:Boolean;var X,Z:Single);stdcall;",
+    "size": 106,
+    "symbol": "ScriptObjects80.GetPlayerArmyStretchPosByHandle",
+    "va": 6913076
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; ltpointx, ltpointy: Float)"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "procedure SetPlayerStretchBrushRestrictLTPoint(Handle:Integer;X,Z:Single);stdcall;",
+    "size": 70,
+    "symbol": "ScriptObjects80.SetPlayerStretchBrushRestrictLTPoint",
+    "va": 6915304
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; rbpointx, rbpointy: Float)"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "procedure SetPlayerStretchBrushRestrictRBPoint(Handle:Integer;X,Z:Single);stdcall;",
+    "size": 70,
+    "symbol": "ScriptObjects80.SetPlayerStretchBrushRestrictRBPoint",
+    "va": 6915376
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; var ltpointx: Float; var ltpointy: Float)"
+    ],
+    "indexed_bytes": 60,
+    "prototype": "procedure GetPlayerStretchBrushRestrictLTPoint(Handle:Integer;var X,Z:Single);stdcall;",
+    "size": 60,
+    "symbol": "ScriptObjects80.GetPlayerStretchBrushRestrictLTPoint",
+    "va": 6915448
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; var rbpointx: Float; var rbpointy: Float)"
+    ],
+    "indexed_bytes": 60,
+    "prototype": "procedure GetPlayerStretchBrushRestrictRBPoint(Handle:Integer;var X,Z:Single);stdcall;",
+    "size": 60,
+    "symbol": "ScriptObjects80.GetPlayerStretchBrushRestrictRBPoint",
+    "va": 6915508
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyValueIndExistedByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Boolean"
+    ],
+    "indexed_bytes": 83,
+    "prototype": "function GetPlayerArmyValueIndExistedByHandle(Handle,Index:Integer;Enemy:Boolean;ValueIndex:Integer):Boolean;stdcall;",
+    "size": 83,
+    "symbol": "ScriptObjects80.GetPlayerArmyValueIndExistedByHandle",
+    "va": 6915940
+  },
+  {
+    "declarations": [
+      " function PlayerAddGroupToArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; grouphandle: integer): integer"
+    ],
+    "indexed_bytes": 142,
+    "prototype": "function PlayerAddGroupToArmyByHandle(Handle,Index:Integer;Enemy:Boolean;GroupHandle:Integer):Integer;stdcall;",
+    "size": 142,
+    "symbol": "ScriptObjects80.PlayerAddGroupToArmyByHandle",
+    "va": 6911736
+  },
+  {
+    "declarations": [
+      " function PlayerArmyCheckLineToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): boolean"
+    ],
+    "indexed_bytes": 159,
+    "prototype": "function PlayerArmyCheckLineToEnemyArmy(Handle,Index,EnemyIndex:Integer):Boolean;stdcall;",
+    "size": 159,
+    "symbol": "ScriptObjects80.PlayerArmyCheckLineToEnemyArmy",
+    "va": 6913388
+  },
+  {
+    "declarations": [
+      " function PlayerArmyCheckLineToPoint(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x,y: Float): boolean"
+    ],
+    "indexed_bytes": 124,
+    "prototype": "function PlayerArmyCheckLineToPoint(Handle,Index:Integer;Enemy:Boolean;X,Z:Single):Boolean;stdcall;",
+    "size": 124,
+    "symbol": "ScriptObjects80.PlayerArmyCheckLineToPoint",
+    "va": 6913548
+  },
+  {
+    "declarations": [
+      " function PlayerArmyTestLineToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var resx, resy: Float): boolean"
+    ],
+    "indexed_bytes": 183,
+    "prototype": "function PlayerArmyTestLineToEnemyArmy(Handle,Index,EnemyIndex:Integer;var X,Z:Single):Boolean;stdcall;",
+    "size": 183,
+    "symbol": "ScriptObjects80.PlayerArmyTestLineToEnemyArmy",
+    "va": 6913804
+  },
+  {
+    "declarations": [
+      " function PlayerArmyTestLineToPoint(plhandle: Integer; armyindex: Integer; x, y: Float; var resx, resy: Float): boolean"
+    ],
+    "indexed_bytes": 154,
+    "prototype": "function PlayerArmyTestLineToPoint(Handle,Index:Integer;X,Z:Single;var HitX,HitZ:Single):Boolean;stdcall;",
+    "size": 154,
+    "symbol": "ScriptObjects80.PlayerArmyTestLineToPoint",
+    "va": 6913988
+  },
+  {
+    "declarations": [
+      " function GetPlayerFloatValueByHandle(plhandle: Integer; const key: String): Float"
+    ],
+    "indexed_bytes": 49,
+    "prototype": "function GetPlayerFloatValueByHandle(Handle:Integer;const Key:AnsiString):Single;stdcall;",
+    "size": 49,
+    "symbol": "ScriptObjects80.GetPlayerFloatValueByHandle",
+    "va": 6898368
+  },
+  {
+    "declarations": [
+      "procedure PlayerExecuteStateByHandle(plhandle: Integer; const state: String)"
+    ],
+    "indexed_bytes": 92,
+    "prototype": "procedure PlayerExecuteStateByHandle(Handle:Integer;const State:AnsiString);stdcall;",
+    "size": 92,
+    "symbol": "ScriptObjects80.PlayerExecuteStateByHandle",
+    "va": 6898848
+  },
+  {
+    "declarations": [
+      "procedure PlayerGameObjectsSwitchToState(const playername: String; const statename: String)"
+    ],
+    "indexed_bytes": 93,
+    "prototype": "procedure PlayerGameObjectsSwitchToState(const Name,State:AnsiString);stdcall;",
+    "size": 93,
+    "symbol": "ScriptObjects80.PlayerGameObjectsSwitchToState",
+    "va": 6899256
+  },
+  {
+    "declarations": [
+      "procedure PlayerGameObjectByBaseNameSwitchToState(const playername: String; const basename: String; const statename: String)"
+    ],
+    "indexed_bytes": 190,
+    "prototype": "procedure PlayerGameObjectByBaseNameSwitchToState(const Name,Base,State:AnsiString);stdcall;",
+    "size": 190,
+    "symbol": "ScriptObjects80.PlayerGameObjectByBaseNameSwitchToState",
+    "va": 6899352
+  },
+  {
+    "declarations": [
+      " function GetPlayerHandleByIndex(playerindex: Integer): Integer"
+    ],
+    "indexed_bytes": 49,
+    "prototype": "function GetPlayerHandleByIndex(Index:Integer):Integer;stdcall;",
+    "size": 49,
+    "symbol": "ScriptObjects80.GetPlayerHandleByIndex",
+    "va": 6899872
+  },
+  {
+    "declarations": [
+      " function GetPlayerNameByControlMode(const controlmode: String): String"
+    ],
+    "indexed_bytes": 126,
+    "prototype": "function GetPlayerNameByControlMode(const Value:AnsiString):AnsiString;stdcall;",
+    "size": 126,
+    "symbol": "ScriptObjects80.GetPlayerNameByControlMode",
+    "va": 6900036
+  },
+  {
+    "declarations": [
+      " function CreatePlayerGameObjectHandle(const playername: String; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "function CreatePlayerGameObjectHandle(const Name:AnsiString;const Race,Base:AnsiString;X,Y,Z:Single):Integer;stdcall;",
+    "size": 113,
+    "symbol": "ScriptObjects80.CreatePlayerGameObjectHandle",
+    "va": 6901148
+  },
+  {
+    "declarations": [
+      " function CreatePlayerGameObjectHandleByHandle(const playerhandle: Integer; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer"
+    ],
+    "indexed_bytes": 88,
+    "prototype": "function CreatePlayerGameObjectHandleByHandle(const Handle:Integer;const Race,Base:AnsiString;X,Y,Z:Single):Integer;stdcall;",
+    "size": 88,
+    "symbol": "ScriptObjects80.CreatePlayerGameObjectHandleByHandle",
+    "va": 6901264
+  },
+  {
+    "declarations": [
+      " function GetGroupNameByIndex(const playername: String; groupindex: Integer): String"
+    ],
+    "indexed_bytes": 94,
+    "prototype": "function GetGroupNameByIndex(const Name:AnsiString;Index:Integer):AnsiString;stdcall;",
+    "size": 94,
+    "symbol": "ScriptObjects80.GetGroupNameByIndex",
+    "va": 6688392
+  },
+  {
+    "declarations": [
+      " function GetGRHandleByPlayerHandleByIndex(playerhandle: Integer; groupindex: Integer): Integer"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "function GetGRHandleByPlayerHandleByIndex(Handle,Index:Integer):Integer;stdcall;",
+    "size": 70,
+    "symbol": "ScriptObjects80.GetGRHandleByPlayerHandleByIndex",
+    "va": 6688564
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyDirectionToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)"
+    ],
+    "indexed_bytes": 286,
+    "prototype": "procedure GetPlayerArmyDirectionToArmyByHandle(Handle,Index,OtherHandle,OtherIndex:Integer;var X,Z,Angle:Single);stdcall;",
+    "size": 286,
+    "symbol": "ScriptObjects80.GetPlayerArmyDirectionToArmyByHandle",
+    "va": 6907708
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyFrontCenterDirToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)"
+    ],
+    "indexed_bytes": 277,
+    "prototype": "procedure GetPlayerArmyFrontCenterDirToArmyByHandle(Handle,Index,OtherHandle,OtherIndex:Integer;var X,Z,Angle:Single);stdcall;",
+    "size": 277,
+    "symbol": "ScriptObjects80.GetPlayerArmyFrontCenterDirToArmyByHandle",
+    "va": 6911292
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyDirectionToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)"
+    ],
+    "indexed_bytes": 242,
+    "prototype": "procedure GetPlayerArmyDirectionToEnemyArmyByHandle(Handle,Index,OtherIndex:Integer;var X,Z,Angle:Single);stdcall;",
+    "size": 242,
+    "symbol": "ScriptObjects80.GetPlayerArmyDirectionToEnemyArmyByHandle",
+    "va": 6912276
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyFrontCenterDirToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)"
+    ],
+    "indexed_bytes": 229,
+    "prototype": "procedure GetPlayerArmyFrontCenterDirToEnemyArmyByHandle(Handle,Index,OtherIndex:Integer;var X,Z,Angle:Single);stdcall;",
+    "size": 229,
+    "symbol": "ScriptObjects80.GetPlayerArmyFrontCenterDirToEnemyArmyByHandle",
+    "va": 6912632
+  },
+  {
+    "declarations": [
+      " function GetGameObjectCollisionExecAsFuncByHandle(hnd: integer): boolean"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetGameObjectCollisionExecAsFuncByHandle(Handle:Integer):Boolean;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetGameObjectCollisionExecAsFuncByHandle",
+    "va": 6608160
+  },
+  {
+    "declarations": [
+      " function SetGameObjectMyCollisionRadius(r: Float): Float"
+    ],
+    "indexed_bytes": 44,
+    "prototype": "function SetGameObjectMyCollisionRadius(Radius:Single):Single;stdcall;",
+    "size": 44,
+    "symbol": "ScriptObjects80.SetGameObjectMyCollisionRadius",
+    "va": 6609336
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectTrackPointCoordsByIndexByHandle(gohandle: Integer; index: Integer; var x: Float; var y: Float; var z: Float)"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "procedure GetGameObjectTrackPointCoordsByIndexByHandle(Handle:Integer;Index:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 113,
+    "symbol": "ScriptObjects80.GetGameObjectTrackPointCoordsByIndexByHandle",
+    "va": 6609412
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectMyTrackPointCoordsByIndex(index: Integer; var x: Float; var y: Float; var z: Float)"
+    ],
+    "indexed_bytes": 126,
+    "prototype": "procedure GetGameObjectMyTrackPointCoordsByIndex(Index:Integer;var X,Y,Z:Single);stdcall;",
+    "size": 126,
+    "symbol": "ScriptObjects80.GetGameObjectMyTrackPointCoordsByIndex",
+    "va": 6609528
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMySwitchToTreeAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)"
+    ],
+    "indexed_bytes": 121,
+    "prototype": "procedure GameObjectMySwitchToTreeAnimationCyclesBlendDefault(const Name:AnsiString;const Min,Max:Integer);stdcall;",
+    "size": 121,
+    "symbol": "ScriptObjects80.GameObjectMySwitchToTreeAnimationCyclesBlendDefault",
+    "va": 6618812
+  },
+  {
+    "declarations": [
+      " function GameObjectCalcPathExtByHandle(const gohandle: Integer; const startx, startz, endx, endz: Float; usethread, useclear: Boolean): Integer"
+    ],
+    "indexed_bytes": 150,
+    "prototype": "function GameObjectCalcPathExtByHandle(const Handle:Integer;const StartX,StartZ,EndX,EndZ:Single;Thread,Clear:Boolean):Integer;stdcall;",
+    "size": 150,
+    "symbol": "ScriptObjects80.GameObjectCalcPathExtByHandle",
+    "va": 6635112
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyExecuteStateCollidedGameObjects(const state: String)"
+    ],
+    "indexed_bytes": 237,
+    "prototype": "procedure SetGameObjectMyExecuteStateCollidedGameObjects(const State:AnsiString);stdcall;",
+    "size": 253,
+    "symbol": "ScriptObjects80.SetGameObjectMyExecuteStateCollidedGameObjects",
+    "va": 6611344
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectExecuteStateCollidedGameObjectsByHandle(gohandle: Integer; const state: String)"
+    ],
+    "indexed_bytes": 230,
+    "prototype": "procedure SetGameObjectExecuteStateCollidedGameObjectsByHandle(Handle:Integer;const State:AnsiString);stdcall;",
+    "size": 246,
+    "symbol": "ScriptObjects80.SetGameObjectExecuteStateCollidedGameObjectsByHandle",
+    "va": 6611600
+  },
+  {
+    "declarations": [
+      "procedure GameObjectMyFriendCollidedObjectsExecState(collidedtag: Integer; const state: String)"
+    ],
+    "indexed_bytes": 280,
+    "prototype": "procedure GameObjectMyFriendCollidedObjectsExecState(Tag:Integer;const State:AnsiString);stdcall;",
+    "size": 296,
+    "symbol": "ScriptObjects80.GameObjectMyFriendCollidedObjectsExecState",
+    "va": 6620988
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsExecuteStateByHandle(grhandle: Integer; const statename: String)"
+    ],
+    "indexed_bytes": 202,
+    "prototype": "procedure SetGroupGameObjectsExecuteStateByHandle(Handle:Integer;const State:AnsiString);stdcall;",
+    "size": 218,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsExecuteStateByHandle",
+    "va": 6696600
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsExecuteStateByCollideTagByHandle(grhandle: Integer; atag: Integer; const statename: String)"
+    ],
+    "indexed_bytes": 216,
+    "prototype": "procedure SetGroupGameObjectsExecuteStateByCollideTagByHandle(Handle:Integer;Tag:Integer;const State:AnsiString);stdcall;",
+    "size": 232,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsExecuteStateByCollideTagByHandle",
+    "va": 6696820
+  },
+  {
+    "declarations": [
+      " function GetGameObjectDoProcessFriendsStateLogic3(const myhandle, gohandle: Integer; ffov, fcountcolobjs_greater: Integer; fisendpind_equal: Boolean; frelquart_notequal: Integer): Integer"
+    ],
+    "indexed_bytes": 284,
+    "prototype": "function GetGameObjectDoProcessFriendsStateLogic3(const MyHandle,Handle:Integer;Fov,MinCount:Integer;EndPoint:Boolean;NotQuarter:Integer):Integer;stdcall;",
+    "size": 284,
+    "symbol": "ScriptObjects80.GetGameObjectDoProcessFriendsStateLogic3",
+    "va": 6637200
+  },
+  {
+    "declarations": [
+      " function GetGameObjectDoProcessFriendsStateLogic0(const gohandle, ffov, fmycountcollidedobjects_greater, fhiscollidedtag_equal, fhiscollidedtag_gequal: Integer; fhisisendpointindex_equal: Boolean; fhisrelativequarter_notequal: Integer): Boolean"
+    ],
+    "indexed_bytes": 274,
+    "prototype": "function GetGameObjectDoProcessFriendsStateLogic0(const Handle,Fov,MinCount,NotTag,MinTag:Integer;EndPoint:Boolean;NotQuarter:Integer):Boolean;stdcall;",
+    "size": 274,
+    "symbol": "ScriptObjects80.GetGameObjectDoProcessFriendsStateLogic0",
+    "va": 6635336
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; ctag: String)"
+    ],
+    "indexed_bytes": 125,
+    "prototype": "procedure SetPlayerArmyTagByHandle(Handle,Index:Integer;Enemy:Boolean;Tag:AnsiString);stdcall;",
+    "size": 125,
+    "symbol": "ScriptObjects80.SetPlayerArmyTagByHandle",
+    "va": 6921624
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): String"
+    ],
+    "indexed_bytes": 100,
+    "prototype": "function GetPlayerArmyTagByHandle(Handle,Index:Integer;Enemy:Boolean):AnsiString;stdcall;",
+    "size": 100,
+    "symbol": "ScriptObjects80.GetPlayerArmyTagByHandle",
+    "va": 6921752
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyStackCountByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Integer"
+    ],
+    "indexed_bytes": 77,
+    "prototype": "function GetPlayerArmyStackCountByHandle(Handle,Index:Integer;Enemy:Boolean):Integer;stdcall;",
+    "size": 77,
+    "symbol": "ScriptObjects80.GetPlayerArmyStackCountByHandle",
+    "va": 6921852
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyValueKeyExistedByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const key: String): Boolean"
+    ],
+    "indexed_bytes": 83,
+    "prototype": "function GetPlayerArmyValueKeyExistedByHandle(Handle,Index:Integer;Enemy:Boolean;const Key:AnsiString):Boolean;stdcall;",
+    "size": 83,
+    "symbol": "ScriptObjects80.GetPlayerArmyValueKeyExistedByHandle",
+    "va": 6916024
+  },
+  {
+    "declarations": [
+      " function GetPlayerCountOfGroupsByName(plname: String): Integer"
+    ],
+    "indexed_bytes": 102,
+    "prototype": "function GetPlayerCountOfGroupsByName(Name:AnsiString):Integer;stdcall;",
+    "size": 116,
+    "symbol": "ScriptObjects80.GetPlayerCountOfGroupsByName",
+    "va": 6921452
+  },
+  {
+    "declarations": [
+      "procedure GetCastlePlayerBounds(plhandle: Integer; var minx, maxx, miny, maxy: Float)"
+    ],
+    "indexed_bytes": 600,
+    "prototype": "procedure GetCastlePlayerBounds(Handle:Integer;var MinX,MaxX,MinZ,MaxZ:Single);stdcall;",
+    "size": 600,
+    "symbol": "ScriptObjects80.GetCastlePlayerBounds",
+    "va": 6917004
+  },
+  {
+    "declarations": [
+      "procedure GameObjectDestroyTLFAnimationChildrenBehaviour(const gohandle: Integer)"
+    ],
+    "indexed_bytes": 132,
+    "prototype": "procedure GameObjectDestroyTLFAnimationChildrenBehaviour(const Handle:Integer);stdcall;",
+    "size": 132,
+    "symbol": "ScriptObjects80.GameObjectDestroyTLFAnimationChildrenBehaviour",
+    "va": 6632644
+  },
+  {
+    "declarations": [
+      "procedure GameObjectDestroyTLFAnimationBehaviour(const gohandle: Integer)"
+    ],
+    "indexed_bytes": 139,
+    "prototype": "procedure GameObjectDestroyTLFAnimationBehaviour(const Handle:Integer);stdcall;",
+    "size": 139,
+    "symbol": "ScriptObjects80.GameObjectDestroyTLFAnimationBehaviour",
+    "va": 6633484
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): Integer"
+    ],
+    "indexed_bytes": 152,
+    "prototype": "function GetPlayerArmyIntValueByHandle(Handle,Index:Integer;Enemy:Boolean;const Key:AnsiString):Integer;stdcall;",
+    "size": 169,
+    "symbol": "ScriptObjects80.GetPlayerArmyIntValueByHandle",
+    "va": 6909104
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; value: Integer)"
+    ],
+    "indexed_bytes": 164,
+    "prototype": "procedure SetPlayerArmyIntValueByHandle(Handle,Index:Integer;Enemy:Boolean;const Key:AnsiString;Value:Integer);stdcall;",
+    "size": 164,
+    "symbol": "ScriptObjects80.SetPlayerArmyIntValueByHandle",
+    "va": 6909276
+  },
+  {
+    "declarations": [
+      " function GetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): Float"
+    ],
+    "indexed_bytes": 163,
+    "prototype": "function GetPlayerArmyFloatValueByHandle(Handle,Index:Integer;Enemy:Boolean;const Key:AnsiString):Single;stdcall;",
+    "size": 181,
+    "symbol": "ScriptObjects80.GetPlayerArmyFloatValueByHandle",
+    "va": 6909440
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; value: Float)"
+    ],
+    "indexed_bytes": 165,
+    "prototype": "procedure SetPlayerArmyFloatValueByHandle(Handle,Index:Integer;Enemy:Boolean;const Key:AnsiString;Value:Single);stdcall;",
+    "size": 180,
+    "symbol": "ScriptObjects80.SetPlayerArmyFloatValueByHandle",
+    "va": 6909624
+  },
+  {
+    "declarations": [
+      " function GetGameObjectFrameAnimationDataByHandle(const gohandle: Integer; const name: String; var startframe: Integer; var endframe: Integer): Boolean"
+    ],
+    "indexed_bytes": 128,
+    "prototype": "function GetGameObjectFrameAnimationDataByHandle(const Handle:Integer;const Name:AnsiString;var First,Last:Integer):Boolean;stdcall;",
+    "size": 128,
+    "symbol": "ScriptObjects80.GetGameObjectFrameAnimationDataByHandle",
+    "va": 6644400
+  },
+  {
+    "declarations": [
+      " function GetGameObjectAnimationCycleCountFrameByHandle(const gohandle: Integer; const name: String): Integer"
+    ],
+    "indexed_bytes": 181,
+    "prototype": "function GetGameObjectAnimationCycleCountFrameByHandle(const Handle:Integer;const Name:AnsiString):Integer;stdcall;",
+    "size": 181,
+    "symbol": "ScriptObjects80.GetGameObjectAnimationCycleCountFrameByHandle",
+    "va": 6644528
+  },
+  {
+    "declarations": [
+      " function GetGameObjectAnimationCyclesListByHandle(const gohnd: Integer): String"
+    ],
+    "indexed_bytes": 82,
+    "prototype": "function GetGameObjectAnimationCyclesListByHandle(const Handle:Integer):AnsiString;stdcall;",
+    "size": 82,
+    "symbol": "ScriptObjects80.GetGameObjectAnimationCyclesListByHandle",
+    "va": 6647020
+  },
+  {
+    "declarations": [
+      " function GetGameObjectRayCastCustAABBByHandle(const hnd: Integer; x1, y1, z1, x2, y2, z2, minx, miny, minz, maxx, maxy, maxz: Float): Boolean"
+    ],
+    "indexed_bytes": 175,
+    "prototype": "function GetGameObjectRayCastCustAABBByHandle(const Handle:Integer;X1,Y1,Z1,X2,Y2,Z2,MinX,MinY,MinZ,MaxX,MaxY,MaxZ:Single):Boolean;stdcall;",
+    "size": 175,
+    "symbol": "ScriptObjects80.GetGameObjectRayCastCustAABBByHandle",
+    "va": 6628204
+  },
+  {
+    "declarations": [
+      "procedure GameObjectAnimationControllerStatesInclude(const gohandle, state: Integer)"
+    ],
+    "indexed_bytes": 85,
+    "prototype": "procedure GameObjectAnimationControllerStatesInclude(const Handle,State:Integer);stdcall;",
+    "size": 85,
+    "symbol": "ScriptObjects80.GameObjectAnimationControllerStatesInclude",
+    "va": 6632108
+  },
+  {
+    "declarations": [
+      "procedure GameObjectAnimationControllerStatesExclude(const gohandle, state: Integer)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure GameObjectAnimationControllerStatesExclude(const Handle,State:Integer);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.GameObjectAnimationControllerStatesExclude",
+    "va": 6632196
+  },
+  {
+    "declarations": [
+      " function GetGameObjectLibMaterialByHandle(const gohnd: Integer): Integer"
+    ],
+    "indexed_bytes": 39,
+    "prototype": "function GetGameObjectLibMaterialByHandle(const Handle:Integer):Integer;stdcall;",
+    "size": 39,
+    "symbol": "ScriptObjects80.GetGameObjectLibMaterialByHandle",
+    "va": 6649772
+  },
+  {
+    "declarations": [
+      " function GameObjectCheckLine(gohandle: Integer; lsx, lsz, lex, lez: Float; var resx: Float; var resz: Float): Integer"
+    ],
+    "indexed_bytes": 142,
+    "prototype": "function GameObjectCheckLine(Handle:Integer;X1,Z1,X2,Z2:Single;var X,Z:Single):Integer;stdcall;",
+    "size": 142,
+    "symbol": "ScriptObjects80.GameObjectCheckLine",
+    "va": 6640576
+  },
+  {
+    "declarations": [
+      "procedure GetGUIElementScale(index: Integer; var x: Float; var y: Float)"
+    ],
+    "indexed_bytes": 64,
+    "prototype": "procedure GetGUIElementScale(Index:Integer;var X,Y:Single);stdcall;",
+    "size": 64,
+    "symbol": "ScriptObjects80.GetGUIElementScale",
+    "va": 6767916
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementVAlign(index: Integer; const valign: String)"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "procedure SetGUIElementVAlign(Index:Integer;const Value:AnsiString);stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.SetGUIElementVAlign",
+    "va": 6768284
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementHAlign(index: Integer; const halign: String)"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "procedure SetGUIElementHAlign(Index:Integer;const Value:AnsiString);stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.SetGUIElementHAlign",
+    "va": 6768328
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementAlign(index: Integer; const halign: String; const valign: String)"
+    ],
+    "indexed_bytes": 56,
+    "prototype": "procedure SetGUIElementAlign(Index:Integer;const HAlign,VAlign:AnsiString);stdcall;",
+    "size": 56,
+    "symbol": "ScriptObjects80.SetGUIElementAlign",
+    "va": 6768372
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementTextAlign(index: Integer; const halign: String; const valign: String; xoffset: Integer; yoffset: Integer)"
+    ],
+    "indexed_bytes": 95,
+    "prototype": "procedure SetGUIElementTextAlign(Index:Integer;const Horizontal,Vertical:AnsiString;OffsetX,OffsetY:Integer);stdcall;",
+    "size": 95,
+    "symbol": "ScriptObjects80.SetGUIElementTextAlign",
+    "va": 6768428
+  },
+  {
+    "declarations": [
+      "procedure GetGUIElementAlignPosition(index: Integer; var x: Integer; var y: Integer)"
+    ],
+    "indexed_bytes": 52,
+    "prototype": "procedure GetGUIElementAlignPosition(Index:Integer;var X,Y:Integer);stdcall;",
+    "size": 52,
+    "symbol": "ScriptObjects80.GetGUIElementAlignPosition",
+    "va": 6768752
+  },
+  {
+    "declarations": [
+      " function GetGUIElementBlinkMode(index: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGUIElementBlinkMode(Index:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGUIElementBlinkMode",
+    "va": 6769592
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementLogicRect(index: Integer; width: Integer; height: Integer)"
+    ],
+    "indexed_bytes": 54,
+    "prototype": "procedure SetGUIElementLogicRect(Index:Integer;Width,Height:Integer);stdcall;",
+    "size": 54,
+    "symbol": "ScriptObjects80.SetGUIElementLogicRect",
+    "va": 6770884
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementAllRect(index: Integer; width: Integer; height: Integer)"
+    ],
+    "indexed_bytes": 78,
+    "prototype": "procedure SetGUIElementAllRect(Index:Integer;Width,Height:Integer);stdcall;",
+    "size": 78,
+    "symbol": "ScriptObjects80.SetGUIElementAllRect",
+    "va": 6770940
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementLogicPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)"
+    ],
+    "indexed_bytes": 72,
+    "prototype": "procedure SetGUIElementLogicPositionRect(Index:Integer;X,Y,Width,Height:Integer);stdcall;",
+    "size": 72,
+    "symbol": "ScriptObjects80.SetGUIElementLogicPositionRect",
+    "va": 6771080
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementAllPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)"
+    ],
+    "indexed_bytes": 96,
+    "prototype": "procedure SetGUIElementAllPositionRect(Index:Integer;X,Y,Width,Height:Integer);stdcall;",
+    "size": 96,
+    "symbol": "ScriptObjects80.SetGUIElementAllPositionRect",
+    "va": 6771152
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementColor(index: Integer; r: Float; g: Float; b: Float; a: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure SetGUIElementColor(Index:Integer;R,G,B,A:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.SetGUIElementColor",
+    "va": 6773732
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementBlinkColor(index: Integer; r: Float; g: Float; b: Float; a: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure SetGUIElementBlinkColor(Index:Integer;R,G,B,A:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.SetGUIElementBlinkColor",
+    "va": 6773820
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementUserColor(const index: Integer; const r, g, b, a: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure SetGUIElementUserColor(const Index:Integer;const R,G,B,A:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.SetGUIElementUserColor",
+    "va": 6774108
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementColorAttention(index: Integer; r, g, b, a: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure SetGUIElementColorAttention(Index:Integer;R,G,B,A:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.SetGUIElementColorAttention",
+    "va": 6803076
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementColorInfo(index: Integer; r, g, b, a: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure SetGUIElementColorInfo(Index:Integer;R,G,B,A:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.SetGUIElementColorInfo",
+    "va": 6803164
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementColorExtraInfo(index: Integer; r, g, b, a: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure SetGUIElementColorExtraInfo(Index:Integer;R,G,B,A:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.SetGUIElementColorExtraInfo",
+    "va": 6803252
+  },
+  {
+    "declarations": [
+      " function GetGUIElementChildrenByIndex(ahandle: Integer; aindex: Integer): Integer"
+    ],
+    "indexed_bytes": 79,
+    "prototype": "function GetGUIElementChildrenByIndex(Handle,Index:Integer):Integer;stdcall;",
+    "size": 79,
+    "symbol": "ScriptObjects80.GetGUIElementChildrenByIndex",
+    "va": 6767104
+  },
+  {
+    "declarations": [
+      " function GetGUIElementIndexByNameParent(const elementname: String; parent: Integer): Integer"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "function GetGUIElementIndexByNameParent(const Name:AnsiString;Parent:Integer):Integer;stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGUIElementIndexByNameParent",
+    "va": 6767532
+  },
+  {
+    "declarations": [
+      " function GetGUIElementTopIndexByName(const elementname: String): Integer"
+    ],
+    "indexed_bytes": 40,
+    "prototype": "function GetGUIElementTopIndexByName(const Name:AnsiString):Integer;stdcall;",
+    "size": 40,
+    "symbol": "ScriptObjects80.GetGUIElementTopIndexByName",
+    "va": 6767576
+  },
+  {
+    "declarations": [
+      "procedure DestroyGUIElement(index: Integer)"
+    ],
+    "indexed_bytes": 48,
+    "prototype": "procedure DestroyGUIElement(Index:Integer);stdcall;",
+    "size": 48,
+    "symbol": "ScriptObjects80.DestroyGUIElement",
+    "va": 6768988
+  },
+  {
+    "declarations": [
+      "procedure RemoveGUIChildren(index: Integer)"
+    ],
+    "indexed_bytes": 119,
+    "prototype": "procedure RemoveGUIChildren(Index:Integer);stdcall;",
+    "size": 119,
+    "symbol": "ScriptObjects80.RemoveGUIChildren",
+    "va": 6768868
+  },
+  {
+    "declarations": [
+      "procedure DestroyGUIChildren(index: Integer)"
+    ],
+    "indexed_bytes": 105,
+    "prototype": "procedure DestroyGUIChildren(Index:Integer);stdcall;",
+    "size": 105,
+    "symbol": "ScriptObjects80.DestroyGUIChildren",
+    "va": 6769036
+  },
+  {
+    "declarations": [
+      " function GetGUIElementTextRect(index: Integer; const text: String; var width: Integer; var height: Integer): Boolean"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "function GetGUIElementTextRect(Index:Integer;const Text:AnsiString;var Width,Height:Integer):Boolean;stdcall;",
+    "size": 68,
+    "symbol": "ScriptObjects80.GetGUIElementTextRect",
+    "va": 6773504
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementFadingTimes(index: Integer; fadetime: Float; freezetime: Float)"
+    ],
+    "indexed_bytes": 105,
+    "prototype": "procedure SetGUIElementFadingTimes(Index:Integer;FadeTime,FreezeTime:Single);stdcall;",
+    "size": 105,
+    "symbol": "ScriptObjects80.SetGUIElementFadingTimes",
+    "va": 6774288
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementFadeInEnabled(index: Integer; enabled: Boolean)"
+    ],
+    "indexed_bytes": 96,
+    "prototype": "procedure SetGUIElementFadeInEnabled(Index:Integer;Enabled:Boolean);stdcall;",
+    "size": 96,
+    "symbol": "ScriptObjects80.SetGUIElementFadeInEnabled",
+    "va": 6774400
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementFadeOutEnabled(index: Integer; enabled: Boolean)"
+    ],
+    "indexed_bytes": 96,
+    "prototype": "procedure SetGUIElementFadeOutEnabled(Index:Integer;Enabled:Boolean);stdcall;",
+    "size": 96,
+    "symbol": "ScriptObjects80.SetGUIElementFadeOutEnabled",
+    "va": 6774500
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementFreezeEnabled(index: Integer; enabled: Boolean)"
+    ],
+    "indexed_bytes": 96,
+    "prototype": "procedure SetGUIElementFreezeEnabled(Index:Integer;Enabled:Boolean);stdcall;",
+    "size": 96,
+    "symbol": "ScriptObjects80.SetGUIElementFreezeEnabled",
+    "va": 6774732
+  },
+  {
+    "declarations": [
+      "procedure GetGUIAllowEvents(index: Integer; var mouse: Boolean; var keyboard: Boolean; var focus: Boolean)"
+    ],
+    "indexed_bytes": 86,
+    "prototype": "procedure GetGUIAllowEvents(Index:Integer;var Mouse,Keyboard,Focus:Boolean);stdcall;",
+    "size": 86,
+    "symbol": "ScriptObjects80.GetGUIAllowEvents",
+    "va": 6778920
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementMaterial(index: Integer; const material: String)"
+    ],
+    "indexed_bytes": 58,
+    "prototype": "procedure SetGUIElementMaterial(Index:Integer;const Name:AnsiString);stdcall;",
+    "size": 58,
+    "symbol": "ScriptObjects80.SetGUIElementMaterial",
+    "va": 6779132
+  },
+  {
+    "declarations": [
+      " function GetGUIElementFontHeight(const fontname: String): Integer"
+    ],
+    "indexed_bytes": 106,
+    "prototype": "function GetGUIElementFontHeight(const Name:AnsiString):Integer;stdcall;",
+    "size": 106,
+    "symbol": "ScriptObjects80.GetGUIElementFontHeight",
+    "va": 6780896
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementFontHeight(const fontname: String; const val: Integer)"
+    ],
+    "indexed_bytes": 105,
+    "prototype": "procedure SetGUIElementFontHeight(const Name:AnsiString;const Value:Integer);stdcall;",
+    "size": 105,
+    "symbol": "ScriptObjects80.SetGUIElementFontHeight",
+    "va": 6781004
+  },
+  {
+    "declarations": [
+      " function GetGUIFontCharOffsetX(const fontname: String; const ch: Integer): Integer"
+    ],
+    "indexed_bytes": 111,
+    "prototype": "function GetGUIFontCharOffsetX(const Name:AnsiString;const Code:Integer):Integer;stdcall;",
+    "size": 111,
+    "symbol": "ScriptObjects80.GetGUIFontCharOffsetX",
+    "va": 6781112
+  },
+  {
+    "declarations": [
+      "procedure SetGUIFontCharOffsetX(const fontname: String; const ch, val: Integer)"
+    ],
+    "indexed_bytes": 105,
+    "prototype": "procedure SetGUIFontCharOffsetX(const Name:AnsiString;const Code,Value:Integer);stdcall;",
+    "size": 105,
+    "symbol": "ScriptObjects80.SetGUIFontCharOffsetX",
+    "va": 6781224
+  },
+  {
+    "declarations": [
+      " function GetGUIFontCharWidth(const fontname: String; const ch: Integer): Integer"
+    ],
+    "indexed_bytes": 120,
+    "prototype": "function GetGUIFontCharWidth(const Name:AnsiString;const Code:Integer):Integer;stdcall;",
+    "size": 120,
+    "symbol": "ScriptObjects80.GetGUIFontCharWidth",
+    "va": 6781332
+  },
+  {
+    "declarations": [
+      "procedure GetGUIElementFontTextRect(const fontname: String; const text: String; var width: Integer; var height: Integer)"
+    ],
+    "indexed_bytes": 161,
+    "prototype": "procedure GetGUIElementFontTextRect(const Name,Text:AnsiString;var Width,Height:Integer);stdcall;",
+    "size": 161,
+    "symbol": "ScriptObjects80.GetGUIElementFontTextRect",
+    "va": 6780472
+  },
+  {
+    "declarations": [
+      "procedure GetGUIElementFontTextFormatRect(const fontname, text: String; var width: Integer; var height: Integer)"
+    ],
+    "indexed_bytes": 161,
+    "prototype": "procedure GetGUIElementFontTextFormatRect(const Name,Text:AnsiString;var Width,Height:Integer);stdcall;",
+    "size": 161,
+    "symbol": "ScriptObjects80.GetGUIElementFontTextFormatRect",
+    "va": 6802208
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementColorWarning(index: Integer; r, g, b, a: Float)"
+    ],
+    "indexed_bytes": 87,
+    "prototype": "procedure SetGUIElementColorWarning(Index:Integer;R,G,B,A:Single);stdcall;",
+    "size": 87,
+    "symbol": "ScriptObjects80.SetGUIElementColorWarning",
+    "va": 6803340
+  },
+  {
+    "declarations": [
+      "procedure GUIDelayTimeExecGet(const ind: Integer; var state: String; var time: Float)"
+    ],
+    "indexed_bytes": 74,
+    "prototype": "procedure GUIDelayTimeExecGet(const Index:Integer;var State:AnsiString;var Time:Single);stdcall;",
+    "size": 74,
+    "symbol": "ScriptObjects80.GUIDelayTimeExecGet",
+    "va": 6806892
+  },
+  {
+    "declarations": [
+      " function GetGUIProgressControlPriority: Integer"
+    ],
+    "indexed_bytes": 22,
+    "prototype": "function GetGUIProgressControlPriority:Integer;stdcall;",
+    "size": 22,
+    "symbol": "ScriptObjects80.GetGUIProgressControlPriority",
+    "va": 6807816
+  },
+  {
+    "declarations": [
+      " function GUIAddDataViewerZoneColor(cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float): Integer"
+    ],
+    "indexed_bytes": 117,
+    "prototype": "function GUIAddDataViewerZoneColor(InR,InG,InB,InA,OutR,OutG,OutB,OutA:Single):Integer;stdcall;",
+    "size": 117,
+    "symbol": "ScriptObjects80.GUIAddDataViewerZoneColor",
+    "va": 6797664
+  },
+  {
+    "declarations": [
+      "procedure GUISetDataViewerZoneColor(cindex: Integer; cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)"
+    ],
+    "indexed_bytes": 117,
+    "prototype": "procedure GUISetDataViewerZoneColor(Index:Integer;InR,InG,InB,InA,OutR,OutG,OutB,OutA:Single);stdcall;",
+    "size": 117,
+    "symbol": "ScriptObjects80.GUISetDataViewerZoneColor",
+    "va": 6797784
+  },
+  {
+    "declarations": [
+      " function GUIAddDataViewerZoneColorExt(csizescale, cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float): Integer"
+    ],
+    "indexed_bytes": 123,
+    "prototype": "function GUIAddDataViewerZoneColorExt(SizeScale,InR,InG,InB,InA,OutR,OutG,OutB,OutA:Single):Integer;stdcall;",
+    "size": 123,
+    "symbol": "ScriptObjects80.GUIAddDataViewerZoneColorExt",
+    "va": 6797904
+  },
+  {
+    "declarations": [
+      "procedure GUISetDataViewerZoneColorExt(cindex: Integer; csizescale, cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)"
+    ],
+    "indexed_bytes": 123,
+    "prototype": "procedure GUISetDataViewerZoneColorExt(Index:Integer;SizeScale,InR,InG,InB,InA,OutR,OutG,OutB,OutA:Single);stdcall;",
+    "size": 123,
+    "symbol": "ScriptObjects80.GUISetDataViewerZoneColorExt",
+    "va": 6798028
+  },
+  {
+    "declarations": [
+      "procedure SetGroupCollidedStateNameByHandle(grhandle: Integer; const statename: String)"
+    ],
+    "indexed_bytes": 125,
+    "prototype": "procedure SetGroupCollidedStateNameByHandle(Handle:Integer;const State:AnsiString);stdcall;",
+    "size": 125,
+    "symbol": "ScriptObjects80.SetGroupCollidedStateNameByHandle",
+    "va": 6696100
+  },
+  {
+    "declarations": [
+      "procedure SetGroupUncollidedStateNameByHandle(grhandle: Integer; const statename: String)"
+    ],
+    "indexed_bytes": 125,
+    "prototype": "procedure SetGroupUncollidedStateNameByHandle(Handle:Integer;const State:AnsiString);stdcall;",
+    "size": 125,
+    "symbol": "ScriptObjects80.SetGroupUncollidedStateNameByHandle",
+    "va": 6696228
+  },
+  {
+    "declarations": [
+      "procedure SetGroupGameObjectsSwitchToStateByHandle(grhandle: Integer; const statename: String)"
+    ],
+    "indexed_bytes": 125,
+    "prototype": "procedure SetGroupGameObjectsSwitchToStateByHandle(Handle:Integer;const State:AnsiString);stdcall;",
+    "size": 125,
+    "symbol": "ScriptObjects80.SetGroupGameObjectsSwitchToStateByHandle",
+    "va": 6697904
+  },
+  {
+    "declarations": [
+      " function GetGroupFastDistanceToGroupByHandle(grhandle: Integer; togrhandle: Integer): Float"
+    ],
+    "indexed_bytes": 72,
+    "prototype": "function GetGroupFastDistanceToGroupByHandle(Handle,OtherHandle:Integer):Single;stdcall;",
+    "size": 72,
+    "symbol": "ScriptObjects80.GetGroupFastDistanceToGroupByHandle",
+    "va": 6700696
+  },
+  {
+    "declarations": [
+      " function GetGroupUncollidedPositionByHandle(grhandle: Integer; x: Float; y: Float; rad: Integer; var resx: Float; var resy: Float): Boolean"
+    ],
+    "indexed_bytes": 104,
+    "prototype": "function GetGroupUncollidedPositionByHandle(Handle:Integer;X,Z:Single;Radius:Integer;var ResultX,ResultZ:Single):Boolean;stdcall;",
+    "size": 104,
+    "symbol": "ScriptObjects80.GetGroupUncollidedPositionByHandle",
+    "va": 6694656
+  },
+  {
+    "declarations": [
+      "procedure SetGroupHDefragHoleMode(grhandle: Integer; mode: Boolean)"
+    ],
+    "indexed_bytes": 69,
+    "prototype": "procedure SetGroupHDefragHoleMode(Handle:Integer;Mode:Boolean);stdcall;",
+    "size": 69,
+    "symbol": "ScriptObjects80.SetGroupHDefragHoleMode",
+    "va": 6702388
+  },
+  {
+    "declarations": [
+      "procedure SetGroupVDefragHoleMode(grhandle: Integer; mode: Boolean)"
+    ],
+    "indexed_bytes": 69,
+    "prototype": "procedure SetGroupVDefragHoleMode(Handle:Integer;Mode:Boolean);stdcall;",
+    "size": 69,
+    "symbol": "ScriptObjects80.SetGroupVDefragHoleMode",
+    "va": 6702464
+  },
+  {
+    "declarations": [
+      "procedure SetGroupHDefragBalanceMode(grhandle: Integer; mode: Boolean)"
+    ],
+    "indexed_bytes": 69,
+    "prototype": "procedure SetGroupHDefragBalanceMode(Handle:Integer;Mode:Boolean);stdcall;",
+    "size": 69,
+    "symbol": "ScriptObjects80.SetGroupHDefragBalanceMode",
+    "va": 6702540
+  },
+  {
+    "declarations": [
+      "procedure SetGroupVDefragBalanceMode(grhandle: Integer; mode: Boolean)"
+    ],
+    "indexed_bytes": 69,
+    "prototype": "procedure SetGroupVDefragBalanceMode(Handle:Integer;Mode:Boolean);stdcall;",
+    "size": 69,
+    "symbol": "ScriptObjects80.SetGroupVDefragBalanceMode",
+    "va": 6702616
+  },
+  {
+    "declarations": [
+      "procedure GetGroupDefragHoleModes(grhandle: Integer; var h: Boolean; var v: Boolean)"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "procedure GetGroupDefragHoleModes(Handle:Integer;var H,V:Boolean);stdcall;",
+    "size": 66,
+    "symbol": "ScriptObjects80.GetGroupDefragHoleModes",
+    "va": 6702692
+  },
+  {
+    "declarations": [
+      "procedure GetGroupDefragBalanceModes(grhandle: Integer; var h: Boolean; var v: Boolean)"
+    ],
+    "indexed_bytes": 66,
+    "prototype": "procedure GetGroupDefragBalanceModes(Handle:Integer;var H,V:Boolean);stdcall;",
+    "size": 66,
+    "symbol": "ScriptObjects80.GetGroupDefragBalanceModes",
+    "va": 6702760
+  },
+  {
+    "declarations": [
+      " function GroupGameObjectsGridGetGameObjectHandlePosition(gohandle: Integer; var col: Integer; var row: Integer): Boolean"
+    ],
+    "indexed_bytes": 116,
+    "prototype": "function GroupGameObjectsGridGetGameObjectHandlePosition(Handle:Integer;var Col,Row:Integer):Boolean;stdcall;",
+    "size": 116,
+    "symbol": "ScriptObjects80.GroupGameObjectsGridGetGameObjectHandlePosition",
+    "va": 6693580
+  },
+  {
+    "declarations": [
+      "procedure GroupGameObjectsGridSetGameObjectHandlePosition(gohandle: Integer; const col: Integer; const row: Integer)"
+    ],
+    "indexed_bytes": 153,
+    "prototype": "procedure GroupGameObjectsGridSetGameObjectHandlePosition(Handle:Integer;const Col,Row:Integer);stdcall;",
+    "size": 153,
+    "symbol": "ScriptObjects80.GroupGameObjectsGridSetGameObjectHandlePosition",
+    "va": 6693696
+  },
+  {
+    "declarations": [
+      " function GetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname: String):String"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "function GetGroupActionValueByName(Handle,ActionIndex:Integer;const Name:AnsiString):AnsiString;stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.GetGroupActionValueByName",
+    "va": 6705988
+  },
+  {
+    "declarations": [
+      " function GetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const aname: String):Integer"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "function GetGroupActionIntValueByName(Handle,ActionIndex:Integer;const Name:AnsiString):Integer;stdcall;",
+    "size": 90,
+    "symbol": "ScriptObjects80.GetGroupActionIntValueByName",
+    "va": 6706064
+  },
+  {
+    "declarations": [
+      " function GetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const aname: String):Boolean"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "function GetGroupActionBoolValueByName(Handle,ActionIndex:Integer;const Name:AnsiString):Boolean;stdcall;",
+    "size": 90,
+    "symbol": "ScriptObjects80.GetGroupActionBoolValueByName",
+    "va": 6706156
+  },
+  {
+    "declarations": [
+      " function GetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const aname: String):Float"
+    ],
+    "indexed_bytes": 86,
+    "prototype": "function GetGroupActionFloatValueByName(Handle,ActionIndex:Integer;const Name:AnsiString):Single;stdcall;",
+    "size": 102,
+    "symbol": "ScriptObjects80.GetGroupActionFloatValueByName",
+    "va": 6706248
+  },
+  {
+    "declarations": [
+      "procedure SetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Float)"
+    ],
+    "indexed_bytes": 92,
+    "prototype": "procedure SetGroupActionFloatValueByName(Handle,ActionIndex:Integer;const Name:AnsiString;Value:Single);stdcall;",
+    "size": 92,
+    "symbol": "ScriptObjects80.SetGroupActionFloatValueByName",
+    "va": 6706628
+  },
+  {
+    "declarations": [
+      " function GroupGetTrackPositionByIndex(grhandle: Integer; aindex: Integer; var ax, az: Float): Boolean"
+    ],
+    "indexed_bytes": 101,
+    "prototype": "function GroupGetTrackPositionByIndex(Handle,Index:Integer;var X,Z:Single):Boolean;stdcall;",
+    "size": 101,
+    "symbol": "ScriptObjects80.GroupGetTrackPositionByIndex",
+    "va": 6705224
+  },
+  {
+    "declarations": [
+      "procedure GetGroupTrackTargetProp(grhandle: Integer; var ax, az: Float; var aangle: Float; var acols: Integer)"
+    ],
+    "indexed_bytes": 207,
+    "prototype": "procedure GetGroupTrackTargetProp(Handle:Integer;var X,Z,Angle:Single;var Cols:Integer);stdcall;",
+    "size": 207,
+    "symbol": "ScriptObjects80.GetGroupTrackTargetProp",
+    "va": 6705552
+  },
+  {
+    "declarations": [
+      "procedure GroupSetPickedByHandle(grhandle: Integer; picked: Boolean)"
+    ],
+    "indexed_bytes": 118,
+    "prototype": "procedure GroupSetPickedByHandle(Handle:Integer;Picked:Boolean);stdcall;",
+    "size": 118,
+    "symbol": "ScriptObjects80.GroupSetPickedByHandle",
+    "va": 6692160
+  },
+  {
+    "declarations": [
+      "procedure GUIAddGroupDataViewer(agrhandle:integer)"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "procedure GUIAddGroupDataViewer(Handle:Integer);stdcall;",
+    "size": 61,
+    "symbol": "ScriptObjects80.GUIAddGroupDataViewer",
+    "va": 6786340
+  },
+  {
+    "declarations": [
+      "procedure GUIAddGroupDataViewerFixed(agrhandle:integer)"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "procedure GUIAddGroupDataViewerFixed(Handle:Integer);stdcall;",
+    "size": 61,
+    "symbol": "ScriptObjects80.GUIAddGroupDataViewerFixed",
+    "va": 6786536
+  },
+  {
+    "declarations": [
+      " function GUIGetGroupDataViewerCurrentSelectionExist(agrhandle:integer):Boolean"
+    ],
+    "indexed_bytes": 93,
+    "prototype": "function GUIGetGroupDataViewerCurrentSelectionExist(Handle:Integer):Boolean;stdcall;",
+    "size": 93,
+    "symbol": "ScriptObjects80.GUIGetGroupDataViewerCurrentSelectionExist",
+    "va": 6787404
+  },
+  {
+    "declarations": [
+      "procedure GUICurrentGroupDataViewerSelectionBorderColorInside(r: Float; g: Float; b: Float; a: Float)"
+    ],
+    "indexed_bytes": 99,
+    "prototype": "procedure GUICurrentGroupDataViewerSelectionBorderColorInside(R,G,B,A:Single);stdcall;",
+    "size": 99,
+    "symbol": "ScriptObjects80.GUICurrentGroupDataViewerSelectionBorderColorInside",
+    "va": 6787696
+  },
+  {
+    "declarations": [
+      "procedure GUICurrentGroupDataViewerSelectionBorderColorOutside(r: Float; g: Float; b: Float; a: Float)"
+    ],
+    "indexed_bytes": 99,
+    "prototype": "procedure GUICurrentGroupDataViewerSelectionBorderColorOutside(R,G,B,A:Single);stdcall;",
+    "size": 99,
+    "symbol": "ScriptObjects80.GUICurrentGroupDataViewerSelectionBorderColorOutside",
+    "va": 6787796
+  },
+  {
+    "declarations": [
+      "procedure SetGUIGroupHUDAutoDestroy(aindex: Integer; avalue: Boolean)"
+    ],
+    "indexed_bytes": 86,
+    "prototype": "procedure SetGUIGroupHUDAutoDestroy(Index:Integer;Value:Boolean);stdcall;",
+    "size": 86,
+    "symbol": "ScriptObjects80.SetGUIGroupHUDAutoDestroy",
+    "va": 6793432
+  },
+  {
+    "declarations": [
+      "procedure SetGUIGroupHUDAlwaysShow (aindex: Integer; avalue: Boolean)"
+    ],
+    "indexed_bytes": 86,
+    "prototype": "procedure SetGUIGroupHUDAlwaysShow(Index:Integer;Value:Boolean);stdcall;",
+    "size": 86,
+    "symbol": "ScriptObjects80.SetGUIGroupHUDAlwaysShow",
+    "va": 6794136
+  },
+  {
+    "declarations": [
+      "procedure GUIAddPlayerWithColorDataViewerZone(cplhandle: Integer; cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)"
+    ],
+    "indexed_bytes": 131,
+    "prototype": "procedure GUIAddPlayerWithColorDataViewerZone(Handle:Integer;InR,InG,InB,InA,OutR,OutG,OutB,OutA:Single);stdcall;",
+    "size": 131,
+    "symbol": "ScriptObjects80.GUIAddPlayerWithColorDataViewerZone",
+    "va": 6797256
+  },
+  {
+    "declarations": [
+      "procedure GUIMiniMapExcludePlayersAdd(const playername: String)"
+    ],
+    "indexed_bytes": 169,
+    "prototype": "procedure GUIMiniMapExcludePlayersAdd(const Name:AnsiString);stdcall;",
+    "size": 183,
+    "symbol": "ScriptObjects80.GUIMiniMapExcludePlayersAdd",
+    "va": 6807264
+  },
+  {
+    "declarations": [
+      "procedure GUIMiniMapIncludePlayersAdd(const playername: String)"
+    ],
+    "indexed_bytes": 169,
+    "prototype": "procedure GUIMiniMapIncludePlayersAdd(const Name:AnsiString);stdcall;",
+    "size": 183,
+    "symbol": "ScriptObjects80.GUIMiniMapIncludePlayersAdd",
+    "va": 6807480
+  },
+  {
+    "declarations": [
+      " function CreatePoolGameObjectHandle(const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer"
+    ],
+    "indexed_bytes": 247,
+    "prototype": "function CreatePoolGameObjectHandle(const Race,Base:AnsiString;X,Y,Z:Single):Integer;stdcall;",
+    "size": 247,
+    "symbol": "ScriptObjects80.CreatePoolGameObjectHandle",
+    "va": 6639116
+  },
+  {
+    "declarations": [
+      " function CreatePlayerGameObject2(const playername: String; const racename: String; const basename: String; const meshname: String; const materialname: String; positionx: Float; positiony: Float; positionz: Float): String"
+    ],
+    "indexed_bytes": 152,
+    "prototype": "function CreatePlayerGameObject2(const Name,Race,Base,Mesh,Material:AnsiString;X,Y,Z:Single):AnsiString;stdcall;",
+    "size": 152,
+    "symbol": "ScriptObjects80.CreatePlayerGameObject2",
+    "va": 6900664
+  },
+  {
+    "declarations": [
+      " function GetPlayerProgressSectionAutoClear(plhnd: Integer): Boolean"
+    ],
+    "indexed_bytes": 45,
+    "prototype": "function GetPlayerProgressSectionAutoClear(Handle:Integer):Boolean;stdcall;",
+    "size": 45,
+    "symbol": "ScriptObjects80.GetPlayerProgressSectionAutoClear",
+    "va": 6923156
+  },
+  {
+    "declarations": [
+      " function GetProgressPlayersPriority: Integer"
+    ],
+    "indexed_bytes": 19,
+    "prototype": "function GetProgressPlayersPriority:Integer;stdcall;",
+    "size": 19,
+    "symbol": "ScriptObjects80.GetProgressPlayersPriority",
+    "va": 6923864
+  },
+  {
+    "declarations": [
+      "procedure GameObjectDestroyDecalByHandle(const gohnd: Integer)"
+    ],
+    "indexed_bytes": 69,
+    "prototype": "procedure GameObjectDestroyDecalByHandle(const Handle:Integer);stdcall;",
+    "size": 69,
+    "symbol": "ScriptObjects80.GameObjectDestroyDecalByHandle",
+    "va": 6647260
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectDecalHandleByHandle(const gohnd, dechnd: Integer)"
+    ],
+    "indexed_bytes": 119,
+    "prototype": "procedure SetGameObjectDecalHandleByHandle(const Handle,DecalHandle:Integer);stdcall;",
+    "size": 119,
+    "symbol": "ScriptObjects80.SetGameObjectDecalHandleByHandle",
+    "va": 6647140
+  },
+  {
+    "declarations": [
+      " function GetStretchGridValueByGroupHandle(grhandle, row, col: Integer): Boolean"
+    ],
+    "indexed_bytes": 217,
+    "prototype": "function GetStretchGridValueByGroupHandle(Handle,Row,Col:Integer):Boolean;stdcall;",
+    "size": 217,
+    "symbol": "ScriptObjects80.GetStretchGridValueByGroupHandle",
+    "va": 6992672
+  },
+  {
+    "declarations": [
+      "procedure SetStretchGridValueByGroupHandle(grhandle, row, col: Integer; val: Boolean)"
+    ],
+    "indexed_bytes": 207,
+    "prototype": "procedure SetStretchGridValueByGroupHandle(Handle,Row,Col:Integer;Value:Boolean);stdcall;",
+    "size": 207,
+    "symbol": "ScriptObjects80.SetStretchGridValueByGroupHandle",
+    "va": 6992892
+  },
+  {
+    "declarations": [
+      "procedure DeleteUserStretchGroupByGroupHandle(grhandle: Integer)"
+    ],
+    "indexed_bytes": 122,
+    "prototype": "procedure DeleteUserStretchGroupByGroupHandle(Handle:Integer);stdcall;",
+    "size": 122,
+    "symbol": "ScriptObjects80.DeleteUserStretchGroupByGroupHandle",
+    "va": 6993716
+  },
+  {
+    "declarations": [
+      " function GetGameObjectRayCastByIndex(index: Integer): Integer"
+    ],
+    "indexed_bytes": 48,
+    "prototype": "function GetGameObjectRayCastByIndex(Index:Integer):Integer;stdcall;",
+    "size": 48,
+    "symbol": "ScriptObjects80.GetGameObjectRayCastByIndex",
+    "va": 6991220
+  },
+  {
+    "declarations": [
+      " function GetGameObjectListByIndex(index: Integer): Integer"
+    ],
+    "indexed_bytes": 48,
+    "prototype": "function GetGameObjectListByIndex(Index:Integer):Integer;stdcall;",
+    "size": 48,
+    "symbol": "ScriptObjects80.GetGameObjectListByIndex",
+    "va": 7019232
+  },
+  {
+    "declarations": [
+      " function GetAIRegionPlayerNameByIndex(const name: String; index: Integer): String"
+    ],
+    "indexed_bytes": 93,
+    "prototype": "function GetAIRegionPlayerNameByIndex(const Name:AnsiString;Index:Integer):AnsiString;stdcall;",
+    "size": 93,
+    "symbol": "ScriptObjects80.GetAIRegionPlayerNameByIndex",
+    "va": 6987396
+  },
+  {
+    "declarations": [
+      " function GetAIRegionPlayerNameByGroupIndex(const name: String; groupindex: Integer): String"
+    ],
+    "indexed_bytes": 93,
+    "prototype": "function GetAIRegionPlayerNameByGroupIndex(const Name:AnsiString;Index:Integer):AnsiString;stdcall;",
+    "size": 93,
+    "symbol": "ScriptObjects80.GetAIRegionPlayerNameByGroupIndex",
+    "va": 6987856
+  },
+  {
+    "declarations": [
+      " function GetAIRegionGroupNameByGroupIndex(const name: String; groupindex: Integer): String"
+    ],
+    "indexed_bytes": 94,
+    "prototype": "function GetAIRegionGroupNameByGroupIndex(const Name:AnsiString;Index:Integer):AnsiString;stdcall;",
+    "size": 94,
+    "symbol": "ScriptObjects80.GetAIRegionGroupNameByGroupIndex",
+    "va": 6987952
+  },
+  {
+    "declarations": [
+      "procedure SetGUICursorByName(const cursor: String)"
+    ],
+    "indexed_bytes": 85,
+    "prototype": "procedure SetGUICursorByName(const Name:AnsiString);stdcall;",
+    "size": 85,
+    "symbol": "ScriptObjects80.SetGUICursorByName",
+    "va": 6772236
+  },
+  {
+    "declarations": [
+      "procedure SetGUIMiniMapPrimitiveName(index: Integer; const aname: String)"
+    ],
+    "indexed_bytes": 93,
+    "prototype": "procedure SetGUIMiniMapPrimitiveName(Index:Integer;const Name:AnsiString);stdcall;",
+    "size": 93,
+    "symbol": "ScriptObjects80.SetGUIMiniMapPrimitiveName",
+    "va": 6775140
+  },
+  {
+    "declarations": [
+      "procedure SetGUIMiniMapPrimitiveBlink(index: Integer; ainterval: Float; acount: Integer)"
+    ],
+    "indexed_bytes": 82,
+    "prototype": "procedure SetGUIMiniMapPrimitiveBlink(Index:Integer;Interval:Single;Count:Integer);stdcall;",
+    "size": 82,
+    "symbol": "ScriptObjects80.SetGUIMiniMapPrimitiveBlink",
+    "va": 6775236
+  },
+  {
+    "declarations": [
+      " function GetGUIMiniMapPrimitiveIndexOfTag(atag: Integer): Integer"
+    ],
+    "indexed_bytes": 90,
+    "prototype": "function GetGUIMiniMapPrimitiveIndexOfTag(Tag:Integer):Integer;stdcall;",
+    "size": 90,
+    "symbol": "ScriptObjects80.GetGUIMiniMapPrimitiveIndexOfTag",
+    "va": 6775580
+  },
+  {
+    "declarations": [
+      "procedure GetGUIPreviousMouseCoord(var ax, ay: Integer)"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "procedure GetGUIPreviousMouseCoord(var X,Y:Integer);stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGUIPreviousMouseCoord",
+    "va": 6784908
+  },
+  {
+    "declarations": [
+      "procedure GetGUICurrentMouseCoord(var ax, ay: Integer)"
+    ],
+    "indexed_bytes": 42,
+    "prototype": "procedure GetGUICurrentMouseCoord(var X,Y:Integer);stdcall;",
+    "size": 42,
+    "symbol": "ScriptObjects80.GetGUICurrentMouseCoord",
+    "va": 6784952
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementButtonStyle(index: Integer; const astyle: String)"
+    ],
+    "indexed_bytes": 59,
+    "prototype": "procedure SetGUIElementButtonStyle(Index:Integer;const Name:AnsiString);stdcall;",
+    "size": 59,
+    "symbol": "ScriptObjects80.SetGUIElementButtonStyle",
+    "va": 6782620
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementFocusedHandle(aindex: Integer)"
+    ],
+    "indexed_bytes": 54,
+    "prototype": "procedure SetGUIElementFocusedHandle(Index:Integer);stdcall;",
+    "size": 54,
+    "symbol": "ScriptObjects80.SetGUIElementFocusedHandle",
+    "va": 6785116
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementBackgroundTextureOffset(aindex: Integer; left, right, top, bottom, tilex, tiley: Float)"
+    ],
+    "indexed_bytes": 122,
+    "prototype": "procedure SetGUIElementBackgroundTextureOffset(Index:Integer;Left,Right,Top,Bottom,TileX,TileY:Single);stdcall;",
+    "size": 122,
+    "symbol": "ScriptObjects80.SetGUIElementBackgroundTextureOffset",
+    "va": 6785632
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementCurrentProperty(index: Integer; const sprop: String)"
+    ],
+    "indexed_bytes": 154,
+    "prototype": "procedure SetGUIElementCurrentProperty(Index:Integer;const Name:AnsiString);stdcall;",
+    "size": 154,
+    "symbol": "ScriptObjects80.SetGUIElementCurrentProperty",
+    "va": 6782004
+  },
+  {
+    "declarations": [
+      "procedure SetGUIElementVisibleProperties(index: Integer; const visprop, matname: String; const xoffset, yoffset, textxoffset, textyoffset, cursorind: Integer; const textcolorr, textcolorg, textcolorb, textcolora: Float)"
+    ],
+    "indexed_bytes": 242,
+    "prototype": "procedure SetGUIElementVisibleProperties(Index:Integer;const Name,Material:AnsiString;const X,Y,TextX,TextY,Cursor:Integer;const R,G,B,A:Single);stdcall;",
+    "size": 242,
+    "symbol": "ScriptObjects80.SetGUIElementVisibleProperties",
+    "va": 6782228
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectColIntMaskOptionsByHandle(const gohandle: Integer; const optest, opwrite: Boolean)"
+    ],
+    "indexed_bytes": 99,
+    "prototype": "procedure SetGameObjectColIntMaskOptionsByHandle(const Handle:Integer;const Test,Write:Boolean);stdcall;",
+    "size": 99,
+    "symbol": "ScriptObjects80.SetGameObjectColIntMaskOptionsByHandle",
+    "va": 6641036
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectColIntMaskTestTypeOptionByHandle(const gohandle: Integer; const testtypeoption: String)"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "procedure SetGameObjectColIntMaskTestTypeOptionByHandle(const Handle:Integer;const Name:AnsiString);stdcall;",
+    "size": 73,
+    "symbol": "ScriptObjects80.SetGameObjectColIntMaskTestTypeOptionByHandle",
+    "va": 6641148
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectColIntMaskTestPriorityOptionByHandle(const gohandle: Integer; const testpriorityoption: String)"
+    ],
+    "indexed_bytes": 73,
+    "prototype": "procedure SetGameObjectColIntMaskTestPriorityOptionByHandle(const Handle:Integer;const Name:AnsiString);stdcall;",
+    "size": 73,
+    "symbol": "ScriptObjects80.SetGameObjectColIntMaskTestPriorityOptionByHandle",
+    "va": 6641224
+  },
+  {
+    "declarations": [
+      "procedure SetGroupTestPriorityOptionByHandle(grhandle: integer; tpo: String)"
+    ],
+    "indexed_bytes": 117,
+    "prototype": "procedure SetGroupTestPriorityOptionByHandle(Handle:Integer;Name:AnsiString);stdcall;",
+    "size": 117,
+    "symbol": "ScriptObjects80.SetGroupTestPriorityOptionByHandle",
+    "va": 6694468
+  },
+  {
+    "declarations": [
+      " function GetGroupTestPriorityOptionByHandle(grhandle: Integer): String"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "function GetGroupTestPriorityOptionByHandle(Handle:Integer):AnsiString;stdcall;",
+    "size": 68,
+    "symbol": "ScriptObjects80.GetGroupTestPriorityOptionByHandle",
+    "va": 6694588
+  },
+  {
+    "declarations": [
+      " function GameObjectThorFXCoreBlendingMode(const gohnd: Integer; const managername, key: String; const coreblendingmode: String): Integer"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "function GameObjectThorFXCoreBlendingMode(const Handle:Integer;const Manager,Key,Name:AnsiString):Integer;stdcall;",
+    "size": 113,
+    "symbol": "ScriptObjects80.GameObjectThorFXCoreBlendingMode",
+    "va": 6646680
+  },
+  {
+    "declarations": [
+      " function GameObjectThorFXGlowBlendingMode(const gohnd: Integer; const managername, key: String; const glowblendingmode: String): Integer"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "function GameObjectThorFXGlowBlendingMode(const Handle:Integer;const Manager,Key,Name:AnsiString):Integer;stdcall;",
+    "size": 113,
+    "symbol": "ScriptObjects80.GameObjectThorFXGlowBlendingMode",
+    "va": 6646796
+  },
+  {
+    "declarations": [
+      "procedure SetPlayerProgressSectionMax(val: Integer)"
+    ],
+    "indexed_bytes": 75,
+    "prototype": "procedure SetPlayerProgressSectionMax(Value:Integer);stdcall;",
+    "size": 75,
+    "symbol": "ScriptObjects80.SetPlayerProgressSectionMax",
+    "va": 6923004
+  },
+  {
+    "declarations": [
+      "procedure SetGUIListBoxMouseTrackFontColor(index: Integer; r: Float; g: Float; b: Float; a: Float)"
+    ],
+    "indexed_bytes": 114,
+    "prototype": "procedure SetGUIListBoxMouseTrackFontColor(Index:Integer;R,G,B,A:Single);stdcall;",
+    "size": 114,
+    "symbol": "ScriptObjects80.SetGUIListBoxMouseTrackFontColor",
+    "va": 6788740
+  },
+  {
+    "declarations": [
+      "procedure GUIListBoxAddWideItem(index: Integer; arg: Integer; atag: Integer)"
+    ],
+    "indexed_bytes": 111,
+    "prototype": "procedure GUIListBoxAddWideItem(Index,Arg,Tag:Integer);stdcall;",
+    "size": 111,
+    "symbol": "ScriptObjects80.GUIListBoxAddWideItem",
+    "va": 6789248
+  },
+  {
+    "declarations": [
+      "procedure GUIListBoxInsertItem(index: Integer; aitemindex: Integer; const avalue: String; atag: Integer)"
+    ],
+    "indexed_bytes": 89,
+    "prototype": "procedure GUIListBoxInsertItem(Index,ItemIndex:Integer;const Text:AnsiString;Tag:Integer);stdcall;",
+    "size": 89,
+    "symbol": "ScriptObjects80.GUIListBoxInsertItem",
+    "va": 6789360
+  },
+  {
+    "declarations": [
+      "procedure GUIListBoxInsertWideItem(index: Integer; aitemindex: Integer; arg: Integer; atag: Integer)"
+    ],
+    "indexed_bytes": 115,
+    "prototype": "procedure GUIListBoxInsertWideItem(Index,ItemIndex,Arg,Tag:Integer);stdcall;",
+    "size": 115,
+    "symbol": "ScriptObjects80.GUIListBoxInsertWideItem",
+    "va": 6789452
+  },
+  {
+    "declarations": [
+      "procedure SetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg: Integer)"
+    ],
+    "indexed_bytes": 111,
+    "prototype": "procedure SetGUIListBoxItemWideValue(Index,ItemIndex,Arg:Integer);stdcall;",
+    "size": 111,
+    "symbol": "ScriptObjects80.SetGUIListBoxItemWideValue",
+    "va": 6789884
+  },
+  {
+    "declarations": [
+      " function GetGUIPageControlAddNewPage(aindex: Integer; const sname: String; atag: Integer): Integer"
+    ],
+    "indexed_bytes": 69,
+    "prototype": "function GetGUIPageControlAddNewPage(Index:Integer;const Name:AnsiString;Tag:Integer):Integer;stdcall;",
+    "size": 69,
+    "symbol": "ScriptObjects80.GetGUIPageControlAddNewPage",
+    "va": 6793016
+  },
+  {
+    "declarations": [
+      "procedure GetGUIListBoxTabProperty(index: Integer; atabindex: Integer; var cr, cb, cg, ca: Float; var width: Integer)"
+    ],
+    "indexed_bytes": 173,
+    "prototype": "procedure GetGUIListBoxTabProperty(Index,TabIndex:Integer;var R,B,G,A:Single;var Width:Integer);stdcall;",
+    "size": 173,
+    "symbol": "ScriptObjects80.GetGUIListBoxTabProperty",
+    "va": 6792620
+  },
+  {
+    "declarations": [
+      "procedure SetGUIListBoxItemsFromActiveParser(index: Integer)"
+    ],
+    "indexed_bytes": 174,
+    "prototype": "procedure SetGUIListBoxItemsFromActiveParser(Index:Integer);stdcall;",
+    "size": 174,
+    "symbol": "ScriptObjects80.SetGUIListBoxItemsFromActiveParser",
+    "va": 6792076
+  },
+  {
+    "declarations": [
+      "procedure GetGUIElementFontWideTextRect(const fontname: String; arg: Integer; var width: Integer; var height: Integer)"
+    ],
+    "indexed_bytes": 243,
+    "prototype": "procedure GetGUIElementFontWideTextRect(const Name:AnsiString;Arg:Integer;var Width,Height:Integer);stdcall;",
+    "size": 259,
+    "symbol": "ScriptObjects80.GetGUIElementFontWideTextRect",
+    "va": 6780636
+  },
+  {
+    "declarations": [
+      "procedure GetGUIElementFontWideTextFormatRect(const fontname: String; arg: Integer; var width: Integer; var height: Integer)"
+    ],
+    "indexed_bytes": 243,
+    "prototype": "procedure GetGUIElementFontWideTextFormatRect(const Name:AnsiString;Arg:Integer;var Width,Height:Integer);stdcall;",
+    "size": 259,
+    "symbol": "ScriptObjects80.GetGUIElementFontWideTextFormatRect",
+    "va": 6802372
+  },
+  {
+    "declarations": [
+      " function GetGameObjectChildStrExistsBaseNameByHandle(const gohandle: Integer; const csubbasename: String): Integer"
+    ],
+    "indexed_bytes": 163,
+    "prototype": "function GetGameObjectChildStrExistsBaseNameByHandle(Handle:Integer;const SubName:AnsiString):Integer;stdcall;",
+    "size": 182,
+    "symbol": "ScriptObjects80.GetGameObjectChildStrExistsBaseNameByHandle",
+    "va": 6631732
+  },
+  {
+    "declarations": [
+      " function GetGameObjectMyChildStrExistsBaseName(const csubbasename: String): Integer"
+    ],
+    "indexed_bytes": 170,
+    "prototype": "function GetGameObjectMyChildStrExistsBaseName(const SubName:AnsiString):Integer;stdcall;",
+    "size": 189,
+    "symbol": "ScriptObjects80.GetGameObjectMyChildStrExistsBaseName",
+    "va": 6631916
+  },
+  {
+    "declarations": [
+      " function GetGameObjectsBetweenGroupHandle(const gohandle, targetgohandle: Integer): Integer"
+    ],
+    "indexed_bytes": 119,
+    "prototype": "function GetGameObjectsBetweenGroupHandle(Handle,OtherHandle:Integer):Integer;stdcall;",
+    "size": 119,
+    "symbol": "ScriptObjects80.GetGameObjectsBetweenGroupHandle",
+    "va": 6634656
+  },
+  {
+    "declarations": [
+      "procedure GetPlayerArmyStretchPosDistAndDirToArmy(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; dist: Float; dirx: Float; diry: Float)"
+    ],
+    "indexed_bytes": 82,
+    "prototype": "procedure GetPlayerArmyStretchPosDistAndDirToArmy(Handle,ArmyIndex,OtherHandle,OtherArmyIndex:Integer;Distance,DirX,DirY:Single);stdcall;",
+    "size": 82,
+    "symbol": "ScriptObjects80.GetPlayerArmyStretchPosDistAndDirToArmy",
+    "va": 6913184
+  },
+  {
+    "declarations": [
+      "procedure FormatGetGUIElementTextPosData(index, pos: Integer; var x, y: Integer; var style: String; var r, g, b, a: Float)"
+    ],
+    "indexed_bytes": 257,
+    "prototype": "procedure FormatGetGUIElementTextPosData(Index,Position:Integer;var OutputX,OutputY:Integer;var Style:AnsiString;var R,G,B,A:Single);stdcall;",
+    "size": 272,
+    "symbol": "ScriptObjects80.FormatGetGUIElementTextPosData",
+    "va": 6804700
+  },
+  {
+    "declarations": [
+      " function FormatGetGUIElementTextRefData(index, refind: Integer; var refpos: Integer; var refarg, refval: String; var x, y: Integer; var style: String; var r, g, b, a: Float): Boolean"
+    ],
+    "indexed_bytes": 274,
+    "prototype": "function FormatGetGUIElementTextRefData(Index,RefIndex:Integer;var Position:Integer;var Argument,Value:AnsiString;var OutputX,OutputY:Integer;var Style:AnsiString;var R,G,B,A:Single):Boolean;stdcall;",
+    "size": 292,
+    "symbol": "ScriptObjects80.FormatGetGUIElementTextRefData",
+    "va": 6805020
+  },
+  {
+    "declarations": [
+      " function FormatGetGUIElementTextTagData(index, tagind: Integer; var tag: String; var tagpos, taglen: Integer; var tagarg: String; var x, y: Integer; var style: String; var r, g, b, a: Float): Boolean"
+    ],
+    "indexed_bytes": 278,
+    "prototype": "function FormatGetGUIElementTextTagData(Index,TagIndex:Integer;var Tag:AnsiString;var Position,Length:Integer;var Argument:AnsiString;var OutputX,OutputY:Integer;var Style:AnsiString;var R,G,B,A:Single):Boolean;stdcall;",
+    "size": 296,
+    "symbol": "ScriptObjects80.FormatGetGUIElementTextTagData",
+    "va": 6805348
+  },
+  {
+    "declarations": [
+      "procedure SetGameObjectMyArrow(startpositionx: Float; startpositiony: Float; startpositionz: Float; dirx: Float; diry: Float; dirz: Float; angle: Float; speed: Float; time: Float)"
+    ],
+    "indexed_bytes": 197,
+    "prototype": "procedure SetGameObjectMyArrow(X,Y,Z,DirX,DirY,DirZ,Angle,Speed,Time:Single);stdcall;",
+    "size": 197,
+    "symbol": "ScriptObjects80.SetGameObjectMyArrow",
+    "va": 6593276
+  },
+  {
+    "declarations": [
+      " function IsGameObjectWithTLF(const gohandle: Integer): Boolean"
+    ],
+    "indexed_bytes": 67,
+    "prototype": "function IsGameObjectWithTLF(Handle:Integer):Boolean;stdcall;",
+    "size": 67,
+    "symbol": "ScriptObjects80.IsGameObjectWithTLF",
+    "va": 6624432
+  },
+  {
+    "declarations": [
+      "procedure SetGroupCollisionDetectionByHandle(grhandle: Integer; collisiondetection: Boolean)"
+    ],
+    "indexed_bytes": 78,
+    "prototype": "procedure SetGroupCollisionDetectionByHandle(Handle:Integer;Enabled:Boolean);stdcall;",
+    "size": 78,
+    "symbol": "ScriptObjects80.SetGroupCollisionDetectionByHandle",
+    "va": 6699540
+  },
+  {
+    "declarations": [
+      "procedure GetGameObjectEulerFromMatrixByHandle(const gohnd: Integer; var turn, pitch, roll: Float)"
+    ],
+    "indexed_bytes": 106,
+    "prototype": "procedure GetGameObjectEulerFromMatrixByHandle(Handle:Integer;var Turn,Pitch,Roll:Single);stdcall;",
+    "size": 106,
+    "symbol": "ScriptObjects80.GetGameObjectEulerFromMatrixByHandle",
+    "va": 6649664
+  },
+  {
+    "declarations": [
+      " function GameObjectCreateProgressStateMachineBehaviour(const gohandle: Integer; const filescript, statename: String; const static, enabled: Boolean; const interval: Integer): Integer"
+    ],
+    "indexed_bytes": 229,
+    "prototype": "function GameObjectCreateProgressStateMachineBehaviour(Handle:Integer;const FileName,StateName:AnsiString;Static,Enabled:Boolean;Interval:Integer):Integer;stdcall;",
+    "size": 229,
+    "symbol": "ScriptObjects80.GameObjectCreateProgressStateMachineBehaviour",
+    "va": 6642744
+  },
+  {
+    "declarations": [
+      "procedure GameObjectDestroyProgressStateMachineBehaviour(const gohandle: Integer)"
+    ],
+    "indexed_bytes": 113,
+    "prototype": "procedure GameObjectDestroyProgressStateMachineBehaviour(Handle:Integer);stdcall;",
+    "size": 113,
+    "symbol": "ScriptObjects80.GameObjectDestroyProgressStateMachineBehaviour",
+    "va": 6642976
+  },
+  {
+    "declarations": [
+      " function Abs(const val: Float): Float"
+    ],
+    "indexed_bytes": 21,
+    "prototype": "function ScriptAbs(Value:Single):Single;stdcall;",
+    "size": 21,
+    "symbol": "ScriptObjects80.ScriptAbs",
+    "va": 6349348
+  },
+  {
+    "declarations": [
+      " function Sqrt(const val: Float): Float"
+    ],
+    "indexed_bytes": 21,
+    "prototype": "function ScriptSqrt(Value:Single):Single;stdcall;",
+    "size": 21,
+    "symbol": "ScriptObjects80.ScriptSqrt",
+    "va": 6349556
+  },
+  {
+    "declarations": [
+      " function Sqr(const val: Float): Float"
+    ],
+    "indexed_bytes": 22,
+    "prototype": "function ScriptSqr(Value:Single):Single;stdcall;",
+    "size": 22,
+    "symbol": "ScriptObjects80.ScriptSqr",
+    "va": 6349580
+  },
+  {
+    "declarations": [
+      " function Sin(const val: Float): Float"
+    ],
+    "indexed_bytes": 24,
+    "prototype": "function ScriptSin(Value:Single):Single;stdcall;",
+    "size": 24,
+    "symbol": "ScriptObjects80.ScriptSin",
+    "va": 6349604
+  },
+  {
+    "declarations": [
+      " function Cos(const val: Float): Float"
+    ],
+    "indexed_bytes": 24,
+    "prototype": "function ScriptCos(Value:Single):Single;stdcall;",
+    "size": 24,
+    "symbol": "ScriptObjects80.ScriptCos",
+    "va": 6349628
+  },
+  {
+    "declarations": [
+      " function ArcTan(const val: Float): Float"
+    ],
+    "indexed_bytes": 23,
+    "prototype": "function ScriptArcTan(Value:Single):Single;stdcall;",
+    "size": 23,
+    "symbol": "ScriptObjects80.ScriptArcTan",
+    "va": 6349724
+  },
+  {
+    "declarations": [
+      " function Ln(const val: Float): Float"
+    ],
+    "indexed_bytes": 25,
+    "prototype": "function ScriptLn(Value:Single):Single;stdcall;",
+    "size": 25,
+    "symbol": "ScriptObjects80.ScriptLn",
+    "va": 6349896
+  },
+  {
+    "declarations": [
+      " function Exp(const val: Float): Float"
+    ],
+    "indexed_bytes": 24,
+    "prototype": "function ScriptExp(Value:Single):Single;stdcall;",
+    "size": 24,
+    "symbol": "ScriptObjects80.ScriptExp",
+    "va": 6349924
+  },
+  {
+    "declarations": [
+      " function MaxFloat(const a, b: Float): Float"
+    ],
+    "indexed_bytes": 37,
+    "prototype": "function ScriptMaxFloat(A,B:Single):Single;stdcall;",
+    "size": 37,
+    "symbol": "ScriptObjects80.ScriptMaxFloat",
+    "va": 6349412
+  },
+  {
+    "declarations": [
+      " function MinFloat(const a, b: Float): Float"
+    ],
+    "indexed_bytes": 37,
+    "prototype": "function ScriptMinFloat(A,B:Single):Single;stdcall;",
+    "size": 37,
+    "symbol": "ScriptObjects80.ScriptMinFloat",
+    "va": 6349452
+  },
+  {
+    "declarations": [
+      "procedure Inc(var a: Integer; b: Integer)"
+    ],
+    "indexed_bytes": 15,
+    "prototype": "procedure ScriptInc(var A:Integer;B:Integer);stdcall;",
+    "size": 15,
+    "symbol": "ScriptObjects80.ScriptInc",
+    "va": 6349492
+  },
+  {
+    "declarations": [
+      "procedure Dec(var a: Integer; b: Integer)"
+    ],
+    "indexed_bytes": 15,
+    "prototype": "procedure ScriptDec(var A:Integer;B:Integer);stdcall;",
+    "size": 15,
+    "symbol": "ScriptObjects80.ScriptDec",
+    "va": 6349508
+  },
+  {
+    "declarations": [
+      " function IsInRange(const val, min, max: Float): Boolean"
+    ],
+    "indexed_bytes": 35,
+    "prototype": "function ScriptIsInRange(Value,First,Last:Single):Boolean;stdcall;",
+    "size": 35,
+    "symbol": "ScriptObjects80.ScriptIsInRange",
+    "va": 6349804
+  },
+  {
+    "declarations": [
+      " function IsInRangeInt(const val, min, max: Integer): Boolean"
+    ],
+    "indexed_bytes": 26,
+    "prototype": "function ScriptIsInRangeInt(Value,First,Last:Integer):Boolean;stdcall;",
+    "size": 26,
+    "symbol": "ScriptObjects80.ScriptIsInRangeInt",
+    "va": 6349840
+  },
+  {
+    "declarations": [
+      " function Chr(const val: Byte): Char"
+    ],
+    "indexed_bytes": 10,
+    "prototype": "function ScriptChr(Value:Byte):AnsiChar;stdcall;",
+    "size": 10,
+    "symbol": "ScriptObjects80.ScriptChr",
+    "va": 6348928
+  },
+  {
+    "declarations": [
+      " function Ord(const val: String): Byte"
+    ],
+    "indexed_bytes": 29,
+    "prototype": "function ScriptOrd(const Value:AnsiString):Byte;stdcall;",
+    "size": 29,
+    "symbol": "ScriptObjects80.ScriptOrd",
+    "va": 6348940
+  },
+  {
+    "declarations": [
+      " function StrToInt(const val: String): Integer"
+    ],
+    "indexed_bytes": 17,
+    "prototype": "function ScriptStrToInt(const Value:AnsiString):Integer;stdcall;",
+    "size": 17,
+    "symbol": "ScriptObjects80.ScriptStrToInt",
+    "va": 6349188
+  },
+  {
+    "declarations": [
+      " function StrToBool(const val: String): Boolean"
+    ],
+    "indexed_bytes": 17,
+    "prototype": "function ScriptStrToBool(const Value:AnsiString):Boolean;stdcall;",
+    "size": 17,
+    "symbol": "ScriptObjects80.ScriptStrToBool",
+    "va": 6349208
+  },
+  {
+    "declarations": [
+      " function StrToFloat(const val: String): Float"
+    ],
+    "indexed_bytes": 30,
+    "prototype": "function ScriptStrToFloat(const Value:AnsiString):Single;stdcall;",
+    "size": 30,
+    "symbol": "ScriptObjects80.ScriptStrToFloat",
+    "va": 6349228
+  },
+  {
+    "declarations": [
+      " function FloatToStr(val: Float): String"
+    ],
+    "indexed_bytes": 25,
+    "prototype": "function ScriptFloatToStr(Value:Single):AnsiString;stdcall;",
+    "size": 25,
+    "symbol": "ScriptObjects80.ScriptFloatToStr",
+    "va": 6349160
+  },
+  {
+    "declarations": [
+      " function BoolToStr(val: Boolean): String"
+    ],
+    "indexed_bytes": 20,
+    "prototype": "function ScriptBoolToStr(Value:Boolean):AnsiString;stdcall;",
+    "size": 20,
+    "symbol": "ScriptObjects80.ScriptBoolToStr",
+    "va": 6349140
+  },
+  {
+    "declarations": [
+      " function VectorAngle(x1, y1, z1: Float; x2, y2, z2: Float): Float"
+    ],
+    "indexed_bytes": 88,
+    "prototype": "function ScriptVectorAngle(X1,Y1,Z1,X2,Y2,Z2:Single):Single;stdcall;",
+    "size": 88,
+    "symbol": "ScriptObjects80.ScriptVectorAngle",
+    "va": 6349964
+  },
+  {
+    "declarations": [
+      " function VectorDot(x1, y1, z1: Float; x2, y2, z2: Float): Float"
+    ],
+    "indexed_bytes": 64,
+    "prototype": "function ScriptVectorDot(X1,Y1,Z1,X2,Y2,Z2:Single):Single;stdcall;",
+    "size": 64,
+    "symbol": "ScriptObjects80.ScriptVectorDot",
+    "va": 6350052
+  },
+  {
+    "declarations": [
+      " function VectorDistance(x1, y1, z1: Float; x2, y2, z2: Float): Float"
+    ],
+    "indexed_bytes": 64,
+    "prototype": "function ScriptVectorDistance(X1,Y1,Z1,X2,Y2,Z2:Single):Single;stdcall;",
+    "size": 64,
+    "symbol": "ScriptObjects80.ScriptVectorDistance",
+    "va": 6350200
+  },
+  {
+    "declarations": [
+      "procedure VectorCross(x1, y1, z1: Float; x2, y2, z2: Float; var rx, ry, rz: Float)"
+    ],
+    "indexed_bytes": 84,
+    "prototype": "procedure ScriptVectorCross(X1,Y1,Z1,X2,Y2,Z2:Single;var X,Y,Z:Single);stdcall;",
+    "size": 84,
+    "symbol": "ScriptObjects80.ScriptVectorCross",
+    "va": 6350116
+  },
+  {
+    "declarations": [
+      "procedure VectorRotateX(var x1, y1, z1: Float; angle: Float)"
+    ],
+    "indexed_bytes": 100,
+    "prototype": "procedure ScriptVectorRotateX(var X,Y,Z:Single;Angle:Single);stdcall;",
+    "size": 100,
+    "symbol": "ScriptObjects80.ScriptVectorRotateX",
+    "va": 6350296
+  },
+  {
+    "declarations": [
+      "procedure VectorRotateY(var x1, y1, z1: Float; angle: Float)"
+    ],
+    "indexed_bytes": 100,
+    "prototype": "procedure ScriptVectorRotateY(var X,Y,Z:Single;Angle:Single);stdcall;",
+    "size": 100,
+    "symbol": "ScriptObjects80.ScriptVectorRotateY",
+    "va": 6350396
+  },
+  {
+    "declarations": [
+      "procedure VectorRotateZ(var x1, y1, z1: Float; angle: Float)"
+    ],
+    "indexed_bytes": 100,
+    "prototype": "procedure ScriptVectorRotateZ(var X,Y,Z:Single;Angle:Single);stdcall;",
+    "size": 100,
+    "symbol": "ScriptObjects80.ScriptVectorRotateZ",
+    "va": 6350496
+  },
+  {
+    "declarations": [
+      "procedure VectorRotateAxis(var x, y, z: Float; axisx, axisy, axisz: Float; angle: Float)"
+    ],
+    "indexed_bytes": 120,
+    "prototype": "procedure ScriptVectorRotateAxis(var X,Y,Z:Single;AxisX,AxisY,AxisZ,Angle:Single);stdcall;",
+    "size": 120,
+    "symbol": "ScriptObjects80.ScriptVectorRotateAxis",
+    "va": 6350596
+  },
+  {
+    "declarations": [
+      "procedure VectorReflect(var vx, vy, vz: Float; nx, ny, nz: Float)"
+    ],
+    "indexed_bytes": 89,
+    "prototype": "procedure ScriptVectorReflect(var X,Y,Z:Single;NX,NY,NZ:Single);stdcall;",
+    "size": 89,
+    "symbol": "ScriptObjects80.ScriptVectorReflect",
+    "va": 6350836
+  },
+  {
+    "declarations": [
+      " function PointInSector(cx, cy: Float; sx1, sy1: Float; sx2, sy2: Float; px, py: Float): Boolean"
+    ],
+    "indexed_bytes": 95,
+    "prototype": "function ScriptPointInSector(CX,CY,SX1,SY1,SX2,SY2,PX,PY:Single):Boolean;stdcall;",
+    "size": 95,
+    "symbol": "ScriptObjects80.ScriptPointInSector",
+    "va": 6350928
+  },
+  {
+    "declarations": [
+      "procedure PointLineClosestPoint(const px, py, pz, lpx, ply, lpz, ldx, ldy, ldz: Float; var x, y, z: Float)"
+    ],
+    "indexed_bytes": 109,
+    "prototype": "procedure ScriptPointLineClosestPoint(PX,PY,PZ,LX,LY,LZ,DX,DY,DZ:Single;var X,Y,Z:Single);stdcall;",
+    "size": 109,
+    "symbol": "ScriptObjects80.ScriptPointLineClosestPoint",
+    "va": 6351028
+  },
+  {
+    "declarations": [
+      " function GetTriangleArea(const x0, y0, x1, y1, x2, y2: Float): Float"
+    ],
+    "indexed_bytes": 81,
+    "prototype": "function ScriptGetTriangleArea(X0,Y0,X1,Y1,X2,Y2:Single):Single;stdcall;",
+    "size": 81,
+    "symbol": "ScriptObjects80.ScriptGetTriangleArea",
+    "va": 6355532
+  },
+  {
+    "declarations": [
+      "procedure WideStringLoadToString(var str: String; argres: Integer)"
+    ],
+    "indexed_bytes": 43,
+    "prototype": "procedure WideStringLoadToString(var Text:AnsiString;Arg:Integer);stdcall;",
+    "size": 43,
+    "symbol": "ScriptObjects80.WideStringLoadToString",
+    "va": 6352424
+  },
+  {
+    "declarations": [
+      "procedure WideStringAssignString(argres: Integer; const str: String)"
+    ],
+    "indexed_bytes": 43,
+    "prototype": "procedure WideStringAssignString(Arg:Integer;const Text:AnsiString);stdcall;",
+    "size": 43,
+    "symbol": "ScriptObjects80.WideStringAssignString",
+    "va": 6352624
+  },
+  {
+    "declarations": [
+      "procedure WideStringAssign(argres: Integer; arg1: Integer)"
+    ],
+    "indexed_bytes": 68,
+    "prototype": "procedure ScriptWideStringAssign(Destination,Source:Integer);stdcall;",
+    "size": 68,
+    "symbol": "ScriptObjects80.ScriptWideStringAssign",
+    "va": 6352992
+  },
+  {
+    "declarations": [
+      "procedure WideStringAdd(argres: Integer; arg1: Integer; arg2: Integer)"
+    ],
+    "indexed_bytes": 96,
+    "prototype": "procedure ScriptWideStringAdd(Destination,First,Last:Integer);stdcall;",
+    "size": 96,
+    "symbol": "ScriptObjects80.ScriptWideStringAdd",
+    "va": 6353060
+  },
+  {
+    "declarations": [
+      " function RegExprCreate(const expression: String): Integer"
+    ],
+    "indexed_bytes": 35,
+    "prototype": "function ScriptRegExprCreate(const Expression:AnsiString):Integer;stdcall;",
+    "size": 35,
+    "symbol": "ScriptObjects80.ScriptRegExprCreate",
+    "va": 6355844
+  },
+  {
+    "declarations": [
+      "procedure RegExprFree(const reghnd: Integer)"
+    ],
+    "indexed_bytes": 40,
+    "prototype": "procedure ScriptRegExprFree(Handle:Integer);stdcall;",
+    "size": 40,
+    "symbol": "ScriptObjects80.ScriptRegExprFree",
+    "va": 6355880
+  },
+  {
+    "declarations": [
+      "procedure RegExprExpression(const reghnd: Integer; const expression: String)"
+    ],
+    "indexed_bytes": 43,
+    "prototype": "procedure ScriptRegExprExpression(Handle:Integer;const Expression:AnsiString);stdcall;",
+    "size": 43,
+    "symbol": "ScriptObjects80.ScriptRegExprExpression",
+    "va": 6355920
+  },
+  {
+    "declarations": [
+      " function RegExprExec(const reghnd: Integer; const input: String): Boolean"
+    ],
+    "indexed_bytes": 47,
+    "prototype": "function ScriptRegExprExec(Handle:Integer;const Input:AnsiString):Boolean;stdcall;",
+    "size": 47,
+    "symbol": "ScriptObjects80.ScriptRegExprExec",
+    "va": 6355964
+  },
+  {
+    "declarations": [
+      " function RegExprExecNext(const reghnd: Integer): Boolean"
+    ],
+    "indexed_bytes": 44,
+    "prototype": "function ScriptRegExprExecNext(Handle:Integer):Boolean;stdcall;",
+    "size": 44,
+    "symbol": "ScriptObjects80.ScriptRegExprExecNext",
+    "va": 6356076
+  },
+  {
+    "declarations": [
+      " function RegExprMatchCount(const reghnd: Integer): Integer"
+    ],
+    "indexed_bytes": 44,
+    "prototype": "function ScriptRegExprMatchCount(Handle:Integer):Integer;stdcall;",
+    "size": 44,
+    "symbol": "ScriptObjects80.ScriptRegExprMatchCount",
+    "va": 6356120
+  },
+  {
+    "declarations": [
+      " function RegExprMatchPos(const reghnd, idx: Integer): Integer"
+    ],
+    "indexed_bytes": 47,
+    "prototype": "function ScriptRegExprMatchPos(Handle:Integer;Index:Integer):Integer;stdcall;",
+    "size": 47,
+    "symbol": "ScriptObjects80.ScriptRegExprMatchPos",
+    "va": 6356164
+  },
+  {
+    "declarations": [
+      " function RegExprMatchLen(const reghnd, idx: Integer): Integer"
+    ],
+    "indexed_bytes": 47,
+    "prototype": "function ScriptRegExprMatchLen(Handle:Integer;Index:Integer):Integer;stdcall;",
+    "size": 47,
+    "symbol": "ScriptObjects80.ScriptRegExprMatchLen",
+    "va": 6356212
+  },
+  {
+    "declarations": [
+      " function RegExprMatch(const reghnd, idx: Integer): String"
+    ],
+    "indexed_bytes": 59,
+    "prototype": "function ScriptRegExprMatch(Handle:Integer;Index:Integer):AnsiString;stdcall;",
+    "size": 59,
+    "symbol": "ScriptObjects80.ScriptRegExprMatch",
+    "va": 6356260
+  },
+  {
+    "declarations": [
+      " function RegExprExecPos(const reghnd: Integer; const input: String; offset: Integer): Boolean"
+    ],
+    "indexed_bytes": 61,
+    "prototype": "function ScriptRegExprExecPos(Handle:Integer;const Input:AnsiString;Offset:Integer):Boolean;stdcall;",
+    "size": 61,
+    "symbol": "ScriptObjects80.ScriptRegExprExecPos",
+    "va": 6356012
+  },
+  {
+    "declarations": [
+      "procedure OpenFileStreamForRead(const afilename: String)"
+    ],
+    "indexed_bytes": 70,
+    "prototype": "procedure ScriptOpenFileStreamForRead(const FileName:AnsiString);stdcall;",
+    "size": 70,
+    "symbol": "ScriptObjects80.ScriptOpenFileStreamForRead",
+    "va": 6354684
+  },
+  {
+    "declarations": [
+      "procedure OpenFileStreamForWrite(const afilename: String)"
+    ],
+    "indexed_bytes": 57,
+    "prototype": "procedure ScriptOpenFileStreamForWrite(const FileName:AnsiString);stdcall;",
+    "size": 57,
+    "symbol": "ScriptObjects80.ScriptOpenFileStreamForWrite",
+    "va": 6354756
+  },
+  {
+    "declarations": [
+      "procedure CloseFileStream"
+    ],
+    "indexed_bytes": 35,
+    "prototype": "procedure ScriptCloseFileStream;stdcall;",
+    "size": 35,
+    "symbol": "ScriptObjects80.ScriptCloseFileStream",
+    "va": 6354816
+  },
+  {
+    "declarations": [
+      "procedure FileStreamWriteInteger(const avalue: Integer)"
+    ],
+    "indexed_bytes": 41,
+    "prototype": "procedure ScriptFileStreamWriteInteger(Value:Integer);stdcall;",
+    "size": 41,
+    "symbol": "ScriptObjects80.ScriptFileStreamWriteInteger",
+    "va": 6354852
+  },
+  {
+    "declarations": [
+      " function FileStreamReadInteger: Integer"
+    ],
+    "indexed_bytes": 39,
+    "prototype": "function ScriptFileStreamReadInteger:Integer;stdcall;",
+    "size": 39,
+    "symbol": "ScriptObjects80.ScriptFileStreamReadInteger",
+    "va": 6354896
+  },
+  {
+    "declarations": [
+      " function IsDelimiterCharExists(const value: String; const delimiter: Char): Boolean"
+    ],
+    "indexed_bytes": 18,
+    "prototype": "function ScriptIsDelimiterCharExists(const Value:AnsiString;Delimiter:AnsiChar):Boolean;stdcall;",
+    "size": 18,
+    "symbol": "ScriptObjects80.ScriptIsDelimiterCharExists",
+    "va": 6354432
+  },
+  {
+    "declarations": [
+      " function GetDelimiterStringCount(const value: String; const delimiter, quotechar: Char): Integer"
+    ],
+    "indexed_bytes": 21,
+    "prototype": "function ScriptGetDelimiterStringCount(const Value:AnsiString;Delimiter,Quote:AnsiChar):Integer;stdcall;",
+    "size": 21,
+    "symbol": "ScriptObjects80.ScriptGetDelimiterStringCount",
+    "va": 6354452
+  },
+  {
+    "declarations": [
+      " function GetDelimiterStringByIndex(const value: String; const delimiter, quotechar: Char; index: Integer): String"
+    ],
+    "indexed_bytes": 29,
+    "prototype": "function ScriptGetDelimiterStringByIndex(const Value:AnsiString;Delimiter,Quote:AnsiChar;Index:Integer):AnsiString;stdcall;",
+    "size": 29,
+    "symbol": "ScriptObjects80.ScriptGetDelimiterStringByIndex",
+    "va": 6354476
+  },
+  {
+    "declarations": [
+      " function GetGUIClickStretchLogicIndex(): Integer"
+    ],
+    "indexed_bytes": 339,
+    "prototype": "function GetGUIClickStretchLogicIndex:Integer;stdcall;",
+    "size": 339,
+    "symbol": "ScriptObjects80.GetGUIClickStretchLogicIndex",
+    "va": 6778328
+  }
+]

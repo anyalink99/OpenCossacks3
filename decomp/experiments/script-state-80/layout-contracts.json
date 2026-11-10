@@ -1,0 +1,817 @@
+[
+  {
+    "expected": 12,
+    "expression": "SizeOf(TVector3)",
+    "name": "sizeof_TVector3"
+  },
+  {
+    "expected": 16,
+    "expression": "SizeOf(TVector4)",
+    "name": "sizeof_TVector4"
+  },
+  {
+    "expected": 64,
+    "expression": "SizeOf(TMatrix4)",
+    "name": "sizeof_TMatrix4"
+  },
+  {
+    "expected": 24,
+    "expression": "SizeOf(TBox3)",
+    "name": "sizeof_TBox3"
+  },
+  {
+    "expected": 128,
+    "expression": "SizeOf(TCube)",
+    "name": "sizeof_TCube"
+  },
+  {
+    "expected": 16,
+    "expression": "SizeOf(TProgressTimes)",
+    "name": "sizeof_TProgressTimes"
+  },
+  {
+    "expected": 4,
+    "expression": "SizeOf(TSmallCell)",
+    "name": "sizeof_TSmallCell"
+  },
+  {
+    "expected": 8,
+    "expression": "SizeOf(TCallbackAddressPair)",
+    "name": "sizeof_TCallbackAddressPair"
+  },
+  {
+    "expected": 24,
+    "expression": "SizeOf(TGuiTabView)",
+    "name": "sizeof_TGuiTabView"
+  },
+  {
+    "expected": 1024,
+    "expression": "SizeOf(TWideArguments)",
+    "name": "sizeof_TWideArguments"
+  },
+  {
+    "expected": 24,
+    "expression": "SizeOf(TBlendNames)",
+    "name": "sizeof_TBlendNames"
+  },
+  {
+    "expected": 16,
+    "expression": "SizeOf(TCollisionNames)",
+    "name": "sizeof_TCollisionNames"
+  },
+  {
+    "expected": 32,
+    "expression": "SizeOf(TPriorityNames)",
+    "name": "sizeof_TPriorityNames"
+  },
+  {
+    "expected": 8,
+    "expression": "SizeOf(TTabStyleNames)",
+    "name": "sizeof_TTabStyleNames"
+  },
+  {
+    "expected": 16,
+    "expression": "SizeOf(TAlignVector3)",
+    "name": "alignment_size_TAlignVector3"
+  },
+  {
+    "expected": 20,
+    "expression": "SizeOf(TAlignVector4)",
+    "name": "alignment_size_TAlignVector4"
+  },
+  {
+    "expected": 4,
+    "expression": "Cardinal(@TAlignVector3(Pointer($10000)^).Value)-$10000",
+    "name": "vector3_alignment"
+  },
+  {
+    "expected": 4,
+    "expression": "Cardinal(@TAlignVector4(Pointer($10000)^).Value)-$10000",
+    "name": "vector4_alignment"
+  },
+  {
+    "expected": 68,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Coordinates)-$10000",
+    "name": "TGameObjectView.Coordinates"
+  },
+  {
+    "expected": 72,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Rotation48)-$10000",
+    "name": "TGameObjectView.Rotation48"
+  },
+  {
+    "expected": 76,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Direction4C)-$10000",
+    "name": "TGameObjectView.Direction4C"
+  },
+  {
+    "expected": 80,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Scale)-$10000",
+    "name": "TGameObjectView.Scale"
+  },
+  {
+    "expected": 152,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Bounding)-$10000",
+    "name": "TGameObjectView.Bounding"
+  },
+  {
+    "expected": 164,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).State)-$10000",
+    "name": "TGameObjectView.State"
+  },
+  {
+    "expected": 168,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Player)-$10000",
+    "name": "TGameObjectView.Player"
+  },
+  {
+    "expected": 172,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Group)-$10000",
+    "name": "TGameObjectView.Group"
+  },
+  {
+    "expected": 176,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Target)-$10000",
+    "name": "TGameObjectView.Target"
+  },
+  {
+    "expected": 180,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).StateSender)-$10000",
+    "name": "TGameObjectView.StateSender"
+  },
+  {
+    "expected": 200,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Properties)-$10000",
+    "name": "TGameObjectView.Properties"
+  },
+  {
+    "expected": 204,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Track)-$10000",
+    "name": "TGameObjectView.Track"
+  },
+  {
+    "expected": 208,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Collision)-$10000",
+    "name": "TGameObjectView.Collision"
+  },
+  {
+    "expected": 212,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Animator)-$10000",
+    "name": "TGameObjectView.Animator"
+  },
+  {
+    "expected": 220,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).VirtualUp)-$10000",
+    "name": "TGameObjectView.VirtualUp"
+  },
+  {
+    "expected": 376,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).DelayTime)-$10000",
+    "name": "TGameObjectView.DelayTime"
+  },
+  {
+    "expected": 380,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).DelayStateIndex)-$10000",
+    "name": "TGameObjectView.DelayStateIndex"
+  },
+  {
+    "expected": 392,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).StateMove)-$10000",
+    "name": "TGameObjectView.StateMove"
+  },
+  {
+    "expected": 404,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).Uniforms)-$10000",
+    "name": "TGameObjectView.Uniforms"
+  },
+  {
+    "expected": 420,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).PathThreadId)-$10000",
+    "name": "TGameObjectView.PathThreadId"
+  },
+  {
+    "expected": 424,
+    "expression": "Cardinal(@TGameObjectView(Pointer($10000)).ReloadWanted)-$10000",
+    "name": "TGameObjectView.ReloadWanted"
+  },
+  {
+    "expected": 76,
+    "expression": "Cardinal(@TContextView(Pointer($10000)).World)-$10000",
+    "name": "TContextView.World"
+  },
+  {
+    "expected": 80,
+    "expression": "Cardinal(@TContextView(Pointer($10000)).Variables)-$10000",
+    "name": "TContextView.Variables"
+  },
+  {
+    "expected": 84,
+    "expression": "Cardinal(@TContextView(Pointer($10000)).Results)-$10000",
+    "name": "TContextView.Results"
+  },
+  {
+    "expected": 20,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).Grid)-$10000",
+    "name": "TGroupView.Grid"
+  },
+  {
+    "expected": 24,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).StateMachine)-$10000",
+    "name": "TGroupView.StateMachine"
+  },
+  {
+    "expected": 72,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).CenterPosition)-$10000",
+    "name": "TGroupView.CenterPosition"
+  },
+  {
+    "expected": 84,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).CenterDirection)-$10000",
+    "name": "TGroupView.CenterDirection"
+  },
+  {
+    "expected": 100,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).CircleCenter)-$10000",
+    "name": "TGroupView.CircleCenter"
+  },
+  {
+    "expected": 112,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).TargetDirection)-$10000",
+    "name": "TGroupView.TargetDirection"
+  },
+  {
+    "expected": 268,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).Collision)-$10000",
+    "name": "TGroupView.Collision"
+  },
+  {
+    "expected": 340,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).ArmyIndex)-$10000",
+    "name": "TGroupView.ArmyIndex"
+  },
+  {
+    "expected": 392,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).MinUnit)-$10000",
+    "name": "TGroupView.MinUnit"
+  },
+  {
+    "expected": 396,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).MaxUnit)-$10000",
+    "name": "TGroupView.MaxUnit"
+  },
+  {
+    "expected": 420,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).DelayTime)-$10000",
+    "name": "TGroupView.DelayTime"
+  },
+  {
+    "expected": 424,
+    "expression": "Cardinal(@TGroupView(Pointer($10000)).DelayStateIndex)-$10000",
+    "name": "TGroupView.DelayStateIndex"
+  },
+  {
+    "expected": 4,
+    "expression": "Cardinal(@TGroupGridView(Pointer($10000)).Cells)-$10000",
+    "name": "TGroupGridView.Cells"
+  },
+  {
+    "expected": 12,
+    "expression": "Cardinal(@TGroupGridView(Pointer($10000)).Count)-$10000",
+    "name": "TGroupGridView.Count"
+  },
+  {
+    "expected": 16,
+    "expression": "Cardinal(@TGroupGridView(Pointer($10000)).Cols)-$10000",
+    "name": "TGroupGridView.Cols"
+  },
+  {
+    "expected": 24,
+    "expression": "Cardinal(@TGroupGridView(Pointer($10000)).Rows)-$10000",
+    "name": "TGroupGridView.Rows"
+  },
+  {
+    "expected": 58,
+    "expression": "Cardinal(@TGroupGridView(Pointer($10000)).Defrag)-$10000",
+    "name": "TGroupGridView.Defrag"
+  },
+  {
+    "expected": 52,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).TurnDuration)-$10000",
+    "name": "TTrackView.TurnDuration"
+  },
+  {
+    "expected": 56,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).AngularSpeed)-$10000",
+    "name": "TTrackView.AngularSpeed"
+  },
+  {
+    "expected": 73,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).Flags)-$10000",
+    "name": "TTrackView.Flags"
+  },
+  {
+    "expected": 76,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).TurnCycle)-$10000",
+    "name": "TTrackView.TurnCycle"
+  },
+  {
+    "expected": 80,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).IdleCycle)-$10000",
+    "name": "TTrackView.IdleCycle"
+  },
+  {
+    "expected": 128,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).TurnVector)-$10000",
+    "name": "TTrackView.TurnVector"
+  },
+  {
+    "expected": 140,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).TargetCoords)-$10000",
+    "name": "TTrackView.TargetCoords"
+  },
+  {
+    "expected": 160,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).ArrowStart)-$10000",
+    "name": "TTrackView.ArrowStart"
+  },
+  {
+    "expected": 184,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).ArrowDirection)-$10000",
+    "name": "TTrackView.ArrowDirection"
+  },
+  {
+    "expected": 236,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).CurrentPreset)-$10000",
+    "name": "TTrackView.CurrentPreset"
+  },
+  {
+    "expected": 248,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).Distance)-$10000",
+    "name": "TTrackView.Distance"
+  },
+  {
+    "expected": 284,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).NewPreset)-$10000",
+    "name": "TTrackView.NewPreset"
+  },
+  {
+    "expected": 296,
+    "expression": "Cardinal(@TTrackView(Pointer($10000)).TurnSteps)-$10000",
+    "name": "TTrackView.TurnSteps"
+  },
+  {
+    "expected": 12,
+    "expression": "Cardinal(@TPlayerView(Pointer($10000)).Name)-$10000",
+    "name": "TPlayerView.Name"
+  },
+  {
+    "expected": 28,
+    "expression": "Cardinal(@TPlayerView(Pointer($10000)).Control)-$10000",
+    "name": "TPlayerView.Control"
+  },
+  {
+    "expected": 36,
+    "expression": "Cardinal(@TPlayerView(Pointer($10000)).Variables)-$10000",
+    "name": "TPlayerView.Variables"
+  },
+  {
+    "expected": 48,
+    "expression": "Cardinal(@TPlayerView(Pointer($10000)).Groups)-$10000",
+    "name": "TPlayerView.Groups"
+  },
+  {
+    "expected": 72,
+    "expression": "Cardinal(@TPlayerView(Pointer($10000)).Brush)-$10000",
+    "name": "TPlayerView.Brush"
+  },
+  {
+    "expected": 104,
+    "expression": "Cardinal(@TPlayerView(Pointer($10000)).Armies)-$10000",
+    "name": "TPlayerView.Armies"
+  },
+  {
+    "expected": 108,
+    "expression": "Cardinal(@TPlayerView(Pointer($10000)).EnemyArmies)-$10000",
+    "name": "TPlayerView.EnemyArmies"
+  },
+  {
+    "expected": 4,
+    "expression": "Cardinal(@TArmyView(Pointer($10000)).Name)-$10000",
+    "name": "TArmyView.Name"
+  },
+  {
+    "expected": 8,
+    "expression": "Cardinal(@TArmyView(Pointer($10000)).Groups)-$10000",
+    "name": "TArmyView.Groups"
+  },
+  {
+    "expected": 108,
+    "expression": "Cardinal(@TArmyView(Pointer($10000)).Direction)-$10000",
+    "name": "TArmyView.Direction"
+  },
+  {
+    "expected": 132,
+    "expression": "Cardinal(@TArmyView(Pointer($10000)).FrontCenter)-$10000",
+    "name": "TArmyView.FrontCenter"
+  },
+  {
+    "expected": 144,
+    "expression": "Cardinal(@TArmyView(Pointer($10000)).StretchPosition)-$10000",
+    "name": "TArmyView.StretchPosition"
+  },
+  {
+    "expected": 156,
+    "expression": "Cardinal(@TArmyView(Pointer($10000)).Values)-$10000",
+    "name": "TArmyView.Values"
+  },
+  {
+    "expected": 164,
+    "expression": "Cardinal(@TArmyView(Pointer($10000)).Tag)-$10000",
+    "name": "TArmyView.Tag"
+  },
+  {
+    "expected": 80,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).Scale)-$10000",
+    "name": "TGuiElementView.Scale"
+  },
+  {
+    "expected": 88,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).Parent)-$10000",
+    "name": "TGuiElementView.Parent"
+  },
+  {
+    "expected": 160,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).Width)-$10000",
+    "name": "TGuiElementView.Width"
+  },
+  {
+    "expected": 164,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).Height)-$10000",
+    "name": "TGuiElementView.Height"
+  },
+  {
+    "expected": 168,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).LogicWidth)-$10000",
+    "name": "TGuiElementView.LogicWidth"
+  },
+  {
+    "expected": 172,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).LogicHeight)-$10000",
+    "name": "TGuiElementView.LogicHeight"
+  },
+  {
+    "expected": 180,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).VAlign)-$10000",
+    "name": "TGuiElementView.VAlign"
+  },
+  {
+    "expected": 181,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).HAlign)-$10000",
+    "name": "TGuiElementView.HAlign"
+  },
+  {
+    "expected": 184,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).X)-$10000",
+    "name": "TGuiElementView.X"
+  },
+  {
+    "expected": 188,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).Y)-$10000",
+    "name": "TGuiElementView.Y"
+  },
+  {
+    "expected": 228,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).UserColor)-$10000",
+    "name": "TGuiElementView.UserColor"
+  },
+  {
+    "expected": 368,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).EventFlags)-$10000",
+    "name": "TGuiElementView.EventFlags"
+  },
+  {
+    "expected": 369,
+    "expression": "Cardinal(@TGuiElementView(Pointer($10000)).MouseButtons)-$10000",
+    "name": "TGuiElementView.MouseButtons"
+  },
+  {
+    "expected": 396,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).TextX)-$10000",
+    "name": "TGuiTextView.TextX"
+  },
+  {
+    "expected": 400,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).TextY)-$10000",
+    "name": "TGuiTextView.TextY"
+  },
+  {
+    "expected": 404,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).BitmapFont)-$10000",
+    "name": "TGuiTextView.BitmapFont"
+  },
+  {
+    "expected": 412,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).Color)-$10000",
+    "name": "TGuiTextView.Color"
+  },
+  {
+    "expected": 444,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).FontName)-$10000",
+    "name": "TGuiTextView.FontName"
+  },
+  {
+    "expected": 448,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).Text)-$10000",
+    "name": "TGuiTextView.Text"
+  },
+  {
+    "expected": 452,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).WideText)-$10000",
+    "name": "TGuiTextView.WideText"
+  },
+  {
+    "expected": 460,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).AttentionColor)-$10000",
+    "name": "TGuiTextView.AttentionColor"
+  },
+  {
+    "expected": 508,
+    "expression": "Cardinal(@TGuiTextView(Pointer($10000)).WarningColor)-$10000",
+    "name": "TGuiTextView.WarningColor"
+  },
+  {
+    "expected": 648,
+    "expression": "Cardinal(@TGuiListBoxView(Pointer($10000)).Change)-$10000",
+    "name": "TGuiListBoxView.Change"
+  },
+  {
+    "expected": 664,
+    "expression": "Cardinal(@TGuiListBoxView(Pointer($10000)).MouseTrackColor)-$10000",
+    "name": "TGuiListBoxView.MouseTrackColor"
+  },
+  {
+    "expected": 684,
+    "expression": "Cardinal(@TGuiListBoxView(Pointer($10000)).SelectionHook)-$10000",
+    "name": "TGuiListBoxView.SelectionHook"
+  },
+  {
+    "expected": 616,
+    "expression": "Cardinal(@TGuiListContainerView(Pointer($10000)).Content)-$10000",
+    "name": "TGuiListContainerView.Content"
+  },
+  {
+    "expected": 616,
+    "expression": "Cardinal(@TGuiEnabledView(Pointer($10000)).DownProperty)-$10000",
+    "name": "TGuiEnabledView.DownProperty"
+  },
+  {
+    "expected": 620,
+    "expression": "Cardinal(@TGuiEnabledView(Pointer($10000)).CheckOnProperty)-$10000",
+    "name": "TGuiEnabledView.CheckOnProperty"
+  },
+  {
+    "expected": 624,
+    "expression": "Cardinal(@TGuiEnabledView(Pointer($10000)).UpProperty)-$10000",
+    "name": "TGuiEnabledView.UpProperty"
+  },
+  {
+    "expected": 628,
+    "expression": "Cardinal(@TGuiEnabledView(Pointer($10000)).DefaultProperty)-$10000",
+    "name": "TGuiEnabledView.DefaultProperty"
+  },
+  {
+    "expected": 632,
+    "expression": "Cardinal(@TGuiEnabledView(Pointer($10000)).HoverProperty)-$10000",
+    "name": "TGuiEnabledView.HoverProperty"
+  },
+  {
+    "expected": 677,
+    "expression": "Cardinal(@TGuiEnabledView(Pointer($10000)).ButtonStyle)-$10000",
+    "name": "TGuiEnabledView.ButtonStyle"
+  },
+  {
+    "expected": 620,
+    "expression": "Cardinal(@TGuiManagerView(Pointer($10000)).Fonts)-$10000",
+    "name": "TGuiManagerView.Fonts"
+  },
+  {
+    "expected": 688,
+    "expression": "Cardinal(@TGuiManagerView(Pointer($10000)).Root)-$10000",
+    "name": "TGuiManagerView.Root"
+  },
+  {
+    "expected": 700,
+    "expression": "Cardinal(@TGuiManagerView(Pointer($10000)).MiniMap)-$10000",
+    "name": "TGuiManagerView.MiniMap"
+  },
+  {
+    "expected": 864,
+    "expression": "Cardinal(@TGuiManagerView(Pointer($10000)).PreviousMouse)-$10000",
+    "name": "TGuiManagerView.PreviousMouse"
+  },
+  {
+    "expected": 872,
+    "expression": "Cardinal(@TGuiManagerView(Pointer($10000)).CurrentMouse)-$10000",
+    "name": "TGuiManagerView.CurrentMouse"
+  },
+  {
+    "expected": 17,
+    "expression": "Cardinal(@TFrameAnimationView(Pointer($10000)).SyncOption)-$10000",
+    "name": "TFrameAnimationView.SyncOption"
+  },
+  {
+    "expected": 20,
+    "expression": "Cardinal(@TProgressStateBehaviour(Pointer($10000)).Interval)-$10000",
+    "name": "TProgressStateBehaviour.Interval"
+  },
+  {
+    "expected": 29,
+    "expression": "Cardinal(@TProgressStateBehaviour(Pointer($10000)).Enabled)-$10000",
+    "name": "TProgressStateBehaviour.Enabled"
+  },
+  {
+    "expected": 120,
+    "expression": "Cardinal(@TScriptStreamContextView(Pointer($10000)).Stream)-$10000",
+    "name": "TScriptStreamContextView.Stream"
+  },
+  {
+    "expected": 240,
+    "expression": "Cardinal(@TSecondarySceneView(Pointer($10000)).Selected)-$10000",
+    "name": "TSecondarySceneView.Selected"
+  },
+  {
+    "expected": 288,
+    "expression": "Cardinal(@TSecondarySceneView(Pointer($10000)).ActiveFormation)-$10000",
+    "name": "TSecondarySceneView.ActiveFormation"
+  },
+  {
+    "expected": 1,
+    "expression": "SizeOf(TGameObjectView(nil).ReloadWanted)",
+    "name": "width_TGameObjectView(nil).ReloadWanted"
+  },
+  {
+    "expected": 4,
+    "expression": "SizeOf(TGameObjectView(nil).DelayTime)",
+    "name": "width_TGameObjectView(nil).DelayTime"
+  },
+  {
+    "expected": 1,
+    "expression": "SizeOf(TTrackView(nil).Flags)",
+    "name": "width_TTrackView(nil).Flags"
+  },
+  {
+    "expected": 1,
+    "expression": "SizeOf(TGuiElementView(nil).MouseButtons)",
+    "name": "width_TGuiElementView(nil).MouseButtons"
+  },
+  {
+    "expected": 8,
+    "expression": "SizeOf(TGuiListBoxView(nil).Change)",
+    "name": "width_TGuiListBoxView(nil).Change"
+  },
+  {
+    "expected": 16,
+    "expression": "SizeOf(TGuiTabView(Pointer($10000)^).Color)",
+    "name": "width_TGuiTabView(Pointer($10000)^).Color"
+  },
+  {
+    "expected": 4,
+    "expression": "SizeOf(TWideArguments(nil^)[0])",
+    "name": "width_TWideArguments(nil^)[0]"
+  },
+  {
+    "expected": 4,
+    "expression": "SizeOf(ScriptGlobals80.EmptyText)",
+    "name": "width_ScriptGlobals80.EmptyText"
+  },
+  {
+    "expected": 1024,
+    "expression": "SizeOf(ScriptGlobals80.WideArguments)",
+    "name": "width_ScriptGlobals80.WideArguments"
+  },
+  {
+    "expected": 1024,
+    "expression": "SizeOf(ScriptObjects80.LocalWideArguments)",
+    "name": "width_ScriptObjects80.LocalWideArguments"
+  },
+  {
+    "expected": 4,
+    "expression": "SizeOf(ScriptGlobals80.RadiansFactor)",
+    "name": "width_ScriptGlobals80.RadiansFactor"
+  },
+  {
+    "expected": 4,
+    "expression": "SizeOf(ScriptGlobals80.ProgressSectionMax)",
+    "name": "width_ScriptGlobals80.ProgressSectionMax"
+  },
+  {
+    "expected": 76,
+    "expression": "TSourcePFX80.InstanceSize",
+    "name": "borrowed_prefix_TSourcePFX80"
+  },
+  {
+    "expected": 428,
+    "expression": "TGameObjectView.InstanceSize",
+    "name": "borrowed_prefix_TGameObjectView"
+  },
+  {
+    "expected": 428,
+    "expression": "TGroupView.InstanceSize",
+    "name": "borrowed_prefix_TGroupView"
+  },
+  {
+    "expected": 16,
+    "expression": "TPcbView.InstanceSize",
+    "name": "borrowed_prefix_TPcbView"
+  },
+  {
+    "expected": 76,
+    "expression": "TCustomBoundsView.InstanceSize",
+    "name": "borrowed_prefix_TCustomBoundsView"
+  },
+  {
+    "expected": 24,
+    "expression": "TChildrenAnimationBehaviour.InstanceSize",
+    "name": "borrowed_prefix_TChildrenAnimationBehaviour"
+  },
+  {
+    "expected": 24,
+    "expression": "TAnimationBehaviour.InstanceSize",
+    "name": "borrowed_prefix_TAnimationBehaviour"
+  },
+  {
+    "expected": 524,
+    "expression": "TGuiTextView.InstanceSize",
+    "name": "borrowed_prefix_TGuiTextView"
+  },
+  {
+    "expected": 548,
+    "expression": "TGuiMaterialView.InstanceSize",
+    "name": "borrowed_prefix_TGuiMaterialView"
+  },
+  {
+    "expected": 392,
+    "expression": "TGuiElementView.InstanceSize",
+    "name": "borrowed_prefix_TGuiElementView"
+  },
+  {
+    "expected": 680,
+    "expression": "TGuiEnabledView.InstanceSize",
+    "name": "borrowed_prefix_TGuiEnabledView"
+  },
+  {
+    "expected": 424,
+    "expression": "TGuiHUDCollectionView.InstanceSize",
+    "name": "borrowed_prefix_TGuiHUDCollectionView"
+  },
+  {
+    "expected": 432,
+    "expression": "TGuiHUDView.InstanceSize",
+    "name": "borrowed_prefix_TGuiHUDView"
+  },
+  {
+    "expected": 16,
+    "expression": "TDecalView.InstanceSize",
+    "name": "borrowed_prefix_TDecalView"
+  },
+  {
+    "expected": 636,
+    "expression": "TGuiScrollView.InstanceSize",
+    "name": "borrowed_prefix_TGuiScrollView"
+  },
+  {
+    "expected": 460,
+    "expression": "TGuiBackgroundView.InstanceSize",
+    "name": "borrowed_prefix_TGuiBackgroundView"
+  },
+  {
+    "expected": 76,
+    "expression": "TThorEffectView.InstanceSize",
+    "name": "borrowed_prefix_TThorEffectView"
+  },
+  {
+    "expected": 620,
+    "expression": "TGuiListContainerView.InstanceSize",
+    "name": "borrowed_prefix_TGuiListContainerView"
+  },
+  {
+    "expected": 688,
+    "expression": "TGuiListBoxView.InstanceSize",
+    "name": "borrowed_prefix_TGuiListBoxView"
+  },
+  {
+    "expected": 392,
+    "expression": "TGuiPagesView.InstanceSize",
+    "name": "borrowed_prefix_TGuiPagesView"
+  },
+  {
+    "expected": 32,
+    "expression": "TProgressStateBehaviour.InstanceSize",
+    "name": "borrowed_prefix_TProgressStateBehaviour"
+  },
+  {
+    "expected": 4,
+    "expression": "TScriptRegexView.InstanceSize",
+    "name": "borrowed_prefix_TScriptRegexView"
+  }
+]
