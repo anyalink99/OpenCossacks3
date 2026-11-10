@@ -15,7 +15,10 @@ this workflow; no permission or publication authority is inferred from this file
 2. Sync remote main/coordination state. Claim the native VA/owned intervals or a
    narrowly named maintenance resource. Run expensive work through guarded `run`.
    Existing accepted source or conflicting claims must be reused/resolved first.
-   Use a task branch work/<actor>/<task>, not a permanent personal branch.
+   Work directly on local main. Do not create task or personal branches; only
+   main and the service branch recovery-coordination are retained. Parallel
+   participants use separate clones and shared claims. Validator-owned detached
+   worktrees are temporary checkouts, not task branches.
 3. Analyze the pinned binary in a saved local Ghidra project. Every ghidra-rpc
    command uses `uv run --frozen` from the configured RPC package directory. Read
    its installed SKILL.md before applying its APIs. Do not reanalyze a saved
@@ -45,8 +48,8 @@ this workflow; no permission or publication authority is inferred from this file
    Use guarded validate/publish. A stale base must be integrated and revalidated;
    no reset/stash/force-push shortcuts. Release abandoned claims explicitly.
    For a user-authorized task through publication, integrate upstream, resolve
-   ordinary conflicts and publish autonomously with existing write access. PRs
-   and separate human merge approvals are optional; incompatible product choices
+   ordinary conflicts and publish main autonomously with existing write access.
+   Do not create task branches or PRs. Separate human merge approvals are optional; incompatible product choices
    need clarification. This skill grants no authority outside the user's scope.
 
 Runtime requires an owned asset snapshot, copied mutable configuration and owned

@@ -74,17 +74,18 @@ core venv; guarded `run -- ... python ...` также выбирает этот 
 ```powershell
 python tools/recovery.py sync
 python tools/recovery.py status
-git worktree add -b work/niotid/camera-bounds ../cossacks-camera-bounds origin/main
+git switch main
 ```
 
-Продолжайте в созданном worktree. `sync` получает текущие remote main и
+Работайте прямо в локальном `main`. `sync` получает текущие remote main и
 `recovery-coordination`, читает **remote** accepted ledger и сохраняет все
 незакоммиченные файлы. Он не делает pull, stash, reset, merge или rebase.
-Рабочий путь и branch можно выбрать иначе; не работайте вдвоём в одном checkout.
-Используйте ветку **на задачу** `work/<actor>/<task>`, например
-`work/niotid/camera-bounds` или `work/FG/scene-types`. Это не две постоянные
-персональные ветки: следующая задача начинается от свежего main в новой ветке.
-Локальная конфигурация не копируется в worktree: выполните setup там.
+По решению пользователя от 10 ноября остаются только `main` и служебная
+`recovery-coordination`: рабочие и персональные ветки больше не создаём.
+Каждый участник работает в собственном клоне на `main`; не редактируйте один
+checkout одновременно. От дублирования работ защищают shared claims и remote
+accepted ledger. Временные detached worktrees для проверки точного коммита
+разрешены: они не создают рабочих веток. В новом клоне выполните setup отдельно.
 Для исторических RPC evidence-скриптов `C3_RECOVERY_CONFIG` может явно указать
 другую собственную конфигурацию; bootstrap CLI настраивается отдельно в checkout.
 
@@ -177,8 +178,8 @@ setup ссылки на pinned EXE, обязательную полную baseli
 `finish --claim UUID --reason ...` проверяет покрытие всех заявленных интервалов
 в upstream ledger. Для неопределённого/прерванного push — `recover --claim UUID`.
 
-Если другой участник продвинул main, публикация откажется. На **своей изолированной
-ветке** намеренно интегрируйте актуальный `origin/main`, решите конфликты исходников,
+Если другой участник продвинул main, публикация откажется. В **локальном main
+своего клона** намеренно интегрируйте актуальный `origin/main`, решите конфликты исходников,
 manifest/README/ledger и повторите validation. Инструмент не делает это за вас
 в чужом или грязном checkout. Разные VA не исключают конфликт общего manifest;
 полная сборка и повторная проверка после интеграции обязательны.
@@ -190,7 +191,7 @@ manifest/README/ledger и повторите validation. Инструмент н
 каждого merge не требуется. При несовместимых продуктовых решениях уточняет scope.
 При гонке main повторяет `sync → integrate → validate → publish`, без force-push.
 Интеграция здесь — обычный fast-forward push проверенного HEAD в main, **не PR merge**.
-PR может использоваться по желанию; он не является обязательной очередью одобрения.
+PR и отдельные рабочие ветки в текущем процессе не используются.
 AGENTS/skill описывают workflow, но не разрешают агенту действия вне порученной
 задачи. GitHub права/branch protection инструмент не меняет.
 
