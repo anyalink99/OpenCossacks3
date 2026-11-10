@@ -1,0 +1,398 @@
+[
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.SetMaterialIndex",
+    "va": 8577668,
+    "size": 66,
+    "indexed_bytes": 66,
+    "prototype": "procedure TTerrainTilesView.SetMaterialIndex(Value:Integer);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.Select",
+    "va": 8577736,
+    "size": 42,
+    "indexed_bytes": 42,
+    "prototype": "procedure TTerrainTilesView.Select(Index:Integer);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.Tile",
+    "va": 8577780,
+    "size": 55,
+    "indexed_bytes": 55,
+    "prototype": "function TTerrainTilesView.Tile(Index:Integer):TAssetTileView;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.SetTile",
+    "va": 8577836,
+    "size": 52,
+    "indexed_bytes": 52,
+    "prototype": "procedure TTerrainTilesView.SetTile(Index:Integer;Value:TAssetTileView);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.SetMaterial",
+    "va": 8577964,
+    "size": 48,
+    "indexed_bytes": 48,
+    "prototype": "procedure TTerrainTilesView.SetMaterial(Index:Integer;Value:TAssetMaterialView);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.CurrentTile",
+    "va": 8578020,
+    "size": 22,
+    "indexed_bytes": 22,
+    "prototype": "function TTerrainTilesView.CurrentTile:TAssetTileView;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.ValidateSelection",
+    "va": 8578068,
+    "size": 36,
+    "indexed_bytes": 36,
+    "prototype": "procedure TTerrainTilesView.ValidateSelection;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.FindTile",
+    "va": 8578104,
+    "size": 69,
+    "indexed_bytes": 69,
+    "prototype": "function TTerrainTilesView.FindTile(const Name:AnsiString):Integer;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLibraries83.TTerrainTilesView.Add",
+    "va": 8578176,
+    "size": 50,
+    "indexed_bytes": 50,
+    "prototype": "function TTerrainTilesView.Add(Tile:TAssetTileView;Material:TAssetMaterialView):Integer;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "TerrainPatterns83.TTerrainPatternLibraryView.SetTileLibrary",
+    "va": 8578524,
+    "size": 9,
+    "indexed_bytes": 9,
+    "prototype": "procedure TTerrainPatternLibraryView.SetTileLibrary(Value:Pointer);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "TerrainPatterns83.TTerrainPatternLibraryView.SetMaterialLibrary",
+    "va": 8578536,
+    "size": 9,
+    "indexed_bytes": 9,
+    "prototype": "procedure TTerrainPatternLibraryView.SetMaterialLibrary(Value:Pointer);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "TerrainPatterns83.TTerrainPatternLibraryView.Select",
+    "va": 8578416,
+    "size": 36,
+    "indexed_bytes": 36,
+    "prototype": "procedure TTerrainPatternLibraryView.Select(Index:Integer);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "TerrainPatterns83.TTerrainPatternLibraryView.FindIndex",
+    "va": 8578712,
+    "size": 63,
+    "indexed_bytes": 63,
+    "prototype": "function TTerrainPatternLibraryView.FindIndex(const Name:AnsiString):Integer;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "TerrainPatterns83.CornersWithinTwo",
+    "va": 8577356,
+    "size": 35,
+    "indexed_bytes": 35,
+    "prototype": "function CornersWithinTwo(const Cell:TTileCornerHeights):Boolean;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "TerrainPatterns83.CountCornersAt",
+    "va": 8577392,
+    "size": 58,
+    "indexed_bytes": 58,
+    "prototype": "function CountCornersAt(const Cell:TTileCornerHeights;Offset:ShortInt):Byte;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "TerrainPatterns83.InitializeTileCell",
+    "va": 8576928,
+    "size": 38,
+    "indexed_bytes": 38,
+    "prototype": "procedure InitializeTileCell(var Cell:TTileCellDescriptor);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "TerrainDistribution83.TTerrainDistributionProfileView.Load",
+    "va": 5725588,
+    "size": 520,
+    "indexed_bytes": 520,
+    "prototype": "procedure TTerrainDistributionProfileView.Load(Node:TAssetNodeView);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLocomotion83.TLocomotionProfileView.SetAnimIdleTurnLeft",
+    "va": 8857612,
+    "size": 26,
+    "indexed_bytes": 26,
+    "prototype": "procedure TLocomotionProfileView.SetAnimIdleTurnLeft(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLocomotion83.TLocomotionProfileView.SetAnimIdleTurnRight",
+    "va": 8857640,
+    "size": 26,
+    "indexed_bytes": 26,
+    "prototype": "procedure TLocomotionProfileView.SetAnimIdleTurnRight(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLocomotion83.TLocomotionProfileView.SetAnimIdle",
+    "va": 8857556,
+    "size": 26,
+    "indexed_bytes": 26,
+    "prototype": "procedure TLocomotionProfileView.SetAnimIdle(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLocomotion83.TLocomotionProfileView.SetAnimIdleStop",
+    "va": 8857584,
+    "size": 26,
+    "indexed_bytes": 26,
+    "prototype": "procedure TLocomotionProfileView.SetAnimIdleStop(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLocomotion83.TLocomotionProfileView.SetAnimForward",
+    "va": 8857668,
+    "size": 26,
+    "indexed_bytes": 26,
+    "prototype": "procedure TLocomotionProfileView.SetAnimForward(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLocomotion83.TLocomotionProfileView.SetAnimBackward",
+    "va": 8857696,
+    "size": 26,
+    "indexed_bytes": 26,
+    "prototype": "procedure TLocomotionProfileView.SetAnimBackward(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLocomotion83.TLocomotionProfileView.SetAnimLeft",
+    "va": 8857724,
+    "size": 26,
+    "indexed_bytes": 26,
+    "prototype": "procedure TLocomotionProfileView.SetAnimLeft(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "AssetLocomotion83.TLocomotionProfileView.SetAnimRight",
+    "va": 8857752,
+    "size": 26,
+    "indexed_bytes": 26,
+    "prototype": "procedure TLocomotionProfileView.SetAnimRight(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.TCliffBlockView.Assign",
+    "va": 8713200,
+    "size": 263,
+    "indexed_bytes": 263,
+    "prototype": "procedure TCliffBlockView.Assign(Source:TObject);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.TCliffBlockView.SetName",
+    "va": 8713768,
+    "size": 22,
+    "indexed_bytes": 22,
+    "prototype": "procedure TCliffBlockView.SetName(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.TCliffBlockView.SetCornerHeights",
+    "va": 8713792,
+    "size": 80,
+    "indexed_bytes": 80,
+    "prototype": "procedure TCliffBlockView.SetCornerHeights(const Value:TCliffVector);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.TCliffBlockView.SetScale",
+    "va": 8713872,
+    "size": 81,
+    "indexed_bytes": 81,
+    "prototype": "procedure TCliffBlockView.SetScale(const Value:TCliffVector);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.TCliffBlockView.SetPosition",
+    "va": 8713960,
+    "size": 40,
+    "indexed_bytes": 40,
+    "prototype": "procedure TCliffBlockView.SetPosition(const Value:TCliffVector);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.TCliffBlockView.SetMaterialName",
+    "va": 8714000,
+    "size": 45,
+    "indexed_bytes": 45,
+    "prototype": "procedure TCliffBlockView.SetMaterialName(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.TCliffBlockView.SetMaterialIndex",
+    "va": 8714048,
+    "size": 51,
+    "indexed_bytes": 51,
+    "prototype": "procedure TCliffBlockView.SetMaterialIndex(Value:Integer);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.TCliffBlockView.ApplyHeightDelta",
+    "va": 8714816,
+    "size": 548,
+    "indexed_bytes": 548,
+    "prototype": "procedure TCliffBlockView.ApplyHeightDelta;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffBlocks83.CliffHeightAt",
+    "va": 8714704,
+    "size": 107,
+    "indexed_bytes": 107,
+    "prototype": "function CliffHeightAt(X,Y:Single):Single;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffPatterns83.ResetCliffPattern",
+    "va": 8712640,
+    "size": 48,
+    "indexed_bytes": 48,
+    "prototype": "procedure ResetCliffPattern(var Pattern:TCliffPattern);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffPatterns83.TakeCliffTernaryDigit",
+    "va": 8712688,
+    "size": 38,
+    "indexed_bytes": 38,
+    "prototype": "function TakeCliffTernaryDigit(var Value:Byte):Byte;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffPatterns83.DecodeCliffPattern",
+    "va": 8712728,
+    "size": 88,
+    "indexed_bytes": 88,
+    "prototype": "procedure DecodeCliffPattern(Code:Byte;var Pattern:TCliffPattern);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffLibraries83.TCliffLibraryView.SetName",
+    "va": 8717932,
+    "size": 22,
+    "indexed_bytes": 22,
+    "prototype": "procedure TCliffLibraryView.SetName(const Value:AnsiString);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffLibraries83.TCliffLibraryView.SetFirstLimit",
+    "va": 8717012,
+    "size": 32,
+    "indexed_bytes": 32,
+    "prototype": "procedure TCliffLibraryView.SetFirstLimit(Value:Single);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffLibraries83.TCliffLibraryView.SetSecondLimit",
+    "va": 8717048,
+    "size": 32,
+    "indexed_bytes": 32,
+    "prototype": "procedure TCliffLibraryView.SetSecondLimit(Value:Single);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffLibraries83.TCliffLibraryView.SetThirdLimit",
+    "va": 8717084,
+    "size": 32,
+    "indexed_bytes": 32,
+    "prototype": "procedure TCliffLibraryView.SetThirdLimit(Value:Single);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffLibraries83.TCliffLibraryView.SetMaterialIndex",
+    "va": 8718092,
+    "size": 153,
+    "indexed_bytes": 153,
+    "prototype": "procedure TCliffLibraryView.SetMaterialIndex(Value:Integer);",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffLibraries83.TCliffLibraryView.Clear",
+    "va": 8716384,
+    "size": 233,
+    "indexed_bytes": 233,
+    "prototype": "procedure TCliffLibraryView.Clear;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  },
+  {
+    "symbol": "CliffLibraries83.TCliffLibraryView.Deactivate",
+    "va": 8716784,
+    "size": 228,
+    "indexed_bytes": 228,
+    "prototype": "procedure TCliffLibraryView.Deactivate;",
+    "native_bounds": "independent native index owner; complete reachable CFG",
+    "source_credit": "full Pascal body only"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "catalog_CPU": {
+    "entry_executed": false,
+    "results": [
+      {
+        "checks": 279390,
+        "entry_executed": false,
+        "installed_invocations": 12852,
+        "modeled_calls": 525
+      },
+      {
+        "checks": 279390,
+        "entry_executed": false,
+        "installed_invocations": 12852,
+        "modeled_calls": 525
+      }
+    ],
+    "scope": "Installed profile, pattern, name and library methods with explicit XML/list/native-owner lifetime models; borrowed buffers, exhaustive ternary/range inputs, complete byte-preservation snapshots. Native factory, renderer and natural asset-loading lifetime are not executed."
+  },
+  "changed_bytes": 2,
+  "changed_vas": [
+    8578098,
+    8713886
+  ],
+  "cliff_CPU": {
+    "constructor_executed": false,
+    "entry_executed": false,
+    "results": [
+      {
+        "checks": 347920,
+        "entry_executed": false,
+        "modeled_calls": 4233,
+        "native_entry_invocations": 238
+      },
+      {
+        "checks": 347750,
+        "entry_executed": false,
+        "modeled_calls": 4199,
+        "native_entry_invocations": 238
+      }
+    ],
+    "scope": "Owned original-RTTI cliff views, explicit parent/child/material/list/parser-boundary models, actual native pure vector/plane helpers, four-corner mesh deformation against an independent barycentric oracle, source scale-policy edit and guarded borrowed buffers. No source-view allocation, renderer, game or owning native lifetime."
+  },
+  "edited_sha256": "815bf630031832bb4c3d252a73b9191c095625a1e25beefa83ce9eccf282ea9f",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "module": "asset-libraries83-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal invalid tile selection -1 to -2 and cliff negative-X scale rejection; two bytes differ in complete EXEs. Installed bodies execute in owned CPU fixtures with explicit native models. No natural GUI, factories, renderer, game or owning borrowed-view lifetime execution.",
+  "size": 5768048,
+  "tile_CPU": {
+    "baseline": {
+      "checks": 268759,
+      "entry_executed": false,
+      "fixture_invocations": 4096,
+      "modeled_calls": 1664
+    },
+    "boundary_entry_patches": 6,
+    "edited": {
+      "checks": 268759,
+      "entry_executed": false,
+      "fixture_invocations": 4096,
+      "modeled_calls": 1664
+    },
+    "other_installed_body_models": [
+      8718092
+    ],
+    "retained_pure_helpers": [
+      "Count",
+      "IndexInRange",
+      "System.@LStrCmp"
+    ],
+    "scope": "Nine selected installed tile-library bodies from complete EXEs; explicit list/material models, names/fallbacks/invalid/nil paths, actual invalid-selection Pascal edit, owned buffer guards, stack/FS/nonvolatile registers and unchanged selected bytes. The material-index propagation body 85070C is modeled here and executed directly in the separate catalog fixture. No owning native allocation/lifetime, XML/assets, game or renderer execution.",
+    "selected_function_patches": 0
+  }
+}
