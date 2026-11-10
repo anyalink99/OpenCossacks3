@@ -1,0 +1,93 @@
+[
+  {
+    "symbol": "WaterUniformEdits84.TEditableWaterUniformNamesView.SetDefaults",
+    "va": 8731348,
+    "size": 403,
+    "indexed_bytes": 403,
+    "prototype": "procedure TEditableWaterUniformNamesView.SetDefaults;"
+  },
+  {
+    "symbol": "WaterUniformEdits84.TEditableWaterUniformNamesView.AssignNames",
+    "va": 8732400,
+    "size": 353,
+    "indexed_bytes": 353,
+    "prototype": "procedure TEditableWaterUniformNamesView.AssignNames(Source:TWaterUniformNamesView);"
+  },
+  {
+    "symbol": "WaterResources84.TWaterResourceLibraryView.IndexOf",
+    "va": 8729816,
+    "size": 9,
+    "indexed_bytes": 9,
+    "prototype": "function TWaterResourceLibraryView.IndexOf(Value:TWaterResourceView):Integer;"
+  },
+  {
+    "symbol": "WaterResources84.TWaterResourceLibraryView.FindIndex",
+    "va": 8729828,
+    "size": 75,
+    "indexed_bytes": 75,
+    "prototype": "function TWaterResourceLibraryView.FindIndex(const Name:AnsiString):Integer;"
+  },
+  {
+    "symbol": "WaterResources84.TWaterResourceLibraryView.Item",
+    "va": 8729904,
+    "size": 39,
+    "indexed_bytes": 39,
+    "prototype": "function TWaterResourceLibraryView.Item(Index:Integer):TWaterResourceView;"
+  },
+  {
+    "symbol": "WaterResources84.TWaterResourceLibraryView.Find",
+    "va": 8729944,
+    "size": 27,
+    "indexed_bytes": 27,
+    "prototype": "function TWaterResourceLibraryView.Find(const Name:AnsiString):TWaterResourceView;"
+  },
+  {
+    "symbol": "WaterRuntimeTypes84.TWaterRuntimeView.SetNormalMapName",
+    "va": 8739456,
+    "size": 46,
+    "indexed_bytes": 46,
+    "prototype": "procedure TWaterRuntimeView.SetNormalMapName(const Value:AnsiString);"
+  },
+  {
+    "symbol": "WaterRuntimeTypes84.TWaterRuntimeView.SetDiffuseMapName",
+    "va": 8739504,
+    "size": 46,
+    "indexed_bytes": 46,
+    "prototype": "procedure TWaterRuntimeView.SetDiffuseMapName(const Value:AnsiString);"
+  },
+  {
+    "symbol": "WaterRuntimeTypes84.TWaterRuntimeView.SetCustomMaterialName",
+    "va": 8739552,
+    "size": 46,
+    "indexed_bytes": 46,
+    "prototype": "procedure TWaterRuntimeView.SetCustomMaterialName(const Value:AnsiString);"
+  },
+  {
+    "symbol": "WaterRuntimeTypes84.TWaterRuntimeView.SetMaterialLibrary",
+    "va": 8739600,
+    "size": 31,
+    "indexed_bytes": 31,
+    "prototype": "procedure TWaterRuntimeView.SetMaterialLibrary(Value:TMaterialLookupView);"
+  },
+  {
+    "symbol": "WaterParameterApply84.TEditableWaterParameterView.ApplyTo",
+    "va": 8728412,
+    "size": 499,
+    "indexed_bytes": 499,
+    "prototype": "procedure TEditableWaterParameterView.ApplyTo(Runtime:TEditableWaterRuntimeView);"
+  },
+  {
+    "symbol": "WaterUniformEdits84.TEditableWaterUniformNamesView.ApplyUniforms",
+    "va": 8732756,
+    "size": 836,
+    "indexed_bytes": 836,
+    "prototype": "procedure TEditableWaterUniformNamesView.ApplyUniforms(const Context:TWaterRenderContextView;Runtime:TWaterRuntimeView);"
+  },
+  {
+    "symbol": "WaterResources84.TWaterResourceLibraryView.Clear",
+    "va": 8729804,
+    "size": 9,
+    "indexed_bytes": 9,
+    "prototype": "procedure TWaterResourceLibraryView.Clear;begin Items.Clear;end;"
+  }
+]

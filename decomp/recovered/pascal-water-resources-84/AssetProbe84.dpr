@@ -1,0 +1,4 @@
+library AssetProbe84;
+uses WaterNameNative,WaterUniformNames,WaterUniformEdits84,WaterResources84,WaterMaterialCaches84,WaterParameterApply84;
+procedure Keep;begin KeepWaterUniformEdits84;KeepWaterResources84;KeepWaterMaterialCaches84;KeepWaterParameterApply84;end;
+exports Keep;begin end.

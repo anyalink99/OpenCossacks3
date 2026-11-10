@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 6 939 | 769 280 | 25,666125505% |
+| Pascal в основной сборке | 6 952 | 771 699 | 25,746832605% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **7 019** | **774 106** | **25,827139339%** |
+| **Всего Pascal без повторов** | **7 032** | **776 525** | **25,907846438%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
 Дополнительно доказаны **13 976 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **788 082 байт**. Внеиндексные байты исключены из процента.
-6 961 из 7 019 тел пересекают индекс; остальные имеют отдельное доказательство
+Pascal-интервалов — **790 501 байт**. Внеиндексные байты исключены из процента.
+6 974 из 7 032 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -79,6 +79,7 @@ Pascal-исходниками. Перенос уже доказанного те
 | [Скриптовые значения](decomp/recovered/pascal-script-values/README.md) | 816 тел выбранного этапа, API и native services; правки в полном EXE | VM/compiler, owning types и естественные игровые сценарии |
 | [Контакты групп](decomp/recovered/pascal-group-contacts-73/README.md), [геометрия](decomp/recovered/pascal-contact-geometry-75/README.md) | Чтение/создание выбранных контактов, дистанция; проверки выбранных функций из полного образа с реальной скалярной геометрией | Весь XGroup updater, естественное исполнение и lifetime |
 | [Библиотеки ассетов, этап83](decomp/recovered/pascal-asset-libraries-83/README.md) | 44 тела /3 559 indexed bytes: тайлы, corner-дескрипторы, XML-профиль распределения, animation-name setters, cliff assignment/сетка/материалы/очистка; точный полный baseline, две исходные правки и три CPU-фикстуры | Конструкторы, полные загрузчики библиотек, owning types, native lifetime и естественная загрузка/отрисовка; borrowed views не становятся самостоятельными объектами |
+| [Ресурсы воды, этап84](decomp/recovered/pascal-water-resources-84/README.md) | 13 тел /2 419 indexed bytes: lookup/clear, uniform names/defaults, material caches, передача параметров в runtime и условная отправка uniforms; исходная правка полного EXE и owned CPU-фикстура | Полный XML-loader, native GL/custom/shadow/lifetime и естественное rendering; схемы параметров переиспользованы, views остаются borrowed |
 | [SynEdit](decomp/recovered/pascal-synedit78/README.md) | 169 выбранных тел; изменение tab policy в двух полных EXE и проверка чистых helpers | Интерактивный редактор, создание/разрушение native-объектов и исключения |
 | [Native tools](decomp/recovered/pascal-native-tools78/README.md) | Таблица клавиш и выбранные manager readers, 3 тела; правка полного EXE | Поиск/владение native managers и естественное исполнение |
 | [Script state API, этап80](decomp/recovered/pascal-script-state-80/README.md) | 502 полных тела /50 560 indexed bytes; объектные, групповые, player/GUI API в общей сборке; полный EXE и правка 12 callbacks в CPU fixtures | Native VM/GUI, owning lifetime и естественные игровые кадры |

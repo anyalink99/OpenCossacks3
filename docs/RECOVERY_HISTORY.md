@@ -1762,3 +1762,41 @@ Borrowed views не дают права owning allocation/free; parser/list/mode
 использует полный versioned validation-policy80; maintenance mode не принимается
 за проверку новых исходников. Локальные временные файлы/бинарные продукты не
 входят в исходный коммит.
+
+
+## Water resource dataflow84 — 10 ноября 2026
+
+Добавлены **13 полных Pascal-тел /2 419 indexed/full bytes**, без внеиндексного
+прироста. Уникально **774 106 →776 525**, **25,827139339% →25,907846438%**,
+**+0,080707100 п.п.** Вместе с этапом83 это **57 тел /5 978 новых indexed bytes**,
+**+0,199448963 п.п.** Знаменатель и старые frozen evidence сохранены.
+
+[Модуль](../decomp/recovered/pascal-water-resources-84/README.md) переиспользует
+существующие `WaterParameters` и `WaterUniformNames` через `unit_directories`.
+Новые методы связывают lookup ресурсов, normal/diffuse/custom material caches,
+defaults/копирование имён uniforms, применение параметров к runtime и условную
+отправку uniforms. Это выбранная часть water pipeline, не полный renderer.
+
+[Proof](../decomp/experiments/water-resources-84/proof.json): две воспроизводимые
+D7-компиляции, полные независимые native/MAP/CFG/relocation/ownership proofs,
+**63 отрицательных теста /73 layout-проверки**. Проверка настоящего компилятора
+поймала выравнивание пустого descendant runtime; вместо расширенного metadata
+использован alias того же borrowed runtime-типа. Старые типы/checkers не менялись.
+Маска defaults — именованные четыре байта исходных read-only данных, без source-data
+установки или повторного зачёта. XML-loader с отвергнутым unreachable compiler byte
+исключён без нового исключения анализатора.
+
+[Исходная правка](../decomp/experiments/water-resources-84/edit-demo.json) меняет
+маршрут reflection uniform name на wave-name, **ровно один байт полного EXE**.
+Оба образа проходят **4 518 вызовов /780 790 проверок**: все флаги и неиспользуемые
+верхние биты, nil/disabled heightmap/shadow, scalar/vector/matrix payload, lookup,
+материалы, source→runtime→uniform names, SP/FS/nonvolatile и неизменность тел.
+List/count/index helpers используют исходные native-пути; list clear и внешние
+GL/text/material/custom/shadow операции явно моделируются. Свежий repo-owned camera
+contract дополнительно прошёл105 проверок; camera implementation не менялась.
+
+Borrowed prefix контекста104 байта, matrix value64, vectors8/16 не дают права
+создавать/копировать/освобождать полных native-владельцев. Нет исполнения GL,
+игрового entry, фабрик, естественного кадра или native owning lifetime. В Git
+входят только исходники, проверяющий код, доказательства и документация; продукты
+компиляции, журналы и машинные пути остаются локальными.

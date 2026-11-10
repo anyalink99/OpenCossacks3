@@ -1,0 +1,36 @@
+{
+  "GL_executed": false,
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "changed_bytes": 1,
+  "changed_vas": [
+    8732425
+  ],
+  "edited_sha256": "0436a6fa0c15be206194918528fa22202aa82631d7c18b5759eb52cf6ebc4110",
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "GL_executed": false,
+    "entry_executed": false,
+    "native_factories_executed": false,
+    "results": [
+      {
+        "checks": 390395,
+        "entry_executed": false,
+        "installed_invocations": 2259,
+        "modeled_calls": 6831
+      },
+      {
+        "checks": 390395,
+        "entry_executed": false,
+        "installed_invocations": 2259,
+        "modeled_calls": 6831
+      }
+    ],
+    "scope": "Owned borrowed-view water parameter/runtime/uniform dataflow, every flag and nil/disabled heightmap/shadow branch, material caches, actual native list helpers, name lookup and source name-routing edit. Explicit native text/material/custom-uniform/shadow/GL models. No renderer, game, native owning lifetime or natural camera frame."
+  },
+  "module": "water-resources84-full-EXE-source-edit",
+  "schema": 1,
+  "scope": "Actual Pascal clone uses source wave-name for reflection sampler; one byte changes in complete EXE, and installed parameter-to-runtime-to-uniform dataflow follows the changed name. Explicit external GL/text/material/custom/shadow models, guarded borrowed buffers and unchanged selected bytes; no native factories/lifetimes, natural rendering or game entry.",
+  "size": 5768048
+}

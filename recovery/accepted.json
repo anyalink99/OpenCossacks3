@@ -145,7 +145,9 @@
     "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/validation-flow-63-v2/proof.json": "decomp/experiments/validation-flow-63-v2/verify.py",
     "decomp/experiments/validation-flow-63/proof.json": "decomp/experiments/validation-flow-63-v2/archive_v1.py",
-    "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py"
+    "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
+    "decomp/experiments/water-resources-84/edit-demo.json": "decomp/experiments/water-resources-84/edit_demo.py",
+    "decomp/experiments/water-resources-84/proof.json": "decomp/experiments/water-resources-84/verify.py"
   },
   "experiments": [
     "decomp/experiments/3ds-import-49/edit-demo.json",
@@ -287,7 +289,9 @@
     "decomp/experiments/validation-dag-01/proof.json",
     "decomp/experiments/validation-flow-63-v2/proof.json",
     "decomp/experiments/validation-flow-63/proof.json",
-    "decomp/experiments/validation-policy-80/proof.json"
+    "decomp/experiments/validation-policy-80/proof.json",
+    "decomp/experiments/water-resources-84/edit-demo.json",
+    "decomp/experiments/water-resources-84/proof.json"
   ],
   "functions": [
     {
@@ -120527,6 +120531,25 @@
     {
       "indexed_ranges": [
         [
+          8728412,
+          8728911
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8728412,
+          8728911
+        ]
+      ],
+      "va": 8728412
+    },
+    {
+      "indexed_ranges": [
+        [
           8729796,
           8729803
         ]
@@ -120541,6 +120564,158 @@
         ]
       ],
       "va": 8729796
+    },
+    {
+      "indexed_ranges": [
+        [
+          8729804,
+          8729813
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8729804,
+          8729813
+        ]
+      ],
+      "va": 8729804
+    },
+    {
+      "indexed_ranges": [
+        [
+          8729816,
+          8729825
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8729816,
+          8729825
+        ]
+      ],
+      "va": 8729816
+    },
+    {
+      "indexed_ranges": [
+        [
+          8729828,
+          8729903
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8729828,
+          8729903
+        ]
+      ],
+      "va": 8729828
+    },
+    {
+      "indexed_ranges": [
+        [
+          8729904,
+          8729943
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8729904,
+          8729943
+        ]
+      ],
+      "va": 8729904
+    },
+    {
+      "indexed_ranges": [
+        [
+          8729944,
+          8729971
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8729944,
+          8729971
+        ]
+      ],
+      "va": 8729944
+    },
+    {
+      "indexed_ranges": [
+        [
+          8731348,
+          8731751
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8731348,
+          8731751
+        ]
+      ],
+      "va": 8731348
+    },
+    {
+      "indexed_ranges": [
+        [
+          8732400,
+          8732753
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8732400,
+          8732753
+        ]
+      ],
+      "va": 8732400
+    },
+    {
+      "indexed_ranges": [
+        [
+          8732756,
+          8733592
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8732756,
+          8733592
+        ]
+      ],
+      "va": 8732756
     },
     {
       "indexed_ranges": [
@@ -120560,6 +120735,82 @@
         ]
       ],
       "va": 8733592
+    },
+    {
+      "indexed_ranges": [
+        [
+          8739456,
+          8739502
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8739456,
+          8739502
+        ]
+      ],
+      "va": 8739456
+    },
+    {
+      "indexed_ranges": [
+        [
+          8739504,
+          8739550
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8739504,
+          8739550
+        ]
+      ],
+      "va": 8739504
+    },
+    {
+      "indexed_ranges": [
+        [
+          8739552,
+          8739598
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8739552,
+          8739598
+        ]
+      ],
+      "va": 8739552
+    },
+    {
+      "indexed_ranges": [
+        [
+          8739600,
+          8739631
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/water-resources-84/proof.json",
+        "recovered/project.json:set138"
+      ],
+      "ranges": [
+        [
+          8739600,
+          8739631
+        ]
+      ],
+      "va": 8739600
     },
     {
       "indexed_ranges": [
@@ -132678,11 +132929,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 25.827139338688895,
-    "full_proved_bytes": 788082,
-    "indexed_bytes": 774106,
+    "byte_percentage": 25.90784643831128,
+    "full_proved_bytes": 790501,
+    "indexed_bytes": 776525,
     "outside_index_bytes": 13976,
-    "unique_bodies": 7019,
-    "unique_indexed_bodies": 6961
+    "unique_bodies": 7032,
+    "unique_indexed_bodies": 6974
   }
 }

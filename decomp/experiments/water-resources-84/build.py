@@ -1,0 +1,60 @@
+"""Fresh complete Script API bodies, using the existing strict checkers.
+
+No historical build/verify entry point runs here. Native boundary implementations,
+carrier globals, initializers and VMTs are never installed or counted.
+"""
+from pathlib import Path
+import bisect,copy,importlib.util,json,shutil,sys,tempfile
+if sys.flags.optimize:raise RuntimeError('Water84 requires enabled assertions')
+EXP=Path(__file__).resolve().parent;D=EXP.parents[1];ROOT=D.parent
+def load(name,path):
+    spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+prior=load('_water84_prior65',D/'experiments/script-object-api-65/build.py')
+base=prior.base
+from address_link import image_bytes,sha,decode,relocation_types
+from graph_link import code_symbols
+UNIT='pascal-water-resources-84';MODULE='water-resources-84'
+COUNT=13;INDEXED=2419;FULL=2419;OUTSIDE=0
+read=lambda name:json.loads((EXP/name).read_bytes())
+
+def settings(manifest):
+    cfg=copy.deepcopy(manifest['pascal'])
+    for key in ['compiler','library_directory']:cfg[key]=str((D/'recovered'/cfg[key]).resolve())
+    for key in ['libraries','compiler_support']:
+        for row in cfg.get(key,[]):row['path']=str((D/'recovered'/row['path']).resolve())
+    cfg.update(compiler_profile=base.carrier_compile.PROFILE,source_directory=UNIT,entry_point='AssetProbe84.dpr',output_image='AssetProbe84.dll',unit_directories=['pascal-scene-profiles','pascal-scene-resource-parameters'])
+    return cfg
+
+
+def run():
+    n,index,manifest,pins=base.p.inputs();cfg=settings(manifest);out=Path(tempfile.mkdtemp(prefix='c3-water84-proof-'))
+    try:
+        shutil.copytree(D/'recovered'/UNIT,out/UNIT,ignore=shutil.ignore_patterns('build','__pycache__'))
+        for name in read('shared-sources.json'):
+            target=out/name;target.parent.mkdir(exist_ok=True);shutil.copyfile(D/'recovered'/name,target)
+        c=base.carrier_compile.compile_carrier(out,cfg);text=(out/UNIT/'build/AssetProbe84.map').read_text()
+        entries=base.b.b.b.map_entries(text,c);names={q['symbol']:q['address']for q in entries};symbols={}
+        for unit in read('units.json'):symbols.update(code_symbols(text,c,unit,allow_methods=True))
+        api=read('api.json');targets=read('targets.json');bindings={names[k]:v for k,v in targets.items()if k in names}
+        for q in api:
+            at=names[q['symbol']];assert at not in bindings or bindings[at]==q['va'];bindings[at]=q['va']
+        classes=[prior.class_reference(c,n,ref,bindings)for ref in read('class-refs.json')]
+        scalars=load('_water84_scalars',EXP/'scalar_contracts.py').pin(c,n,names,index,bindings,read('scalar-constants.json'));globals=[];native_starts=sorted(map(int,index['ranges']));rows=[]
+        for q in api:
+            at=names[q['symbol']];upper=native_starts[bisect.bisect_right(native_starts,q['va'])]
+            code,cg=prior.bound(c,at,symbols[at]['upper_bound'],names['System.@HandleFinally'])
+            raw,ng=prior.bound(n,q['va'],upper,0x404d1c)
+            assert len(code)==len(raw)==q['size'],q['symbol']
+            patches=base.p.prove_body(code,at,c,raw,q['va'],n,bindings,spans=[],finally_handlers=(0x404d1c,))
+            indexed=sum(max(0,min(q['va']+len(raw),x['end'])-max(q['va'],x['start']))for x in index['ranges'][str(q['va'])]['chunks'])
+            assert indexed==q['indexed_bytes'],q['symbol']
+            rows.append(dict(symbol=q['symbol'],va=q['va'],compiled_va=at,size=len(code),indexed_bytes=indexed,outside_index_bytes=len(raw)-indexed,
+                             code=code.hex(),native=raw.hex(),graph=cg,native_graph=ng,patches=patches,status='MATCH',bounds='ordinary'))
+        assert len(rows)==COUNT and sum(q['indexed_bytes']for q in rows)==INDEXED and sum(q['size']for q in rows)==FULL
+        boundaries=[dict(symbol=k,native_va=v,prefix_sha256=sha(image_bytes(n,v,16)),source_credit=0,body_installed=False)
+                    for k,v in sorted(targets.items())if k in names and v not in{q['va']for q in rows}]
+        report=dict(functions=rows,class_refs=classes,scalars=scalars,globals=globals,native_boundaries=boundaries,
+                    pins={k:v for k,v in pins.items()if k!='manifest_sha256'})
+        return report,c,n,index,names,bindings,out,cfg
+    except BaseException:
+        shutil.rmtree(out);raise
