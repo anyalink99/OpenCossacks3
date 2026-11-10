@@ -1,7 +1,7 @@
 # Как продолжить работу
 
 Цель — редактируемый проект Cossacks 3 с проверяемым исходным поведением.
-Прочитайте [направление](DEVELOPMENT_DIRECTION.md), текущий статус в README и
+Прочитайте [направление](DEVELOPMENT_DIRECTION.md), [текущий прогресс](PROGRESS.md) и
 [руководство камеры](decomp/recovered/CAMERA.md). Активная сборка находится в
 `decomp/recovered/`; `decompiled/` — справочный псевдокод.
 

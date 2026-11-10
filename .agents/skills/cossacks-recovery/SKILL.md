@@ -39,7 +39,9 @@ this workflow; no permission or publication authority is inferred from this file
    inventory resolves exact installed Pascal entries without treating all CODE
    addresses as functions. Partial borrowed views are not owning allocation or
    managed-copy types (Motion preset 117 bytes, owning Presets record 120 bytes).
-6. Update both README progress axes and the accepted ledger; commit reviewable work.
+6. Update both progress axes in PROGRESS.md and the accepted ledger. Keep README
+   to its short summary/navigation; put stage entries in docs/RECOVERY_HISTORY.md
+   and detailed evidence in module/experiment guides. Commit reviewable work.
    Use guarded validate/publish. A stale base must be integrated and revalidated;
    no reset/stash/force-push shortcuts. Release abandoned claims explicitly.
    For a user-authorized task through publication, integrate upstream, resolve
