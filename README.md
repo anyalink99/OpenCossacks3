@@ -25,10 +25,10 @@ Pascal-функций**, из них **6 085 в основной сборке**.
 ```powershell
 python tools/recovery.py setup
 python tools/recovery.py doctor
-& .\.local\recovery-venv\Scripts\python.exe decomp/decomp.py mixed build --project recovered
+& .\.local\recovery-venv\Scripts\python.exe tools/recovery_data.py
 ```
 
-Результат: `decomp/recovered/build/cossacks.exe`.
+Команда печатает путь к полному EXE; [данные из Pascal и поддерживаемая правка](decomp/recovered/SOURCE_DATA.md).
 Для новой работы используйте `sync → claim → run → validate → publish`
 по [инструкции участника](CONTRIBUTING.md); текущие назначения —
 `python tools/recovery.py status`.

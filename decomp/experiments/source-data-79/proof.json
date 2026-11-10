@@ -1,0 +1,62 @@
+{
+  "module": "source-data-79",
+  "functions": [],
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_sha256": "3e52128ea282bec8eaa99336e3959ef1172ca4d7b9111347e90cf05b2f844996",
+  "original_input_poison": "a5a5a5a5",
+  "emitted": {
+    "symbol": "TransformMath.EPSILON2",
+    "va": 9391064,
+    "size": 4,
+    "compiled_va": 4210864,
+    "emitted_bytes": "6042a20d",
+    "source_sha256": "b00a57da83b8ecdf4121332416bfa498e4c4405dcb7794856099b530df550885",
+    "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+    "masked_opaque_sha256": "c8c6d2d0069df4087a3a3b7e36aef7d0490858a83a336404479a70ebd3bcf644",
+    "source_coverage_credit": 0,
+    "fixed_address_retained": true
+  },
+  "edited_emitted": {
+    "symbol": "TransformMath.EPSILON2",
+    "va": 9391064,
+    "size": 4,
+    "compiled_va": 4210864,
+    "emitted_bytes": "0000803e",
+    "source_sha256": "47d86d9554d29123c80d6cb8dbb97e6bf3c5926f0780b3425bf391e0ed48b4cb",
+    "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+    "masked_opaque_sha256": "c8c6d2d0069df4087a3a3b7e36aef7d0490858a83a336404479a70ebd3bcf644",
+    "source_coverage_credit": 0,
+    "fixed_address_retained": true
+  },
+  "changed_file_offsets": [
+    5193176,
+    5193177,
+    5193178,
+    5193179
+  ],
+  "rejected": [
+    "opaque corruption outside owned span",
+    "binding width mutation",
+    "Pascal Single to Double type drift",
+    "source edit without allow-changes"
+  ],
+  "poison_patterns_checked": 3,
+  "cpu": {
+    "baseline": {
+      "checks": 240374,
+      "ray_calls": 24,
+      "entry_executed": false,
+      "boundary_models": 0
+    },
+    "edited": {
+      "checks": 240374,
+      "ray_calls": 24,
+      "entry_executed": false,
+      "boundary_models": 0
+    },
+    "installed_function_patches": 0,
+    "scope": "Real RayCastPlaneIntersect and real dot-product helper from complete owned EXEs; 24 signed/zero/equality/near-threshold calls each, nil intersection output, stack/FS/nonvolatile registers. No PE entry, game, renderer or exhaustive data-writer audit."
+  },
+  "source_coverage_credit": 0,
+  "claim": "Four bytes of shared data generated from Pascal before unchanged full mixed build; fixed-address storage and all other original dependencies remain."
+}
