@@ -102,8 +102,8 @@ def load_json(head, name, root=ROOT):
     return json.loads(git('show', head + ':' + name, root=root))
 
 
-def audit(root=ROOT, head='HEAD'):
-    old, current = tree(BASE, root), tree(head, root)
+def audit(root=ROOT, head='HEAD', baseline=BASE):
+    old, current = tree(baseline, root), tree(head, root)
     compare_trees(old, current)
     # Inspect real current files, not merely Git names. Known legacy generated
     # outputs are classified by the unchanged output-role checker below.
@@ -131,14 +131,14 @@ def audit(root=ROOT, head='HEAD'):
         require(output(name), 'Untracked current input: ' + name)
     project = load_json(head, 'decomp/recovered/project.json', root)
     ledger = load_json(head, 'recovery/accepted.json', root)
-    historical = metadata(load_json(BASE, 'decomp/recovered/project.json', root), project,
-                          load_json(BASE, 'recovery/accepted.json', root), ledger)
+    historical = metadata(load_json(baseline, 'decomp/recovered/project.json', root), project,
+                          load_json(baseline, 'recovery/accepted.json', root), ledger)
     required = sorted(set(ledger['experiment_verifiers'].values()))
     fresh = sorted(set(required) - set(historical))
     require(set(historical) <= set(required), 'Missing historical obligations')
     for report, script in ledger['experiment_verifiers'].items():
         require(report in current and script in current, 'Uncommitted report/verifier')
-    return dict(head=git('rev-parse', head, root=root).decode().strip(), historical=historical,
+    return dict(head=git('rev-parse', head, root=root).decode().strip(), checkpoint=baseline, historical=historical,
                 fresh=fresh, required=required, protected_digest=SHA(ENC(protected)),
                 documentation={p:current[p] for p in sorted(DOCS & current.keys())},
                 binary_sha256=ledger['binary_sha256'])
@@ -206,12 +206,14 @@ def maintenance_contract(old_project, project, old_ledger, ledger):
 def accepted_history(checked):
     # This is preservation of already accepted evidence, NOT an execution cache
     # certificate. Full history execution remains separately available below.
-    git('merge-base', '--is-ancestor', BASE, 'origin/main')
-    maintenance_contract(load_json(BASE, 'decomp/recovered/project.json'),
+    baseline = checked['checkpoint']
+    require(baseline == git('rev-parse', 'origin/main').decode().strip(), 'Accepted remote base changed')
+    git('merge-base', '--is-ancestor', baseline, 'HEAD')
+    maintenance_contract(load_json(baseline, 'decomp/recovered/project.json'),
                          load_json('HEAD', 'decomp/recovered/project.json'),
-                         load_json(BASE, 'recovery/accepted.json'),
+                         load_json(baseline, 'recovery/accepted.json'),
                          load_json('HEAD', 'recovery/accepted.json'))
-    return dict(mode='accepted-input-preservation', checkpoint=BASE,
+    return dict(mode='accepted-input-preservation', checkpoint=baseline,
                 scripts=checked['historical'], historical_scripts_executed=False,
                 authenticated_execution_certificate=False,
                 protected_inputs_digest=checked['protected_digest'])
@@ -258,7 +260,8 @@ def history(storage, cache, scripts, certify=False):
 
 
 def execute(storage, cache, certify=False, maintenance=False):
-    before = audit()
+    baseline_head = git('rev-parse', 'origin/main').decode().strip() if maintenance else BASE
+    before = audit(baseline=baseline_head)
     logs = ROOT / '.local/policy80'
     logs.mkdir(parents=True, exist_ok=True)
     print('policy80: history and current input audit', flush=True)
@@ -281,7 +284,7 @@ def execute(storage, cache, certify=False, maintenance=False):
         require(out.resolve().parent == storage.resolve() and git('rev-parse','HEAD',root=out).decode().strip() == before['head'], 'Workspace ownership changed')
         git('worktree','remove','--force',str(out))
     require([r['script'] for r in rows] == before['fresh'], 'Missing fresh obligations')
-    require(audit() == before, 'Inputs changed during validation')
+    require(audit(baseline=baseline_head) == before, 'Inputs changed during validation')
     result = dict(passed=True, complete=True, head=before['head'], audit=before,
                   historical=historic, fresh=rows, full_EXE_sha256=baseline['sha256'])
     (logs/'execution.json').write_bytes(ENC(result))
@@ -332,6 +335,8 @@ def main():
     receipt = repo.validate(args.claim, commands)
     result = json.loads((Path(receipt['worktree'])/'.local/policy80/execution.json').read_bytes())
     require(result['passed'] and result['complete'] and result['head'] == receipt['head'], 'Incomplete current execution')
+    if args.maintenance:
+        require(result['audit']['checkpoint'] == receipt['remote_base'], 'Maintenance must preserve the validated remote base')
     (original/(args.claim+'.validation.json')).write_bytes((storage/(args.claim+'.validation.json')).read_bytes())
     print(json.dumps(dict(passed=True,head=receipt['head'],historical=len(result['audit']['historical']),fresh=len(result['fresh']))))
 

@@ -6,7 +6,8 @@ blocked validation before any new proof could run.
 
 This version keeps every old checker and frozen result intact. It verifies all
 historical executable/proof inputs against the immutable source78 checkpoint
-`d70085e2cd47c67087fcd80d546ccca5fcffc459`. Only the explicit narrative-document
+`d70085e2cd47c67087fcd80d546ccca5fcffc459` in full mode, or against the current
+accepted origin/main SHA in maintenance mode. Only the explicit narrative-document
 allowlist in `policy.py` may change. Project/ledger metadata retain the unchanged
 append-only layer, interval, binary/index and verifier-assignment checks.
 New files in old source/checker directories are refused unless explicitly reviewed;
@@ -18,14 +19,15 @@ a fresh full baseline EXE, ledger, every new verifier and the unchanged exact-HE
 guarded publication protocol.
 
 For maintenance, use **--maintenance**. It requires the entire installed project
-and all accepted-code accounting to equal the accepted checkpoint, in addition
-to the source/checker/proof preservation rules above. The checkpoint must already
-be an ancestor of origin/main. Only new experiment/verifier registrations may be
+and all accepted-code accounting to equal the accepted origin/main snapshot, in addition
+to the source/checker/proof preservation rules above. Its exact SHA is fixed for
+the run and must be an ancestor of HEAD; the guarded publish rejects remote races.
+Only new experiment/verifier registrations may be
 appended to the ledger, never assigned to an old verifier. This mode cannot accept
 new installed code or source credit. It preserves accepted historical evidence;
 it does NOT execute old behavior tests or create an authenticated execution
 certificate. Reports state this explicitly. New source-data behavior remains a
-fresh mandatory verifier. This avoids replaying years of nested historical tests
+fresh mandatory verifier. This avoids replaying the nested historical tests
 for unchanged code when changing documentation or adding a separately tested frontend.
 
 In full mode (without --maintenance), the complete old obligation set executes in its real, unmodified historical

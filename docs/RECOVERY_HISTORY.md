@@ -1714,3 +1714,13 @@ untested. Fresh camera_contract also passed105 actual layout checks.
 [API, types, ownership and editing](../decomp/recovered/pascal-script-map-81/README.md)
 and [proof scope](../decomp/experiments/script-map-81/README.md). Unmatched methods
 and SynEdit79 remain native/deferred with zero added credit. No source push.
+
+## 10 ноября 2026 — ограниченная проверка обслуживания
+
+`tools/recovery_validate.py --maintenance` проверяет сохранность принятого
+`origin/main`, требует неизменных установленных слоёв/исходников/счётчиков и
+выполняет свежие полную сборку, ledger и все новые verifiers. Старые результаты
+сохраняются как ранее принятые, без заявления об их повторном исполнении.
+Новый код/рост покрытия этим режимом не принимается. Полный исторический режим
+сохранён отдельно. Прерванный холодный прогон не считается сертификатом.
+Это исправление workflow, **0 новых тел / 0 indexed bytes**.
