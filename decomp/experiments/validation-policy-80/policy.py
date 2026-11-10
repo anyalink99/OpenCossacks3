@@ -216,7 +216,7 @@ def history(storage, cache, scripts, certify=False):
         def produce():
             print('policy80: full immutable historical execution', flush=True)
             command([sys.executable, 'tools/recovery_flow.py', 'execute', '--cache', str(cache),
-                     '--storage', str(storage/'historical-runs'), '--workers', '1', '--allow-cold-history'],
+                     '--storage', str(storage/'historical-runs'), '--workers', '2', '--allow-cold-history'],
                     old, storage/'history-execution.log')
             result = json.loads((old/'.local/flow63-execution.json').read_bytes())
             validate_history_result(result, scripts)
