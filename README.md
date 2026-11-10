@@ -32,8 +32,8 @@ python tools/recovery.py doctor
 Для новой работы используйте `sync → claim → run → validate → publish`
 по [инструкции участника](CONTRIBUTING.md); текущие назначения —
 `python tools/recovery.py status`.
-Работаем прямо в `main`; `recovery-coordination` хранит общие назначения.
-Рабочие и персональные ветки не создаём.
+Локальные рабочие ветки разрешены. На GitHub — только `main` и
+`recovery-coordination`; рабочие ветки не пушим.
 
 ## Документация
 

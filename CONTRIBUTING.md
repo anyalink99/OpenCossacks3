@@ -77,12 +77,15 @@ python tools/recovery.py status
 git switch main
 ```
 
-Работайте прямо в локальном `main`. `sync` получает текущие remote main и
+Работайте в локальном `main` или локальной рабочей ветке. `sync` получает текущие remote main и
 `recovery-coordination`, читает **remote** accepted ledger и сохраняет все
 незакоммиченные файлы. Он не делает pull, stash, reset, merge или rebase.
-По решению пользователя от 10 ноября остаются только `main` и служебная
-`recovery-coordination`: рабочие и персональные ветки больше не создаём.
-Каждый участник работает в собственном клоне на `main`; не редактируйте один
+По уточнению пользователя от 10 ноября **на GitHub** остаются только `main`
+и служебная `recovery-coordination`. **Локальные ветки разрешены**; для Niotid
+используйте `work/niotid/<task>`. Не пушьте их (`git push -u` для такой ветки
+не используйте) и не создавайте для них PR. Проверенный результат интегрируйте
+в `main`, затем публикуйте `main` через guarded publish.
+Каждый участник работает в собственном клоне/рабочем каталоге; не редактируйте один
 checkout одновременно. От дублирования работ защищают shared claims и remote
 accepted ledger. Временные detached worktrees для проверки точного коммита
 разрешены: они не создают рабочих веток. В новом клоне выполните setup отдельно.
@@ -164,9 +167,16 @@ force-push и молчаливый takeover не являются штатным
 python tools/recovery.py ledger
 git add EXPLICIT_SOURCE_PROOFS_DOCS_AND_LEDGER_PATHS
 git commit -m "Describe the final recovered behavior and evidence"
-python tools/recovery.py validate --claim CLAIM_UUID --proof-script decomp/experiments/YOUR_TASK/verify.py
+python tools/recovery_validate.py validate --claim CLAIM_UUID --storage SHORT_OWNED_STORAGE --cache SHORT_OWNED_CACHE --certify
 python tools/recovery.py publish --claim CLAIM_UUID
 ```
+
+Текущий [версионированный валидатор](decomp/experiments/validation-policy-80/README.md)
+отделяет изменяемую документацию от защищённых исходников и proofs. `--certify`
+нужен для первого полного исторического прогона; при повторном использовании
+проверенного локального сертификата флаг опускают. Каждый новый verifier должен
+быть зарегистрирован в ledger и выполняется заново. Старый CLI сохраняется для
+воспроизведения исторического процесса.
 
 `validate` создаёт отдельный detached worktree точного committed HEAD, запускает
 setup ссылки на pinned EXE, обязательную полную baseline-сборку, проверку ledger
@@ -191,7 +201,7 @@ manifest/README/ledger и повторите validation. Инструмент н
 каждого merge не требуется. При несовместимых продуктовых решениях уточняет scope.
 При гонке main повторяет `sync → integrate → validate → publish`, без force-push.
 Интеграция здесь — обычный fast-forward push проверенного HEAD в main, **не PR merge**.
-PR и отдельные рабочие ветки в текущем процессе не используются.
+Локальные рабочие ветки допустимы; удалённые рабочие ветки и PR не используются.
 AGENTS/skill описывают workflow, но не разрешают агенту действия вне порученной
 задачи. GitHub права/branch protection инструмент не меняет.
 

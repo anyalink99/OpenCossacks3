@@ -15,8 +15,9 @@ this workflow; no permission or publication authority is inferred from this file
 2. Sync remote main/coordination state. Claim the native VA/owned intervals or a
    narrowly named maintenance resource. Run expensive work through guarded `run`.
    Existing accepted source or conflicting claims must be reused/resolved first.
-   Work directly on local main. Do not create task or personal branches; only
-   main and the service branch recovery-coordination are retained. Parallel
+   Local task branches are allowed (work/niotid/<task> for Niotid). Never push
+   task branches or create their PRs: GitHub retains only main and the service
+   branch recovery-coordination. Integrate the validated result into main. Parallel
    participants use separate clones and shared claims. Validator-owned detached
    worktrees are temporary checkouts, not task branches.
 3. Analyze the pinned binary in a saved local Ghidra project. Every ghidra-rpc
@@ -45,11 +46,14 @@ this workflow; no permission or publication authority is inferred from this file
 6. Update both progress axes in PROGRESS.md and the accepted ledger. Keep README
    to its short summary/navigation; put stage entries in docs/RECOVERY_HISTORY.md
    and detailed evidence in module/experiment guides. Commit reviewable work.
-   Use guarded validate/publish. A stale base must be integrated and revalidated;
+   Use the versioned tools/recovery_validate.py validate route documented in
+   CONTRIBUTING.md, then guarded tools/recovery.py publish. It preserves old code
+   and proofs while allowing the explicit narrative-document set to evolve.
+   A stale base must be integrated and revalidated;
    no reset/stash/force-push shortcuts. Release abandoned claims explicitly.
    For a user-authorized task through publication, integrate upstream, resolve
    ordinary conflicts and publish main autonomously with existing write access.
-   Do not create task branches or PRs. Separate human merge approvals are optional; incompatible product choices
+   Do not publish task branches or create their PRs. Separate human merge approvals are optional; incompatible product choices
    need clarification. This skill grants no authority outside the user's scope.
 
 Runtime requires an owned asset snapshot, copied mutable configuration and owned
