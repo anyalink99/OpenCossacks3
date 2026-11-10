@@ -68,6 +68,30 @@ class Checks(unittest.TestCase):
             else: bad['results'].pop()
             with self.assertRaises(ValueError): p.validate_history_result(bad,['a','b'])
 
+    def test_maintenance_refuses_source_growth_or_installed_changes(self):
+        project = {'pascal_layers':[{'module':'old'}], 'image_base':4194304}
+        ledger = {'functions':[{'va':1,'ranges':[[1,5]]}], 'binary_sha256':'binary',
+                  'index_sha256':'index', 'denominator':2997258, 'indexed_bytes':4,
+                  'experiments':['old.json'], 'experiment_verifiers':{'old.json':'old.py'}}
+        added = copy.deepcopy(ledger)
+        added['experiments'].append('maintenance.json')
+        added['experiment_verifiers']['maintenance.json'] = 'maintenance.py'
+        p.maintenance_contract(project, project, ledger, added)
+        for key,value in [('pascal_layers', project['pascal_layers'] + [{'module':'new'}]),
+                          ('image_base', 123)]:
+            bad = dict(project, **{key:value})
+            with self.assertRaisesRegex(ValueError, 'unchanged installed'):
+                p.maintenance_contract(project, bad, ledger, added)
+        for key,value in [('functions', ledger['functions'] + [{'va':5,'ranges':[[5,8]]}]),
+                          ('indexed_bytes', 7), ('denominator', 1), ('binary_sha256', 'other')]:
+            bad = dict(added, **{key:value})
+            with self.assertRaisesRegex(ValueError, 'unchanged accepted'):
+                p.maintenance_contract(project, project, ledger, bad)
+        bad = copy.deepcopy(added)
+        bad['experiment_verifiers']['maintenance.json'] = 'old.py'
+        with self.assertRaisesRegex(ValueError, 'historical verifier'):
+            p.maintenance_contract(project, project, ledger, bad)
+
 
 def run():
     stream=io.StringIO()

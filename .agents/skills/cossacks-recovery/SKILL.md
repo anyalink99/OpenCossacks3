@@ -49,6 +49,11 @@ this workflow; no permission or publication authority is inferred from this file
    Use the versioned tools/recovery_validate.py validate route documented in
    CONTRIBUTING.md, then guarded tools/recovery.py publish. It preserves old code
    and proofs while allowing the explicit narrative-document set to evolve.
+   For maintenance with unchanged installed project, old source and accepted-code
+   accounting, use --maintenance: preserve accepted history, freshly build the full
+   EXE and run every new verifier. This does not claim historical test reexecution.
+   New installed code/source credit requires full mode. Never automatically start
+   a cold --certify historical audit for a documentation-only maintenance change.
    A stale base must be integrated and revalidated;
    no reset/stash/force-push shortcuts. Release abandoned claims explicitly.
    For a user-authorized task through publication, integrate upstream, resolve

@@ -13,7 +13,22 @@ New files in old source/checker directories are refused unless explicitly review
 new subsystem directories may be appended. Documentation inside old experiment
 directories is still protected because it may be part of frozen evidence.
 
-The complete old obligation set executes in its real, unmodified historical
+Two explicit validation scopes are supported. Both require current preservation,
+a fresh full baseline EXE, ledger, every new verifier and the unchanged exact-HEAD
+guarded publication protocol.
+
+For maintenance, use **--maintenance**. It requires the entire installed project
+and all accepted-code accounting to equal the accepted checkpoint, in addition
+to the source/checker/proof preservation rules above. The checkpoint must already
+be an ancestor of origin/main. Only new experiment/verifier registrations may be
+appended to the ledger, never assigned to an old verifier. This mode cannot accept
+new installed code or source credit. It preserves accepted historical evidence;
+it does NOT execute old behavior tests or create an authenticated execution
+certificate. Reports state this explicitly. New source-data behavior remains a
+fresh mandatory verifier. This avoids replaying years of nested historical tests
+for unchanged code when changing documentation or adding a separately tested frontend.
+
+In full mode (without --maintenance), the complete old obligation set executes in its real, unmodified historical
 checkout through the original flow63 scheduler. It is not executed against a
 current checkout with substituted documents. A history80 certificate is created
 only after successful complete execution, the historical ledger check and stable
@@ -25,10 +40,12 @@ Certificates explicitly distinguish historical reuse from fresh execution.
 From a configured core Python environment, use a short local path (D7 limit):
 
 ```powershell
-python tools/recovery_validate.py validate --claim CLAIM --storage SHORT_OWNED_STORAGE --cache SHORT_OWNED_CACHE --certify
+python tools/recovery_validate.py validate --claim CLAIM --storage SHORT_OWNED_STORAGE --cache SHORT_OWNED_CACHE --maintenance
 ```
 
-Use `--certify` explicitly for the first full historical run. Later runs omit it
+For installed-source/coverage work, omit --maintenance. Use `--certify` explicitly
+for the first full historical run; do not automatically start this expensive audit
+for maintenance. Later full runs omit --certify
 and refuse missing/invalid historical certificates. `audit`, `history` and
 `execute` are diagnostic actions; only `validate` creates the unchanged guarded
 exact-HEAD receipt accepted by `tools/recovery.py publish`. No remote task branch
@@ -37,7 +54,8 @@ runtime/environment inventories and the immutable historical inputs are part of
 the certificate key. Git subprocesses use raw blob line endings, avoiding host
 `core.autocrlf` corruption of historical archives.
 
-The five regression groups cover documentation updates; source/checker/proof/index
+The six regression groups cover documentation updates; source/checker/proof/index
 mutations; deletion/shadow files; layer/ledger/assignment mutations; and incomplete,
-duplicate, failed or wrong-checkpoint execution results. This maintenance change
+duplicate, failed or wrong-checkpoint execution results; and maintenance refusal
+of changed installed layers, source growth, accounting or old verifier assignments. This maintenance change
 earns **zero source credit**. It does not run installed game assets or game entry.

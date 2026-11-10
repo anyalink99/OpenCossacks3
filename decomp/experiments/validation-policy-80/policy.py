@@ -194,6 +194,29 @@ def validate_history_result(result, scripts):
     require(result['full_EXE_sha256'] == load_json(BASE, 'decomp/recovered/project.json')['original_sha256'], 'Historical EXE differs')
 
 
+def maintenance_contract(old_project, project, old_ledger, ledger):
+    """No installed-code change or new source credit may use this narrow route."""
+    require(project == old_project, 'Maintenance requires an unchanged installed project')
+    before = {k:v for k,v in old_ledger.items() if k not in ('experiments', 'experiment_verifiers')}
+    after = {k:v for k,v in ledger.items() if k not in ('experiments', 'experiment_verifiers')}
+    require(before == after, 'Maintenance requires unchanged accepted source and accounting')
+    metadata(old_project, project, old_ledger, ledger)
+
+
+def accepted_history(checked):
+    # This is preservation of already accepted evidence, NOT an execution cache
+    # certificate. Full history execution remains separately available below.
+    git('merge-base', '--is-ancestor', BASE, 'origin/main')
+    maintenance_contract(load_json(BASE, 'decomp/recovered/project.json'),
+                         load_json('HEAD', 'decomp/recovered/project.json'),
+                         load_json(BASE, 'recovery/accepted.json'),
+                         load_json('HEAD', 'recovery/accepted.json'))
+    return dict(mode='accepted-input-preservation', checkpoint=BASE,
+                scripts=checked['historical'], historical_scripts_executed=False,
+                authenticated_execution_certificate=False,
+                protected_inputs_digest=checked['protected_digest'])
+
+
 def history(storage, cache, scripts, certify=False):
     old = checkpoint(storage)
     command([sys.executable, 'tools/recovery.py', 'setup', '--skip-venv'], old, storage/'history-setup.log')
@@ -234,12 +257,12 @@ def history(storage, cache, scripts, certify=False):
     return dict(reused=reused, checkpoint=BASE, scripts=scripts, execution_sha256=SHA(files['execution.json.bin']))
 
 
-def execute(storage, cache, certify=False):
+def execute(storage, cache, certify=False, maintenance=False):
     before = audit()
     logs = ROOT / '.local/policy80'
     logs.mkdir(parents=True, exist_ok=True)
     print('policy80: history and current input audit', flush=True)
-    historic = history(storage, cache, before['historical'], certify)
+    historic = accepted_history(before) if maintenance else history(storage, cache, before['historical'], certify)
     print('policy80: current full baseline', flush=True)
     command([sys.executable,'decomp/decomp.py','mixed','build','--project','recovered'], ROOT, logs/'baseline.log')
     baseline = json.loads((ROOT/'decomp/recovered/build/report.json').read_bytes())
@@ -262,7 +285,9 @@ def execute(storage, cache, certify=False):
     result = dict(passed=True, complete=True, head=before['head'], audit=before,
                   historical=historic, fresh=rows, full_EXE_sha256=baseline['sha256'])
     (logs/'execution.json').write_bytes(ENC(result))
-    print(json.dumps(dict(passed=True, historical=len(before['historical']), fresh=len(rows), reused=historic['reused'])), flush=True)
+    print(json.dumps(dict(passed=True, historical=len(before['historical']), fresh=len(rows),
+                          historical_mode=historic.get('mode', 'authenticated-execution'),
+                          reused=historic.get('reused'))), flush=True)
     return result
 
 
@@ -275,7 +300,11 @@ def main():
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--claim')
     parser.add_argument('--certify', action='store_true')
+    parser.add_argument('--maintenance', action='store_true',
+                        help='Preserve accepted history without replay; refuses installed-source/accounting changes')
     args = parser.parse_args()
+    require(not (args.maintenance and args.certify), 'Maintenance cannot certify historical execution')
+    require(not args.maintenance or args.action in ('execute', 'validate'), 'Maintenance requires execute/validate')
     storage = owned_storage(args.storage)
     cache = args.cache.resolve()
     if args.action == 'audit':
@@ -283,7 +312,7 @@ def main():
     if args.action == 'history':
         print(json.dumps(history(storage,cache,audit()['historical'],args.certify))); return
     if args.action == 'execute':
-        execute(storage,cache,args.certify); return
+        execute(storage,cache,args.certify,args.maintenance); return
     require(args.claim, 'Claim required')
     spec = importlib.util.spec_from_file_location('_policy80_guard', ROOT/'decomp/experiments/validation-flow-63-v3/driver.py')
     adapter = importlib.util.module_from_spec(spec); spec.loader.exec_module(adapter)
@@ -299,6 +328,7 @@ def main():
     commands = [[sys.executable,'tools/recovery.py','setup','--skip-venv'],
                 [sys.executable,script,'execute','--storage',str(storage),'--cache',str(cache)]]
     if args.certify: commands[1].append('--certify')
+    if args.maintenance: commands[1].append('--maintenance')
     receipt = repo.validate(args.claim, commands)
     result = json.loads((Path(receipt['worktree'])/'.local/policy80/execution.json').read_bytes())
     require(result['passed'] and result['complete'] and result['head'] == receipt['head'], 'Incomplete current execution')

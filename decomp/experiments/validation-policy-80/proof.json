@@ -4,6 +4,6 @@
   "functions": [],
   "coverage_credit": 0,
   "checkpoint": "d70085e2cd47c67087fcd80d546ccca5fcffc459",
-  "regressions": {"passed": true, "test_methods": 5, "coverage_credit": 0},
-  "claim": "Versioned documentation boundary and complete immutable historical execution; no code, checker, frozen proof, accepted interval or verifier assignment waiver. Whole current EXE, ledger and all new obligations remain mandatory. Historical certificates require successful complete execution launched by the owned producer and authenticated cache storage."
+  "regressions": {"passed": true, "test_methods": 6, "coverage_credit": 0},
+  "claim": "Versioned documentation boundary preserves accepted code, checker, frozen proof and verifier assignments. Full-history mode requires authenticated complete execution. Explicit maintenance mode instead preserves accepted historical evidence without claiming reexecution, and refuses installed-project, source-accounting or accepted-function changes. Both modes require a fresh whole current EXE, ledger and every new verifier."
 }

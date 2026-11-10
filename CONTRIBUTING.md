@@ -167,16 +167,25 @@ force-push и молчаливый takeover не являются штатным
 python tools/recovery.py ledger
 git add EXPLICIT_SOURCE_PROOFS_DOCS_AND_LEDGER_PATHS
 git commit -m "Describe the final recovered behavior and evidence"
-python tools/recovery_validate.py validate --claim CLAIM_UUID --storage SHORT_OWNED_STORAGE --cache SHORT_OWNED_CACHE --certify
+python tools/recovery_validate.py validate --claim CLAIM_UUID --storage SHORT_OWNED_STORAGE --cache SHORT_OWNED_CACHE --maintenance
 python tools/recovery.py publish --claim CLAIM_UUID
 ```
 
 Текущий [версионированный валидатор](decomp/experiments/validation-policy-80/README.md)
-отделяет изменяемую документацию от защищённых исходников и proofs. `--certify`
-нужен для первого полного исторического прогона; при повторном использовании
-проверенного локального сертификата флаг опускают. Каждый новый verifier должен
-быть зарегистрирован в ledger и выполняется заново. Старый CLI сохраняется для
-воспроизведения исторического процесса.
+отделяет изменяемую документацию от защищённых исходников и proofs. Пример выше —
+узкий режим обслуживания: `--maintenance` отказывает при изменении прежних
+исходников/checkers, установленного project.json, принятых функций и счётчиков.
+Он проверяет сохранность ранее принятой истории, но не переисполняет старые
+поведенческие тесты и не создаёт сертификат их исполнения. Полный текущий EXE,
+ledger и **все новые verifiers** выполняются заново; новые результаты нельзя
+приписать старому verifier. Этот режим подходит для документации и нового
+проверенного frontend без изменения установленного кода, как source-data EPSILON2.
+
+Для нового покрытия/изменения установленных слоёв уберите `--maintenance`.
+Полная историческая проверка использует существующий локальный сертификат;
+если его нет, `--certify` явно запускает дорогой полный исторический прогон.
+Не запускайте его автоматически для обслуживания. Новый verifier всегда
+регистрируется в ledger и выполняется заново. Старый CLI сохранён.
 
 `validate` создаёт отдельный detached worktree точного committed HEAD, запускает
 setup ссылки на pinned EXE, обязательную полную baseline-сборку, проверку ledger

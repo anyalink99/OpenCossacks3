@@ -1,4 +1,4 @@
-"""Fresh policy tests and current preservation audit; no historical result waiver."""
+"""Fresh preservation and mode-boundary tests; historical execution scope is explicit."""
 import json
 from pathlib import Path
 import checks
