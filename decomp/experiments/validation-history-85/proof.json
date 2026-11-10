@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "module": "validation-history-85",
+  "functions": [],
+  "coverage_credit": 0,
+  "checkpoint": "d70085e2cd47c67087fcd80d546ccca5fcffc459",
+  "regressions": {
+    "passed": true,
+    "test_methods": 17,
+    "coverage_credit": 0
+  },
+  "claim": "Historical execution keys actual immutable-checkpoint runtime and producer rules. Current-only implementation additions do not invalidate history. Legacy promotion requires authenticated complete pinned-policy evidence and identical actual dependencies; cold misses require explicit certification. Current full EXE, ledger and new verifiers remain mandatory."
+}

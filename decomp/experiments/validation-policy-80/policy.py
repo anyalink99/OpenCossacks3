@@ -220,43 +220,12 @@ def accepted_history(checked):
 
 
 def history(storage, cache, scripts, certify=False):
-    old = checkpoint(storage)
-    command([sys.executable, 'tools/recovery.py', 'setup', '--skip-venv'], old, storage/'history-setup.log')
-    sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
-    import fixed_image_cached
-    import importlib
-    engine = importlib.import_module('_c3_validation54.engine')
-    Store = importlib.import_module('_c3_validation54.store').Store
-    store = Store(cache)
-    # No plaintext receipt or previous incomplete run can become a certificate.
-    # Source runtime is identical at BASE by audit; all current tool/runtime bytes
-    # are still part of the key, including new frontend implementation.
-    runtime = engine.runtime()
-    key = dict(schema=1, checkpoint=BASE, tree=tree(BASE), scripts=scripts,
-               runtime=runtime, policy_sha256=SHA(Path(__file__).read_bytes()))
-    identity = store.key('history80', key)
-    hit = store.read(store.root/'entries/history80'/identity, 'history80', identity, key)
-    if hit is None:
-        require(certify, 'No authenticated history80: explicitly use --certify for a full historical run')
-        def produce():
-            print('policy80: full immutable historical execution', flush=True)
-            command([sys.executable, 'tools/recovery_flow.py', 'execute', '--cache', str(cache),
-                     '--storage', str(storage/'historical-runs'), '--workers', '1', '--allow-cold-history'],
-                    old, storage/'history-execution.log')
-            result = json.loads((old/'.local/flow63-execution.json').read_bytes())
-            validate_history_result(result, scripts)
-            command([sys.executable, 'tools/recovery.py', 'ledger', '--check'], old, storage/'history-ledger.log')
-            audit(old, BASE)
-            require(engine.runtime() == runtime, 'Runtime changed during historical execution')
-            return result, {'execution.json.bin':ENC(result)}
-        value, files, reused = store.get('history80', key, produce)
-    else:
-        value, files = hit
-        reused = True
-    validate_history_result(value, scripts)
-    require(json.loads(files['execution.json.bin']) == value, 'Historical certificate payload differs')
-    audit(old, BASE)
-    return dict(reused=reused, checkpoint=BASE, scripts=scripts, execution_sha256=SHA(files['execution.json.bin']))
+    # Versioned cache dependency fix; proof rules and current obligations stay here.
+    path = ROOT/'decomp/experiments/validation-history-85/cache.py'
+    spec = importlib.util.spec_from_file_location('_policy80_history85', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.history(sys.modules[__name__], storage, cache, scripts, certify)
 
 
 def execute(storage, cache, certify=False, maintenance=False):
