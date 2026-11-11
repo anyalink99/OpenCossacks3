@@ -1800,3 +1800,26 @@ Borrowed prefix контекста104 байта, matrix value64, vectors8/16 н
 игрового entry, фабрик, естественного кадра или native owning lifetime. В Git
 входят только исходники, проверяющий код, доказательства и документация; продукты
 компиляции, журналы и машинные пути остаются локальными.
+
+## Texture user registration86 — 11 ноября 2026
+
+Два полных метода `004F051C` / `004F0528`, **18 indexed/full bytes**, вне индекса
+0. [Модуль](../decomp/recovered/pascal-texture-users-86/README.md) устраняет две
+opaque native-границы учёта пользователей текстуры. Список, владельцы и их lifetime
+остаются native; view совместим с префиксом TCollectionItem и не является owning.
+Новые тела установлены в recovered/project.json; исходные archive declarations
+и старые frozen proofs не менялись.
+
+[Proof](../decomp/experiments/texture-users-86/proof.json): существующие строгие
+Pascal/MAP/CFG/relocation/ownership checkers, 12 отрицательных случаев и 46
+проверок настоящего D7 layout/RTL. Сохраняются forwarding nil, duplicates и
+первое удаление из списка. Native alignment вне обоих 9-байтовых тел не засчитан.
+
+[Правка исходника](../decomp/experiments/texture-users-86/edit-demo.json) использует
+существующий material caller: Notify вместо Registered управляет подписками.
+Ровно два байта полного EXE меняются; новые адаптеры остаются byte-exact, и
+настоящий caller вызывает их в обоих образах. **336 вызовов /491 948 проверок**:
+24 случая flags/owner/lookup на образ, nil/duplicate/high-bit pointers, порядок
+списков, SP/FS/nonvolatile, guards и неизменность mapped image. List/string
+границы используют реальные fixture RTL adapters; lookup/change явно modeled.
+Это не проверка native owner/destructor, renderer или естественной игры.

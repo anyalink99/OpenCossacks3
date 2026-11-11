@@ -140,6 +140,8 @@
     "decomp/experiments/source-data-79/proof.json": "decomp/experiments/source-data-79/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
+    "decomp/experiments/texture-users-86/edit-demo.json": "decomp/experiments/texture-users-86/edit_demo.py",
+    "decomp/experiments/texture-users-86/proof.json": "decomp/experiments/texture-users-86/verify.py",
     "decomp/experiments/validation-cache-54/proof.json": "decomp/experiments/validation-cache-54/verify.py",
     "decomp/experiments/validation-cutoff-77/proof.json": "decomp/experiments/validation-cutoff-77/verify.py",
     "decomp/experiments/validation-dag-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
@@ -285,6 +287,8 @@
     "decomp/experiments/source-data-79/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
+    "decomp/experiments/texture-users-86/edit-demo.json",
+    "decomp/experiments/texture-users-86/proof.json",
     "decomp/experiments/validation-cache-54/proof.json",
     "decomp/experiments/validation-cutoff-77/proof.json",
     "decomp/experiments/validation-dag-01/proof.json",
@@ -12298,6 +12302,44 @@
         ]
       ],
       "va": 5176464
+    },
+    {
+      "indexed_ranges": [
+        [
+          5178652,
+          5178661
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/texture-users-86/proof.json",
+        "recovered/project.json:set139"
+      ],
+      "ranges": [
+        [
+          5178652,
+          5178661
+        ]
+      ],
+      "va": 5178652
+    },
+    {
+      "indexed_ranges": [
+        [
+          5178664,
+          5178673
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/texture-users-86/proof.json",
+        "recovered/project.json:set139"
+      ],
+      "ranges": [
+        [
+          5178664,
+          5178673
+        ]
+      ],
+      "va": 5178664
     },
     {
       "indexed_ranges": [
@@ -132931,11 +132973,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 25.90784643831128,
-    "full_proved_bytes": 790501,
-    "indexed_bytes": 776525,
+    "byte_percentage": 25.90844698721298,
+    "full_proved_bytes": 790519,
+    "indexed_bytes": 776543,
     "outside_index_bytes": 13976,
-    "unique_bodies": 7032,
-    "unique_indexed_bodies": 6974
+    "unique_bodies": 7034,
+    "unique_indexed_bodies": 6976
   }
 }

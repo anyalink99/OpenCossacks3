@@ -1,0 +1,39 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 2,
+  "changed_vas": [
+    5174006,
+    5174029
+  ],
+  "edit": "Existing caller gates both subscriptions by Notify instead of Registered; new adapters remain byte-exact",
+  "edited_sha256": "360b687ac98a549ce9a5401cae3900b0d9ae705332c4478a629b97efd996c99d",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "entry_executed": false,
+    "game_executed": false,
+    "native_list_implementations_modeled": true,
+    "results": [
+      {
+        "caller_policy_witness": 10,
+        "checks": 245974,
+        "entry_executed": false,
+        "installed_invocations": 168,
+        "modeled_native_list_calls": 156
+      },
+      {
+        "caller_policy_witness": 1,
+        "checks": 245974,
+        "entry_executed": false,
+        "installed_invocations": 168,
+        "modeled_native_list_calls": 156
+      }
+    ],
+    "scope": "Actual installed 9-byte entrypoints and existing 107-byte material caller, real fixture TList and string adapters, explicit lookup/change models, nil/duplicate/high-bit pointers, all registration/notification flag combinations, SP/FS/nonvolatile registers, guarded borrowed buffers and whole mapped-image preservation. The caller policy changes; the new adapters stay byte-exact. Native owner/list lifetime and natural game behavior are untested."
+  },
+  "module": "texture-users86-full-EXE-source-edit",
+  "schema": 1
+}
