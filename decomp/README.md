@@ -1014,3 +1014,11 @@ untested. Fresh camera_contract also passed105 actual layout checks.
 [API, types, ownership and editing](recovered/pascal-script-map-81/README.md)
 and [proof scope](experiments/script-map-81/README.md). Unmatched methods
 and SynEdit79 remain native/deferred with zero added credit. No source push.
+
+
+### Asset resources88 — 11 ноября 2026
+
+[Редактируемый модуль](recovered/pascal-assets-88/README.md) и
+[полное доказательство](experiments/asset-resources-88/README.md):190 тел,
+25 539 новых indexed bytes. Уникальный итог26,760525787%; актуальные две оси
+и оставшиеся native-зависимости приведены в [PROGRESS](../PROGRESS.md).

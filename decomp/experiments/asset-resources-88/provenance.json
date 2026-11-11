@@ -1,0 +1,34 @@
+{
+  "snapshot": "retained GLScene svn-2005-06-30 survey",
+  "source_file": "Source/FileFormats/DXTC.pas",
+  "original_sha256": "8a42b5a0996e42897dc3785ea6841db8bbd785ee67d1aa7577c2d637a43f2793",
+  "port_changes": [
+    "unit name DXTC88",
+    "explicit pinned compiler checks disabled",
+    "SysUtils byte-array types instead of unused VectorGeometry dependency",
+    "expose existing DecodeColor565 declaration",
+    "Native DXT1 omits the upstream transparency output argument and its two assignments: RET4, height at EBP+8",
+    "Native D7 local declaration order retained to reproduce stack slots; no stack/register normalization"
+  ],
+  "source_credit_requires_fresh_native_proof": true,
+  "bitmap_source": {
+    "file": "Source/GLGraphics.pas",
+    "sha256": "03d6927e4fae183b1271015e3af6d3f78c143cd3bb2071418dfd1662b4d90de3",
+    "scope": "AssignFrom32BitsBitmap, ReadPixels, GrayScaleToNormalMap, IsFloat predicate; original algorithm with explicit retained native dependencies",
+    "authors": "GLScene Project, http://glscene.org; GrayScaleToNormalMap Eric Grange 2003-05-13"
+  },
+  "octree_geometry": {
+    "file": "Source/Base/Octree.pas",
+    "sha256": "19823608fc0bd603b1da7f1468c30b81cdb76505d6a109988f318a8402b8e03b",
+    "scope": "Pure geometry and borrowed native octree queries; native shared scratch TList is retained, no tree/mesh owning allocation or destruction",
+    "port_changes": [
+      "explicit pinned compiler checks",
+      "separate names for record-result and output-argument vector subtraction boundaries",
+      "25 geometry predicates and borrowed tree/query methods retained; unported ownership/mesh methods remain native",
+      "Native result nodes use shared global902ED4 custom list; original per-object dynamic ResultArray is absent. Native MeshCount stays at48 and triangleFiler at52; native vertex data pointer is at36."
+    ],
+    "known_legacy_limit": "General tri_tri_intersect ignores the coplanar COMPUTE_INTERVALS return and reads uninitialized interval locals; use the separate coplanar API for defined coplanar results. Native bytes and behavior are retained."
+  },
+  "native_reconstruction": "Other units are native function/RTTI/CFG reconstruction; imported accepted units are unchanged; rejected temporary source is not installed.",
+  "texture_definitions": "Native4ED970 full1909-byte function, class/enum/float/default/import-cell reconstruction. Cube face metadata assignment is unconditional, file IO conditional; stream/file ownership is explicit in the registry. Native resource reader870BDC is deferred after bounded real-type/local-storage probes, and takes TStream."
+}

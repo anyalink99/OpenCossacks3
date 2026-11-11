@@ -1,0 +1,815 @@
+[
+  {
+    "symbol": "DXTC88.DecodeColor565",
+    "va": 8968684
+  },
+  {
+    "symbol": "DXTC88.DecodeDXT1toBitmap32",
+    "va": 8968724
+  },
+  {
+    "symbol": "DXTC88.DecodeDXT3toBitmap32",
+    "va": 8969416
+  },
+  {
+    "symbol": "DXTC88.DecodeDXT5toBitmap32",
+    "va": 8970136
+  },
+  {
+    "symbol": "DDSBuffers88.SharedBufferEnabled",
+    "va": 8968440
+  },
+  {
+    "symbol": "DDSBuffers88.SetSharedBufferEnabled",
+    "va": 8968448
+  },
+  {
+    "symbol": "DDSBuffers88.ReleaseSharedData",
+    "va": 8968456
+  },
+  {
+    "symbol": "DDSBuffers88.SharedBuffer",
+    "va": 8968492
+  },
+  {
+    "symbol": "DDSBuffers88.ResizeSharedData",
+    "va": 8968500
+  },
+  {
+    "symbol": "DDSBuffers88.TDdsImageView.ReleaseLocalData",
+    "va": 8972144
+  },
+  {
+    "symbol": "DDSBuffers88.TDdsImageView.Data",
+    "va": 8973476
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleView.SetWeight",
+    "va": 8839520
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleView.SetName",
+    "va": 8839540
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleView.SetKind",
+    "va": 8839568
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleView.SetAnimationName",
+    "va": 8839604
+  },
+  {
+    "symbol": "AnimationCatalog88.TCyclesView.Item",
+    "va": 8840544
+  },
+  {
+    "symbol": "AnimationCatalog88.TCyclesView.TotalWeight",
+    "va": 8840684
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleCatalogView.Count",
+    "va": 8841936
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleCatalogView.Item",
+    "va": 8841216
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleCatalogView.Transition",
+    "va": 8841256
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleCatalogView.Find",
+    "va": 8842040
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleCatalogView.FindIndex",
+    "va": 8842072
+  },
+  {
+    "symbol": "AnimationCatalog88.TCycleCatalogView.RebuildNames",
+    "va": 8842248
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SetAmbientSound",
+    "va": 8844280
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SetStartSound",
+    "va": 8844320
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SetStopSound",
+    "va": 8844360
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.CurrentName",
+    "va": 8842816
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.TransitionName",
+    "va": 8844908
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.ActiveCycle",
+    "va": 8845120
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.ActiveItem",
+    "va": 8845136
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.ActiveRepeat",
+    "va": 8845152
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SeekTransition",
+    "va": 8844400
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SeekCurrent",
+    "va": 8844496
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.FinishCurrent",
+    "va": 8844948
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.FinishTransition",
+    "va": 8845032
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.PlayNative",
+    "va": 8846576
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.QueueCycle",
+    "va": 8845212
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SetCycle",
+    "va": 8845512
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SetCycleDirect",
+    "va": 8846132
+  },
+  {
+    "symbol": "AnimationCatalog88.NextFraction",
+    "va": 8839052
+  },
+  {
+    "symbol": "AnimationCatalog88.NextHalfFraction",
+    "va": 8839124
+  },
+  {
+    "symbol": "AnimationCatalog88.RandomLimit",
+    "va": 8839204
+  },
+  {
+    "symbol": "AnimationCatalog88.SetAnimationSeed",
+    "va": 8839232
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.CopyFrom",
+    "va": 8844788
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.QueueByName",
+    "va": 8845168
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SetByName",
+    "va": 8845460
+  },
+  {
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SetDirectByName",
+    "va": 8846088
+  },
+  {
+    "symbol": "BitmapAssets88.TBitmap32View.AssignFrom32BitsBitmap",
+    "va": 4990248
+  },
+  {
+    "symbol": "BitmapAssets88.TBitmap32View.ReadPixels",
+    "va": 4991848
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 4992633,
+    "owner_bound": "indexed_chunks",
+    "symbol": "BitmapAssets88.TBitmap32View.GrayScaleToNormalMap",
+    "va": 4991928
+  },
+  {
+    "symbol": "BitmapAssets88.IsFloatTextureFormat",
+    "va": 4991360
+  },
+  {
+    "symbol": "BitmapAssets88.TBitmap32View.RegisterTextureSimple",
+    "va": 4991328
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 4991846,
+    "owner_bound": "indexed_chunks",
+    "symbol": "BitmapAssets88.TBitmap32View.RegisterTexture",
+    "va": 4991396
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8968670,
+    "symbol": "DDSBuffers88.IsDDSFile",
+    "va": 8968580
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8972256,
+    "owner_bound": "indexed_chunks",
+    "symbol": "DDSBuffers88.TDdsImageView.LoadFromFile",
+    "va": 8972172
+  },
+  {
+    "symbol": "ResourceFade88.TResourceFadeView.ReadFromStream",
+    "va": 8831348
+  },
+  {
+    "symbol": "ResourceFade88.TResourceFadeView.WriteToStream",
+    "va": 8832276
+  },
+  {
+    "symbol": "ResourceFade88.TResourceFadeView.SetActive",
+    "va": 8835868
+  },
+  {
+    "symbol": "ResourceFade88.TResourceFadeView.Advance",
+    "va": 8835976
+  },
+  {
+    "symbol": "ResourceFade88.TResourceFadeView.Tick",
+    "va": 8833244
+  },
+  {
+    "symbol": "OctreeGeometry88.CheckPointInTriangle",
+    "va": 5190624
+  },
+  {
+    "symbol": "OctreeGeometry88.ClosestPointOnLine",
+    "va": 5190888
+  },
+  {
+    "symbol": "OctreeGeometry88.ClosestPointOnTriangleEdge",
+    "va": 5191084
+  },
+  {
+    "symbol": "OctreeGeometry88.HitBoundingBox",
+    "va": 5191320
+  },
+  {
+    "symbol": "OctreeGeometry88.EDGE_EDGE_TEST",
+    "va": 5191724
+  },
+  {
+    "symbol": "OctreeGeometry88.EDGE_AGAINST_TRI_EDGES",
+    "va": 5192184
+  },
+  {
+    "symbol": "OctreeGeometry88.POINT_IN_TRI",
+    "va": 5192300
+  },
+  {
+    "symbol": "OctreeGeometry88.coplanar_tri_tri",
+    "va": 5192724
+  },
+  {
+    "symbol": "OctreeGeometry88.ISECT",
+    "va": 5192972
+  },
+  {
+    "symbol": "OctreeGeometry88.COMPUTE_INTERVALS",
+    "va": 5193028
+  },
+  {
+    "symbol": "OctreeGeometry88.SORT",
+    "va": 5193336
+  },
+  {
+    "symbol": "OctreeGeometry88.tri_tri_intersect",
+    "va": 5193368
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.GetMidPoint",
+    "va": 5194580
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.GetExtent",
+    "va": 5194620
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.PointInNode",
+    "va": 5195244
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.SphereInNode",
+    "va": 5195324
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.TriIntersectNode",
+    "va": 5195744
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.WalkSphereToLeaf",
+    "va": 5195460
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.WalkSphereToLeafx",
+    "va": 5195508
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.WalkRayToLeaf",
+    "va": 5195600
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.WalkRayToLeafx",
+    "va": 5195648
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.WalkTriToLeaf",
+    "va": 5196016
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.WalkTriToLeafx",
+    "va": 5196068
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.RayCastIntersect",
+    "va": 5196228
+  },
+  {
+    "symbol": "OctreeGeometry88.TOctreeGeometryView.SphereSweepIntersect",
+    "va": 5196660
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 5171953,
+    "owner_bound": "indexed_chunks",
+    "symbol": "MaterialDefinitions88.TTextureLibraryItemView.ReadNode",
+    "va": 5171828
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 5187054,
+    "owner_bound": "indexed_chunks",
+    "symbol": "MaterialDefinitions88.TTexturePacketDefinitionView.ReadNode",
+    "va": 5186956
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 5173326,
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.ReadNode",
+    "va": 5172876
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8729263,
+    "symbol": "WaterDefinitions88.TWaterCollectionView.ReadNode",
+    "va": 8728912
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8832038,
+    "owner_bound": "indexed_chunks",
+    "symbol": "ResourceFade88.TResourceFadeView.ReadNode",
+    "va": 8831556
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8832775,
+    "owner_bound": "indexed_chunks",
+    "symbol": "ResourceFade88.TResourceFadeView.WriteNode",
+    "va": 8832484
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8844151,
+    "owner_bound": "indexed_chunks",
+    "symbol": "AnimationCatalog88.TAnimationControllerView.ApplyCycle",
+    "va": 8843832
+  },
+  {
+    "symbol": "ScriptResourceAPI88.EffectSourcePFXBurst",
+    "va": 7209880
+  },
+  {
+    "symbol": "ScriptResourceAPI88.EffectSourcePFXIsotropicExplosion",
+    "va": 7209920
+  },
+  {
+    "symbol": "ScriptResourceAPI88.EffectSourcePFXRingExplosion",
+    "va": 7209964
+  },
+  {
+    "symbol": "ScriptResourceAPI88.EffectSourcePFXRingExplosionXY",
+    "va": 7210008
+  },
+  {
+    "symbol": "ScriptResourceAPI88.EffectFireFXIsotropicExplosion",
+    "va": 7210144
+  },
+  {
+    "symbol": "ScriptResourceAPI88.EffectFireFXRingExplosion",
+    "va": 7210212
+  },
+  {
+    "symbol": "ScriptResourceAPI88.GetOrCreatePFXManager",
+    "va": 7203528
+  },
+  {
+    "symbol": "ScriptResourceAPI88.GetPFXManagerType",
+    "va": 7203612
+  },
+  {
+    "symbol": "ScriptResourceAPI88.SetPFXManagerType",
+    "va": 7203692
+  },
+  {
+    "symbol": "ScriptResourceAPI88.GetPFXPerlinBlendingMode",
+    "va": 7204632
+  },
+  {
+    "symbol": "ScriptResourceAPI88.SetPFXPerlinBlendingMode",
+    "va": 7204720
+  },
+  {
+    "symbol": "ScriptResourceAPI88.GetPFXPerlinColorMode",
+    "va": 7205644
+  },
+  {
+    "symbol": "ScriptResourceAPI88.SetPFXPerlinColorMode",
+    "va": 7205736
+  },
+  {
+    "symbol": "ScriptResourceAPI88.GetPFXPerlinSpritesPerTexture",
+    "va": 7206760
+  },
+  {
+    "symbol": "ScriptResourceAPI88.SetPFXPerlinSpritesPerTexture",
+    "va": 7206852
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingItemView.SetLibName",
+    "va": 5171324
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingItemView.SetHandleRequested",
+    "va": 5171428
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingItemView.Assign",
+    "va": 5171596
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingItemView.Apply",
+    "va": 5171664
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingItemView.Unapply",
+    "va": 5171772
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingItemView.PrepareBuildList",
+    "va": 5172004
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingCollectionView.Clear",
+    "va": 5172264
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingCollectionView.Item",
+    "va": 5172276
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingCollectionView.Assign",
+    "va": 5172200
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingCollectionView.Unapply",
+    "va": 5172424
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingCollectionView.ReadNode",
+    "va": 5172484
+  },
+  {
+    "symbol": "ShaderTextureBindings88.TShaderBindingCollectionView.PrepareBuildList",
+    "va": 5172588
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8842646,
+    "symbol": "AnimationCatalog88.TCycleCatalogView.ReadNode",
+    "va": 8842452
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8847237,
+    "owner_bound": "indexed_chunks",
+    "symbol": "AnimationCatalog88.TAnimationControllerView.SaveToStream",
+    "va": 8846960
+  },
+  {
+    "symbol": "CliffMeshResources88.TCliffMeshResourceView.ApplyMargins",
+    "va": 8714300
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.Assign",
+    "va": 8849620
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.AddMaterial",
+    "va": 8849660
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.AddEmpty",
+    "va": 8849780
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8850103,
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.UpdateMaterial",
+    "va": 8849896
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.MaterialName",
+    "va": 8850104
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.Clear",
+    "va": 8850164
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.Material",
+    "va": 8850220
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.IsValidIndex",
+    "va": 8850264
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.ReleaseUnused",
+    "va": 8851548
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.ReleaseAll",
+    "va": 8851656
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.PrepareRequested",
+    "va": 8851736
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.ClearRequests",
+    "va": 8851816
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.LoadFileIfExists",
+    "va": 8851868
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.Count",
+    "va": 8852136
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemView.Load",
+    "va": 8852168
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemView.Unload",
+    "va": 8852212
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemView.Release",
+    "va": 8852228
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemView.AssignResource",
+    "va": 8852240
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemView.SetActive",
+    "va": 8852252
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemView.SetFileName",
+    "va": 8852280
+  },
+  {
+    "symbol": "MaterialResourceCache88.TResourceMaterialItemsView.Item",
+    "va": 5180388
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.ResolveCycle",
+    "va": 8855272
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.ResolveDec",
+    "va": 8855320
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.ResolveInc",
+    "va": 8855368
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.ResolveStart",
+    "va": 8855416
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.ResolveStop",
+    "va": 8855464
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.ResolveTLeft",
+    "va": 8855512
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.ResolveTRight",
+    "va": 8855560
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.ResolveIdle",
+    "va": 8857780
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.ResolveIdleStop",
+    "va": 8857828
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.ResolveIdleTurnLeft",
+    "va": 8857876
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.ResolveIdleTurnRight",
+    "va": 8857924
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.ResolveForward",
+    "va": 8857972
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.ResolveBackward",
+    "va": 8858020
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.ResolveLeft",
+    "va": 8858068
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.ResolveRight",
+    "va": 8858116
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.Item",
+    "va": 8855856
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.AddNew",
+    "va": 8855808
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.Clear",
+    "va": 8855844
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.HasPoints",
+    "va": 8856112
+  },
+  {
+    "symbol": "MovementResources88.TMovementPresetResourceView.Sort",
+    "va": 8855920
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8856759,
+    "symbol": "MovementResources88.TMovementPresetResourceView.ReadNode",
+    "va": 8856196
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.Next",
+    "va": 8856124
+  },
+  {
+    "symbol": "MovementResources88.TMovementInfoResourceView.Previous",
+    "va": 8856168
+  },
+  {
+    "symbol": "MovementResources88.TMovementProfileLibraryView.Add",
+    "va": 8857244
+  },
+  {
+    "symbol": "MovementResources88.TMovementProfileLibraryView.Clear",
+    "va": 8857280
+  },
+  {
+    "symbol": "MovementResources88.TMovementProfileLibraryView.Item",
+    "va": 8857300
+  },
+  {
+    "symbol": "MovementResources88.TMovementProfileLibraryView.Find",
+    "va": 8857352
+  },
+  {
+    "symbol": "MovementResources88.TMovementProfileLibraryView.ReadNode",
+    "va": 8857416
+  },
+  {
+    "symbol": "MovementResources88.TMovementProfileLibraryView.LoadFromFile",
+    "va": 8857484
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 5185627,
+    "symbol": "MaterialResourceCache88.TResourceLibraryView.AddTextureMaterial",
+    "va": 5185268
+  },
+  {
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.SetTextureLibrary",
+    "va": 5173680
+  },
+  {
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.SetTextureName",
+    "va": 5173744
+  },
+  {
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.SetLibTexture",
+    "va": 5173836
+  },
+  {
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.SetMaterialLibrary",
+    "va": 5173932
+  },
+  {
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.ClearLibReferences",
+    "va": 5174268
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.SetSharedOwner",
+    "va": 8851928
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 5169381,
+    "symbol": "TextureDefinitions88.TTextureDefinitionView.ReadNode",
+    "va": 5167472
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8850395,
+    "symbol": "MaterialResourceCache88.TMaterialResourceView.LoadFromFile",
+    "va": 8850300
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemView.Assign",
+    "va": 8852612
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemsView.Item",
+    "va": 8852684
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8852863,
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemsView.Find",
+    "va": 8852724
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8852981,
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemsView.Resolve",
+    "va": 8852864
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemsView.AddResource",
+    "va": 8853112
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8853231,
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemsView.LoadFromFile",
+    "va": 8853136
+  },
+  {
+    "native_has_finally": true,
+    "owned_upper": 8853447,
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemsView.ReadDefinitions",
+    "va": 8853232
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemsView.UnloadAll",
+    "va": 8853532
+  },
+  {
+    "symbol": "MaterialResourceCache88.TMaterialResourceItemsView.ReleaseAll",
+    "va": 8853576
+  }
+]

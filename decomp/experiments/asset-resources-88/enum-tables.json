@@ -1,0 +1,240 @@
+[
+  {
+    "native_variable": 9394808,
+    "role": "Retained native immutable enum-name table, source zero initializer is not installed",
+    "strings": [
+      "bmOpaque",
+      "bmTransparency",
+      "bmAdditive",
+      "bmAlphaTest50",
+      "bmAlphaTest100",
+      "bmModulate"
+    ],
+    "symbol": "MaterialDefinitions88.BlendNames",
+    "width": 24
+  },
+  {
+    "native_variable": 9394832,
+    "role": "Retained native immutable enum-name table, source zero initializer is not installed",
+    "strings": [
+      "fcBufferDefault",
+      "fcCull",
+      "fcNoCull"
+    ],
+    "symbol": "MaterialDefinitions88.CullNames",
+    "width": 12
+  },
+  {
+    "native_variable": 9394844,
+    "role": "Retained native immutable enum-name table, source zero initializer is not installed",
+    "strings": [
+      "moIgnoreFog",
+      "moNoLighting"
+    ],
+    "symbol": "MaterialDefinitions88.OptionNames",
+    "width": 8
+  },
+  {
+    "native_variable": 9415972,
+    "role": "Retained native fade flag names; source table is not installed",
+    "strings": [
+      "foIn",
+      "foOut",
+      "foFreeze"
+    ],
+    "symbol": "ResourceFade88.FadeOptionNames",
+    "width": 12
+  },
+  {
+    "native_cell": 9420276,
+    "native_variable": 9413932,
+    "role": "Native enum names and imported cell retained; no source data installed or credited",
+    "strings": [
+      "pfxNone",
+      "pfxPerlin",
+      "pfxFire",
+      "pfxTracer",
+      "pfxThor",
+      "pfxFountain",
+      "pfxTrail",
+      "pfxAtmosphere",
+      "pfxSprite",
+      "pfxAnimatedSprite"
+    ],
+    "symbol": "ScriptResourceNames88.ManagerTypeNames",
+    "width": 40
+  },
+  {
+    "native_cell": 9422424,
+    "native_variable": 9394808,
+    "role": "Native enum names and imported cell retained; no source data installed or credited",
+    "strings": [
+      "bmOpaque",
+      "bmTransparency",
+      "bmAdditive",
+      "bmAlphaTest50",
+      "bmAlphaTest100",
+      "bmModulate"
+    ],
+    "symbol": "ScriptResourceNames88.ParticleBlendNames",
+    "width": 24
+  },
+  {
+    "native_cell": 9419840,
+    "native_variable": 9416572,
+    "role": "Native enum names and imported cell retained; no source data installed or credited",
+    "strings": [
+      "scmFade",
+      "scmInner",
+      "scmOuter",
+      "scmNone"
+    ],
+    "symbol": "ScriptResourceNames88.ParticleColorNames",
+    "width": 16
+  },
+  {
+    "native_cell": 9421448,
+    "native_variable": 9416588,
+    "role": "Native enum names and imported cell retained; no source data installed or credited",
+    "strings": [
+      "sptOne",
+      "sptFour"
+    ],
+    "symbol": "ScriptResourceNames88.ParticleSpriteNames",
+    "width": 8
+  },
+  {
+    "native_variable": 9394588,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "tcDefault",
+      "tcNone",
+      "tcStandard",
+      "tcHighQuality",
+      "tcHighSpeed"
+    ],
+    "symbol": "TextureDefinitions88.CompressionNames",
+    "width": 20
+  },
+  {
+    "native_variable": 9394608,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "tfNone",
+      "tfIsotropic",
+      "tfAnisotropic",
+      "tfAnisotropic4x",
+      "tfAnisotropic8x",
+      "tfAnisotropic16x"
+    ],
+    "symbol": "TextureDefinitions88.QualityNames",
+    "width": 24
+  },
+  {
+    "native_variable": 9394668,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "tmmUser",
+      "tmmObjectLinear",
+      "tmmEyeLinear",
+      "tmmSphere",
+      "tmmCubeMapReflection",
+      "tmmCubeMapNormal",
+      "tmmCubeMapLight0",
+      "tmmEyePlane",
+      "tmmCubeMapCamera"
+    ],
+    "symbol": "TextureDefinitions88.MappingNames",
+    "width": 36
+  },
+  {
+    "native_variable": 9394632,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "tiaDefault",
+      "tiaAlphaFromIntensity",
+      "tiaSuperBlackTransparent",
+      "tiaLuminance",
+      "tiaLuminanceSqrt",
+      "tiaOpaque",
+      "tiaTopLeftPointColorTransparent",
+      "tiaInverseLuminance",
+      "tiaInverseLuminanceSqrt"
+    ],
+    "symbol": "TextureDefinitions88.AlphaNames",
+    "width": 36
+  },
+  {
+    "native_cell": 9423396,
+    "native_variable": 9417292,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "maNearest",
+      "maLinear"
+    ],
+    "symbol": "TextureDefinitionData88.MagNames",
+    "width": 8
+  },
+  {
+    "native_cell": 9419668,
+    "native_variable": 9417268,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "miNearest",
+      "miLinear",
+      "miNearestMipmapNearest",
+      "miLinearMipmapNearest",
+      "miNearestMipmapLinear",
+      "miLinearMipmapLinear"
+    ],
+    "symbol": "TextureDefinitionData88.MinNames",
+    "width": 24
+  },
+  {
+    "native_variable": 9394704,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "tfDefault",
+      "tfRGB",
+      "tfRGBA",
+      "tfRGB16",
+      "tfRGBA16",
+      "tfAlpha",
+      "tfLuminance",
+      "tfLuminanceAlpha",
+      "tfIntensity",
+      "tfDepth",
+      "tfDepth16",
+      "tfDepth24",
+      "tfNormalMap",
+      "tfRGBAFloat16",
+      "tfRGBAFloat32"
+    ],
+    "symbol": "TextureDefinitions88.FormatNames",
+    "width": 60
+  },
+  {
+    "native_variable": 9394764,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "tmDecal",
+      "tmModulate",
+      "tmBlend",
+      "tmReplace"
+    ],
+    "symbol": "TextureDefinitions88.ModeNames",
+    "width": 16
+  },
+  {
+    "native_variable": 9394780,
+    "role": "Retained native immutable texture enum names; full payload checked, source zero table not installed",
+    "strings": [
+      "twBoth",
+      "twNone",
+      "twVertical",
+      "twHorizontal"
+    ],
+    "symbol": "TextureDefinitions88.WrapNames",
+    "width": 16
+  }
+]

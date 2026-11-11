@@ -1,0 +1,110 @@
+[
+  {
+    "reason": "Exact register allocation not reproduced within bounded scalar probe; original native allocation remains. No checker changes or masked differences.",
+    "source_credit": 0,
+    "symbol": "TDdsImageView.AllocateData",
+    "va": 8973420
+  },
+  {
+    "reason": "Bounded source probe retained native path: register allocation/temporary lifetime differs; no checker change or source credit",
+    "va": 8840832
+  },
+  {
+    "reason": "Bounded source probe retained native path: register allocation/temporary lifetime differs; no checker change or source credit",
+    "va": 8842796
+  },
+  {
+    "reason": "Bounded source probe retained native path: register allocation/temporary lifetime differs; no checker change or source credit",
+    "va": 8844152
+  },
+  {
+    "reason": "Complete source draft differs by one instruction byte and scalar register allocation; bounded type/order probes did not prove it. Original compressed DDS reader remains a named native boundary. No checker relaxation.",
+    "source_credit": 0,
+    "va": 8972256
+  },
+  {
+    "reason": "Complete XML library loader draft matches size after CFG/literal correction but scalar register allocation differs. Five local-order variants and one equivalent global API did not resolve it. Original native loader remains; no byte masks or checker changes.",
+    "source_credit": 0,
+    "va": 5184120
+  },
+  {
+    "reason": "Full1645-byte draft has exact instruction sizes, record13 cell layout and string/table identities, but ESI/EDI allocation still differs. Declaration, lifetime, ordinal and record-result variants were bounded and failed. Original native XML cliff loader remains; source draft is private, no checker or opcode masks.",
+    "source_credit": 0,
+    "va": 8718828
+  },
+  {
+    "reason": "Constructor uses conditional ClassCreate/AfterConstruction plus113-byte REP MOVSD/MOVSB copy. Existing allowed profiles reject its exact envelope; developing a new analyzer is outside the selected fast path. Native factory retained.",
+    "source_credit": 0,
+    "va": 8715368
+  },
+  {
+    "reason": "Constructor has a24-byte EBP frame and implicit constructor FS unlink; no existing scoped constructor profile accepts this complete shape. Native factory retained; new analyzer deferred.",
+    "source_credit": 0,
+    "va": 8727676
+  },
+  {
+    "reason": "Bounded complete catalog lookup/extension drafts differed in string-parameter storage and local allocation (7-8 bytes). Native matrix extension retained; no new analyzer or byte masks.",
+    "source_credit": 0,
+    "va": 8841700
+  },
+  {
+    "reason": "Bounded getter drafts differ in saved output pointers and register allocation (117 vs118 bytes). Correct enum and managed lookup ABI retained; native getter remains, no source credit.",
+    "source_credit": 0,
+    "va": 7207392
+  },
+  {
+    "reason": "Bounded getter drafts differ in saved output pointers and register allocation (117 vs118 bytes). Correct enum and managed lookup ABI retained; native getter remains, no source credit.",
+    "source_credit": 0,
+    "va": 7207604
+  },
+  {
+    "reason": "Bounded getter drafts differ in saved output pointers and register allocation (117 vs118 bytes). Correct enum and managed lookup ABI retained; native getter remains, no source credit.",
+    "source_credit": 0,
+    "va": 7208076
+  },
+  {
+    "reason": "Bounded getter drafts differ in saved output pointers and register allocation (117 vs118 bytes). Correct enum and managed lookup ABI retained; native getter remains, no source credit.",
+    "source_credit": 0,
+    "va": 7208272
+  },
+  {
+    "reason": "Full cliff-library copy matches all field accesses and legacy D8-from-library read, but compiler CSE of conditional model Assign changes five bytes. Native copy retained; complete draft private.",
+    "source_credit": 0,
+    "va": 8715896
+  },
+  {
+    "reason": "Complete owning-instance path reproduced instructions but three forward condition branches compile near instead of original short forms (12 extra bytes). Strict proof rejects; original factory/ownership and list registration retained. No branch normalization.",
+    "source_credit": 0,
+    "va": 8717344
+  },
+  {
+    "reason": "Bounded typed-source probe: register allocation or comparison evaluation order differs; retained native implementation, no opcode/stack/register/branch normalization.",
+    "source_credit": 0,
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.SetOptions",
+    "va": 5173568
+  },
+  {
+    "reason": "Bounded typed-source probe: register allocation or comparison evaluation order differs; retained native implementation, no opcode/stack/register/branch normalization.",
+    "source_credit": 0,
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.GetTextureLibrary",
+    "va": 5173724
+  },
+  {
+    "reason": "Bounded typed-source probe: register allocation or comparison evaluation order differs; retained native implementation, no opcode/stack/register/branch normalization.",
+    "source_credit": 0,
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.SetLibMaterial",
+    "va": 5174060
+  },
+  {
+    "reason": "Bounded typed-source probe: register allocation or comparison evaluation order differs; retained native implementation, no opcode/stack/register/branch normalization.",
+    "source_credit": 0,
+    "symbol": "MaterialDefinitions88.TSurfaceDefinitionView.NotifyTextureExtras",
+    "va": 5174300
+  },
+  {
+    "reason": "Actual stream ABI and scalar/record variants established, but loop-bound/Aux register allocation remains816 vs808 full bytes after bounded natural declarations. Native parser retained; no normalization or checker change.",
+    "source_credit": 0,
+    "symbol": "TMaterialResourceView.ReadDefinitions(Stream:TStream)",
+    "va": 8850396
+  }
+]

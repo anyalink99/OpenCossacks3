@@ -1823,3 +1823,37 @@ Pascal/MAP/CFG/relocation/ownership checkers, 12 отрицательных сл
 списков, SP/FS/nonvolatile, guards и неизменность mapped image. List/string
 границы используют реальные fixture RTL adapters; lookup/change явно modeled.
 Это не проверка native owner/destructor, renderer или естественной игры.
+
+
+## Asset resources, source and native boundaries (88)
+
+11 ноября 2026. Добавлены **190 полных Pascal-тел /25 539 индексных байт**,
+**25 734 байт полных интервалов** (195 вне индекса), все в основной сборке.
+Уникальный итог: **7 224 тел /802 082 indexed /816 253 full =26,760525787%**;
+основная сборка: **7 144 тела /797 256 indexed**. Знаменатель2 997 258 сохранён.
+
+[Модуль](../decomp/recovered/pascal-assets-88/README.md) охватывает DXT/DDS buffers,
+выбор анимаций, bitmap и octree geometry, fade/XML, материалы, particle script
+API, shader bindings, cliff margins, разделение material resources и movement
+profiles. Размеры/владение/native factory boundaries описаны явно; классы
+movement100/104 не подменяют camera views117/120. Native VMT/таблицы/allocator/GL
+и другие зависимости остаются; самостоятельность всего asset subsystem не заявлена.
+
+[Proof](../decomp/experiments/asset-resources-88/proof.json) воспроизводит полные
+Pascal/MAP/CFG/SEH/relocation/link доказательства существующими checkers, проверяет
+настоящий D7 ABI и1 078 отрицательных случая. Изменение регистра, stack slot,
+порядка ветвлений или managed-string lifetime не маскируется. Не совпавшие
+черновики сохранены только локально; deferred.json объясняет отложенные тела.
+
+[Правка](../decomp/experiments/asset-resources-88/edit-demo.json): полный baseline
+EXE byte-exact; маска DXT31→15 меняет ровно один байт. В обоих полных образах
+исполняются настоящие decoder/geometry/particle lookup callees с собственными
+данными, без моделей функций и code patches. Particle fixture временно задаёт
+пять data cells с восстановлением и использует caller-owned managed strings;
+native immutable-literal allocation, фабрики/GL/игра не проверены. Исходные
+модули и frozen proofs прежних этапов не изменены.
+
+Checkpoint87 отдельно устранил повторное выполнение75 исторических проверок
+при append-only изменениях. После одноразовой аутентифицированной сертификации
+обычный маршрут сохраняет fresh-проверки нового кода, текущий полный EXE и ledger.
+Новые source bytes не засчитываются за счёт этого кэша.

@@ -1,0 +1,81 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 1,
+  "changed_vas": [
+    8968692
+  ],
+  "edit": "DXTC DecodeColor565 low five-bit component mask31->15; all three decoders consume the edited source helper",
+  "edited_sha256": "523a454f95d927dfcc6e57ac005833038839c6c4fc32314741082dab9541615d",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "geometry_CPU": {
+    "results": [
+      {
+        "calls": 10936,
+        "checks": 283650,
+        "entry_executed": false,
+        "installed_function_patches": 0,
+        "native_boundary_models": 0
+      },
+      {
+        "calls": 10936,
+        "checks": 283650,
+        "entry_executed": false,
+        "installed_function_patches": 0,
+        "native_boundary_models": 0
+      }
+    ],
+    "scope": "Owned mapped whole EXE, real native math callees: translated/rotated/scaled noncoplanar triangle pairs and separate coplanar API, point and closest-edge tests, clamped line projection, AABB rays, box-point/sphere predicates, midpoint and all27 child extent flags. Legacy general-triangle coplanar route has uninitialized interval locals and is excluded from a defined-result claim; original face-only containment behavior retained. SP/FS, borrowed-view guards and unchanged entire mapped image. No allocation/lifetime/game/rendering claim."
+  },
+  "mapped_CPU": {
+    "installed_function_patches": 0,
+    "native_boundary_models": 0,
+    "results": [
+      {
+        "calls": 67072,
+        "checks": 3006426,
+        "entry_executed": false,
+        "model_patches": 0,
+        "word_witness": 31
+      },
+      {
+        "calls": 67072,
+        "checks": 3006426,
+        "entry_executed": false,
+        "model_patches": 0,
+        "word_witness": 15
+      }
+    ],
+    "scope": "Actual whole-image DXT functions; exhaustive565 input words, BC1/2/3 palette and alpha variants, dimensions/nil guards, input/output guards, SP/FS/nonvolatile registers/DF and unchanged entire mapped image. No PE entry, file loader, owner lifetime, game or renderer."
+  },
+  "module": "asset-resources88-full-EXE-source-edit",
+  "pfx_CPU": {
+    "results": [
+      {
+        "calls": 2624,
+        "checks": 248440,
+        "entry_executed": false,
+        "installed_function_patches": 0,
+        "native_allocation_path_executed": false,
+        "native_boundary_models": 0,
+        "owned_managed_enum_names": 22,
+        "temporary_data_cells": 5
+      },
+      {
+        "calls": 2624,
+        "checks": 248440,
+        "entry_executed": false,
+        "installed_function_patches": 0,
+        "native_allocation_path_executed": false,
+        "native_boundary_models": 0,
+        "owned_managed_enum_names": 22,
+        "temporary_data_cells": 5
+      }
+    ],
+    "scope": "Owned raw resource graph with real mapped Context/Find/Kind/collection/string callees. Empty collection, absent name, nil manager, fire and Perlin types; all valid Perlin enum indices, direct blending setter and unknown-enum fallback; existing-only GetOrCreate path. No owning factory, emission, rendering, entrypoint or game path. Context and four enum table cells restored; SP/FS, data guards, caller-owned string refcounts and whole mapped image unchanged. Enum payloads match baseline but22 strings are caller-owned managed buffers; native immutable-literal copying and native heap allocation are excluded."
+  },
+  "schema": 1
+}
