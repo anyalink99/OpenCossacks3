@@ -15,6 +15,13 @@ this workflow; no permission or publication authority is inferred from this file
 2. Sync remote main/coordination state. Claim the native VA/owned intervals or a
    narrowly named maintenance resource. Run expensive work through guarded `run`.
    Existing accepted source or conflicting claims must be reused/resolved first.
+   For a new batch, follow RECOVERY_WORKFLOW.md's candidate session workflow:
+   reuse the catalog, inspect ABI evidence before generating drafts, work through
+   a connected family and use decomp/experiments/recovery-productivity-89/session.py around the guarded phase
+   wrapper. Defer after three variants/20 minutes per VA/ABI; reopen with new
+   inspected facts, not a renamed task. Record analyze/edit/docs/coordination and
+   pauses continuously; leave unobserved time explicit. The supervisor neither
+   grants source credit nor replaces strict proof, pilots or final validation.
    Local task branches are allowed (work/niotid/<task> for Niotid). Never push
    task branches or create their PRs: GitHub retains only main and the service
    branch recovery-coordination. Integrate the validated result into main. Parallel

@@ -5,6 +5,11 @@ This guide adds operational limits; it never grants source credit or permission
 to change the installed game. Machine-specific launchers, environment/locale
 profiles, paths, diagnostics and journals belong only in Git-ignored `.local`.
 
+For new recovery batches, use the [candidate/session workflow](#candidate-session-workflow)
+below around the existing phase wrapper. It adds per-VA attempt limits and time
+accounting; the phase wrapper alone cannot stop successful commands that merely
+produce more nonmatching drafts.
+
 Before a new batch, start the overall task timer and a phase journal:
 
     python tools/recovery_task.py start --kind recovery --name BATCH
@@ -49,6 +54,118 @@ failed attempts and validation separately. `report` sums durations by phase,
 shows failed attempts/current work and explicitly exposes unattributed wall time.
 `finish` closes the phase journal. State writes are atomic; existing foreign
 journals/profiles and mismatched state files are refused before writing.
+
+## Candidate session workflow
+
+First sync the accepted ledger and claims, then filter the existing local catalog
+against that state. Do not repeat a global scan merely to choose the next batch.
+Choose one connected class/API family and inspect its methods in order. Inspect
+callers, VMT slots or exports before generating source: argument widths/types,
+register/stack passing, record-result convention, managed lifetimes and ownership
+must be understood. For example, a stream parameter must not be guessed to be a
+filename, and a record return must not be guessed to be an explicit output pointer.
+The local ABI note records these facts; it is not an ABI proof.
+
+Try two or three representative bodies before generating hundreds of drafts.
+Reuse a proven source/checker pattern across compatible methods. Keep functions
+requiring a new analyzer, unresolved ABI or prolonged register-allocation research
+in a deferred list with a concrete reason; continue with another connected group
+within the authorized scope. A small byte difference does not imply a cheap fix.
+Do not repeat full context reads when a candidate note already captures the facts.
+
+Use explicit ignored paths (one session per task, commands from its worktree):
+
+```powershell
+python tools/recovery_task.py --journal .local/phases.jsonl start --kind recovery --name BATCH
+python decomp/experiments/recovery-productivity-89/session.py --journal .local/work.jsonl start --name BATCH --phase-journal .local/phases.jsonl
+python decomp/experiments/recovery-productivity-89/session.py --journal .local/work.jsonl focus --stage select --family FAMILY
+```
+
+Create `.local/abi.json` with the actual unaccepted candidate VAs and inspected
+evidence. This example is a template, not evidence for address `00401000`:
+
+```json
+{
+  "schema": 1,
+  "vas": ["00401000"],
+  "basis": "caller",
+  "references": "Concrete caller VA and instructions establishing this contract",
+  "parameters": "Actual types, widths, registers/stack and managed lifetimes",
+  "result": "Actual result type and return convention, or void",
+  "ownership": "Actual ownership of arguments, results and Self",
+  "unknowns": []
+}
+```
+
+`basis` may be `caller`, `vmt` or `export`. Keep unresolved questions in
+`unknowns`; such candidates are not ready for compilation. Repeated `--va` selects
+a compatible group for one compilation; individual compilation is not required.
+
+```powershell
+python decomp/experiments/recovery-productivity-89/session.py --journal .local/work.jsonl candidate --va 00401000 --abi .local/abi.json
+python decomp/experiments/recovery-productivity-89/session.py --journal .local/work.jsonl focus --stage edit --family FAMILY
+python decomp/experiments/recovery-productivity-89/session.py --journal .local/work.jsonl run --phase discovery --claim CLAIM --hypothesis "Concrete typed-source hypothesis" --label SAMPLE -- python PATH/cheap_probe.py
+python decomp/experiments/recovery-productivity-89/session.py --journal .local/work.jsonl outcome --report .local/candidate-results.json
+```
+
+The supervisor delegates to the unchanged `recovery_task.py` and original claim
+guard. All existing discovery/pilot/no-growth gates still apply. Scaling uses
+`--phase recover` after the existing pilot-proof/build/behavior phases succeed.
+`outcome` reads a complete unique partition of selected VAs from `results` or
+`functions`: status `MATCH`/`full_pascal_exact`, or `REFUSED` with a reason.
+Unrelated historical rows are ignored. Exit zero alone never means a match.
+Reported matches still require normal strict Pascal/MAP/CFG/SEH/relocation proof,
+negative tests, integration, full EXE and ledger acceptance; this tool grants zero
+source credit and no additional authority. Candidate bytes, reported matches and
+accepted indexed bytes are three different quantities.
+
+For each VA and ABI contract, stop after three source variants or 20 minutes of
+analysis/edit/discovery/recover wall time, including time between commands:
+
+```powershell
+python decomp/experiments/recovery-productivity-89/session.py --journal .local/work.jsonl defer --reason "Specific blocker and evidence needed to return"
+```
+
+Reselecting the same VA, renaming a family or formatting the ABI JSON does not
+reset the count or reopen a deferred candidate. Only changed ABI facts plus
+`candidate ... --new-facts "What the new caller/VMT/export evidence establishes"`
+start another budget epoch. Do not alter notes merely to bypass a limit. These
+are operational defaults, subordinate to explicit user scope; they are not proof
+rules. A routine decision to defer and continue requires no user confirmation.
+
+Change `focus --stage analyze|edit|docs|coordination|pause --family FAMILY` when
+the work changes; refresh the same focus while work continues, about every five
+minutes, alongside the progress update. Never write another session command while
+`run` owns its journal. Record pauses honestly. `report` shows stage/family wall
+time, attempts, pending outcomes and deferred reasons. Noncommand gaps over five
+minutes are explicitly unobserved, not retrospectively labelled analysis; this
+is declared wall time, not CPU time or measured human effort. The overall task
+timer still starts before setup and ends after final validation; it may include
+time before session instrumentation began.
+
+The append-only journal is the state; no mutable state snapshot can overwrite
+newer events. A kernel lock rejects concurrent writers and is released on process
+death; leave its persistent `.lock` file in place. An interrupted probe consumes
+an attempt and has no successful outcome. Before resuming, establish that its
+owned command tree has ended, then explicitly defer incomplete work. Never infer
+success from an existing output file or terminate unrelated processes.
+
+Accumulate connected proven code toward the agreed 50-100 KB batch, extending to
+100-200 KB only while the same productive family continues. These are planning
+targets, not credit guarantees: close a coherent smaller batch if it avoids
+hours of speculative matching. Check changed bodies while editing, preserve
+successful proof artifacts locally, and perform one common validation of the
+exact final HEAD per logical batch. Do not rerun unchanged historical subsystems
+or rebuild the full EXE per tiny method. The authenticated validator decides
+safe historical reuse; never bypass obligations or automatically run `--certify`.
+
+Finish with `report`, then `finish` after the successful guarded final validation;
+also close the original phase journal and task-times row. Report elapsed time
+before coverage percentages, accepted bytes per hour, deferred work and genuinely
+unobserved time. Measure throughput on the next recovery batch before claiming a
+speedup. Tooling-only work uses `--kind maintenance`, unchanged source coverage
+and the existing maintenance validation route. Regression evidence for the
+supervisor is in `decomp/experiments/recovery-productivity-89/`.
 
 ## Validation
 
