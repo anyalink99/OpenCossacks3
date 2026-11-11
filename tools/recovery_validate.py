@@ -13,6 +13,6 @@ if __name__ == '__main__':
         if not Path(core).is_file():
             raise SystemExit('Configured core Python is missing; rerun tools/recovery.py setup')
         raise SystemExit(subprocess.run([core,str(Path(__file__).resolve()),*sys.argv[1:]]).returncode)
-    sys.path.insert(0, str(ROOT/'decomp/experiments/validation-policy-80'))
-    from policy import main
+    sys.path.insert(0, str(ROOT/'decomp/experiments/validation-checkpoint-87'))
+    from runner import main
     main()
