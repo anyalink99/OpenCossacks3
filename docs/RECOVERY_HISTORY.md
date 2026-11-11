@@ -1857,3 +1857,31 @@ Checkpoint87 отдельно устранил повторное выполне
 при append-only изменениях. После одноразовой аутентифицированной сертификации
 обычный маршрут сохраняет fresh-проверки нового кода, текущий полный EXE и ledger.
 Новые source bytes не засчитываются за счёт этого кэша.
+
+
+## Texture controls90 — shader activation and mipmap parameters
+
+Fourteen complete methods add566 unique indexed /584 full proved bytes, with an
+independently claimed18-byte finally gap outside the unchanged index. The union
+is7,238 bodies /802,648 indexed bytes =26.779409714%;7,158 bodies are installed in
+the main mixed project. The full proved union is816,837 bytes, including14,189
+outside-index bytes. This is an increment, not completion of shader/texture work.
+
+The actual source uses borrowed72-byte shader,24-byte mipmap and224-byte texture
+views and a32-byte handle prefix. Apply/Unapply forward a104-byte context by var.
+An initial pointer-only draft exposed the call ABI difference; the typed version
+matches. A missing known HandleFinally binding was supplied without changing a
+checker. Unsupported constructor FS patterns were deferred before compilation.
+
+Fresh proof includes complete Pascal/MAP/CFG/SEH/HIGHLOW/replay and ownership,
+65 negative controls and18 real D7 layout checks. A default MaxLOD1000→999 source
+edit changes exactly two bytes of the complete EXE. Each baseline/edited image
+executes all14 methods with685,526 checks in an owned mapped CPU fixture. Nine
+explicit native service entry models and four synthetic virtual callbacks are
+declared; selected source bodies remain unpatched. No game/PE entry, real GL
+driver/context, natural frames, owning lifetime or exception unwinding was tested.
+
+The guarded pilot EXE pair was reused for CPU test-only corrections. Timings,
+unsuccessful attempts, journals, compiler logs and binary artifacts stay ignored.
+See the [source guide](../decomp/recovered/pascal-texture-controls-90/README.md)
+and [proof/fixture](../decomp/experiments/texture-controls-90/README.md).

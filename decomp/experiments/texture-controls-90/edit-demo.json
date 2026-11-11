@@ -1,0 +1,38 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 2,
+  "changed_vas": [
+    5159173,
+    5159174
+  ],
+  "edit": "Mipmap DefaultMaxLOD Single1000 ->999; Reset consumes the edited result",
+  "edited_sha256": "947610df3d18375c5913022ada6425dd010ccaec3580bac27f2d140c9925b46c",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "results": [
+      {
+        "boundary_entry_patches": 9,
+        "checks": 685526,
+        "entry_executed": false,
+        "installed_function_patches": 0,
+        "iterations": 256,
+        "methods": 14
+      },
+      {
+        "boundary_entry_patches": 9,
+        "checks": 685526,
+        "entry_executed": false,
+        "installed_function_patches": 0,
+        "iterations": 256,
+        "methods": 14
+      }
+    ],
+    "scope": "Actual 14 methods from each complete relocated EXE. Nine explicit context/handle/observer/GL entry models and four synthetic virtual callbacks. No PE entry, real driver/context, callbacks from natural frames, lifetime or exception unwinding tested."
+  },
+  "module": "texture-controls90-full-EXE-source-edit",
+  "schema": 1
+}
