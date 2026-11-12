@@ -1858,6 +1858,186 @@ Checkpoint87 отдельно устранил повторное выполне
 обычный маршрут сохраняет fresh-проверки нового кода, текущий полный EXE и ledger.
 Новые source bytes не засчитываются за счёт этого кэша.
 
+
+## Texture controls90 — shader activation and mipmap parameters
+
+Fourteen complete methods add566 unique indexed /584 full proved bytes, with an
+independently claimed18-byte finally gap outside the unchanged index. The union
+is7,238 bodies /802,648 indexed bytes =26.779409714%;7,158 bodies are installed in
+the main mixed project. The full proved union is816,837 bytes, including14,189
+outside-index bytes. This is an increment, not completion of shader/texture work.
+
+The actual source uses borrowed72-byte shader,24-byte mipmap and224-byte texture
+views and a32-byte handle prefix. Apply/Unapply forward a104-byte context by var.
+An initial pointer-only draft exposed the call ABI difference; the typed version
+matches. A missing known HandleFinally binding was supplied without changing a
+checker. Unsupported constructor FS patterns were deferred before compilation.
+
+Fresh proof includes complete Pascal/MAP/CFG/SEH/HIGHLOW/replay and ownership,
+65 negative controls and18 real D7 layout checks. A default MaxLOD1000→999 source
+edit changes exactly two bytes of the complete EXE. Each baseline/edited image
+executes all14 methods with685,526 checks in an owned mapped CPU fixture. Nine
+explicit native service entry models and four synthetic virtual callbacks are
+declared; selected source bodies remain unpatched. No game/PE entry, real GL
+driver/context, natural frames, owning lifetime or exception unwinding was tested.
+
+The guarded pilot EXE pair was reused for CPU test-only corrections. Timings,
+unsuccessful attempts, journals, compiler logs and binary artifacts stay ignored.
+See the [source guide](../decomp/recovered/pascal-texture-controls-90/README.md)
+and [proof/fixture](../decomp/experiments/texture-controls-90/README.md).
+
+
+## Script, grid and spatial services91 — 12 November2026
+
+487 complete ordinary Pascal bodies add50,081 unique indexed/full native bytes,
+without changing the fixed2,997,258-byte denominator. The union becomes7,725
+bodies /852,729 indexed bytes =28.450303577%;7,645 bodies /847,903 indexed bytes
+are in the main mixed project. Full proved union866,918 includes the unchanged
+14,189 outside-index bytes. Source stubs, VMTs, retained data and failed drafts
+earn no source credit; this is a partial increment, not subsystem completion.
+
+The increment covers script/state services, group grid lookup/layout, track and
+terrain state, spatial queries/bounds/sector geometry, actor transforms and
+parent relations, planar/ballistic math, attachments, army rectangle/metric and
+membership routines, update partitioning, numeric parser callbacks and published
+scalar/object/callback-storage properties. Caller-specific Vector3/4 record
+results, Single/Extended distinctions, nested parent frames, field widths,
+ordered comparisons, native defects and undefined-return preconditions remain
+explicit. Unmatched ABI/register/SEH cases were deferred, not weakened or counted.
+
+Fresh whole-body Pascal/MAP/CFG/link/replay and ownership proofs include2,346
+negative controls and1,581 actual Delphi7 ABI checks. Existing frozen checkers
+remain unchanged; ordinary source spans remain empty and SEH profiles are not
+expanded. New method-field tests inspect TMethod Code/Data storage explicitly,
+avoiding bare procedural-expression address/size semantics. Partial views cannot
+be allocated, copied or freed as owning native objects. Callback pairs are storage
+only; their actual invocation signatures and receiver lifetimes are not claimed.
+
+Current source built the complete pinned baseline and a second full EXE with two
+ExtPoint selector bytes changed. Each image passed436,915 owned mapped CPU checks,
+3,661 installed-body calls and2,974 explicit model calls across12 actual bodies.
+Independent new Single-field and method-pair storage fixtures preserve all
+nonfield bytes and guards without executing native callbacks. No PE/game entry,
+installed assets/mods/profile, real GUI/GL, natural frames, constructors or owning
+engine lifetime were exercised. Journals, timing, compiler logs and binary
+artifacts remain ignored. See the [source guide](../decomp/recovered/pascal-script-services-91/README.md)
+and [complete proof/fixture](../decomp/experiments/script-services-91/README.md).
+
+
+## Этап92: запросы рельефа и ядро кистей — 12 ноября 2026
+
+В основную сборку добавлены 25 полных Pascal-тел / 4 569 уникальных индексных
+байт. Общий итог: 7 750 тел / 857 298 indexed bytes из 2 997 258 =
+28,602742907%. Прирост — 0,152439330 процентного пункта. Внеиндексные 14 189
+байт и фиксированный знаменатель не менялись. Установлены dimension forwarding,
+чтение ячеек, преобразования координат и уклонов, пять операций кисти, изменение
+высот, сглаживание с настоящей вложенной процедурой и constrained vertex sample.
+
+Использованы прежние строгие Pascal/MAP/CFG/relocation checkers без изменения
+профилей SEH и без пропусков байтов. Свежая совместная проверка прошла 127
+отрицательных тестов и 40 проверок реальных типов Delphi7. Native extents и
+borrowed prefixes проверены отдельно; оба тела пары SmoothTerrain/SmoothAt
+установлены и доказаны вместе со static link и cleanup вызывающей стороны.
+Нативный X-axis vector сохранён через существующий строгий live-vector contract;
+данные, VMT, заглушки и инициализаторы не устанавливаются и не дают source credit.
+
+Сохранены оригинальная width-based проверка Y в occupancy, порядок параметров
+Round/Radius/Delta, порядок floating comparisons и lifetime record temporaries.
+Maximum-pattern helper имеет отдельный binding; старый minimum binding не менялся.
+Крупный mark propagator 1 105 байт и cleanup parent 536 байт отложены после
+ограниченного числа вариантов. Их private nested drafts не вошли в результат.
+Ориентир 50–100 КБ в этой порции не достигнут; размер каталога кандидатов не
+выдан за доказанное покрытие.
+
+Полный текущий baseline снова имеет закреплённый SHA256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+Правка companion dimension в SetWidth меняет ровно один байт полного EXE;
+оба образа проходят по 511 664 owned mapped CPU checks, 976 вызовов четырёх
+установленных тел и 104 вызова двух явных native models. PE entry, игра,
+рендер, engine allocations и естественные кадры не исполнялись. Исторические
+frozen отчёты и checkers не менялись; промежуточные бинарники и журналы вне Git.
+API и воспроизведение: [модуль](../decomp/recovered/pascal-terrain-queries-92/README.md),
+[полные доказательства и fixture](../decomp/experiments/terrain-queries-92/README.md).
+
+
+## Этап93: кэш секторов рельефа — 12 ноября 2026
+
+Добавлены Invalidate `00817F70` (233 байта), Rebuild `0081805C` (401) и
+ReleaseCache `008185F0` (150): три полных Pascal-тела / 784 уникальных indexed
+bytes. Итого 7 753 тела / 858 082 из 2 997 258 = 28,628900148%.
+Внеиндексные 14 189 байт и знаменатель не менялись. Checkers CFG/MAP/SEH не
+изменены. Фиксированный data ABI сверяет два уровня массивов, PPTypeInfo,
+знаковые SmallInt/ShortInt, HIGHLOW и native owning extent сектора 48 байт
+при borrowed prefix 40. 33 отрицательных теста и21 проверка реальных типов D7.
+Новые source VMT, RTTI и constructor stub не устанавливаются и не считаются.
+
+Полный baseline5768048 байт сохраняет SHA256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+Правка Invalidate: sentinel -2 → -3 меняет один байт EXE. Оба полных образа
+прошли по459141 проверке и384 вызова трёх установленных методов: инвалидация,
+empty-cache release и no-rebuild branch. Нет entry patches или callback models;
+DynArrayClear исполнен только с nil-массивами. Непустое освобождение, выделение
+секторов, engine ownership и renderer пока не проверены поведением. Подсистема
+не объявляется завершённой. Старые frozen-доказательства не изменены.
+
+[API и ограничения](../decomp/recovered/pascal-heightfield-cache-93/README.md),
+[полные доказательства и воспроизведение](../decomp/experiments/heightfield-cache-93/README.md).
+
+
+## Этап94: геометрические буферы сектора — 12 ноября 2026
+
+В основную сборку включены9 полных Pascal-тел /1 064 новых indexed bytes:
+конструкторы сектора48 и группы16 байт, AddGroup/GetGroup, lazy list handle,
+AppendVertex183, AppendQuad349, Stitch252 и typed face dispatch28.
+Итого7 762 тела /859 146 из2 997 258 =28,664399261%.
+Внеиндексные14 189 байт и знаменатель прежние. Октябрьский строгий профиль
+конструкторов использован без изменений; прежние CFG/MAP/SEH checkers неизменны.
+Новые fixed data contracts сверяют44/80-байтные unmanaged arrays и16-байтные
+managed buckets, вложенные поля, HIGHLOW и class reference cells.
+Source VMT/RTTI, stubs и helpers не устанавливаются и не считаются новым кодом.
+
+Полный baseline сохраняет SHA256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+Поддержанная правка меняет резерв AppendVertex100 →64. CPU-стенд исполняет8
+установленных тел; проверяет рост массивов, сохранность старых и входных вершин,
+quad/UV,16 сочетаний Count0..3/face count0..3, method Code/Data callback,
+инициализацию конструкторов DL0, getter и lazy handles с32-битными границами.
+Записи стека/FS/nonvolatile registers и1064 байта тел сохраняются.
+Выделение массивов, native list/handle и прочие внешние services заданы6 явными
+моделями. AddGroup owning allocation, constructor DL1, реальные engine lifetime,
+деструкция, PE entry и renderer не проверены этим стендом.
+
+Основной renderer00818920 /5 400 байт не восстановлен: отдельные height callback,
+temporary row lifetime, normal/cache и OpenGL ветви требуют следующего объёма.
+Его shared claim освобождён;9 доказанных методов заняты до публикации main.
+Старые frozen proofs не изменены. Бинарники и журналы остаются вне Git.
+[API и ограничения](../decomp/recovered/pascal-sector-geometry-94/README.md),
+[доказательства и воспроизведение](../decomp/experiments/sector-geometry-94/README.md).
+
+Callback descriptor capacity is not established by the pointer ABI: source
+TFaceDescriptions exposes a borrowed4-slot prefix, followed by72 opaque bytes.
+The fixture uses counts0..3; this does not establish the native maximum or allow
+allocating standalone callback buffers from the source view. Context also has
+unmodeled native managed storage at+4: never source-allocate/finalize/copy it.
+
+
+## 95. Cached current validation baseline
+
+The preferred guarded validator now routes its single current baseline command
+through the existing authenticated cache in a stable, owned workspace. Unchanged
+current inputs reuse the complete exact EXE; changed units retain per-carrier
+invalidation. The old CLI and every frozen checker remain unchanged. Historical
+certificates and all current verifier obligations are still mandatory.
+
+Twelve fresh routing/cache regressions pass. A separate real build experiment
+materializes the current full image twice, observes zero compiler/assembler
+misses on the repeat, and proves that one temporary source edit recompiles
+exactly one carrier and changes one EXE byte. This experiment is not nested in
+the routine verifier. Timings and build artifacts stay outside Git.
+
+Recovered-source accounting remains 7 762 bodies / 859 146 indexed bytes,
+28.664399261%; this maintenance step grants zero source credit.
+[Route, scope and reproduction](../decomp/experiments/validation-baseline-95/README.md).
 ## GUI scrollbar position — 12 ноября 2026
 
 В общую сборку добавлены два полных Pascal-тела /256 indexed bytes: scalar
@@ -1906,3 +2086,43 @@ input/rendering не проверен; нужен graphics-capable owned runtime
 assets, mods и профиль не менялись, игровой процесс не запускался. Maintenance
 validation сохраняет accepted history и заново проверяет полный EXE/ledger/новый
 verifier; это не повторное исполнение исторических тестов.
+
+
+## Этап96: подготовка и геометрия рельефа — 12 ноября 2026
+
+В основную смешанную сборку включены 11 полных Pascal-тел / 2 801 новых indexed
+bytes: обработка слоёв высот498, граничный треугольник1211, нормаль474,
+pattern height244, подготовка контекста236, callback setters82 и SetData56.
+Старые CFG/MAP/SEH/checkers и frozen proofs неизменны. Повторно используется
+фиксированный metadata contract этапа94; source context обязан иметь те же
+managed type slots. Пройден61 отрицательный тест и60 реальных проверок Delphi7
+размеров/смещений; защищены также readonly0.5, HIGHLOW и virtual Changed+A0.
+Source VMT/RTTI, stubs и вспомогательные границы не устанавливаются и не дают
+нового зачёта. Знаменатель2 997 258 и внеиндексные14 189 байт прежние.
+
+Перед своим изменением интегрированы upstream GUI-scroll increments:256 байт /2
+тела принадлежат upstream и не считаются результатом этапа96. Итог7775 тел /
+862203 indexed bytes =28,766392483%;7695 тел установлены в основной сборке.
+Слияния сохраняют старые commit IDs, на которые ссылаются frozen доказательства.
+
+Полный baseline сохраняет SHA256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+Правка SetAllHeights из Pascal меняет уведомление A на B и ровно один байт EXE.
+CPU-стенд выполняет два настоящих установленных тела из обоих полных образов,
+64 случая /128 вызовов на образ, четыре явные модели native services, проверки
+guard/stack/FS/nonvolatile и неизменности mapped image. Девять остальных тел
+полностью byte/ABI-доказаны, но их engine behavior этим стендом не проверен.
+PE entry, renderer/OpenGL, реальные allocations/destruction/lifetime и кадры
+движка не исполнялись. Borrowed views не являются owning-классами; контекст460
+содержит непромоделированное managed поле+4, face descriptor prefix4 не доказывает
+полную ёмкость. Native services/data/VMT/metadata остаются зависимостями.
+
+Без зачёта отложены0081197C/1260,0080E26C/2186,00817DBC/56 после лимита вариантов
+и строгих отказов. Sphere не начата; её claim и остальные свободные кандидаты
+освобождены по просьбе пользователя завершить текущую порцию. Точный claim11
+методов остаётся до публикации пользователем. Исходники, API, ограничения и
+воспроизводимые команды находятся в
+[руководстве модуля](../decomp/recovered/pascal-terrain-preparation-96/README.md) и
+[доказательствах](../decomp/experiments/terrain-preparation-96/README.md).
+Бинарники, логи, черновики и журнал времени в Git не добавляются. Source push
+не выполняется; результат готовится только в локальном main.

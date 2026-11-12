@@ -1,0 +1,36 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 1,
+  "changed_vas": [
+    8486902
+  ],
+  "edit": "Invalidate height sentinel changes from -2 to -3; other cache methods unchanged",
+  "edited_sha256": "91e3872ff4ddb6ac58552da56717c7ded3366ceb705b0c998b5d65ffc3093470",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "images": [
+      {
+        "checks": 459141,
+        "entry_executed": false,
+        "game_executed": false,
+        "installed_calls": 384
+      },
+      {
+        "checks": 459141,
+        "entry_executed": false,
+        "game_executed": false,
+        "installed_calls": 384
+      }
+    ],
+    "installed_bodies_exercised": 3,
+    "installed_entry_patches": 0,
+    "modeled_native_entries": [],
+    "scope": "Actual Invalidate plus empty-cache ReleaseCache and no-rebuild Rebuild branches from complete baseline/edited EXEs:128 cases/384 calls per image. All sectors, signed heights and 2x marks, object/sector guards, stack/FS/nonvolatile registers and unchanged installed code. Native DynArrayClear executes nil-only paths. No PE entry, native allocation/nonempty destruction, rebuilding allocation branch, rendering or engine-owned objects."
+  },
+  "module": "heightfield-cache-93",
+  "schema": 1
+}

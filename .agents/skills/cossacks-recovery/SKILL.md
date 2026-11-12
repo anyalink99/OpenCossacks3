@@ -15,6 +15,13 @@ this workflow; no permission or publication authority is inferred from this file
 2. Sync remote main/coordination state. Claim the native VA/owned intervals or a
    narrowly named maintenance resource. Run expensive work through guarded `run`.
    Existing accepted source or conflicting claims must be reused/resolved first.
+   For a new batch, follow RECOVERY_WORKFLOW.md's candidate session workflow:
+   reuse the catalog, inspect ABI evidence before generating drafts, work through
+   a connected family and use decomp/experiments/recovery-productivity-89/session.py around the guarded phase
+   wrapper. Defer after three variants/20 minutes per VA/ABI; reopen with new
+   inspected facts, not a renamed task. Record analyze/edit/docs/coordination and
+   pauses continuously; leave unobserved time explicit. The supervisor neither
+   grants source credit nor replaces strict proof, pilots or final validation.
    Local task branches are allowed (work/niotid/<task> for Niotid). Never push
    task branches or create their PRs: GitHub retains only main and the service
    branch recovery-coordination. Integrate the validated result into main. Parallel
@@ -46,7 +53,7 @@ this workflow; no permission or publication authority is inferred from this file
 6. Update both progress axes in PROGRESS.md and the accepted ledger. Keep README
    to its short summary/navigation; put stage entries in docs/RECOVERY_HISTORY.md
    and detailed evidence in module/experiment guides. Commit reviewable work.
-   Use the versioned tools/recovery_validate.py validate route documented in
+   Use the versioned decomp/experiments/validation-baseline-95/runner.py validate route documented in
    CONTRIBUTING.md, then guarded tools/recovery.py publish. It preserves old code
    and proofs while allowing the explicit narrative-document set to evolve.
    For maintenance with unchanged installed project, old source and accepted-code
@@ -54,6 +61,12 @@ this workflow; no permission or publication authority is inferred from this file
    EXE and run every new verifier. This does not claim historical test reexecution.
    New installed code/source credit requires full mode. Never automatically start
    a cold --certify historical audit for a documentation-only maintenance change.
+   Baseline95 retains the existing guard/checkpoint and every current obligation;
+   it routes only the current whole-EXE build through the authenticated canonical
+   cache. The original tools/recovery_validate.py remains an immutable legacy
+   entry point with an uncached baseline. Do not choose it for routine new work.
+   Maintenance still requires unchanged source/accounting accepted in remote main;
+   unpublished local source commits require full mode, not a maintenance bypass.
    A stale base must be integrated and revalidated;
    no reset/stash/force-push shortcuts. Release abandoned claims explicitly.
    For a user-authorized task through publication, integrate upstream, resolve

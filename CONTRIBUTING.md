@@ -20,6 +20,16 @@ Codex CLI работает с установленными локальными 
 Рабочий агент читает [AGENTS.md](AGENTS.md) и repo-owned skill; личный каталог
 предыдущего автора `C:/Users/.../.codex/skills` не является требованием.
 
+## Продуктивность восстановления
+
+Перед новой пачкой применяйте [учёт кандидатов и времени](RECOVERY_WORKFLOW.md#candidate-session-workflow):
+одна связная группа, факты ABI до генерации и журнал кандидатов из указанного руководства,
+не более трёх вариантов или 20 минут на VA/ABI, затем обоснованное откладывание.
+Записывайте анализ, редактирование и паузы; непокрытые журналом интервалы явно
+оставляйте неизвестными. Прежние строгие доказательства, pilot и итоговая
+валидация обязательны; общую проверку выполняйте на завершённую связную пачку,
+а не на каждый метод. Новый чат должен читать этот порядок вместе с repo skill.
+
 ## Чистый checkout и инструменты
 
 Установите Python/Git, [uv](https://docs.astral.sh/uv/getting-started/installation/),
@@ -167,11 +177,13 @@ force-push и молчаливый takeover не являются штатным
 python tools/recovery.py ledger
 git add EXPLICIT_SOURCE_PROOFS_DOCS_AND_LEDGER_PATHS
 git commit -m "Describe the final recovered behavior and evidence"
-python tools/recovery_validate.py validate --claim CLAIM_UUID --storage SHORT_OWNED_STORAGE --cache SHORT_OWNED_CACHE --maintenance
+python decomp/experiments/validation-baseline-95/runner.py validate --claim CLAIM_UUID --storage SHORT_OWNED_STORAGE --cache SHORT_OWNED_CACHE --maintenance
 python tools/recovery.py publish --claim CLAIM_UUID
 ```
 
-Текущий [версионированный валидатор](decomp/experiments/validation-policy-80/README.md)
+Текущий [маршрут baseline95](decomp/experiments/validation-baseline-95/README.md)
+использует прежние guard/checkpoint87 и правила
+[policy80](decomp/experiments/validation-policy-80/README.md). Он
 отделяет изменяемую документацию от защищённых исходников и proofs. Пример выше —
 узкий режим обслуживания: `--maintenance` отказывает при изменении прежних
 исходников/checkers, установленного project.json, принятых функций и счётчиков.
@@ -186,6 +198,17 @@ ledger и **все новые verifiers** выполняются заново; �
 если его нет, `--certify` явно запускает дорогой полный исторический прогон.
 Не запускайте его автоматически для обслуживания. Новый verifier всегда
 регистрируется в ledger и выполняется заново. Старый CLI сохранён.
+
+Baseline95 собирает полный текущий EXE через уже проверенный аутентифицированный
+кэш в защищённом canonical workspace и проверяет размер/SHA256 исходного образа.
+Новый временный worktree не заставляет менять абсолютные пути компиляции.
+Неизменённые допустимые входы переиспользуются; изменённые/неподдержанные входы
+не получают старый результат. Ledger, все текущие verifiers и правила
+исторического checkpoint не пропускаются. `tools/recovery_validate.py` сохранён
+как прежний путь с некэшируемой baseline-сборкой; для новой работы используйте
+команду baseline95 выше. Старые frozen runners не редактируйте.
+Если локальные source-коммиты ещё не приняты в `origin/main`, `--maintenance`
+для них неприменим даже при правке только frontend: используйте полный режим.
 
 `validate` создаёт отдельный detached worktree точного committed HEAD, запускает
 setup ссылки на pinned EXE, обязательную полную baseline-сборку, проверку ledger

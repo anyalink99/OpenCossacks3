@@ -12,8 +12,10 @@
 
 ## Повторное использование прежних проверок
 
-Текущий путь публикации — [validation-policy-80](../decomp/experiments/validation-policy-80/README.md),
-CLI `tools/recovery_validate.py`. Он допускает изменение конкретных документов,
+Текущий путь — [baseline95](../decomp/experiments/validation-baseline-95/README.md),
+CLI `decomp/experiments/validation-baseline-95/runner.py`. Он сохраняет
+[validation-policy-80](../decomp/experiments/validation-policy-80/README.md),
+guard и checkpoint87. Он допускает изменение конкретных документов,
 сохраняет код/proofs относительно source78 в полном режиме и актуального
 принятого `origin/main` в режиме обслуживания (SHA фиксируется на время проверки). В режиме
 `--maintenance` установленный проект, прежние исходники и учёт принятых функций
@@ -66,3 +68,24 @@ Current whole EXE, ledger, checkpoint verifier and all later obligations remain
 fresh. Corrupt or missing certificates fail closed. No historical analyzer or
 frozen proof is changed. Old behavior evidence is reported as reuse, not as
 fresh behavior coverage of newly added code. Do not routinely pass --certify.
+
+## Текущая baseline-сборка через кэш (95)
+
+Прежний CLI вызывал legacy-сборщик, который снова обходил/компилировал Pascal-слои.
+Кэширование исторического checkpoint этого вызова не ускоряло. Новый маршрут
+заменяет только одну точную команду текущего baseline: тот же полный EXE собирается
+существующим authenticated cache54 backend в его защищённом canonical workspace.
+Входы текущего snapshot и копии сверяются до/после, а полный выход — по размеру и
+SHA256. Результат записывается в build-каталог текущей проверки. Nonce отличает
+подтверждение текущего вызова от старого файла результата.
+
+Все ledger/history/fresh-verifier команды прежние. Список обязательств не
+сокращается; обновления исторической контрольной точки нет. Неподдержанные входы
+сохраняют свежую fallback-компиляцию. Кэш не принимается по mtime или по обычному
+JSON-логу. Старые frontend, checkers и frozen inputs остаются неизменны.
+
+Реальный эксперимент повторной сборки и аннулирования одного carrier вынесен в
+`benchmark.py --cache CACHE`; он не запускается снова из каждого verifier.
+Постоянная свежая проверка нового маршрута состоит из быстрых регрессий и
+проверки сохранности прежнего исходного объёма. Текущий полный EXE и verifiers
+изменённых/новых модулей по-прежнему обязательны.

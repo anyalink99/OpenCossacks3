@@ -1,0 +1,1 @@
+library CacheProbe93;uses HeightFieldCache93;const Entries:array[0..2]of Pointer=(@THeightFieldCache93.Invalidate,@THeightFieldCache93.ReleaseCache,@THeightFieldCache93.Rebuild);function Keep(Index:Integer):Pointer;begin Result:=Entries[Index];end;function CacheClass:TClass;begin Result:=THeightFieldCache93;end;exports Keep,CacheClass;begin end.

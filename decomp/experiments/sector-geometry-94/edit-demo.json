@@ -1,0 +1,49 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 1,
+  "changed_vas": [
+    8498125
+  ],
+  "edit": "AppendVertex capacity reserve changes from100 to64; exact geometry and other methods unchanged",
+  "edited_sha256": "220d150703d701b464569c9a6091608f45ba35dfab5045711eea4557a57338d2",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "images": [
+      {
+        "array_growths": 38,
+        "checks": 252989,
+        "entry_executed": false,
+        "explicit_calls": 349,
+        "face_queries": 12,
+        "game_executed": false,
+        "modeled_calls": 440
+      },
+      {
+        "array_growths": 39,
+        "checks": 252993,
+        "entry_executed": false,
+        "explicit_calls": 349,
+        "face_queries": 12,
+        "game_executed": false,
+        "modeled_calls": 441
+      }
+    ],
+    "installed_bodies_exercised": 8,
+    "installed_entry_patches": 0,
+    "modeled_native_entries": [
+      4222288,
+      4858460,
+      4349404,
+      9035020,
+      9035568,
+      4982180
+    ],
+    "scope": "Eight actual installed bodies from each complete EXE:320 vertex appends including array growth,all old/input vertices preserved,16 stitch cases with counts0..3 and face counts0..3, exact quad/UV layout and initial pair even for Count0, constructor initialization with DL0, group getter and lazy list handles including32-bit sign edges. All1064 selected code bytes stay unchanged; SP/FS/nonvolatile registers and borrowed-context/object/list guards checked. Six explicit native models own host arrays/list/handle storage, plus explicit face callback. Constructor allocation DL1, AddGroup owning allocation, real engine ownership/destruction, OpenGL renderer and PE entry are not exercised."
+  },
+  "module": "sector-geometry-94",
+  "schema": 1
+}

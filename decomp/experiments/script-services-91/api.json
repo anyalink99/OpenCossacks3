@@ -1,0 +1,2440 @@
+[
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.TActorServices91.HasStateData",
+    "va": 8139532
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.ActorStateMachine",
+    "va": 8139500
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GetGameObjectTrackPointExtPoint",
+    "va": 6620840
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GetGameObjectCustomBoundingAABBByHandle",
+    "va": 6627644
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GetGameObjectDeferredFramesByHandle",
+    "va": 6645084
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GetGroupEndPointsCount",
+    "va": 6706720
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.SetGameObjectMatrixByHandle",
+    "va": 6633004
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GetPlayerStretchBrushUseOffset",
+    "va": 6916296
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GameObjectCreateTLFAnimationChildrenBehaviour",
+    "va": 6632336
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GameObjectCreateTLFAnimationBehaviour",
+    "va": 6632776
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.SetGameObjectRotationDampingByHandle",
+    "va": 6649456
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.SetGameObjectTranslationDampingByHandle",
+    "va": 6649504
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.SetGameObjectTurnSpeedByHandle",
+    "va": 6649552
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GetGameObjectOrientationByHandle",
+    "va": 6640200
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.SetGUIElementScale",
+    "va": 6767868
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.GetGUIScrollWindowScrollerVisible",
+    "va": 6784688
+  },
+  {
+    "native_has_finally": false,
+    "symbol": "ScriptServices91.SetGUIListBoxItemIndex",
+    "va": 6790640
+  },
+  {
+    "va": 4397940,
+    "symbol": "GuiProperties91.TFontView91.GetCharset",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397948,
+    "symbol": "GuiProperties91.TFontView91.SetCharset",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397132,
+    "symbol": "GuiProperties91.TFontView91.SetColor",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397612,
+    "symbol": "GuiProperties91.TFontView91.GetHeight",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397620,
+    "symbol": "GuiProperties91.TFontView91.SetHeight",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397660,
+    "symbol": "GuiProperties91.TFontView91.GetName",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397684,
+    "symbol": "GuiProperties91.TFontView91.SetName",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397892,
+    "symbol": "GuiProperties91.TFontView91.GetPitch",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397776,
+    "symbol": "GuiProperties91.TFontView91.GetSize",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397804,
+    "symbol": "GuiProperties91.TFontView91.SetSize",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397836,
+    "symbol": "GuiProperties91.TFontView91.GetStyle",
+    "native_has_finally": false
+  },
+  {
+    "va": 4397848,
+    "symbol": "GuiProperties91.TFontView91.SetStyle",
+    "native_has_finally": false
+  },
+  {
+    "va": 4398384,
+    "symbol": "GuiProperties91.TPenView91.GetColor",
+    "native_has_finally": false
+  },
+  {
+    "va": 4398392,
+    "symbol": "GuiProperties91.TPenView91.SetColor",
+    "native_has_finally": false
+  },
+  {
+    "va": 4398616,
+    "symbol": "GuiProperties91.TPenView91.SetMode",
+    "native_has_finally": false
+  },
+  {
+    "va": 4398636,
+    "symbol": "GuiProperties91.TPenView91.GetStyle",
+    "native_has_finally": false
+  },
+  {
+    "va": 4398644,
+    "symbol": "GuiProperties91.TPenView91.SetStyle",
+    "native_has_finally": false
+  },
+  {
+    "va": 4398684,
+    "symbol": "GuiProperties91.TPenView91.GetWidth",
+    "native_has_finally": false
+  },
+  {
+    "va": 4398692,
+    "symbol": "GuiProperties91.TPenView91.SetWidth",
+    "native_has_finally": false
+  },
+  {
+    "va": 4399152,
+    "symbol": "GuiProperties91.TBrushView91.GetColor",
+    "native_has_finally": false
+  },
+  {
+    "va": 4399160,
+    "symbol": "GuiProperties91.TBrushView91.SetColor",
+    "native_has_finally": false
+  },
+  {
+    "va": 4399436,
+    "symbol": "GuiProperties91.TBrushView91.GetStyle",
+    "native_has_finally": false
+  },
+  {
+    "va": 4399444,
+    "symbol": "GuiProperties91.TBrushView91.SetStyle",
+    "native_has_finally": false
+  },
+  {
+    "va": 4472512,
+    "symbol": "GuiAccessors91.TTImageCenterSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4472600,
+    "symbol": "GuiAccessors91.TTImageProportionalSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4472552,
+    "symbol": "GuiAccessors91.TTImageStretchSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4474532,
+    "symbol": "GuiAccessors91.TTTimerEnabledSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4474548,
+    "symbol": "GuiAccessors91.TTTimerIntervalSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4475672,
+    "symbol": "GuiAccessors91.TTPanelAlignmentSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4797732,
+    "symbol": "GuiAccessors91.TTPanelParentBackgroundGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4478892,
+    "symbol": "GuiAccessors91.TTSplitterBeveledSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4479196,
+    "symbol": "GuiAccessors91.TTBoundLabelHeightGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4479200,
+    "symbol": "GuiAccessors91.TTBoundLabelLeftGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4479204,
+    "symbol": "GuiAccessors91.TTBoundLabelTopGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4479208,
+    "symbol": "GuiAccessors91.TTBoundLabelWidthGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4492028,
+    "symbol": "GuiAccessors91.TTSpeedButtonGroupIndexSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4491732,
+    "symbol": "GuiAccessors91.TTSpeedButtonGlyphGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4491768,
+    "symbol": "GuiAccessors91.TTSpeedButtonNumGlyphsGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4531380,
+    "symbol": "GuiAccessors91.TTTabSheetTabVisibleSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4540188,
+    "symbol": "GuiAccessors91.TTListColumnImageIndexSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4564580,
+    "symbol": "GuiAccessors91.TTToolButtonGroupedSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4740048,
+    "symbol": "GuiAccessors91.TTMainMenuBiDiModeSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4742148,
+    "symbol": "GuiAccessors91.TTPopupMenuHelpContextGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5030836,
+    "symbol": "GuiAccessors91.TTOSWImmaterialSceneObjectObjectsSortingSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5049500,
+    "symbol": "GuiAccessors91.TTOSWFogEnvironmentFogModeSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5049512,
+    "symbol": "GuiAccessors91.TTOSWFogEnvironmentFogDistanceSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056332,
+    "symbol": "GuiAccessors91.TTOSWSceneBufferBackgroundColorSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056496,
+    "symbol": "GuiAccessors91.TTOSWSceneBufferFaceCullingSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056620,
+    "symbol": "GuiAccessors91.TTOSWSceneBufferFogEnableSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056512,
+    "symbol": "GuiAccessors91.TTOSWSceneBufferLightingSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056528,
+    "symbol": "GuiAccessors91.TTOSWSceneBufferAntiAliasingSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056548,
+    "symbol": "GuiAccessors91.TTOSWSceneBufferDirectAntiAliasingSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056604,
+    "symbol": "GuiAccessors91.TTOSWSceneBufferShadeModelSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5658088,
+    "symbol": "GuiAccessors91.TTXLODActorLODIndexSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5657952,
+    "symbol": "GuiAccessors91.TTXLODActorActorIndexSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5667516,
+    "symbol": "GuiAccessors91.TTXLODActorLibItemLODActorRequestedGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5752232,
+    "symbol": "GuiAccessors91.TTXViewerFormSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5878316,
+    "symbol": "GuiAccessors91.TTXArrowBrushProceduralSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6424128,
+    "symbol": "GuiAccessors91.TTXPhysicalFallBehaviourEnabledSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6428732,
+    "symbol": "GuiAccessors91.TTXTurnObjectBehaviourEnabledSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7436976,
+    "symbol": "GuiAccessors91.TTXProjectUseMultithreadedModeSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7806188,
+    "symbol": "GuiAccessors91.TTXMiniMapCameraSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7815200,
+    "symbol": "GuiAccessors91.TTXMiniMapTextureWidthSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7815212,
+    "symbol": "GuiAccessors91.TTXMiniMapTextureHeightSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8310932,
+    "symbol": "GuiAccessors91.TTSpriteAnimFrameOffsetXSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8310948,
+    "symbol": "GuiAccessors91.TTSpriteAnimFrameOffsetYSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8310964,
+    "symbol": "GuiAccessors91.TTSpriteAnimFrameWidthSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8310980,
+    "symbol": "GuiAccessors91.TTSpriteAnimFrameHeightSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8311196,
+    "symbol": "GuiAccessors91.TTSpriteAnimMarginsLeftSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8311212,
+    "symbol": "GuiAccessors91.TTSpriteAnimMarginsTopSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8311228,
+    "symbol": "GuiAccessors91.TTSpriteAnimMarginsRightSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8311244,
+    "symbol": "GuiAccessors91.TTSpriteAnimMarginsBottomSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8312548,
+    "symbol": "GuiAccessors91.TTSpriteAnimationFrameWidthSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8312564,
+    "symbol": "GuiAccessors91.TTSpriteAnimationFrameHeightSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8312580,
+    "symbol": "GuiAccessors91.TTSpriteAnimationDimensionsSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8312752,
+    "symbol": "GuiAccessors91.TTSpriteAnimationIntervalSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8320896,
+    "symbol": "GuiAccessors91.TTOSWAnimatedSpriteIntervalSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8321180,
+    "symbol": "GuiAccessors91.TTOSWAnimatedSpriteAnimationModeSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8321360,
+    "symbol": "GuiAccessors91.TTOSWAnimatedSpriteMirrorUSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8321376,
+    "symbol": "GuiAccessors91.TTOSWAnimatedSpriteMirrorVSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8785788,
+    "symbol": "GuiAccessors91.TTXTriggerManagerDateTimeManagerSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5041476,
+    "symbol": "GuiAccessors91.TTOSWDummyCubeCamInvarianceModeSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8906404,
+    "symbol": "GuiAccessors91.TTOSWThorFXManagerMaxPointsSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8131216,
+    "symbol": "GridAlgorithms91.TGridAlgorithms91.Nearest",
+    "native_has_finally": false
+  },
+  {
+    "va": 8131180,
+    "symbol": "GridAlgorithms91.TGridAlgorithms91.GridItem",
+    "native_has_finally": false
+  },
+  {
+    "va": 8134736,
+    "symbol": "GridAlgorithms91.TGridAlgorithms91.IsInRow",
+    "native_has_finally": false
+  },
+  {
+    "va": 8134896,
+    "symbol": "GridAlgorithms91.TGridAlgorithms91.IsInCol",
+    "native_has_finally": false
+  },
+  {
+    "va": 8135056,
+    "symbol": "GridAlgorithms91.TGridAlgorithms91.Cell",
+    "native_has_finally": false
+  },
+  {
+    "va": 8127544,
+    "symbol": "GridLayout91.GridCellPair91",
+    "native_has_finally": false
+  },
+  {
+    "va": 8135144,
+    "symbol": "GridLayout91.TGridLayout91.FindCell",
+    "native_has_finally": false
+  },
+  {
+    "va": 8135464,
+    "symbol": "GridLayout91.TGridLayout91.FillAlternating",
+    "native_has_finally": false
+  },
+  {
+    "va": 8134364,
+    "symbol": "GridLayout91.TGridLayout91.ReflectWidth",
+    "native_has_finally": false
+  },
+  {
+    "va": 8134544,
+    "symbol": "GridLayout91.TGridLayout91.ReflectHeight",
+    "native_has_finally": false
+  },
+  {
+    "va": 8132316,
+    "symbol": "GridLayout91.TGridLayout91.NeedsVertical",
+    "native_has_finally": false
+  },
+  {
+    "va": 8132532,
+    "symbol": "GridLayout91.TGridLayout91.NeedsHorizontal",
+    "native_has_finally": false
+  },
+  {
+    "va": 8132104,
+    "symbol": "GridLayout91.TGridLayout91.Remove",
+    "native_has_finally": false
+  },
+  {
+    "va": 8127808,
+    "symbol": "GridLayout91.TGridLayout91.EnsureBuilt",
+    "native_has_finally": false
+  },
+  {
+    "va": 8133016,
+    "symbol": "GridLayout91.TGridLayout91.CompactVertical",
+    "native_has_finally": false
+  },
+  {
+    "va": 8133592,
+    "symbol": "GridLayout91.TGridLayout91.CompactHorizontal",
+    "native_has_finally": false
+  },
+  {
+    "va": 8130188,
+    "symbol": "GridSort91.SortRange",
+    "native_has_finally": false,
+    "retention_symbol": "GridSort91.TGridSortFrame91.Rebuild"
+  },
+  {
+    "va": 8127860,
+    "symbol": "GridPlacement91.Place",
+    "native_has_finally": false,
+    "retention_symbol": "GridPlacement91.TGridPlacementFrame91.CarrierFrame"
+  },
+  {
+    "va": 8130552,
+    "symbol": "GridSort91.TGridSortFrame91.Rebuild",
+    "native_has_finally": false
+  },
+  {
+    "va": 8127728,
+    "symbol": "GridLifecycle91.TGridLifecycle91.Clear",
+    "native_has_finally": false
+  },
+  {
+    "va": 8131960,
+    "symbol": "GridLifecycle91.TGridLifecycle91.Initialize",
+    "native_has_finally": false
+  },
+  {
+    "va": 8135568,
+    "symbol": "GridFill91.TGridFill91.FillEnds",
+    "native_has_finally": false
+  },
+  {
+    "va": 8135728,
+    "symbol": "GridFill91.TGridFill91.FillRect",
+    "native_has_finally": false
+  },
+  {
+    "va": 8135736,
+    "symbol": "GridFill91.TGridFill91.FillDiamond",
+    "native_has_finally": false
+  },
+  {
+    "va": 8136004,
+    "symbol": "GridFill91.TGridFill91.SetColumns",
+    "native_has_finally": false
+  },
+  {
+    "va": 8136028,
+    "symbol": "GridFill91.TGridFill91.SetMode",
+    "native_has_finally": false
+  },
+  {
+    "va": 8136044,
+    "symbol": "GridFill91.TGridFill91.IsChanged",
+    "native_has_finally": false
+  },
+  {
+    "va": 8200764,
+    "symbol": "TrackState91.TTrackState91.Changed",
+    "native_has_finally": false
+  },
+  {
+    "va": 8210196,
+    "symbol": "TrackState91.TTrackState91.ForcePresetUpdate",
+    "native_has_finally": false
+  },
+  {
+    "va": 8215232,
+    "symbol": "TrackState91.TTrackState91.Clear",
+    "native_has_finally": false
+  },
+  {
+    "va": 8215820,
+    "symbol": "TrackState91.TTrackState91.MoveQuarter",
+    "native_has_finally": false
+  },
+  {
+    "va": 8199416,
+    "symbol": "TrackState91.TTrackState91.MovementMode",
+    "native_has_finally": false
+  },
+  {
+    "va": 8199476,
+    "symbol": "TrackState91.TTrackState91.SetCurrentPoint",
+    "native_has_finally": false
+  },
+  {
+    "va": 8201220,
+    "symbol": "TrackState91.TTrackState91.TargetVector",
+    "native_has_finally": false
+  },
+  {
+    "va": 8467596,
+    "symbol": "TerrainMask91.TTerrainMask91.Occupied",
+    "native_has_finally": false
+  },
+  {
+    "va": 7767676,
+    "symbol": "RegionServices91.TRegionServices91.UpdateCollision",
+    "native_has_finally": false
+  },
+  {
+    "va": 8079048,
+    "symbol": "GroupGeometry91.TGroupGeometry91.ComeToNoTest",
+    "native_has_finally": false
+  },
+  {
+    "va": 8079148,
+    "symbol": "GroupGeometry91.TGroupGeometry91.ComeTo",
+    "native_has_finally": false
+  },
+  {
+    "va": 8079240,
+    "symbol": "GroupGeometry91.TGroupGeometry91.Evade",
+    "native_has_finally": false
+  },
+  {
+    "va": 8121108,
+    "symbol": "GroupGeometry91.TGroupGeometry91.FastDistance",
+    "native_has_finally": false
+  },
+  {
+    "va": 8068440,
+    "symbol": "GroupCollections91.TGroupCollections91.Item",
+    "native_has_finally": false
+  },
+  {
+    "va": 8082156,
+    "symbol": "GroupCollections91.TGroupCollections91.TrackPosition",
+    "native_has_finally": false
+  },
+  {
+    "va": 8082276,
+    "symbol": "GroupCollections91.TGroupCollections91.TrackAngle",
+    "native_has_finally": false
+  },
+  {
+    "va": 8082368,
+    "symbol": "GroupCollections91.TGroupCollections91.TrackCols",
+    "native_has_finally": false
+  },
+  {
+    "va": 8118056,
+    "symbol": "GroupCollections91.TGroupCollections91.NearestObject",
+    "native_has_finally": false
+  },
+  {
+    "va": 8118292,
+    "symbol": "GroupCollections91.TGroupCollections91.SetPicked",
+    "native_has_finally": false
+  },
+  {
+    "va": 8118604,
+    "symbol": "GroupCollections91.TGroupCollections91.Nearest",
+    "native_has_finally": false
+  },
+  {
+    "va": 8061888,
+    "symbol": "GroupCollections91.TGroupCollections91.Handle",
+    "native_has_finally": false
+  },
+  {
+    "va": 8075052,
+    "symbol": "GroupBetween91.TGroupBetween91.Between",
+    "native_has_finally": false
+  },
+  {
+    "va": 8124984,
+    "symbol": "GroupRetreat91.TGroupRetreat91.Retreat",
+    "native_has_finally": false
+  },
+  {
+    "va": 8124400,
+    "symbol": "GroupQuarter91.TGroupQuarter91.RelativeQuarterPoint",
+    "native_has_finally": false
+  },
+  {
+    "va": 8176732,
+    "symbol": "ObjectTransform91.TObjectTransform91.TransformedDirection",
+    "native_has_finally": false
+  },
+  {
+    "va": 8532416,
+    "symbol": "SpatialQuery91.TSpatialQuery91.QueryDecals",
+    "native_has_finally": false
+  },
+  {
+    "va": 8534624,
+    "symbol": "SpatialQuery91.TSpatialQuery91.QueryObjects",
+    "native_has_finally": false
+  },
+  {
+    "va": 8527944,
+    "symbol": "SpatialGrid91.TSpatialGrid91.CellX",
+    "native_has_finally": false
+  },
+  {
+    "va": 8528068,
+    "symbol": "SpatialGrid91.TSpatialGrid91.CellY",
+    "native_has_finally": false
+  },
+  {
+    "va": 8528584,
+    "symbol": "SpatialGrid91.TSpatialGrid91.Cell",
+    "native_has_finally": false
+  },
+  {
+    "va": 8528540,
+    "symbol": "SpatialGrid91.TSpatialGrid91.CellAt",
+    "native_has_finally": false
+  },
+  {
+    "va": 8525436,
+    "symbol": "SpatialGrid91.TSpatialGrid91.SetDimensions",
+    "native_has_finally": false
+  },
+  {
+    "va": 8535204,
+    "symbol": "SpatialGrid91.TSpatialGrid91.QueryGroups",
+    "native_has_finally": false
+  },
+  {
+    "va": 8525516,
+    "symbol": "SpatialGrid91.TSpatialGrid91.SortRayHits",
+    "native_has_finally": false
+  },
+  {
+    "va": 8177428,
+    "symbol": "ActorQuarter91.TActorQuarter91.RelativeQuarter",
+    "native_has_finally": false
+  },
+  {
+    "va": 8177672,
+    "symbol": "ActorQuarter91.TActorQuarter91.RelativeQuarterExt",
+    "native_has_finally": false
+  },
+  {
+    "va": 8177960,
+    "symbol": "ActorQuarter91.TActorQuarter91.RelativeQuarterPoint",
+    "native_has_finally": false
+  },
+  {
+    "va": 4878588,
+    "symbol": "MatrixEuler91.MatrixEuler",
+    "native_has_finally": false
+  },
+  {
+    "va": 7632400,
+    "symbol": "WallIntersection91.TWallIntersection91.SegmentIntersect",
+    "native_has_finally": false
+  },
+  {
+    "va": 7633276,
+    "symbol": "WallContains91.TWallContains91.Contains",
+    "native_has_finally": false
+  },
+  {
+    "va": 8522508,
+    "symbol": "SectorGeometry91.TSectorGeometry91.Left",
+    "native_has_finally": false
+  },
+  {
+    "va": 8522604,
+    "symbol": "SectorGeometry91.TSectorGeometry91.Bottom",
+    "native_has_finally": false
+  },
+  {
+    "va": 8522700,
+    "symbol": "SectorGeometry91.TSectorGeometry91.Item",
+    "native_has_finally": false
+  },
+  {
+    "va": 8522708,
+    "symbol": "SectorGeometry91.TSectorGeometry91.ClearChildren",
+    "native_has_finally": false
+  },
+  {
+    "va": 8522644,
+    "symbol": "SectorGeometry91.TSectorGeometry91.RemoveChild",
+    "native_has_finally": false
+  },
+  {
+    "va": 8522768,
+    "symbol": "SectorGeometry91.TSectorGeometry91.CollectDecals",
+    "native_has_finally": false
+  },
+  {
+    "va": 8527844,
+    "symbol": "SectorGeometry91.TSectorPartition91.GetWidth",
+    "native_has_finally": false
+  },
+  {
+    "va": 8527860,
+    "symbol": "SectorGeometry91.TSectorPartition91.GetHeight",
+    "native_has_finally": false
+  },
+  {
+    "va": 8527876,
+    "symbol": "SectorGeometry91.TSectorPartition91.GetCellWidth",
+    "native_has_finally": false
+  },
+  {
+    "va": 8527892,
+    "symbol": "SectorGeometry91.TSectorPartition91.GetCellHeight",
+    "native_has_finally": false
+  },
+  {
+    "va": 8533380,
+    "symbol": "SpatialFilter91.TSpatialFilter91.QueryActors",
+    "native_has_finally": false
+  },
+  {
+    "va": 8537976,
+    "symbol": "SpatialPolygon91.TSpatialPolygon91.QueryActors",
+    "native_has_finally": false
+  },
+  {
+    "va": 8531792,
+    "symbol": "SpatialRectangle91.TSpatialRectangle91.QueryDecals",
+    "native_has_finally": false
+  },
+  {
+    "va": 8538648,
+    "symbol": "SpatialGroups91.TSpatialGroups91.QueryGroups",
+    "native_has_finally": false
+  },
+  {
+    "va": 8521892,
+    "symbol": "SpatialBorder91.TSpatialBorder91.BorderRect",
+    "native_has_finally": false
+  },
+  {
+    "va": 8517656,
+    "symbol": "SpatialPasses91.TSpatialPassChild91.Distance",
+    "native_has_finally": false
+  },
+  {
+    "va": 8524316,
+    "symbol": "SpatialPasses91.TSpatialPasses91.ProcessSimple",
+    "native_has_finally": false
+  },
+  {
+    "va": 8524816,
+    "symbol": "SpatialPasses91.ProcessActors",
+    "native_has_finally": false
+  },
+  {
+    "va": 8524896,
+    "symbol": "SpatialPasses91.ProcessOthers",
+    "native_has_finally": false
+  },
+  {
+    "va": 8523420,
+    "symbol": "SpatialDistance91.CollectSectorDistances91",
+    "native_has_finally": false
+  },
+  {
+    "va": 8523636,
+    "symbol": "SpatialDistance91.CollectOtherDistances91",
+    "native_has_finally": false
+  },
+  {
+    "va": 8541208,
+    "symbol": "SpatialDistance91.CollectOutsideDistances91",
+    "native_has_finally": false
+  },
+  {
+    "va": 8523064,
+    "symbol": "SpatialDistance91.CollectBorderDistances91",
+    "native_has_finally": false
+  },
+  {
+    "va": 8517980,
+    "symbol": "SpatialBounds91.TSpatialBounds91.Cube",
+    "native_has_finally": false
+  },
+  {
+    "va": 8518872,
+    "symbol": "SpatialBounds91.TSpatialBounds91.Save",
+    "native_has_finally": false
+  },
+  {
+    "va": 8518548,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.ClearContacts",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519116,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetEnabled",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519276,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetMode",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519316,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetDataKind",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519356,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetSpace",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519480,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetRadius",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519540,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetCustomBox",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519572,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetCustomBoxAndRefresh",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519628,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetCameraCollision",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519648,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.CameraCollision",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519656,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetBypassCull",
+    "native_has_finally": false
+  },
+  {
+    "va": 8519728,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.SetCustomTransform",
+    "native_has_finally": false
+  },
+  {
+    "va": 8534220,
+    "symbol": "SpatialDecalPoint91.TSpatialDecalPoint91.FilterDecals",
+    "native_has_finally": false
+  },
+  {
+    "va": 8517936,
+    "symbol": "SpatialBounds91.TSpatialBounds91.Bounds",
+    "native_has_finally": false
+  },
+  {
+    "va": 8517676,
+    "symbol": "SpatialBounds91.TSpatialBounds91.OriginalBounds",
+    "native_has_finally": false
+  },
+  {
+    "va": 8517720,
+    "symbol": "SpatialBounds91.TSpatialBounds91.OriginalWorldBounds",
+    "native_has_finally": false
+  },
+  {
+    "va": 8517756,
+    "symbol": "SpatialBounds91.TSpatialBounds91.OriginalSphere",
+    "native_has_finally": false
+  },
+  {
+    "va": 8517796,
+    "symbol": "SpatialBounds91.TSpatialBounds91.OriginalRadius",
+    "native_has_finally": false
+  },
+  {
+    "va": 8517828,
+    "symbol": "SpatialBounds91.TSpatialBounds91.OriginalRectangle",
+    "native_has_finally": false
+  },
+  {
+    "va": 8518476,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.RemoveContact",
+    "native_has_finally": false
+  },
+  {
+    "va": 8518304,
+    "symbol": "SpatialOptions91.TSpatialOptionsChild91.Invalidate",
+    "native_has_finally": false
+  },
+  {
+    "va": 7917384,
+    "symbol": "ArmyQuarter91.TArmyQuarter91.RelativeQuarter",
+    "native_has_finally": false
+  },
+  {
+    "va": 7904476,
+    "symbol": "ArmyQuarter91.TArmyQuarterData91.Position",
+    "native_has_finally": false
+  },
+  {
+    "va": 8190716,
+    "symbol": "ActorPath91.TActorPath91.CalcPath",
+    "native_has_finally": false
+  },
+  {
+    "va": 8191696,
+    "symbol": "ActorParent91.TActorParent91.ReparentAbsolute",
+    "native_has_finally": false
+  },
+  {
+    "va": 5022788,
+    "symbol": "ActorParent91.TActorParent91.SetAbsolutePosition",
+    "native_has_finally": false
+  },
+  {
+    "va": 8175964,
+    "symbol": "ActorParent91.TActorParent91.FromGroupDirection",
+    "native_has_finally": false
+  },
+  {
+    "va": 8680632,
+    "symbol": "Ballistics91.ArrowSpeedFromAngle91",
+    "native_has_finally": false
+  },
+  {
+    "va": 8521720,
+    "symbol": "SpatialBorder91.TSpatialBorder91.RegularRect",
+    "native_has_finally": false
+  },
+  {
+    "va": 8521408,
+    "symbol": "SpatialBorder91.TSpatialBorder91.CenterX",
+    "native_has_finally": false
+  },
+  {
+    "va": 8521564,
+    "symbol": "SpatialBorder91.TSpatialBorder91.CenterY",
+    "native_has_finally": false
+  },
+  {
+    "va": 8168472,
+    "symbol": "StateTransitions91.TActorState91.DelayState",
+    "native_has_finally": false
+  },
+  {
+    "va": 8069208,
+    "symbol": "StateTransitions91.TGroupState91.DelayState",
+    "native_has_finally": false
+  },
+  {
+    "va": 8168820,
+    "symbol": "StateTransitions91.TActorState91.SetStateTarget",
+    "native_has_finally": false
+  },
+  {
+    "va": 8168896,
+    "symbol": "StateTransitions91.TActorState91.SetSyncPosition",
+    "native_has_finally": false
+  },
+  {
+    "va": 8168976,
+    "symbol": "StateTransitions91.TActorState91.SetSyncHeight",
+    "native_has_finally": false
+  },
+  {
+    "va": 8797812,
+    "symbol": "StateTransitions91.TStateMachine91.StateName",
+    "native_has_finally": false
+  },
+  {
+    "va": 8178308,
+    "symbol": "ActorOrbit91.TActorOrbit91.MoveAround",
+    "native_has_finally": false
+  },
+  {
+    "va": 5299184,
+    "symbol": "PlanarMath91.PlanarAngle91",
+    "native_has_finally": false
+  },
+  {
+    "va": 5311420,
+    "symbol": "PlanarMath91.VectorPlanarAngle91",
+    "native_has_finally": false
+  },
+  {
+    "va": 5307724,
+    "symbol": "PlanarMath91.SameTrackPosition91",
+    "native_has_finally": false
+  },
+  {
+    "va": 5309736,
+    "symbol": "PlanarMath91.DirectionBetween91",
+    "native_has_finally": false
+  },
+  {
+    "va": 6630864,
+    "symbol": "ActorRelations91.GameObjectParentToChild",
+    "native_has_finally": false
+  },
+  {
+    "va": 6631132,
+    "symbol": "ActorRelations91.GameObjectMyParentToChild",
+    "native_has_finally": false
+  },
+  {
+    "va": 6623792,
+    "symbol": "ActorRelations91.GameObjectChildToParent",
+    "native_has_finally": false
+  },
+  {
+    "va": 6624112,
+    "symbol": "ActorRelations91.GameObjectMyChildToParent",
+    "native_has_finally": false
+  },
+  {
+    "va": 6861972,
+    "symbol": "MapRuntime91.MapReplaceTiles",
+    "native_has_finally": false
+  },
+  {
+    "va": 8680212,
+    "symbol": "ArrowAngle91.LaunchAngle91",
+    "native_has_finally": false
+  },
+  {
+    "va": 8485936,
+    "symbol": "TerrainHeight91.TTerrainHeight91.SampleHeight",
+    "native_has_finally": false
+  },
+  {
+    "va": 8699020,
+    "symbol": "CollisionLine91.TCollisionLine91.CheckLine",
+    "native_has_finally": false
+  },
+  {
+    "va": 8535968,
+    "symbol": "SpatialProjection91.TSpatialProjection91.Intersects",
+    "native_has_finally": false
+  },
+  {
+    "va": 8535448,
+    "symbol": "SpatialProjection91.CheckCorner",
+    "native_has_finally": false,
+    "retention_symbol": "SpatialProjection91.TSpatialProjection91.Intersects"
+  },
+  {
+    "va": 8540712,
+    "symbol": "SpatialSortPasses91.TSpatialSortPasses91.ProcessA",
+    "native_has_finally": false
+  },
+  {
+    "va": 7200212,
+    "symbol": "ScriptAttachments91.EffectCreate",
+    "native_has_finally": false
+  },
+  {
+    "va": 7200372,
+    "symbol": "ScriptAttachments91.EffectCreateWithKey",
+    "native_has_finally": false
+  },
+  {
+    "va": 7201100,
+    "symbol": "ScriptAttachments91.BaseObjectEffectCreate",
+    "native_has_finally": false
+  },
+  {
+    "va": 7201252,
+    "symbol": "ScriptAttachments91.BaseObjectEffectCreateWithKey",
+    "native_has_finally": false
+  },
+  {
+    "va": 7198520,
+    "symbol": "ScriptAttachments91.BehaviourCreateWithKey",
+    "native_has_finally": false
+  },
+  {
+    "va": 7199464,
+    "symbol": "ScriptAttachments91.BaseObjectBehaviourCreateWithKey",
+    "native_has_finally": false
+  },
+  {
+    "va": 7198840,
+    "symbol": "AttachmentAccess91.BehaviourClearRequested",
+    "native_has_finally": false
+  },
+  {
+    "va": 7200656,
+    "symbol": "AttachmentAccess91.EffectClearRequested",
+    "native_has_finally": false
+  },
+  {
+    "va": 7199048,
+    "symbol": "AttachmentAccess91.GetBehaviourByKey",
+    "native_has_finally": false
+  },
+  {
+    "va": 7199148,
+    "symbol": "AttachmentAccess91.GetBehaviourByIndex",
+    "native_has_finally": false
+  },
+  {
+    "va": 7200856,
+    "symbol": "AttachmentAccess91.GetEffectByKey",
+    "native_has_finally": false
+  },
+  {
+    "va": 7200956,
+    "symbol": "AttachmentAccess91.GetEffectByIndex",
+    "native_has_finally": false
+  },
+  {
+    "va": 7911592,
+    "symbol": "ArmyRectangle91.TArmyRectangle91.CalcRectangle",
+    "native_has_finally": false
+  },
+  {
+    "va": 7904188,
+    "symbol": "ArmyBoundsSupport91.TBoundsArmy91.SetCorners",
+    "native_has_finally": false
+  },
+  {
+    "va": 7904208,
+    "symbol": "ArmyBoundsSupport91.TBoundsArmy91.SetDirectionValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7914492,
+    "symbol": "ArmyBoundsSupport91.TArmyBoundsSupport91.Align",
+    "native_has_finally": false
+  },
+  {
+    "va": 7910316,
+    "symbol": "ArmyEnemyBounds91.TArmyEnemyBounds91.CalcEnemyRectangle",
+    "native_has_finally": false
+  },
+  {
+    "va": 7919248,
+    "symbol": "ArmyQueries91.TArmyQueries91.RectanglesChanged",
+    "native_has_finally": false
+  },
+  {
+    "va": 7918892,
+    "symbol": "ArmyQueries91.TArmyQueries91.DirectPathToEnemy",
+    "native_has_finally": false
+  },
+  {
+    "va": 7045136,
+    "symbol": "ScriptLineQueries91.TraceLineQuadTreeExt",
+    "native_has_finally": false
+  },
+  {
+    "va": 6916548,
+    "symbol": "ScriptLineQueries91.GetSLogicTestLineDistance",
+    "native_has_finally": false
+  },
+  {
+    "va": 7021296,
+    "symbol": "DecalDistance91.GetPointDecalDistance",
+    "native_has_finally": false
+  },
+  {
+    "va": 7919692,
+    "symbol": "ProgressPartition91.TProgressSection91.Owner",
+    "native_has_finally": false
+  },
+  {
+    "va": 7921408,
+    "symbol": "ProgressPartition91.TProgressPartition91.Owner",
+    "native_has_finally": false
+  },
+  {
+    "va": 7919664,
+    "symbol": "ProgressPartition91.TProgressSection91.Item",
+    "native_has_finally": false
+  },
+  {
+    "va": 7920552,
+    "symbol": "ProgressPartition91.TProgressSection91.AddActor",
+    "native_has_finally": false
+  },
+  {
+    "va": 7920644,
+    "symbol": "ProgressPartition91.TProgressSection91.RemoveIndex",
+    "native_has_finally": false
+  },
+  {
+    "va": 7920676,
+    "symbol": "ProgressPartition91.TProgressSection91.RemoveActor",
+    "native_has_finally": false
+  },
+  {
+    "va": 7920604,
+    "symbol": "ProgressPartition91.TProgressSection91.Clear",
+    "native_has_finally": false
+  },
+  {
+    "va": 7921148,
+    "symbol": "ProgressPartition91.TProgressPartition91.Item",
+    "native_has_finally": false
+  },
+  {
+    "va": 7921048,
+    "symbol": "ProgressPartition91.TProgressPartition91.PruneEmpty",
+    "native_has_finally": false
+  },
+  {
+    "va": 7921188,
+    "symbol": "ProgressPartition91.TProgressPartition91.Find",
+    "native_has_finally": false
+  },
+  {
+    "va": 7921260,
+    "symbol": "ProgressPartition91.TProgressPartition91.IndexOf",
+    "native_has_finally": false
+  },
+  {
+    "va": 7920928,
+    "symbol": "ProgressPartition91.TProgressPartition91.GetOrCreate",
+    "native_has_finally": false
+  },
+  {
+    "va": 7920888,
+    "symbol": "ProgressPartition91.TProgressPartition91.ActorInterval",
+    "native_has_finally": false
+  },
+  {
+    "va": 7920148,
+    "symbol": "ProgressPartition91.TProgressSection91.Update",
+    "native_has_finally": false
+  },
+  {
+    "va": 7921620,
+    "symbol": "ProgressPartition91.TProgressPartition91.Update",
+    "native_has_finally": false
+  },
+  {
+    "va": 5049288,
+    "symbol": "FloatProperties91.TFPTOSWFogEnvironmentFogStart91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5049316,
+    "symbol": "FloatProperties91.TFPTOSWFogEnvironmentFogEnd91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329456,
+    "symbol": "FloatProperties91.TFPTOSWBaseSoundSourceVolume91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329500,
+    "symbol": "FloatProperties91.TFPTOSWBaseSoundSourceMinDistance91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329540,
+    "symbol": "FloatProperties91.TFPTOSWBaseSoundSourceMaxDistance91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329580,
+    "symbol": "FloatProperties91.TFPTOSWBaseSoundSourceInsideConeAngle91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329628,
+    "symbol": "FloatProperties91.TFPTOSWBaseSoundSourceOutsideConeAngle91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329676,
+    "symbol": "FloatProperties91.TFPTOSWBaseSoundSourceConeOutsideVolume91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329892,
+    "symbol": "FloatProperties91.TFPTOSWBaseSoundSourceVolumeRadius91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329948,
+    "symbol": "FloatProperties91.TFPTOSWBaseSoundSourceMaxVolumeRadius91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5512872,
+    "symbol": "FloatProperties91.TFPTOSWSamplingScaleMin91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5512912,
+    "symbol": "FloatProperties91.TFPTOSWSamplingScaleMax91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5512952,
+    "symbol": "FloatProperties91.TFPTOSWSamplingScaleOrigin91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5512972,
+    "symbol": "FloatProperties91.TFPTOSWSamplingScaleStep91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5775464,
+    "symbol": "FloatProperties91.TFPTOSWLensFlareStreakAngle91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5813900,
+    "symbol": "FloatProperties91.TFPTXStarsRadius91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5835228,
+    "symbol": "FloatProperties91.TFPTXCloudHDispersion91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5835244,
+    "symbol": "FloatProperties91.TFPTXCloudBillboardFactor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5835260,
+    "symbol": "FloatProperties91.TFPTXCloudAlphaLerpDistance91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5835276,
+    "symbol": "FloatProperties91.TFPTXCloudSpeedFactor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6310584,
+    "symbol": "FloatProperties91.TFPTOSWPathNodeSpeed91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6313972,
+    "symbol": "FloatProperties91.TFPTOSWMovementPathStartTime91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6424140,
+    "symbol": "FloatProperties91.TFPTXPhysicalFallBehaviourProgressDeltaTime91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7828980,
+    "symbol": "FloatProperties91.TFPTXWorldViewerOffset91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7829028,
+    "symbol": "FloatProperties91.TFPTXWorldViewerTopOffset91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8125724,
+    "symbol": "FloatProperties91.TFPTXGroupStateTargetAngle91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8118040,
+    "symbol": "FloatProperties91.TFPTXGroupAngle91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8321328,
+    "symbol": "FloatProperties91.TFPTOSWAnimatedSpriteRotation91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8401148,
+    "symbol": "FloatProperties91.TFPTOSWTrailTimeLimit91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8401132,
+    "symbol": "FloatProperties91.TFPTOSWTrailMinDistance91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8401108,
+    "symbol": "FloatProperties91.TFPTOSWTrailAlpha91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8401164,
+    "symbol": "FloatProperties91.TFPTOSWTrailUVScale91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8401208,
+    "symbol": "FloatProperties91.TFPTOSWTrailMarkWidth91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8874876,
+    "symbol": "FloatProperties91.TFPTOSWSpriteWidth91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8874908,
+    "symbol": "FloatProperties91.TFPTOSWSpriteHeight91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8874940,
+    "symbol": "FloatProperties91.TFPTOSWSpriteRotation91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8874972,
+    "symbol": "FloatProperties91.TFPTOSWSpriteAlphaChannel91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8876992,
+    "symbol": "FloatProperties91.TFPTOSWLineBaseLineWidth91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8884816,
+    "symbol": "FloatProperties91.TFPTOSWSphereRadius91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8954396,
+    "symbol": "FloatProperties91.TFPTOSWSourcePFXEffectParticleInterval91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8962356,
+    "symbol": "FloatProperties91.TFPTPFXLifeColorLifeTime91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8962424,
+    "symbol": "FloatProperties91.TFPTPFXLifeColorSizeScale91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8962472,
+    "symbol": "FloatProperties91.TFPTPFXLifeColorRotateAngle91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8966012,
+    "symbol": "FloatProperties91.TFPTOSWBaseSpritePFXManagerRotation91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8117848,
+    "symbol": "FloatProperties91.TFPTXGroupMinX91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8117888,
+    "symbol": "FloatProperties91.TFPTXGroupMinY91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8117928,
+    "symbol": "FloatProperties91.TFPTXGroupOffsetX91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8117968,
+    "symbol": "FloatProperties91.TFPTXGroupOffsetY91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8387048,
+    "symbol": "FloatProperties91.TFPTOSWAtmosphereAtmosphereRadius91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8387112,
+    "symbol": "FloatProperties91.TFPTOSWAtmospherePlanetRadius91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8501604,
+    "symbol": "FloatProperties91.TFPTXShadowMapFrustumZOffset91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4474564,
+    "symbol": "StoredCallbacks91.TCSTTimerOnTimerSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5515572,
+    "symbol": "StoredCallbacks91.TCSTOSWHeightFieldOnGetHeightSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5742360,
+    "symbol": "StoredCallbacks91.TCSTOSWSceneViewerBeforeRenderGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5742328,
+    "symbol": "StoredCallbacks91.TCSTOSWSceneViewerBeforeRenderSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5742416,
+    "symbol": "StoredCallbacks91.TCSTOSWSceneViewerPostRenderGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5742384,
+    "symbol": "StoredCallbacks91.TCSTOSWSceneViewerPostRenderSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5742472,
+    "symbol": "StoredCallbacks91.TCSTOSWSceneViewerAfterRenderGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5742440,
+    "symbol": "StoredCallbacks91.TCSTOSWSceneViewerAfterRenderSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749032,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnCloseSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749136,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnKeyUpSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749188,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnKeyDownSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749084,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnKeyPressSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5748980,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnCloseQuerySet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749396,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnClickSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749448,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnDblClickSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749552,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnMouseDownSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749596,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnMouseUpSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749500,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnMouseMoveSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5749240,
+    "symbol": "StoredCallbacks91.TCSTOSWFullScreenViewerOnMouseWheelSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753428,
+    "symbol": "StoredCallbacks91.TCSTXViewerBeforeRenderSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753528,
+    "symbol": "StoredCallbacks91.TCSTXViewerPostRenderSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753636,
+    "symbol": "StoredCallbacks91.TCSTXViewerAfterRenderSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753676,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnCloseGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753696,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnCloseSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753728,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnKeyUpGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753748,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnKeyUpSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753780,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnKeyDownGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753800,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnKeyDownSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753832,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnKeyPressGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753852,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnKeyPressSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753884,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnCloseQueryGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753904,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnCloseQuerySet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753936,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnClickGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753956,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnClickSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5753988,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnDblClickGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754008,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnDblClickSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754040,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseDownGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754052,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseDownSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754076,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseUpGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754088,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseUpSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754112,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseMoveGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754124,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseMoveSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754148,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseWheelGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754160,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseWheelSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754184,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseLeaveGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754196,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseLeaveSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754220,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseEnterGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5754232,
+    "symbol": "StoredCallbacks91.TCSTXViewerOnMouseEnterSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5952792,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnGetThreadGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5952812,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnGetThreadSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5952840,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnGetSocketGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5952860,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnGetSocketSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5952912,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnThreadStartGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5952960,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnThreadStartSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5952936,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnThreadEndGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5952992,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnThreadEndSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5953268,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnClientErrorGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5953292,
+    "symbol": "StoredCallbacks91.TCSTServerSocketOnClientErrorSet91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7734016,
+    "symbol": "StoredCallbacks91.TCSTXPFXItemRayCastFunctionGet91.GetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7914768,
+    "symbol": "ArmyMetrics91.TMetricArmies91.PointMetric",
+    "native_has_finally": false
+  },
+  {
+    "va": 7914872,
+    "symbol": "ArmyMetrics91.TMetricArmies91.PlayerRectangleMetric",
+    "native_has_finally": false
+  },
+  {
+    "va": 7915020,
+    "symbol": "ArmyMetrics91.TMetricArmies91.EnemyRectangleMetric",
+    "native_has_finally": false
+  },
+  {
+    "va": 7919120,
+    "symbol": "ArmyMetrics91.TMetricArmies91.ClosePair",
+    "native_has_finally": false
+  },
+  {
+    "va": 7918740,
+    "symbol": "ArmyMetrics91.TMetricArmies91.DirectPathToPlayer",
+    "native_has_finally": false
+  },
+  {
+    "va": 7905112,
+    "symbol": "ArmyMetrics91.TMetricArmy91.SetOwner",
+    "native_has_finally": false
+  },
+  {
+    "va": 4402028,
+    "symbol": "PropertyAssignments91.TPATCanvasBrush91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4402016,
+    "symbol": "PropertyAssignments91.TPATCanvasPen91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4775952,
+    "symbol": "PropertyAssignments91.TPATImageConstraints91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4679832,
+    "symbol": "PropertyAssignments91.TPATFormIcon91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056636,
+    "symbol": "PropertyAssignments91.TPATOSWSceneBufferFogEnvironment91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5056348,
+    "symbol": "PropertyAssignments91.TPATOSWSceneBufferAmbientColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5057436,
+    "symbol": "PropertyAssignments91.TPATOSWNonVisualViewerBuffer91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5170692,
+    "symbol": "PropertyAssignments91.TPATOSWTextureExItemTexture91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5170720,
+    "symbol": "PropertyAssignments91.TPATOSWTextureExItemTextureOffset91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5170732,
+    "symbol": "PropertyAssignments91.TPATOSWTextureExItemTextureScale91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8963596,
+    "symbol": "PropertyAssignments91.TPATOSWPerlinPFXManagerColorInner91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8963608,
+    "symbol": "PropertyAssignments91.TPATOSWPerlinPFXManagerColorOuter91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5495468,
+    "symbol": "PropertyAssignments91.TPATOSWFlatTextModulateColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5515484,
+    "symbol": "PropertyAssignments91.TPATOSWHeightFieldXSamplingScale91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5515496,
+    "symbol": "PropertyAssignments91.TPATOSWHeightFieldYSamplingScale91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5515508,
+    "symbol": "PropertyAssignments91.TPATOSWHeightFieldXSamplingScaleUnbounded91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5515520,
+    "symbol": "PropertyAssignments91.TPATOSWHeightFieldYSamplingScaleUnbounded91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5628416,
+    "symbol": "PropertyAssignments91.TPATOSWImposterBuilderBackColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5628428,
+    "symbol": "PropertyAssignments91.TPATOSWImposterBuilderBuildOffset91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5712724,
+    "symbol": "PropertyAssignments91.TPATXRaceObjectCollection91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5716684,
+    "symbol": "PropertyAssignments91.TPATXObjectItemProperties91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5742524,
+    "symbol": "PropertyAssignments91.TPATOSWSceneViewerBuffer91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5767964,
+    "symbol": "PropertyAssignments91.TPATOSWFlareGradientFromColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5767976,
+    "symbol": "PropertyAssignments91.TPATOSWFlareGradientToColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5824036,
+    "symbol": "PropertyAssignments91.TPATXSkyDomeUpSkyDomeBand91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5824048,
+    "symbol": "PropertyAssignments91.TPATXSkyDomeDownSkyDomeBand91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5918316,
+    "symbol": "PropertyAssignments91.TPATXWideFontItemAdjust91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6232740,
+    "symbol": "PropertyAssignments91.TPATOSWBInertiaTranslationSpeed91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6232752,
+    "symbol": "PropertyAssignments91.TPATOSWBInertiaTranslationDamping91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6232764,
+    "symbol": "PropertyAssignments91.TPATOSWBInertiaRotationDamping91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7761176,
+    "symbol": "PropertyAssignments91.TPATXAIRegionStateMachine91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7821672,
+    "symbol": "PropertyAssignments91.TPATXMiniMapFrustumLineStyle91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8068952,
+    "symbol": "PropertyAssignments91.TPATXGroupStateTargetPosition91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8321036,
+    "symbol": "PropertyAssignments91.TPATOSWAnimatedSpriteStartColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8321048,
+    "symbol": "PropertyAssignments91.TPATOSWAnimatedSpriteLifeColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8321060,
+    "symbol": "PropertyAssignments91.TPATOSWAnimatedSpriteEndColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8387656,
+    "symbol": "PropertyAssignments91.TPATOSWAtmosphereLowAtmColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8387644,
+    "symbol": "PropertyAssignments91.TPATOSWAtmosphereHighAtmColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8501488,
+    "symbol": "PropertyAssignments91.TPATXShadowMapLightPosition91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8501500,
+    "symbol": "PropertyAssignments91.TPATXShadowMapLightTarget91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8501512,
+    "symbol": "PropertyAssignments91.TPATXShadowMapLightUp91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8789700,
+    "symbol": "PropertyAssignments91.TPATXSoundLibraryItemSoundLibrary91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8875148,
+    "symbol": "PropertyAssignments91.TPATOSWSpriteStartColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8875160,
+    "symbol": "PropertyAssignments91.TPATOSWSpriteLifeColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8875172,
+    "symbol": "PropertyAssignments91.TPATOSWSpriteEndColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8878328,
+    "symbol": "PropertyAssignments91.TPATOSWLinesNodeColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8914020,
+    "symbol": "PropertyAssignments91.TPATOSWBThorFXTarget91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8914032,
+    "symbol": "PropertyAssignments91.TPATOSWBThorFXOffset91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8935468,
+    "symbol": "PropertyAssignments91.TPATOSWFireFXManagerFireDir91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8935480,
+    "symbol": "PropertyAssignments91.TPATOSWFireFXManagerInitialDir91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8954360,
+    "symbol": "PropertyAssignments91.TPATOSWSourcePFXEffectInitialVelocity91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8954372,
+    "symbol": "PropertyAssignments91.TPATOSWSourcePFXEffectInitialPosition91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8954384,
+    "symbol": "PropertyAssignments91.TPATOSWSourcePFXEffectPositionDispersionRange91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8963324,
+    "symbol": "PropertyAssignments91.TPATOSWDynamicPFXManagerAcceleration91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8962332,
+    "symbol": "PropertyAssignments91.TPATPFXLifeColorColorInner91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8962344,
+    "symbol": "PropertyAssignments91.TPATPFXLifeColorColorOuter91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5492560,
+    "symbol": "PropertyRules91.TPRTOSWBitmapFontHSpace91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5492576,
+    "symbol": "PropertyRules91.TPRTOSWBitmapFontVSpace91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5170704,
+    "symbol": "PropertyRules91.TPRTOSWTextureExItemTextureIndex91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5046040,
+    "symbol": "PropertyRules91.TPRTOSWSceneObjectsSorting91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5046060,
+    "symbol": "PropertyRules91.TPRTOSWSceneVisibilityCulling91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8321308,
+    "symbol": "PropertyRules91.TPRTOSWAnimatedSpritePixelRatio91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4764788,
+    "symbol": "PropertyRules91.TPRTControlHelpContext91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8304264,
+    "symbol": "PropertyRules91.TPRTXLightPatternsBlendToPatternIndex91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8688660,
+    "symbol": "PropertyRules91.TPRTXCmdsDefaultCmdIndex91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5327908,
+    "symbol": "PropertyRules91.TPRTOSWSoundSampleDefRandomOffset91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5332516,
+    "symbol": "PropertyRules91.TPRTOSWBaseSoundSourceRandomOffset91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8312520,
+    "symbol": "PropertyRules91.TPRTSpriteAnimationCurrentFrame91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 6140532,
+    "symbol": "PropertyRules91.TPRTXRenderTreeHDRType91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 8068844,
+    "symbol": "PropertyRules91.TPRTXGroupFlagman91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4766816,
+    "symbol": "PropertyRules91.TPRTPanelParentFont91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4766968,
+    "symbol": "PropertyRules91.TPRTPanelParentColor91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4766888,
+    "symbol": "PropertyRules91.TPRTImageParentShowHint91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4793492,
+    "symbol": "PropertyRules91.TPRTPanelParentCtl3D91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4680760,
+    "symbol": "PropertyRules91.TPRTFormPosition91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329436,
+    "symbol": "PropertyRules91.TPRTOSWBaseSoundSourcePriority91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329852,
+    "symbol": "PropertyRules91.TPRTOSWBaseSoundSourceNbLoops91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 5329872,
+    "symbol": "PropertyRules91.TPRTOSWBaseSoundSourceFrequency91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 4540036,
+    "symbol": "PropertyRules91.TPRTListColumnWidth91.SetValue",
+    "native_has_finally": false
+  },
+  {
+    "va": 7253840,
+    "symbol": "ParserNumeric91.ParserGetIntValueByIndexByHandle",
+    "native_has_finally": false
+  },
+  {
+    "va": 7253908,
+    "symbol": "ParserNumeric91.ParserGetFloatValueByIndexByHandle",
+    "native_has_finally": false
+  },
+  {
+    "va": 7253988,
+    "symbol": "ParserNumeric91.ParserGetBoolValueByIndexByHandle",
+    "native_has_finally": false
+  },
+  {
+    "va": 7252640,
+    "symbol": "ParserNumeric91.ParserGetFloatValueByKey",
+    "native_has_finally": false
+  },
+  {
+    "va": 7252992,
+    "symbol": "ParserNumeric91.ParserGetFloatValueByKeyByHandle",
+    "native_has_finally": false
+  },
+  {
+    "va": 7254440,
+    "symbol": "ParserNumeric91.ParserGetMaxIntNameOfKey",
+    "native_has_finally": false
+  },
+  {
+    "va": 7254988,
+    "symbol": "ParserNumeric91.ParserGetIndexOf",
+    "native_has_finally": false
+  },
+  {
+    "va": 7250292,
+    "symbol": "ParserNumeric91.ParserSelectByHandleByIndex",
+    "native_has_finally": false
+  },
+  {
+    "va": 6914144,
+    "symbol": "ScriptArmyGeometry91.PlayerArmyGroupSideLeftRight",
+    "native_has_finally": false
+  },
+  {
+    "va": 6919080,
+    "symbol": "ScriptArmyGeometry91.PlayerGetArmySegmentDistanceByHandle",
+    "native_has_finally": false
+  }
+]

@@ -1,0 +1,2410 @@
+[
+  {
+    "source_class": "TTrackState91",
+    "source_prefix": 368,
+    "native_class": "TXTrackPoint",
+    "native_extent": 376,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TTrackActor91",
+    "source_prefix": 216,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TTrackGroup91",
+    "source_prefix": 360,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TTerrainMask91",
+    "source_prefix": 328,
+    "native_class": "TXHeightField",
+    "native_extent": 420,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TTerrainCells91",
+    "source_prefix": 12,
+    "native_class": "TXTerrainData",
+    "native_extent": 104,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TRegionServices91",
+    "source_prefix": 116,
+    "native_class": "TXAIRegion",
+    "native_extent": 116,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupCollections91",
+    "source_prefix": 388,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupGeometry91",
+    "source_prefix": 428,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupBetween91",
+    "source_prefix": 428,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupRetreat91",
+    "source_prefix": 428,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupQuarter91",
+    "source_prefix": 428,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupCandidateState91",
+    "source_prefix": 64,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TObjectTransform91",
+    "source_prefix": 272,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialQuery91",
+    "source_prefix": 476,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialChild91",
+    "source_prefix": 16,
+    "native_class": "TXSpaceChild",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialSector91",
+    "source_prefix": 4,
+    "native_class": "TXSpaceSector",
+    "native_extent": 96,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialList91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialGrid91",
+    "source_prefix": 216,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialOwnerList91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialOwner91",
+    "source_prefix": 104,
+    "native_class": "TOSWBaseSceneObject",
+    "native_extent": 160,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TActorQuarter91",
+    "source_prefix": 72,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TWallIntersection91",
+    "source_prefix": 128,
+    "native_class": "TXWallConstructor",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TWallContains91",
+    "source_prefix": 8,
+    "native_class": "TXWallConstructor",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TWallSegment91",
+    "source_prefix": 44,
+    "native_class": "TXCastleWall",
+    "native_extent": 48,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TWallTemplate91",
+    "source_prefix": 56,
+    "native_class": "TXMainWallBlockItem",
+    "native_extent": 108,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TWallList91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSectorGeometry91",
+    "source_prefix": 96,
+    "native_class": "TXSpaceSector",
+    "native_extent": 96,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSectorPartition91",
+    "source_prefix": 216,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSectorChild91",
+    "source_prefix": 44,
+    "native_class": "TXSpaceChild",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialFilter91",
+    "source_prefix": 476,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFilterActor91",
+    "source_prefix": 172,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialPolygon91",
+    "source_prefix": 476,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPolygonOwner91",
+    "source_prefix": 160,
+    "native_class": "TOSWBaseSceneObject",
+    "native_extent": 160,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialRectangle91",
+    "source_prefix": 476,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TExpandedSector91",
+    "source_prefix": 4,
+    "native_class": "TXSpaceSector",
+    "native_extent": 96,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialGroups91",
+    "source_prefix": 476,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupQuerySector91",
+    "source_prefix": 16,
+    "native_class": "TXSpaceSector",
+    "native_extent": 96,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupQueryList91",
+    "source_prefix": 4,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialBorder91",
+    "source_prefix": 96,
+    "native_class": "TXSpaceSector",
+    "native_extent": 96,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TBorderPartition91",
+    "source_prefix": 188,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialPassOwner91",
+    "source_prefix": 104,
+    "native_class": "TOSWBaseSceneObject",
+    "native_extent": 160,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialPassChild91",
+    "source_prefix": 16,
+    "native_class": "TXSpaceChild",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialPasses91",
+    "source_prefix": 32,
+    "native_class": "TXSpaceSector",
+    "native_extent": 96,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TDistanceOwner91",
+    "source_prefix": 104,
+    "native_class": "TOSWBaseSceneObject",
+    "native_extent": 160,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TDistanceChild91",
+    "source_prefix": 100,
+    "native_class": "TXSpaceChild",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TDistancePartition91",
+    "source_prefix": 340,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TDistanceSector91",
+    "source_prefix": 32,
+    "native_class": "TXSpaceSector",
+    "native_extent": 96,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialBounds91",
+    "source_prefix": 128,
+    "native_class": "TXSpaceChild",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TBoundsOwner91",
+    "source_prefix": 84,
+    "native_class": "TOSWBaseSceneObject",
+    "native_extent": 160,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialOptionsChild91",
+    "source_prefix": 128,
+    "native_class": "TXSpaceChild",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TOptionPartition91",
+    "source_prefix": 400,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TOptionSector91",
+    "source_prefix": 52,
+    "native_class": "TXSpaceSector",
+    "native_extent": 96,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialDecalPoint91",
+    "source_prefix": 476,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TBoundsPartition91",
+    "source_prefix": 336,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TArmyQuarter91",
+    "source_prefix": 12,
+    "native_class": "TXArmies",
+    "native_extent": 20,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TArmyQuarterData91",
+    "source_prefix": 132,
+    "native_class": "TXArmy",
+    "native_extent": 168,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TQuarterGroupList91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TQuarterGroup91",
+    "source_prefix": 4,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TActorPath91",
+    "source_prefix": 212,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TActorParent91",
+    "source_prefix": 272,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TActorState91",
+    "source_prefix": 404,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TGroupState91",
+    "source_prefix": 428,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TStatePlayer91",
+    "source_prefix": 4,
+    "native_class": "TXPlayer",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TStateMachine91",
+    "source_prefix": 24,
+    "native_class": "TXStateMachine",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TStateEntry91",
+    "source_prefix": 12,
+    "native_class": "TXBaseState",
+    "native_extent": 32,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TStateLogic91",
+    "source_prefix": 20,
+    "native_class": "TXStateMachineProperty",
+    "native_extent": 72,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TStateProperties91",
+    "source_prefix": 44,
+    "native_class": "TXProperties",
+    "native_extent": 100,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TActorOrbit91",
+    "source_prefix": 92,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TActorRelation91",
+    "source_prefix": 404,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TRelationChild91",
+    "source_prefix": 112,
+    "native_class": "TXSpaceChild",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TRelationPlayer91",
+    "source_prefix": 4,
+    "native_class": "TXPlayer",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TRelationList91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TTerrainHeight91",
+    "source_prefix": 164,
+    "native_class": "TXHeightField",
+    "native_extent": 420,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "THeightGrid91",
+    "source_prefix": 12,
+    "native_class": "TXTerrainData",
+    "native_extent": 104,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCollisionLine91",
+    "source_prefix": 8,
+    "native_class": "TXCollisionInterface",
+    "native_extent": 80,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TLineGrid91",
+    "source_prefix": 32,
+    "native_class": "TXWorld",
+    "native_extent": 108,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialProjection91",
+    "source_prefix": 96,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TProjectionScene91",
+    "source_prefix": 84,
+    "native_class": "TOSWScene",
+    "native_extent": 108,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TProjectionBuffer91",
+    "source_prefix": 4,
+    "native_class": "TOSWSceneBuffer",
+    "native_extent": 428,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSpatialSortPasses91",
+    "source_prefix": 352,
+    "native_class": "TXSpacePartition",
+    "native_extent": 480,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TSortChildren91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TAttachmentItem91",
+    "source_prefix": 12,
+    "native_class": "TOSWBaseBehaviour",
+    "native_extent": 12,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TAttachmentRay91",
+    "source_prefix": 32,
+    "native_class": "TXRayCastBehaviour",
+    "native_extent": 32,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TAttachmentList91",
+    "source_prefix": 4,
+    "native_class": "TOSWCollection",
+    "native_extent": 16,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TAttachmentOwner91",
+    "source_prefix": 4,
+    "native_class": "TOSWBaseSceneObject",
+    "native_extent": 160,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TAttachmentListAccess91",
+    "source_prefix": 16,
+    "native_class": "TOSWCollection",
+    "native_extent": 16,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TRectangleGroup91",
+    "source_prefix": 124,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TRectangleGroups91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TRectangleArmy91",
+    "source_prefix": 144,
+    "native_class": "TXArmy",
+    "native_extent": 168,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TArmyRectangle91",
+    "source_prefix": 16,
+    "native_class": "TXArmies",
+    "native_extent": 20,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TBoundsArmy91",
+    "source_prefix": 144,
+    "native_class": "TXArmy",
+    "native_extent": 168,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TArmyBoundsSupport91",
+    "source_prefix": 16,
+    "native_class": "TXArmies",
+    "native_extent": 20,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TEnemyBoundsGroup91",
+    "source_prefix": 84,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TArmyEnemyBounds91",
+    "source_prefix": 16,
+    "native_class": "TXArmies",
+    "native_extent": 20,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TQueryGroup91",
+    "source_prefix": 4,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TQueryGroupList91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TQueryArmy91",
+    "source_prefix": 108,
+    "native_class": "TXArmy",
+    "native_extent": 168,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TQueryPlayer91",
+    "source_prefix": 112,
+    "native_class": "TXPlayer",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TArmyQueries91",
+    "source_prefix": 20,
+    "native_class": "TXArmies",
+    "native_extent": 20,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TScriptLineGrid91",
+    "source_prefix": 108,
+    "native_class": "TXWorld",
+    "native_extent": 108,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TScriptLineCollision91",
+    "source_prefix": 16,
+    "native_class": "TXCollisionInterface",
+    "native_extent": 80,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TDecalDistanceView91",
+    "source_prefix": 200,
+    "native_class": "TXDecal",
+    "native_extent": 344,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TProgressActor91",
+    "source_prefix": 420,
+    "native_class": "TXGameObject",
+    "native_extent": 440,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWFogEnvironmentFogStart91",
+    "source_prefix": 36,
+    "native_class": "TOSWFogEnvironment",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWFogEnvironmentFogEnd91",
+    "source_prefix": 40,
+    "native_class": "TOSWFogEnvironment",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSoundSourceVolume91",
+    "source_prefix": 32,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSoundSourceMinDistance91",
+    "source_prefix": 68,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSoundSourceMaxDistance91",
+    "source_prefix": 68,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSoundSourceInsideConeAngle91",
+    "source_prefix": 68,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSoundSourceOutsideConeAngle91",
+    "source_prefix": 68,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSoundSourceConeOutsideVolume91",
+    "source_prefix": 68,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSoundSourceVolumeRadius91",
+    "source_prefix": 80,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSoundSourceMaxVolumeRadius91",
+    "source_prefix": 84,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSamplingScaleMin91",
+    "source_prefix": 32,
+    "native_class": "TOSWSamplingScale",
+    "native_extent": 40,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSamplingScaleMax91",
+    "source_prefix": 32,
+    "native_class": "TOSWSamplingScale",
+    "native_extent": 40,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSamplingScaleOrigin91",
+    "source_prefix": 36,
+    "native_class": "TOSWSamplingScale",
+    "native_extent": 40,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSamplingScaleStep91",
+    "source_prefix": 40,
+    "native_class": "TOSWSamplingScale",
+    "native_extent": 40,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWLensFlareStreakAngle91",
+    "source_prefix": 192,
+    "native_class": "TOSWLensFlare",
+    "native_extent": 296,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXStarsRadius91",
+    "source_prefix": 32,
+    "native_class": "TXStars",
+    "native_extent": 52,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXCloudHDispersion91",
+    "source_prefix": 176,
+    "native_class": "TXCloud",
+    "native_extent": 196,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXCloudBillboardFactor91",
+    "source_prefix": 180,
+    "native_class": "TXCloud",
+    "native_extent": 196,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXCloudAlphaLerpDistance91",
+    "source_prefix": 184,
+    "native_class": "TXCloud",
+    "native_extent": 196,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXCloudSpeedFactor91",
+    "source_prefix": 188,
+    "native_class": "TXCloud",
+    "native_extent": 196,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWPathNodeSpeed91",
+    "source_prefix": 64,
+    "native_class": "TOSWPathNode",
+    "native_extent": 64,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWMovementPathStartTime91",
+    "source_prefix": 32,
+    "native_class": "TOSWMovementPath",
+    "native_extent": 92,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXPhysicalFallBehaviourProgressDeltaTime91",
+    "source_prefix": 60,
+    "native_class": "TXPhysicalFallBehaviour",
+    "native_extent": 80,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXWorldViewerOffset91",
+    "source_prefix": 176,
+    "native_class": "TXWorldViewer",
+    "native_extent": 220,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXWorldViewerTopOffset91",
+    "source_prefix": 200,
+    "native_class": "TXWorldViewer",
+    "native_extent": 220,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXGroupStateTargetAngle91",
+    "source_prefix": 216,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXGroupAngle91",
+    "source_prefix": 160,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWAnimatedSpriteRotation91",
+    "source_prefix": 184,
+    "native_class": "TOSWAnimatedSprite",
+    "native_extent": 476,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWTrailTimeLimit91",
+    "source_prefix": 200,
+    "native_class": "TOSWTrail",
+    "native_extent": 56364,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWTrailMinDistance91",
+    "source_prefix": 204,
+    "native_class": "TOSWTrail",
+    "native_extent": 56364,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWTrailAlpha91",
+    "source_prefix": 208,
+    "native_class": "TOSWTrail",
+    "native_extent": 56364,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWTrailUVScale91",
+    "source_prefix": 216,
+    "native_class": "TOSWTrail",
+    "native_extent": 56364,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWTrailMarkWidth91",
+    "source_prefix": 56316,
+    "native_class": "TOSWTrail",
+    "native_extent": 56364,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSpriteWidth91",
+    "source_prefix": 172,
+    "native_class": "TOSWSprite",
+    "native_extent": 380,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSpriteHeight91",
+    "source_prefix": 176,
+    "native_class": "TOSWSprite",
+    "native_extent": 380,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSpriteRotation91",
+    "source_prefix": 180,
+    "native_class": "TOSWSprite",
+    "native_extent": 380,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSpriteAlphaChannel91",
+    "source_prefix": 188,
+    "native_class": "TOSWSprite",
+    "native_extent": 380,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWLineBaseLineWidth91",
+    "source_prefix": 180,
+    "native_class": "TOSWLineBase",
+    "native_extent": 220,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSphereRadius91",
+    "source_prefix": 180,
+    "native_class": "TOSWSphere",
+    "native_extent": 196,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWSourcePFXEffectParticleInterval91",
+    "source_prefix": 64,
+    "native_class": "TOSWSourcePFXEffect",
+    "native_extent": 92,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTPFXLifeColorLifeTime91",
+    "source_prefix": 28,
+    "native_class": "TPFXLifeColor",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTPFXLifeColorSizeScale91",
+    "source_prefix": 40,
+    "native_class": "TPFXLifeColor",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTPFXLifeColorRotateAngle91",
+    "source_prefix": 44,
+    "native_class": "TPFXLifeColor",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWBaseSpritePFXManagerRotation91",
+    "source_prefix": 240,
+    "native_class": "TOSWBaseSpritePFXManager",
+    "native_extent": 260,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXGroupMinX91",
+    "source_prefix": 352,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXGroupMinY91",
+    "source_prefix": 352,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXGroupOffsetX91",
+    "source_prefix": 352,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXGroupOffsetY91",
+    "source_prefix": 352,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWAtmosphereAtmosphereRadius91",
+    "source_prefix": 192,
+    "native_class": "TOSWAtmosphere",
+    "native_extent": 216,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTOSWAtmospherePlanetRadius91",
+    "source_prefix": 192,
+    "native_class": "TOSWAtmosphere",
+    "native_extent": 216,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TFPTXShadowMapFrustumZOffset91",
+    "source_prefix": 376,
+    "native_class": "TXShadowMap",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTTimerOnTimerSet91",
+    "source_prefix": 64,
+    "native_class": "TTimer",
+    "native_extent": 68,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWHeightFieldOnGetHeightSet91",
+    "source_prefix": 176,
+    "native_class": "TOSWHeightField",
+    "native_extent": 212,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWSceneViewerBeforeRenderGet91",
+    "source_prefix": 524,
+    "native_class": "TOSWSceneViewer",
+    "native_extent": 592,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWSceneViewerBeforeRenderSet91",
+    "source_prefix": 524,
+    "native_class": "TOSWSceneViewer",
+    "native_extent": 592,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWSceneViewerPostRenderGet91",
+    "source_prefix": 524,
+    "native_class": "TOSWSceneViewer",
+    "native_extent": 592,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWSceneViewerPostRenderSet91",
+    "source_prefix": 524,
+    "native_class": "TOSWSceneViewer",
+    "native_extent": 592,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWSceneViewerAfterRenderGet91",
+    "source_prefix": 524,
+    "native_class": "TOSWSceneViewer",
+    "native_extent": 592,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWSceneViewerAfterRenderSet91",
+    "source_prefix": 524,
+    "native_class": "TOSWSceneViewer",
+    "native_extent": 592,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnCloseSet91",
+    "source_prefix": 208,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnKeyUpSet91",
+    "source_prefix": 192,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnKeyDownSet91",
+    "source_prefix": 184,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnKeyPressSet91",
+    "source_prefix": 200,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnCloseQuerySet91",
+    "source_prefix": 216,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnClickSet91",
+    "source_prefix": 168,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnDblClickSet91",
+    "source_prefix": 176,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnMouseDownSet91",
+    "source_prefix": 120,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnMouseUpSet91",
+    "source_prefix": 128,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnMouseMoveSet91",
+    "source_prefix": 136,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTOSWFullScreenViewerOnMouseWheelSet91",
+    "source_prefix": 144,
+    "native_class": "TOSWFullScreenViewer",
+    "native_extent": 256,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerBeforeRenderSet91",
+    "source_prefix": 56,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerPostRenderSet91",
+    "source_prefix": 56,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerAfterRenderSet91",
+    "source_prefix": 56,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnCloseGet91",
+    "source_prefix": 176,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnCloseSet91",
+    "source_prefix": 176,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnKeyUpGet91",
+    "source_prefix": 160,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnKeyUpSet91",
+    "source_prefix": 160,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnKeyDownGet91",
+    "source_prefix": 152,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnKeyDownSet91",
+    "source_prefix": 152,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnKeyPressGet91",
+    "source_prefix": 168,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnKeyPressSet91",
+    "source_prefix": 168,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnCloseQueryGet91",
+    "source_prefix": 184,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnCloseQuerySet91",
+    "source_prefix": 184,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnClickGet91",
+    "source_prefix": 136,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnClickSet91",
+    "source_prefix": 136,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnDblClickGet91",
+    "source_prefix": 144,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnDblClickSet91",
+    "source_prefix": 144,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseDownGet91",
+    "source_prefix": 104,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseDownSet91",
+    "source_prefix": 104,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseUpGet91",
+    "source_prefix": 112,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseUpSet91",
+    "source_prefix": 112,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseMoveGet91",
+    "source_prefix": 120,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseMoveSet91",
+    "source_prefix": 120,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseWheelGet91",
+    "source_prefix": 128,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseWheelSet91",
+    "source_prefix": 128,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseLeaveGet91",
+    "source_prefix": 88,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseLeaveSet91",
+    "source_prefix": 88,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseEnterGet91",
+    "source_prefix": 96,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXViewerOnMouseEnterSet91",
+    "source_prefix": 96,
+    "native_class": "TXViewer",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnGetThreadGet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnGetThreadSet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnGetSocketGet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnGetSocketSet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnThreadStartGet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnThreadStartSet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnThreadEndGet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnThreadEndSet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnClientErrorGet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTServerSocketOnClientErrorSet91",
+    "source_prefix": 148,
+    "native_class": "TServerSocket",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TCSTXPFXItemRayCastFunctionGet91",
+    "source_prefix": 8,
+    "native_class": "TXPFXItem",
+    "native_extent": 20,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TMetricGroup91",
+    "source_prefix": 344,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TMetricList91",
+    "source_prefix": 16,
+    "native_class": "TPersistentObjectList",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TMetricPlayer91",
+    "source_prefix": 112,
+    "native_class": "TXPlayer",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TMetricArmy91",
+    "source_prefix": 164,
+    "native_class": "TXArmy",
+    "native_extent": 168,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TMetricArmies91",
+    "source_prefix": 12,
+    "native_class": "TXArmies",
+    "native_extent": 20,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TScriptArmy91",
+    "source_prefix": 120,
+    "native_class": "TXArmy",
+    "native_extent": 168,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TScriptArmyGroup91",
+    "source_prefix": 84,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TScriptArmies91",
+    "source_prefix": 4,
+    "native_class": "TXArmies",
+    "native_extent": 20,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TScriptArmyPlayer91",
+    "source_prefix": 108,
+    "native_class": "TXPlayer",
+    "native_extent": 128,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATCanvasBrush91",
+    "source_prefix": 24,
+    "native_class": "TCanvas",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATCanvasPen91",
+    "source_prefix": 20,
+    "native_class": "TCanvas",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATImageConstraints91",
+    "source_prefix": 120,
+    "native_class": "TImage",
+    "native_extent": 384,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATFormIcon91",
+    "source_prefix": 580,
+    "native_class": "TForm",
+    "native_extent": 760,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSceneBufferFogEnvironment91",
+    "source_prefix": 304,
+    "native_class": "TOSWSceneBuffer",
+    "native_extent": 428,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSceneBufferAmbientColor91",
+    "source_prefix": 288,
+    "native_class": "TOSWSceneBuffer",
+    "native_extent": 428,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWNonVisualViewerBuffer91",
+    "source_prefix": 52,
+    "native_class": "TOSWNonVisualViewer",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWTextureExItemTexture91",
+    "source_prefix": 16,
+    "native_class": "TOSWTextureExItem",
+    "native_extent": 100,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWTextureExItemTextureOffset91",
+    "source_prefix": 24,
+    "native_class": "TOSWTextureExItem",
+    "native_extent": 100,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWTextureExItemTextureScale91",
+    "source_prefix": 28,
+    "native_class": "TOSWTextureExItem",
+    "native_extent": 100,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWPerlinPFXManagerColorInner91",
+    "source_prefix": 152,
+    "native_class": "TOSWPerlinPFXManager",
+    "native_extent": 296,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWPerlinPFXManagerColorOuter91",
+    "source_prefix": 156,
+    "native_class": "TOSWPerlinPFXManager",
+    "native_extent": 296,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWFlatTextModulateColor91",
+    "source_prefix": 184,
+    "native_class": "TOSWFlatText",
+    "native_extent": 188,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWHeightFieldXSamplingScale91",
+    "source_prefix": 188,
+    "native_class": "TOSWHeightField",
+    "native_extent": 212,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWHeightFieldYSamplingScale91",
+    "source_prefix": 192,
+    "native_class": "TOSWHeightField",
+    "native_extent": 212,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWHeightFieldXSamplingScaleUnbounded91",
+    "source_prefix": 196,
+    "native_class": "TOSWHeightField",
+    "native_extent": 212,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWHeightFieldYSamplingScaleUnbounded91",
+    "source_prefix": 200,
+    "native_class": "TOSWHeightField",
+    "native_extent": 212,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWImposterBuilderBackColor91",
+    "source_prefix": 52,
+    "native_class": "TOSWImposterBuilder",
+    "native_extent": 116,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWImposterBuilderBuildOffset91",
+    "source_prefix": 56,
+    "native_class": "TOSWImposterBuilder",
+    "native_extent": 116,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXRaceObjectCollection91",
+    "source_prefix": 56,
+    "native_class": "TXRace",
+    "native_extent": 56,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXObjectItemProperties91",
+    "source_prefix": 20,
+    "native_class": "TXObjectItem",
+    "native_extent": 24,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSceneViewerBuffer91",
+    "source_prefix": 524,
+    "native_class": "TOSWSceneViewer",
+    "native_extent": 592,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWFlareGradientFromColor91",
+    "source_prefix": 28,
+    "native_class": "TOSWFlareGradient",
+    "native_extent": 32,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWFlareGradientToColor91",
+    "source_prefix": 32,
+    "native_class": "TOSWFlareGradient",
+    "native_extent": 32,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXSkyDomeUpSkyDomeBand91",
+    "source_prefix": 184,
+    "native_class": "TXSkyDome",
+    "native_extent": 236,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXSkyDomeDownSkyDomeBand91",
+    "source_prefix": 188,
+    "native_class": "TXSkyDome",
+    "native_extent": 236,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXWideFontItemAdjust91",
+    "source_prefix": 48,
+    "native_class": "TXWideFontItem",
+    "native_extent": 92,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWBInertiaTranslationSpeed91",
+    "source_prefix": 20,
+    "native_class": "TOSWBInertia",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWBInertiaTranslationDamping91",
+    "source_prefix": 36,
+    "native_class": "TOSWBInertia",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWBInertiaRotationDamping91",
+    "source_prefix": 40,
+    "native_class": "TOSWBInertia",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXAIRegionStateMachine91",
+    "source_prefix": 68,
+    "native_class": "TXAIRegion",
+    "native_extent": 116,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXMiniMapFrustumLineStyle91",
+    "source_prefix": 516,
+    "native_class": "TXMiniMap",
+    "native_extent": 592,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXGroupStateTargetPosition91",
+    "source_prefix": 60,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWAnimatedSpriteStartColor91",
+    "source_prefix": 232,
+    "native_class": "TOSWAnimatedSprite",
+    "native_extent": 476,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWAnimatedSpriteLifeColor91",
+    "source_prefix": 240,
+    "native_class": "TOSWAnimatedSprite",
+    "native_extent": 476,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWAnimatedSpriteEndColor91",
+    "source_prefix": 248,
+    "native_class": "TOSWAnimatedSprite",
+    "native_extent": 476,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWAtmosphereLowAtmColor91",
+    "source_prefix": 200,
+    "native_class": "TOSWAtmosphere",
+    "native_extent": 216,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWAtmosphereHighAtmColor91",
+    "source_prefix": 204,
+    "native_class": "TOSWAtmosphere",
+    "native_extent": 216,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXShadowMapLightPosition91",
+    "source_prefix": 232,
+    "native_class": "TXShadowMap",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXShadowMapLightTarget91",
+    "source_prefix": 236,
+    "native_class": "TXShadowMap",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXShadowMapLightUp91",
+    "source_prefix": 240,
+    "native_class": "TXShadowMap",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATXSoundLibraryItemSoundLibrary91",
+    "source_prefix": 16,
+    "native_class": "TXSoundLibraryItem",
+    "native_extent": 16,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSpriteStartColor91",
+    "source_prefix": 208,
+    "native_class": "TOSWSprite",
+    "native_extent": 380,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSpriteLifeColor91",
+    "source_prefix": 220,
+    "native_class": "TOSWSprite",
+    "native_extent": 380,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSpriteEndColor91",
+    "source_prefix": 236,
+    "native_class": "TOSWSprite",
+    "native_extent": 380,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWLinesNodeColor91",
+    "source_prefix": 32,
+    "native_class": "TOSWLinesNode",
+    "native_extent": 32,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWBThorFXTarget91",
+    "source_prefix": 24,
+    "native_class": "TOSWBThorFX",
+    "native_extent": 80,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWBThorFXOffset91",
+    "source_prefix": 32,
+    "native_class": "TOSWBThorFX",
+    "native_extent": 80,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWFireFXManagerFireDir91",
+    "source_prefix": 60,
+    "native_class": "TOSWFireFXManager",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWFireFXManagerInitialDir91",
+    "source_prefix": 64,
+    "native_class": "TOSWFireFXManager",
+    "native_extent": 152,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSourcePFXEffectInitialVelocity91",
+    "source_prefix": 28,
+    "native_class": "TOSWSourcePFXEffect",
+    "native_extent": 92,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSourcePFXEffectInitialPosition91",
+    "source_prefix": 32,
+    "native_class": "TOSWSourcePFXEffect",
+    "native_extent": 92,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWSourcePFXEffectPositionDispersionRange91",
+    "source_prefix": 36,
+    "native_class": "TOSWSourcePFXEffect",
+    "native_extent": 92,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATOSWDynamicPFXManagerAcceleration91",
+    "source_prefix": 108,
+    "native_class": "TOSWDynamicPFXManager",
+    "native_extent": 132,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATPFXLifeColorColorInner91",
+    "source_prefix": 16,
+    "native_class": "TPFXLifeColor",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPATPFXLifeColorColorOuter91",
+    "source_prefix": 20,
+    "native_class": "TPFXLifeColor",
+    "native_extent": 44,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWBitmapFontHSpace91",
+    "source_prefix": 56,
+    "native_class": "TOSWBitmapFont",
+    "native_extent": 84,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWBitmapFontVSpace91",
+    "source_prefix": 60,
+    "native_class": "TOSWBitmapFont",
+    "native_extent": 84,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWTextureExItemTextureIndex91",
+    "source_prefix": 20,
+    "native_class": "TOSWTextureExItem",
+    "native_extent": 100,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWSceneObjectsSorting91",
+    "source_prefix": 88,
+    "native_class": "TOSWScene",
+    "native_extent": 108,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWSceneVisibilityCulling91",
+    "source_prefix": 88,
+    "native_class": "TOSWScene",
+    "native_extent": 108,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWAnimatedSpritePixelRatio91",
+    "source_prefix": 180,
+    "native_class": "TOSWAnimatedSprite",
+    "native_extent": 476,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTControlHelpContext91",
+    "source_prefix": 348,
+    "native_class": "TControl",
+    "native_extent": 348,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTXLightPatternsBlendToPatternIndex91",
+    "source_prefix": 36,
+    "native_class": "TXLightPatterns",
+    "native_extent": 324,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTXCmdsDefaultCmdIndex91",
+    "source_prefix": 28,
+    "native_class": "TXCmds",
+    "native_extent": 28,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWSoundSampleDefRandomOffset91",
+    "source_prefix": 68,
+    "native_class": "TOSWSoundSample",
+    "native_extent": 72,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWBaseSoundSourceRandomOffset91",
+    "source_prefix": 88,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTSpriteAnimationCurrentFrame91",
+    "source_prefix": 16,
+    "native_class": "TSpriteAnimation",
+    "native_extent": 72,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTXRenderTreeHDRType91",
+    "source_prefix": 344,
+    "native_class": "TXRenderTree",
+    "native_extent": 356,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTXGroupFlagman91",
+    "source_prefix": 360,
+    "native_class": "TXGroup",
+    "native_extent": 432,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTPanelParentFont91",
+    "source_prefix": 92,
+    "native_class": "TPanel",
+    "native_extent": 552,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTPanelParentColor91",
+    "source_prefix": 92,
+    "native_class": "TPanel",
+    "native_extent": 552,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTImageParentShowHint91",
+    "source_prefix": 156,
+    "native_class": "TImage",
+    "native_extent": 384,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTPanelParentCtl3D91",
+    "source_prefix": 428,
+    "native_class": "TPanel",
+    "native_extent": 552,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTFormPosition91",
+    "source_prefix": 564,
+    "native_class": "TForm",
+    "native_extent": 760,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWBaseSoundSourcePriority91",
+    "source_prefix": 68,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWBaseSoundSourceNbLoops91",
+    "source_prefix": 72,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTOSWBaseSoundSourceFrequency91",
+    "source_prefix": 76,
+    "native_class": "TOSWBaseSoundSource",
+    "native_extent": 88,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  },
+  {
+    "source_class": "TPRTListColumnWidth91",
+    "source_prefix": 40,
+    "native_class": "TListColumn",
+    "native_extent": 48,
+    "source_vmt_installed": false,
+    "owning_native_type": false
+  }
+]
