@@ -142,6 +142,8 @@
     "decomp/experiments/script-values-61/edit-demo.json": "decomp/experiments/script-values-61/edit_demo.py",
     "decomp/experiments/script-values-61/mapped-edit-demo.json": "decomp/experiments/script-values-61/mapped_edit.py",
     "decomp/experiments/script-values-61/proof.json": "decomp/experiments/script-values-61/verify.py",
+    "decomp/experiments/sector-geometry-94/edit-demo.json": "decomp/experiments/sector-geometry-94/edit_demo.py",
+    "decomp/experiments/sector-geometry-94/proof.json": "decomp/experiments/sector-geometry-94/verify.py",
     "decomp/experiments/sequential-recovery-76/edit-demo.json": "decomp/experiments/sequential-recovery-76/edit_demo.py",
     "decomp/experiments/sequential-recovery-76/proof.json": "decomp/experiments/sequential-recovery-76/verify.py",
     "decomp/experiments/source-data-79/proof.json": "decomp/experiments/source-data-79/verify.py",
@@ -300,6 +302,8 @@
     "decomp/experiments/script-values-61/edit-demo.json",
     "decomp/experiments/script-values-61/mapped-edit-demo.json",
     "decomp/experiments/script-values-61/proof.json",
+    "decomp/experiments/sector-geometry-94/edit-demo.json",
+    "decomp/experiments/sector-geometry-94/proof.json",
     "decomp/experiments/sequential-recovery-76/edit-demo.json",
     "decomp/experiments/sequential-recovery-76/proof.json",
     "decomp/experiments/source-data-79/proof.json",
@@ -126520,6 +126524,63 @@
     {
       "indexed_ranges": [
         [
+          8488760,
+          8488876
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8488760,
+          8488876
+        ]
+      ],
+      "va": 8488760
+    },
+    {
+      "indexed_ranges": [
+        [
+          8488932,
+          8488968
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8488932,
+          8488968
+        ]
+      ],
+      "va": 8488932
+    },
+    {
+      "indexed_ranges": [
+        [
+          8488968,
+          8488987
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8488968,
+          8488987
+        ]
+      ],
+      "va": 8488968
+    },
+    {
+      "indexed_ranges": [
+        [
           8488988,
           8488995
         ]
@@ -126534,6 +126595,120 @@
         ]
       ],
       "va": 8488988
+    },
+    {
+      "indexed_ranges": [
+        [
+          8488996,
+          8489248
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8488996,
+          8489248
+        ]
+      ],
+      "va": 8488996
+    },
+    {
+      "indexed_ranges": [
+        [
+          8497244,
+          8497276
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8497244,
+          8497276
+        ]
+      ],
+      "va": 8497244
+    },
+    {
+      "indexed_ranges": [
+        [
+          8497276,
+          8497325
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8497276,
+          8497325
+        ]
+      ],
+      "va": 8497276
+    },
+    {
+      "indexed_ranges": [
+        [
+          8497724,
+          8498073
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8497724,
+          8498073
+        ]
+      ],
+      "va": 8497724
+    },
+    {
+      "indexed_ranges": [
+        [
+          8498076,
+          8498259
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8498076,
+          8498259
+        ]
+      ],
+      "va": 8498076
+    },
+    {
+      "indexed_ranges": [
+        [
+          8498260,
+          8498288
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sector-geometry-94/proof.json",
+        "recovered/project.json:set145"
+      ],
+      "ranges": [
+        [
+          8498260,
+          8498288
+        ]
+      ],
+      "va": 8498260
     },
     {
       "indexed_ranges": [
@@ -146676,11 +146851,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 28.628900148068666,
-    "full_proved_bytes": 872271,
-    "indexed_bytes": 858082,
+    "byte_percentage": 28.664399260924483,
+    "full_proved_bytes": 873335,
+    "indexed_bytes": 859146,
     "outside_index_bytes": 14189,
-    "unique_bodies": 7753,
-    "unique_indexed_bodies": 7695
+    "unique_bodies": 7762,
+    "unique_indexed_bodies": 7704
   }
 }

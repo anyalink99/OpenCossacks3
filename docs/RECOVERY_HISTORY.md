@@ -1982,3 +1982,40 @@ DynArrayClear исполнен только с nil-массивами. Непу�
 
 [API и ограничения](../decomp/recovered/pascal-heightfield-cache-93/README.md),
 [полные доказательства и воспроизведение](../decomp/experiments/heightfield-cache-93/README.md).
+
+
+## Этап94: геометрические буферы сектора — 12 ноября 2026
+
+В основную сборку включены9 полных Pascal-тел /1 064 новых indexed bytes:
+конструкторы сектора48 и группы16 байт, AddGroup/GetGroup, lazy list handle,
+AppendVertex183, AppendQuad349, Stitch252 и typed face dispatch28.
+Итого7 762 тела /859 146 из2 997 258 =28,664399261%.
+Внеиндексные14 189 байт и знаменатель прежние. Октябрьский строгий профиль
+конструкторов использован без изменений; прежние CFG/MAP/SEH checkers неизменны.
+Новые fixed data contracts сверяют44/80-байтные unmanaged arrays и16-байтные
+managed buckets, вложенные поля, HIGHLOW и class reference cells.
+Source VMT/RTTI, stubs и helpers не устанавливаются и не считаются новым кодом.
+
+Полный baseline сохраняет SHA256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+Поддержанная правка меняет резерв AppendVertex100 →64. CPU-стенд исполняет8
+установленных тел; проверяет рост массивов, сохранность старых и входных вершин,
+quad/UV,16 сочетаний Count0..3/face count0..3, method Code/Data callback,
+инициализацию конструкторов DL0, getter и lazy handles с32-битными границами.
+Записи стека/FS/nonvolatile registers и1064 байта тел сохраняются.
+Выделение массивов, native list/handle и прочие внешние services заданы6 явными
+моделями. AddGroup owning allocation, constructor DL1, реальные engine lifetime,
+деструкция, PE entry и renderer не проверены этим стендом.
+
+Основной renderer00818920 /5 400 байт не восстановлен: отдельные height callback,
+temporary row lifetime, normal/cache и OpenGL ветви требуют следующего объёма.
+Его shared claim освобождён;9 доказанных методов заняты до публикации main.
+Старые frozen proofs не изменены. Бинарники и журналы остаются вне Git.
+[API и ограничения](../decomp/recovered/pascal-sector-geometry-94/README.md),
+[доказательства и воспроизведение](../decomp/experiments/sector-geometry-94/README.md).
+
+Callback descriptor capacity is not established by the pointer ABI: source
+TFaceDescriptions exposes a borrowed4-slot prefix, followed by72 opaque bytes.
+The fixture uses counts0..3; this does not establish the native maximum or allow
+allocating standalone callback buffers from the source view. Context also has
+unmodeled native managed storage at+4: never source-allocate/finalize/copy it.
