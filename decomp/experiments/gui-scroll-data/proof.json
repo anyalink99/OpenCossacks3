@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "module": "gui-scroll-data",
+  "functions": [],
+  "source_coverage_credit": 0,
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "edited_sha256": "ef969cc221c503382c56fdb7f870f4205fa9ed4103dad35f1ec120d8e5f2a478",
+  "source_data": [
+    {
+      "symbol": "TransformMath.EPSILON2",
+      "va": 9391064,
+      "size": 4,
+      "compiled_va": 4210864,
+      "emitted_bytes": "6042a20d",
+      "source_sha256": "b00a57da83b8ecdf4121332416bfa498e4c4405dcb7794856099b530df550885",
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "masked_opaque_sha256": "c8c6d2d0069df4087a3a3b7e36aef7d0490858a83a336404479a70ebd3bcf644",
+      "source_coverage_credit": 0,
+      "fixed_address_retained": true
+    },
+    {
+      "symbol": "ScrollBounds.ScrollComparisonZero",
+      "va": 5934360,
+      "file_offset": 1736984,
+      "size": 4,
+      "compiled_va": 4210864,
+      "emitted_bytes": "00000000",
+      "source_coverage_credit": 0,
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "source_sha256": "842d0682202a89def064c81d42eb072cefb5fbbded948c5ee70fc33f00b5eef7"
+    }
+  ],
+  "changed_axis_vas": [
+    5934110,
+    5934204
+  ],
+  "poison_patterns_checked": 3,
+  "negative_checks": 6,
+  "mapped_CPU": {
+    "results": [
+      {
+        "checks": 854401,
+        "cases": 864,
+        "invocations": 2592,
+        "edit_distinguishing_cases": 468,
+        "entry_executed": false
+      },
+      {
+        "checks": 854401,
+        "cases": 864,
+        "invocations": 2592,
+        "edit_distinguishing_cases": 468,
+        "entry_executed": false
+      }
+    ],
+    "functions_patched": 0,
+    "callbacks_modeled": 0,
+    "entry_executed": false,
+    "game_executed": false,
+    "scope": "Real scalar source or unpatched mapped full-EXE entries; 864 independently generated cases per image, both orientations, unequal/negative/zero dimensions, clamping, signed zero, infinities and quiet NaN under masked x87 exceptions, complete borrowed-buffer preservation except Position, nonvolatile registers/SP/FS and unchanged mapped image. No native GUI construction, events, input, rendering or game entry."
+  },
+  "scope": "Compiler-generated four-byte readonly comparison zero before ASM/replay; old EPSILON2 source route retained. Fixed native address and mixed image remain. Real input/rendering is a separate runtime obligation."
+}

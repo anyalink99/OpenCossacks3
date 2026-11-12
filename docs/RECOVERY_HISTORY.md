@@ -2065,3 +2065,24 @@ source literal доказана, но полная сборка пока не г
 GUI lookup, создание/освобождение native объектов, input/events, rendering и игра
 остаются native или непроверенными. Это scalar API increment, не завершённый GUI.
 [API, ownership, воспроизведение и следующий шаг](../decomp/recovered/pascal-gui-scroll-position/README.md).
+
+## GUI scrollbar: source-owned zero — 12 ноября 2026
+
+Новый [путь полной сборки](../decomp/recovered/pascal-gui-scroll-data/README.md)
+генерирует read-only comparison zero из типизированной Pascal-константы до ASM
+и replay. Одновременно сохраняется прежняя source-generation EPSILON2. Оба
+исходных payload игнорируются; остальные opaque bytes и прежние исходники,
+checkers, proofs и установленный manifest сохранены. Это устранение зависимости
+по четырём байтам, без повторного source credit: 7 226 тел /802 338 indexed bytes.
+
+Свежий proof проверяет настоящий compiler/MAP/type contract, три poison patterns,
+шесть отказов, точный полный baseline и прежнюю правку двух branch bytes. Из обоих
+полных образов исполняются 864 независимых scalar-сценария /2 592 вызова каждого
+образа с прежними полными ABI/buffer/image проверками. Это не исполнение игры.
+
+Отдельный owned x86 OpenGL preflight обнаружил GDI Generic/OpenGL 1.1 без
+multitexture, shader и framebuffer entry points. На этом хосте реальный GUI
+input/rendering не проверен; нужен graphics-capable owned runtime. Установленные
+assets, mods и профиль не менялись, игровой процесс не запускался. Maintenance
+validation сохраняет accepted history и заново проверяет полный EXE/ledger/новый
+verifier; это не повторное исполнение исторических тестов.
