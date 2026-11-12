@@ -169,6 +169,14 @@ supervisor is in `decomp/experiments/recovery-productivity-89/`.
 
 ## Validation
 
+Current default: `python decomp/experiments/validation-baseline-95/runner.py validate
+--claim CLAIM --storage OWNED_STORAGE --cache OWNED_CACHE` (write on one shell
+line). This preserves checkpoint87/policy80 and every mandatory verifier while
+routing only the current complete baseline through the authenticated canonical
+cache. Use --maintenance only for unchanged installed source/accounting accepted
+in remote main. The old tools/recovery_validate.py route remains for historical
+compatibility; do not edit its frozen implementation to enable caching.
+
 The versioned opt-in runner is `tools/recovery_flow.py`. Configure and invoke it
 through the existing local sealed environment launcher; do not recapture locale
 or environment casually. The original `tools/recovery_fast.py` and every old

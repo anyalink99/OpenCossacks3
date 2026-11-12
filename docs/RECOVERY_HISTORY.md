@@ -2019,3 +2019,22 @@ TFaceDescriptions exposes a borrowed4-slot prefix, followed by72 opaque bytes.
 The fixture uses counts0..3; this does not establish the native maximum or allow
 allocating standalone callback buffers from the source view. Context also has
 unmodeled native managed storage at+4: never source-allocate/finalize/copy it.
+
+
+## 95. Cached current validation baseline
+
+The preferred guarded validator now routes its single current baseline command
+through the existing authenticated cache in a stable, owned workspace. Unchanged
+current inputs reuse the complete exact EXE; changed units retain per-carrier
+invalidation. The old CLI and every frozen checker remain unchanged. Historical
+certificates and all current verifier obligations are still mandatory.
+
+Twelve fresh routing/cache regressions pass. A separate real build experiment
+materializes the current full image twice, observes zero compiler/assembler
+misses on the repeat, and proves that one temporary source edit recompiles
+exactly one carrier and changes one EXE byte. This experiment is not nested in
+the routine verifier. Timings and build artifacts stay outside Git.
+
+Recovered-source accounting remains 7 762 bodies / 859 146 indexed bytes,
+28.664399261%; this maintenance step grants zero source credit.
+[Route, scope and reproduction](../decomp/experiments/validation-baseline-95/README.md).
