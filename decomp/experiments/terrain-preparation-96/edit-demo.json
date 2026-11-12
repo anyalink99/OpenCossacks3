@@ -1,0 +1,39 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 1,
+  "changed_vas": [
+    8438830
+  ],
+  "edit": "SetAllHeights notifies listB in place of listA; height values and iteration unchanged",
+  "edited_sha256": "e1c5efb8f9cc80acabcd92460d51a4ba64bcc36877897e9e7bafdfe509a7153c",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "installed_function_patches": 0,
+    "native_boundary_models": 4,
+    "results": [
+      {
+        "actual_installed_bodies": 2,
+        "calls": 128,
+        "cases": 64,
+        "checks": 275981,
+        "entry_executed": false,
+        "native_boundary_models": 4
+      },
+      {
+        "actual_installed_bodies": 2,
+        "calls": 128,
+        "cases": 64,
+        "checks": 276045,
+        "entry_executed": false,
+        "native_boundary_models": 4
+      }
+    ],
+    "scope": "Two actual installed full-image methods;64 empty/mixed lists and signed heights per image,128 invocations,guards,SP,FS,nonvolatile registers,unchanged entire mapped image. Four explicit native boundary models. No PE entry,game,renderer or native ownership/lifetime."
+  },
+  "module": "terrain-preparation-96",
+  "schema": 1
+}

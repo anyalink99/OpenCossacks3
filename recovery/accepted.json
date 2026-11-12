@@ -152,6 +152,8 @@
     "decomp/experiments/source-data-79/proof.json": "decomp/experiments/source-data-79/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
+    "decomp/experiments/terrain-preparation-96/edit-demo.json": "decomp/experiments/terrain-preparation-96/edit_demo.py",
+    "decomp/experiments/terrain-preparation-96/proof.json": "decomp/experiments/terrain-preparation-96/verify.py",
     "decomp/experiments/terrain-queries-92/proof.json": "decomp/experiments/terrain-queries-92/verify.py",
     "decomp/experiments/texture-controls-90/edit-demo.json": "decomp/experiments/texture-controls-90/edit_demo.py",
     "decomp/experiments/texture-controls-90/proof.json": "decomp/experiments/texture-controls-90/verify.py",
@@ -316,6 +318,8 @@
     "decomp/experiments/source-data-79/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
+    "decomp/experiments/terrain-preparation-96/edit-demo.json",
+    "decomp/experiments/terrain-preparation-96/proof.json",
     "decomp/experiments/terrain-queries-92/proof.json",
     "decomp/experiments/texture-controls-90/edit-demo.json",
     "decomp/experiments/texture-controls-90/proof.json",
@@ -125665,6 +125669,63 @@
     {
       "indexed_ranges": [
         [
+          8438388,
+          8438638
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8438388,
+          8438638
+        ]
+      ],
+      "va": 8438388
+    },
+    {
+      "indexed_ranges": [
+        [
+          8438640,
+          8438777
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8438640,
+          8438777
+        ]
+      ],
+      "va": 8438640
+    },
+    {
+      "indexed_ranges": [
+        [
+          8438780,
+          8438891
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8438780,
+          8438891
+        ]
+      ],
+      "va": 8438780
+    },
+    {
+      "indexed_ranges": [
+        [
           8439236,
           8439245
         ]
@@ -126270,6 +126331,63 @@
     {
       "indexed_ranges": [
         [
+          8458636,
+          8458880
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8458636,
+          8458880
+        ]
+      ],
+      "va": 8458636
+    },
+    {
+      "indexed_ranges": [
+        [
+          8458884,
+          8459358
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8458884,
+          8459358
+        ]
+      ],
+      "va": 8458884
+    },
+    {
+      "indexed_ranges": [
+        [
+          8459448,
+          8460659
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8459448,
+          8460659
+        ]
+      ],
+      "va": 8459448
+    },
+    {
+      "indexed_ranges": [
+        [
           8461936,
           8462035
         ]
@@ -126345,6 +126463,25 @@
     {
       "indexed_ranges": [
         [
+          8465120,
+          8465169
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8465120,
+          8465169
+        ]
+      ],
+      "va": 8465120
+    },
+    {
+      "indexed_ranges": [
+        [
           8467400,
           8467407
         ]
@@ -126397,6 +126534,25 @@
         ]
       ],
       "va": 8485936
+    },
+    {
+      "indexed_ranges": [
+        [
+          8486388,
+          8486444
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8486388,
+          8486444
+        ]
+      ],
+      "va": 8486388
     },
     {
       "indexed_ranges": [
@@ -126548,6 +126704,25 @@
         ]
       ],
       "va": 8488588
+    },
+    {
+      "indexed_ranges": [
+        [
+          8488676,
+          8488709
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8488676,
+          8488709
+        ]
+      ],
+      "va": 8488676
     },
     {
       "indexed_ranges": [
@@ -126755,6 +126930,44 @@
         ]
       ],
       "va": 8498260
+    },
+    {
+      "indexed_ranges": [
+        [
+          8498836,
+          8498858
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8498836,
+          8498858
+        ]
+      ],
+      "va": 8498836
+    },
+    {
+      "indexed_ranges": [
+        [
+          8498860,
+          8499074
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terrain-preparation-96/proof.json",
+        "recovered/project.json:set147"
+      ],
+      "ranges": [
+        [
+          8498860,
+          8499074
+        ]
+      ],
+      "va": 8498860
     },
     {
       "indexed_ranges": [
@@ -146897,11 +147110,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 28.67294040085972,
-    "full_proved_bytes": 873591,
-    "indexed_bytes": 859402,
+    "byte_percentage": 28.766392482729213,
+    "full_proved_bytes": 876392,
+    "indexed_bytes": 862203,
     "outside_index_bytes": 14189,
-    "unique_bodies": 7764,
-    "unique_indexed_bodies": 7706
+    "unique_bodies": 7775,
+    "unique_indexed_bodies": 7717
   }
 }
