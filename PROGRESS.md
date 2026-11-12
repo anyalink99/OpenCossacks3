@@ -2,8 +2,8 @@
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
 
-Состояние исходников: **11 ноября 2026**, после этапа 88.
-Счётчики сверены с [accepted ledger](recovery/accepted.json) 11 ноября.
+Состояние исходников: **12 ноября 2026**, после этапа 88 и scalar GUI-scroll increment.
+Счётчики сверены с [accepted ledger](recovery/accepted.json) 12 ноября.
 
 ## Конечная цель: сборка без фрагментов оригинального EXE
 
@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 7 144 | 797 256 | 26,599511954% |
+| Pascal в основной сборке | 7 146 | 797 512 | 26,608053094% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **7 224** | **802 082** | **26,760525787%** |
+| **Всего Pascal без повторов** | **7 226** | **802 338** | **26,769066927%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
 Дополнительно доказаны **14 171 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **816 253 байт**. Внеиндексные байты исключены из процента.
-7 166 из 7 224 тел пересекают индекс; остальные имеют отдельное доказательство
+Pascal-интервалов — **816 509 байт**. Внеиндексные байты исключены из процента.
+7 168 из 7 226 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -86,6 +86,7 @@ Pascal-исходниками. Перенос уже доказанного те
 | [Map/track/terrain, этап81](decomp/recovered/pascal-script-map-81/README.md) | 308 полных тел /50 112 indexed bytes; карта, граф путей, рельеф, вода, AI-регионы; полный EXE и правка 12 тел в CPU fixtures | Оставшиеся native services/data/VMT, owning lifetime, естественная игра и rendering |
 | [Пользователи текстур, этап86](decomp/recovered/pascal-texture-users-86/README.md) | Два полных адаптера /18 indexed bytes; source/MAP/CFG, 12 отказов, 46 layout/RTL checks; настоящий caller и адаптеры в полном EXE | Native texture/list lifetime, уведомления владельцев и естественная игра; borrowed view и fixed-slot ограничения |
 | [Ресурсы ассетов, этап88](decomp/recovered/pascal-assets-88/README.md) | 190 полных тел /25 539 indexed bytes; DXT, DDS buffers, animation, bitmap/octree, definition readers, particle/shader bindings, resource sharing and movement; source/MAP/CFG/ABI, полный EXE и DXT-правка с CPU fixtures | Native ownership/factories, GL/IO, прочие asset readers и естественные игровые кадры; модуль остаётся смешанным |
+| [Позиция GUI scrollbar](decomp/recovered/pascal-gui-scroll-position/README.md) | Два полных scalar-тела /256 indexed bytes; getter/setter нормированной позиции, обе оси и clamping; source/MAP/CFG/ABI, полный EXE и согласованная правка выбора оси с owned CPU fixtures | Четыре байта исходной zero-константы, native GUI lookup/lifetime/events и естественное rendering; borrowed prefix не является owning-типом |
 
 Импорт моделей, навигация, OSW, списки, ресурсы и другие принятые объёмы
 перечислены со ссылками в [истории восстановления](docs/RECOVERY_HISTORY.md).

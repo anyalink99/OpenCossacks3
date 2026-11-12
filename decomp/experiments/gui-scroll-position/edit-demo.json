@@ -1,0 +1,40 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 2,
+  "changed_vas": [
+    5934110,
+    5934204
+  ],
+  "edit": "Invert orientation selection in both scalar methods, consistently swapping Width/Height policy",
+  "edited_sha256": "ef969cc221c503382c56fdb7f870f4205fa9ed4103dad35f1ec120d8e5f2a478",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "callbacks_modeled": 0,
+    "entry_executed": false,
+    "functions_patched": 0,
+    "game_executed": false,
+    "results": [
+      {
+        "cases": 864,
+        "checks": 854401,
+        "edit_distinguishing_cases": 468,
+        "entry_executed": false,
+        "invocations": 2592
+      },
+      {
+        "cases": 864,
+        "checks": 854401,
+        "edit_distinguishing_cases": 468,
+        "entry_executed": false,
+        "invocations": 2592
+      }
+    ],
+    "scope": "Real scalar source or unpatched mapped full-EXE entries; 864 independently generated cases per image, both orientations, unequal/negative/zero dimensions, clamping, signed zero, infinities and quiet NaN under masked x87 exceptions, complete borrowed-buffer preservation except Position, nonvolatile registers/SP/FS and unchanged mapped image. No native GUI construction, events, input, rendering or game entry."
+  },
+  "module": "gui-scroll-position",
+  "schema": 1
+}

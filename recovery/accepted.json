@@ -42,6 +42,8 @@
     "decomp/experiments/group-contacts-73/proof.json": "decomp/experiments/group-contacts-73/verify.py",
     "decomp/experiments/group-producer-74/edit-demo.json": "decomp/experiments/group-producer-74/edit_demo.py",
     "decomp/experiments/group-producer-74/proof.json": "decomp/experiments/group-producer-74/verify.py",
+    "decomp/experiments/gui-scroll-position/edit-demo.json": "decomp/experiments/gui-scroll-position/edit_demo.py",
+    "decomp/experiments/gui-scroll-position/proof.json": "decomp/experiments/gui-scroll-position/verify.py",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/md2-model-52/edit-demo.json": "decomp/experiments/md2-model-52/edit_demo.py",
     "decomp/experiments/md2-model-52/proof.json": "decomp/experiments/md2-model-52/verify.py",
@@ -192,6 +194,8 @@
     "decomp/experiments/group-contacts-73/proof.json",
     "decomp/experiments/group-producer-74/edit-demo.json",
     "decomp/experiments/group-producer-74/proof.json",
+    "decomp/experiments/gui-scroll-position/edit-demo.json",
+    "decomp/experiments/gui-scroll-position/proof.json",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
     "decomp/experiments/md2-model-52/edit-demo.json",
     "decomp/experiments/md2-model-52/proof.json",
@@ -27565,6 +27569,44 @@
         ]
       ],
       "va": 5925052
+    },
+    {
+      "indexed_ranges": [
+        [
+          5934100,
+          5934190
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-scroll-position/proof.json",
+        "recovered/project.json:set141"
+      ],
+      "ranges": [
+        [
+          5934100,
+          5934190
+        ]
+      ],
+      "va": 5934100
+    },
+    {
+      "indexed_ranges": [
+        [
+          5934192,
+          5934358
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-scroll-position/proof.json",
+        "recovered/project.json:set141"
+      ],
+      "ranges": [
+        [
+          5934192,
+          5934358
+        ]
+      ],
+      "va": 5934192
     },
     {
       "indexed_ranges": [
@@ -136605,11 +136647,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 26.7605257872362,
-    "full_proved_bytes": 816253,
-    "indexed_bytes": 802082,
+    "byte_percentage": 26.769066927171433,
+    "full_proved_bytes": 816509,
+    "indexed_bytes": 802338,
     "outside_index_bytes": 14171,
-    "unique_bodies": 7224,
-    "unique_indexed_bodies": 7166
+    "unique_bodies": 7226,
+    "unique_indexed_bodies": 7168
   }
 }

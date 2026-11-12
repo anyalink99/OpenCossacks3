@@ -1857,3 +1857,31 @@ Checkpoint87 отдельно устранил повторное выполне
 при append-only изменениях. После одноразовой аутентифицированной сертификации
 обычный маршрут сохраняет fresh-проверки нового кода, текущий полный EXE и ledger.
 Новые source bytes не засчитываются за счёт этого кэша.
+
+## GUI scrollbar position — 12 ноября 2026
+
+В общую сборку добавлены два полных Pascal-тела /256 indexed bytes: scalar
+getter нормированной позиции и setter с исходным clamping. Они не вызывают
+другие функции и не пересекают зарезервированную работу по terrain/cache.
+Существующие script wrappers используют прежние native VA, теперь занятые
+доказанным исходным кодом. Итог: 7 226 уникальных тел /802 338 indexed bytes
+(26,769066927%); знаменатель и прежние frozen proofs не изменены.
+
+[Proof](../decomp/experiments/gui-scroll-position/proof.json) сохраняет полный
+Pascal/MAP/CFG/relocation evidence, 15 отказов на повреждённые входы и проверки
+настоящих D7 offsets/widths. Python независимо генерирует 864 scalar-сценария:
+обе ориентации, разные/неположительные размеры, clamping, signed zero, infinity
+и quiet NaN с явно маскированными x87 exceptions. Borrowed buffers и native
+владельцы не смешиваются.
+
+[Source edit](../decomp/experiments/gui-scroll-position/edit-demo.json) меняет
+выбор оси согласованно в обоих методах: два branch-байта полного EXE. Baseline
+побайтно точен; из обоих полных образов исполняются реальные неизменённые entry
+bytes на owned buffers, без callback models и code patches. Полный mapped image,
+guards, стек/FS и nonvolatile registers сохраняются.
+
+Четыре байта read-only zero-константы ещё берутся из original image; equality
+source literal доказана, но полная сборка пока не генерирует этот слот из source.
+GUI lookup, создание/освобождение native объектов, input/events, rendering и игра
+остаются native или непроверенными. Это scalar API increment, не завершённый GUI.
+[API, ownership, воспроизведение и следующий шаг](../decomp/recovered/pascal-gui-scroll-position/README.md).
