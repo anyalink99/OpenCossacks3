@@ -1922,3 +1922,39 @@ installed assets/mods/profile, real GUI/GL, natural frames, constructors or owni
 engine lifetime were exercised. Journals, timing, compiler logs and binary
 artifacts remain ignored. See the [source guide](../decomp/recovered/pascal-script-services-91/README.md)
 and [complete proof/fixture](../decomp/experiments/script-services-91/README.md).
+
+
+## Этап92: запросы рельефа и ядро кистей — 12 ноября 2026
+
+В основную сборку добавлены 25 полных Pascal-тел / 4 569 уникальных индексных
+байт. Общий итог: 7 750 тел / 857 298 indexed bytes из 2 997 258 =
+28,602742907%. Прирост — 0,152439330 процентного пункта. Внеиндексные 14 189
+байт и фиксированный знаменатель не менялись. Установлены dimension forwarding,
+чтение ячеек, преобразования координат и уклонов, пять операций кисти, изменение
+высот, сглаживание с настоящей вложенной процедурой и constrained vertex sample.
+
+Использованы прежние строгие Pascal/MAP/CFG/relocation checkers без изменения
+профилей SEH и без пропусков байтов. Свежая совместная проверка прошла 127
+отрицательных тестов и 40 проверок реальных типов Delphi7. Native extents и
+borrowed prefixes проверены отдельно; оба тела пары SmoothTerrain/SmoothAt
+установлены и доказаны вместе со static link и cleanup вызывающей стороны.
+Нативный X-axis vector сохранён через существующий строгий live-vector contract;
+данные, VMT, заглушки и инициализаторы не устанавливаются и не дают source credit.
+
+Сохранены оригинальная width-based проверка Y в occupancy, порядок параметров
+Round/Radius/Delta, порядок floating comparisons и lifetime record temporaries.
+Maximum-pattern helper имеет отдельный binding; старый minimum binding не менялся.
+Крупный mark propagator 1 105 байт и cleanup parent 536 байт отложены после
+ограниченного числа вариантов. Их private nested drafts не вошли в результат.
+Ориентир 50–100 КБ в этой порции не достигнут; размер каталога кандидатов не
+выдан за доказанное покрытие.
+
+Полный текущий baseline снова имеет закреплённый SHA256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+Правка companion dimension в SetWidth меняет ровно один байт полного EXE;
+оба образа проходят по 511 664 owned mapped CPU checks, 976 вызовов четырёх
+установленных тел и 104 вызова двух явных native models. PE entry, игра,
+рендер, engine allocations и естественные кадры не исполнялись. Исторические
+frozen отчёты и checkers не менялись; промежуточные бинарники и журналы вне Git.
+API и воспроизведение: [модуль](../decomp/recovered/pascal-terrain-queries-92/README.md),
+[полные доказательства и fixture](../decomp/experiments/terrain-queries-92/README.md).

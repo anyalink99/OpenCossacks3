@@ -1,0 +1,41 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 1,
+  "changed_vas": [
+    8441778
+  ],
+  "edit": "SetWidth forwards existing Width instead of Height to the explicit native Resize boundary",
+  "edited_sha256": "d066df79d0a1dcff42c843d4551f3a4fad1128791d85efee356df0c808fef030",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "images": [
+      {
+        "checks": 511664,
+        "entry_executed": false,
+        "game_executed": false,
+        "installed_calls": 976,
+        "modeled_calls": 104
+      },
+      {
+        "checks": 511664,
+        "entry_executed": false,
+        "game_executed": false,
+        "installed_calls": 976,
+        "modeled_calls": 104
+      }
+    ],
+    "installed_bodies_exercised": 4,
+    "installed_entry_patches": 0,
+    "modeled_native_entries": [
+      8441692,
+      8580352
+    ],
+    "scope": "Four actual full-EXE terrain bodies; 4 distinct width/height pairs, negative/inside/outside coordinates, signed tile heights, occupied bits, native integer predicate without patching, original width-based Y occupancy bound, full object and outer guards, nonvolatile registers/stack/FS on both readers, unchanged selected code. Resize and 13-byte tile result are explicit models. No PE entry, game, renderer or native allocation/ownership."
+  },
+  "module": "terrain-queries-92",
+  "schema": 1
+}
