@@ -1958,3 +1958,27 @@ Maximum-pattern helper имеет отдельный binding; старый minim
 frozen отчёты и checkers не менялись; промежуточные бинарники и журналы вне Git.
 API и воспроизведение: [модуль](../decomp/recovered/pascal-terrain-queries-92/README.md),
 [полные доказательства и fixture](../decomp/experiments/terrain-queries-92/README.md).
+
+
+## Этап93: кэш секторов рельефа — 12 ноября 2026
+
+Добавлены Invalidate `00817F70` (233 байта), Rebuild `0081805C` (401) и
+ReleaseCache `008185F0` (150): три полных Pascal-тела / 784 уникальных indexed
+bytes. Итого 7 753 тела / 858 082 из 2 997 258 = 28,628900148%.
+Внеиндексные 14 189 байт и знаменатель не менялись. Checkers CFG/MAP/SEH не
+изменены. Фиксированный data ABI сверяет два уровня массивов, PPTypeInfo,
+знаковые SmallInt/ShortInt, HIGHLOW и native owning extent сектора 48 байт
+при borrowed prefix 40. 33 отрицательных теста и21 проверка реальных типов D7.
+Новые source VMT, RTTI и constructor stub не устанавливаются и не считаются.
+
+Полный baseline5768048 байт сохраняет SHA256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+Правка Invalidate: sentinel -2 → -3 меняет один байт EXE. Оба полных образа
+прошли по459141 проверке и384 вызова трёх установленных методов: инвалидация,
+empty-cache release и no-rebuild branch. Нет entry patches или callback models;
+DynArrayClear исполнен только с nil-массивами. Непустое освобождение, выделение
+секторов, engine ownership и renderer пока не проверены поведением. Подсистема
+не объявляется завершённой. Старые frozen-доказательства не изменены.
+
+[API и ограничения](../decomp/recovered/pascal-heightfield-cache-93/README.md),
+[полные доказательства и воспроизведение](../decomp/experiments/heightfield-cache-93/README.md).
