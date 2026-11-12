@@ -1885,3 +1885,40 @@ The guarded pilot EXE pair was reused for CPU test-only corrections. Timings,
 unsuccessful attempts, journals, compiler logs and binary artifacts stay ignored.
 See the [source guide](../decomp/recovered/pascal-texture-controls-90/README.md)
 and [proof/fixture](../decomp/experiments/texture-controls-90/README.md).
+
+
+## Script, grid and spatial services91 — 12 November2026
+
+487 complete ordinary Pascal bodies add50,081 unique indexed/full native bytes,
+without changing the fixed2,997,258-byte denominator. The union becomes7,725
+bodies /852,729 indexed bytes =28.450303577%;7,645 bodies /847,903 indexed bytes
+are in the main mixed project. Full proved union866,918 includes the unchanged
+14,189 outside-index bytes. Source stubs, VMTs, retained data and failed drafts
+earn no source credit; this is a partial increment, not subsystem completion.
+
+The increment covers script/state services, group grid lookup/layout, track and
+terrain state, spatial queries/bounds/sector geometry, actor transforms and
+parent relations, planar/ballistic math, attachments, army rectangle/metric and
+membership routines, update partitioning, numeric parser callbacks and published
+scalar/object/callback-storage properties. Caller-specific Vector3/4 record
+results, Single/Extended distinctions, nested parent frames, field widths,
+ordered comparisons, native defects and undefined-return preconditions remain
+explicit. Unmatched ABI/register/SEH cases were deferred, not weakened or counted.
+
+Fresh whole-body Pascal/MAP/CFG/link/replay and ownership proofs include2,346
+negative controls and1,581 actual Delphi7 ABI checks. Existing frozen checkers
+remain unchanged; ordinary source spans remain empty and SEH profiles are not
+expanded. New method-field tests inspect TMethod Code/Data storage explicitly,
+avoiding bare procedural-expression address/size semantics. Partial views cannot
+be allocated, copied or freed as owning native objects. Callback pairs are storage
+only; their actual invocation signatures and receiver lifetimes are not claimed.
+
+Current source built the complete pinned baseline and a second full EXE with two
+ExtPoint selector bytes changed. Each image passed436,915 owned mapped CPU checks,
+3,661 installed-body calls and2,974 explicit model calls across12 actual bodies.
+Independent new Single-field and method-pair storage fixtures preserve all
+nonfield bytes and guards without executing native callbacks. No PE/game entry,
+installed assets/mods/profile, real GUI/GL, natural frames, constructors or owning
+engine lifetime were exercised. Journals, timing, compiler logs and binary
+artifacts remain ignored. See the [source guide](../decomp/recovered/pascal-script-services-91/README.md)
+and [complete proof/fixture](../decomp/experiments/script-services-91/README.md).

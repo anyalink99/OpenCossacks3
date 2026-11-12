@@ -1,0 +1,47 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "changed_bytes": 2,
+  "changed_vas": [
+    6620869,
+    6620877
+  ],
+  "edit": "ExtPoint X/Y output components swapped; original stdcall ABI and instruction/reference layout preserved",
+  "edited_sha256": "469831755078e621618a398556b41e7862dda9c7979d69ab4e91d73aee7a6e89",
+  "edited_size": 5768048,
+  "entry_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "mapped_CPU": {
+    "images": [
+      {
+        "checks": 436915,
+        "entry_executed": false,
+        "game_executed": false,
+        "installed_calls": 3661,
+        "modeled_calls": 2974
+      },
+      {
+        "checks": 436915,
+        "entry_executed": false,
+        "game_executed": false,
+        "installed_calls": 3661,
+        "modeled_calls": 2974
+      }
+    ],
+    "installed_bodies_exercised": 12,
+    "installed_entry_patches": 0,
+    "modeled_native_entries": [
+      7362884,
+      7364752,
+      7364824,
+      8068940,
+      8068440,
+      8199416,
+      8198180
+    ],
+    "scope": "Twelve actual bodies from each full EXE. Ten state/vector/group-reader/grid bodies cover nil/valid handles, nil/disabled/enabled logic, signed coordinate/frame values, empty/mixed group lists, guards, ExtPoint stdcall stack/FS/nonvolatile registers and unchanged selected code. Seven explicit context/list/movement models. Grid checks execute original mapped native packed-cell construction and fallback search without patching either service; dense/sparse tables, cache validation/repair, absent object, bounds and native nearest-axis tie behavior. Missing-axis uninitialized native candidate behavior is excluded. Two additional actual bodies use no models: FogStart Single setter tests36 finite/signed-zero pairs and preserves all nonfield bytes; viewer method-pair getter tests64 Code/Data pairs including null components, preserving storage/guards and never invoking callbacks. Offsets20/60/64 are independent native constants, not recovered-class field expressions. Raw fixture buffers model fields, not engine allocations. No PE entry, VM, game, real engine ownership, GUI, constructor execution, natural frames or exception unwinding."
+  },
+  "module": "script-services91-full-EXE-source-edit",
+  "schema": 1
+}

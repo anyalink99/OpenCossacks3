@@ -1,0 +1,116 @@
+unit GuiProperties91;
+{$C-}{$R-}{$Q-}{$B-}{$A4}{$Z1}
+interface
+uses Windows,SysUtils;
+type
+TFontPitch91=(fpDefault91,fpVariable91,fpFixed91);
+TPenMode91=(pmBlack91,pmWhite91,pmNop91,pmNot91,pmCopy91,pmNotCopy91,pmMergePenNot91,pmMaskPenNot91,pmMergeNotPen91,pmMaskNotPen91,pmMerge91,pmNotMerge91,pmMask91,pmNotMask91,pmXor91,pmNotXor91);
+TPenStyle91=(psSolid91,psDash91,psDot91,psDashDot91,psDashDotDot91,psClear91,psInsideFrame91);
+TBrushStyle91=(bsSolid91,bsClear91,bsHorizontal91,bsVertical91,bsFDiagonal91,bsBDiagonal91,bsCross91,bsDiagCross91);
+TFontStyle91=(fsBold91,fsItalic91,fsUnderline91,fsStrikeOut91);
+TFontStyles91=set of TFontStyle91;
+TFontCharset91=Byte;TColor91=Integer;
+TFontTransfer91=record Handle:Cardinal;Height:Integer;Pitch:TFontPitch91;Style:TFontStyles91;Charset:TFontCharset91;Name:string[31];end;
+TPenTransfer91=record Handle:Cardinal;Color:TColor91;Width:Integer;Style:TPenStyle91;end;
+TBrushTransfer91=record Handle:Cardinal;Color:TColor91;Bitmap:Cardinal;Style:TBrushStyle91;end;
+PFontShared91=^TFontShared91;TFontShared91=record Reserved000:array[0..15]of Byte;Value:TFontTransfer91;end;
+PPenShared91=^TPenShared91;TPenShared91=record Reserved000:array[0..15]of Byte;Value:TPenTransfer91;end;
+PBrushShared91=^TBrushShared91;TBrushShared91=record Reserved000:array[0..15]of Byte;Value:TBrushTransfer91;end;
+TGraphicsBridge91=class(TObject)
+ procedure ReservedDynamic1;dynamic;abstract;
+ procedure ReservedDynamic2;dynamic;abstract;
+ procedure Changed;dynamic;abstract;
+end;
+
+TFontView91=class(TGraphicsBridge91)
+Reserved004:array[0..11]of Byte;Data:PFontShared91;Reserved014:Integer;ColorValue:TColor91;PixelsPerInch:Integer;
+procedure ReadTransfer(var Value:TFontTransfer91);
+procedure WriteTransfer(const Value:TFontTransfer91);
+function GetCharset:TFontCharset91;
+procedure SetCharset(Value:TFontCharset91);
+procedure SetColor(Value:TColor91);
+function GetHeight:Integer;
+procedure SetHeight(Value:Integer);
+function GetName:AnsiString;
+procedure SetName(const Value:AnsiString);
+function GetPitch:TFontPitch91;
+function GetSize:Integer;
+procedure SetSize(Value:Integer);
+function GetStyle:TFontStyles91;
+procedure SetStyle(Value:TFontStyles91);
+end;
+TPenView91=class(TGraphicsBridge91)
+Reserved004:array[0..11]of Byte;Data:PPenShared91;Reserved014:Integer;ModeValue:TPenMode91;
+procedure ReadTransfer(var Value:TPenTransfer91);
+procedure WriteTransfer(const Value:TPenTransfer91);
+function GetColor:TColor91;
+procedure SetColor(Value:TColor91);
+procedure SetMode(Value:TPenMode91);
+function GetStyle:TPenStyle91;
+procedure SetStyle(Value:TPenStyle91);
+function GetWidth:Integer;
+procedure SetWidth(Value:Integer);
+end;
+TBrushView91=class(TGraphicsBridge91)
+Reserved004:array[0..11]of Byte;Data:PBrushShared91;
+procedure ReadTransfer(var Value:TBrushTransfer91);
+procedure WriteTransfer(const Value:TBrushTransfer91);
+function GetColor:TColor91;
+procedure SetColor(Value:TColor91);
+function GetStyle:TBrushStyle91;
+procedure SetStyle(Value:TBrushStyle91);
+end;
+implementation
+procedure TFontView91.ReadTransfer(var Value:TFontTransfer91);begin raise Exception.Create('Retained native graphics transfer boundary');end;
+procedure TFontView91.WriteTransfer(const Value:TFontTransfer91);begin raise Exception.Create('Retained native graphics transfer boundary');end;
+procedure TPenView91.ReadTransfer(var Value:TPenTransfer91);begin raise Exception.Create('Retained native graphics transfer boundary');end;
+procedure TPenView91.WriteTransfer(const Value:TPenTransfer91);begin raise Exception.Create('Retained native graphics transfer boundary');end;
+procedure TBrushView91.ReadTransfer(var Value:TBrushTransfer91);begin raise Exception.Create('Retained native graphics transfer boundary');end;
+procedure TBrushView91.WriteTransfer(const Value:TBrushTransfer91);begin raise Exception.Create('Retained native graphics transfer boundary');end;
+function TFontView91.GetCharset:TFontCharset91;
+begin Result:=Data^.Value.Charset;end;
+procedure TFontView91.SetCharset(Value:TFontCharset91);
+var NewData:TFontTransfer91;begin ReadTransfer(NewData);NewData.Charset:=Value;WriteTransfer(NewData);end;
+procedure TFontView91.SetColor(Value:TColor91);
+begin if Value<>ColorValue then begin ColorValue:=Value;Changed;end;end;
+function TFontView91.GetHeight:Integer;
+begin Result:=Data^.Value.Height;end;
+procedure TFontView91.SetHeight(Value:Integer);
+var NewData:TFontTransfer91;begin ReadTransfer(NewData);NewData.Height:=Value;WriteTransfer(NewData);end;
+function TFontView91.GetName:AnsiString;
+begin Result:=Data^.Value.Name;end;
+procedure TFontView91.SetName(const Value:AnsiString);
+var NewData:TFontTransfer91;begin if Value<>'' then begin ReadTransfer(NewData);FillChar(NewData.Name,SizeOf(NewData.Name),0);NewData.Name:=ShortString(Value);WriteTransfer(NewData);end;end;
+function TFontView91.GetPitch:TFontPitch91;
+begin Result:=Data^.Value.Pitch;end;
+function TFontView91.GetSize:Integer;
+begin Result:=-MulDiv(GetHeight,72,PixelsPerInch);end;
+procedure TFontView91.SetSize(Value:Integer);
+begin SetHeight(-MulDiv(Value,PixelsPerInch,72));end;
+function TFontView91.GetStyle:TFontStyles91;
+begin Result:=Data^.Value.Style;end;
+procedure TFontView91.SetStyle(Value:TFontStyles91);
+var NewData:TFontTransfer91;begin ReadTransfer(NewData);NewData.Style:=Value;WriteTransfer(NewData);end;
+function TPenView91.GetColor:TColor91;
+begin Result:=Data^.Value.Color;end;
+procedure TPenView91.SetColor(Value:TColor91);
+var NewData:TPenTransfer91;begin ReadTransfer(NewData);NewData.Color:=Value;WriteTransfer(NewData);end;
+procedure TPenView91.SetMode(Value:TPenMode91);
+begin if Value<>ModeValue then begin ModeValue:=Value;Changed;end;end;
+function TPenView91.GetStyle:TPenStyle91;
+begin Result:=Data^.Value.Style;end;
+procedure TPenView91.SetStyle(Value:TPenStyle91);
+var NewData:TPenTransfer91;begin ReadTransfer(NewData);NewData.Style:=Value;WriteTransfer(NewData);end;
+function TPenView91.GetWidth:Integer;
+begin Result:=Data^.Value.Width;end;
+procedure TPenView91.SetWidth(Value:Integer);
+var NewData:TPenTransfer91;begin if Value>=0 then begin ReadTransfer(NewData);NewData.Width:=Value;WriteTransfer(NewData);end;end;
+function TBrushView91.GetColor:TColor91;
+begin Result:=Data^.Value.Color;end;
+procedure TBrushView91.SetColor(Value:TColor91);
+var NewData:TBrushTransfer91;begin ReadTransfer(NewData);NewData.Color:=Value;if NewData.Style=bsClear91 then NewData.Style:=bsSolid91;WriteTransfer(NewData);end;
+function TBrushView91.GetStyle:TBrushStyle91;
+begin Result:=Data^.Value.Style;end;
+procedure TBrushView91.SetStyle(Value:TBrushStyle91);
+var NewData:TBrushTransfer91;begin ReadTransfer(NewData);NewData.Style:=Value;if NewData.Style=bsClear91 then NewData.Color:=$FFFFFF;WriteTransfer(NewData);end;
+end.
