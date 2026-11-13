@@ -1,51 +1,90 @@
-# GUI cursor scalar policies
+# GUI cursor policy and refresh
 
-Three candidate Pascal methods exactly match native entries `005A6B44`, `005A6B60`
-and `005A6B80`: 68 indexed bytes, **not installed or credited yet**. They set cursor
-coordinates, change its integer index and change its Boolean state flag.
-The flag's wider UI meaning is not established by this scalar increment.
+Eight editable Pascal methods cover coordinates, index/enabled policy, catalog
+lookup, host/catalog attachment and refresh: 402 indexed bytes. The installed
+layer retains the historical name `gui-cursor-scalars`. This is a connected GUI
+increment, not a complete cursor subsystem or independent engine.
 
-`TCursorView` and `TCursorPositionView` are borrowed prefixes, not owning types.
-Never allocate, copy or free a native object through these declarations. The
-coordinate method requires a valid position object at offset `$44`, writes
-Single coordinates at `$1C/$20`, and preserves Delphi's integer conversion.
-Index and flag changes call the existing native refresh method `005A6BA0` only
-when the value differs. Its compiler anchor is not installed or counted.
-No constructors, GUI services, image resources or native refresh implementation
-are replaced; those dependencies remain for a later connected recovery step.
+## API and ownership
 
-## Build and supported edit
+`CursorScalars.TCursorView.SetCoordinates(X,Y)` converts signed integers to Single
+and writes the borrowed position at `+$44`. `SetCursorIndex` and `SetCursorFlag`
+refresh only on a changed value. The flag is the refresh implementation's enabled
+state. Their typed forwarding anchor calls `CursorRuntime.TCursorRuntimeView.Refresh`;
+the native linker binds that anchor directly to the recovered entry `005A6BA0`.
+The forwarding helper itself is neither installed nor credited.
 
-Use the configured recovery Python and the shared claim/run workflow:
+`TCursorCatalogView.CursorAt` returns a borrowed item by zero-based collection
+index using the pinned Classes RTL. `FindByID` returns the first item with a
+matching signed ID, or nil. Duplicate IDs preserve collection order.
+`AttachCatalog` / `AttachHost` store borrowed pointers and immediately refresh.
+`Refresh` requires both pointers before doing any work. Icon mode passes the
+signed 16-bit index (or -1 when disabled) to the host and hides the resource view.
+Resource mode disables the host icon, finds the item, updates visibility and,
+for a visible item with a resource, assigns material and integer-to-Single sizes.
+A missing item/resource clears material; a disabled cursor only changes visibility.
+
+All declarations are **borrowed native prefixes**, never owning classes. Do not
+call Create/NewInstance/Free, copy them as objects or finalize their managed fields.
+`TCursorView` is `$194` bytes, while `TCursorRuntimeView` needs `$198`; a scalar
+prefix alone is insufficient storage for Refresh. Native item name/catalog filename
+AnsiStrings remain owned by the engine and these methods do not modify them.
+Returned items, host, catalog, position, resource and material have native lifetimes.
+No bounds checks are added to the original CursorAt contract.
+
+## Dependencies removed and retained
+
+The scalar methods now reach a recovered Pascal refresh, catalog access and ID
+lookup through explicit symbols; these five bodies no longer come from opaque
+original code. Width/height services `00876B7C/00876B9C` reuse the accepted
+script-services91 Pascal bodies, with zero second credit. Their compiler anchors
+retain the explicit stack-Single ABI. The fixed-address build still needs native
+host icon `0057C630`, material setter `004CD0F4`, virtual visibility slot `+$38`,
+native VMT/data and object/resource ownership. Classes collection/list operations
+remain pinned RTL dependencies. None of the service/virtual anchors are installed.
+
+Constructors, destructors, managed name lookup, resource loading, native observers
+and rendering are deferred because this increment establishes borrowed access and
+policy, not ownership or a graphics runtime. The next connected step is recovering
+host/material service boundaries with their callers and actual object layouts.
+The module remains part of a mixed image and does not build without original data.
+
+## Reproduce and edit
+
+Use configured recovery Python through the repository shared claim/run workflow:
 
 ```powershell
-python decomp/experiments/gui-cursor-scalars/verify.py --draft
+python decomp/experiments/gui-cursor-scalars/verify.py
+python decomp/experiments/gui-cursor-scalars/edit_demo.py
 ```
 
-On 13 November 2026 the three strict proofs, 18 negative cases and 102 real-source
-fixture calls passed. The complete EXE build failed in the unchanged previous
-`pascal-assets-88/MaterialResourceCache88.pas`, line 214: the pinned Delphi compiler
-exited with `0xC0000005`. An isolated invocation reproduced the failure without
-executing the new methods. No complete baseline or edited EXE passed in this run.
-The provisional layer was removed from `project.json`; accepted ledger and root
-coverage remain unchanged. Full local proof/MAP/compiler archives remain in
-`.local/gui-cursor-scalars/proof-archive`. Failed text-control probes are separate
-ignored drafts and also receive no credit.
+The verifier compiles all eight real bodies with the pinned Delphi7, checks full
+MAP/CFG/native ownership and address replay, then runs corruption refusals and
+real-source fixtures. Local compiler products, MAP/logs and full proofs are retained
+under `.local/gui-cursor-scalars/proof-archive`; generated binaries stay out of Git.
 
-The prepared `edit_demo.py` demonstration, **not yet validated**, requires the
-candidate layer to be installed in an owned development checkout first. It
-changes `Value<>CursorIndex` to `Value>=CursorIndex`: smaller indices are ignored,
-equal indices refresh again, larger indices update. Its required result is a
-byte-exact full baseline and a full edited EXE with one changed branch byte.
-The real Delphi source fixture currently passed the baseline policy, including
-negative/large indices, integer-to-Single rounding, Boolean transitions, actual
-type offsets and preservation of unrelated memory. The refresh callback is
-explicitly modeled; the full images and game entry are not executed by this test.
-Native cursor lookup/lifetime, user input, refresh/render behavior and valid
-resource-index ranges remain unverified. This does not complete GUI recovery.
+The edit demonstration builds complete baseline and edited images. It changes
+`Value<>CursorIndex` to `Value>=CursorIndex`: lower indices are ignored and equal
+indices refresh again. Exactly the branch byte at `005A6B66` changes (`74` to `7C`).
+Both policies run the scalar fixture and the recovered refresh/callback sequence.
+The baseline image must retain the pinned full-file SHA256. See the experiment's
+`edit-demo.json` for evidence; the user's production source retains the baseline.
 
-The integration prerequisite is restoring the unchanged prior asset compiler
-path on this host, then running the prepared complete-build/edit check, freezing
-proofs, updating the ledger and performing the required publication validation.
-No historical certificate is present in this task's new local cache, and a cold
-certification was not started. Do not report this pilot as an integrated increment.
+The source fixtures cover 102 scalar calls and 76 connected catalog/refresh calls,
+including 64 combinations of absent/present host/catalog, icon/resource mode,
+enabled state, ID hit/miss and resource presence. They check actual D7 layouts,
+signed narrowing, integer-to-Single rounding, callback order, duplicate/empty
+catalogs, scalar forwarding and unrelated-byte preservation. Host, visibility,
+material and size services are explicit models. Full mapped EXEs, PE entry, native
+allocation/destruction, user input and rendering are **not executed** by this test.
+These are source CPU fixtures plus exact linking, not an in-game behavior claim.
+
+On this host, short canonical cache paths restored unchanged asset88 compilation
+after Delphi exited `0xC0000005` in the longer cache directory. A copied unchanged
+source set reproduced success before the full build. Compiler, flags, old sources,
+checkers and security settings were unchanged. Set `validation_cache` in the local
+recovery configuration to an owned short absolute directory when reproducing this
+host-specific path issue; retain the old cache and all diagnostic evidence.
+
+`pilot-proof.json` remains the earlier three-body standalone record with no source
+credit. Final evidence is separate; that historical record is not rewritten.

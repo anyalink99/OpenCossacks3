@@ -1,10 +1,10 @@
-"""Exact three-body proof, explicit native boundary, ownership, negatives and Delphi fixtures."""
+"""Exact cursor family proof, explicit boundaries, ownership and Delphi fixtures."""
 import argparse,copy,json,shutil,tempfile
 from pathlib import Path
 import build,fixture
 from address_link import sha,replay_link,decode
 EXP,D,ROOT,ENC=build.EXP,build.D,build.ROOT,build.ENC
-SPANS=[(0x5a6b44,0x5a6b60),(0x5a6b60,0x5a6b74),(0x5a6b80,0x5a6b94)]
+SPANS=[(va,va+size)for (_,va),size in zip(build.API,build.SIZES)]
 
 def sources():
  return {p.name:sha(p.read_bytes())for p in sorted((D/'recovered'/build.UNIT).iterdir())if p.suffix in('.pas','.dpr')}
@@ -46,14 +46,16 @@ def negatives(report,c,n,names,bindings,index):
   code=bytes.fromhex(row['code']);raw=bytes.fromhex(row['native']);at=row['compiled_va'];va=row['va'];proof=build.proof(row);prefix=row['symbol']
   reject(prefix+'_truncation',lambda:replay_link(code[:-1],at,c,va,proof))
   reject(prefix+'_opcode',lambda:replay_link(bytes([code[0]^1])+code[1:],at,c,va,proof))
-  field=next(i for i in decode(code,at)if i.disp_size)
-  wrong=bytearray(code);wrong[field.address-at+field.disp_offset]^=4
-  reject(prefix+'_field',lambda:build.base.p.prove_body(bytes(wrong),at,c,raw,va,n,bindings))
+  field=next((i for i in decode(code,at)if i.disp_size),None)
+  if field is not None:
+   wrong=bytearray(code);wrong[field.address-at+field.disp_offset]^=4
+   reject(prefix+'_field',lambda:build.base.p.prove_body(bytes(wrong),at,c,raw,va,n,bindings))
   reject(prefix+'_MAP_cutoff',lambda:build.prior.bound(c,at,at+len(code)-1,names['System.@HandleFinally']))
   reject(prefix+'_placement',lambda:replay_link(code,at,c,va+1,proof))
-  if va!=0x5a6b44:
-   bad=dict(bindings);bad[names['CursorScalars.TCursorView.RefreshNative']]+=4
-   reject(prefix+'_native_binding',lambda:build.base.p.prove_body(code,at,c,raw,va,n,bad))
+  for insn in decode(code,at):
+   if insn.mnemonic=='call'and insn.op_str.startswith('0x')and int(insn.op_str,16)in bindings:
+    bad=dict(bindings);bad[int(insn.op_str,16)]+=4
+    reject(prefix+'_binding_'+hex(insn.address-at),lambda:build.base.p.prove_body(code,at,c,raw,va,n,bad))
  wrong=copy.deepcopy(index);wrong['ranges']['1']={'chunks':[dict(start=SPANS[0][0],end=SPANS[0][0]+1)]}
  reject('foreign_index_owner',lambda:ownership(report['functions'],wrong))
  return checks
@@ -61,9 +63,9 @@ def negatives(report,c,n,names,bindings,index):
 def install(report,n,update):
  p=D/'recovered/project.json';m=json.loads(p.read_bytes());functions=[]
  for q in report['functions']:
-  functions.append(dict(name=q['name'],map_symbol=q['map_symbol'],unit='CursorScalars',va=q['va'],size=q['size'],indexed_bytes=q['indexed_bytes'],file_offset=n.get_offset_from_rva(q['va']-m['image_base']),baseline_sha256=q['native_sha256'],instructions=len(q['instruction_sizes']),link_proof=build.proof(q)))
+  functions.append(dict(name=q['name'],map_symbol=q['map_symbol'],unit=q['map_symbol'].split('.')[0],va=q['va'],size=q['size'],indexed_bytes=q['indexed_bytes'],file_offset=n.get_offset_from_rva(q['va']-m['image_base']),baseline_sha256=q['native_sha256'],instructions=len(q['instruction_sizes']),link_proof=build.proof(q)))
  layer=dict(copy.deepcopy(m['pascal']),module=build.MODULE,origin='recovered_pascal',compiler_profile=build.base.carrier_compile.PROFILE,source_directory=build.UNIT,entry_point='CursorScalarsProbe.dpr',output_image='CursorScalarsProbe.dll',functions=functions,sources=[dict(path=build.UNIT+'/'+k,sha256=v)for k,v in sorted(report['sources'].items())])
- layer.pop('skipped',None);layer['claim']='Three exact scalar cursor bodies; native refresh boundary retained; borrowed views, no native lifetime or rendering claim'
+ layer.pop('skipped',None);layer['claim']='Eight exact cursor policy, catalog lookup, attachment and refresh bodies; borrowed views; native host/material/visibility boundaries; no lifetime or rendering claim'
  old=[q for q in m['pascal_layers']if q.get('module')==build.MODULE]
  if update:
   assert len(old)<=1;m['pascal_layers']=[q for q in m['pascal_layers']if q.get('module')!=build.MODULE]+[layer];p.write_bytes((json.dumps(m,indent=2)+'\n').encode())
@@ -74,7 +76,13 @@ def produce():
  try:
   ownership(report['functions'],index)
   for row in report['functions']:assert not row['graph']['frames']and not row['native_graph']['frames']
-  report.update(schema=1,module=build.MODULE,matched_count=3,indexed_bytes=68,full_native_bytes=68,outside_index_bytes=0,sources=sources(),negative_checks=negatives(report,c,n,names,bindings,index),source_CPU=fixture.run(out,cfg),source_edit_demonstration='decomp/experiments/gui-cursor-scalars/edit-demo.json',source_edit_completed=(EXP/'edit-demo.json').exists())
+  completed=False
+  if(EXP/'edit-demo.json').exists():
+   edit=json.loads((EXP/'edit-demo.json').read_bytes())
+   completed=edit.get('baseline_sha256')==report['pins']['binary_sha256'] if 'binary_sha256'in report['pins']else False
+   assert edit['changed_vas']==[0x5a6b66]and edit['changed_bytes']==1
+   completed=completed and 'baseline_runtime_CPU'in edit and 'edited_runtime_CPU'in edit
+  report.update(schema=1,module=build.MODULE,matched_count=8,indexed_bytes=402,full_native_bytes=402,outside_index_bytes=0,sources=sources(),negative_checks=negatives(report,c,n,names,bindings,index),source_CPU=fixture.run(out,cfg),runtime_CPU=fixture.run_runtime(out,cfg),source_edit_demonstration='decomp/experiments/gui-cursor-scalars/edit-demo.json',source_edit_completed=completed)
   archive=ROOT/'.local/gui-cursor-scalars/proof-archive';archive.mkdir(parents=True,exist_ok=True)
   saved=Path(tempfile.mkdtemp(prefix='proof-',dir=archive));shutil.copytree(out/build.UNIT,saved/build.UNIT);(saved/'proof.json').write_bytes(ENC(report))
   return report,n
@@ -92,5 +100,5 @@ def main():
   install(report,n,False);assert not(EXP/'proof.json').exists();(EXP/'proof.json').write_bytes(ENC(report));(EXP/'inputs-sha256.json').write_bytes(ENC(inputs()))
  else:
   install(report,n,False);assert json.loads((EXP/'proof.json').read_bytes())==report
- print(json.dumps(dict(passed=True,functions=3,indexed_bytes=68,negatives=len(report['negative_checks']),source_CPU=report['source_CPU']['results'])),flush=True)
+ print(json.dumps(dict(passed=True,functions=8,indexed_bytes=402,negatives=len(report['negative_checks']),source_CPU=report['source_CPU']['results'],runtime_CPU=report['runtime_CPU']['results'])),flush=True)
 if __name__=='__main__':main()

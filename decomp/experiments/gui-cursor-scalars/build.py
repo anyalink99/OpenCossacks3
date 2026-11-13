@@ -1,4 +1,4 @@
-"""Three scalar cursor methods through the existing Pascal/MAP/CFG/link checkers."""
+"""Eight connected cursor methods through unchanged Pascal/MAP/CFG/link checkers."""
 from pathlib import Path
 import bisect,copy,importlib.util,json,shutil,sys,tempfile
 if sys.flags.optimize:raise RuntimeError('CursorScalars requires enabled assertions')
@@ -11,7 +11,14 @@ from address_link import image_bytes,sha,decode,replay_link
 from graph_link import code_symbols
 UNIT='pascal-gui-cursor-scalars';MODULE='gui-cursor-scalars'
 API=[('CursorScalars.TCursorView.SetCoordinates',0x5a6b44),('CursorScalars.TCursorView.SetCursorIndex',0x5a6b60),('CursorScalars.TCursorView.SetCursorFlag',0x5a6b80)]
-TARGETS={'CursorScalars.TCursorView.RefreshNative':0x5a6ba0}
+API += [('CursorRuntime.TCursorCatalogView.CursorAt',0x5a68a8),('CursorRuntime.TCursorCatalogView.FindByID',0x5a68c0),('CursorRuntime.TCursorRuntimeView.AttachCatalog',0x5a6b74),('CursorRuntime.TCursorRuntimeView.AttachHost',0x5a6b94),('CursorRuntime.TCursorRuntimeView.Refresh',0x5a6ba0)]
+SIZES=[28,20,20,18,72,12,12,220]
+TARGETS={'CursorScalars.TCursorView.RefreshNative':0x5a6ba0,
+ 'Classes.TCollection.GetCount':0x425ddc,'Classes.TCollection.GetItem':0x425de4,
+ 'CursorRuntime.TCursorHostView.SetIconNative':0x57c630,
+ 'CursorRuntime.TCursorRuntimeView.SetMaterialNative':0x4cd0f4,
+ 'CursorRuntime.TCursorRuntimeView.SetWidthNative':0x876b7c,
+ 'CursorRuntime.TCursorRuntimeView.SetHeightNative':0x876b9c}
 ENC=lambda value:(json.dumps(value,indent=2,sort_keys=True)+'\n').encode()
 def settings(manifest):
  cfg=copy.deepcopy(manifest['pascal'])
@@ -31,14 +38,15 @@ def run():
   c=base.carrier_compile.compile_carrier(out,cfg);text=(out/UNIT/'build/CursorScalarsProbe.map').read_text()
   names={q['symbol']:q['address']for q in base.b.b.b.map_entries(text,c)}
   symbols=code_symbols(text,c,'CursorScalars',allow_methods=True)
+  symbols.update(code_symbols(text,c,'CursorRuntime',allow_methods=True))
   bindings={names[symbol]:target for symbol,target in TARGETS.items()}
   bindings.update({names[symbol]:target for symbol,target in API})
   starts=sorted(map(int,index['ranges']));rows=[]
-  for symbol,va in API:
+  for (symbol,va),size in zip(API,SIZES):
    at=names[symbol];upper=starts[bisect.bisect_right(starts,va)]
    code,cg=prior.bound(c,at,symbols[at]['upper_bound'],names['System.@HandleFinally'])
    raw,ng=prior.bound(n,va,upper,0x404d1c)
-   assert len(code)==len(raw)==(28 if va==0x5a6b44 else 20)
+   assert len(code)==len(raw)==size
    assert index['ranges'][str(va)]['chunks']==[dict(start=va,end=va+len(raw))]
    patches=base.p.prove_body(code,at,c,raw,va,n,bindings,spans=[],finally_handlers=(0x404d1c,))
    row=dict(name=symbol.split('.',1)[1],symbol=symbol,map_symbol=symbol,va=va,compiled_va=at,size=len(raw),indexed_bytes=len(raw),outside_index_bytes=0,
@@ -47,8 +55,8 @@ def run():
             native_chunks=[dict(start=va,end=va+len(raw))])
    assert replay_link(code,at,c,va,proof(row))==raw
    rows.append(row)
-  assert sum(q['size']for q in rows)==sum(q['indexed_bytes']for q in rows)==68
-  boundaries=[dict(symbol=symbol,native_va=target,prefix_sha256=sha(image_bytes(n,target,24)),body_installed=False,source_credit=0)for symbol,target in TARGETS.items()]
+  assert sum(q['size']for q in rows)==sum(q['indexed_bytes']for q in rows)==402
+  boundaries=[dict(symbol=symbol,native_va=target,prefix_sha256=sha(image_bytes(n,target,24)),body_installed=target==0x5a6ba0,source_credit=0,recovered_dependency=target in (0x5a6ba0,0x876b7c,0x876b9c))for symbol,target in TARGETS.items()]
   return dict(functions=rows,native_boundaries=boundaries,pins={k:v for k,v in pins.items()if k!='manifest_sha256'}),c,n,index,names,bindings,out,cfg
  except BaseException:
   cleanup(out);raise

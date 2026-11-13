@@ -22,6 +22,7 @@ type
 var RefreshCount:Integer;RefreshSelf:TCursorView;
 {$ENDIF}
 implementation
+uses CursorRuntime;
 procedure TCursorView.SetCoordinates(X,Y:Integer);
 begin
  Position.X:=X;
@@ -37,7 +38,8 @@ begin
 end;
 procedure TCursorView.RefreshNative;
 begin
- { Compiler anchor only. Never installed; linked to original native 005A6BA0. }
- {$IFDEF CURSOR_FIXTURE}Inc(RefreshCount);RefreshSelf:=Self;{$ENDIF}
+ { Uninstalled typed forwarding anchor. Native binding names the recovered Refresh. }
+ {$IFDEF CURSOR_FIXTURE}Inc(RefreshCount);RefreshSelf:=Self;
+ {$ELSE}TCursorRuntimeView(Self).Refresh;{$ENDIF}
 end;
 end.

@@ -22,6 +22,7 @@ def run(cache=None,baseline_only=False):
   source=project/build.UNIT/'CursorScalars.pas';original=source.read_bytes();cfg=build.settings(manifest)
   try:
    baseline_cpu=fixture.run(project,cfg)
+   baseline_runtime=fixture.run_runtime(project,cfg)
    old=b'if Value<>CursorIndex then';new=b'if Value>=CursorIndex then'
    assert original.count(old)==1;source.write_bytes(original.replace(old,new))
    edited=backend.build_project(project,nasm,output=b,allow_changes=True)
@@ -30,7 +31,8 @@ def run(cache=None,baseline_only=False):
    pe=load_pe(aa);vas=[pe.OPTIONAL_HEADER.ImageBase+pe.get_rva_from_offset(i)for i in positions]
    assert vas==[0x5a6b66]and[(aa[i],bb[i])for i in positions]==[(0x74,0x7c)]
    edited_cpu=fixture.run(project,cfg,edited=True)
-   return dict(schema=1,module=build.MODULE,functions=[],baseline_sha256=baseline['sha256'],edited_sha256=edited['sha256'],baseline_size=len(aa),edited_size=len(bb),changed_bytes=1,changed_vas=vas,edit='Allow nondecreasing cursor indices, refreshing also on equality; reject smaller indices',baseline_source_CPU=baseline_cpu,edited_source_CPU=edited_cpu,full_image_executed=False,game_executed=False)
+   edited_runtime=fixture.run_runtime(project,cfg,edited=True)
+   return dict(schema=1,module=build.MODULE,functions=[],baseline_sha256=baseline['sha256'],edited_sha256=edited['sha256'],baseline_size=len(aa),edited_size=len(bb),changed_bytes=1,changed_vas=vas,edit='Allow nondecreasing cursor indices, refreshing also on equality; reject smaller indices',baseline_source_CPU=baseline_cpu,edited_source_CPU=edited_cpu,baseline_runtime_CPU=baseline_runtime,edited_runtime_CPU=edited_runtime,full_image_executed=False,game_executed=False)
   finally:source.write_bytes(original)
 
 def main():

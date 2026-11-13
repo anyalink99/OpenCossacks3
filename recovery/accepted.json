@@ -42,6 +42,7 @@
     "decomp/experiments/group-contacts-73/proof.json": "decomp/experiments/group-contacts-73/verify.py",
     "decomp/experiments/group-producer-74/edit-demo.json": "decomp/experiments/group-producer-74/edit_demo.py",
     "decomp/experiments/group-producer-74/proof.json": "decomp/experiments/group-producer-74/verify.py",
+    "decomp/experiments/gui-cursor-scalars/proof.json": "decomp/experiments/gui-cursor-scalars/verify.py",
     "decomp/experiments/gui-scroll-data/proof.json": "decomp/experiments/gui-scroll-data/verify.py",
     "decomp/experiments/gui-scroll-position/edit-demo.json": "decomp/experiments/gui-scroll-position/edit_demo.py",
     "decomp/experiments/gui-scroll-position/proof.json": "decomp/experiments/gui-scroll-position/verify.py",
@@ -208,6 +209,7 @@
     "decomp/experiments/group-contacts-73/proof.json",
     "decomp/experiments/group-producer-74/edit-demo.json",
     "decomp/experiments/group-producer-74/proof.json",
+    "decomp/experiments/gui-cursor-scalars/proof.json",
     "decomp/experiments/gui-scroll-data/proof.json",
     "decomp/experiments/gui-scroll-position/edit-demo.json",
     "decomp/experiments/gui-scroll-position/proof.json",
@@ -31178,6 +31180,25 @@
     {
       "indexed_ranges": [
         [
+          5925032,
+          5925050
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-cursor-scalars/proof.json",
+        "recovered/project.json:set148"
+      ],
+      "ranges": [
+        [
+          5925032,
+          5925050
+        ]
+      ],
+      "va": 5925032
+    },
+    {
+      "indexed_ranges": [
+        [
           5925052,
           5925056
         ]
@@ -31192,6 +31213,139 @@
         ]
       ],
       "va": 5925052
+    },
+    {
+      "indexed_ranges": [
+        [
+          5925056,
+          5925128
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-cursor-scalars/proof.json",
+        "recovered/project.json:set148"
+      ],
+      "ranges": [
+        [
+          5925056,
+          5925128
+        ]
+      ],
+      "va": 5925056
+    },
+    {
+      "indexed_ranges": [
+        [
+          5925700,
+          5925728
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-cursor-scalars/proof.json",
+        "recovered/project.json:set148"
+      ],
+      "ranges": [
+        [
+          5925700,
+          5925728
+        ]
+      ],
+      "va": 5925700
+    },
+    {
+      "indexed_ranges": [
+        [
+          5925728,
+          5925748
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-cursor-scalars/proof.json",
+        "recovered/project.json:set148"
+      ],
+      "ranges": [
+        [
+          5925728,
+          5925748
+        ]
+      ],
+      "va": 5925728
+    },
+    {
+      "indexed_ranges": [
+        [
+          5925748,
+          5925760
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-cursor-scalars/proof.json",
+        "recovered/project.json:set148"
+      ],
+      "ranges": [
+        [
+          5925748,
+          5925760
+        ]
+      ],
+      "va": 5925748
+    },
+    {
+      "indexed_ranges": [
+        [
+          5925760,
+          5925780
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-cursor-scalars/proof.json",
+        "recovered/project.json:set148"
+      ],
+      "ranges": [
+        [
+          5925760,
+          5925780
+        ]
+      ],
+      "va": 5925760
+    },
+    {
+      "indexed_ranges": [
+        [
+          5925780,
+          5925792
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-cursor-scalars/proof.json",
+        "recovered/project.json:set148"
+      ],
+      "ranges": [
+        [
+          5925780,
+          5925792
+        ]
+      ],
+      "va": 5925780
+    },
+    {
+      "indexed_ranges": [
+        [
+          5925792,
+          5926012
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/gui-cursor-scalars/proof.json",
+        "recovered/project.json:set148"
+      ],
+      "ranges": [
+        [
+          5925792,
+          5926012
+        ]
+      ],
+      "va": 5925792
     },
     {
       "indexed_ranges": [
@@ -147110,11 +147264,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 28.766392482729213,
-    "full_proved_bytes": 876392,
-    "indexed_bytes": 862203,
+    "byte_percentage": 28.779804741533763,
+    "full_proved_bytes": 876794,
+    "indexed_bytes": 862605,
     "outside_index_bytes": 14189,
-    "unique_bodies": 7775,
-    "unique_indexed_bodies": 7717
+    "unique_bodies": 7783,
+    "unique_indexed_bodies": 7725
   }
 }

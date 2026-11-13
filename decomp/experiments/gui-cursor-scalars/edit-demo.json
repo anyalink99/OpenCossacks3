@@ -1,0 +1,60 @@
+{
+  "baseline_runtime_CPU": {
+    "game_executed": false,
+    "results": {
+      "borrowed_view_constructed": false,
+      "checks": 28485,
+      "invocations": 76,
+      "refresh_combinations": 64
+    },
+    "scope": "Real recovered catalog lookup, attachment, refresh and scalar forwarding on owned raw buffers; real Delphi Classes list/collection methods; modeled host/material/visibility/dimension services. Exact callback order, state, borrowed layouts, unchanged bytes and short-circuit paths. No native allocation or rendering."
+  },
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "baseline_size": 5768048,
+  "baseline_source_CPU": {
+    "game_executed": false,
+    "native_refresh_modeled": true,
+    "results": {
+      "checks": 26215,
+      "coordinate_pairs": 49,
+      "flag_pairs": 4,
+      "index_pairs": 49,
+      "invocations": 102
+    },
+    "scope": "Actual Pascal on owned borrowed-layout buffers; real D7 integer-to-Single conversion; index and Boolean state transitions; modeled native Refresh callback; layout and unrelated-byte preservation. No native GUI allocation, input or rendering."
+  },
+  "changed_bytes": 1,
+  "changed_vas": [
+    5925734
+  ],
+  "edit": "Allow nondecreasing cursor indices, refreshing also on equality; reject smaller indices",
+  "edited_runtime_CPU": {
+    "game_executed": false,
+    "results": {
+      "borrowed_view_constructed": false,
+      "checks": 28484,
+      "invocations": 76,
+      "refresh_combinations": 64
+    },
+    "scope": "Real recovered catalog lookup, attachment, refresh and scalar forwarding on owned raw buffers; real Delphi Classes list/collection methods; modeled host/material/visibility/dimension services. Exact callback order, state, borrowed layouts, unchanged bytes and short-circuit paths. No native allocation or rendering."
+  },
+  "edited_sha256": "59dd38c97f2213e0232f04c87c4b421910e0b3f5cc2203e30cfd57cf96f424b0",
+  "edited_size": 5768048,
+  "edited_source_CPU": {
+    "game_executed": false,
+    "native_refresh_modeled": true,
+    "results": {
+      "checks": 26215,
+      "coordinate_pairs": 49,
+      "flag_pairs": 4,
+      "index_pairs": 49,
+      "invocations": 102
+    },
+    "scope": "Actual Pascal on owned borrowed-layout buffers; real D7 integer-to-Single conversion; index and Boolean state transitions; modeled native Refresh callback; layout and unrelated-byte preservation. No native GUI allocation, input or rendering."
+  },
+  "full_image_executed": false,
+  "functions": [],
+  "game_executed": false,
+  "module": "gui-cursor-scalars",
+  "schema": 1
+}

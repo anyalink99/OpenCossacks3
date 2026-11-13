@@ -2126,3 +2126,30 @@ PE entry, renderer/OpenGL, реальные allocations/destruction/lifetime и 
 [доказательствах](../decomp/experiments/terrain-preparation-96/README.md).
 Бинарники, логи, черновики и журнал времени в Git не добавляются. Source push
 не выполняется; результат готовится только в локальном main.
+
+## GUI cursor: политика, каталог и обновление — 13 ноября 2026
+
+В основную смешанную сборку подключены восемь полных Pascal-тел /402 новых
+indexed bytes. Координаты, индекс и enabled-флаг связаны с восстановленными
+каталожным доступом, поиском по ID, attachment и Refresh. Все кандидаты совпали
+с первого варианта исходника. Width/height используют уже принятые тела этапа91;
+повторного зачёта нет. Итог: 7 783 тела /862 605 indexed bytes =28,779804742%;
+7 703 тела /857 779 indexed bytes находятся в основной сборке. Знаменатель
+2 997 258 и внеиндексные 14 189 байт неизменны.
+
+Доказаны полный Pascal/MAP/CFG/replay, владение интервалами, native ABI bindings
+и отрицательные контроли. Полный baseline сохраняет исходный SHA256, правка
+политики индекса меняет ровно один branch byte. Source CPU стенды выполняют
+102 scalar и76 связанных вызовов для обеих политик, включая64 комбинации Refresh.
+Реальные recovered bodies и Classes RTL исполняются на собственных данных;
+host/material/visibility/dimension services моделируются явно. Полный mapped
+образ, PE entry, allocation/destruction, input и rendering не исполнялись.
+Borrowed prefixes не дают права создавать или освобождать native объекты.
+
+Прежний сбой Delphi в неизменённом asset88 устранён коротким owned cache path;
+исходники, компилятор, flags, frozen checkers/proofs и настройки безопасности не
+менялись. Ранний трёхфункциональный pilot-proof сохранён отдельно без зачёта.
+[API, зависимости и правка](../decomp/recovered/pascal-gui-cursor-scalars/README.md),
+[полные доказательства](../decomp/experiments/gui-cursor-scalars/README.md).
+Это локальная интеграция; публикация и полный исторический validation отдельно
+требуют установленного маршрута CONTRIBUTING.md.
