@@ -1,0 +1,755 @@
+{
+  "full_native_bytes": 85,
+  "functions": [
+    {
+      "code": "53568bf28bd88bd68b4330e8d0ffffff8bd68b4334e8aaffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "588acdc1eb690a083e368595b93b8204f5b9688d26dc40fd02c394daf7211a21",
+      "compiled_va": 4207764,
+      "graph": {
+        "MAP_upper": 4207796,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207732,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207704,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 29
+      },
+      "indexed_bytes": 29,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "CursorServices.TCursorHostView.SetIcon",
+      "name": "TCursorHostView.SetIcon",
+      "native": "53568bf28bd88bd68b4330e848f5ffff8bd68b4334e8f6f6f0ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5752397,
+          "start": 5752368
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5752400,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 5749640,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4767040,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 29
+      },
+      "native_sha256": "ae0df1aa9e8020a8e9dbf5e1781a5ba4cfb531c8e10e6ec9197634052e294c3a",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207732,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "48f5ffff",
+          "native_target": 5749640,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207704,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f6f6f0ff",
+          "native_target": 4767040,
+          "offset": 22,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 29,
+      "status": "full_pascal_exact",
+      "symbol": "CursorServices.TCursorHostView.SetIcon",
+      "va": 5752368
+    },
+    {
+      "code": "663b90e80000007415668990e80000008b485c85c974078bc1e8c6ffffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "2a8901809d7120bd5321a80f80ad8979fc5059efab035c82e5e003c374fa2644",
+      "compiled_va": 4207732,
+      "graph": {
+        "MAP_upper": 4207764,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207762,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207762,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207704,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            5
+          ],
+          [
+            30,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 31
+      },
+      "indexed_bytes": 31,
+      "instruction_sizes": [
+        7,
+        2,
+        7,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1
+      ],
+      "map_symbol": "CursorServices.TWindowCursorView.SetCursor",
+      "name": "TWindowCursorView.SetCursor",
+      "native": "663b90e80000007415668990e80000008b485c85c974078bc1e89a01f1ffc3",
+      "native_chunks": [
+        {
+          "end": 5749671,
+          "start": 5749640
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5749716,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 5749670,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 5749670,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": true,
+            "target": 4767040,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            5
+          ],
+          [
+            30,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 31
+      },
+      "native_sha256": "921d7f47a9719a9378c4295571e87f7ab0ce3d7d83f75f645c1d10904cc0f024",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207762,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15",
+          "native_target": 5749670,
+          "offset": 8,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207762,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 5749670,
+          "offset": 22,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207704,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9a01f1ff",
+          "native_target": 4767040,
+          "offset": 26,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 31,
+      "status": "full_pascal_exact",
+      "symbol": "CursorServices.TWindowCursorView.SetCursor",
+      "va": 5749640
+    },
+    {
+      "code": "663b50787412668950786a0033c9ba0fb00000e844000000c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "5da46350d3ac8d1c63c881021f04d032b7237561b5bc3b1bda75dd3473b88b07",
+      "compiled_va": 4207704,
+      "graph": {
+        "MAP_upper": 4207732,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207728,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207796,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 25
+      },
+      "indexed_bytes": 25,
+      "instruction_sizes": [
+        4,
+        2,
+        4,
+        2,
+        2,
+        5,
+        5,
+        1
+      ],
+      "map_symbol": "CursorServices.TControlCursorView.SetCursor",
+      "name": "TControlCursorView.SetCursor",
+      "native": "663b50787412668950786a0033c9ba0fb00000e8980f0000c3",
+      "native_chunks": [
+        {
+          "end": 4767065,
+          "start": 4767040
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4767068,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4767064,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4771056,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 25
+      },
+      "native_sha256": "165c4836f0ceb258921ad8a1779eb0eaee0c52e0064e6657e82a9ab22bd62690",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207728,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12",
+          "native_target": 4767064,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207796,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "980f0000",
+          "native_target": 4771056,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 25,
+      "status": "full_pascal_exact",
+      "symbol": "CursorServices.TControlCursorView.SetCursor",
+      "va": 4767040
+    }
+  ],
+  "indexed_bytes": 85,
+  "matched_count": 3,
+  "module": "gui-cursor-services",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 4771056,
+      "prefix_sha256": "75af76f9a7679bba00a857f0afd7a5b504a49ed36c1bbaef1053a06ad490c4b1",
+      "source_credit": 0,
+      "symbol": "CursorServices.TControlCursorView.PerformNative"
+    }
+  ],
+  "negative_checks": [
+    {
+      "case": "CursorServices.TCursorHostView.SetIcon_truncation",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TCursorHostView.SetIcon_opcode",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TCursorHostView.SetIcon_field",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TCursorHostView.SetIcon_MAP_cutoff",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TCursorHostView.SetIcon_placement",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TCursorHostView.SetIcon_binding_0xb",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TCursorHostView.SetIcon_binding_0x15",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TWindowCursorView.SetCursor_truncation",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TWindowCursorView.SetCursor_opcode",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TWindowCursorView.SetCursor_field",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TWindowCursorView.SetCursor_MAP_cutoff",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TWindowCursorView.SetCursor_placement",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TWindowCursorView.SetCursor_binding_0x19",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TControlCursorView.SetCursor_truncation",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TControlCursorView.SetCursor_opcode",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TControlCursorView.SetCursor_field",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TControlCursorView.SetCursor_MAP_cutoff",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TControlCursorView.SetCursor_placement",
+      "rejected": true
+    },
+    {
+      "case": "CursorServices.TControlCursorView.SetCursor_binding_0x13",
+      "rejected": true
+    },
+    {
+      "case": "foreign_index_owner",
+      "rejected": true
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "e2097c3fd1fcd0b66f5b438b85498682c23369038c85626cbc92500f186ed42b",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "schema": 1,
+  "source_CPU": {
+    "game_executed": false,
+    "results": {
+      "checks": 101896,
+      "control_pairs": 25,
+      "host_cases": 100,
+      "invocations": 175,
+      "window_cases": 50
+    },
+    "scope": "Actual recovered control/window/host source on owned raw buffers. Signed SmallInt extrema, unchanged/changed state, nil child control, alias/distinct host controls, exact message arguments/order and unrelated-byte preservation. Native message dispatch modeled; no native lifetime or rendered game execution."
+  },
+  "source_edit_completed": false,
+  "source_edit_demonstration": "decomp/experiments/gui-cursor-services/edit-demo.json",
+  "sources": {
+    "CursorServices.pas": "b4b8053a0bde9e8838b1965e8f39d2fc39bba01d14f45cdbcc059a2ad0eed4d2",
+    "CursorServicesProbe.dpr": "3d21e7794f4c446c8ee0d9426d6faaf7932525b6efafdbf7ef5974f5c8423e81"
+  }
+}

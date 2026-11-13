@@ -5,7 +5,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local Ghidra projects (huge binary blobs — kept under C:/re/, not in repo)
+# Local Ghidra tools/projects live under .local/re/ and stay untracked.
 *.gpr
 *.rep/
 *.lock
@@ -19,7 +19,7 @@ analyzeHeadless_*.log
 # Ad-hoc dumps from headless runs that aren't part of the curated corpus
 tooling/scratch/
 
-# Snapshots живут вне репо (в C:/re/snapshots/) — здесь только tombstone
+# Исторические snapshots перенесены в архив; здесь только tombstone
 # на случай если кто-то по ошибке создаст папку внутри:
 snapshots/
 
