@@ -1,0 +1,321 @@
+[
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "ResetEvent",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.ResetEvent",
+    "va": 4228044
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "SetEvent",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetEvent",
+    "va": 4228092
+  },
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "GetWindowOrgEx",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetWindowOrgEx",
+    "va": 4228716
+  },
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "SetMapMode",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetMapMode",
+    "va": 4228892
+  },
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "SetViewportExtEx",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetViewportExtEx",
+    "va": 4228948
+  },
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "SetWindowExtEx",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetWindowExtEx",
+    "va": 4228972
+  },
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "SetWindowOrgEx",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetWindowOrgEx",
+    "va": 4228980
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "CharLowerBuffA",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.CharLowerBuff",
+    "va": 4229108
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "GetClientRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetClientRect",
+    "va": 4229580
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "GetFocus",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetFocus",
+    "va": 4229652
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "GetParent",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetParent",
+    "va": 4229820
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "GetScrollPos",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetScrollPos",
+    "va": 4229844
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "GetScrollRange",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetScrollRange",
+    "va": 4229852
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "IntersectRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.IntersectRect",
+    "va": 4230028
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "InvalidateRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.InvalidateRect",
+    "va": 4230036
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "IsRectEmpty",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.IsRectEmpty",
+    "va": 4230108
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "IsWindow",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.IsWindow",
+    "va": 4230116
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "IsWindowVisible",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.IsWindowVisible",
+    "va": 4230140
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "MapWindowPoints",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.MapWindowPoints",
+    "va": 4230236
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "PostMessageA",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.PostMessage",
+    "va": 4230308
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "ScrollWindowEx",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.ScrollWindowEx",
+    "va": 4230436
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "SetFocus",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetFocus",
+    "va": 4230524
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "SetScrollPos",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetScrollPos",
+    "va": 4230604
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "SetScrollRange",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetScrollRange",
+    "va": 4230612
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "SetWindowPos",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetWindowPos",
+    "va": 4230660
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "UnionRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.UnionRect",
+    "va": 4230804
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "ValidateRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.ValidateRect",
+    "va": 4230844
+  },
+  {
+    "evidence": [
+      {
+        "dll": "wsock32.dll",
+        "entry": "gethostbyname",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "WinSock.gethostbyname",
+    "va": 5910488
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "SendMessageA",
+        "kind": "complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SendMessage",
+    "va": 4230444
+  }
+]

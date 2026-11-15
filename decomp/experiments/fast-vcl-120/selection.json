@@ -1,0 +1,1044 @@
+{
+  "excluded": [
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Grids.PtInRect",
+      "va": 6196856
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "Grids.TCustomGrid.GetEditMask",
+      "va": 6201720
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "Grids.TCustomGrid.GetEditText",
+      "va": 6201736
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "Grids.TCustomGrid.SetEditText",
+      "va": 6201752
+    },
+    {
+      "reason": "upstream ASM excluded",
+      "symbol": "Grids.StackAlloc",
+      "va": 6202964
+    },
+    {
+      "reason": "upstream ASM excluded",
+      "symbol": "Grids.StackFree",
+      "va": 6203012
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Grids.CalcAxis",
+      "va": 6206124
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Grids.CalcAxis",
+      "va": 6209492
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Grids.Min",
+      "va": 6210164
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Grids.Max",
+      "va": 6210204
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Grids.ScrollBarVisible",
+      "va": 6213624
+    },
+    {
+      "reason": "upstream ASM excluded",
+      "symbol": "Grids.TSparsePointerArray.ForAll",
+      "va": 6223896
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "ScktComp.TServerWinSocket.ClientEvent",
+      "va": 5948932
+    }
+  ],
+  "selected": [
+    {
+      "indexed_bytes": 24,
+      "profile": "ordinary",
+      "size": 24,
+      "symbol": "Grids.InvalidOp",
+      "va": 6196700
+    },
+    {
+      "indexed_bytes": 101,
+      "profile": "ordinary",
+      "size": 101,
+      "symbol": "Grids.GridRect",
+      "va": 6196724
+    },
+    {
+      "indexed_bytes": 25,
+      "profile": "ordinary",
+      "size": 25,
+      "symbol": "Grids.PointInGridRect",
+      "va": 6196828
+    },
+    {
+      "indexed_bytes": 73,
+      "profile": "ordinary",
+      "size": 73,
+      "symbol": "Grids.Includes",
+      "va": 6196884
+    },
+    {
+      "indexed_bytes": 117,
+      "profile": "ordinary",
+      "size": 117,
+      "symbol": "Grids.Build",
+      "va": 6196960
+    },
+    {
+      "indexed_bytes": 223,
+      "profile": "ordinary",
+      "size": 239,
+      "symbol": "Grids.ModifyExtents",
+      "va": 6197480
+    },
+    {
+      "indexed_bytes": 28,
+      "profile": "ordinary",
+      "size": 28,
+      "symbol": "Grids.UpdateExtents",
+      "va": 6197720
+    },
+    {
+      "indexed_bytes": 87,
+      "profile": "ordinary",
+      "size": 87,
+      "symbol": "Grids.MoveExtent",
+      "va": 6197748
+    },
+    {
+      "indexed_bytes": 51,
+      "profile": "ordinary",
+      "size": 51,
+      "symbol": "Grids.CompareExtents",
+      "va": 6197836
+    },
+    {
+      "indexed_bytes": 16,
+      "profile": "ordinary",
+      "size": 16,
+      "symbol": "Grids.TInplaceEdit.CreateParams",
+      "va": 6197992
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Grids.TInplaceEdit.DblClick",
+      "va": 6198156
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Grids.TInplaceEdit.EditCanModify",
+      "va": 6198228
+    },
+    {
+      "indexed_bytes": 71,
+      "profile": "ordinary",
+      "size": 71,
+      "symbol": "Grids.ParentEvent",
+      "va": 6198300
+    },
+    {
+      "indexed_bytes": 27,
+      "profile": "ordinary",
+      "size": 27,
+      "symbol": "Grids.ForwardMovement",
+      "va": 6198372
+    },
+    {
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "size": 36,
+      "symbol": "Grids.Selection",
+      "va": 6198416
+    },
+    {
+      "indexed_bytes": 26,
+      "profile": "ordinary",
+      "size": 26,
+      "symbol": "Grids.TInplaceEdit.KeyUp",
+      "va": 6199468
+    },
+    {
+      "indexed_bytes": 30,
+      "profile": "ordinary",
+      "size": 30,
+      "symbol": "Grids.TInplaceEdit.Deselect",
+      "va": 6199616
+    },
+    {
+      "indexed_bytes": 131,
+      "profile": "ordinary",
+      "size": 131,
+      "symbol": "Grids.TInplaceEdit.Invalidate",
+      "va": 6199648
+    },
+    {
+      "indexed_bytes": 102,
+      "profile": "ordinary",
+      "size": 102,
+      "symbol": "Grids.TInplaceEdit.Hide",
+      "va": 6199780
+    },
+    {
+      "indexed_bytes": 173,
+      "profile": "ordinary",
+      "size": 173,
+      "symbol": "Grids.TInplaceEdit.InternalMove",
+      "va": 6199884
+    },
+    {
+      "indexed_bytes": 8,
+      "profile": "ordinary",
+      "size": 8,
+      "symbol": "Grids.TInplaceEdit.UpdateLoc",
+      "va": 6200148
+    },
+    {
+      "indexed_bytes": 8,
+      "profile": "ordinary",
+      "size": 8,
+      "symbol": "Grids.TInplaceEdit.Move",
+      "va": 6200156
+    },
+    {
+      "indexed_bytes": 268,
+      "profile": "ordinary",
+      "size": 286,
+      "symbol": "Grids.DoSizeAdjust",
+      "va": 6200772
+    },
+    {
+      "indexed_bytes": 79,
+      "profile": "ordinary",
+      "size": 79,
+      "symbol": "Grids.TCustomGrid.IsActiveControl",
+      "va": 6201640
+    },
+    {
+      "indexed_bytes": 67,
+      "profile": "ordinary",
+      "size": 67,
+      "symbol": "Grids.DoColWidths",
+      "va": 6202140
+    },
+    {
+      "indexed_bytes": 67,
+      "profile": "ordinary",
+      "size": 67,
+      "symbol": "Grids.DoRowHeights",
+      "va": 6202208
+    },
+    {
+      "indexed_bytes": 102,
+      "profile": "ordinary",
+      "size": 102,
+      "symbol": "Grids.DoCalc",
+      "va": 6205764
+    },
+    {
+      "indexed_bytes": 128,
+      "profile": "ordinary",
+      "size": 128,
+      "symbol": "Grids.DoCalcRightToLeft",
+      "va": 6205868
+    },
+    {
+      "indexed_bytes": 91,
+      "profile": "ordinary",
+      "size": 91,
+      "symbol": "Grids.TCustomGrid.CalcCoordFromPoint",
+      "va": 6205996
+    },
+    {
+      "indexed_bytes": 139,
+      "profile": "ordinary",
+      "size": 139,
+      "symbol": "Grids.CalcFixedAxis",
+      "va": 6206264
+    },
+    {
+      "indexed_bytes": 113,
+      "profile": "ordinary",
+      "size": 113,
+      "symbol": "Grids.CalcMaxCell",
+      "va": 6206540
+    },
+    {
+      "indexed_bytes": 45,
+      "profile": "ordinary",
+      "size": 45,
+      "symbol": "Grids.TCustomGrid.CalcMaxTopLeft",
+      "va": 6206656
+    },
+    {
+      "indexed_bytes": 278,
+      "profile": "ordinary",
+      "size": 278,
+      "symbol": "Grids.CalcAxisState",
+      "va": 6206704
+    },
+    {
+      "indexed_bytes": 76,
+      "profile": "ordinary",
+      "size": 76,
+      "symbol": "Grids.XOutsideHorzFixedBoundary",
+      "va": 6206984
+    },
+    {
+      "indexed_bytes": 76,
+      "profile": "ordinary",
+      "size": 76,
+      "symbol": "Grids.XOutsideOrEqualHorzFixedBoundary",
+      "va": 6207060
+    },
+    {
+      "indexed_bytes": 204,
+      "profile": "ordinary",
+      "size": 204,
+      "symbol": "Grids.TCustomGrid.CalcSizingState",
+      "va": 6207136
+    },
+    {
+      "indexed_bytes": 91,
+      "profile": "ordinary",
+      "size": 91,
+      "symbol": "Grids.LinePos",
+      "va": 6209400
+    },
+    {
+      "indexed_bytes": 95,
+      "profile": "ordinary",
+      "size": 95,
+      "symbol": "Grids.TCustomGrid.Initialize",
+      "va": 6209952
+    },
+    {
+      "indexed_bytes": 6,
+      "profile": "ordinary",
+      "size": 6,
+      "symbol": "Grids.TCustomGrid.InvalidateGrid",
+      "va": 6210084
+    },
+    {
+      "indexed_bytes": 94,
+      "profile": "ordinary",
+      "size": 94,
+      "symbol": "Grids.PageUp",
+      "va": 6210232
+    },
+    {
+      "indexed_bytes": 52,
+      "profile": "ordinary",
+      "size": 52,
+      "symbol": "Grids.TCustomGrid.MoveAdjust",
+      "va": 6211640
+    },
+    {
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "Grids.TCustomGrid.ResizeCol",
+      "va": 6212256
+    },
+    {
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "Grids.TCustomGrid.ResizeRow",
+      "va": 6212268
+    },
+    {
+      "indexed_bytes": 130,
+      "profile": "ordinary",
+      "size": 130,
+      "symbol": "Grids.CalcScroll",
+      "va": 6212868
+    },
+    {
+      "indexed_bytes": 127,
+      "profile": "ordinary",
+      "size": 127,
+      "symbol": "Grids.SetScroll",
+      "va": 6213128
+    },
+    {
+      "indexed_bytes": 35,
+      "profile": "ordinary",
+      "size": 35,
+      "symbol": "Grids.DoUpdate",
+      "va": 6213588
+    },
+    {
+      "indexed_bytes": 15,
+      "profile": "ordinary",
+      "size": 15,
+      "symbol": "Grids.TCustomGrid.CreateEditor",
+      "va": 6214524
+    },
+    {
+      "indexed_bytes": 63,
+      "profile": "ordinary",
+      "size": 63,
+      "symbol": "Grids.Restrict",
+      "va": 6214772
+    },
+    {
+      "indexed_bytes": 87,
+      "profile": "ordinary",
+      "size": 87,
+      "symbol": "Grids.ResizeLine",
+      "va": 6217360
+    },
+    {
+      "indexed_bytes": 30,
+      "profile": "ordinary",
+      "size": 30,
+      "symbol": "Grids.TCustomGrid.GetColWidths",
+      "va": 6218492
+    },
+    {
+      "indexed_bytes": 28,
+      "profile": "ordinary",
+      "size": 28,
+      "symbol": "Grids.TCustomGrid.GetSelection",
+      "va": 6218556
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Grids.TCustomGrid.GetTabStops",
+      "va": 6218584
+    },
+    {
+      "indexed_bytes": 57,
+      "profile": "ordinary",
+      "size": 57,
+      "symbol": "Grids.TCustomGrid.SetDefaultColWidth",
+      "va": 6218952
+    },
+    {
+      "indexed_bytes": 57,
+      "profile": "ordinary",
+      "size": 57,
+      "symbol": "Grids.TCustomGrid.SetDefaultRowHeight",
+      "va": 6219012
+    },
+    {
+      "indexed_bytes": 19,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "Grids.TCustomGrid.CMCtl3DChanged",
+      "va": 6221320
+    },
+    {
+      "indexed_bytes": 59,
+      "profile": "ordinary",
+      "size": 59,
+      "symbol": "Grids.TCustomGrid.UpdateDesigner",
+      "va": 6222044
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "Grids.TCustomGrid.CheckColumnDrag",
+      "va": 6222276
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "Grids.TCustomGrid.CheckRowDrag",
+      "va": 6222288
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "Grids.TCustomGrid.BeginColumnDrag",
+      "va": 6222252
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "Grids.TCustomGrid.BeginRowDrag",
+      "va": 6222264
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "Grids.TCustomGrid.EndColumnDrag",
+      "va": 6222300
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "Grids.TCustomGrid.EndRowDrag",
+      "va": 6222312
+    },
+    {
+      "indexed_bytes": 63,
+      "profile": "ordinary",
+      "size": 63,
+      "symbol": "Grids.TCustomDrawGrid.GetEditMask",
+      "va": 6222384
+    },
+    {
+      "indexed_bytes": 63,
+      "profile": "ordinary",
+      "size": 63,
+      "symbol": "Grids.TCustomDrawGrid.GetEditText",
+      "va": 6222448
+    },
+    {
+      "indexed_bytes": 59,
+      "profile": "ordinary",
+      "size": 59,
+      "symbol": "Grids.ExpandDir",
+      "va": 6223372
+    },
+    {
+      "indexed_bytes": 37,
+      "profile": "ordinary",
+      "size": 37,
+      "symbol": "Grids.MakeSec",
+      "va": 6223432
+    },
+    {
+      "indexed_bytes": 86,
+      "profile": "ordinary",
+      "size": 86,
+      "symbol": "Grids.TSparsePointerArray.Destroy",
+      "va": 6223572
+    },
+    {
+      "indexed_bytes": 74,
+      "profile": "ordinary",
+      "size": 74,
+      "symbol": "Grids.TSparsePointerArray.GetAt",
+      "va": 6223660
+    },
+    {
+      "indexed_bytes": 107,
+      "profile": "ordinary",
+      "size": 107,
+      "symbol": "Grids.TSparsePointerArray.MakeAt",
+      "va": 6223736
+    },
+    {
+      "indexed_bytes": 91,
+      "profile": "ordinary",
+      "size": 105,
+      "symbol": "Grids.TSparseList.Get",
+      "va": 6224396
+    },
+    {
+      "indexed_bytes": 20,
+      "profile": "ordinary",
+      "size": 20,
+      "symbol": "Grids.TStringSparseList.Changed",
+      "va": 6225548
+    },
+    {
+      "indexed_bytes": 64,
+      "profile": "ordinary",
+      "size": 64,
+      "symbol": "Grids.TStringGridStrings.CalcXY",
+      "va": 6226040
+    },
+    {
+      "indexed_bytes": 138,
+      "profile": "ordinary",
+      "size": 154,
+      "symbol": "Grids.TStringGridStrings.Add",
+      "va": 6226104
+    },
+    {
+      "indexed_bytes": 38,
+      "profile": "ordinary",
+      "size": 38,
+      "symbol": "Grids.TStringGrid.SetUpdateState",
+      "va": 6227760
+    },
+    {
+      "indexed_bytes": 65,
+      "profile": "ordinary",
+      "size": 65,
+      "symbol": "Grids.TStringGrid.GetCells",
+      "va": 6228060
+    },
+    {
+      "indexed_bytes": 41,
+      "profile": "ordinary",
+      "size": 41,
+      "symbol": "Grids.TStringGrid.GetObjects",
+      "va": 6228128
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Mask.TCustomMaskEdit.GetEditText",
+      "va": 6183764
+    },
+    {
+      "indexed_bytes": 15,
+      "profile": "ordinary",
+      "size": 15,
+      "symbol": "Mask.TCustomMaskEdit.GetMasked",
+      "va": 6184556
+    },
+    {
+      "indexed_bytes": 45,
+      "profile": "ordinary",
+      "size": 45,
+      "symbol": "Mask.TCustomMaskEdit.SetMaxLength",
+      "va": 6184980
+    },
+    {
+      "indexed_bytes": 33,
+      "profile": "ordinary",
+      "size": 33,
+      "symbol": "Mask.TCustomMaskEdit.GetSel",
+      "va": 6185028
+    },
+    {
+      "indexed_bytes": 33,
+      "profile": "ordinary",
+      "size": 33,
+      "symbol": "Mask.TCustomMaskEdit.SetSel",
+      "va": 6185064
+    },
+    {
+      "indexed_bytes": 24,
+      "profile": "ordinary",
+      "size": 24,
+      "symbol": "Mask.IsKatakana",
+      "va": 6188780
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "ScktComp.TCustomWinSocket.Close",
+      "va": 5944116
+    },
+    {
+      "indexed_bytes": 6,
+      "profile": "ordinary",
+      "size": 6,
+      "symbol": "ScktComp.TCustomWinSocket.CMDeferFree",
+      "va": 5944480
+    },
+    {
+      "indexed_bytes": 23,
+      "profile": "ordinary",
+      "size": 23,
+      "symbol": "ScktComp.TCustomWinSocket.DeferFree",
+      "va": 5944488
+    },
+    {
+      "indexed_bytes": 89,
+      "profile": "ordinary",
+      "size": 89,
+      "symbol": "ScktComp.TCustomWinSocket.LookupName",
+      "va": 5945148
+    },
+    {
+      "indexed_bytes": 33,
+      "profile": "ordinary",
+      "size": 33,
+      "symbol": "ScktComp.TCustomWinSocket.Error",
+      "va": 5946300
+    },
+    {
+      "indexed_bytes": 72,
+      "profile": "ordinary",
+      "size": 72,
+      "symbol": "ScktComp.DropStream",
+      "va": 5946336
+    },
+    {
+      "indexed_bytes": 20,
+      "profile": "ordinary",
+      "size": 20,
+      "symbol": "ScktComp.TClientWinSocket.Connect",
+      "va": 5948032
+    },
+    {
+      "indexed_bytes": 27,
+      "profile": "ordinary",
+      "size": 27,
+      "symbol": "ScktComp.TServerWinSocket.ClientError",
+      "va": 5949016
+    },
+    {
+      "indexed_bytes": 42,
+      "profile": "ordinary",
+      "size": 42,
+      "symbol": "ScktComp.TServerWinSocket.ClientErrorEvent",
+      "va": 5950424
+    },
+    {
+      "indexed_bytes": 20,
+      "profile": "ordinary",
+      "size": 20,
+      "symbol": "ScktComp.TServerClientThread.HandleError",
+      "va": 5950968
+    },
+    {
+      "indexed_bytes": 14,
+      "profile": "ordinary",
+      "size": 14,
+      "symbol": "ScktComp.TServerClientThread.Event",
+      "va": 5950988
+    },
+    {
+      "indexed_bytes": 19,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "ScktComp.TServerClientThread.Error",
+      "va": 5951004
+    },
+    {
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "size": 36,
+      "symbol": "ScktComp.TServerClientThread.EndConnect",
+      "va": 5951500
+    },
+    {
+      "indexed_bytes": 19,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "ScktComp.TAbstractSocket.DoEvent",
+      "va": 5951536
+    },
+    {
+      "indexed_bytes": 23,
+      "profile": "ordinary",
+      "size": 23,
+      "symbol": "ScktComp.TAbstractSocket.DoError",
+      "va": 5951556
+    },
+    {
+      "indexed_bytes": 32,
+      "profile": "ordinary",
+      "size": 32,
+      "symbol": "ScktComp.TAbstractSocket.SetActive",
+      "va": 5951580
+    },
+    {
+      "indexed_bytes": 21,
+      "profile": "ordinary",
+      "size": 21,
+      "symbol": "ScktComp.TAbstractSocket.InitSocket",
+      "va": 5951612
+    },
+    {
+      "indexed_bytes": 22,
+      "profile": "ordinary",
+      "size": 22,
+      "symbol": "ScktComp.TAbstractSocket.Loaded",
+      "va": 5951636
+    },
+    {
+      "indexed_bytes": 171,
+      "profile": "ordinary",
+      "size": 171,
+      "symbol": "Grids.TCustomGrid.SetRowHeights",
+      "va": 6219660
+    },
+    {
+      "indexed_bytes": 171,
+      "profile": "ordinary",
+      "size": 171,
+      "symbol": "Grids.TCustomGrid.SetColWidths",
+      "va": 6218780
+    },
+    {
+      "indexed_bytes": 101,
+      "profile": "ordinary",
+      "size": 101,
+      "symbol": "ScktComp.TServerWinSocket.AddClient",
+      "va": 5948536
+    },
+    {
+      "indexed_bytes": 122,
+      "profile": "ordinary",
+      "size": 122,
+      "symbol": "ScktComp.TServerWinSocket.AddThread",
+      "va": 5948724
+    },
+    {
+      "indexed_bytes": 146,
+      "profile": "ordinary",
+      "size": 153,
+      "symbol": "ScktComp.TServerWinSocket.SetThreadCacheSize",
+      "va": 5949784
+    },
+    {
+      "indexed_bytes": 83,
+      "profile": "ordinary",
+      "size": 83,
+      "symbol": "Grids.TCustomGrid.CanEditShow",
+      "va": 6201548
+    },
+    {
+      "indexed_bytes": 63,
+      "profile": "ordinary",
+      "size": 63,
+      "symbol": "Grids.TCustomGrid.WriteColWidths",
+      "va": 6202012
+    },
+    {
+      "indexed_bytes": 63,
+      "profile": "ordinary",
+      "size": 63,
+      "symbol": "Grids.TCustomGrid.WriteRowHeights",
+      "va": 6202076
+    },
+    {
+      "indexed_bytes": 123,
+      "profile": "ordinary",
+      "size": 123,
+      "symbol": "Grids.TCustomGrid.CalcFixedInfo",
+      "va": 6206408
+    },
+    {
+      "indexed_bytes": 110,
+      "profile": "ordinary",
+      "size": 110,
+      "symbol": "Grids.UpdateEditor",
+      "va": 6219960
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "Grids.TStringGridStrings.SetUpdateState",
+      "va": 6226828
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "ScktComp.TCustomWinSocket.Lock",
+      "va": 5944132
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "ScktComp.TCustomWinSocket.Unlock",
+      "va": 5944144
+    },
+    {
+      "indexed_bytes": 44,
+      "profile": "ordinary",
+      "size": 44,
+      "symbol": "ScktComp.TAbstractSocket.SetPort",
+      "va": 5951916
+    },
+    {
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "ScktComp.TCustomServerSocket.SetThreadCacheSize",
+      "va": 5952900
+    },
+    {
+      "indexed_bytes": 399,
+      "profile": "ordinary",
+      "size": 399,
+      "symbol": "Grids.XorRects",
+      "va": 6197080
+    },
+    {
+      "indexed_bytes": 42,
+      "profile": "ordinary",
+      "size": 42,
+      "symbol": "Grids.TCustomGrid.CalcDrawInfoXY",
+      "va": 6206220
+    },
+    {
+      "indexed_bytes": 339,
+      "profile": "ordinary",
+      "size": 339,
+      "symbol": "Grids.TCustomGrid.ChangeGridOrientation",
+      "va": 6207348
+    },
+    {
+      "indexed_bytes": 120,
+      "profile": "ordinary",
+      "size": 120,
+      "symbol": "Grids.CalcSizeInfo",
+      "va": 6213736
+    },
+    {
+      "indexed_bytes": 121,
+      "profile": "ordinary",
+      "size": 121,
+      "symbol": "Grids.SetAxisRange",
+      "va": 6213856
+    },
+    {
+      "indexed_bytes": 145,
+      "profile": "ordinary",
+      "size": 145,
+      "symbol": "Grids.SetHorzRange",
+      "va": 6213980
+    },
+    {
+      "indexed_bytes": 66,
+      "profile": "ordinary",
+      "size": 66,
+      "symbol": "Grids.SetVertRange",
+      "va": 6214128
+    },
+    {
+      "indexed_bytes": 158,
+      "profile": "ordinary",
+      "size": 158,
+      "symbol": "Grids.TCustomDrawGrid.DrawCell",
+      "va": 6222636
+    },
+    {
+      "indexed_bytes": 35,
+      "profile": "ordinary",
+      "size": 35,
+      "symbol": "Grids.TCustomGrid.CalcDrawInfo",
+      "va": 6206088
+    },
+    {
+      "indexed_bytes": 237,
+      "profile": "ordinary",
+      "size": 237,
+      "symbol": "Grids.TCustomGrid.GridRectToScreenRect",
+      "va": 6209712
+    },
+    {
+      "indexed_bytes": 72,
+      "profile": "ordinary",
+      "size": 72,
+      "symbol": "Grids.TCustomGrid.InvalidateRect",
+      "va": 6210092
+    },
+    {
+      "indexed_bytes": 81,
+      "profile": "ordinary",
+      "size": 81,
+      "symbol": "Grids.PageDown",
+      "va": 6210328
+    },
+    {
+      "indexed_bytes": 117,
+      "profile": "ordinary",
+      "size": 117,
+      "symbol": "Grids.TCustomGrid.SelectionMoved",
+      "va": 6212280
+    },
+    {
+      "indexed_bytes": 428,
+      "profile": "ordinary",
+      "size": 428,
+      "symbol": "Grids.TCustomGrid.ScrollDataInfo",
+      "va": 6212400
+    },
+    {
+      "indexed_bytes": 40,
+      "profile": "ordinary",
+      "size": 40,
+      "symbol": "Grids.TCustomGrid.ScrollData",
+      "va": 6212828
+    },
+    {
+      "indexed_bytes": 108,
+      "profile": "ordinary",
+      "size": 108,
+      "symbol": "Grids.CalcPageExtents",
+      "va": 6214664
+    },
+    {
+      "indexed_bytes": 31,
+      "profile": "ordinary",
+      "size": 31,
+      "symbol": "Grids.TCustomGrid.GetVisibleColCount",
+      "va": 6218604
+    },
+    {
+      "indexed_bytes": 31,
+      "profile": "ordinary",
+      "size": 31,
+      "symbol": "Grids.TCustomGrid.GetVisibleRowCount",
+      "va": 6218636
+    },
+    {
+      "indexed_bytes": 49,
+      "profile": "ordinary",
+      "size": 49,
+      "symbol": "Grids.TCustomGrid.BoxRect",
+      "va": 6201416
+    },
+    {
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "size": 36,
+      "symbol": "Grids.TCustomGrid.CellRect",
+      "va": 6201496
+    },
+    {
+      "indexed_bytes": 87,
+      "profile": "ordinary",
+      "size": 87,
+      "symbol": "Grids.TCustomGrid.Sizing",
+      "va": 6202800
+    },
+    {
+      "indexed_bytes": 107,
+      "profile": "ordinary",
+      "size": 107,
+      "symbol": "Grids.MinRedraw",
+      "va": 6207688
+    },
+    {
+      "indexed_bytes": 35,
+      "profile": "ordinary",
+      "size": 35,
+      "symbol": "Grids.TCustomGrid.InvalidateCell",
+      "va": 6210048
+    },
+    {
+      "indexed_bytes": 31,
+      "profile": "ordinary",
+      "size": 31,
+      "symbol": "Grids.TCustomGrid.CMDesignHitTest",
+      "va": 6221340
+    }
+  ]
+}
