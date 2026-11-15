@@ -1,0 +1,462 @@
+[
+  {
+    "symbol": "SynEditTypes.DisplayCoord",
+    "va": 9048836,
+    "size": 6,
+    "baseline_sha256": "f2db7739c1c1f45a91fed210474cc33f32d65200ce2ddc5d8025e6c0e03ff7d1",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SetBackground",
+    "va": 9052716,
+    "size": 14,
+    "baseline_sha256": "4031de472b3db99cc4401566600dbe6b04fa343880d86edd2882648e0706afe2",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SetForeground",
+    "va": 9052732,
+    "size": 14,
+    "baseline_sha256": "e40256d0529604cfce316581827b1abe422adf1eafd63df7101c93fbe2478918",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SetStyleFromInt",
+    "va": 9053392,
+    "size": 117,
+    "baseline_sha256": "f0956ef0b59e2b0173c0f1e7e5a5b1b951e671e2d8b2002818ae7b4cc3af9dd2",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEditHighlighter.TSynCustomHighlighter.NextToEol",
+    "va": 9054940,
+    "size": 25,
+    "baseline_sha256": "6e303eb0e3afd8337b43064e94160cfb94d53442586528f01836f5e3d05728df",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEditMiscProcs.GetEOL",
+    "va": 9057136,
+    "size": 24,
+    "baseline_sha256": "086d442e7fa24dac829bd1ed5d7e70d2937a84262ac76a1016bf01cc36b9413a",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditUndoList.GetCanUndo",
+    "va": 9071580,
+    "size": 11,
+    "baseline_sha256": "3e75e313dfb82545b4399648a870dd788155260cd469b5b3e15d2cff279d014f",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditUndoList.Lock",
+    "va": 9071600,
+    "size": 4,
+    "baseline_sha256": "c68c7fd811b32982e8bcc2d9fa58319967a94f49c61acf6787092b03bcb3ae8a",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetLineText",
+    "va": 9093580,
+    "size": 66,
+    "baseline_sha256": "9a0c0ffa50a95516b7cac36c1740feaea2cc1532e5028b725fb31782156f069d",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetSelAvail",
+    "va": 9093648,
+    "size": 43,
+    "baseline_sha256": "b7a25f54fdf45e5d1f37a55b0a4e5c6e5e53c1430e8c84731cc9f0e4ae586915",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.HideCaret",
+    "va": 9095460,
+    "size": 39,
+    "baseline_sha256": "c32efb859ffe5ed54731d873628accd2f7e252774371483d27f4f62405cb0f8f",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.IncPaintLock",
+    "va": 9095868,
+    "size": 7,
+    "baseline_sha256": "adab49cb39e56216c0b34654db6995091591d25148abdf71b06db4bd2fe4c4be",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.InternalSetCaretX",
+    "va": 9111188,
+    "size": 29,
+    "baseline_sha256": "cc3fe6f35d027eb3e46c35658c0b41a742b7aae2193a29617474f14265f19b81",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetCaretXY",
+    "va": 9111252,
+    "size": 18,
+    "baseline_sha256": "7938c010ab450bfb21aae2b59e97e8963054f5dc058bedd6c36c18e70e98acbc",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetOptions",
+    "va": 9146896,
+    "size": 9,
+    "baseline_sha256": "79ac89203373a414caf1023d88a2f08d74415e223bcff6a36be879b391b3a453",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.StatusChanged",
+    "va": 9149352,
+    "size": 55,
+    "baseline_sha256": "5af0c46e51d3aa77b26920ef05c7e2b739ee55c869e8090f6eec946f28a03192",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetWordWrap",
+    "va": 9161952,
+    "size": 11,
+    "baseline_sha256": "bbdc04e7f3de49304ab829e8a29939e82785bc749a8157ed913d6237711ecb6b",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetDisplayLineCount",
+    "va": 9162212,
+    "size": 57,
+    "baseline_sha256": "be84892bdc47039482bb45840167acd3a1af1346b8c5ebec329cc96d2e736bd9",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynHighlighterPas.TSynPasSyn.IdentKind",
+    "va": 9170632,
+    "size": 47,
+    "baseline_sha256": "13366471339010329563f6e973fb3c09f5bd46b17428abcee3eda1e124b05356",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.ShowCaret",
+    "va": 9117396,
+    "size": 51,
+    "baseline_sha256": "6cb694a768c787e6f6672c366cf1728d88418dabc4b97fac2174dde1193182ab",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.BufferToDisplayPos",
+    "va": 9158584,
+    "size": 237,
+    "baseline_sha256": "819f220be9956ee81fd229599c6444ebdb5e2799c37f35883acc0f336da1232b",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.InvalidateSelection",
+    "va": 9096708,
+    "size": 48,
+    "baseline_sha256": "c842618365cef99355332c7ed09d9d0c74498287f33b5b5132ef25121a986b4d",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetDisplayXY",
+    "va": 9111340,
+    "size": 88,
+    "baseline_sha256": "71aa3d08d8c48a3e97adec72ca72fa287d82b553e26d8c07d9cbe951b12d8ab8",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.SetBlockBegin",
+    "va": 9110032,
+    "size": 493,
+    "baseline_sha256": "94b4f7d8a2070b33e101bf2945355d8eed37fccbda9e17f02427aa1d0921592f",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetDisplayX",
+    "va": 9111272,
+    "size": 22,
+    "baseline_sha256": "cf823e234acdf75171a689b2c706a4459878931d1f861903e845ad08dd15a914",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.GetDisplayY",
+    "va": 9111296,
+    "size": 42,
+    "baseline_sha256": "11e298c410018e983736d45ddfa27e979f0ceeb38e8798e0f378410cda466d16",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.UpdateLastCaretX",
+    "va": 9111624,
+    "size": 25,
+    "baseline_sha256": "2d99b35e48f9259a98867b92846fb19a16a95fbe6e40ff2ea665d42bf564461a",
+    "proof_sources": [
+      "decomp/experiments/synedit-78/proof.json",
+      "recovered/project.json:set134"
+    ]
+  },
+  {
+    "symbol": "Graphics.TCanvas.CopyRect",
+    "va": 4400488,
+    "size": 126,
+    "baseline_sha256": "f402d5ac1228b79da124483e7edc5f125b97a684aa9af4f5c0ee266473ff0117",
+    "proof_sources": [
+      "decomp/experiments/official-vcl-116/proof.json",
+      "recovered/project.json:set194"
+    ]
+  },
+  {
+    "symbol": "SysUtils.ByteType",
+    "va": 4265952,
+    "size": 35,
+    "baseline_sha256": "48322d822e16ebfb37249f836e7f655d5f106f5350b532072d6e80399ba849d4",
+    "proof_sources": [
+      "decomp/experiments/fast-rtl-123/proof.json",
+      "recovered/project.json:set201"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.SetBlockEnd",
+    "va": 9110532,
+    "size": 585,
+    "baseline_sha256": "561e6aaa4f3978aeabb81f8c5b76521df88bcb7daad8bbb5ad93ac2b8ad836c5",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.DisplayToBufferPos",
+    "va": 9158824,
+    "size": 279,
+    "baseline_sha256": "cd97d99fd16d96c7dfb9247141cdb724a74dfed1fc1e0c1c09216becf3680f74",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditStringList.PutRange",
+    "va": 9070264,
+    "size": 53,
+    "baseline_sha256": "73671357bbfe5bbf30e559c3ed76889904dd65d0fd6d9ee0cf1422dd4f7cbea8",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditUndoList.Clear",
+    "va": 9071384,
+    "size": 54,
+    "baseline_sha256": "6a47dc4c3317fbb95840e3f763d0880a7401be6f6062e152057ac29f75939b7e",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditUndoList.PeekItem",
+    "va": 9071604,
+    "size": 31,
+    "baseline_sha256": "fb4727fd58c453b6ccffbf1d493bc939108cbd0d4cac35860a53a286ce8d125c",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditUndoList.PopItem",
+    "va": 9071636,
+    "size": 47,
+    "baseline_sha256": "ee0aa5562c2f531c52f200f2257f1b6eebe63a90d7181c8b21c3808fb11e780c",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+    "va": 9071768,
+    "size": 36,
+    "baseline_sha256": "c4984a4579e8eff43ed14efc4b227124b8286c0e02ec79f82a0a67373bf10430",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.ProperSetLine",
+    "va": 9159560,
+    "size": 120,
+    "baseline_sha256": "bb267240f981a70b0193f05e68a2bf1d6222c5707382ee1ac3a2c44b1f82384d",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.RowToLine",
+    "va": 9162332,
+    "size": 58,
+    "baseline_sha256": "199b198b5a43527572c6a61b24be64d9199c9b6f7ac65569b7c555baf3e0e5e1",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.DecPaintLock",
+    "va": 9092784,
+    "size": 255,
+    "baseline_sha256": "9d32a35b4bd6e0eb60886f1e0e3d11c2398c14b8874e2671a4871a19f2d19982",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEdit.LastCharInRow",
+    "va": 9152568,
+    "size": 115,
+    "baseline_sha256": "2c5abcd9a84f7b736a23c692124ae49c01bf744cfe3b6896a25abbe9cf8fc2df",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEdit.CaretInLastRow",
+    "va": 9153092,
+    "size": 107,
+    "baseline_sha256": "6b19d29f46f0218d6293f729c5b2c4460bfbac642c2563efd60faa9a2df340f3",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEdit.FirstCharInRow",
+    "va": 9153200,
+    "size": 51,
+    "baseline_sha256": "6aef36f1ceffd76393584bc79139e9ead8728d526de3ae706c10950fdc247de2",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEdit.TCustomSynEdit.SetInternalDisplayXY",
+    "va": 9162392,
+    "size": 127,
+    "baseline_sha256": "2b14363852af76132284ba970a7fb2c0f7106b57f98d284deb5ce630136c2be4",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditUndoList.SetInitialState",
+    "va": 9071844,
+    "size": 90,
+    "baseline_sha256": "f0c7e762dbfb40112ce5460d036523a5e0a07a8a9c880387b5e5ba56b5adf734",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "SynEditTextBuffer.TSynEditUndoList.GetInitialState",
+    "va": 9071936,
+    "size": 41,
+    "baseline_sha256": "671427cefc4d71678dad284561392c01f5b07fc71dec1ca145a6fad2dc15be63",
+    "proof_sources": [
+      "decomp/experiments/fast-synedit-126/proof.json",
+      "recovered/project.json:set203"
+    ]
+  },
+  {
+    "symbol": "Registry.TRegistry.ValueExists",
+    "va": 4499028,
+    "size": 13,
+    "baseline_sha256": "f612e2f8944f692dc52d6a18f2e7f58a184ca78e0fed8b133f5af3538a923dce",
+    "proof_sources": [
+      "decomp/experiments/fast-vcl-129/proof.json",
+      "recovered/project.json:set209"
+    ]
+  }
+]
