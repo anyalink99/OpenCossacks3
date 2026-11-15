@@ -54,5 +54,5 @@ def run():
    assert replay_link(code,at,c,va,proof(row))==raw;rows.append(row)
   selected=[q for q in rows if q['selected']];assert(len(selected),sum(q['indexed_bytes']for q in selected),sum(q['size']for q in selected))==(93,4034,4115)
   report=dict(functions=selected,zero_credit_dependencies=[q for q in rows if not q['selected']],native_boundaries=boundaries,retained_resource_cells=cells,pins={k:v for k,v in pins.items()if k!='manifest_sha256'})
-  return report,c,n,index,names,bindings,out,cfg
+  return json.loads(ENC(report)),c,n,index,names,bindings,out,cfg
  except BaseException:cleanup(out);raise
