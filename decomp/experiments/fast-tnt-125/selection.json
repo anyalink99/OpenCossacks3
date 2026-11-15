@@ -1,0 +1,96 @@
+{
+  "selected": [
+    {
+      "symbol": "TntSystem.Initialize_UTF7_Data",
+      "va": 9324312,
+      "size": 61
+    },
+    {
+      "symbol": "TntSystem.tabinit",
+      "va": 9324376,
+      "size": 212
+    },
+    {
+      "symbol": "TntSystem.ConvertUCS2toUTF7",
+      "va": 9324672,
+      "size": 473
+    },
+    {
+      "symbol": "TntSystem.ConvertUTF7toUCS2",
+      "va": 9325148,
+      "size": 477
+    },
+    {
+      "symbol": "TntSystem.WideStringToUTF7",
+      "va": 9325644,
+      "size": 243
+    },
+    {
+      "symbol": "TntSystem.UTF7ToWideString",
+      "va": 9325888,
+      "size": 272
+    },
+    {
+      "symbol": "TntSystem.StringToWideStringEx",
+      "va": 9326160,
+      "size": 127
+    },
+    {
+      "symbol": "TntSystem.WideStringToStringEx",
+      "va": 9326288,
+      "size": 136
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "TntStdCtrls.WideCharToAnsiChar",
+      "va": 9293128,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomComboBox.GetItems",
+      "va": 9299732,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomComboBox.GetAutoComplete_PreserveDataEntryCase",
+      "va": 9299824,
+      "reason": "stub_or_identity_no_source_credit"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.GetListBox",
+      "va": 9300004,
+      "reason": "stub_or_identity_no_source_credit"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.SetListBox",
+      "va": 9300008,
+      "reason": "stub_or_identity_no_source_credit"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.AddStrings",
+      "va": 9268684,
+      "reason": "nonunique_source_name_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.ReturnAddr",
+      "va": 9269876,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "TntSystem.Addr_System_WStrFromPCharLen",
+      "va": 9326804,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "TntSystem.Addr_System_LStrFromPWCharLen",
+      "va": 9326812,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "TntSystem.Addr_System_WStrToString",
+      "va": 9326820,
+      "reason": "ASM_no_Pascal_credit"
+    }
+  ]
+}
