@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "vas": [
+    "007B2AB4",
+    "007B2B38",
+    "007B2BB8",
+    "007B32AC",
+    "007B2EB4",
+    "007B3334"
+  ],
+  "basis": "native callers, full disassembly, named API wrappers",
+  "references": "GetGroupNearestEnemyIndexInFrontByHandle/GetGroupNearestEnemyIndexInMyFrontByHandle call first pair; stack Single limit, ret4, Integer EAX. GetGroupFriendGroupBetweenGroupByHandle/GetEnemyGroupBetweenGroupByHandle call second pair; SelfEAX and other groupEDX, borrowed group returnEAX. GetGroupFriendGroupBetweenGroupLineByHandle/GetEnemyGroupBetweenGroupLineByHandle call last pair with same pointers. 007B2288/007B2568 return countEAX;007B229C/007B257C use indexEDX and returngroupEAX;007B22C4 and007BEB14 return SingleST0.007B493C returnsALBoolean.007BF904 receives groupEAX/EDX and Single margin stack and returns byte statusAL, queried for2.007B2C40 writes four vector3 corners: firsttwooutEDX/ECX, nexttwooutpointersstack.0050DFF8 consumes eight stack Singles in call order (startX,startZ,endX,endZ,edgeStartX,edgeStartZ,edgeEndX,edgeEndZ), outintersectionX/Z EAX/EDX, returnsBooleanAL.",
+  "parameters": "SelfEAX. Nearest queries use stackSingleLimit and no EDX/ECX inputs. Other queries use borrowed OtherEDX. Position+48 vector3, margin+140 Single. Local corners are unmanaged vector3; only X/Z enter line intersection. Intersection output Singles are valid locals even when the boolean result makes them unobserved by this caller.",
+  "result": "Nearest functions IntegerEAX, between/crossing functions borrowed TGroupEAX or nil",
+  "ownership": "Groups, candidate lists and bounds data are native borrowed ownership; no list/object allocation/destruction. Position/corner copies and intersection outputs are unmanaged stack locals. All native dependencies named in targets.json; anchors are not installed.",
+  "unknowns": [],
+  "outcome": "6/6 matched first source compile,1220indexedbytes. No corrections or deferred candidates."
+}
