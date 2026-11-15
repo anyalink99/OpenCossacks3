@@ -24,6 +24,24 @@
 интеграция, проверенное поведение, ограничения и ссылки на отчёты. Подробные
 команды и доказательства остаются в руководстве модуля и `decomp/experiments/`.
 
+## Unicode UI — 16 ноября 2026
+
+**+76 полных Pascal-тел /5 192 indexed bytes**, ещё **260 байт вне индекса**:
+230 байт cleanup tails и отдельный 30-байтовый callback сравнения helpers.
+Итог: **1 004 270 /2 997 258 = 33,506291417%**, 9 729 уникальных тел.
+Подключены исходные Unicode text/hint/action getters, проверка связей actions,
+selection/text helpers редакторов и combobox, list-box API, streaming и menu helpers.
+Переиспользованы неизменные исходники Tnt 2.3.0; aliases и DCU исключены.
+
+Полные MAP/CFG/ABI/relocation/replay и ownership proofs воспроизводятся новым
+verifier. Подготовка использует discovery carrier без повторной компиляции;
+свежая итоговая компиляция выполняется в общем checkpoint вместе с одним полным
+EXE через canonical cache, проверкой ledger и сохранности исторических входов.
+Native helper-list/Boolean initialization доказаны как оставшиеся границы,
+а не перенесены в source-owned storage. Source-edit/runtime стадии pending.
+Неудачный GLScene effects probe и остальные кандидаты не засчитаны, claims освобождены.
+[Точные исходники, владение, доказательства и путь правки](../decomp/experiments/unicode-ui-20261116/README.md).
+
 ## Отдельный сетевой этап — 15 ноября 2026
 
 **+50 полных Pascal-тел /5 114 indexed bytes**, ещё 107 cleanup bytes вне
