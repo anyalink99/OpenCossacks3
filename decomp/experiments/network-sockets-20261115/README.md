@@ -71,23 +71,28 @@ verification is **pending**; no game, socket connection, user profile or install
 game files were touched by this recovery task. Exact byte equality alone does
 not establish that editing or runtime stage.
 
-## Aggregate checkpoint preparation
+## Aggregate checkpoint output archive
 
-The first full build produced the exact 5,768,048-byte baseline image, but its
-input guard rejected three newly emitted JPEG DCU/DRC files. The unchanged
-conservative cache inventory encounters inactive Linux `.o` directives in the
-previously accepted JPEG unit and cannot classify that carrier's outputs.
+The initial full builds produced the exact 5,768,048-byte baseline image, but
+its input guard rejected generated JPEG DCU/DRC files. The unchanged conservative
+cache inventory encounters inactive Linux `.o` directives in the previously
+accepted JPEG unit and cannot classify that carrier's outputs. The DCUs contain
+changing compiler metadata, so precompilation does not stabilize their hashes.
 
-`checkpoint.py` handles this concrete build-input issue without changing the
-historical source, inventory rules, cache implementation or fast119 checker.
-It first freshly compiles the original JPEG carrier at the locked canonical
-path, verifies that exactly its three compiler outputs were added and every
-input stayed unchanged, and transfers those zero-credit outputs to the owned
-validation snapshot. The ordinary fast119 execute then captures that exact
-input set, freshly verifies the new networking code, builds and compares the
-entire EXE, checks unchanged inventories and the ledger, and issues its normal
-execution evidence. The original Repository validate/publish guard remains in
-charge. No historical suite or source credit is added for JPEG preparation.
+`checkpoint.py` handles this concrete issue without changing historical source,
+shared inventory rules or any build/link/CFG/proof checker. Its compiler service
+archives and removes exactly `JConsts.dcu`, `jpeg.dcu` and `ScriptProbe98aa.drc`
+after the real pinned JPEG compilation, retaining DLL/MAP results. It first
+asserts that those are the only new sidecars and that every source byte stayed
+unchanged; afterward the complete source inventory must equal the original.
+Negative controls require rejection of source mutation or an unexpected output.
+The adapter's own hash and output contract enter the authenticated cache context.
+
+The exact original build/apply code objects and full fast119 execute checks run:
+new networking proof, full EXE, before/after inventories, historical preservation
+and ledger. Repository validate/publish still owns the receipt. Compiler sidecars
+are archived locally, are never installed, and receive zero source credit. No
+historical suite is rerun for this narrow output-management step.
 
 ```powershell
 python decomp/experiments/network-sockets-20261115/checkpoint.py validate --claim CLAIM_UUID --storage SHORT_OWNED_STORAGE --cache CANONICAL_CACHE --workers 2
