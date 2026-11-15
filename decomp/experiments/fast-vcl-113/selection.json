@@ -1,0 +1,308 @@
+{
+  "selected": [
+    {
+      "symbol": "Forms.Adjustment",
+      "va": 4668500,
+      "size": 124,
+      "indexed_bytes": 124,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TMonitor.GetBoundsRect",
+      "va": 4693828,
+      "size": 46,
+      "indexed_bytes": 46,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TScreen.GetHeight",
+      "va": 4694468,
+      "size": 12,
+      "indexed_bytes": 12,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TScreen.GetDesktopTop",
+      "va": 4694492,
+      "size": 12,
+      "indexed_bytes": 12,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TScreen.GetDesktopLeft",
+      "va": 4694504,
+      "size": 12,
+      "indexed_bytes": 12,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TScreen.GetDesktopHeight",
+      "va": 4694516,
+      "size": 12,
+      "indexed_bytes": 12,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TScreen.GetDesktopWidth",
+      "va": 4694528,
+      "size": 12,
+      "indexed_bytes": 12,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TScreen.GetMonitorCount",
+      "va": 4694560,
+      "size": 25,
+      "indexed_bytes": 25,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "MultiMon.InitMultiMonStubs",
+      "va": 4431476,
+      "size": 96,
+      "indexed_bytes": 96,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TScreen.GetWidth",
+      "va": 4694480,
+      "size": 12,
+      "indexed_bytes": 12,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.GetMonitor",
+      "va": 4679592,
+      "size": 231,
+      "indexed_bytes": 231,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TMonitor.GetLeft",
+      "va": 4693724,
+      "size": 23,
+      "indexed_bytes": 23,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TMonitor.GetHeight",
+      "va": 4693748,
+      "size": 28,
+      "indexed_bytes": 28,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TMonitor.GetTop",
+      "va": 4693776,
+      "size": 24,
+      "indexed_bytes": 24,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TMonitor.GetWidth",
+      "va": 4693800,
+      "size": 27,
+      "indexed_bytes": 27,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Dialogs.CenterWindow",
+      "va": 4450656,
+      "size": 180,
+      "indexed_bytes": 180,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.SetWindowToMonitor",
+      "va": 4681104,
+      "size": 852,
+      "indexed_bytes": 852,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.SetVisible",
+      "va": 4676696,
+      "size": 66,
+      "indexed_bytes": 66,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.Show",
+      "va": 4690292,
+      "size": 21,
+      "indexed_bytes": 21,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.Hide",
+      "va": 4690284,
+      "size": 8,
+      "indexed_bytes": 8,
+      "profile": "ordinary"
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "Forms.DoneApplication",
+      "va": 4666368,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.KeyboardStateToShiftState",
+      "va": 4667340,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.ValidParentForm",
+      "va": 4667600,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.Default",
+      "va": 4678068,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.MaximizedChildren",
+      "va": 4678144,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TCustomForm.GetMDIChildCount",
+      "va": 4679388,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TCustomForm.GetMDIChildren",
+      "va": 4679464,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TCustomForm.GetPixelsPerInch",
+      "va": 4680688,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TCustomForm.DestroyWindowHandle",
+      "va": 4683132,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TraverseClients",
+      "va": 4691196,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.InsertBefore",
+      "va": 4696624,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.AlignWork",
+      "va": 4697484,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.TApplication.ControlDestroyed",
+      "va": 4699824,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.GetTopMostWindows",
+      "va": 4699920,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TApplication.DoNormalizeTopMosts",
+      "va": 4700032,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TApplication.RestoreTopMosts",
+      "va": 4700312,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.Default",
+      "va": 4700664,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.TApplication.IsMDIMsg",
+      "va": 4703368,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TApplication.SetShowHint",
+      "va": 4706132,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TApplication.DoActionIdle",
+      "va": 4706212,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TApplication.NotifyForms",
+      "va": 4706720,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TApplication.GetCurrentHelpFile",
+      "va": 4709416,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "StdCtrls.TCustomListBox.CreateWnd",
+      "va": 4641416,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "StdCtrls.TCustomListBox.SetCount",
+      "va": 4643920,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "ComCtrls.TListColumns.Owner",
+      "va": 4540476,
+      "reason": "empty/scaffold body"
+    },
+    {
+      "symbol": "ComCtrls.TIconOptions.Create",
+      "va": 4546204,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Forms.TScrollingWinControl.SetHorzScrollBar",
+      "va": 4671384,
+      "size": 16,
+      "indexed_bytes": 16,
+      "profile": "ordinary",
+      "reason": "ambiguous source alias at shared native candidate"
+    },
+    {
+      "symbol": "ComCtrls.TCustomStatusBar.SetPanels",
+      "va": 4671384,
+      "size": 16,
+      "indexed_bytes": 16,
+      "profile": "ordinary",
+      "reason": "ambiguous source alias at shared native candidate"
+    },
+    {
+      "symbol": "StdCtrls.TCustomEdit.Change",
+      "va": 4623932,
+      "size": 36,
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "reason": "ambiguous source alias at shared native candidate"
+    },
+    {
+      "symbol": "StdCtrls.TCustomCombo.Change",
+      "va": 4623932,
+      "size": 36,
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "reason": "ambiguous source alias at shared native candidate"
+    }
+  ]
+}
