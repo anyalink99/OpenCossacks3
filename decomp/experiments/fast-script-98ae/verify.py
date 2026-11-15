@@ -50,7 +50,7 @@ def source_hashes():
 def inputs():
     paths = {D/p for p in jpeg.input_hashes()}
     paths.update(D/"recovered"/p for p in source_hashes())
-    paths.add(D/"recovered/pascal-glscene-scene/SILHOUETTE.md")
+    paths.add(EXP/"GUIDE.md")
     paths.add(Path(metadata.__file__).resolve())
     paths.update(EXP/p for p in ("README.md","verify.py","accepted-dependencies.json"))
     return {p.relative_to(D).as_posix():sha(p.read_bytes()) for p in sorted(paths)}
