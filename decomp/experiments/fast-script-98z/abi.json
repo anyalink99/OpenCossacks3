@@ -1,0 +1,8 @@
+{
+  "va": "00722670",
+  "basis": "caller",
+  "references": "Terrain generator method 00721850 calls 00722670 twice on its existing Self. The callee reads the mask at Self+A4, calls Delphi DynArrayHigh for both induction limits and indexes source and destination row pointers.",
+  "parameters": "Delphi register instance method. EAX is the borrowed terrain generator Self. No explicit arguments.",
+  "result": "procedure",
+  "ownership": "Reads bytes from preallocated nested dynamic rows at Self+A4 and writes bytes to the preallocated destination rows at Self+A8. The method does not assign or finalize the dynamic arrays."
+}
