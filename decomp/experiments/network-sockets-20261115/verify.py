@@ -66,7 +66,7 @@ def source_hashes(kind):
 def inputs():
     paths = {D / p for p in indy.inputs()}
     paths.update(D / p for p in read(D / 'experiments/fast-vcl-120/inputs-sha256.json'))
-    paths.update(EXP / p for p in ('verify.py', 'selection.json', 'reused.json',
+    paths.update(EXP / p for p in ('verify.py', 'checkpoint.py', 'selection.json', 'reused.json',
                                   'deferred.json', 'native-identities.map', 'provenance.json', 'README.md', '.gitattributes'))
     for kind in ('sckt', 'indy'):
         paths.update(p for p in source_dir(kind).iterdir() if p.is_file())

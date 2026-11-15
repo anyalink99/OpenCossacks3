@@ -70,3 +70,26 @@ with explicit callers and buffers. Source edit -> full changed EXE -> behavior
 verification is **pending**; no game, socket connection, user profile or installed
 game files were touched by this recovery task. Exact byte equality alone does
 not establish that editing or runtime stage.
+
+## Aggregate checkpoint preparation
+
+The first full build produced the exact 5,768,048-byte baseline image, but its
+input guard rejected three newly emitted JPEG DCU/DRC files. The unchanged
+conservative cache inventory encounters inactive Linux `.o` directives in the
+previously accepted JPEG unit and cannot classify that carrier's outputs.
+
+`checkpoint.py` handles this concrete build-input issue without changing the
+historical source, inventory rules, cache implementation or fast119 checker.
+It first freshly compiles the original JPEG carrier at the locked canonical
+path, verifies that exactly its three compiler outputs were added and every
+input stayed unchanged, and transfers those zero-credit outputs to the owned
+validation snapshot. The ordinary fast119 execute then captures that exact
+input set, freshly verifies the new networking code, builds and compares the
+entire EXE, checks unchanged inventories and the ledger, and issues its normal
+execution evidence. The original Repository validate/publish guard remains in
+charge. No historical suite or source credit is added for JPEG preparation.
+
+```powershell
+python decomp/experiments/network-sockets-20261115/checkpoint.py validate --claim CLAIM_UUID --storage SHORT_OWNED_STORAGE --cache CANONICAL_CACHE --workers 2
+python tools/recovery.py publish --claim CLAIM_UUID
+```
