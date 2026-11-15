@@ -1,0 +1,151 @@
+[
+  {
+    "symbol": "PersistentClasses.TPersistentObject.Create",
+    "va": 9033532,
+    "installed_symbol": "TPersistentObject_Create",
+    "size": 53,
+    "sha256": "38bff95168d43dcf1e35e63c92b4b1accba016a74a94753c413e630e500fa81f",
+    "proof_sources": [
+      "recovered/project.json:set0"
+    ]
+  },
+  {
+    "symbol": "PersistentClasses.TPersistentObject.Destroy",
+    "va": 9033588,
+    "installed_symbol": "TPersistentObject_Destroy",
+    "size": 37,
+    "sha256": "1a1ad5ea936e8803cdec6e6451cd19b2e79c02e41fd7fce9bd1b4d84af129e26",
+    "proof_sources": [
+      "recovered/project.json:set0"
+    ]
+  },
+  {
+    "symbol": "PersistentClasses.TPersistentObjectList.Add",
+    "va": 9035152,
+    "installed_symbol": "StorageList.TStorageList.Add",
+    "size": 44,
+    "sha256": "92fd7de24030a7dcdd5fcd0c12eaaefffcacaed56f4c102abf98093097b20c3e",
+    "proof_sources": [
+      "recovered/project.json:set13"
+    ]
+  },
+  {
+    "symbol": "PersistentClasses.TPersistentObjectList.Remove",
+    "va": 9035832,
+    "installed_symbol": "StorageList.TStorageList.Remove",
+    "size": 31,
+    "sha256": "66e915181bf00cc16260fb7e421fdb30d42a0b9226cadd083ab442ced07332d8",
+    "proof_sources": [
+      "recovered/project.json:set13"
+    ]
+  },
+  {
+    "symbol": "VectorLists.TAffineVectorList.Create",
+    "va": 4889476,
+    "installed_symbol": "Create_004A9B84",
+    "size": 67,
+    "sha256": "d1c3d8fd49e0b38bcdd6f1aa5a77ea2af19c5a7fc5827019e487cd59761eac31",
+    "proof_sources": [
+      "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
+      "recovered/project.json:set29"
+    ]
+  },
+  {
+    "symbol": "VectorLists.TAffineVectorList.Get",
+    "va": 4890008,
+    "installed_symbol": "Get_004A9D98",
+    "size": 30,
+    "sha256": "fac471a977350cec32a7d161c71e531d6593f2a52a879860ba2e397088ba1850",
+    "proof_sources": [
+      "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
+      "recovered/project.json:set25"
+    ]
+  },
+  {
+    "symbol": "VectorLists.TQuaternionList.Create",
+    "va": 4892880,
+    "installed_symbol": "VectorLists_TQuaternionList_Create_004AA8D0",
+    "size": 67,
+    "sha256": "e7c221891d7eaad07d7506d00fb025e03a7af8ec99babd2de1e98094318c8ffc",
+    "proof_sources": [
+      "decomp/experiments/glscene-data-01/proof.json",
+      "recovered/project.json:set35"
+    ]
+  },
+  {
+    "symbol": "VectorLists.TQuaternionList.Get",
+    "va": 4893136,
+    "installed_symbol": "VectorLists100.TListView100.GetQuaternion",
+    "size": 23,
+    "sha256": "b093ad0815108ab2d86140ba91f1fb183319211bdbc33c9cf72dd3f5ca94dea5",
+    "proof_sources": [
+      "decomp/experiments/fast-library-100/proof.json",
+      "recovered/project.json:set156"
+    ]
+  },
+  {
+    "symbol": "VectorLists.TIntegerList.Create",
+    "va": 4891876,
+    "installed_symbol": "VectorLists_TIntegerList_Create_004AA4E4",
+    "size": 67,
+    "sha256": "d47643a516d9a8d7c9713b9c79d945557e27ecff6616e1eeed4618762f0789ca",
+    "proof_sources": [
+      "decomp/experiments/glscene-data-01/proof.json",
+      "recovered/project.json:set37"
+    ]
+  },
+  {
+    "symbol": "VectorGeometry.CreateRotationMatrixX",
+    "va": 4865640,
+    "installed_symbol": "CreateRotationMatrixX_004A3E68",
+    "size": 65,
+    "sha256": "3d80fec087cedcfe0edc9a68ac7af8d4cdca47876b9422b4dc25043a5bf3010d",
+    "proof_sources": [
+      "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
+      "recovered/project.json:set20"
+    ]
+  },
+  {
+    "symbol": "VectorGeometry.CreateRotationMatrixY",
+    "va": 4865708,
+    "installed_symbol": "CreateRotationMatrixY_004A3EAC",
+    "size": 65,
+    "sha256": "3415c46780587e8537bf62b4107ee6c573bc54919aa24a2ac98cddb5e41e9083",
+    "proof_sources": [
+      "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
+      "recovered/project.json:set20"
+    ]
+  },
+  {
+    "symbol": "VectorGeometry.CreateRotationMatrixZ",
+    "va": 4865776,
+    "installed_symbol": "CreateRotationMatrixZ_004A3EF0",
+    "size": 65,
+    "sha256": "ca6b3fbfb77f214497e222d4a1ada2a31c64097deca792e1de39a8a59e04d635",
+    "proof_sources": [
+      "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
+      "recovered/project.json:set20"
+    ]
+  },
+  {
+    "symbol": "VectorGeometry.QuaternionToMatrix",
+    "va": 4873992,
+    "installed_symbol": "QuaternionToMatrix",
+    "size": 395,
+    "sha256": "1e48a56542bf1fc4b99e01483a8faa5f58c70cb88af48b9d504eb9111c067f80",
+    "proof_sources": [
+      "recovered/project.json:set0"
+    ]
+  },
+  {
+    "symbol": "GLTexture.TGLLibMaterials.GetLibMaterialByName",
+    "va": 5180744,
+    "installed_symbol": "C3MaterialNative.TLibraryMaterials.GetLibMaterialByName",
+    "size": 105,
+    "sha256": "74c836c39bc380384f3e7284e83bd28b96f9cb60f0009bc8c0d491d421033747",
+    "proof_sources": [
+      "decomp/experiments/3ds-material-50/proof.json",
+      "recovered/project.json:set107"
+    ]
+  }
+]
