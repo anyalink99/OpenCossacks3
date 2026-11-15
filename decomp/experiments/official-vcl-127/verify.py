@@ -7,7 +7,7 @@ EXP,D,ROOT,ENC=build.EXP,build.D,build.ROOT,build.ENC
 def sources():
  return {p.relative_to(D/'recovered').as_posix():sha(p.read_bytes())for p in sorted((D/'recovered'/build.UNIT).iterdir())if p.suffix.lower()in('.pas','.dpr','.res','.inc')}
 def inputs():
- paths=set(EXP.glob('*.py'))|{EXP/x for x in ['api.json','abi.json','calibration.json','historical-boundaries.json','excluded.json','README.md','profiles.json','Themes.pas']}|{D/'recovered'/build.UNIT/'README.md',D/'recovered'/build.UNIT/'upstream.json',D/'reference/library_matches.json',D/'reference/delphi_metadata.json',D/'experiments/synedit-78/abi.json'}
+ paths=set(EXP.glob('*.py'))|{EXP/x for x in ['api.json','abi.json','calibration.json','historical-boundaries.json','excluded.json','README.md','profiles.json','reused-installed.json','Themes.pas']}|{D/'recovered'/build.UNIT/'README.md',D/'recovered'/build.UNIT/'upstream.json',D/'reference/library_matches.json',D/'reference/delphi_metadata.json',D/'experiments/synedit-78/abi.json'}
  paths.update(ROOT/q['file']for q in build.read('historical-boundaries.json').values())
  paths.update(D/'experiments'/q for q in ['save-replay-10/scalar_result_bounds.py','3ds-import-49/import_bounds.py','fast-rtl-123/typed_locale.py','fast-rtl-123/native-identities.map'])
  paths.add(EXP/'native-idr-evidence.map');paths.add(EXP/'native-idr-provenance.json')

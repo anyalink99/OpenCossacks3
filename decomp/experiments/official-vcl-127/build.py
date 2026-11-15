@@ -204,7 +204,7 @@ def run():
  for line in (EXP/'native-idr-evidence.map').read_text().splitlines():
   match=re.match(r'\s*0001:[0-9A-Fa-f]+\s+(\S+)_([0-9A-Fa-f]{8})$',line)
   if match:idr[match[1].lower()].add(int(match[2],16))
- installed={f['va'] for layer in [m['pascal']]+m['pascal_layers'] for f in layer['functions'] if layer.get('module')!=MODULE}
+ installed=set(read('reused-installed.json'))
  pending=[q for q in pending if not(q['hits'][0]['va']in installed and bindings.get(q['compiled_va'])==q['hits'][0]['va'])]
  done=[];errors=[]
  while pending:
