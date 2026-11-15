@@ -10,9 +10,47 @@
 Ограничения разведки, фазовый журнал и изолированный запуск проверок описаны в
 [RECOVERY_WORKFLOW.md](../RECOVERY_WORKFLOW.md).
 
+## Обычный быстрый режим точного восстановления — 15 ноября 2026
+
+По текущему поручению используется [fast119](../decomp/experiments/validation-fast-119/README.md).
+Он отделяет рост побайтно точных исходников от изменения поведения игры.
+Основной маршрут и команды — в CONTRIBUTING; разделы ниже описывают сохранённые
+исторические маршруты, а не требование повторять всю историю на каждой пачке.
+
+| Когда | Необходимый объём |
+| --- | --- |
+| Разведка кандидата | Один исходный probe, при новых диагностических фактах одна корректировка; неудачу отложить |
+| Приёмка новой связной пачки | Свежие Pascal/MAP, полный CFG, ABI/relocation/replay, source-only audit и независимые native intervals; неизменные прежние checkers |
+| Общая отправка в main | Сохранность принятых входов и assignments, новые proof obligations, один cached полный EXE, точное сравнение всего образа и ledger |
+| Только документация | Проверка изменения документов и согласованности; не запускать историческую полную сертификацию |
+| Изменение поведения, данных, ABI или владения | Соответствующие контракты и конкретные edit/runtime проверки; более широкий набор при изменении общего checker/toolchain |
+
+Отсутствие повторного запуска старой проверки допустимо при сохранённых
+предпосылках и явно указанном повторном использовании принятого результата.
+Отсутствие доказательства новой функции — недопустимо. Структурное сходство,
+ASM, заглушка, identity или просто старый отчёт не заменяют source proof.
+Изменение хеша/ABI/компилятора, конфликт интервалов или несовпадение EXE
+останавливает приёмку соответствующего объёма; кэш не принимается по mtime.
+
+Fast119 не выдаёт принятые исторические proofs за новое исполнение старых suites.
+Обычные логи прежних агентских запусков не импортируются как execution cache.
+Текущий режим проверяет новые обязательства относительно зафиксированного
+remote main, а не все обязательства после постоянно устаревающей исторической
+точки. После успешного checkpoint его неизменные принятые входы становятся базой
+следующей пачки. Если upstream изменился — интегрировать, пересчитать затронутый
+объём и обновить checkpoint; не обнулять все старые результаты автоматически.
+
+Измеренные источники лишней работы на этой точке: manifest около 82,6 MB,
+196 Pascal layers до последних двух пакетов, повторные parse/copy/compiler
+запуски на отдельные маленькие слои. Это диагностика затрат, не измеренный
+коэффициент ускорения нового маршрута. Новые семейства следует объединять в
+общий carrier и proof, передавать один неизменный разобранный snapshot внутри
+прохода и избегать двойной компиляции freeze/default. Существующие frozen слои
+сохраняются; отдельный portable compiler/proof cache пока не объявлен готовым.
+
 ## Повторное использование прежних проверок
 
-Текущий путь — [baseline95](../decomp/experiments/validation-baseline-95/README.md),
+Исторический путь — [baseline95](../decomp/experiments/validation-baseline-95/README.md),
 CLI `decomp/experiments/validation-baseline-95/runner.py`. Он сохраняет
 [validation-policy-80](../decomp/experiments/validation-policy-80/README.md),
 guard и checkpoint87. Он допускает изменение конкретных документов,
@@ -58,7 +96,7 @@ See [history85](../decomp/experiments/validation-history-85/README.md).
 
 ## Source86 checkpoint (87)
 
-The default CLI now uses [checkpoint87](../decomp/experiments/validation-checkpoint-87/README.md).
+The historical checkpoint CLI uses [checkpoint87](../decomp/experiments/validation-checkpoint-87/README.md).
 The former source78 cutoff caused all 13 later verifiers to repeat on each task;
 these were accumulated obligations, not dependencies of each new function.
 An explicit one-time original source86 execution certifies all of them together

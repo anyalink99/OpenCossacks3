@@ -5,6 +5,42 @@ This guide adds operational limits; it never grants source credit or permission
 to change the installed game. Machine-specific launchers, environment/locale
 profiles, paths, diagnostics and journals belong only in Git-ignored `.local`.
 
+## Default for exact source recovery (15 November 2026)
+
+For new byte-preserving Pascal coverage, follow the fast mode in AGENTS.md and
+CONTRIBUTING.md. This section overrides older mandatory per-batch pilot/phase and
+full-history gates below. Keep all frozen tools and their original contracts;
+do not fabricate successful pilot events to satisfy an old wrapper.
+
+Use a connected family, one initial source probe and one fact-based correction.
+Keep full fresh new-body Pascal/MAP/CFG/ABI/replay and native ownership evidence.
+Do not repeat unchanged historical suites, negative matrices, full EXE builds or
+behavior demonstrations per function. Group compatible accepted candidates into
+one carrier/proof/claim when practical; preserve prior frozen modules unchanged.
+
+Avoid double compilation merely to run both freeze and default. Retain one real
+fresh proof-producing execution; a candidate-only freeze is not a passed proof.
+For an aggregate checkpoint, the supported route checks only newly introduced
+obligations relative to captured remote main, protects old inputs/assignments,
+and performs one cached whole-image equality check plus ledger. Raw old logs
+are not authenticated execution receipts. A missing receipt never silently skips
+a new obligation or triggers every historical suite.
+
+Run edit/runtime tests for actual behavior/data/ownership changes or a concrete
+concern that static exact proof cannot settle. A shared checker/toolchain/index
+change invalidates the affected evidence and needs correspondingly wider checks.
+Document untested edit/runtime stages as pending. The exact-source coverage
+milestone does not establish a standalone or fully editable subsystem.
+
+Current command (one shell line):
+`python decomp/experiments/validation-fast-119/runner.py validate --claim CLAIM --cache OWNED_CACHE --workers 4`,
+then `python tools/recovery.py publish --claim CLAIM`.
+
+## Historical phase instrumentation
+
+The existing wrapper below is optional for fast exact recovery. Use its full
+phase contract only when that operational workflow is explicitly selected.
+
 For new recovery batches, use the [candidate/session workflow](#candidate-session-workflow)
 below around the existing phase wrapper. It adds per-VA attempt limits and time
 accounting; the phase wrapper alone cannot stop successful commands that merely
@@ -54,6 +90,7 @@ failed attempts and validation separately. `report` sums durations by phase,
 shows failed attempts/current work and explicitly exposes unattributed wall time.
 `finish` closes the phase journal. State writes are atomic; existing foreign
 journals/profiles and mismatched state files are refused before writing.
+
 
 ## Candidate session workflow
 
@@ -169,7 +206,7 @@ supervisor is in `decomp/experiments/recovery-productivity-89/`.
 
 ## Validation
 
-Current default: `python decomp/experiments/validation-baseline-95/runner.py validate
+Historical baseline95 route: `python decomp/experiments/validation-baseline-95/runner.py validate
 --claim CLAIM --storage OWNED_STORAGE --cache OWNED_CACHE` (write on one shell
 line). This preserves checkpoint87/policy80 and every mandatory verifier while
 routing only the current complete baseline through the authenticated canonical
