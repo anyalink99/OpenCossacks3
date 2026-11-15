@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "Editor manager callers73DC30/73ECE0/73E8E4 and75E708 establish Self EAX,object/index EDX,Boolean Replace DL and four Single stack bounds. Native75E264 ret16 establishes bounds order; stored Y is negated for spatial queries. Source81 world/spatial/list types reused, Owner+4,Selected+8,Results+C, virtual Add+4/Remove+8/Clear+C and listClear+48. Area degeneracy expands by Extended0.1 exactly.",
+  "ownership": "Borrowed native managers/world/lists/objects. Only selection membership is changed via existing virtual methods; no source VMT or empty anchor body is installed. Native list and object lifetime remains external.",
+  "unknowns": []
+}
