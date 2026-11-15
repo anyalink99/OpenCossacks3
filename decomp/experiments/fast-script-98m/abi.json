@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "00779344 and0077A8E0 call77A8F4 with Self EAX; native310-byte body proves corner/edge resize order, dimensions, Single border passed to004A6A5C and rows EDX/cols ECX to0059BA44.005DAB28 calls7778D4 with owner EDX; body stores owner+100 and copies virtual Assign slot+8 for references+48/+4C/+44 into destinations+10C/+108/+110/+114. Accepted primitives777A20/777A30 resolve upper/lower source transforms; source owner Other+138 and Terrain+E8.",
+  "ownership": "Actual98l borrowed tile/terrain types reused. Scene owner/transforms/coordinate values are borrowed native instances and only invoke existing virtual assignment. Resize allocation remains native. Existing accepted primitive bodies are linked through explicit symbol bindings with zero repeated credit.",
+  "unknowns": []
+}
