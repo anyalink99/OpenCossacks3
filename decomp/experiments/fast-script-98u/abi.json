@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "73EFF0 forwards48-byte by-value bounds from four3D corners to75E3C0 EDX,mode CL and player pointer stack. Alternate75E43C receives integer screen X1 EDX,Y1 ECX,stack X2,Y2,mode,player; target8242A8 applies integer min/max screen rectangle. Both reuse98t actual selection manager and81 world/list/player/vector types. SpecialBounds flag+10 selects native bounds query. Mode zero/absent spatial is a no-op.",
+  "ownership": "Borrowed world/spatial/list/player instances;48-byte unmanaged bounds copy belongs to current stack frame. Actual list VMT clear is retained; ApplyNative/query anchors are not installed or credited.",
+  "unknowns": []
+}
