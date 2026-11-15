@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "0073988C/00739A04 call764498 with renderer Self EAX,width EDX,height ECX. Native7644CC uses Time+A0 eight-byte storage, Initialized+C4, LOS+C8,fade+CC. Pattern GetPatternMapValue calls764DD4 with Self EAX,row EDX,col ECX; ResetPatternMap calls764E04 plus Byte on stack (ret4). Flood caller764F38 and recursive complete CFG prove row/col followed by MinRow,MinCol,MaxRow,MaxCol in D7 source order on stack (MaxCol at entry stack4, MinRow at16) (ret16); row/column counts at+A4/+A0 and row-pointer array+A8.",
+  "ownership": "Borrowed renderer/grid/cell/byte-row views. Recovered routines allocate/free nothing; Resize delegates existing native grids and invalidates initialization. Native resize retains allocation ownership. Pattern rows remain native-owned; flood recursion retains original valid seed precondition.",
+  "unknowns": [],
+  "deferred": [
+    {
+      "va": 7750860,
+      "reason": "Renderer initialization retains different Self/fade-cell registers after initial probe plus one with-block correction; not installed or credited."
+    }
+  ]
+}

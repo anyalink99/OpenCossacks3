@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "GetFOWLOSData supplies Self EAX and two Single stack values to00762324 (ret8), result cell pointer EAX. Native instructions prove world extent integer division by2, Single cell dimensions and Single coordinate conversion before native truncation004A6AA0. Published GetFOWDovFunc/SetFOWDovFunc use managed string property getter/setter007620C4/007620EC; getter hidden result EDX, setter const AnsiString EDX, borrowed script entry+4 Name.",
+  "ownership": "Borrowed existing98e grid/cells and native script root/entry. Getter uses native RTL reference counting, setter changes borrowed script pointer only. World live reference cell008FC414 pinned by unchanged accepted checker, not installed as source data.",
+  "unknowns": [],
+  "deferred": [
+    {
+      "va": 7741636,
+      "reason": "Getter differs in source prologue/epilogue after first probe and one field-expression correction; not installed or credited."
+    }
+  ]
+}
