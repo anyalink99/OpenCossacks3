@@ -1,0 +1,2862 @@
+[
+  {
+    "symbol": "Windows.CreateEvent",
+    "va": 4227372,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "CreateEventA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EnumCalendarInfoA",
+    "va": 4227476,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "EnumCalendarInfoA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.FindResource",
+    "va": 4227524,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "FindResourceA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.InterlockedExchange",
+    "va": 4227580,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "InterlockedExchange"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.FreeResource",
+    "va": 4227596,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "FreeResource"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetACP",
+    "va": 4227604,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetACP"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetCPInfo",
+    "va": 4227612,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetCPInfo"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetCurrentProcessId",
+    "va": 4227644,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetCurrentProcessId"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDateFormat",
+    "va": 4227660,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetDateFormatA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDiskFreeSpaceA",
+    "va": 4227668,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetDiskFreeSpaceA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetLocalTime",
+    "va": 4227732,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetLocalTime"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetStringTypeEx",
+    "va": 4227788,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetStringTypeExA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetSystemInfo",
+    "va": 4227796,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetSystemInfo"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetVersionEx",
+    "va": 4227844,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetVersionExA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalAddAtom",
+    "va": 4227852,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalAddAtomA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalAlloc",
+    "va": 4227860,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalAlloc"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalDeleteAtom",
+    "va": 4227868,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalDeleteAtom"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalFindAtom",
+    "va": 4227876,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalFindAtomA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalFree",
+    "va": 4227884,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalFree"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalLock",
+    "va": 4227892,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalLock"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalHandle",
+    "va": 4227900,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalHandle"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalReAlloc",
+    "va": 4227916,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalReAlloc"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalUnlock",
+    "va": 4227924,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalUnlock"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.LoadLibrary",
+    "va": 4227948,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "LoadLibraryA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.LoadResource",
+    "va": 4227956,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "LoadResource"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.LockResource",
+    "va": 4227964,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "LockResource"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ResetEvent",
+    "va": 4228044,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "ResetEvent"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetErrorMode",
+    "va": 4228084,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "SetErrorMode"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetEvent",
+    "va": 4228092,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "SetEvent"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetThreadLocale",
+    "va": 4228116,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "SetThreadLocale"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SizeofResource",
+    "va": 4228132,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "SizeofResource"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.WaitForSingleObject",
+    "va": 4228196,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "WaitForSingleObject"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.lstrcmp",
+    "va": 4228228,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "lstrcmpA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.lstrcpy",
+    "va": 4228236,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "lstrcpyA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetFileVersionInfo",
+    "va": 4228244,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "version.dll",
+        "entry": "GetFileVersionInfoA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetFileVersionInfoSize",
+    "va": 4228252,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "version.dll",
+        "entry": "GetFileVersionInfoSizeA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.VerQueryValue",
+    "va": 4228260,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "version.dll",
+        "entry": "VerQueryValueA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.BitBlt",
+    "va": 4228276,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "BitBlt"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CopyEnhMetaFile",
+    "va": 4228300,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CopyEnhMetaFileA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateBitmap",
+    "va": 4228308,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateBitmap"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateBrushIndirect",
+    "va": 4228316,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateBrushIndirect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateCompatibleBitmap",
+    "va": 4228324,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateCompatibleBitmap"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateCompatibleDC",
+    "va": 4228332,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateCompatibleDC"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateDIBSection",
+    "va": 4228340,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateDIBSection"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateDIBitmap",
+    "va": 4228348,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateDIBitmap"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateFontIndirect",
+    "va": 4228356,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateFontIndirectA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateHalftonePalette",
+    "va": 4228364,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateHalftonePalette"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreatePalette",
+    "va": 4228372,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreatePalette"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreatePenIndirect",
+    "va": 4228380,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreatePenIndirect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateSolidBrush",
+    "va": 4228396,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "CreateSolidBrush"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DeleteDC",
+    "va": 4228404,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "DeleteDC"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DeleteEnhMetaFile",
+    "va": 4228412,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "DeleteEnhMetaFile"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DeleteObject",
+    "va": 4228420,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "DeleteObject"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ExcludeClipRect",
+    "va": 4228436,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "ExcludeClipRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ExtTextOut",
+    "va": 4228460,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "ExtTextOutA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetBitmapBits",
+    "va": 4228484,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetBitmapBits"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetBrushOrgEx",
+    "va": 4228492,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetBrushOrgEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetClipBox",
+    "va": 4228516,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetClipBox"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetCurrentPositionEx",
+    "va": 4228524,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetCurrentPositionEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDCOrgEx",
+    "va": 4228532,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetDCOrgEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDIBColorTable",
+    "va": 4228540,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetDIBColorTable"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDIBits",
+    "va": 4228548,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetDIBits"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDeviceCaps",
+    "va": 4228556,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetDeviceCaps"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetEnhMetaFileBits",
+    "va": 4228564,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetEnhMetaFileBits"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetEnhMetaFileHeader",
+    "va": 4228572,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetEnhMetaFileHeader"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetEnhMetaFilePaletteEntries",
+    "va": 4228580,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetEnhMetaFilePaletteEntries"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetObject",
+    "va": 4228612,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetObjectA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetPaletteEntries",
+    "va": 4228628,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetPaletteEntries"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetPixel",
+    "va": 4228636,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetPixel"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetStockObject",
+    "va": 4228660,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetStockObject"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetSystemPaletteEntries",
+    "va": 4228668,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetSystemPaletteEntries"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetTextExtentPoint32",
+    "va": 4228676,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetTextExtentPoint32A"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetTextMetrics",
+    "va": 4228700,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetTextMetricsA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWinMetaFileBits",
+    "va": 4228708,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetWinMetaFileBits"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWindowOrgEx",
+    "va": 4228716,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "GetWindowOrgEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.IntersectClipRect",
+    "va": 4228724,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "IntersectClipRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.LineTo",
+    "va": 4228732,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "LineTo"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.MaskBlt",
+    "va": 4228740,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "MaskBlt"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.MoveToEx",
+    "va": 4228748,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "MoveToEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.PatBlt",
+    "va": 4228756,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "PatBlt"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.PlayEnhMetaFile",
+    "va": 4228764,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "PlayEnhMetaFile"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.Polyline",
+    "va": 4228780,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "Polyline"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RealizePalette",
+    "va": 4228788,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "RealizePalette"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RectVisible",
+    "va": 4228796,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "RectVisible"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.Rectangle",
+    "va": 4228804,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "Rectangle"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RestoreDC",
+    "va": 4228812,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "RestoreDC"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SaveDC",
+    "va": 4228820,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SaveDC"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SelectObject",
+    "va": 4228836,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SelectObject"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SelectPalette",
+    "va": 4228844,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SelectPalette"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetBkColor",
+    "va": 4228852,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetBkColor"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetBkMode",
+    "va": 4228860,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetBkMode"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetBrushOrgEx",
+    "va": 4228868,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetBrushOrgEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetDIBColorTable",
+    "va": 4228876,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetDIBColorTable"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetEnhMetaFileBits",
+    "va": 4228884,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetEnhMetaFileBits"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetPixel",
+    "va": 4228900,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetPixel"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetROP2",
+    "va": 4228916,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetROP2"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetStretchBltMode",
+    "va": 4228924,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetStretchBltMode"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetTextColor",
+    "va": 4228932,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetTextColor"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetViewportOrgEx",
+    "va": 4228956,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetViewportOrgEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetWinMetaFileBits",
+    "va": 4228964,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetWinMetaFileBits"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetWindowOrgEx",
+    "va": 4228980,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "SetWindowOrgEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.StretchBlt",
+    "va": 4228988,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "StretchBlt"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.UnrealizeObject",
+    "va": 4229012,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "gdi32.dll",
+        "entry": "UnrealizeObject"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ActivateKeyboardLayout",
+    "va": 4229020,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ActivateKeyboardLayout"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.AdjustWindowRectEx",
+    "va": 4229028,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "AdjustWindowRectEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.BeginPaint",
+    "va": 4229044,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "BeginPaint"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CallNextHookEx",
+    "va": 4229060,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CallNextHookEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CharLowerBuff",
+    "va": 4229108,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CharLowerBuffA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CharToOemA",
+    "va": 4229124,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CharToOemA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CheckMenuItem",
+    "va": 4229164,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CheckMenuItem"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ClientToScreen",
+    "va": 4229180,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ClientToScreen"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateIcon",
+    "va": 4229212,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CreateIcon"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateMenu",
+    "va": 4229228,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CreateMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreatePopupMenu",
+    "va": 4229236,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CreatePopupMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DefFrameProc",
+    "va": 4229244,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DefFrameProcA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DefWindowProc",
+    "va": 4229260,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DefWindowProcA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DeleteMenu",
+    "va": 4229276,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DeleteMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DestroyCursor",
+    "va": 4229292,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DestroyCursor"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DestroyMenu",
+    "va": 4229308,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DestroyMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DestroyWindow",
+    "va": 4229316,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DestroyWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DispatchMessage",
+    "va": 4229324,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DispatchMessageA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DrawEdge",
+    "va": 4229340,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DrawEdge"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DrawFocusRect",
+    "va": 4229348,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DrawFocusRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DrawFrameControl",
+    "va": 4229356,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DrawFrameControl"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DrawIcon",
+    "va": 4229364,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DrawIcon"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DrawIconEx",
+    "va": 4229372,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DrawIconEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DrawMenuBar",
+    "va": 4229380,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "DrawMenuBar"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EnableMenuItem",
+    "va": 4229420,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "EnableMenuItem"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EnableScrollBar",
+    "va": 4229428,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "EnableScrollBar"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EnableWindow",
+    "va": 4229436,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "EnableWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EndPaint",
+    "va": 4229444,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "EndPaint"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EnumThreadWindows",
+    "va": 4229468,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "EnumThreadWindows"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EnumWindows",
+    "va": 4229476,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "EnumWindows"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EqualRect",
+    "va": 4229484,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "EqualRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.FillRect",
+    "va": 4229492,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "FillRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.FindWindow",
+    "va": 4229500,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "FindWindowA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.FrameRect",
+    "va": 4229508,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "FrameRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetActiveWindow",
+    "va": 4229516,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetActiveWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetCapture",
+    "va": 4229532,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetCapture"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetClassInfo",
+    "va": 4229548,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetClassInfoA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetClassName",
+    "va": 4229564,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetClassNameA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetClientRect",
+    "va": 4229580,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetClientRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetClipboardData",
+    "va": 4229588,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetClipboardData"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetCursor",
+    "va": 4229596,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetCursor"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetCursorPos",
+    "va": 4229604,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetCursorPos"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDC",
+    "va": 4229612,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetDC"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDCEx",
+    "va": 4229620,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetDCEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDesktopWindow",
+    "va": 4229628,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetDesktopWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDlgItem",
+    "va": 4229636,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetDlgItem"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetFocus",
+    "va": 4229652,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetFocus"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetForegroundWindow",
+    "va": 4229660,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetForegroundWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetIconInfo",
+    "va": 4229668,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetIconInfo"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetKeyNameText",
+    "va": 4229676,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetKeyNameTextA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetKeyState",
+    "va": 4229692,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetKeyState"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetKeyboardLayout",
+    "va": 4229700,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetKeyboardLayout"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetKeyboardLayoutList",
+    "va": 4229708,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetKeyboardLayoutList"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetKeyboardState",
+    "va": 4229716,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetKeyboardState"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetLastActivePopup",
+    "va": 4229724,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetLastActivePopup"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetMenu",
+    "va": 4229732,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetMenuItemCount",
+    "va": 4229740,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetMenuItemCount"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetMenuItemID",
+    "va": 4229748,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetMenuItemID"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetMenuItemInfo",
+    "va": 4229756,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetMenuItemInfoA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetMenuState",
+    "va": 4229772,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetMenuState"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetMenuString",
+    "va": 4229780,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetMenuStringA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetParent",
+    "va": 4229820,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetParent"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetProp",
+    "va": 4229828,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetPropA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetScrollInfo",
+    "va": 4229836,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetScrollInfo"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetScrollPos",
+    "va": 4229844,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetScrollPos"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetScrollRange",
+    "va": 4229852,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetScrollRange"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetSubMenu",
+    "va": 4229860,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetSubMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetSysColor",
+    "va": 4229868,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetSysColor"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetSysColorBrush",
+    "va": 4229876,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetSysColorBrush"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetSystemMenu",
+    "va": 4229884,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetSystemMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetSystemMetrics",
+    "va": 4229892,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetSystemMetrics"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetTopWindow",
+    "va": 4229900,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetTopWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWindowDC",
+    "va": 4229916,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetWindowDC"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWindowLong",
+    "va": 4229924,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetWindowLongA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWindowPlacement",
+    "va": 4229940,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetWindowPlacement"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWindowRect",
+    "va": 4229948,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetWindowRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWindowText",
+    "va": 4229956,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetWindowTextA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.InflateRect",
+    "va": 4230004,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "InflateRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.InsertMenu",
+    "va": 4230012,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "InsertMenuA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.InsertMenuItem",
+    "va": 4230020,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "InsertMenuItemA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.IntersectRect",
+    "va": 4230028,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "IntersectRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.InvalidateRect",
+    "va": 4230036,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "InvalidateRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.IsChild",
+    "va": 4230060,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "IsChild"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.IsIconic",
+    "va": 4230100,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "IsIconic"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.IsRectEmpty",
+    "va": 4230108,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "IsRectEmpty"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.IsWindow",
+    "va": 4230116,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "IsWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.IsWindowEnabled",
+    "va": 4230124,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "IsWindowEnabled"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.IsWindowVisible",
+    "va": 4230140,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "IsWindowVisible"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.KillTimer",
+    "va": 4230156,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "KillTimer"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.LoadBitmap",
+    "va": 4230164,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "LoadBitmapA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.LoadCursor",
+    "va": 4230172,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "LoadCursorA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.LoadIcon",
+    "va": 4230188,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "LoadIconA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.LoadKeyboardLayout",
+    "va": 4230196,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "LoadKeyboardLayoutA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.MapVirtualKey",
+    "va": 4230220,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "MapVirtualKeyA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.MapWindowPoints",
+    "va": 4230236,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "MapWindowPoints"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.OemToAnsi",
+    "va": 4230276,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "OemToCharA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.OffsetRect",
+    "va": 4230284,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "OffsetRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.PeekMessage",
+    "va": 4230300,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "PeekMessageA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.PostMessage",
+    "va": 4230308,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "PostMessageA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.PostQuitMessage",
+    "va": 4230324,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "PostQuitMessage"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.PtInRect",
+    "va": 4230332,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "PtInRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RedrawWindow",
+    "va": 4230340,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "RedrawWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RegisterClass",
+    "va": 4230348,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "RegisterClassA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RegisterClipboardFormat",
+    "va": 4230364,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "RegisterClipboardFormatA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RegisterWindowMessage",
+    "va": 4230380,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "RegisterWindowMessageA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ReleaseCapture",
+    "va": 4230388,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ReleaseCapture"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ReleaseDC",
+    "va": 4230396,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ReleaseDC"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RemoveMenu",
+    "va": 4230404,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "RemoveMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.RemoveProp",
+    "va": 4230412,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "RemovePropA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ScreenToClient",
+    "va": 4230420,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ScreenToClient"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ScrollWindow",
+    "va": 4230428,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ScrollWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetActiveWindow",
+    "va": 4230468,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetActiveWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetCapture",
+    "va": 4230476,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetCapture"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetClassLong",
+    "va": 4230492,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetClassLongA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetCursor",
+    "va": 4230508,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetCursor"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetFocus",
+    "va": 4230524,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetFocus"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetForegroundWindow",
+    "va": 4230532,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetForegroundWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetMenu",
+    "va": 4230548,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetMenuItemInfo",
+    "va": 4230556,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetMenuItemInfoA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetParent",
+    "va": 4230572,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetParent"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetProp",
+    "va": 4230580,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetPropA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetRect",
+    "va": 4230588,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetRect"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetScrollInfo",
+    "va": 4230596,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetScrollInfo"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetScrollPos",
+    "va": 4230604,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetScrollPos"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetScrollRange",
+    "va": 4230612,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetScrollRange"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetTimer",
+    "va": 4230620,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetTimer"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetWindowPlacement",
+    "va": 4230652,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetWindowPlacement"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetWindowPos",
+    "va": 4230660,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetWindowPos"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetWindowsHookEx",
+    "va": 4230692,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetWindowsHookExA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ShowCursor",
+    "va": 4230724,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ShowCursor"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ShowOwnedPopups",
+    "va": 4230732,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ShowOwnedPopups"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ShowScrollBar",
+    "va": 4230740,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ShowScrollBar"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ShowWindow",
+    "va": 4230748,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "ShowWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SystemParametersInfo",
+    "va": 4230756,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SystemParametersInfoA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.TrackPopupMenu",
+    "va": 4230772,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "TrackPopupMenu"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.TranslateMDISysAccel",
+    "va": 4230780,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "TranslateMDISysAccel"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.TranslateMessage",
+    "va": 4230788,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "TranslateMessage"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.UnhookWindowsHookEx",
+    "va": 4230796,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "UnhookWindowsHookEx"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.UnregisterClass",
+    "va": 4230812,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "UnregisterClassA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.UpdateWindow",
+    "va": 4230836,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "UpdateWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.WaitMessage",
+    "va": 4230868,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "WaitMessage"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.WinHelp",
+    "va": 4230876,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "WinHelpA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.WindowFromPoint",
+    "va": 4230892,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "WindowFromPoint"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows._CreateWindowEx",
+    "va": 4231180,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CreateWindowExA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetCurrentThreadId",
+    "va": 4227652,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetCurrentThreadId"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SendMessage",
+    "va": 4230444,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SendMessageA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CallWindowProc",
+    "va": 4229068,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CallWindowProcA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetWindowLong",
+    "va": 4230628,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetWindowLongA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWindowThreadProcessId",
+    "va": 4229980,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetWindowThreadProcessId"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CreateThread",
+    "va": 4227444,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "CreateThread"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CloseHandle",
+    "va": 4227332,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "CloseHandle"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetWindow",
+    "va": 4229908,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetWindow"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.MessageBox",
+    "va": 4230252,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "MessageBoxA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetModuleHandle",
+    "va": 4227764,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetModuleHandleA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetProcAddress",
+    "va": 4227772,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetProcAddress"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetWindowText",
+    "va": 4230668,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "SetWindowTextA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetTickCount",
+    "va": 4227828,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetTickCount"
+      }
+    ]
+  }
+]
