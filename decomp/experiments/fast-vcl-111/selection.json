@@ -1,0 +1,220 @@
+{
+  "selected": [
+    {
+      "symbol": "Forms.ValidParentForm",
+      "va": 4667600,
+      "size": 128,
+      "indexed_bytes": 113,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.GetMDIChildCount",
+      "va": 4679388,
+      "size": 75,
+      "indexed_bytes": 75,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.GetMDIChildren",
+      "va": 4679464,
+      "size": 79,
+      "indexed_bytes": 79,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.GetPixelsPerInch",
+      "va": 4680688,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TCustomForm.DestroyWindowHandle",
+      "va": 4683132,
+      "size": 66,
+      "indexed_bytes": 66,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.ControlDestroyed",
+      "va": 4699824,
+      "size": 96,
+      "indexed_bytes": 96,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.GetTopMostWindows",
+      "va": 4699920,
+      "size": 111,
+      "indexed_bytes": 111,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.DoNormalizeTopMosts",
+      "va": 4700032,
+      "size": 175,
+      "indexed_bytes": 175,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.RestoreTopMosts",
+      "va": 4700312,
+      "size": 108,
+      "indexed_bytes": 108,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.IsMDIMsg",
+      "va": 4703368,
+      "size": 78,
+      "indexed_bytes": 78,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.SetShowHint",
+      "va": 4706132,
+      "size": 78,
+      "indexed_bytes": 78,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.DoActionIdle",
+      "va": 4706212,
+      "size": 100,
+      "indexed_bytes": 100,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.NotifyForms",
+      "va": 4706720,
+      "size": 57,
+      "indexed_bytes": 57,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.GetCurrentHelpFile",
+      "va": 4709416,
+      "size": 57,
+      "indexed_bytes": 57,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "StdCtrls.TCustomListBox.SetCount",
+      "va": 4643920,
+      "size": 225,
+      "indexed_bytes": 212,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.TApplication.NormalizeTopMosts",
+      "va": 4700296,
+      "size": 8,
+      "indexed_bytes": 8,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ComCtrls.TListItems.GetHandle",
+      "va": 4543868,
+      "size": 9,
+      "indexed_bytes": 9,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.DoneApplication",
+      "va": 4666368,
+      "size": 53,
+      "indexed_bytes": 53,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Forms.MaximizedChildren",
+      "va": 4678144,
+      "size": 62,
+      "indexed_bytes": 62,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "StdCtrls.TCustomListBox.CreateWnd",
+      "va": 4641416,
+      "size": 208,
+      "indexed_bytes": 208,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ComCtrls.TIconOptions.Create",
+      "va": 4546204,
+      "size": 114,
+      "indexed_bytes": 114,
+      "profile": "constructor"
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "Forms.KeyboardStateToShiftState",
+      "va": 4667340,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.Default",
+      "va": 4678068,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.TraverseClients",
+      "va": 4691196,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.InsertBefore",
+      "va": 4696624,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.AlignWork",
+      "va": 4697484,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Forms.Default",
+      "va": 4700664,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "ComCtrls.TListColumns.Owner",
+      "va": 4540476,
+      "reason": "empty/scaffold body"
+    },
+    {
+      "symbol": "Forms.TScrollingWinControl.SetHorzScrollBar",
+      "va": 4671384,
+      "size": 16,
+      "indexed_bytes": 16,
+      "profile": "ordinary",
+      "reason": "ambiguous source alias at shared native candidate"
+    },
+    {
+      "symbol": "ComCtrls.TCustomStatusBar.SetPanels",
+      "va": 4671384,
+      "size": 16,
+      "indexed_bytes": 16,
+      "profile": "ordinary",
+      "reason": "ambiguous source alias at shared native candidate"
+    },
+    {
+      "symbol": "StdCtrls.TCustomEdit.Change",
+      "va": 4623932,
+      "size": 36,
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "reason": "ambiguous source alias at shared native candidate"
+    },
+    {
+      "symbol": "StdCtrls.TCustomCombo.Change",
+      "va": 4623932,
+      "size": 36,
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "reason": "ambiguous source alias at shared native candidate"
+    }
+  ]
+}
