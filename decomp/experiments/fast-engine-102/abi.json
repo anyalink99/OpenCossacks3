@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "vas": [
+    "007BE570",
+    "007BE648",
+    "007BE720",
+    "007BE7F8"
+  ],
+  "basis": "native caller/callee and full disassembly",
+  "references": "Caller 007BE8D0 requests four corners with Self EAX and 12-byte hidden vector result EDX. Normalize 004A3308 reads const vector EAX and writes vector EDX. RotateY 004A3C30 receives const vector EAX, hidden result EDX and Single angle on stack, returns ret4. Scale 004A368C has the same vector/scalar ABI. Add 004A2338 and Subtract 004A2504 receive const vectors EAX/EDX and hidden result ECX. Helpers read/write exactly three Singles; RotateY preserves Y and rotates X/Z. Formation borrowed pointer is at group+14, signed extents at formation+3C,+40,+44,+48. Group direct position+64, direction+70 and Single spacing+88,+8C are consumed by all four bodies.",
+  "parameters": "Self EAX; hidden unmanaged vector3 return EDX. Quarter-turn constants are Single +/-Pi/2. Integer extent sums convert to x87 and divide by Single 2 before stored Single half-extents. Return expressions retain native intermediate rounding and helper evaluation order.",
+  "result": "TVector3 written to caller-owned 12-byte output",
+  "ownership": "Borrowed group and formation class views; unmanaged stack vector3 and Single/Integer temporaries. No allocation or managed copy. Native helpers remain explicit boundaries.",
+  "unknowns": [],
+  "deferred": [
+    {
+      "va": "007B436C",
+      "attempts": 1,
+      "reason": "Column center source stack56 vs native60 bytes, same overall length but frame offsets and register choices differ; unchanged diagnostic recompiled with corner correction, no new candidate variant"
+    },
+    {
+      "va": "007B4414",
+      "attempts": 1,
+      "reason": "Column center source stack56 vs native60 bytes, same overall length but frame offsets and register choices differ; unchanged diagnostic recompiled with corner correction, no new candidate variant"
+    }
+  ],
+  "outcome": "Four corners matched after initial source plus one correction to signed extent read/add evaluation order. No byte patches or stack-padding tricks. Two center functions removed from installed source and claims."
+}
