@@ -69,7 +69,7 @@ def produce():
  try:
   rows=report['functions'];source_audit(rows);ownership(rows,index)
   report.update(schema=1,module=build.MODULE,matched_count=95,indexed_bytes=4947,full_native_bytes=4961,outside_index_bytes=14,sources=sources(),source_edit_completed=False,runtime_tested=False,validation_scope='Fresh original Pascal/MAP/full CFG/ABI/replay and native ownership only; parent owns aggregate full image')
-  archive=ROOT/'.local/fast-vcl-117';archive.mkdir(exist_ok=True);saved=Path(tempfile.mkdtemp(prefix='proof-',dir=archive));shutil.copytree(out/build.UNIT,saved/build.UNIT);(saved/'proof.json').write_bytes(ENC(report));return report,n
+  archive=ROOT/'.local/fast-vcl-117';archive.mkdir(exist_ok=True);saved=Path(tempfile.mkdtemp(prefix='proof-',dir=archive));shutil.copytree(out/build.UNIT,saved/build.UNIT);(saved/'proof.json').write_bytes(ENC(report));return json.loads(ENC(report)),n
  finally:build.cleanup(out)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--freeze',action='store_true');p.add_argument('--install',action='store_true');a=p.parse_args()
