@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "vas": [
+    "0x760338",
+    "0x75fec8",
+    "0x76026c",
+    "0x760310",
+    "0x760cb8",
+    "0x760de4",
+    "0x760da4",
+    "0x760df4",
+    "0x7608a4",
+    "0x7608c4",
+    "0x7608e4",
+    "0x760904",
+    "0x760924",
+    "0x760944",
+    "0x760964",
+    "0x760984"
+  ],
+  "basis": "caller",
+  "references": "Inspected pinned original instructions of0075F3C0,00760338,00760310,007608A4,00760DF4,00760DE4 and decompiled caller paths. PFX kind callers test AL; native Kind passes backend pointer to System.IsClass with nine VMT reference cells. Name setter caller GetOrCreatePFXManager passes string reference EDX; no AddRef wrapper, assignments use System.LStrAsg. Eight HasKind callers are named GetPFX*ManagerExisted; FindNative result EAX checked before Kind AL. Callback copies two stack words and ret8; collection compares code word only and forwards original pair. Resource owner+44 optionally resolves resource+38.",
+  "parameters": "Borrowed Self EAX; pointer or const AnsiString EDX; signed index EDX inherited ItemAt; callback method pair code/data on stack8, copied without invocation. D7 native class-reference cells and owning extents are independently read from native RTTI.",
+  "result": "Kind unsigned Byte AL, HasKind Boolean AL, GetResource borrowed pointer EAX; remaining methods are procedures.",
+  "ownership": "Managed names assigned by pinned RTL. All objects/backends/resources/callback data are borrowed; no construction, freeing or invocation of callback references. Callback signature beyond the copied Code/Data storage is not claimed.",
+  "unknowns": [],
+  "deferred": {
+    "0075F3C0": "Existing class_reference checker found no independently bounded carrier VMT for source kind marker classes; retained native boundary, no credit."
+  }
+}
