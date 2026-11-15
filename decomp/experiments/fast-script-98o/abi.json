@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "SetTerrainBordersEnabled/SetTerrainBordersStep,0080CFE4 and005DAB28 establish Self EAX,Enabled/Fill byte EDX,Single Step stack; SetBorder receives two Single stack values. Real98l neighbor and dimensions fields reused, new Step+11C,Enabled+15C from native bodies. SetVisible virtual slot+38 calls retain native instances/VMT.0059B96C uses byte tile value;0043A1F4 integer dimensions.",
+  "ownership": "Borrowed source neighbor types; native owning tile fill, rebuilding and visibility lifetimes retained. ResizeNeighborsNative explicitly binds previously accepted0077A8F4 source body without repeated credit.",
+  "unknowns": []
+}
