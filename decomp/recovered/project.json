@@ -2128144,12 +2128144,21 @@
       "library_directory": "tools/Delphi7/lib",
       "sources": [
         {
+<<<<<<< HEAD
           "path": "pascal-fast-library-97/LibraryProbe97.dpr",
           "sha256": "aa5c15c8a083ffd3e030aef16de39866d59a4f568943fee6d1eacf12f02b9dde"
         },
         {
           "path": "pascal-fast-library-97/VectorLists97.pas",
           "sha256": "e1b4aa61b331898a3c63cefad43bd36ddca3a504777fd82a5808689782b7bf7d"
+=======
+          "path": "pascal-fast-engine-100/EngineProbe100.dpr",
+          "sha256": "504fb0fb610372b8764904622efb2e51a6702d848fa19d5209ab2897b9d8a00b"
+        },
+        {
+          "path": "pascal-fast-engine-100/SpatialPairs100.pas",
+          "sha256": "29822ef30c2e86a933d7913a4265651e6134c32854a33cbb1a9624fa05725486"
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
         }
       ],
       "libraries": [
@@ -2131260,6 +2131269,7 @@
       ],
       "functions": [
         {
+<<<<<<< HEAD
           "name": "FastSortA",
           "map_symbol": "VectorLists97.FastSortA",
           "unit": "VectorLists97",
@@ -2131276,12 +2131286,115 @@
             "size": 241,
             "compiled_sha256": "b419972ecca90e6f025e049abc123799bb8a84ad7f6a34fa7ded79589e7dac9b",
             "native_sha256": "b419972ecca90e6f025e049abc123799bb8a84ad7f6a34fa7ded79589e7dac9b",
+=======
+          "name": "SphereBoxOverlap",
+          "map_symbol": "SpatialPairs100.SphereBoxOverlap",
+          "unit": "SpatialPairs100",
+          "va": 8515896,
+          "size": 51,
+          "indexed_bytes": 51,
+          "file_offset": 4318520,
+          "baseline_sha256": "e81c9fe085590e922e76ccb3ee2139ae3e6de0a6705885dc1483411557e7f933",
+          "instructions": 21,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 8515896,
+            "compiled_va": 4207852,
+            "size": 51,
+            "compiled_sha256": "ea024ebb3652789a02f0eb816792ed2208b43eb118a656d7e9c22a2a26196845",
+            "native_sha256": "e81c9fe085590e922e76ccb3ee2139ae3e6de0a6705885dc1483411557e7f933",
+            "instruction_sizes": [
+              1,
+              1,
+              3,
+              2,
+              2,
+              2,
+              2,
+              5,
+              1,
+              4,
+              2,
+              5,
+              4,
+              1,
+              5,
+              2,
+              3,
+              3,
+              1,
+              1,
+              1
+            ],
+            "patches": [
+              {
+                "offset": 14,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207756,
+                "native_target": 8517720,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "0e070000",
+                "dependency": null
+              },
+              {
+                "offset": 26,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207772,
+                "native_target": 8517756,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "26070000",
+                "dependency": null
+              },
+              {
+                "offset": 36,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207812,
+                "native_target": 5002792,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "c864caff",
+                "dependency": null
+              }
+            ],
+            "compiled_finally_handlers": []
+          }
+        },
+        {
+          "name": "RectanglesOverlap",
+          "map_symbol": "SpatialPairs100.RectanglesOverlap",
+          "unit": "SpatialPairs100",
+          "va": 8515948,
+          "size": 53,
+          "indexed_bytes": 53,
+          "file_offset": 4318572,
+          "baseline_sha256": "1cafbed762f68f52c124f1f757100a5181647f114ebba2560f6ed082d7765a2d",
+          "instructions": 23,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 8515948,
+            "compiled_va": 4207904,
+            "size": 53,
+            "compiled_sha256": "57dc514ea920972da7551ffad2e728b739e9531308071d38d01d14c8f10c82ee",
+            "native_sha256": "1cafbed762f68f52c124f1f757100a5181647f114ebba2560f6ed082d7765a2d",
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
             "instruction_sizes": [
               1,
               2,
               3,
               1,
               1,
+<<<<<<< HEAD
               3,
               3,
               3,
@@ -2131327,10 +2131440,13 @@
               3,
               1,
               1,
+=======
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
               2,
               2,
               3,
               2,
+<<<<<<< HEAD
               3,
               1,
               3,
@@ -2131367,6 +2131483,18 @@
               3,
               3,
               1,
+=======
+              5,
+              3,
+              1,
+              3,
+              2,
+              5,
+              3,
+              1,
+              5,
+              1,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
               1,
               2,
               1,
@@ -2131374,6 +2131502,7 @@
             ],
             "patches": [
               {
+<<<<<<< HEAD
                 "offset": 34,
                 "width": 1,
                 "kind": "relative_branch",
@@ -2131540,6 +2131669,44 @@
                 "access_width": 0,
                 "literal_read": false,
                 "native_field_hex": "30",
+=======
+                "offset": 18,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207788,
+                "native_target": 8517828,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "42070000",
+                "dependency": null
+              },
+              {
+                "offset": 32,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207788,
+                "native_target": 8517828,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "34070000",
+                "dependency": null
+              },
+              {
+                "offset": 41,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207816,
+                "native_target": 5308208,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "970dcfff",
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "dependency": null
               }
             ],
@@ -2131547,6 +2131714,7 @@
           }
         },
         {
+<<<<<<< HEAD
           "name": "FastSortB",
           "map_symbol": "VectorLists97.FastSortB",
           "unit": "VectorLists97",
@@ -2131563,12 +2131731,31 @@
             "size": 241,
             "compiled_sha256": "b419972ecca90e6f025e049abc123799bb8a84ad7f6a34fa7ded79589e7dac9b",
             "native_sha256": "b419972ecca90e6f025e049abc123799bb8a84ad7f6a34fa7ded79589e7dac9b",
+=======
+          "name": "CirclesOverlap",
+          "map_symbol": "SpatialPairs100.CirclesOverlap",
+          "unit": "SpatialPairs100",
+          "va": 8516088,
+          "size": 140,
+          "indexed_bytes": 140,
+          "file_offset": 4318712,
+          "baseline_sha256": "c393d4fcf00a22c79683a991b5600578bff0b2ba72e6d20193d50ebcbf0613ef",
+          "instructions": 51,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 8516088,
+            "compiled_va": 4208016,
+            "size": 140,
+            "compiled_sha256": "d3a2a93d19f11e44d910efb53d51f83e330fed0f521fd3a404d4858e75b547c3",
+            "native_sha256": "c393d4fcf00a22c79683a991b5600578bff0b2ba72e6d20193d50ebcbf0613ef",
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
             "instruction_sizes": [
               1,
               2,
               3,
               1,
               1,
+<<<<<<< HEAD
               3,
               3,
               3,
@@ -2131619,11 +2131806,14 @@
               3,
               2,
               3,
+=======
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
               1,
               3,
               2,
               3,
               5,
+<<<<<<< HEAD
               3,
               3,
               2,
@@ -2131650,10 +2131840,31 @@
               3,
               3,
               3,
+=======
+              2,
+              3,
+              3,
+              5,
+              2,
+              3,
+              6,
+              3,
+              6,
+              3,
+              2,
+              3,
+              4,
+              2,
+              3,
+              4,
+              2,
+              5,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
               3,
               3,
               3,
               1,
+<<<<<<< HEAD
               1,
               2,
               1,
@@ -2131876,11 +2132087,456 @@
               2,
               3,
               2,
+=======
+              2,
+              3,
+              4,
+              2,
+              3,
+              4,
+              3,
+              5,
+              3,
+              3,
+              1,
+              5,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              3
+            ],
+            "patches": [
+              {
+                "offset": 18,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207740,
+                "native_target": 5022036,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "46afcaff",
+                "dependency": null
+              },
+              {
+                "offset": 31,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207740,
+                "native_target": 5022036,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "39afcaff",
+                "dependency": null
+              },
+              {
+                "offset": 79,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207744,
+                "native_target": 8517796,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "59060000",
+                "dependency": null
+              },
+              {
+                "offset": 115,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207744,
+                "native_target": 8517796,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "35060000",
+                "dependency": null
+              },
+              {
+                "offset": 127,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207820,
+                "native_target": 5308492,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "d10dcfff",
+                "dependency": null
+              }
+            ],
+            "compiled_finally_handlers": []
+          }
+        },
+        {
+          "name": "CircleRectangleOverlap",
+          "map_symbol": "SpatialPairs100.CircleRectangleOverlap",
+          "unit": "SpatialPairs100",
+          "va": 8516228,
+          "size": 83,
+          "indexed_bytes": 83,
+          "file_offset": 4318852,
+          "baseline_sha256": "550f1114ca7880c57e618e315e0b40872772b8245e4b37d40a6da9daf0f02956",
+          "instructions": 33,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 8516228,
+            "compiled_va": 4208156,
+            "size": 83,
+            "compiled_sha256": "ff11f22d7939b403f1eded4df34de079c3fd323aeb9f032062a531c292be7192",
+            "native_sha256": "550f1114ca7880c57e618e315e0b40872772b8245e4b37d40a6da9daf0f02956",
+            "instruction_sizes": [
+              1,
+              2,
+              3,
+              1,
+              1,
+              2,
+              2,
+              2,
+              5,
+              3,
+              3,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
               1,
               2,
               5,
               3,
+<<<<<<< HEAD
               1,
+=======
+              3,
+              1,
+              2,
+              5,
+              3,
+              3,
+              3,
+              1,
+              3,
+              2,
+              5,
+              3,
+              5,
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "patches": [
+              {
+                "offset": 15,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4208240,
+                "native_target": 8518192,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "99070000",
+                "dependency": null
+              },
+              {
+                "offset": 29,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4208276,
+                "native_target": 8518228,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "af070000",
+                "dependency": null
+              },
+              {
+                "offset": 43,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207744,
+                "native_target": 8517796,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "f1050000",
+                "dependency": null
+              },
+              {
+                "offset": 63,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207788,
+                "native_target": 8517828,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "fd050000",
+                "dependency": null
+              },
+              {
+                "offset": 71,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207832,
+                "native_target": 5308260,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "950ccfff",
+                "dependency": null
+              }
+            ],
+            "compiled_finally_handlers": []
+          }
+        },
+        {
+          "name": "BoxesOverlap",
+          "map_symbol": "SpatialPairs100.BoxesOverlap",
+          "unit": "SpatialPairs100",
+          "va": 8516312,
+          "size": 53,
+          "indexed_bytes": 53,
+          "file_offset": 4318936,
+          "baseline_sha256": "5b495a474eded9a494a0541c53234368f5de2f83ab4650b28eb739c5ec7b08e9",
+          "instructions": 23,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 8516312,
+            "compiled_va": 4207960,
+            "size": 53,
+            "compiled_sha256": "d577c41e4ad3105853c3411c66d3882a484a03845e47032fd72490b0e648beaa",
+            "native_sha256": "5b495a474eded9a494a0541c53234368f5de2f83ab4650b28eb739c5ec7b08e9",
+            "instruction_sizes": [
+              1,
+              2,
+              3,
+              1,
+              1,
+              2,
+              2,
+              3,
+              2,
+              5,
+              3,
+              1,
+              3,
+              2,
+              5,
+              3,
+              1,
+              5,
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "patches": [
+              {
+                "offset": 18,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207756,
+                "native_target": 8517720,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "6a050000",
+                "dependency": null
+              },
+              {
+                "offset": 32,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207756,
+                "native_target": 8517720,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "5c050000",
+                "dependency": null
+              },
+              {
+                "offset": 41,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207844,
+                "native_target": 5002324,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "4f61caff",
+                "dependency": null
+              }
+            ],
+            "compiled_finally_handlers": []
+          }
+        },
+        {
+          "name": "TChild.AxisPositionX",
+          "map_symbol": "SpatialPairs100.TChild.AxisPositionX",
+          "unit": "SpatialPairs100",
+          "va": 8518192,
+          "size": 34,
+          "indexed_bytes": 34,
+          "file_offset": 4320816,
+          "baseline_sha256": "ce23539255068eae57500e7dbf70cb038075c7749b4151dcd9997d2ac6495807",
+          "instructions": 13,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 8518192,
+            "compiled_va": 4208240,
+            "size": 34,
+            "compiled_sha256": "37997c335a7b057e51c753956942fffda999f3419dabb2d4f6774710ea1ec77f",
+            "native_sha256": "ce23539255068eae57500e7dbf70cb038075c7749b4151dcd9997d2ac6495807",
+            "instruction_sizes": [
+              1,
+              1,
+              2,
+              3,
+              5,
+              3,
+              7,
+              3,
+              3,
+              3,
+              1,
+              1,
+              1
+            ],
+            "patches": [
+              {
+                "offset": 8,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207736,
+                "native_target": 5022848,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "44aacaff",
+                "dependency": null
+              }
+            ],
+            "compiled_finally_handlers": []
+          }
+        },
+        {
+          "name": "TChild.AxisPositionY",
+          "map_symbol": "SpatialPairs100.TChild.AxisPositionY",
+          "unit": "SpatialPairs100",
+          "va": 8518228,
+          "size": 34,
+          "indexed_bytes": 34,
+          "file_offset": 4320852,
+          "baseline_sha256": "46d3227b528bf9fc4800b1bc243f6e1c059979afaa59e5d26d6d9524452da12d",
+          "instructions": 13,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 8518228,
+            "compiled_va": 4208276,
+            "size": 34,
+            "compiled_sha256": "a0af6084710397440668c4cbe1a687597908f594dfda7adf20335a75c4cd5503",
+            "native_sha256": "46d3227b528bf9fc4800b1bc243f6e1c059979afaa59e5d26d6d9524452da12d",
+            "instruction_sizes": [
+              1,
+              1,
+              2,
+              3,
+              5,
+              3,
+              7,
+              3,
+              3,
+              3,
+              1,
+              1,
+              1
+            ],
+            "patches": [
+              {
+                "offset": 8,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207736,
+                "native_target": 5022848,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "20aacaff",
+                "dependency": null
+              }
+            ],
+            "compiled_finally_handlers": []
+          }
+        },
+        {
+          "name": "TChild.SetBox",
+          "map_symbol": "SpatialPairs100.TChild.SetBox",
+          "unit": "SpatialPairs100",
+          "va": 8519396,
+          "size": 82,
+          "indexed_bytes": 82,
+          "file_offset": 4322020,
+          "baseline_sha256": "6fdfd6aa78dbfa51460df9da42f0be52bd2d05f877ca64e36835f515e96ec65e",
+          "instructions": 32,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 8519396,
+            "compiled_va": 4208312,
+            "size": 82,
+            "compiled_sha256": "cfc6a3f93990e50562fab85cc8359dd9160eddf9256cb2fccd1796e05083eff6",
+            "native_sha256": "6fdfd6aa78dbfa51460df9da42f0be52bd2d05f877ca64e36835f515e96ec65e",
+            "instruction_sizes": [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              2,
+              5,
+              2,
+              2,
+              3,
+              3,
+              5,
+              2,
+              2,
+              2,
+              5,
+              3,
+              5,
+              2,
+              4,
+              2,
+              4,
+              2,
+              4,
+              2,
+              2,
+              5,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
               1,
               1,
               1,
@@ -2131888,6 +2132544,7 @@
             ],
             "patches": [
               {
+<<<<<<< HEAD
                 "offset": 11,
                 "width": 1,
                 "kind": "relative_branch",
@@ -2131898,18 +2132555,36 @@
                 "access_width": 0,
                 "literal_read": false,
                 "native_field_hex": "37",
+=======
+                "offset": 13,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207848,
+                "native_target": 4864088,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "6339c8ff",
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "dependency": null
               },
               {
                 "offset": 20,
                 "width": 1,
                 "kind": "relative_branch",
+<<<<<<< HEAD
                 "compiled_target": 4208256,
                 "native_target": 4888424,
+=======
+                "compiled_target": 4208348,
+                "native_target": 8519432,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "relative": true,
                 "evidence": "same_internal_instruction",
                 "access_width": 0,
                 "literal_read": false,
+<<<<<<< HEAD
                 "native_field_hex": "2b",
                 "dependency": null
               },
@@ -2131919,10 +2132594,22 @@
                 "kind": "relative_branch",
                 "compiled_target": 4203756,
                 "native_target": 4206852,
+=======
+                "native_field_hex": "0f",
+                "dependency": null
+              },
+              {
+                "offset": 28,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207848,
+                "native_target": 4864088,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "relative": true,
                 "evidence": "pinned_symbol_binding",
                 "access_width": 0,
                 "literal_read": false,
+<<<<<<< HEAD
                 "native_field_hex": "9c99f5ff",
                 "dependency": null
               }
@@ -2132004,10 +2132691,22 @@
                 "kind": "relative_branch",
                 "compiled_target": 4208299,
                 "native_target": 4888467,
+=======
+                "native_field_hex": "5439c8ff",
+                "dependency": null
+              },
+              {
+                "offset": 35,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4208390,
+                "native_target": 8519474,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "relative": true,
                 "evidence": "same_internal_instruction",
                 "access_width": 0,
                 "literal_read": false,
+<<<<<<< HEAD
                 "native_field_hex": "11",
                 "dependency": null
               },
@@ -2132017,10 +2132716,35 @@
                 "kind": "relative_branch",
                 "compiled_target": 4208380,
                 "native_target": 4888548,
+=======
+                "native_field_hex": "2a",
+                "dependency": null
+              },
+              {
+                "offset": 39,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207804,
+                "native_target": 8518548,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "85fcffff",
+                "dependency": null
+              },
+              {
+                "offset": 58,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4208390,
+                "native_target": 8519474,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "relative": true,
                 "evidence": "same_internal_instruction",
                 "access_width": 0,
                 "literal_read": false,
+<<<<<<< HEAD
                 "native_field_hex": "51",
                 "dependency": null
               },
@@ -2132154,10 +2132878,22 @@
                 "kind": "relative_branch",
                 "compiled_target": 4208462,
                 "native_target": 4890594,
+=======
+                "native_field_hex": "13",
+                "dependency": null
+              },
+              {
+                "offset": 64,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4208390,
+                "native_target": 8519474,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "relative": true,
                 "evidence": "same_internal_instruction",
                 "access_width": 0,
                 "literal_read": false,
+<<<<<<< HEAD
                 "native_field_hex": "36",
                 "dependency": null
               },
@@ -2132167,10 +2132903,35 @@
                 "kind": "relative_branch",
                 "compiled_target": 4208472,
                 "native_target": 4868688,
+=======
+                "native_field_hex": "0d",
+                "dependency": null
+              },
+              {
+                "offset": 70,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4208390,
+                "native_target": 8519474,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "07",
+                "dependency": null
+              },
+              {
+                "offset": 74,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4207808,
+                "native_target": 8519768,
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "relative": true,
                 "evidence": "pinned_symbol_binding",
                 "access_width": 0,
                 "literal_read": false,
+<<<<<<< HEAD
                 "native_field_hex": "8caaffff",
                 "dependency": null
               },
@@ -2132185,6 +2132946,9 @@
                 "access_width": 0,
                 "literal_read": false,
                 "native_field_hex": "cd",
+=======
+                "native_field_hex": "26010000",
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
                 "dependency": null
               }
             ],
@@ -2132192,7 +2132956,11 @@
           }
         }
       ],
+<<<<<<< HEAD
       "claim": "Five complete exact Pascal list sorting/movement bodies; borrowed views, native buffer/transform/RTL boundaries; source-only proof, no runtime claim",
+=======
+      "claim": "Eight exact spatial collision/axis/custom box bodies; aggregate full image and behavior are separate obligations",
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
       "compiler_support": [
         {
           "path": "tools/Delphi7/bin/BORLNDMM.DLL",
@@ -2132303,12 +2133071,21 @@
           "sha256": "cd36d8d8207dcf1eb6cf4a842f816d116928ce4d48365942e771a14f30adcd9c"
         }
       ],
+<<<<<<< HEAD
       "module": "fast-library-97",
       "origin": "recovered_pascal",
       "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
       "source_directory": "pascal-fast-library-97",
       "entry_point": "LibraryProbe97.dpr",
       "output_image": "LibraryProbe97.dll"
+=======
+      "module": "fast-engine-100",
+      "origin": "recovered_pascal",
+      "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+      "source_directory": "pascal-fast-engine-100",
+      "entry_point": "EngineProbe100.dpr",
+      "output_image": "EngineProbe100.dll"
+>>>>>>> 5e69706ec937a81246788c8768cc5468c61581e5
     }
   ]
 }

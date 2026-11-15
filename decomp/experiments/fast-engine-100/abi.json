@@ -1,0 +1,11 @@
+{
+ "schema":1,
+ "vas":["0081F138","0081F16C","0081F1F8","0081F284","0081F2D8","0081FA30","0081FA54","0081FEE4"],
+ "basis":"caller",
+ "references":"Pinned contact-dispatch tables at008FA6C4 include0081F138, at008FA6D4 include0081F16C/0081F284/0081F1F8, and008FA6E4 includes0081F2D8. Caller00820058 builds EAX/EDX child pairs and the Single stack margin for the latter tables. Their inspected bodies ret4; Circle/CircleRectangle consume stack margin with fadd, while rectangle/box keep the common argument unused. SphereBox calls OriginalWorldBounds81F858 and OriginalSphere81F87C returning24/16-byte records through EDX before intersection4C5628; resulting enum AL is tested against zero. Existing Services91 SpatialBounds91 defines the same accepted record-return contracts. AxisPosition getters are called at81F290/81F29E by CircleRectangle and return Single ST0. SetBox81FEE4 is called by SetGameObjectCustomBoundingAABBByHandle, compares vector3 fields via4A3858 and copies24 bytes to+34 before guarded contact refresh.",
+ "parameters":"D7 register ABI: pair A EAX/B EDX; common collision-margin Single is stack32 for four routines, unused for rectangles/boxes but still popped. const boxes/rectangles/vectors are borrowed pointers. Structured returns use hidden EDX, no owning records. NativeCircles receives six stack Singles. SphereBox native result is an enum byte, explicitly compared to icOutside. Getter Self EAX; SetBox Self EAX,const record EDX.",
+ "result":"Boolean AL for predicates; Single ST0 for axes; SetBox procedure.",
+ "ownership":"All views and owner/partition/matrix pointers are borrowed. Unmanaged temporary vector3/4, box, rectangle and sphere values are source-owned stack records. No allocation/destruction or managed ownership inferred. Native data/VMT remain external.",
+ "unknowns":[],
+ "deferred":[{"va":"0081F0EC","attempts":2,"reason":"source frame slots produce77 bytes versus native75; no further register/frame search"}]
+}
