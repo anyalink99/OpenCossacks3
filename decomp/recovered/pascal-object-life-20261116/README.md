@@ -54,13 +54,22 @@ From the repository root, with a current nonconflicting shared claim:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/object-life-20261116/verify.py
-python decomp/experiments/network-sockets-20261115/checkpoint.py validate --claim CLAIM_UUID --cache C:/cossacks-deep/.local/v54final --storage C:/cossacks-deep/.local/life-checkpoint --workers 4
+python decomp/experiments/network-sockets-20261115/checkpoint.py validate --claim CLAIM_UUID --cache C:/cossacks-deep/.local/v54final --storage C:/cossacks-deep/.local/vl --workers 4
 ```
 
 The verifier freshly compiles the Pascal, checks detailed MAP source lines,
 complete CFG bounds, retained ABI/data/layout identities, exact replay and interval
 ownership. The checkpoint builds the full EXE and checks the whole image against
 the pinned original while preserving historical proof inputs.
+
+The full checkpoint passed on code commit
+`0f2fd867bfb702f56bc727df470a617cea3e26fa` on 16 November 2026. The complete
+5,768,048-byte EXE was byte-exact, SHA-256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+Both new verifiers (this increment and the preceding local SynEdit increment)
+passed in isolated snapshots. The owned execution receipt is
+`.local/vl/validation-be5acf96-18f9-4e1a-a573-cf5fdab20b14/.local/fast119/execution-59e67a48061743b3be5f9919874f59b7.json`.
+The subsequent documentation correction changes no compiled input or frozen proof.
 
 For a deliberate behavior edit, copy the project into an owned experiment, change
 the relevant Pascal method and use the repository's modification build profile
