@@ -2,8 +2,8 @@
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
 
-Состояние исходников: **13 ноября 2026**, после этапа 96 и интеграции GUI cursor policy/refresh.
-Счётчики сверены с [accepted ledger](recovery/accepted.json) 13 ноября.
+Состояние исходников: **15 ноября 2026**, после 27 подключённых слоёв быстрого прохода97–109.
+Счётчики сверены с [accepted ledger](recovery/accepted.json) 15 ноября.
 
 ## Конечная цель: сборка без фрагментов оригинального EXE
 
@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 7 703 | 857 779 | 28,618790908% |
+| Pascal в основной сборке | 8 426 | 905 989 | 30,227261050% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **7 783** | **862 605** | **28,779804742%** |
+| **Всего Pascal без повторов** | **8 506** | **910 815** | **30,388274883%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
-Дополнительно доказаны **14 189 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **876 794 байт**. Внеиндексные байты исключены из процента.
-7 725 из 7 783 тел пересекают индекс; остальные имеют отдельное доказательство
+Дополнительно доказаны **14 392 байт вне индекса**. Полный объём доказанных
+Pascal-интервалов — **925 207 байт**. Внеиндексные байты исключены из процента.
+8 448 из 8 506 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -94,6 +94,8 @@ Pascal-исходниками. Перенос уже доказанного те
 | [Позиция GUI scrollbar](decomp/recovered/pascal-gui-scroll-position/README.md), [source-owned zero](decomp/recovered/pascal-gui-scroll-data/README.md) | Два полных scalar-тела /256 indexed bytes; getter/setter, обе оси и clamping; source/MAP/CFG/ABI, полный EXE и правка выбора оси с owned CPU fixtures. Новый путь генерирует четыре байта comparison zero из Pascal до ASM/replay; прирост покрытия 0 | Native GUI lookup/lifetime/events и естественное rendering; borrowed prefix не является owning-типом. На текущем хосте graphics preflight: GDI Generic/OpenGL 1.1 без shader/framebuffer API; реальный input/rendering ещё не проверен |
 
 | [Политика и обновление GUI cursor](decomp/recovered/pascal-gui-cursor-scalars/README.md) | Восемь полных тел /402 indexed bytes; scalar API, поиск в каталоге, attachment и Refresh; Pascal/MAP/CFG/replay, полный baseline и правка одного branch byte; 102 scalar и76 связанных source CPU вызовов на политику | Native host/material/visibility services, VMT/data, owning lifetime и rendering; настоящая игра и функции из mapped EXE этим стендом не исполнялись |
+
+| [Быстрый точный проход97–109](decomp/recovered/FAST_RECOVERY_20261115.md) | 723 новых Pascal-тела /48 210 indexed bytes в 27 слоях; игровые функции и исходные Delphi7 RTL/VCL. Свежие source/MAP/CFG/replay, ABI и ownership proofs | Публикация этой общей точки требует одного точного полного EXE и сверки ledger. Behavior/edit fixtures и историческая полная валидация по поручению пропущены. Native data/VMT/lifetime и игровые сценарии остаются открыты |
 
 Импорт моделей, навигация, OSW, списки, ресурсы и другие принятые объёмы
 перечислены со ссылками в [истории восстановления](docs/RECOVERY_HISTORY.md).
