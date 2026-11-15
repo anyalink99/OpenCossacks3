@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "00762F84 supplies TFowGrid/TFadeGrid assignment Self EAX,source EDX. 007644CC calls UpdateAll and TLosCell visibility; visibility returns Single ST0. Native Resize007622C4/00762DF8 call FreeCells then SetCount with Integer EDX; native allocation uses four-byte object-pointer cells. UpdateStep returns Boolean AL. Full disassembly shows eight-byte Time assignments, virtual list Assign slot+8, Int64 counter/frequency values and Double timing+28.",
+  "ownership": "Borrowed views over native grids/cells/lists. FreeCells deliberately frees native cell instances using native TObject.Free, leaving stale array entries until retained Resize completes; it does not free source-view allocations. SetCount uses original RTL ReallocMem and does not construct entries. No owning source class/VMT is installed.",
+  "unknowns": [],
+  "deferred": [
+    {
+      "va": 7744904,
+      "reason": "Fade-grid Assign differs in register allocation after initial probe and one local/with correction; not installed or credited."
+    }
+  ]
+}
