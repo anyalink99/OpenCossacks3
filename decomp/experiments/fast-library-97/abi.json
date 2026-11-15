@@ -1,0 +1,12 @@
+{
+ "schema":1,
+ "vas":["004A9254","004A9348","004A9728","004A9770","004A9F98"],
+ "basis":"caller",
+ "references":"Native callers 004CBFB4 and00827814 to004A9254;008263A0 and00826FA0 to004A9348 establish paired sort ranges/lists. ArrayAffineVectorDeleteByRange and007ACAF4 call004A9728; ArrayAffineVectorSwap,004A917C,004A97EC,007E52A4,0084757C call004A9770.004A9F74 forwards the matrix parameter to004A9F98. Native complete instructions preserve signed key comparisons, byte strides, word register/stack ABI and the matrix hidden-result record. Bundled 2003 VectorLists.pas FastQuickSortLists and Exchange/Transform give the independent Pascal algorithm/layout reference; no class names are inferred solely from a masked match.",
+ "parameters":"D7 register convention. FastSort: StartIndex EAX,EndIndex EDX,borrowed key-list ECX,borrowed paired-object list on stack. Key pointer+24, object list pointer+8, signed32-bit key comparisons. DeleteRange: Self EAX,index EDX,unsigned count ECX (native JBE zero test), element width Self+20, base pointer+1C, count+8. Exchange: Self EAX and signed indices EDX/ECX. Transform: Self EAX, const64-byte matrix EDX; each list value is a12-byte Single vector; native helper returns through compiler hidden ECX storage.",
+ "result":"Procedures; no incidental register return is part of the API. Native BufferItem returns borrowed pointer EAX. Matrix transform helper returns12-byte vector through hidden output pointer.",
+ "ownership":"All views and buffers borrowed, no construction/free/copy as owning objects. Sorting mutates paired arrays in place. Delete/Exchange preserve native preconditions (valid ranges/storage); no extra bounds checks. Native scratch buffer ownership remains with original list. Native transform, scratch buffer allocation and System.Move retain explicit fixed-address bindings.",
+ "unknowns":[],
+ "deferred":["004A962C","004A9D04","004A9D4C","004AA38C","004AA480","004AA598","004AA5D0","004AA958"],
+ "defer_reason":"Register/CSE allocation differs after initial source plus one targeted correction; no source credit and no further variants in this batch."
+}
