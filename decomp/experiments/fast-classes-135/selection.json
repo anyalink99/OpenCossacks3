@@ -1,0 +1,183 @@
+{
+  "excluded": [
+    {
+      "reason": "upstream ASM excluded",
+      "symbol": "Classes.GetFieldClassTable",
+      "va": 4342156
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.ReturnAddr",
+      "va": 4344912
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TList.Error",
+      "va": 4344972
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "Classes.TCollection.GetAttr",
+      "va": 4349360
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.GetUltimateOwner",
+      "va": 4350220
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.ReturnAddr",
+      "va": 4344912
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TStream.Seek",
+      "va": 4357664
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.THandleStream.SetSize",
+      "va": 4358464
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "Classes.TReader.SkipSetBody",
+      "va": 4370212
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TWriter.WriteInteger",
+      "va": 4375096
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.TComponent.HasParent",
+      "va": 4384704
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.TComponent.GetParentComponent",
+      "va": 4384752
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.Point",
+      "va": 4339328
+    }
+  ],
+  "selected": [
+    {
+      "indexed_bytes": 129,
+      "profile": "ordinary",
+      "size": 136,
+      "symbol": "Classes.TClassFinder.GetClass",
+      "va": 4342020
+    },
+    {
+      "indexed_bytes": 70,
+      "profile": "ordinary",
+      "size": 84,
+      "symbol": "Classes.GetClass",
+      "va": 4342276
+    },
+    {
+      "indexed_bytes": 29,
+      "profile": "ordinary",
+      "size": 29,
+      "symbol": "Classes.FindClass",
+      "va": 4342360
+    },
+    {
+      "indexed_bytes": 76,
+      "profile": "ordinary",
+      "size": 76,
+      "symbol": "Classes.UnRegisterModuleClasses",
+      "va": 4342504
+    },
+    {
+      "indexed_bytes": 76,
+      "profile": "ordinary",
+      "size": 76,
+      "symbol": "Classes.StartClassGroup",
+      "va": 4342580
+    },
+    {
+      "indexed_bytes": 78,
+      "profile": "ordinary",
+      "size": 92,
+      "symbol": "Classes.ActivateClassGroup",
+      "va": 4342740
+    },
+    {
+      "indexed_bytes": 115,
+      "profile": "ordinary",
+      "size": 122,
+      "symbol": "Classes.FindIntToIdent",
+      "va": 4343020
+    },
+    {
+      "indexed_bytes": 115,
+      "profile": "ordinary",
+      "size": 122,
+      "symbol": "Classes.FindIdentToInt",
+      "va": 4343144
+    },
+    {
+      "indexed_bytes": 162,
+      "profile": "ordinary",
+      "size": 169,
+      "symbol": "Classes.RemoveFixupReferences",
+      "va": 4361828
+    },
+    {
+      "indexed_bytes": 112,
+      "profile": "ordinary",
+      "size": 124,
+      "symbol": "Classes.RemoveGlobalFixup",
+      "va": 4362760
+    },
+    {
+      "indexed_bytes": 96,
+      "profile": "ordinary",
+      "size": 108,
+      "symbol": "Classes.WriteIntProp",
+      "va": 4377612
+    },
+    {
+      "indexed_bytes": 22,
+      "profile": "ordinary",
+      "size": 22,
+      "symbol": "Classes.DoneThreadSynchronization",
+      "va": 4381676
+    },
+    {
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "Classes.ResetSyncEvent",
+      "va": 4381700
+    },
+    {
+      "indexed_bytes": 26,
+      "profile": "ordinary",
+      "size": 26,
+      "symbol": "Classes.WaitForSyncEvent",
+      "va": 4381712
+    },
+    {
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "Classes.SignalSyncEvent",
+      "va": 4381740
+    },
+    {
+      "indexed_bytes": 69,
+      "profile": "ordinary",
+      "size": 69,
+      "symbol": "Classes.SetIntIdent",
+      "va": 4367388
+    }
+  ]
+}
