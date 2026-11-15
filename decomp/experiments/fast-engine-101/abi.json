@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "vas": ["007BFC9C", "007BFD90", "007BFDCC", "007BFE68", "007BFEC4", "007BFED8", "007BFF48", "007BFF98"],
+  "basis": "native caller and callee inspection",
+  "references": "GroupGetRadiusByHandle calls 007BFC9C and consumes ST0. Radius calls 007BE1C0/007BE2AC/007BE398 with Self EAX and hidden 12-byte result EDX, distance 004A3910 with EAX/EDX vector addresses. 007D3D98 calls NotifyIndex and NotifyTrack; the unused actor EDX and index/identifier ECX are retained. Native 007D3118 compares EDX identifier against rounded node data, so this is Integer, not a managed string. RemoveTrack is called by 007B1DF0 and GameObjectMyTrackPointClear; native 007D1968 returns AL, 007D5A2C returns a node pointer. GroupSetDirectPosAndDirByHandle passes two vector pointers EDX/ECX. SetGroupVisibleByHandle passes Boolean DL; the body invokes actor VMT+38 with DL. GroupSetPositionTrackNodesByHandle supplies borrowed target EDX and path ECX; native 007B55D0 receives Self/from/to in registers and Single margin on stack, while 007E5AA4 receives path/group/from in registers and target pointer on stack.",
+  "parameters": "Delphi 7 register ABI. Self EAX. Scalars and borrowed pointers EDX/ECX. SetDirect const vector inputs are pointers; all target positions are const unmanaged vector3 views. ResetTrack retains unused Integer EDX for its callers, then calls group restart with +158. Loop collection +10: items +8 and count +C. Actor track +CC: current index +44; returned node identifier +10.",
+  "result": "Radius Single ST0; seven procedures have no result. Boundary helpers retain integer, pointer and Boolean return classes shown by their callers.",
+  "ownership": "All object views, VMTs, actor arrays and vector-list/path objects are borrowed. Radius owns unmanaged stack vectors and floating temporaries only. No allocation, managed-field copy, destruction or ownership transfer is inferred. WorkingVectors is cleared after native path operations.",
+  "unknowns": [],
+  "scope_limits": "State188/State18C meaning is unresolved beyond exact 32-bit clears. Geometry helper names describe apparent roles; source proof establishes their register and memory contracts. Full-image, engine behavior and edited behavior are pending.",
+  "outcome": "8 of 8 candidates matched first source compile; no retries or deferred candidates."
+}
