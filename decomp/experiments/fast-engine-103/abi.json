@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "vas": [
+    "007D3060",
+    "007D3118",
+    "007D5AF0",
+    "007D5B88"
+  ],
+  "basis": "native caller and callee inspection",
+  "references": "007D3060 called by007D1DAC,007D31F8,007D3D98 uses modeByteAL and signed current/bound indices. 007D3118 caller007BFDCC passes IdentifierEDX, and the body converts signed node+10 to Single before nativeRound004A6A5C, comparing IntegerEAX. 007D5AF0 callers007D2144,007D40E8,007D5C00 supply stackSingle; body ret4, unused EDX/ECX are not arguments. 007D5B88 callers007D383C,007D3D98 likewise use stackSingle. Native segment getters00872228/00872130 return IntegerEAX/borrowedSegmentEAX, SelfEAX/indexEDX. Inspected x87 comparisons determine order and strictness, including lower<=time<upper.",
+  "parameters": "SelfEAX; FindIndex IntegerEDX. Time methods Single stack32, ret4. CurrentIndex+44 Integer, node collection+C/count+C, node identifier+10 Integer, segment set+EC with min/max+18/+1C, current segment+104 with min/max+C/+28, AlwaysSelect+108 Boolean and selected time+10C Single. Current time+30 Single.",
+  "result": "NextIndex and FindIndex IntegerEAX; time setters procedures",
+  "ownership": "All class and node/segment list views borrowed. No allocations or owned records. IndexEvent/FirstEvent fields are borrowed managed AnsiStrings, recognized through existing NativeABI863A38 constAnsiString boundary and native forwarding7CA310/7CA2FC. No managed fields are written by installed methods and these partial class views must not be allocated/destroyed.",
+  "unknowns": [],
+  "deferred": [
+    {
+      "va": "007D1DAC",
+      "attempts": 2,
+      "reason": "Initial114vs116bytes; correction reused Value and recognized constAnsiString notifications, but same-length register comparison still differs. Removed from installed API/source; no more search."
+    }
+  ],
+  "outcome": "Three first-pass matches and one correction from combined segment test to nested native control-flow; four full exact bodies536bytes"
+}
