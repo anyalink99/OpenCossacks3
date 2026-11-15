@@ -126,7 +126,7 @@ def run(prepare_carrier=None):
  pp=prove_body(cc,ca,c,nr,na,n,{})
  callback=dict(va=na,symbol='TntClasses.CompareComponentHelperToTarget',profile='ordinary',indexed_bytes=0,size=len(nr),compiled_va=ca,code=cc.hex(),native=nr.hex(),graph=cgraph,native_graph=ngraph,patches=pp,source_owner=net.source_owner(source,'TntClasses.CompareComponentHelperToTarget',text,c,ca,len(cc)))
  bindings[ca]=na
- 
+
  bounds={at:q for unit in sorted({name.split('.')[0] for name in names if name.startswith('Tnt')}) for at,q in code_symbols(text,c,unit,allow_methods=True).items()}
  rows=[]
  for spec in read(EXP/'selection.json'):
