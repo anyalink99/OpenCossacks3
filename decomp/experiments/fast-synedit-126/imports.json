@@ -1,0 +1,57 @@
+[
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "GetClipBox",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetClipBox",
+    "va": 4228516
+  },
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "GetObjectA",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetObject",
+    "va": 4228612
+  },
+  {
+    "evidence": [
+      {
+        "dll": "imm32.dll",
+        "entry": "ImmGetContext",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Imm.ImmGetContext",
+    "va": 4435816
+  },
+  {
+    "evidence": [
+      {
+        "dll": "imm32.dll",
+        "entry": "ImmReleaseContext",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Imm.ImmReleaseContext",
+    "va": 4435824
+  },
+  {
+    "evidence": [
+      {
+        "dll": "imm32.dll",
+        "entry": "ImmSetCompositionFontA",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Imm.ImmSetCompositionFont",
+    "va": 4435840
+  }
+]

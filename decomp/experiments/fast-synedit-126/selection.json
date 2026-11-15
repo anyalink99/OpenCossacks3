@@ -1,0 +1,453 @@
+{
+  "excluded": [
+    {
+      "reason": "indistinguishable native alias",
+      "symbol": "SynEditMiscClasses.TSynMethodChain.Create",
+      "va": 9063364
+    },
+    {
+      "reason": "indistinguishable native alias",
+      "symbol": "SynEditMiscClasses.TSynEditMarkList.Create",
+      "va": 9063364
+    },
+    {
+      "reason": "Independent native owner differs",
+      "symbol": "SynEditMiscClasses.TSynNotifyEventChain.CreateEx",
+      "va": 9064140
+    },
+    {
+      "reason": "Independent native owner differs",
+      "symbol": "SynEdit.TCustomSynEdit.SetSearchEngine",
+      "va": 9159760
+    }
+  ],
+  "selected": [
+    {
+      "indexed_bytes": 130,
+      "profile": "ordinary",
+      "size": 130,
+      "symbol": "SynEdit.SetDrawingColors",
+      "va": 9102968
+    },
+    {
+      "indexed_bytes": 732,
+      "profile": "ordinary",
+      "size": 748,
+      "symbol": "SynEdit.PaintToken",
+      "va": 9103132
+    },
+    {
+      "indexed_bytes": 972,
+      "profile": "ordinary",
+      "size": 972,
+      "symbol": "SynEdit.PaintHighlightToken",
+      "va": 9104016
+    },
+    {
+      "indexed_bytes": 571,
+      "profile": "ordinary",
+      "size": 585,
+      "symbol": "SynEdit.TCustomSynEdit.SetBlockEnd",
+      "va": 9110532
+    },
+    {
+      "indexed_bytes": 83,
+      "profile": "ordinary",
+      "size": 83,
+      "symbol": "SynEdit.TCustomSynEdit.MBCSGetSelRangeInLineWhenColumnSelectionMode",
+      "va": 9146304
+    },
+    {
+      "indexed_bytes": 44,
+      "profile": "ordinary",
+      "size": 44,
+      "symbol": "SynEdit.TCustomSynEdit.SetFocus",
+      "va": 9146588
+    },
+    {
+      "indexed_bytes": 179,
+      "profile": "ordinary",
+      "size": 193,
+      "symbol": "SynEdit.ToggleCase",
+      "va": 9149408
+    },
+    {
+      "indexed_bytes": 265,
+      "profile": "ordinary",
+      "size": 279,
+      "symbol": "SynEdit.TCustomSynEdit.DisplayToBufferPos",
+      "va": 9158824
+    },
+    {
+      "indexed_bytes": 90,
+      "profile": "ordinary",
+      "size": 90,
+      "symbol": "SynEdit.TCustomSynEdit.PluginsAfterPaint",
+      "va": 9159468
+    },
+    {
+      "indexed_bytes": 68,
+      "profile": "constructor",
+      "size": 68,
+      "symbol": "SynEditHighlighter.TSynHighlighterList.Create",
+      "va": 9049780
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+      "va": 9076376
+    },
+    {
+      "indexed_bytes": 67,
+      "profile": "constructor",
+      "size": 67,
+      "symbol": "SynEditMiscClasses.TSynSelectedColor.Create",
+      "va": 9060496
+    },
+    {
+      "indexed_bytes": 86,
+      "profile": "constructor",
+      "size": 86,
+      "symbol": "SynEditMiscClasses.TSynBookMarkOpt.Create",
+      "va": 9062132
+    },
+    {
+      "indexed_bytes": 111,
+      "profile": "ordinary",
+      "size": 111,
+      "symbol": "SynEditMiscClasses.TSynMethodChain.Add",
+      "va": 9063188
+    },
+    {
+      "indexed_bytes": 156,
+      "profile": "ordinary",
+      "size": 156,
+      "symbol": "SynEditMiscClasses.TSynMethodChain.Remove",
+      "va": 9063904
+    },
+    {
+      "indexed_bytes": 91,
+      "profile": "constructor",
+      "size": 91,
+      "symbol": "SynEditSearch.TSynEditSearch.Create",
+      "va": 9176636
+    },
+    {
+      "indexed_bytes": 218,
+      "profile": "ordinary",
+      "size": 218,
+      "symbol": "SynEditSearch.TSynEditSearch.InitShiftTable",
+      "va": 9176872
+    },
+    {
+      "indexed_bytes": 105,
+      "profile": "ordinary",
+      "size": 105,
+      "symbol": "SynEditSearch.TSynEditSearch.FindFirst",
+      "va": 9177668
+    },
+    {
+      "indexed_bytes": 75,
+      "profile": "constructor",
+      "size": 75,
+      "symbol": "SynEditTextBuffer.TSynEditFiler.Create",
+      "va": 9066092
+    },
+    {
+      "indexed_bytes": 96,
+      "profile": "ordinary",
+      "size": 108,
+      "symbol": "SynEditTextBuffer.ListIndexOutOfBounds",
+      "va": 9066728
+    },
+    {
+      "indexed_bytes": 76,
+      "profile": "constructor",
+      "size": 76,
+      "symbol": "SynEditTextBuffer.TSynEditStringList.Create",
+      "va": 9066836
+    },
+    {
+      "indexed_bytes": 53,
+      "profile": "ordinary",
+      "size": 53,
+      "symbol": "SynEditTextBuffer.TSynEditStringList.PutObject",
+      "va": 9070208
+    },
+    {
+      "indexed_bytes": 53,
+      "profile": "ordinary",
+      "size": 53,
+      "symbol": "SynEditTextBuffer.TSynEditStringList.PutRange",
+      "va": 9070264
+    },
+    {
+      "indexed_bytes": 86,
+      "profile": "constructor",
+      "size": 86,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.Create",
+      "va": 9070856
+    },
+    {
+      "indexed_bytes": 54,
+      "profile": "ordinary",
+      "size": 54,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.Clear",
+      "va": 9071384
+    },
+    {
+      "indexed_bytes": 59,
+      "profile": "ordinary",
+      "size": 59,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.EnsureMaxEntries",
+      "va": 9071520
+    },
+    {
+      "indexed_bytes": 31,
+      "profile": "ordinary",
+      "size": 31,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.PeekItem",
+      "va": 9071604
+    },
+    {
+      "indexed_bytes": 47,
+      "profile": "ordinary",
+      "size": 47,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.PopItem",
+      "va": 9071636
+    },
+    {
+      "indexed_bytes": 51,
+      "profile": "ordinary",
+      "size": 51,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.PushItem",
+      "va": 9071684
+    },
+    {
+      "indexed_bytes": 20,
+      "profile": "ordinary",
+      "size": 20,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.SetMaxUndoActions",
+      "va": 9071736
+    },
+    {
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "size": 36,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+      "va": 9071768
+    },
+    {
+      "indexed_bytes": 17,
+      "profile": "ordinary",
+      "size": 17,
+      "symbol": "SynHighlighterPas.TSynPasSyn.GetLanguageName",
+      "va": 9176088
+    },
+    {
+      "indexed_bytes": 120,
+      "profile": "ordinary",
+      "size": 120,
+      "symbol": "SynEdit.TCustomSynEdit.ProperSetLine",
+      "va": 9159560
+    },
+    {
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "SynEdit.TCustomSynEdit.BeginUndoBlock",
+      "va": 9143360
+    },
+    {
+      "indexed_bytes": 58,
+      "profile": "ordinary",
+      "size": 58,
+      "symbol": "SynEdit.TCustomSynEdit.RowToLine",
+      "va": 9162332
+    },
+    {
+      "indexed_bytes": 15,
+      "profile": "ordinary",
+      "size": 15,
+      "symbol": "SynEditMiscClasses.TSynNotifyEventChain.Remove",
+      "va": 9064216
+    },
+    {
+      "indexed_bytes": 15,
+      "profile": "ordinary",
+      "size": 15,
+      "symbol": "SynEditMiscClasses.TSynNotifyEventChain.Add",
+      "va": 9064124
+    },
+    {
+      "indexed_bytes": 255,
+      "profile": "ordinary",
+      "size": 255,
+      "symbol": "SynEdit.TCustomSynEdit.DecPaintLock",
+      "va": 9092784
+    },
+    {
+      "indexed_bytes": 95,
+      "profile": "ordinary",
+      "size": 95,
+      "symbol": "SynEdit.TCustomSynEdit.WMImeNotify",
+      "va": 9095772
+    },
+    {
+      "indexed_bytes": 225,
+      "profile": "ordinary",
+      "size": 240,
+      "symbol": "SynEdit.TCustomSynEdit.ScanFrom",
+      "va": 9121408
+    },
+    {
+      "indexed_bytes": 166,
+      "profile": "ordinary",
+      "size": 166,
+      "symbol": "SynEdit.TCustomSynEdit.ListInserted",
+      "va": 9121884
+    },
+    {
+      "indexed_bytes": 115,
+      "profile": "ordinary",
+      "size": 115,
+      "symbol": "SynEdit.LastCharInRow",
+      "va": 9152568
+    },
+    {
+      "indexed_bytes": 107,
+      "profile": "ordinary",
+      "size": 107,
+      "symbol": "SynEdit.CaretInLastRow",
+      "va": 9153092
+    },
+    {
+      "indexed_bytes": 51,
+      "profile": "ordinary",
+      "size": 51,
+      "symbol": "SynEdit.FirstCharInRow",
+      "va": 9153200
+    },
+    {
+      "indexed_bytes": 127,
+      "profile": "ordinary",
+      "size": 127,
+      "symbol": "SynEdit.TCustomSynEdit.SetInternalDisplayXY",
+      "va": 9162392
+    },
+    {
+      "indexed_bytes": 108,
+      "profile": "ordinary",
+      "size": 108,
+      "symbol": "SynEditKeyCmds.TSynEditKeyStrokes.FindKeycode",
+      "va": 9076032
+    },
+    {
+      "indexed_bytes": 135,
+      "profile": "ordinary",
+      "size": 135,
+      "symbol": "SynEditKeyCmds.TSynEditKeyStrokes.FindKeycode2",
+      "va": 9076140
+    },
+    {
+      "indexed_bytes": 100,
+      "profile": "ordinary",
+      "size": 100,
+      "symbol": "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2",
+      "va": 9076276
+    },
+    {
+      "indexed_bytes": 42,
+      "profile": "ordinary",
+      "size": 42,
+      "symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetBookmarkImages",
+      "va": 9062316
+    },
+    {
+      "indexed_bytes": 163,
+      "profile": "ordinary",
+      "size": 163,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.Assign",
+      "va": 9070996
+    },
+    {
+      "indexed_bytes": 78,
+      "profile": "ordinary",
+      "size": 78,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.EndBlock",
+      "va": 9071440
+    },
+    {
+      "indexed_bytes": 90,
+      "profile": "ordinary",
+      "size": 90,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.SetInitialState",
+      "va": 9071844
+    },
+    {
+      "indexed_bytes": 41,
+      "profile": "ordinary",
+      "size": 41,
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.GetInitialState",
+      "va": 9071936
+    },
+    {
+      "indexed_bytes": 131,
+      "profile": "ordinary",
+      "size": 131,
+      "symbol": "SynEdit.TCustomSynEdit.SetCaretAndSelection",
+      "va": 9148732
+    },
+    {
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "SynEdit.TCustomSynEdit.EndUndoBlock",
+      "va": 9143372
+    },
+    {
+      "indexed_bytes": 21,
+      "profile": "ordinary",
+      "size": 21,
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.UnhookAttrChangeEvent",
+      "va": 9055160
+    },
+    {
+      "indexed_bytes": 21,
+      "profile": "ordinary",
+      "size": 21,
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.HookAttrChangeEvent",
+      "va": 9054908
+    },
+    {
+      "indexed_bytes": 66,
+      "profile": "ordinary",
+      "size": 66,
+      "symbol": "SynEdit.TCustomSynEdit.ComputeCaret",
+      "va": 9090420
+    },
+    {
+      "indexed_bytes": 164,
+      "profile": "ordinary",
+      "size": 177,
+      "symbol": "SynEdit.TCustomSynEdit.SelectAll",
+      "va": 9109848
+    },
+    {
+      "indexed_bytes": 176,
+      "profile": "ordinary",
+      "size": 176,
+      "symbol": "SynEdit.TCustomSynEdit.TranslateKeyCode",
+      "va": 9131812
+    },
+    {
+      "indexed_bytes": 224,
+      "profile": "ordinary",
+      "size": 238,
+      "symbol": "SynEdit.TCustomSynEdit.SetSelLength",
+      "va": 9160420
+    }
+  ]
+}
