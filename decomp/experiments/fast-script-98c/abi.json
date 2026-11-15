@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "vas": [
+    "0x7609a4",
+    "0x760b5c"
+  ],
+  "basis": "caller",
+  "references": "GameObjectGetOrCreateEffectFXManagerByHandle00656634 has published DWS signature Integer handle,const managername,key:String; its instructions pass collection EAX,validated game object EDX,name ECX,key stack to007609A4. Native007609A4/00760B5C complete instructions inspect FindNative result/Kind AL, nine create/find paths, class-compatible TObject.Free00404574, and method Code/Data callback stores +40/+44 or+120/+124.",
+  "parameters": "D7 Self EAX,borrowed object Owner EDX,const AnsiString ManagerName ECX,const Key on stack4; result borrowed engine effect EAX for create, delete procedure ret4.",
+  "result": "Create returns existing/created native effect or nil while inactive/name absent/type unsupported. Delete has no result.",
+  "ownership": "Native factory/find services own creation and membership; deletion calls actual TObject.Free on returned engine effect, not a newly allocated source borrowed view. Source classes supply layouts/method ABI only. Native callback bodies are retained and their anchors never installed.",
+  "unknowns": []
+}
