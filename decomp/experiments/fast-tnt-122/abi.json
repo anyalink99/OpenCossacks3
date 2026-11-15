@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "vas": [
+    "008D4038",
+    "008D4068",
+    "008D409C",
+    "008E1770",
+    "008DCA24",
+    "008DCA58",
+    "008DCE60",
+    "008DD3F8",
+    "008D3DD8",
+    "008D3F9C",
+    "008DD960",
+    "008DE62C",
+    "008D4DE8"
+  ],
+  "retained_globals": "OSVERSIONINFO/GetVersionExA field stores and complete four-flag Tnt initializer independently establish typed native global storage; no data/source credit.",
+  "runtime": "Complete 14-byte WStrToPWChar intrinsic includes 2-byte inline empty UTF16 data; both paths accounted for, dependency only.",
+  "ownership": "Unchanged original source, strict full CFG and replay; explicit native bounds; no overlapping owner."
+}
