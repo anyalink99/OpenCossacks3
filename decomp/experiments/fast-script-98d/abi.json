@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "GameObjectGetOrCreateEffectFXSourceByHandle calls 00761BF8 with collection EAX, owner EDX, source-name ECX,key stack4. Its callee 00761960 has item Self EAX,owner EDX,key ECX. Complete instructions establish TCollectionItem base +4 Collection, SourceID+C, SourceName+10, ManagerName+14,nine backend pointers+18..38. SetSourceName calls vtable+C with Self EAX,const string EDX, including duplicate fourth/fifth notifications. Assign callers 0076147C pass matching object pointers.",
+  "ownership": "Borrowed source item/collection/backend views. No source view allocation or destruction. Native source-library lookup, effect creation/apply retain ownership. Metadata and virtual anchors are not installed.",
+  "unknowns": []
+}
