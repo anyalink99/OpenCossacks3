@@ -1,0 +1,84 @@
+{
+  "excluded": [
+    {
+      "reason": "upstream ASM excluded",
+      "symbol": "SysUtils.SameText",
+      "va": 4242992
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "SysUtils.FileCreate",
+      "va": 4246916
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "SysUtils.FileCreate",
+      "va": 4246952
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "SysUtils.FileSeek",
+      "va": 4247048
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "SysUtils.FindClose",
+      "va": 4247492
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "SysUtils.DeleteFile",
+      "va": 4247520
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "SysUtils.ExtractFileDrive",
+      "va": 4247852
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "SysUtils.GetTime",
+      "va": 4255732
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "SysUtils.LCIDToCodePage",
+      "va": 4267560
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "SysUtils.Supports",
+      "va": 4270888
+    }
+  ],
+  "selected": [
+    {
+      "indexed_bytes": 476,
+      "profile": "ordinary",
+      "size": 476,
+      "symbol": "SysUtils.ScanTime",
+      "va": 4260528
+    },
+    {
+      "indexed_bytes": 51,
+      "profile": "ordinary",
+      "size": 51,
+      "symbol": "SysUtils.TryStrToTime",
+      "va": 4261080
+    },
+    {
+      "indexed_bytes": 110,
+      "profile": "ordinary",
+      "size": 110,
+      "symbol": "SysUtils.InitPlatformId",
+      "va": 4265444
+    },
+    {
+      "indexed_bytes": 30,
+      "profile": "ordinary",
+      "size": 30,
+      "symbol": "SysUtils.CheckWin32Version",
+      "va": 4265556
+    }
+  ]
+}
