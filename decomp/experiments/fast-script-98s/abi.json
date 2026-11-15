@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "755F30 establishes member Self EAX,X EDX,Y ECX, Boolean enabled stack and getter Integer EAX. Existing81 grid/collision-cell/pattern-map types reused. Context Map+8,Grid+14 and borrowed pattern Owner+4. Getter reads BaseTag+1C only within strict centered bounds. Out-of-range getter original result is unspecified; compatibility preserves that behavior.",
+  "ownership": "Borrowed pattern/context/grid/map/cell graph; no allocation or managed ownership. Map enabled setter explicitly resolves accepted764E04 source with zero repeated credit.",
+  "unknowns": []
+}
