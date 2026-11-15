@@ -1,0 +1,481 @@
+{
+  "selected": [
+    {
+      "symbol": "TntWideStrings.TWideStrings.LoadFromStream",
+      "va": 9271252,
+      "size": 186
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.SetTextStr",
+      "va": 9272344,
+      "size": 233
+    },
+    {
+      "symbol": "TntClasses.GetSyncedWideString",
+      "va": 9267184,
+      "size": 103
+    },
+    {
+      "symbol": "TntSystem.UTF8ToWideString",
+      "va": 9324088,
+      "size": 18
+    },
+    {
+      "symbol": "TntSystem.WideStringToUTF8",
+      "va": 9324068,
+      "size": 18
+    },
+    {
+      "symbol": "TntSystem.Addr_System_LoadResString",
+      "va": 9326796,
+      "size": 6
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.Exchange",
+      "va": 9300964,
+      "size": 336
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.Move",
+      "va": 9301504,
+      "size": 247
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "TntActnList.TCustomActionHelper.SettingNewCaption",
+      "va": 9275492,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntActnList.TCustomActionHelper.SettingNewHint",
+      "va": 9275804,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TAnsiStringsForWideStringsAdapter.Clear",
+      "va": 9262112,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TAnsiStringsForWideStringsAdapter.GetObject",
+      "va": 9262480,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TAnsiStringsForWideStringsAdapter.PutObject",
+      "va": 9262492,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.Add",
+      "va": 9264980,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.ExchangeItems",
+      "va": 9265412,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.Find",
+      "va": 9265448,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.GetCapacity",
+      "va": 9265620,
+      "reason": "stub_or_identity_no_source_credit"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.GetCount",
+      "va": 9265624,
+      "reason": "stub_or_identity_no_source_credit"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.Grow",
+      "va": 9265668,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.Insert",
+      "va": 9266016,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.QuickSort",
+      "va": 9266392,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.TTntStringList.SetCapacity",
+      "va": 9266540,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.AutoDetectCharacterSet",
+      "va": 9266724,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntClasses.FindSortedListByTarget",
+      "va": 9267084,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntControls.TntControl_IsCaptionStored",
+      "va": 9316788,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntControls.TntControl_IsHintStored",
+      "va": 9317644,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntControls.IsTextMessage",
+      "va": 9318164,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntControls.RestoreWMCharMsg",
+      "va": 9318236,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntControls.GetWideCharFromWMCharMsg",
+      "va": 9318264,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntControls.SameWndMethod",
+      "va": 9319012,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntMenus.WideGetKeyboardChar",
+      "va": 9309572,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntMenus.WideGetHotkeyPos",
+      "va": 9310104,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntMenus.TTntMenuItem.InitiateAction",
+      "va": 9311452,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntMenus.TTntMenuItem.IsCaptionStored",
+      "va": 9311488,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntMenus.TTntMenuItem.IsHintStored",
+      "va": 9311908,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntMenus.NativeMenuTypeIsString",
+      "va": 9312020,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TntCustomEdit_GetPasswordChar",
+      "va": 9293140,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomEdit.GetPasswordChar",
+      "va": 9293516,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntComboBoxStrings.GetCount",
+      "va": 9294016,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntComboBoxStrings.GetObject",
+      "va": 9294272,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntComboBoxStrings.Delete",
+      "va": 9294692,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntComboBoxStrings.SetUpdateState",
+      "va": 9294824,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.CallDefaultWindowProc",
+      "va": 9295472,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.DoWideKeyPress",
+      "va": 9295612,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TntCombo_BeforeKeyPress",
+      "va": 9296960,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TntCombo_AfterKeyPress",
+      "va": 9296980,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TntComboBox_AddItem",
+      "va": 9297116,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomComboBox.GetItems",
+      "va": 9299732,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomComboBox.SetItems",
+      "va": 9299740,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomComboBox.GetAutoComplete_PreserveDataEntryCase",
+      "va": 9299824,
+      "reason": "stub_or_identity_no_source_credit"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomComboBox.AddItem",
+      "va": 9299868,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.GetListBox",
+      "va": 9300004,
+      "reason": "stub_or_identity_no_source_credit"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.SetListBox",
+      "va": 9300008,
+      "reason": "stub_or_identity_no_source_credit"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.GetCount",
+      "va": 9300012,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.GetObject",
+      "va": 9300340,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.PutObject",
+      "va": 9300508,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.Delete",
+      "va": 9300948,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntListBoxStrings.Clear",
+      "va": 9301300,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TntListBox_AfterInherited_CreateWnd",
+      "va": 9301752,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TntCustomListBox_GetOwnerData",
+      "va": 9302536,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomListBox.CreateWnd",
+      "va": 9303340,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomListBox.SetItems",
+      "va": 9303436,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntSystem.WRITE_N_BITS",
+      "va": 9324588,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntSystem.READ_N_BITS",
+      "va": 9324644,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntSystem.LCIDToCodePage",
+      "va": 9326424,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntSystem.KeyboardCodePage",
+      "va": 9326540,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntSystem.KeyUnicode",
+      "va": 9326560,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrUtils.WStrAlloc",
+      "va": 9256600,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrUtils.WStrMove",
+      "va": 9256628,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrUtils.WStrLCopy",
+      "va": 9256736,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.BeginUpdate",
+      "va": 9269500,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.EndUpdate",
+      "va": 9269688,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.Equals",
+      "va": 9269708,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.ReturnAddr",
+      "va": 9269876,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.GetCapacity",
+      "va": 9270316,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.IndexOf",
+      "va": 9270716,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.IndexOfObject",
+      "va": 9271068,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.Put",
+      "va": 9271616,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.SetDelimiter",
+      "va": 9272772,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.SetQuoteChar",
+      "va": 9272804,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWindows._ExactStrCopyW",
+      "va": 9255240,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntSystem.Addr_System_WStrFromPCharLen",
+      "va": 9326804,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "TntSystem.Addr_System_LStrFromPWCharLen",
+      "va": 9326812,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "TntMenus.WideGetHotkey",
+      "va": 9310164,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntMenus.TTntMenuItem.GetHint",
+      "va": 9311836,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntSystem.StrSwapByteOrder",
+      "va": 9326612,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrUtils.WStrCopy",
+      "va": 9256724,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.AddStrings",
+      "va": 9268684,
+      "reason": "nonunique_source_name_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.DoWrite",
+      "va": 9269524,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.GetDelimiter",
+      "va": 9272716,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.GetQuoteChar",
+      "va": 9272744,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntWindows.Win9x_LoadStringW",
+      "va": 9256232,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntSystem.Addr_System_WStrToString",
+      "va": 9326820,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "TntMenus.WideGetMenuItemHint",
+      "va": 9310552,
+      "reason": "already_installed_body_deferred"
+    },
+    {
+      "symbol": "TntStdCtrls.WideCharToAnsiChar",
+      "va": 9293128,
+      "reason": "already_accepted_experiment_no_duplicate_credit"
+    }
+  ]
+}
