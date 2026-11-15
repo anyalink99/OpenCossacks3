@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "Recovered TFowGrid98.UpdateAll and UpdateStep call both axes using Self EAX,X EDX,Y ECX. Native complete instructions compare integer strength, copy source index, compute squared integer grid distances with signed div/mod and Sqrt, narrow to Single stack argument of 004A6A5C, clamp with integer max004A6D18. Borrowed cells/types come from proved98e.",
+  "ownership": "Reads and mutates existing native LOS cells; no allocation/free; native rounding/max boundaries explicitly retained.",
+  "unknowns": []
+}
