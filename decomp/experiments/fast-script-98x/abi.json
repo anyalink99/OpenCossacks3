@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "basis": "complete native disassembly and callers 754F54,75CF8C,75CFD8,75D024",
+  "references": "Three46-byte removal methods use Self EAX and index EDX. Existing98q owner pointer occupies+04, three stage81TMapApiListView fields occupy+08,+0C,+10. Count is the actual list field+0C. Negative/out-of-range indexes are ignored. Valid entries are fetched through89DF30, released by TObject.Free404574, then list index deleted89DE54. Native caller754F54 traverses each list backwards. No new VMT entries or native object allocation.",
+  "ownership": "Brush owner and lists are borrowed prefix views. Entries are owned by their respective native lists/brush owner; these proved methods exercise existing ownership by calling the actual native TObject.Free service. Entry subclasses are not described or allocated as source classes. The lists themselves remain alive.",
+  "unknowns": [
+    "The three entry group semantic names and concrete entry subclasses are not asserted; numeric group names preserve the observed distinct list slots."
+  ]
+}
