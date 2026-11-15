@@ -1,0 +1,702 @@
+{
+  "selected": [
+    {
+      "symbol": "Menus.ShortCut",
+      "va": 4721124,
+      "size": 56,
+      "indexed_bytes": 56,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.GetSpecialName",
+      "va": 4721236,
+      "size": 84,
+      "indexed_bytes": 84,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.GetMenuSize",
+      "va": 4730888,
+      "size": 73,
+      "indexed_bytes": 73,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.SetCaption",
+      "va": 4731496,
+      "size": 40,
+      "indexed_bytes": 40,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.GetAction",
+      "va": 4731880,
+      "size": 14,
+      "indexed_bytes": 14,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.GetCount",
+      "va": 4731904,
+      "size": 14,
+      "indexed_bytes": 14,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.SetShortCut",
+      "va": 4731956,
+      "size": 18,
+      "indexed_bytes": 18,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.SetVisible",
+      "va": 4731976,
+      "size": 16,
+      "indexed_bytes": 16,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.SetImageIndex",
+      "va": 4731992,
+      "size": 16,
+      "indexed_bytes": 16,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.InitiateAction",
+      "va": 4732284,
+      "size": 15,
+      "indexed_bytes": 15,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IndexOf",
+      "va": 4732772,
+      "size": 24,
+      "indexed_bytes": 24,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.MenuChanged",
+      "va": 4732864,
+      "size": 66,
+      "indexed_bytes": 66,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.GetBitmap",
+      "va": 4733020,
+      "size": 39,
+      "indexed_bytes": 39,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsCaptionStored",
+      "va": 4733756,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsCheckedStored",
+      "va": 4733788,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsEnabledStored",
+      "va": 4733820,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsHintStored",
+      "va": 4733852,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsHelpContextStored",
+      "va": 4733884,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsImageIndexStored",
+      "va": 4733916,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsShortCutStored",
+      "va": 4733948,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsVisibleStored",
+      "va": 4733980,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsOnClickStored",
+      "va": 4734012,
+      "size": 32,
+      "indexed_bytes": 32,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.CopyToBest",
+      "va": 4734472,
+      "size": 129,
+      "indexed_bytes": 129,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.IsLine",
+      "va": 4736196,
+      "size": 21,
+      "indexed_bytes": 21,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.Destroy",
+      "va": 4736820,
+      "size": 53,
+      "indexed_bytes": 53,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.GetChildren",
+      "va": 4736876,
+      "size": 27,
+      "indexed_bytes": 27,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.SetChildOrder",
+      "va": 4736916,
+      "size": 17,
+      "indexed_bytes": 17,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.IsOwnerDraw",
+      "va": 4737540,
+      "size": 18,
+      "indexed_bytes": 18,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.Loaded",
+      "va": 4738956,
+      "size": 23,
+      "indexed_bytes": 23,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.MenuChanged",
+      "va": 4738980,
+      "size": 49,
+      "indexed_bytes": 49,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.IsRightToLeft",
+      "va": 4739156,
+      "size": 24,
+      "indexed_bytes": 24,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMainMenu.ItemChanged",
+      "va": 4740408,
+      "size": 42,
+      "indexed_bytes": 42,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TPopupMenu.SetHelpContext",
+      "va": 4742156,
+      "size": 7,
+      "indexed_bytes": 7,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItemStack.ClearItem",
+      "va": 4742492,
+      "size": 59,
+      "indexed_bytes": 59,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.GetRGBColor",
+      "va": 4710556,
+      "size": 30,
+      "indexed_bytes": 30,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.GetColor",
+      "va": 4710588,
+      "size": 30,
+      "indexed_bytes": 30,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.HandleAllocated",
+      "va": 4711072,
+      "size": 8,
+      "indexed_bytes": 8,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.GetBitmapHandle",
+      "va": 4711524,
+      "size": 16,
+      "indexed_bytes": 16,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.SetDrawingStyle",
+      "va": 4714704,
+      "size": 24,
+      "indexed_bytes": 24,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.Change",
+      "va": 4714744,
+      "size": 77,
+      "indexed_bytes": 77,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.UnRegisterChanges",
+      "va": 4714824,
+      "size": 66,
+      "indexed_bytes": 66,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.RegisterChanges",
+      "va": 4714892,
+      "size": 18,
+      "indexed_bytes": 18,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.StreamsEqual",
+      "va": 4714912,
+      "size": 66,
+      "indexed_bytes": 66,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.EndUpdate",
+      "va": 4716984,
+      "size": 31,
+      "indexed_bytes": 31,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TContainedAction.GetIndex",
+      "va": 4651832,
+      "size": 21,
+      "indexed_bytes": 21,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TContainedAction.SetIndex",
+      "va": 4651944,
+      "size": 71,
+      "indexed_bytes": 71,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomActionList.SetChildOrder",
+      "va": 4652580,
+      "size": 47,
+      "indexed_bytes": 47,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomActionList.GetAction",
+      "va": 4652628,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomActionList.GetActionCount",
+      "va": 4652648,
+      "size": 7,
+      "indexed_bytes": 7,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomActionList.RemoveAction",
+      "va": 4652824,
+      "size": 28,
+      "indexed_bytes": 28,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomActionList.Change",
+      "va": 4652852,
+      "size": 102,
+      "indexed_bytes": 102,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.Create",
+      "va": 4653568,
+      "size": 82,
+      "indexed_bytes": 82,
+      "profile": "constructor"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetAutoCheck",
+      "va": 4653904,
+      "size": 94,
+      "indexed_bytes": 94,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetCaption",
+      "va": 4654000,
+      "size": 95,
+      "indexed_bytes": 95,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetEnabled",
+      "va": 4654360,
+      "size": 117,
+      "indexed_bytes": 117,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetHelpKeyword",
+      "va": 4654656,
+      "size": 102,
+      "indexed_bytes": 102,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetHint",
+      "va": 4654848,
+      "size": 95,
+      "indexed_bytes": 95,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetImageIndex",
+      "va": 4654944,
+      "size": 91,
+      "indexed_bytes": 91,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetShortCut",
+      "va": 4655036,
+      "size": 97,
+      "indexed_bytes": 97,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetVisible",
+      "va": 4655136,
+      "size": 93,
+      "indexed_bytes": 93,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.GetSecondaryShortCuts",
+      "va": 4655444,
+      "size": 38,
+      "indexed_bytes": 38,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.HandleShortCut",
+      "va": 4655572,
+      "size": 12,
+      "indexed_bytes": 12,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TAction.Create",
+      "va": 4655628,
+      "size": 57,
+      "indexed_bytes": 57,
+      "profile": "constructor"
+    },
+    {
+      "symbol": "ActnList.TShortCutList.IndexOfShortCut",
+      "va": 4655688,
+      "size": 65,
+      "indexed_bytes": 65,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Buttons.TGlyphCache.ReturnList",
+      "va": 4485940,
+      "size": 35,
+      "indexed_bytes": 35,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Buttons.TGlyphCache.Empty",
+      "va": 4485976,
+      "size": 11,
+      "indexed_bytes": 11,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Buttons.TSpeedButton.UpdateExclusive",
+      "va": 4491832,
+      "size": 54,
+      "indexed_bytes": 54,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Buttons.TSpeedButton.SetDown",
+      "va": 4491888,
+      "size": 109,
+      "indexed_bytes": 109,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ExtDlgs.ValidFile",
+      "va": 4495032,
+      "size": 24,
+      "indexed_bytes": 24,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TActionLink.IsCaptionLinked",
+      "va": 4653320,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TActionLink.IsEnabledLinked",
+      "va": 4653360,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TActionLink.IsHelpContextLinked",
+      "va": 4653400,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TActionLink.IsHintLinked",
+      "va": 4653440,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TActionLink.IsGroupIndexLinked",
+      "va": 4653380,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TActionLink.IsImageIndexLinked",
+      "va": 4653460,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TActionLink.IsVisibleLinked",
+      "va": 4653500,
+      "size": 19,
+      "indexed_bytes": 19,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.SetChecked",
+      "va": 4654096,
+      "size": 261,
+      "indexed_bytes": 254,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Buttons.TGlyphCache.Create",
+      "va": 4485728,
+      "size": 68,
+      "indexed_bytes": 68,
+      "profile": "constructor"
+    },
+    {
+      "symbol": "Menus.TMenuActionLink.IsEnabledLinked",
+      "va": 4722740,
+      "size": 47,
+      "indexed_bytes": 47,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuActionLink.IsHelpContextLinked",
+      "va": 4722788,
+      "size": 47,
+      "indexed_bytes": 47,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuActionLink.IsHintLinked",
+      "va": 4722836,
+      "size": 52,
+      "indexed_bytes": 52,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuActionLink.IsGroupIndexLinked",
+      "va": 4722888,
+      "size": 59,
+      "indexed_bytes": 59,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuActionLink.IsImageIndexLinked",
+      "va": 4722948,
+      "size": 50,
+      "indexed_bytes": 50,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuActionLink.IsVisibleLinked",
+      "va": 4723052,
+      "size": 50,
+      "indexed_bytes": 50,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenuItem.AssignTo",
+      "va": 4734044,
+      "size": 120,
+      "indexed_bytes": 120,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.DoBiDiModeChanged",
+      "va": 4738208,
+      "size": 187,
+      "indexed_bytes": 187,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomActionList.Notification",
+      "va": 4652720,
+      "size": 71,
+      "indexed_bytes": 71,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomActionList.AddAction",
+      "va": 4652792,
+      "size": 31,
+      "indexed_bytes": 31,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomActionList.IsShortCut",
+      "va": 4652956,
+      "size": 140,
+      "indexed_bytes": 140,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.AssignTo",
+      "va": 4653732,
+      "size": 172,
+      "indexed_bytes": 172,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.GetHotSpot",
+      "va": 4714728,
+      "size": 16,
+      "indexed_bytes": 16,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TContainedAction.Destroy",
+      "va": 4651780,
+      "size": 51,
+      "indexed_bytes": 51,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TContainedAction.SetActionList",
+      "va": 4652060,
+      "size": 40,
+      "indexed_bytes": 40,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "ActnList.TCustomAction.Destroy",
+      "va": 4653652,
+      "size": 79,
+      "indexed_bytes": 79,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Menus.TMenu.AdjustBiDiBehavior",
+      "va": 4738752,
+      "size": 123,
+      "indexed_bytes": 116,
+      "profile": "ordinary"
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "Menus.ReturnAddr",
+      "va": 4721084,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.BeginUpdate",
+      "va": 4716980,
+      "reason": "empty/scaffold body"
+    },
+    {
+      "symbol": "Menus.TMenu.ParentBiDiModeChanged",
+      "va": 4740124,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Buttons.TGlyphCache.Destroy",
+      "va": 5337132,
+      "size": 45,
+      "indexed_bytes": 45,
+      "profile": "ordinary",
+      "reason": "independent IDR names a different owner: oswsound.toswdatasamplebase.destroy"
+    },
+    {
+      "symbol": "Buttons.TSpeedButton.GetPalette",
+      "va": 4491704,
+      "size": 17,
+      "indexed_bytes": 17,
+      "profile": "ordinary",
+      "reason": "independent IDR names a different owner: buttons.tbitbtn.getpalette"
+    }
+  ]
+}
