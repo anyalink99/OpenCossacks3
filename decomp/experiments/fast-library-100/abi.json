@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "vas": [
+    "004A967C",
+    "004A96C4",
+    "004A99FC",
+    "004A9B38",
+    "004A9EF0",
+    "004A9F04",
+    "004AA0B4",
+    "004AA3C8",
+    "004AA9D0",
+    "004AA9E8"
+  ],
+  "basis": "caller and original-source layout",
+  "references": "Pinned native complete instructions and bundled 2003 VectorLists.pas DataSize, Clear, Translate, Combine, TranslateItem, CombineItem, Scale, Get/Put establish semantics and offsets. Native ArrayAffineVectorClear and 40+ readers call Clear. TranslateItem is called by004F75BC; CombineItem by0084FA40; quaternion Get by004F7CC8,00552E8C,00553138. Native vector helpers have independently inspected12-byte Single operations.",
+  "parameters": "Delphi register ABI. Self EAX, list/vector/index EDX, subsequent const vector/hidden result ECX. By-value Single factors arrive on stack; native Combine helpers take address of factor inECX. Clear uses native SetCount004A95B4 and virtual capacity slot+40. Data count+8,capacity+C,release flag+19,base pointer+1C,element width+20,typed pointer+24. Matrices64bytes,affine vectors12bytes,quaternions16bytes.",
+  "result": "DataSize returns signed byte length inEAX. GetMatrix and GetQuaternion return through hiddenECX output pointer. Other selected methods are procedures.",
+  "ownership": "Borrowed native views only. Never construct,free,copy or finalize them. Clear delegates lifetime/storage changes to native methods. List arithmetic requires valid bounds, compatible element widths and initialized native storage; no new checks are added.",
+  "unknowns": [],
+  "deferred": [
+    "004A9C50",
+    "004AA888"
+  ],
+  "defer_reason": "Register allocation remains different after initial source plus one correction; excluded, zero credit."
+}

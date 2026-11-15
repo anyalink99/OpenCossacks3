@@ -1,0 +1,87 @@
+unit VectorLists100;
+interface
+type
+ TAffine100=array[0..2]of Single;
+ TMatrix100=array[0..3,0..3]of Single;
+ TQuaternion100=record ImagPart:TAffine100;RealPart:Single;end;
+ TIntArray100=array[0..$FFFFFF]of Integer;PIntArray100=^TIntArray100;
+ TByteArray100=array[0..$FFFFFF]of Byte;PByteArray100=^TByteArray100;
+ TAffineArray100=array[0..$FFFFF]of TAffine100;PAffineArray100=^TAffineArray100;
+ TMatrixArray100=array[0..$FFFFF]of TMatrix100;PMatrixArray100=^TMatrixArray100;
+ TTexPoint100=record S,T:Single;end;
+ TTexArray100=array[0..$FFFFF]of TTexPoint100;PTexArray100=^TTexArray100;
+ TQuaternionArray100=array[0..$FFFFF]of TQuaternion100;PQuaternionArray100=^TQuaternionArray100;
+ TPairedObjects100=class
+ private Pad004:Integer;
+ public List:PIntArray100;
+ end;
+ TListBase100=class
+ private Pad004:Integer;
+ public Count,Capacity,GrowthDelta:Integer;
+ private Pad014:array[0..4]of Byte;public ReleaseMemory:Boolean;private Pad01A:array[0..1]of Byte;
+ public BaseList:PByteArray100;ItemSize:Integer;
+  procedure V00;virtual;procedure V04;virtual;procedure V08;virtual;procedure V0C;virtual;
+  procedure V10;virtual;procedure V14;virtual;procedure V18;virtual;procedure V1C;virtual;
+  procedure V20;virtual;procedure V24;virtual;procedure V28;virtual;procedure V2C;virtual;
+  procedure V30;virtual;procedure V34;virtual;procedure V38;virtual;procedure V3C;virtual;
+  procedure SetCapacityNative(Value:Integer);virtual;
+ end;
+ TListView100=class(TListBase100)
+ public List:PIntArray100;
+  function ItemAddressNative(Index:Integer):Pointer;
+  procedure SetCountNative(Value:Integer);
+  function DataSize:Integer;
+  procedure Clear;
+  procedure TranslateList(const Delta:TListView100);
+  procedure CombineList(const Other:TListView100;Factor:Single);
+  procedure TranslateItem(Index:Integer;const Delta:TAffine100);
+  procedure CombineItem(Index:Integer;const V:TAffine100;F:Single);
+  procedure Scale(const Factors:TAffine100);
+  function GetMatrix(Index:Integer):TMatrix100;
+  function GetQuaternion(Index:Integer):TQuaternion100;
+  procedure PutQuaternion(Index:Integer;const Value:TQuaternion100);
+ end;
+procedure AddVectorNative(var V:TAffine100;const Delta:TAffine100);
+procedure CombineVectorNative(var V:TAffine100;const Other:TAffine100;var Factor:Single);
+procedure CombineVectorItemNative(var V:TAffine100;const Other:TAffine100;var Factor:Single);
+procedure ScaleVectorNative(var V:TAffine100;const Other:TAffine100);
+implementation
+function TListView100.DataSize:Integer;
+begin Result:=ItemSize*Count;end;
+procedure TListView100.Clear;
+begin if Self<>nil then begin SetCountNative(0);if ReleaseMemory then SetCapacityNative(0);end;end;
+procedure TListView100.TranslateList(const Delta:TListView100);
+var I:Integer;
+begin for I:=0 to Count-1 do AddVectorNative(TAffine100(ItemAddressNative(I)^),TAffine100(Delta.ItemAddressNative(I)^));end;
+procedure TListView100.CombineList(const Other:TListView100;Factor:Single);
+var I:Integer;
+begin for I:=0 to Count-1 do CombineVectorNative(TAffine100(ItemAddressNative(I)^),TAffine100(Other.ItemAddressNative(I)^),Factor);end;
+procedure TListView100.TranslateItem(Index:Integer;const Delta:TAffine100);
+begin AddVectorNative(PAffineArray100(List)[Index],Delta);end;
+procedure TListView100.CombineItem(Index:Integer;const V:TAffine100;F:Single);
+begin CombineVectorItemNative(PAffineArray100(List)[Index],V,F);end;
+procedure TListView100.Scale(const Factors:TAffine100);
+var I:Integer;
+begin for I:=0 to Count-1 do ScaleVectorNative(PAffineArray100(List)[I],Factors);end;
+function TListView100.GetMatrix(Index:Integer):TMatrix100;
+begin Result:=PMatrixArray100(List)[Index];end;
+function TListView100.GetQuaternion(Index:Integer):TQuaternion100;
+begin Result:=PQuaternionArray100(List)[Index];end;
+procedure TListView100.PutQuaternion(Index:Integer;const Value:TQuaternion100);
+begin PQuaternionArray100(List)[Index]:=Value;end;
+function TListView100.ItemAddressNative(Index:Integer):Pointer;begin Result:=nil;end;
+procedure TListView100.SetCountNative(Value:Integer);begin end;
+procedure AddVectorNative(var V:TAffine100;const Delta:TAffine100);begin end;
+procedure CombineVectorNative(var V:TAffine100;const Other:TAffine100;var Factor:Single);begin end;
+procedure CombineVectorItemNative(var V:TAffine100;const Other:TAffine100;var Factor:Single);begin end;
+procedure ScaleVectorNative(var V:TAffine100;const Other:TAffine100);begin end;
+procedure TListBase100.SetCapacityNative(Value:Integer);begin end;
+procedure TListBase100.V00;begin end;procedure TListBase100.V04;begin end;
+procedure TListBase100.V08;begin end;procedure TListBase100.V0C;begin end;
+procedure TListBase100.V10;begin end;procedure TListBase100.V14;begin end;
+procedure TListBase100.V18;begin end;procedure TListBase100.V1C;begin end;
+procedure TListBase100.V20;begin end;procedure TListBase100.V24;begin end;
+procedure TListBase100.V28;begin end;procedure TListBase100.V2C;begin end;
+procedure TListBase100.V30;begin end;procedure TListBase100.V34;begin end;
+procedure TListBase100.V38;begin end;procedure TListBase100.V3C;begin end;
+end.
