@@ -1,0 +1,340 @@
+{
+  "selected": [
+    {
+      "symbol": "SysUtils.AllocMem",
+      "va": 4242520,
+      "size": 29,
+      "indexed_bytes": 29,
+      "profile": "ordinary",
+      "source_start_line": 3379,
+      "source_end_line": 3398
+    },
+    {
+      "symbol": "SysUtils.AnsiCompareStr",
+      "va": 4243132,
+      "size": 56,
+      "indexed_bytes": 56,
+      "profile": "ordinary",
+      "source_start_line": 3635,
+      "source_end_line": 3650
+    },
+    {
+      "symbol": "SysUtils.AnsiCompareText",
+      "va": 4243188,
+      "size": 56,
+      "indexed_bytes": 56,
+      "profile": "ordinary",
+      "source_start_line": 3655,
+      "source_end_line": 3666
+    },
+    {
+      "symbol": "SysUtils.IsValidIdent",
+      "va": 4245064,
+      "size": 99,
+      "indexed_bytes": 99,
+      "profile": "ordinary",
+      "source_start_line": 4206,
+      "source_end_line": 4219
+    },
+    {
+      "symbol": "SysUtils.StrToIntDef",
+      "va": 4245940,
+      "size": 22,
+      "indexed_bytes": 22,
+      "profile": "ordinary",
+      "source_start_line": 4613,
+      "source_end_line": 4621
+    },
+    {
+      "symbol": "SysUtils.TryStrToInt",
+      "va": 4245964,
+      "size": 29,
+      "indexed_bytes": 29,
+      "profile": "ordinary",
+      "source_start_line": 4621,
+      "source_end_line": 4629
+    },
+    {
+      "symbol": "SysUtils.FileClose",
+      "va": 4247104,
+      "size": 7,
+      "indexed_bytes": 7,
+      "profile": "ordinary",
+      "source_start_line": 4926,
+      "source_end_line": 4936
+    },
+    {
+      "symbol": "SysUtils.ExpandFileName",
+      "va": 4248128,
+      "size": 58,
+      "indexed_bytes": 58,
+      "profile": "ordinary",
+      "source_start_line": 5444,
+      "source_end_line": 5457
+    },
+    {
+      "symbol": "SysUtils.StrAlloc",
+      "va": 4249844,
+      "size": 20,
+      "indexed_bytes": 20,
+      "profile": "ordinary",
+      "source_start_line": 6385,
+      "source_end_line": 6393
+    },
+    {
+      "symbol": "SysUtils.FormatClearStr",
+      "va": 4250076,
+      "size": 12,
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "source_start_line": 6446,
+      "source_end_line": 6451
+    },
+    {
+      "symbol": "SysUtils.TryEncodeTime",
+      "va": 4254688,
+      "size": 107,
+      "indexed_bytes": 107,
+      "profile": "ordinary",
+      "source_start_line": 11014,
+      "source_end_line": 11027
+    },
+    {
+      "symbol": "SysUtils.CurrentYear",
+      "va": 4255832,
+      "size": 17,
+      "indexed_bytes": 17,
+      "profile": "ordinary",
+      "source_start_line": 11294,
+      "source_end_line": 11316
+    },
+    {
+      "symbol": "SysUtils.ScanBlanks",
+      "va": 4258988,
+      "size": 36,
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "source_start_line": 12182,
+      "source_end_line": 12191
+    },
+    {
+      "symbol": "SysUtils.ScanNumber",
+      "va": 4259024,
+      "size": 145,
+      "indexed_bytes": 145,
+      "profile": "ordinary",
+      "source_start_line": 12191,
+      "source_end_line": 12216
+    },
+    {
+      "symbol": "SysUtils.ScanChar",
+      "va": 4259312,
+      "size": 55,
+      "indexed_bytes": 55,
+      "profile": "ordinary",
+      "source_start_line": 12231,
+      "source_end_line": 12242
+    },
+    {
+      "symbol": "SysUtils.GetDateOrder",
+      "va": 4259368,
+      "size": 74,
+      "indexed_bytes": 74,
+      "profile": "ordinary",
+      "source_start_line": 12242,
+      "source_end_line": 12264
+    },
+    {
+      "symbol": "SysUtils.SysErrorMessage",
+      "va": 4261272,
+      "size": 75,
+      "indexed_bytes": 75,
+      "profile": "ordinary",
+      "source_start_line": 12718,
+      "source_end_line": 12741
+    },
+    {
+      "symbol": "SysUtils.GetLocaleChar",
+      "va": 4261424,
+      "size": 40,
+      "indexed_bytes": 40,
+      "profile": "ordinary",
+      "source_start_line": 12757,
+      "source_end_line": 12794
+    },
+    {
+      "symbol": "SysUtils.Exception.Create",
+      "va": 4263380,
+      "size": 58,
+      "indexed_bytes": 58,
+      "profile": "constructor",
+      "source_start_line": 13249,
+      "source_end_line": 13254
+    },
+    {
+      "symbol": "SysUtils.TThreadLocalCounter.HashIndex",
+      "va": 4269876,
+      "size": 24,
+      "indexed_bytes": 24,
+      "profile": "ordinary",
+      "source_start_line": 15910,
+      "source_end_line": 15918
+    },
+    {
+      "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.Create",
+      "va": 4270148,
+      "size": 114,
+      "indexed_bytes": 114,
+      "profile": "constructor",
+      "source_start_line": 15989,
+      "source_end_line": 15999
+    },
+    {
+      "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.UnblockOneWriter",
+      "va": 4270360,
+      "size": 10,
+      "indexed_bytes": 10,
+      "profile": "ordinary",
+      "source_start_line": 16018,
+      "source_end_line": 16023
+    },
+    {
+      "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.WaitForReadSignal",
+      "va": 4270372,
+      "size": 14,
+      "indexed_bytes": 14,
+      "profile": "ordinary",
+      "source_start_line": 16023,
+      "source_end_line": 16028
+    },
+    {
+      "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.WaitForWriteSignal",
+      "va": 4270388,
+      "size": 14,
+      "indexed_bytes": 14,
+      "profile": "ordinary",
+      "source_start_line": 16028,
+      "source_end_line": 16037
+    },
+    {
+      "symbol": "SysUtils.FreeAndNil",
+      "va": 4270872,
+      "size": 14,
+      "indexed_bytes": 14,
+      "profile": "ordinary",
+      "source_start_line": 16267,
+      "source_end_line": 16278
+    },
+    {
+      "symbol": "SysUtils.CompareWith",
+      "va": 4246308,
+      "size": 58,
+      "indexed_bytes": 58,
+      "profile": "ordinary",
+      "source_start_line": 4681,
+      "source_end_line": 4713
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "SysUtils.DivMod",
+      "va": 4242432,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "SysUtils.SameText",
+      "va": 4242992,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "SysUtils.Trim",
+      "va": 4243768,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.FileCreate",
+      "va": 4246916,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.FileSeek",
+      "va": 4247048,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.AppendChars",
+      "va": 4255852,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.AppendString",
+      "va": 4255920,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.ConvertYearString",
+      "va": 4256560,
+      "reason": "extended_or_fragmented_ownership_deferred"
+    },
+    {
+      "symbol": "SysUtils.ScanString",
+      "va": 4259172,
+      "reason": "extended_or_fragmented_ownership_deferred"
+    },
+    {
+      "symbol": "SysUtils.GetLocaleStr",
+      "va": 4261348,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.LocalGetLocaleStr",
+      "va": 4261464,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.ConvertAddr",
+      "va": 4262724,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "SysUtils.Exception.CreateRes",
+      "va": 4263568,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.CreateAssertException",
+      "va": 4264104,
+      "reason": "extended_or_fragmented_ownership_deferred"
+    },
+    {
+      "symbol": "SysUtils.LCIDToCodePage",
+      "va": 4267560,
+      "reason": "extended_or_fragmented_ownership_deferred"
+    },
+    {
+      "symbol": "SysUtils.InterlockedExchange",
+      "va": 4269752,
+      "reason": "ASM_no_Pascal_credit"
+    },
+    {
+      "symbol": "SysUtils.Supports",
+      "va": 4270888,
+      "reason": "overloaded_or_nested_source_name_deferred"
+    },
+    {
+      "symbol": "SysUtils.IsLeapYear",
+      "va": 4254956,
+      "reason": "existing_stock_DCU_slot_migration_deferred"
+    },
+    {
+      "symbol": "SysUtils.MapException",
+      "va": 4264344,
+      "reason": "existing_stock_DCU_slot_migration_deferred"
+    },
+    {
+      "symbol": "SysUtils.TThreadLocalCounter.Delete",
+      "va": 4270048,
+      "reason": "existing_stock_DCU_slot_migration_deferred"
+    }
+  ]
+}

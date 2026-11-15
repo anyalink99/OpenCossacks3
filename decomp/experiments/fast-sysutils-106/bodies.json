@@ -1,0 +1,290 @@
+[
+  {
+    "symbol": "SysUtils.AllocMem",
+    "map_ordinal": 0,
+    "va": 4242520,
+    "size": 29,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.AnsiCompareStr",
+    "map_ordinal": 0,
+    "va": 4243132,
+    "size": 56,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.AnsiCompareText",
+    "map_ordinal": 0,
+    "va": 4243188,
+    "size": 56,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.IsValidIdent",
+    "map_ordinal": 0,
+    "va": 4245064,
+    "size": 99,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.StrToIntDef",
+    "map_ordinal": 0,
+    "va": 4245940,
+    "size": 22,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.TryStrToInt",
+    "map_ordinal": 0,
+    "va": 4245964,
+    "size": 29,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.FileClose",
+    "map_ordinal": 0,
+    "va": 4247104,
+    "size": 7,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.ExpandFileName",
+    "map_ordinal": 0,
+    "va": 4248128,
+    "size": 58,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.StrAlloc",
+    "map_ordinal": 0,
+    "va": 4249844,
+    "size": 20,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.FormatClearStr",
+    "map_ordinal": 0,
+    "va": 4250076,
+    "size": 12,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.TryEncodeTime",
+    "map_ordinal": 0,
+    "va": 4254688,
+    "size": 107,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.IsLeapYear",
+    "map_ordinal": 0,
+    "va": 4254956,
+    "size": 57,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "SysUtils.CurrentYear",
+    "map_ordinal": 0,
+    "va": 4255832,
+    "size": 17,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.ScanBlanks",
+    "map_ordinal": 0,
+    "va": 4258988,
+    "size": 36,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.ScanNumber",
+    "map_ordinal": 0,
+    "va": 4259024,
+    "size": 145,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.ScanChar",
+    "map_ordinal": 0,
+    "va": 4259312,
+    "size": 55,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.GetDateOrder",
+    "map_ordinal": 0,
+    "va": 4259368,
+    "size": 74,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.SysErrorMessage",
+    "map_ordinal": 0,
+    "va": 4261272,
+    "size": 75,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.GetLocaleChar",
+    "map_ordinal": 0,
+    "va": 4261424,
+    "size": 40,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.Exception.Create",
+    "map_ordinal": 0,
+    "va": 4263380,
+    "size": 58,
+    "profile": "constructor",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.MapException",
+    "map_ordinal": 0,
+    "va": 4264344,
+    "size": 127,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "SysUtils.TThreadLocalCounter.HashIndex",
+    "map_ordinal": 0,
+    "va": 4269876,
+    "size": 24,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.TThreadLocalCounter.Delete",
+    "map_ordinal": 0,
+    "va": 4270048,
+    "size": 15,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.Create",
+    "map_ordinal": 0,
+    "va": 4270148,
+    "size": 114,
+    "profile": "constructor",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.UnblockOneWriter",
+    "map_ordinal": 0,
+    "va": 4270360,
+    "size": 10,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.WaitForReadSignal",
+    "map_ordinal": 0,
+    "va": 4270372,
+    "size": 14,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.WaitForWriteSignal",
+    "map_ordinal": 0,
+    "va": 4270388,
+    "size": 14,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "SysUtils.FreeAndNil",
+    "map_ordinal": 0,
+    "va": 4270872,
+    "size": 14,
+    "profile": "ordinary",
+    "selected": true
+  },
+  {
+    "symbol": "System.@LStrLen",
+    "map_ordinal": 0,
+    "va": 4216512,
+    "size": 8,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "System.@LStrFromPCharLen",
+    "map_ordinal": 0,
+    "va": 4216048,
+    "size": 46,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "System.@ValLong",
+    "map_ordinal": 0,
+    "va": 4209792,
+    "size": 209,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "SysUtils.AnsiSameText",
+    "map_ordinal": 0,
+    "va": 4243244,
+    "size": 23,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "System.@AfterConstruction",
+    "map_ordinal": 0,
+    "va": 4213060,
+    "size": 14,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "System.TObject.Free",
+    "map_ordinal": 0,
+    "va": 4212084,
+    "size": 12,
+    "profile": "ordinary",
+    "selected": false
+  },
+  {
+    "symbol": "System.TObject.Create",
+    "map_ordinal": 0,
+    "va": 4212036,
+    "size": 32,
+    "profile": "constructor",
+    "selected": false
+  },
+  {
+    "symbol": "SysUtils.CompareWith",
+    "map_ordinal": 0,
+    "va": 4246308,
+    "size": 58,
+    "profile": "ordinary",
+    "selected": true
+  }
+]
