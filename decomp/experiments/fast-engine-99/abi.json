@@ -1,0 +1,11 @@
+{
+ "schema":1,
+ "vas":["0081F5EC","0081F680","0081F6F8","0081F774","0081FE20"],
+ "basis":"caller",
+ "references":"Services91 SpatialPasses/SpatialSortPasses direct child bindings 00825228->0081F5EC and 008254E8->0081F680, 00825524->0081F6F8, 00821410->0081F774 establish borrowed child EAX, const context EDX. Inspected pinned instructions read context Position+8, Owner+0C and Partition.Frame+150, compare/cache Single distance+60, and call method pointers Renderer+10/+18 with Self EAX, Child EDX, Single stack distance. Target SetGroupCollisionDetectionByHandle calls 0081FE20 with Boolean DL and child EAX; native compares byte+28 and updates sector signed count+2C through child sector list+8 with list items+8/count+C. Each complete body was disassembled before source generation.",
+ "parameters":"All five are D7 register procedures. Child Self EAX, const unmanaged context pointer EDX for render methods; collision toggle uses Boolean DL. Distance helper receives two const vector3 pointers EAX/EDX and returns Single ST0; owner position returns borrowed pointer EAX. Queue Add receives borrowed queue EAX/object EDX and returns unused Integer EAX. Render method event passes Single on stack and callee-owned event receiver in EAX.",
+ "result":"Procedures; incidental result registers are not API results.",
+ "ownership":"Partial borrowed views, no allocation/copy/finalization/free. Native owners, queues, sectors, partition and renderer maintain their lifetimes. Context vector3 is unmanaged12 bytes. Source VMT/RTTI, anchor bodies and data are not installed or credited.",
+ "unknowns":[],
+ "deferred":[{"va":"00821060","attempts":2,"reason":"ESI/EBX allocation then two-byte mismatch"},{"va":"00821254","attempts":2,"reason":"two-byte and register mismatch after correction"}]
+}
