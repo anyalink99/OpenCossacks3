@@ -21,7 +21,7 @@ candidates remain uninstalled; excluded.json records their exact failure reason.
 
 Run python decomp/experiments/official-vcl-124/verify.py under a current claim.
 The compiler archive stays local. Aggregate full image is the parent checkpoint;
-GUI runtime/source edits remain pending. See decomp/recovered/VCL124.md.
+GUI runtime/source edits remain pending. See decomp/experiments/official-vcl-124/GUIDE.md.
 
 Additional boundaries reuse the proved123 locale/lead-byte initializer and its
 import cells, complete16-byte ButtonStates, and the independently named ThemeServices

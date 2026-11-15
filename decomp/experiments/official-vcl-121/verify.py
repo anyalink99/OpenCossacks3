@@ -10,7 +10,7 @@ def inputs():
  paths=set(EXP.glob('*.py'))|{EXP/x for x in ['api.json','abi.json','calibration.json','historical-boundaries.json','excluded.json','README.md']}|{D/'recovered'/build.UNIT/'README.md',D/'recovered'/build.UNIT/'upstream.json',D/'reference/library_matches.json',D/'reference/delphi_metadata.json',D/'experiments/synedit-78/abi.json'}
  paths.update(ROOT/q['file']for q in build.read('historical-boundaries.json').values())
  paths.add(EXP/'native-idr-evidence.map');paths.add(EXP/'native-idr-provenance.json')
- paths.add(D/'recovered/VCL121.md');paths.add(D/'recovered/pascal-fast-sysutils-106/SysUtils.pas')
+ paths.add(D/'experiments/official-vcl-121/GUIDE.md');paths.add(D/'recovered/pascal-fast-sysutils-106/SysUtils.pas')
  paths.update(D/'experiments'/q/'proof.json' for q in ['fast-classes-103','official-vcl-107','fast-vcl-109','fast-sysutils-106','official-vcl-110','official-vcl-114','official-vcl-116','fast-vcl-117'])
  paths.update(D/'recovered'/p for p in sources())
  for m in list(sys.modules.values()):

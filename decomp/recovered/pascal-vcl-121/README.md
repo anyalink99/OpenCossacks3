@@ -17,5 +17,5 @@ unselected routines and runtime/data services remain named native boundaries.
 
 Run `python decomp/experiments/official-vcl-121/verify.py` for a fresh Pascal/DCU,
 DLL, MAP, whole CFG, strict relocation/ABI proof, replay and ownership check.
-Local archives retain generated build outputs. See `../VCL121.md` for the supported
+Local archives retain generated build outputs. See `../../experiments/official-vcl-121/GUIDE.md` for the supported
 editing path, remaining dependencies and unexecuted runtime stages.

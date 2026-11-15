@@ -20,7 +20,7 @@ def inputs():
  paths.update(D/p for p in json.loads((D/'experiments/synedit-78/inputs-sha256.json').read_bytes()))
  paths.update(ROOT/q['file'] for q in build.read('brush-boundary.json'))
  paths.update(D/'recovered'/q for q in sources())
- paths.add(D/'recovered/SYNEDIT126.md')
+ paths.add(D/'experiments/fast-synedit-126/GUIDE.md')
  paths.update(D/p for p in ('reference/library_matches.json','reference/delphi_metadata.json','experiments/glscene-scene-batch-20261025/build.py','experiments/glscene-lifecycle-20261025/constructor_bounds.py'))
  for module in list(sys.modules.values()):
   name=getattr(module,'__file__',None)

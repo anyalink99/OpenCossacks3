@@ -18,4 +18,4 @@ native owners. Carrier startup and unselected bodies are never installed.
 Run python decomp/experiments/official-vcl-127/verify.py under a current claim.
 Detailed Pascal/DCU/DLL/MAP archives remain local. The parent performs aggregate
 whole-image equality; source-edit/GUI-runtime stages remain pending. See
-pascal-vcl-127/README.md and decomp/recovered/VCL127.md for editing and limits.
+pascal-vcl-127/README.md and decomp/experiments/official-vcl-127/GUIDE.md for editing and limits.

@@ -19,4 +19,4 @@ Run `python decomp/experiments/official-vcl-121/verify.py` under a current claim
 The fresh source/DCU/DLL/MAP archive remains local. Whole-image validation belongs
 to the aggregate checkpoint. No game launch, edit demonstration or old historical
 suite is part of this focused batch; those stages are not claimed passed.
-See `decomp/recovered/VCL121.md` for the edit path, ownership and native dependencies.
+See `decomp/experiments/official-vcl-121/GUIDE.md` for the edit path, ownership and native dependencies.
