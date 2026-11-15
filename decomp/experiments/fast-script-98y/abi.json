@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "basis": "complete native disassembly and saved caller723748",
+  "references": "7233B8: Self EAX, MinRow EDX, MaxRow ECX, MinCol EBP+0C, MaxCol EBP+08; returns Single in x87,RET8. Result initializer3.4e38 stores7F7FC99E; bound calls Max4A6D18 and Min4A6D10. 7231B8: Self EAX,Row EDX,Col ECX,Options stack+08; returns BooleanAL,RET4. Self dimensions+20/+24 and dynamic Single rows+98; Options dimensions pointer+0C, slope limits+2C/+30, dimension fields+1C/+20. Half extents are signed Integer div2, bounds helper4A6B30 receives three Singles on stack. Four directional deltas are recomputed in original order, preserving comparison behavior.",
+  "ownership": "Borrowed native terrain and placement-option prefix views only. Reuses stage81 actual TMapVertexRows dynamic array element/row representation. No allocation, owning-record copy, resize, assignment or freeing of these views or arrays. Source dummy scalar helper anchors are never installed or credited.",
+  "unknowns": [
+    "The larger native terrain/placement class ownership and fields outside these borrowed views remain unrecovered."
+  ]
+}

@@ -2373253,6 +2373253,3922 @@
         "pascal-script-map-81",
         "pascal-fast-script-98q"
       ]
+    },
+    {
+      "compiler": "tools/Delphi7/bin/DCC32.EXE",
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "library_directory": "tools/Delphi7/lib",
+      "sources": [
+        {
+          "path": "pascal-fast-script-98y/ScriptProbe98y.dpr",
+          "sha256": "3938da33b1a05218a82b264dbba99357001b10ce5dd356e513a9328bc5b0c254"
+        },
+        {
+          "path": "pascal-fast-script-98y/TerrainSlope98.pas",
+          "sha256": "ee3d4f44ae7913c5afc779960c5f0d856551270cc54dee0bee986412e39d2cd3"
+        },
+        {
+          "path": "pascal-script-map-81/MapProbe81.dpr",
+          "sha256": "c5cc454ce256e74f4430e6f50773e63114b026fd14be3931b68c90b4e593daff"
+        },
+        {
+          "path": "pascal-script-map-81/ScriptMap81.pas",
+          "sha256": "d181335f03f8089bdee74eec517f9b81c85b18a0de22025f16d6a0552ca793e4"
+        },
+        {
+          "path": "pascal-script-map-81/ScriptMapGlobals81.pas",
+          "sha256": "1e0d3949bf003b76e3ab09b36d44c2296d84272a56e36b6ee85685ed7be589cc"
+        },
+        {
+          "path": "pascal-script-map-81/ScriptMapNative81.pas",
+          "sha256": "980f4bf39d92c06d467991bd294e149737c8daf0203d155a2bf5378f24499dc4"
+        },
+        {
+          "path": "pascal-script-map-81/ScriptMapTypes81.pas",
+          "sha256": "8220bf50c8212f6a62255ce4ef273e7320b1823345a5bbd8f48d3b2d20cfb621"
+        }
+      ],
+      "libraries": [
+        {
+          "path": "tools/Delphi7/lib/ACCCTRL.DCU",
+          "sha256": "e65ce3e8eee90132aaca844753750c3c852b605ce672244939d3578c70e32c92"
+        },
+        {
+          "path": "tools/Delphi7/lib/ACLAPI.DCU",
+          "sha256": "980b18ea0338578990053899e60cce16e296e1145a559e5d9370cdc69e479a3a"
+        },
+        {
+          "path": "tools/Delphi7/lib/ActivDbgLib.dcu",
+          "sha256": "b71f607b965a4a125f79a7e6236b3f6d1a8cb4fd2d4b5a48face8f3591fe2564"
+        },
+        {
+          "path": "tools/Delphi7/lib/ActiveScriptCat.dcu",
+          "sha256": "0460658cf0249971e85332ed5d328386937c34fdd82f1e2aeb2818e91bc181f6"
+        },
+        {
+          "path": "tools/Delphi7/lib/ACTIVEX.DCU",
+          "sha256": "1637176b7aec9c09aba084d09e891915f1ae56684c90dc0c30564f2dd17de34f"
+        },
+        {
+          "path": "tools/Delphi7/lib/ActnColorMaps.dcu",
+          "sha256": "3cb24829a256aa3fff1f57b7f4d0adf46824fd1da0c5bf2e327c1351b0577d82"
+        },
+        {
+          "path": "tools/Delphi7/lib/ActnCtrls.dcu",
+          "sha256": "004e704ad1e931015d3d9f214020681662c43a34a1c864d8867d9c4a7e8d050a"
+        },
+        {
+          "path": "tools/Delphi7/lib/ACTNLIST.DCU",
+          "sha256": "5d9bc54c75d5c8a807419d8d1fb76592ddc4f937d5d879798005e1f996bbc1fe"
+        },
+        {
+          "path": "tools/Delphi7/lib/ACTNMAN.DCU",
+          "sha256": "a30cb668f3e08766baf94e3b995fc4eb05bdbf0c36740bbba776bbf9945977aa"
+        },
+        {
+          "path": "tools/Delphi7/lib/ActnMenus.dcu",
+          "sha256": "69701c7b372cad9066736b417918a328ba00616c4b6d8ef801aeaabe61d32a33"
+        },
+        {
+          "path": "tools/Delphi7/lib/ActnPopup.dcu",
+          "sha256": "a21d699592ecb32f4678f2eafda3f12498292c0186a76af6a054bef9996d8bcc"
+        },
+        {
+          "path": "tools/Delphi7/lib/ACTNRES.DCU",
+          "sha256": "e745f17d50630d4f64ad4592c096e3a271c977ab2c74fbb5fe0ab866fdd32fdc"
+        },
+        {
+          "path": "tools/Delphi7/lib/ADAPTREQ.DCU",
+          "sha256": "54d820d7a4fc4d3d1baa2465052a78f6bb95aca4472cbcb1ccc0f048b785b7e7"
+        },
+        {
+          "path": "tools/Delphi7/lib/ADOCONED.DCU",
+          "sha256": "b93e802d97c324f0a73f3b18bdb0dfc78d6288fe147f3dbc66d7f9c88e50fdd6"
+        },
+        {
+          "path": "tools/Delphi7/lib/ADOCONST.DCU",
+          "sha256": "e4e82a0d40d77cec88e9bcb4028cd7b51f89b55109e5ff643323b507f0e29e7b"
+        },
+        {
+          "path": "tools/Delphi7/lib/ADODB.DCU",
+          "sha256": "9b1f4c242487c8caa771f2b39f804341cc10a1cbb5c88adb618404691dd97568"
+        },
+        {
+          "path": "tools/Delphi7/lib/ADOINT.DCU",
+          "sha256": "8d341145c09b952357aac1b240481d5570f8064b621abc2cf2ca8ee86091bb80"
+        },
+        {
+          "path": "tools/Delphi7/lib/ApacheApp.dcu",
+          "sha256": "213e6ce3cbdd99adeeaa3834a8f681506ac35aed81bebfd7e64e26150f80636c"
+        },
+        {
+          "path": "tools/Delphi7/lib/ApacheHTTP.dcu",
+          "sha256": "0d63bbdb53c9aa986440a489ceccbda133d9d157b96a9fc5b80f90c27b56af38"
+        },
+        {
+          "path": "tools/Delphi7/lib/ApacheTwoApp.dcu",
+          "sha256": "9312c558524e6437e7e6bb6412e07a795469570cfa9ecaa02fa11f936b01ff76"
+        },
+        {
+          "path": "tools/Delphi7/lib/ApacheTwoHTTP.dcu",
+          "sha256": "59dcba133f976980f09608b004f0a6764e85498c4443c481cacb69aae9dd451c"
+        },
+        {
+          "path": "tools/Delphi7/lib/APPEVNTS.DCU",
+          "sha256": "e250f92ad8180b594af2de73634d3249642c8e4e1d6405e114da27dc24b3fc6f"
+        },
+        {
+          "path": "tools/Delphi7/lib/ARROWCHA.DCU",
+          "sha256": "f5c2aa0e0bf7db6017b2dcf7c5f8336393ce6fc037ee96f6f9d877a48b4f7879"
+        },
+        {
+          "path": "tools/Delphi7/lib/ARROWEDI.DCU",
+          "sha256": "c922e9e768638ca9a37846d3d31371c458d01d64daa67ccc31ddc26f804b3d2d"
+        },
+        {
+          "path": "tools/Delphi7/lib/ASCRLIB.DCU",
+          "sha256": "cc28eaf8f7d4898d966f2a0dafd5cb4082602bc17019cf025b165294b06c948f"
+        },
+        {
+          "path": "tools/Delphi7/lib/ASPTLB.DCU",
+          "sha256": "e9be1dc1a02dd4e47ce5a926598b073932d0d61819f1cbe8bc4ac65627374dd7"
+        },
+        {
+          "path": "tools/Delphi7/lib/AUTOADAP.DCU",
+          "sha256": "93c9df69172f0e0a06a308d1c65419d295fef9f1842d7c81e6cba7568811195c"
+        },
+        {
+          "path": "tools/Delphi7/lib/AutoAdapAS.dcu",
+          "sha256": "979ad714f2f738ff0562b91570b484119f179486b6e1601aafe459c304911c08"
+        },
+        {
+          "path": "tools/Delphi7/lib/AUTODISP.DCU",
+          "sha256": "35dacb825fa2e1662aa25c578e873d2c1b90e341824f5e8f1e12bb9e28e69729"
+        },
+        {
+          "path": "tools/Delphi7/lib/AXCTRLS.DCU",
+          "sha256": "1416efe82f1d9ac04e8f7b4f0b538c22ea2d97106519e1bf4812fab9a6cf488d"
+        },
+        {
+          "path": "tools/Delphi7/lib/AXISINCR.DCU",
+          "sha256": "6900a7bba72be5ba633a31d8a9db1de9c61b9590efcd35a55f7c1d1f4d5ffeb7"
+        },
+        {
+          "path": "tools/Delphi7/lib/AXMAXMIN.DCU",
+          "sha256": "2aa6b6917df711415a6db918567a471c0a21976808ad250bf7e7796e55bd801b"
+        },
+        {
+          "path": "tools/Delphi7/lib/BANDACTN.DCU",
+          "sha256": "09c4ecd5cc5265da407e6b2621aba7b393542c174e531612552632c6ee45d0c7"
+        },
+        {
+          "path": "tools/Delphi7/lib/BDE.DCU",
+          "sha256": "04bea79e824ccb9c4e183b9e482fbd8052fa4f3ad90b9ba56002547f57eee418"
+        },
+        {
+          "path": "tools/Delphi7/lib/BDECONST.DCU",
+          "sha256": "d557a75968eb0396d1b7d543f0aacf84cd8f80458ef9cb60539a7436e1a54950"
+        },
+        {
+          "path": "tools/Delphi7/lib/BDEMTS.DCU",
+          "sha256": "ff7c63f2d9542cb3c9d5025ef8e91d75be8b1e420d6680ba77652895c4d73256"
+        },
+        {
+          "path": "tools/Delphi7/lib/BINDHELP.DCU",
+          "sha256": "f33ff8815bfc79e8b07f998320f6d5cce605c6f3443f07bc31a9c6416e1a552e"
+        },
+        {
+          "path": "tools/Delphi7/lib/BrkrConst.dcu",
+          "sha256": "629641ee61c3c142b9a224f0f2c25f8886c6adc020c62e89a95b66c43c066d2e"
+        },
+        {
+          "path": "tools/Delphi7/lib/BRUSHDLG.DCU",
+          "sha256": "1201072f8ce522d84746ba35e573df4359ad97190e973ebb123aebbd5cf18717"
+        },
+        {
+          "path": "tools/Delphi7/lib/BUBBLECH.DCU",
+          "sha256": "6a504416aee449c3d6da8feb6220c41ee287542469e536989b4ef0ab06c36a87"
+        },
+        {
+          "path": "tools/Delphi7/lib/BUBBLEDI.DCU",
+          "sha256": "8b8159409163b70a5276b2e6fabea1011290cae10ab37ac75b1990db2131e27c"
+        },
+        {
+          "path": "tools/Delphi7/lib/BUTTONS.DCU",
+          "sha256": "128029322906d526b0adfc704b1a5629c1c733dcbcf12d385ee1ca89f6e0a3e8"
+        },
+        {
+          "path": "tools/Delphi7/lib/CALENDAR.DCU",
+          "sha256": "582b7b59980644f9fafa944471e59b5d751ece7ef4ab01eae44c0366e6db428a"
+        },
+        {
+          "path": "tools/Delphi7/lib/CGIAPP.DCU",
+          "sha256": "594a375d477a58d92c758d12950f00304aacc03f960e7b8482fd6fb9b1804a96"
+        },
+        {
+          "path": "tools/Delphi7/lib/CGIHTTP.DCU",
+          "sha256": "73795e0538595b1ebd6b67b1227403e83726b7b2555b38e5a34e271987b58e5f"
+        },
+        {
+          "path": "tools/Delphi7/lib/CHART.DCU",
+          "sha256": "b73d7519023f93bc6bb769c92f17ad3acf0b46d336096fe269091aa15872ba63"
+        },
+        {
+          "path": "tools/Delphi7/lib/CHECKLST.DCU",
+          "sha256": "1f5f89b5d48a4eba3e05781f68acfb147ab65d3dd3ae029459e1d5afd2cf65fe"
+        },
+        {
+          "path": "tools/Delphi7/lib/CLASSES.DCU",
+          "sha256": "f44ed77792cfb7c5838e8bac0a36a3f2eefa23617dc3afa673784096fe385dc5"
+        },
+        {
+          "path": "tools/Delphi7/lib/CLIPBRD.DCU",
+          "sha256": "ebe66fcc835d3898304106d0ef27eefdcf566307c9f853bd6cbd71b6caa43924"
+        },
+        {
+          "path": "tools/Delphi7/lib/CMADMCTL.DCU",
+          "sha256": "b3b2cbb32b5e38ec40cd18d817ce155170eddd2563ecca2391f4f485026d7771"
+        },
+        {
+          "path": "tools/Delphi7/lib/COLORGRD.DCU",
+          "sha256": "458f746f37c6f7ec82baa191afbcc25d924c0a9b4a4cfd9399024cbde35485c3"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMADMIN.DCU",
+          "sha256": "1d3444bb0d7d00044762a8f366586efb778777226ad1d15163f5ad3f119479c1"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMAPP.DCU",
+          "sha256": "256e2baf1ce1eb1fa1ad4230e82c20ec3d82287fc5e7d1f00330c75ebcd6bc2d"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMCONST.DCU",
+          "sha256": "b1bebe82bd132856e4a2c82eea3b9d1a50a1ee20cef27559323c76d83080c693"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMCTRLS.DCU",
+          "sha256": "0a3f71a40ef70bf98b946b64d164d73205afec0a9eb4f6b92c227aeeff7541c4"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMMCTRL.DCU",
+          "sha256": "e540b1a177cac10fdd9ac18cf708b9bfcfe8f6ec95c27db084de4c9b0e731f50"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMMDLG.DCU",
+          "sha256": "d5de599b0d8ca05c48cf49d8bfb5e1f708fb13e0c2da7761757f0698e03d8700"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMOBJ.DCU",
+          "sha256": "ba32dfa3424e3fcff216fc8c6b43bbebea97c7b739a01cb0cce0637f25563143"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMPPROD.DCU",
+          "sha256": "eeb32cb12949fb449ea2c6cf7aeb42e62bff339a50d0a1389c4c912e5f45b0dc"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMSERV.DCU",
+          "sha256": "3eb1250f22ea036a1cde9e151a99add3a1594e5444e7b37668493ebde2327467"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMSTRS.DCU",
+          "sha256": "82237c4ae55c73fb17fd41c5c17fb277072989b53ea5834b2a2d45710d182d3d"
+        },
+        {
+          "path": "tools/Delphi7/lib/COMSVCS.DCU",
+          "sha256": "7e24445f36d33b12f20eeb8b2576f496227084525e014760685ce53ab9152dd2"
+        },
+        {
+          "path": "tools/Delphi7/lib/CONSTS.DCU",
+          "sha256": "73bfef9f0754208a357591aab79c4ca4cc45b4712bf60a2ed66d3bd5ff8beedc"
+        },
+        {
+          "path": "tools/Delphi7/lib/CONTNRS.DCU",
+          "sha256": "1e7f3c4afb419d9ca8a56aa712c824714a6733ded1002f1e5f943e9e872dbe08"
+        },
+        {
+          "path": "tools/Delphi7/lib/CONTROLS.DCU",
+          "sha256": "3989772fa37d8a9d26b8198bd7601fbda8d95ab7dcad89aca8c2fe6de0c2d19c"
+        },
+        {
+          "path": "tools/Delphi7/lib/ConvUtils.dcu",
+          "sha256": "fa601b64e78a8ad002fd66fe17a320dc9c1a995627934cc152b42cd36d8a45fb"
+        },
+        {
+          "path": "tools/Delphi7/lib/COPYPRSR.DCU",
+          "sha256": "8cc5d846818016fc897d2e77c85c82ec647ae1883b0f3a6090957775576adaf7"
+        },
+        {
+          "path": "tools/Delphi7/lib/CORBAVCL.DCU",
+          "sha256": "88d953280cda88c19793429ecee1b5933e35ecc87a942b8b76e774330ea4166d"
+        },
+        {
+          "path": "tools/Delphi7/lib/CORBCNST.DCU",
+          "sha256": "61622d391f176a990d817eb4b2d454edc04d41da4484c034ec6d4ba9cef8d05b"
+        },
+        {
+          "path": "tools/Delphi7/lib/CPL.DCU",
+          "sha256": "1c5f0316606d6c26f6d6b595be0c4513e2f8b98b582e83d144c1334286ad5bc2"
+        },
+        {
+          "path": "tools/Delphi7/lib/CRTL.DCU",
+          "sha256": "d2ac12aa89c98512b91de0e78d7d9a97e7b9818c47f161007b5280e4be879a3e"
+        },
+        {
+          "path": "tools/Delphi7/lib/CtlConsts.dcu",
+          "sha256": "5d5e2f9d352f4e24c26ab04740b63ca7fbf185cbfc867e5a2a8d2678e3f2519d"
+        },
+        {
+          "path": "tools/Delphi7/lib/CTLPANEL.DCU",
+          "sha256": "8644a03a8c6b9959c83b76ca5bdd8829b8d728f31f00fd91f0c4c605126e39fe"
+        },
+        {
+          "path": "tools/Delphi7/lib/CustomizeDlg.dcu",
+          "sha256": "0daeb70ae20c6b859eb6cef373de1ae279c9c7e327140ddf35d6180287b10bb9"
+        },
+        {
+          "path": "tools/Delphi7/lib/DATABKR.DCU",
+          "sha256": "954e122088e3d31298d6098ac01d1760a3d884bc1069e8fff53a250253dfced8"
+        },
+        {
+          "path": "tools/Delphi7/lib/DateUtils.dcu",
+          "sha256": "8f8d5623dda5e2f382c6abd4cd822c2b6d1a48464801ba393bc6599ed1fd119f"
+        },
+        {
+          "path": "tools/Delphi7/lib/DB.DCU",
+          "sha256": "8976db26e2168e11d57d9aa4ce46b5921c37523ee83697257525df3befc4cffd"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBACTNS.DCU",
+          "sha256": "1b3dd47c10c36a59c722551902a007a24c13df16fc89e0ea1807d85ba655e910"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBADAPT.DCU",
+          "sha256": "23d5ef10fdb0b08eda0516acd378f3e2a93fe5de43456bac6a6fa7375c35c694"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBAdaptImg.dcu",
+          "sha256": "a6f893b7ec89361edddffeee86ffad99249756cec8286773f3b841a4fc519bc5"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBBDEWEB.DCU",
+          "sha256": "b15d0b488c1dd30494dbbbced67e599c210caae0577cdde75cc31b025f191b43"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBCGRIDS.DCU",
+          "sha256": "9058783d5a4568888e3a0da7d6b74c22f6bf4092e6387b269c02f52a7ec1651d"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBCHART.DCU",
+          "sha256": "a42e9bbba2a74f7d1ed78b1cd562d417110b5d230c57211eec8d9424386d2521"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBCLIENT.DCU",
+          "sha256": "ee990323b4f3034d06f03e513f7753ddedbc193d7f19a5662defdbc9d7c71d77"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBClientActnRes.dcu",
+          "sha256": "73a1435b70d9b344e0747194a8c9d53794a2ff511772bf5037c3a96bedebaa2d"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBClientActns.dcu",
+          "sha256": "9e226febe585e2bfe8ac28973332ee78d880a61ea0ccff35388b956c51a7082e"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBCOMMON.DCU",
+          "sha256": "c1b0de9266a6a85821bd0a2975e7d65a256be1d7c07eb38a5a54e2842e2dc096"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBConnAdmin.dcu",
+          "sha256": "f4203d152184ac391e187d9af0b2a2293a9ee9b99299fc18ad4f0ac4c5ea536f"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBCONSTS.DCU",
+          "sha256": "b3825be3f85e7436bdf92ecb11edad024687d63555edbe9f60e2eb6ab89aa696"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBCTRLS.DCU",
+          "sha256": "bcbe2d2a3b0ce5695016e15e41bf000705659c88332fa860bb3affdd58bda1b9"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBEDITCH.DCU",
+          "sha256": "d61ddba17828f1688b738a5dd04a5db692c283d6a1b593210b5410e9e4433c26"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBEXCEPT.DCU",
+          "sha256": "7826c9532d281e85d4e81394d272d603f056e7ec2f36b3158e7c4fb77096d877"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBEXPDB2.DCU",
+          "sha256": "27ec0a3133153303e95d27c827626df4ea276f9f999b469f060c7c1c8923e6d1"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBEXPINT.DCU",
+          "sha256": "ae5bb2af737b8ead5072947b724a44862125fd3a9ecabec0c664b617cfebeb01"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBEXPMYS.DCU",
+          "sha256": "66afcaf1a392220ac8fcce0f73345834e6eff616c1bde4edc428a7e0f8398394"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBExpMySQL.dcu",
+          "sha256": "68e5d861b1483369e28700bf9f9e4fffc49d3ae566d79b97fefb32215a5bded2"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBEXPORA.DCU",
+          "sha256": "22079c269f5dfc0108601ba3f5627fc48fc162ccf2fa8fb5c8a52f4ac6dbb0d7"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBGRIDS.DCU",
+          "sha256": "39896cbc646ae29596f32440e1bdaecb9b219153c77dd7ece6e555fbe4bcc70b"
+        },
+        {
+          "path": "tools/Delphi7/lib/DbgSiteAS.dcu",
+          "sha256": "daa30fb7d6d553c0c60fcbc501acbdd7ffb83f8f634fd506d1cc5212e98ae987"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBINPREQ.DCU",
+          "sha256": "8b6e174fb77daa512840814abb38c7aa28d3eaa8dda4089f48cf5e08508ebf1e"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBLOCAL.DCU",
+          "sha256": "e0594546d957a6a5aae4b37cbcea95db3ecfef687e3a2e6c3ee3bf7627f88515"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBLOCALI.DCU",
+          "sha256": "ec17bdc00f2773847f2b474a7dc0027e38c4fcf8882bcdb86ddff184ef6f11b6"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBLOGDLG.DCU",
+          "sha256": "5d2e436ee2bb0713ecfd8d520044ce6b820696239d344857ba2325a90e1f7329"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBLOOKUP.DCU",
+          "sha256": "5f085ade77fb58ca1be7c31269f474218158b7c73e267eab2a840aceb1d549d9"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBOLECTL.DCU",
+          "sha256": "4fedc485e3b0752fc03fc6fe66ab589c3cbeb6cbced0d652ef390ffec8014007"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBPWDLG.DCU",
+          "sha256": "d76f77ce86e854c53be27ba5f0cfc3b976284b9f37feeb5f5dd676a7a6463465"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBTABLES.DCU",
+          "sha256": "fb6ac721799e3a376be6bd8cfa4a0e422ad7ba48cfbb67ce4f77ccc08c285846"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBWEB.DCU",
+          "sha256": "18fbbff9ad73110304a975196a1d8f0691b0fd1f6d8a61cc6acea1c2048d1998"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBXPRESS.DCU",
+          "sha256": "bc437d7c3c1729b2b6d4823d56648cac36be7f24b8d2cc48d7c9a3c61b961ed7"
+        },
+        {
+          "path": "tools/Delphi7/lib/DBXpressWeb.dcu",
+          "sha256": "fb7ada1f5344774de62bb71f010ebf28ad9381b7451b9027d8eb157aa666ed10"
+        },
+        {
+          "path": "tools/Delphi7/lib/DCLINDY.DCU",
+          "sha256": "fabab46867a3e18e9d8f2eca40710d284fc47ce04768b500ce6b23b3dc13d9df"
+        },
+        {
+          "path": "tools/Delphi7/lib/dclIntraweb_50_70.dcu",
+          "sha256": "4de047750135c81d23c643f8d25ff6cd194dc0b80cdbb782f21f378a6b1dafe4"
+        },
+        {
+          "path": "tools/Delphi7/lib/DDEMAN.DCU",
+          "sha256": "a0e8860d6d20025037f1f177a0c12dea3f0c74c5d24b13b3f3cd769adcd3142a"
+        },
+        {
+          "path": "tools/Delphi7/lib/DDEML.DCU",
+          "sha256": "c1229f1329b49e00afe88976fdb700a19ebd64ffef4d54a21498f41527bbdbaf"
+        },
+        {
+          "path": "tools/Delphi7/lib/DesignerDbgSite.dcu",
+          "sha256": "d438dc62162eed295f59d13a41a847b31a3a1f60a8f72d62f9266eba7c8e00f1"
+        },
+        {
+          "path": "tools/Delphi7/lib/DIALOGS.DCU",
+          "sha256": "dec7adbbaa127ec64dbdc5cd683e76dcb4e1a5731a5b55392e4827e89396b63e"
+        },
+        {
+          "path": "tools/Delphi7/lib/DIROUTLN.DCU",
+          "sha256": "ac9ff3782b1e529a2ccde0bf45143afc35b216c93199eba72d54d23a87d0ef82"
+        },
+        {
+          "path": "tools/Delphi7/lib/DLGS.DCU",
+          "sha256": "4382d806f581f3d9b409f68a4f25ee4b7ef1b72ecde32f4ddc1e4da7a2fbe7a4"
+        },
+        {
+          "path": "tools/Delphi7/lib/DRINTF.DCU",
+          "sha256": "7ee0c2f49b9874aed293c161d799109212278e9e8a480b1ed1c79cf29394837b"
+        },
+        {
+          "path": "tools/Delphi7/lib/DRTABLE.DCU",
+          "sha256": "d6aa80b5b67da31f3f358267956a49d857abc66c0537665cbe60f0bae6500785"
+        },
+        {
+          "path": "tools/Delphi7/lib/DsgnCntxt.dcu",
+          "sha256": "4dd683407cd6098ea7ad6f262dcb97fe4e95ca173385887440e1cefa5f1e6554"
+        },
+        {
+          "path": "tools/Delphi7/lib/DSINTF.DCU",
+          "sha256": "46b07d553a99d82e794b279aca39fee6524fa008be7896d62c36887859b48b9d"
+        },
+        {
+          "path": "tools/Delphi7/lib/DSNDBCST.DCU",
+          "sha256": "3a1ad6da66461824058b5d912480cf3ccb2c290735d2c8e7455df84d14824c4f"
+        },
+        {
+          "path": "tools/Delphi7/lib/DSPROD.DCU",
+          "sha256": "41fc0e7e01361c5a7872ae79afa93c0d73965cab0e89def6cf2b5a3346198c2f"
+        },
+        {
+          "path": "tools/Delphi7/lib/DTDSchema.dcu",
+          "sha256": "dd5a49af89910720f529164f97ce1a54870e91317a9222543bdef5d8f7878d7a"
+        },
+        {
+          "path": "tools/Delphi7/lib/EDITCHAR.DCU",
+          "sha256": "e254b1a2198b5dac51823cb761e37fb377676f8732f9efac6a22baea46ecae9a"
+        },
+        {
+          "path": "tools/Delphi7/lib/ENCDDECD.DCU",
+          "sha256": "f5c56011d792aaa0b74380d1465d1e795a6bf32910afd02c59b6dee9067051d4"
+        },
+        {
+          "path": "tools/Delphi7/lib/EXTACTNS.DCU",
+          "sha256": "e6d9b05607fdd13e3c287de51e44fae07a1dbb23541e0d097ba3fc36e8528eaf"
+        },
+        {
+          "path": "tools/Delphi7/lib/EXTCTRLS.DCU",
+          "sha256": "2804037d8f3e2647f081a7b08bfe3bcbc4fcbcb13430750ab601b4346d435277"
+        },
+        {
+          "path": "tools/Delphi7/lib/EXTDLGS.DCU",
+          "sha256": "bf4e409ef9543e0917beddff41ba5e3164d01dd24bdb434e9fe62dd03b6887ba"
+        },
+        {
+          "path": "tools/Delphi7/lib/FILECTRL.DCU",
+          "sha256": "287935fd42a57be0b0bbdabb9326d02918805fe47aa41ad41f88f8e95756a4b0"
+        },
+        {
+          "path": "tools/Delphi7/lib/FLATSB.DCU",
+          "sha256": "179ed128fda8b45331cfbd05e5825360ff43663a54e5bb9504c9f26c9a6dccbd"
+        },
+        {
+          "path": "tools/Delphi7/lib/FLINEEDI.DCU",
+          "sha256": "18726f2d420f13efb744ab7aeeed547984af0e424a53b789f4f4175569140ceb"
+        },
+        {
+          "path": "tools/Delphi7/lib/FMTBCD.DCU",
+          "sha256": "a8799fe3a14feeccfaad15e45fcc9b87ac9775f6844c2174b08b6d2b3d854d16"
+        },
+        {
+          "path": "tools/Delphi7/lib/FORMS.DCU",
+          "sha256": "939adea6bc2b886a92b288cd94cf6f56e24245330c96ccc836ca7a7d7d38d39d"
+        },
+        {
+          "path": "tools/Delphi7/lib/GANTTCH.DCU",
+          "sha256": "12b2096d6660d4e5844d0692b47e80ad23714b07827de4008b6ffeddb8a650c6"
+        },
+        {
+          "path": "tools/Delphi7/lib/GANTTEDI.DCU",
+          "sha256": "d96045fe5cbf993d1cae79c6fefb36879aefbf59d965f32017acc93b9a202c2b"
+        },
+        {
+          "path": "tools/Delphi7/lib/GAUGES.DCU",
+          "sha256": "ff131dac2c3e9bd8d8c330f3a9a61ab1b2fc8812a9d59a281809670d397ae9c4"
+        },
+        {
+          "path": "tools/Delphi7/lib/GRAPHICS.DCU",
+          "sha256": "38f85d327e0bf485c342c063e9c3144ad1fbf29f67c083897170fb9d8581b306"
+        },
+        {
+          "path": "tools/Delphi7/lib/GraphUtil.dcu",
+          "sha256": "0746d060a60c0a5e42a526f94fdbc60831efe3c45aa15032a9615bc79eb0ec5e"
+        },
+        {
+          "path": "tools/Delphi7/lib/GRIDS.DCU",
+          "sha256": "7691d5ac370bf6c9ec8e73aa4721da4984f8d74ced59c83d3b62e4f98b51ccd5"
+        },
+        {
+          "path": "tools/Delphi7/lib/HelpIntfs.dcu",
+          "sha256": "c256d5de46613d6d187bdf7275ddea2b623d0468c2b8728f4beeae8d11bcebb6"
+        },
+        {
+          "path": "tools/Delphi7/lib/HTTPAPP.DCU",
+          "sha256": "c8016040057ec770b43739745d49890fa3e69917376e451fe275510110696137"
+        },
+        {
+          "path": "tools/Delphi7/lib/HTTPD.DCU",
+          "sha256": "f7f35a4ade229f98e6e03861da76cb3c5bd931d55eeff1016c03d954014b9b72"
+        },
+        {
+          "path": "tools/Delphi7/lib/HTTPD2.DCU",
+          "sha256": "e8ff9025a095068c63210a9a1008911dde107eb3c2c0ef7c4dc5872d4da3fb7d"
+        },
+        {
+          "path": "tools/Delphi7/lib/HTTPINTR.DCU",
+          "sha256": "ab977cab997f47694abf2e42535c526533970f174cc282a4c8468ee38d0dd55a"
+        },
+        {
+          "path": "tools/Delphi7/lib/HTTPParse.dcu",
+          "sha256": "2299f0387d6b98f4ca25817b703f6bc4da42ff4628e1c84256c2f6b2fa73aef4"
+        },
+        {
+          "path": "tools/Delphi7/lib/HTTPPROD.DCU",
+          "sha256": "f1260cd7b3966f2b7fd963b8bb19dd30d18fc458a911b264f13940fe8073964f"
+        },
+        {
+          "path": "tools/Delphi7/lib/HTTPSOAPToPasBind.dcu",
+          "sha256": "21048057c5c854f13f813728ddc91e6769a594798ab36a9efb34994e3db67be2"
+        },
+        {
+          "path": "tools/Delphi7/lib/HTTPUTIL.DCU",
+          "sha256": "8a0f2af9f62df3fcc4f45ef08ebbd17985ce143791f10025c7b86263d7ab3169"
+        },
+        {
+          "path": "tools/Delphi7/lib/IB.DCU",
+          "sha256": "e75bc00098bb3c88d3dfc50c702df8b84da8a31531bf75c0ceb6e90714762e3d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBBatchMove.dcu",
+          "sha256": "262c56bb3efb3a19076c89bb1dcbeb91ad0e5593d8c825e7eb90fcf30361f39b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBBLOB.DCU",
+          "sha256": "58bada13d732501538af200843b92f37b97f49006b4e160e43010fe45958f6a0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBCONST.DCU",
+          "sha256": "ea7bcad6a933783c819c72836093b5ce738073f9f8cd712986ba49bb460769ab"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBCTRLS.DCU",
+          "sha256": "f9c6c2f5dc4b6fbefabe2a71683d6f3a7fd4221380ef88cb5a8536fa03d0c758"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBCustomDataSet.dcu",
+          "sha256": "8a680ce59196830c66e77a4004ccf6ca39c43faf4e5bfda54d13dfee9656becd"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBDatabase.dcu",
+          "sha256": "b71fcb65c3bd3054e3faf92e6f840805fffc8f6a7f8d8af21cef5514b37b3088"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBDatabaseInfo.dcu",
+          "sha256": "8f99b4647be430668d9ad5eba31fbf7a4471079743b222307269b0cc0d231af7"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBDCLConst.dcu",
+          "sha256": "8dd7d290433afdd18f775f4dbbb536850e21c86a79347ab6eafb15d27e51ea79"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBErrorCodes.dcu",
+          "sha256": "6b9d4377cc03e6f5e4df2cc02a20423af5ca5b146dab4c233167ee73516fc8d2"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBEVENTS.DCU",
+          "sha256": "b7def0dcb3696e11574573eb72cbc069282e575b4dccdb404790178a5a75c647"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBEVNTS.DCU",
+          "sha256": "52471770c33948aa56d7eebe103bbbf8d124a83f7a8b7d96cb6282c42bac9634"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBExternals.dcu",
+          "sha256": "97eac92fdbc76f816539fc7148c2b84e8b0bdee1d7912d8bc701e3f64b9aad8f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBExtract.dcu",
+          "sha256": "123b532e97b38d8e557fb5b36ac17bfb22d664fb389531e00b2c22964dbcc959"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBGeneratorEditor.dcu",
+          "sha256": "e3591ec2e55f8056328d11f593ff0ce1667f2728b163843284aeda2c9ad46a36"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBHEADER.DCU",
+          "sha256": "0e0dc372d35b53e704768391f4fc383c3d4aebfa288dd4b2d94936a3f383c781"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBInstall.dcu",
+          "sha256": "0f6e331a5bffe03df3c19dd9ea5268c8e5199bac63ac79da4ca1534c743ce91a"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBInstallHeader.dcu",
+          "sha256": "9b31b5e699385883f424dbeb7e6a695f92efaf4331025e044ee890cdba727a45"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBINTF.DCU",
+          "sha256": "f75ebe346877f852c91fbd337294f15d9eb8769504934dfe4319987b9f289675"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBPROC32.DCU",
+          "sha256": "65e050da22ed641471ea4f0355d93be633a884e5b741e3a821b9bccf59cd7a4d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBQUERY.DCU",
+          "sha256": "d43484e3f648287f6f9a0c74af6bb3b240f3aa2330a8e5d4c034ae8bce91d9c0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBRestoreEditor.dcu",
+          "sha256": "e9401a5fca4e07b35d941f0b19bc3371c3507fb2ae771af12bd71b0ea5008976"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBSecurityEditor.dcu",
+          "sha256": "e9c8771a993f2a3905483ccd6492988cc4fcd846ccb5099785d329da8d35e6a3"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBServiceEditor.dcu",
+          "sha256": "3f1aadc8651b31991f7f5ef1837725280aa34ba5115d2c984c5f83a4b937011f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBServices.dcu",
+          "sha256": "93da85cc5f831dab03050de004fcd6a82c73b32cc0748ebefff257a0afa9cc56"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBSQL.DCU",
+          "sha256": "e48dbf2b5a359e1ef66261c3ce57c0d9ef52394b38365329b6fb7f0119874995"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBSQLMonitor.dcu",
+          "sha256": "e6d87bbddc942a21f22feedd666af46473abab4effd1e3037c910a0d687259f1"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBStoredProc.dcu",
+          "sha256": "d3667b42b928527c4f4075ba552cebfa21b0baf5c596b36f874df84acedc88ac"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBTABLE.DCU",
+          "sha256": "5877092e1c98ca1ab4c7c7d3499c748968900b08a291495766ce1e3563b13d47"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBUpdateSQL.dcu",
+          "sha256": "0cb187dd30b7dbcdb39eeee0af00f4e01f411dc6d2a9da6fb7b5c90a66ef462e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBUTILS.DCU",
+          "sha256": "c2d868606f3df56f74a78618bb269b851630ca2728a7e1dcd8e0427294db5f33"
+        },
+        {
+          "path": "tools/Delphi7/lib/IBXCONST.DCU",
+          "sha256": "c00ca402040b12d8124d410d84a40a629d786dd84100938f307ab4f8c2c59da5"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDABOUT.DCU",
+          "sha256": "038f0c12ceda5b030ecb323bb953160c7e381c5adc9940420e79f55b67641bfa"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdAntiFreeze.dcu",
+          "sha256": "123cc490a14f336d9678168e5692043ed41d0de8f506fec19e70438eff10f701"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdAntiFreezeBase.dcu",
+          "sha256": "4e9b725e983b2ee481f4bf695ad6e72e505f7adb730f5b889779b184567cf05d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdASN1Util.dcu",
+          "sha256": "cb853714262dba2e6f7319889327f4f35f4fe4b2514348afb43e209878c2c4c8"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdAssignedNumbers.dcu",
+          "sha256": "8070026bd5c7f22a95eaccfaddf9c011a43d03e691f91329e58f330876be2ad0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdAuthentication.dcu",
+          "sha256": "a40dee7594498d04685ce564ef01fd368670a0c341957eae11d96cb0d9b015e6"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdAuthenticationDigest.dcu",
+          "sha256": "4ded1cbd37fc88877b4f0868148706cbee28cbc41fc457ff4f49d41288e8e32b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdAuthenticationManager.dcu",
+          "sha256": "a0e6e65eb05eebea33caecee3a74800c6ba911d3f1e2e1d034f1b04340532609"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdAuthenticationNTLM.dcu",
+          "sha256": "264a97724bf7fde1cbbe5a4332790ea539cb531aa9a782203b41cd83ee28cdff"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdAuthenticationSSPI.dcu",
+          "sha256": "33da2a334074c366c95474a4c8f8b0ec9fca8dbee3f3978b6cda6fe129bbf804"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdBaseComponent.dcu",
+          "sha256": "24eb4f130f97519520fed584dabb735ab4e40429529da041a0434a7736141f7c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdBlockCipherIntercept.dcu",
+          "sha256": "b1e4b441206210ca49931f10f989d6637c694ed970e3c0fb9c9fda83a350f3dc"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdChargenServer.dcu",
+          "sha256": "8c0da607ea6c29862cc4ac687a9febc55c48e0bbf7fc72251a09d424227b2d41"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdChargenUDPServer.dcu",
+          "sha256": "a3db5da9008d53abf0bef8e7109485854a96546eb297c2fa8435be7bcc65459e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDCODER.DCU",
+          "sha256": "c41e384663e7e26889efff5bee295f80a89587f796f8df53704bfa92548accea"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCoder3To4.dcu",
+          "sha256": "1eee7e676822125a8a1637b41b310705406d9bf786341b27e3a177094a0f5035"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCoderHeader.dcu",
+          "sha256": "c36eb6925157887169bed19949a091ed52d0769e58f8473d8ba796a18bf3ef59"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCoderMIME.dcu",
+          "sha256": "6e0c4375529c0b94e4c4e4a2ba61493f1ce82b89f4fb05903c65839753395301"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCoderQuotedPrintable.dcu",
+          "sha256": "84f050e644552e89bf045fca1368b526f77bffdb37a313b69a981baaaf193b7d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCoderUUE.dcu",
+          "sha256": "df8059c8e41e5a962ce62f0571142f2c3406c55004b8b55420ae25a9865cd8ad"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCoderXXE.dcu",
+          "sha256": "4c72ade443b895d2ed4003363f8a5502dbe6d9d73454bfe1dbff0797e8af4053"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdComponent.dcu",
+          "sha256": "dd73333f29b5623e847795d82b63ec51d7a44ff3af695f119096f7c76182f5f5"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCompressionIntercept.dcu",
+          "sha256": "e7fb62865347a4a92dfd58d39f5e0f95a7fa8f042078fd0c5bbc5bfd3cc140df"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdContainers.dcu",
+          "sha256": "9a5fbeb94865c2755d17845785f52861a17e182f558df61cc589c3345fb4620b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDCOOKIE.DCU",
+          "sha256": "60529ab19651627f676014c0297871d1a8b8aaeb76df97e12168c6338e0aa12c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCookieManager.dcu",
+          "sha256": "0e3576981d1cead03d52493ebb8b139aa94a27c9ea96c159e62a694c91ee3249"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdCustomHTTPServer.dcu",
+          "sha256": "3e8646d1653332d3a2c522e99eb4bbef6edb4a09e8b5a3acc29ea60b25623c2e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDateTimeStamp.dcu",
+          "sha256": "ec96e64d19f78fec741092e03f135a92ab34926d91a0a496dc089f9956c209c0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDayTime.dcu",
+          "sha256": "ce9c0bc0256999a172bf053efebc369f56ed7897c3218b4b4136e5396282ea08"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDayTimeServer.dcu",
+          "sha256": "cc9443cda61cc7e8f1b428ac770bd4745f2bacdb467873080f81d5e8392d9f84"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDayTimeUDP.dcu",
+          "sha256": "a3dbea59466e3d8aa2580f0ab10d4477b2b0bdfb031095aa65dea0da89db0fbf"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDayTimeUDPServer.dcu",
+          "sha256": "405db84df738dc1fd8ddd40062971065e2c7583097e0dc5359c235ed03e16dd5"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDICTServer.dcu",
+          "sha256": "559b1f030a0d4aa23b70daeb6f43cda6370e7ef81d3d54377765d13e7d678413"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDiscardServer.dcu",
+          "sha256": "4aa75aac18810c7b2eb5a585d621359d68110b7601673fbbc7fddbabd174772f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDiscardUDPServer.dcu",
+          "sha256": "dd07212783ec0fc68a4c6a49256013468c939f706507d8d14b9d03b9cbe2dca9"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDNSResolver.dcu",
+          "sha256": "6909ff782d0e92b5deef447aa269d36a40bb5d52496a2e59d6ce7a15ad8829a2"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDsnBaseCmpEdt.dcu",
+          "sha256": "6b9c71f8c39f3d74e9af45a73dd5e4a431cfe24e2fa16da26fce1cbfde95acb3"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDsnPropEdBinding.dcu",
+          "sha256": "c6a724c9f7dced0cbc83102f68f9e1ba042731219d088c7509d3de7836757f7b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDsnRegister.dcu",
+          "sha256": "452ea8b09568f6b5967fce93b2b8ff86fcef77dc1b8e8fd3c65086521b96258e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdDummyUnit.dcu",
+          "sha256": "f0aa134d3195dd207618c9e8192013633c38eaca1d6b81f22bde1e4543e543f2"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDECHO.DCU",
+          "sha256": "be9cc508b15902e89a1dbdf6d67b1c087709c67713022b77ddfc9c3c8a85bb2c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdEchoServer.dcu",
+          "sha256": "e0aa2b4a0b19a5fb55ac7b092d338bbc8c5beb0f31b48a6d4f85232f046761b9"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdEchoUDP.dcu",
+          "sha256": "aa3806c705dc7ae3c3ff16969da2e48b29a2bbb9bcc4079fbdbddbd3ebb8628f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdEchoUDPServer.dcu",
+          "sha256": "674ca5dfeb8aef1db175f5ca101f312270421435bcdcb7114bcbc2bcac9fba5e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdEMailAddress.dcu",
+          "sha256": "72bf558b1343a7fa5e7c6bfb25ef2f115aafaf5718233b632ec38b489c32cac4"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdException.dcu",
+          "sha256": "22ecb08d1de80a14cbed13e41eb0c88600c489fcf7b2927db11ce314bc491c9e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDFINGER.DCU",
+          "sha256": "fc8d3a66c3625922e7d4f09298f9cd3d6afb39dbdc3b75d3869650a09ce3c7d2"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdFingerServer.dcu",
+          "sha256": "a54982a427d3dd31c1537bb3b1fcb168badd40fc11a9234d5e24c1c536023451"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDFTP.DCU",
+          "sha256": "408c97a972be16983d50236fab052b27ed2d284ee828e05f31299c63fd96b49c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdFTPCommon.dcu",
+          "sha256": "7f8543b7721399b0bc8d5f215fbd737945270d53e94e14dbdc5b98f1e75d67f6"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdFTPList.dcu",
+          "sha256": "878a5e20ddd4f74a5a5fd824ecde255548335b67686349103963645d2b3be271"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdFTPServer.dcu",
+          "sha256": "43afaf6026b3263b6602d140137e03cd573052388b6a424e375a9876366494db"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDGLOBAL.DCU",
+          "sha256": "b30d4ef1906f297e64388f3f3dc008c137fb14d84b1d4bb55eb8a5518af748cc"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDGOPHER.DCU",
+          "sha256": "247890e0637d5215ac6fd0a20a1c68bf940c7a047137387b010e733970cdc508"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdGopherConsts.dcu",
+          "sha256": "cb711704d6ec5506bda40a05b752d6444840deb9b0b2311adb365e2bdf4c8814"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdGopherServer.dcu",
+          "sha256": "633e338f68561cba346e04a6d783bd219b3aabcd88434fc83f36ac1106785f67"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDHASH.DCU",
+          "sha256": "596851f67d56389526d7cb87d999aefc74383440b8d1b3105aa7aa1e70d808c1"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdHashCRC.dcu",
+          "sha256": "d22749ed40272174fcd4e475dec289ff10e00dbd1d4e9ac791092b3be00b2a07"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdHashElf.dcu",
+          "sha256": "ece8c123ba3dd1eef4bec4eab6b11a55101c97797dbb651340aacef723288962"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdHashMessageDigest.dcu",
+          "sha256": "a652886f6ee4d6e5ec82d4c934a165d6095f056b4ef793ee907151c6388fc80f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdHeaderList.dcu",
+          "sha256": "69caa985f2d2bde4f392b48577882390de8b22fe5d75f685f67ce27a22f76206"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDHL7.DCU",
+          "sha256": "6c60702c529b1b83f09e653d514e6e77de02c0128adc79946a0fcf61bcacb7df"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdHostnameServer.dcu",
+          "sha256": "61ca961cbf194a8c168cae0a230098ce62683e392d6615b836e7108d1105fb92"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDHTTP.DCU",
+          "sha256": "03745119e326f821ef57cd8292428e35a3bf767d6ee0ab29901a9159ca9f1fc1"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdHTTPHeaderInfo.dcu",
+          "sha256": "e3ca995c7867fc73bd3af0602c9837f424dde43c5df190d0b414423a83e07852"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdHTTPServer.dcu",
+          "sha256": "e6c1dba6dcb778d79ed2c938d9055a32c1ae8267090b8dcb9dcdb7a6d6ba237d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIcmpClient.dcu",
+          "sha256": "8aec7aea34ddfdc680aa67d7a667a4e8546e735a8874c8f0ba55da7a4b4653fc"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDIDENT.DCU",
+          "sha256": "3a49859b1a4c31fbcbd15425f3048cf7ba3ca333e5794fbdb4607e054b67e96e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIdentServer.dcu",
+          "sha256": "87485f78556b5b91582a20c891f5333303a3c420d5294a197bc7f966c727c643"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDIMAP4.DCU",
+          "sha256": "46feec84cf1b7166482c8b66bda8cf7c984b70e1e6ded9ac1b4b5aec0d363afb"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIMAP4Server.dcu",
+          "sha256": "4365e5b8ddcdb23cad5bf740d1b7c15a2cacc7f478bf81e1b4dd2ea54cc9e327"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIntercept.dcu",
+          "sha256": "5112696501db0b467e2cc9ffee85946f5fd92e69f3cf4722f4c670ea11bf18d0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIOHandler.dcu",
+          "sha256": "bb6b10df8f2d78e23fc78dff9c144387b7736e2021b23f659c94c36f5e7866d4"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIOHandlerSocket.dcu",
+          "sha256": "8053dd40bf31d8cb2cdd6725e74fc5146502b60f916ef36d2b4080b4beec90d1"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIOHandlerStream.dcu",
+          "sha256": "43c335760d6dead36d38f06d3873286e9117a06894601ef10c96631accbcec45"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIOHandlerThrottle.dcu",
+          "sha256": "27c6120d58068ef10abaaf1dcf704310144d9dcdd061adc0894e6b22f744cc1b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIPMCastBase.dcu",
+          "sha256": "c89b795c913d5b7ab9935e0e31b05513516f6d5d652608e64e5005b211fef480"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIPMCastClient.dcu",
+          "sha256": "c9b8f2ef58ff617705fbd5a833ee97f527aafb080253969dd5718d1290596a23"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIPMCastServer.dcu",
+          "sha256": "2a63578b6c6dd0a578a0900e019e46d8b5388a63fb3d8af9e806b4a93712d486"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIPWatch.dcu",
+          "sha256": "da226fc797fb4f0990713919b02e707e47843fcbaeb6257f4fa7991a9f7c1884"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDIRC.DCU",
+          "sha256": "b694985afe2bdfd03d69b262bea7c3ae26bf8538d940f39b404562389fda2089"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdIrcServer.dcu",
+          "sha256": "f1bc3939d538fa1f7b1eaa918b2cc0dde43d14021fb0633ad3ae6be8d29f879c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdLogBase.dcu",
+          "sha256": "bce567650ad880ed984fb11fe1011e76cb1a3f2764c856ed643b5424b3c42698"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdLogDebug.dcu",
+          "sha256": "9f0837850885b5c73b2ea6cc1fcf3a76fece73ed88c7123d1b23d5d6615b76cc"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdLogEvent.dcu",
+          "sha256": "d89f114ef943fc6fcd7470dbd0a62f689997b1aeadf46dfd18a4b2ac0d1e6bfc"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdLogFile.dcu",
+          "sha256": "1348e1d75396a38b6fe6b144d556782dd128b0118f0b611dc19247fdef5f2ad0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdLogStream.dcu",
+          "sha256": "dd2127800986d27f0ad138e0f175e8e3f9a942324d7083664f4d04a5c5142d61"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDLPR.DCU",
+          "sha256": "f340061dfe1eb0d1f7ceb1bb91a66f2178e639bf54cccfdaf5f33668ea387634"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMailBox.dcu",
+          "sha256": "4ef428fb844a5bbf74822356bf427452c82bb42383fce2365876ee16978d814b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMappedFTP.dcu",
+          "sha256": "b9d7e7f956b02306bc68490056a2902a6b90d6a54017d01a2eb4a05f29be6aab"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMappedPortTCP.dcu",
+          "sha256": "abab4705122eca11ed0dee450e23d50ca4ccba5b66515206dd8a192c8bc5de23"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMappedPortUDP.dcu",
+          "sha256": "f448c41da7ddd95a3dd72f1c3ff6c07e4c442361200ca072d200a779504672b5"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMessage.dcu",
+          "sha256": "ef6c9b5c78a34e792c4dcea8453be35334804ca5f89c3d58339f4e0f3ea266fb"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMessageClient.dcu",
+          "sha256": "01597af7133759d8ac38746aea19a4ead4f64f1fa65066622041a37d2579afa5"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMessageCoder.dcu",
+          "sha256": "c7821f2753bda1e298d250f141e329ebde4439215a03fa8a6b1e2c427dea3850"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMessageCoderMIME.dcu",
+          "sha256": "8ad0da80bfa14f140d05e2470583006297aac9de7628a8e41ff4bf321da68f7d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMessageCoderUUE.dcu",
+          "sha256": "582c637b548030e9d1b78369f231940da7922c3cb9d3459a0dd1678f9a1ece71"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMessageCoderXXE.dcu",
+          "sha256": "07dd6fc5bbf48ec176978933f372d70d01eb615ff03c8667a1931d51311dad86"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMessageCollection.dcu",
+          "sha256": "6255a0c4ea93c064d7d523c3c1fc890d505251ca273a7b5d7c3eabae7e4e80c7"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMIMETypes.dcu",
+          "sha256": "661cedbfdfdd0879845b685cc93159f4f2ae07802ddafd853b1e3432cc17da6b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdMultipartFormData.dcu",
+          "sha256": "7bfdcdcfa5cdfa44057c316822c79d6c0b2fd2e6966a892f5f5665110e6ed550"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdNetworkCalculator.dcu",
+          "sha256": "87ea22b451908ae17c25ca99d121eee5c92dbd8fe633c4b7f206d75f93ec5d01"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDNNTP.DCU",
+          "sha256": "de014914005c10504a21947077daba6fc9a95ceb3a238563a5b68578fdf28283"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdNNTPServer.dcu",
+          "sha256": "6a552c0de5a9493cea6656ab15613627e3feaa217ed413b05138fe51019f9ee8"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDNTLM.DCU",
+          "sha256": "b2544eca1906276afb8bb18b454392f2bd424d87a99a0a24aec007a29411c5d3"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDPOP3.DCU",
+          "sha256": "6339c50f64325e86739894934fda170471faeb77bc7c827b201d7f7b909efde9"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdPOP3Server.dcu",
+          "sha256": "99a44029ae0a0cc11d6daaa9d704fdec4aed89cf752e4d628d27d7d7c6fa3ae6"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDQOTD.DCU",
+          "sha256": "779baaf9711e4721ebd83e5cc205c9605fce43ffdb638f250bc79fe33e25d49b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdQotdServer.dcu",
+          "sha256": "5a76495f701520a8f4c882e70709467f62e6e307ef8980c484f52a7913965b21"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdQOTDUDP.dcu",
+          "sha256": "df08e92356f6330b9ccc73e74c638d714d6343f9e3b2d871fa8fbde1ec7d97aa"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdQOTDUDPServer.dcu",
+          "sha256": "d13d7725a96cfd965a312966878e95af41d9d6d0d4e82cea08239835d5e91439"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRawBase.dcu",
+          "sha256": "3b7dcf6a006d41df5c9589010fb75786884727ee6346dbf14390935c082a20fb"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRawClient.dcu",
+          "sha256": "2e9767706157ee4bd2a0194dd2089582f3e45951968e166277677938c558bfbe"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRawFunctions.dcu",
+          "sha256": "8fb468eaccad1e95bc6abb94124d4cf6e67c0951a6d35f2face9e958d388b8b7"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRawHeaders.dcu",
+          "sha256": "5a667833aae7d777beb1d3887d77f47fbd6484ecd83a83e4b241aac1903b27e8"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRegister.dcu",
+          "sha256": "5b802a8bc196ee815ca4d4f7ebd3c1bf537f092e4e1616fe7738dd5facc04aef"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRemoteCMDClient.dcu",
+          "sha256": "8428f702665a6cf32feb63907b2a090f00f87df6412463cce0b36cec17743f36"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRemoteCMDServer.dcu",
+          "sha256": "eb8a4b942ff1a5259073cdfc128b65c185ac9da2c70a182dcae65f6fe5119014"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdResourceStrings.dcu",
+          "sha256": "c8e55068c5476c981d2b9ccd75234d4aa051eb4576cdfddd45f7a68144915499"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDREXEC.DCU",
+          "sha256": "d4c3002f0b4a18b6de96c9853343a9e200bb59262788f7012da30f315c80e043"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRexecServer.dcu",
+          "sha256": "6df6a1c282fb32ea557edb782862090802afd93a593afa02751e112834d46403"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRFCReply.dcu",
+          "sha256": "8f52995551e98f4447a4276b7efe8fde79e7eb1b7649e25d0307506af79b0463"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDRSH.DCU",
+          "sha256": "8ea1cea40ac4f4b254f838f90aedb10a1a668da0cdbe5b1c656679eb40d2cdb9"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdRSHServer.dcu",
+          "sha256": "878afa4bbe832c934ffb22d9a7e745aace4b6f2925d5b4dbc315527e5ff2b635"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdServerIOHandler.dcu",
+          "sha256": "c6b527ff73a7fa42774dbfca0cf2b141e1e67faa1108249f40c6552f83581954"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdServerIOHandlerSocket.dcu",
+          "sha256": "224db0bf64c67afc64de957b09a01fc9a71f31db8eb670ea2f566604d37a3e77"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdSimpleServer.dcu",
+          "sha256": "31971d930b1b698fe276217f960e7d580cf7438108dc8b853ba47269d65b07cf"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSMTP.DCU",
+          "sha256": "ce19e5c9e0f14a463c573ea4e9f993dcbf07a29a7ec38b97815326f36117de30"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdSMTPServer.dcu",
+          "sha256": "dea822c4af1bd28dab42da41e64c55d927bd01bfd72ce49b27e5538d0046e68b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSNMP.DCU",
+          "sha256": "1b31a550bb18280d973a83c4107ff34b3ddd95b06df1f70135b35a33479f949c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSNPP.DCU",
+          "sha256": "8153ba53345800c5043fc55450031444dd1e6d271f34ac4f764906a04701a807"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSNTP.DCU",
+          "sha256": "02b667b26883e7ee9cdc170c8577664d42042332b4330e1ec964e9228ada1e93"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdSocketHandle.dcu",
+          "sha256": "1024f2a64316615d6e150e9829685d6f2bf8c7d90090dd3fb336382b2c81cd8d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSOCKS.DCU",
+          "sha256": "b563e238b888f5d87362d28fa158ce4666a084095d561642dddcdbb866b062ff"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdSSLOpenSSL.dcu",
+          "sha256": "32f94597c4c3f76d48ee56eee8e805d21dc08e01a37b226c83bb512dffd03183"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdSSLOpenSSLHeaders.dcu",
+          "sha256": "ebf93e0df119c4149a5ec20720998872565927703848646e85031801d3d0886d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSSPI.DCU",
+          "sha256": "30965e557ee469e5f9434e8ccb7e401be0df5aa25883681ca6de616edf7a7ed0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSTACK.DCU",
+          "sha256": "d5e5db2ff8a5b99a925eb59139a4237236729dff1e9a3947618072df8735f6e5"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdStackConsts.dcu",
+          "sha256": "90866626a47eb817a05f1940c35a350309a6e021bf5cc6ca4c0437e53e3a6952"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdStackWindows.dcu",
+          "sha256": "81ac2a43b756af91bb67b0d4c571e1c4d03b57df8b1abe5b6ab7298fa65d315e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSTREAM.DCU",
+          "sha256": "e1c2f14335c882bb00f409761322d0c8d51ca524c358f9b2e8e8c706c71ed07c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdStrings.dcu",
+          "sha256": "d7a837f521e2609acc2e2155934ff4632ea4ebfd7bbc32bd88e1a5733f58acf6"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSYNC.DCU",
+          "sha256": "3fd38804b784bf369ae5d61278b1a02dda861e06d8e1ae838e9ffad05529984e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDSYSLOG.DCU",
+          "sha256": "31d86eb82c098379e3db03de0cced951a030d39ef9222f726075f6f791f1599c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdSysLogMessage.dcu",
+          "sha256": "3a3e4290d70b3d3849ad0e7b51638e84f5433c561afb897bb19f33f93b2aa3b0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdSysLogServer.dcu",
+          "sha256": "5bbbe1243a9c9d0223de22fcaced1a3e480cb8768b101818904f0d0cdbd201d4"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTCPClient.dcu",
+          "sha256": "0d42a5fcebdc68c9b52a3d56a1e4936d2ebd1d8e52c65285adc1797ba27cf146"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTCPConnection.dcu",
+          "sha256": "63487fa112c8ca7886880cda793702e4a82cf905399ec3441c82b8588be778b3"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTCPServer.dcu",
+          "sha256": "b5e37c7101032def3fc174e19f2e01ce0964e0644870dc9e0c4e19d24c6e93fd"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTCPStream.dcu",
+          "sha256": "5591b2d69e0e6d13c2e07231474b70d4f8f5f60ea4f26d6b210a49c253818a29"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDTELNET.DCU",
+          "sha256": "d6afac2176f9a58dc7a0d8e3ea80606ba7a9e8b9dbe89aabeffb7f381a87352f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTelnetServer.dcu",
+          "sha256": "1fddf62d834ea6703bb9bb2c477dee93fcdc74ef75128ca95e9aee36baf62429"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDTHREAD.DCU",
+          "sha256": "14e2eec721890063afb5e6416e4897ebfc56e90ed3b4ee4c1f3d617014483d31"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdThreadComponent.dcu",
+          "sha256": "eceb9f03b231367f7811899a71414b1fa698af8f9ecd7dabf86891098b9c35eb"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdThreadMgr.dcu",
+          "sha256": "7cf57aaa8f5d9ecd0938cd089d6668c430a921b9ebedbd4639926c4b1f026aab"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdThreadMgrDefault.dcu",
+          "sha256": "ff19487cb2c273d75126c0d06a133d919459a32f063d9e5f163ae9bc9b64a496"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdThreadMgrPool.dcu",
+          "sha256": "49b85aa66e744e8afae6308ff22f75b94a08bdde1c96cd513864868973fe6ff7"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdThreadSafe.dcu",
+          "sha256": "1aad2f703e6d00ea7571035a6332d6eadbce39028fc7065720f5a0c016fa66be"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDTIME.DCU",
+          "sha256": "5b6bff6fc6646b0877c98ab08f39a8040dd509b4e219c6e39509351018e4b09e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTimeServer.dcu",
+          "sha256": "7d2532cc345989d2c7c424157db78a9c0b61f856d0646d12044b8285d08fe32f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTimeUDP.dcu",
+          "sha256": "7c1df433690aa872ba7ec1a6b7869fa7ae6119fed33adf1058a10bab8d12f087"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTimeUDPServer.dcu",
+          "sha256": "ced5c3a70cd0a075bfd9c8845297fe4e0d5d394e07f409dfb81e359ab3b0c057"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTrivialFTP.dcu",
+          "sha256": "7ddd63c4c59fab3b7057e27fdb2556f1af1cc40f193991db24e5bba9034ed6ff"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTrivialFTPBase.dcu",
+          "sha256": "292b04e505c730eb41edd8c0c5835cd0dc503508c7a29755b765064e8847eb94"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTrivialFTPServer.dcu",
+          "sha256": "73e4e2735632e83b789a2f3ea76363903d4f511caec3bd4b507da698c9ae3742"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTunnelCommon.dcu",
+          "sha256": "a39a36866261e1714865b163452b395b30fa7801ccec8929ace000d5416fb678"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTunnelMaster.dcu",
+          "sha256": "1955bc9cf412f8b8504dfd9a761e0c7b999d6eb2e92583f91c88da2ecf99e484"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdTunnelSlave.dcu",
+          "sha256": "8870a0cb5c332218117dd4623a3771d5c350f4f6a4495904b1810ea1cd155672"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdUDPBase.dcu",
+          "sha256": "3c6f0adb8376d7e8b4d2b20a1de9e19a5a1de634f097059091e5c80efbfc856d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdUDPClient.dcu",
+          "sha256": "9c78ae9fc3344cde23e925742569d7e9b3344ac1a2ef8f927a21df7076a66903"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdUDPServer.dcu",
+          "sha256": "4585090b48934f7e2535000d22811c5a4d3abfcedc40025255b48bbbfdb75e35"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDURI.DCU",
+          "sha256": "7207ef751235d4bc4891f7bae95f63168542be8dc4a7d240e72549aacd5e2a99"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdUserAccounts.dcu",
+          "sha256": "321cdbd4b827d4c2efd15915fb490fd766f75735e59ac78cd266eabb1f6cd614"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDVCARD.DCU",
+          "sha256": "fdfcec7148e257f65eea07675b3a6443fa68b642064d906de636050fba712f4a"
+        },
+        {
+          "path": "tools/Delphi7/lib/IDWHOIS.DCU",
+          "sha256": "7ece6e20c2d77b658f30df37655a3f9c2774abf0c0fb0ae3c14de5eea8e6ac8e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdWhoIsServer.dcu",
+          "sha256": "509c9b3d9ee942c33d31e9ca3bb3d9c3914745c9cae80ae7ddfc4d8772034261"
+        },
+        {
+          "path": "tools/Delphi7/lib/IdWinSock2.dcu",
+          "sha256": "8705993def18ead660fe7ce4fdd7a9b717588138456cb1bfc19fca2525281506"
+        },
+        {
+          "path": "tools/Delphi7/lib/IMAGEHLP.DCU",
+          "sha256": "0921536f6eaa77dac0f8dbd78965e0083d8a52c74a4df9677d06dafdd6932cd7"
+        },
+        {
+          "path": "tools/Delphi7/lib/IMGLIST.DCU",
+          "sha256": "ab06511bc05ebfdced732de4074ce5e05ae809bba9769e673e6d06579f130fec"
+        },
+        {
+          "path": "tools/Delphi7/lib/IMM.DCU",
+          "sha256": "e0e488f457a823cfd9769e68cbe6006bc20ab591369c9e53bffc77f8d6311f99"
+        },
+        {
+          "path": "tools/Delphi7/lib/InAntiFreezeBase.dcu",
+          "sha256": "73598b42ea3eab9a98052f6b2e538a04d030927383e15ae5cd8822b7b8aa5b7c"
+        },
+        {
+          "path": "tools/Delphi7/lib/InAssignedNumbers.dcu",
+          "sha256": "c210995811fef53bbdf1cce098969d240795f62384caff358d0c543f80e4bf2a"
+        },
+        {
+          "path": "tools/Delphi7/lib/InAuthentication.dcu",
+          "sha256": "ebd768c135c1fdbda1f4efe46ac1679140326acbd095a9ed4e99a96746f9e4ef"
+        },
+        {
+          "path": "tools/Delphi7/lib/InBaseComponent.dcu",
+          "sha256": "ef2b0e711050a6c94737264a34eb720480352d456cb198e2835e183e7d232574"
+        },
+        {
+          "path": "tools/Delphi7/lib/INCODER.DCU",
+          "sha256": "85e3d46df18c59354a6e8c71a308ebc524cb28039b31fae4dc26362bfc53e2cf"
+        },
+        {
+          "path": "tools/Delphi7/lib/InCoder3to4.dcu",
+          "sha256": "7cf4ad58dff379e47fa01c5abd2080813afc9b6bd2b6ea909172a75d824cb6ca"
+        },
+        {
+          "path": "tools/Delphi7/lib/InCoderMIME.dcu",
+          "sha256": "606cdb20ac7057bb3cddaf89c22a2e3e42d2d30e7dd6e6fbfb09a56070567513"
+        },
+        {
+          "path": "tools/Delphi7/lib/InComponent.dcu",
+          "sha256": "b20c4d8f30146c6e9e79eee242218fa2cb2af660fe78abe23e1763c76a86d6d4"
+        },
+        {
+          "path": "tools/Delphi7/lib/INCOOKIE.DCU",
+          "sha256": "fc1c68234135153655edfea61f21aef96c93ed9989ccb0d0cc4cd8a8c221998b"
+        },
+        {
+          "path": "tools/Delphi7/lib/InCustomHTTPServer.dcu",
+          "sha256": "88aad10306417d3e9731095d6776e5731f34c65de39e6dcba41d5d1a710c95af"
+        },
+        {
+          "path": "tools/Delphi7/lib/INDY.DCU",
+          "sha256": "b2f2b8b690e0ce8af886861da2806d50709fbb311f667fea33451e7d20583a42"
+        },
+        {
+          "path": "tools/Delphi7/lib/IndySockTransport.dcu",
+          "sha256": "96e4f07412b173d6f42c17f3f1beb6e694fe0ff045905169ad980805d692c9ed"
+        },
+        {
+          "path": "tools/Delphi7/lib/InException.dcu",
+          "sha256": "f51d6339e5d3b307d15ade07c0f86805d19916e8604b4497ff472979aa4aa23a"
+        },
+        {
+          "path": "tools/Delphi7/lib/INGLOBAL.DCU",
+          "sha256": "fd30897a803a58ff6548c484f44330b7995f04d568352ee30d044581071e0b61"
+        },
+        {
+          "path": "tools/Delphi7/lib/InHeaderList.dcu",
+          "sha256": "d7d3c934045b347ebf6ff3f8cffd899db7a6b20e540c3f7849bbac44b3842b48"
+        },
+        {
+          "path": "tools/Delphi7/lib/InHTTPHeaderInfo.dcu",
+          "sha256": "39813fa26c8cd18bbd5b5b7cebbfd32c044838df4f596fa981fb42822dc0f83d"
+        },
+        {
+          "path": "tools/Delphi7/lib/InHTTPWebBrokerBridge.dcu",
+          "sha256": "8d682f2e4b8dfc69b4c0675b9377d363b97d2f2b8674d06a9707ef27fe82e14f"
+        },
+        {
+          "path": "tools/Delphi7/lib/INIFILES.DCU",
+          "sha256": "4b77c2c2d7d1824c59ab0bccee75513a2da449e459cd68417b01636c7311305f"
+        },
+        {
+          "path": "tools/Delphi7/lib/InIntercept.dcu",
+          "sha256": "5049b63e0245e15f206dd135e65e83341ab4f471c4a44d1a9a8998dd205031cc"
+        },
+        {
+          "path": "tools/Delphi7/lib/InIOHandler.dcu",
+          "sha256": "6f1054825b3c31ebd645625798968b768871ec2ba8ba1d560a6129128c995d30"
+        },
+        {
+          "path": "tools/Delphi7/lib/InIOHandlerSocket.dcu",
+          "sha256": "5a76fd0b4f2261674e00b89aa7d113292037e77e7cd44c4e6cbd47599092fdd2"
+        },
+        {
+          "path": "tools/Delphi7/lib/inquire_v1.dcu",
+          "sha256": "e1585227b1d1f06be07f68c72fc2e463f43667f68b6f6b37748b5171ff611bf8"
+        },
+        {
+          "path": "tools/Delphi7/lib/InResourceStrings.dcu",
+          "sha256": "1f3decdf2053c2813b75f29064a7a4042e7ab410c956b9f43669b35be2dd7afa"
+        },
+        {
+          "path": "tools/Delphi7/lib/InRFCReply.dcu",
+          "sha256": "249919cb838526320f5e5aa12cba256c692daa6e93fe0cea1234f0e88bc03998"
+        },
+        {
+          "path": "tools/Delphi7/lib/InServerIOHandler.dcu",
+          "sha256": "8345f1bbc977a8652115e79403d8099500e26ac094f51a9b8eac1e449aba984f"
+        },
+        {
+          "path": "tools/Delphi7/lib/InServerIOHandlerSocket.dcu",
+          "sha256": "755d656b27d0dedcd1b1043b74e4187175e885d67f538d149cd7d8d244a39124"
+        },
+        {
+          "path": "tools/Delphi7/lib/InSocketHandle.dcu",
+          "sha256": "98aae4e3e6b03e38fd13dfc6012ff4095defde721dc89399af78ad4e2e2014e2"
+        },
+        {
+          "path": "tools/Delphi7/lib/INSOCKS.DCU",
+          "sha256": "786b6b5bd5807b2ffde970db94915bdbc096ab358f74f4b47487b42d284ef7a3"
+        },
+        {
+          "path": "tools/Delphi7/lib/InSSLOpenSSL.dcu",
+          "sha256": "421dd0ca96505dd05381cd211e9e001aae04b3aabbf275dc89dc1f6a3082b100"
+        },
+        {
+          "path": "tools/Delphi7/lib/InSSLOpenSSLHeaders.dcu",
+          "sha256": "8ed1348bd3741e3feeabe6f263261989971293004160a5207bb020dccc550345"
+        },
+        {
+          "path": "tools/Delphi7/lib/INSTACK.DCU",
+          "sha256": "d19f523021d2666a745ce07708e2f5a4674cf40f3c692c411db16a6f0a4e86fa"
+        },
+        {
+          "path": "tools/Delphi7/lib/InStackConsts.dcu",
+          "sha256": "74cd5ac56c0d2aa9db9b6f8be046e0ed1f9ac75647db710df5ea70f9cf102f82"
+        },
+        {
+          "path": "tools/Delphi7/lib/InStackWindows.dcu",
+          "sha256": "cd0c9bb2f8f71f883d5e7f9aeeeb47afdc2de6221bcfa9c8123265b45e4c79b6"
+        },
+        {
+          "path": "tools/Delphi7/lib/INSTREAM.DCU",
+          "sha256": "55d14cdcda623e848a0d3cda399c186be05ab28e37775e7b226d40f4b81cb913"
+        },
+        {
+          "path": "tools/Delphi7/lib/InStrings.dcu",
+          "sha256": "21b6f4c814f341a046ffde4de23ba9ba99b17e7a65f3b6050d3aff905a288f52"
+        },
+        {
+          "path": "tools/Delphi7/lib/INSYNC.DCU",
+          "sha256": "5c1a76f33700195d57d63b1cd8bc48b350e9ece96c6d1bc8e39ed0d41c4897d6"
+        },
+        {
+          "path": "tools/Delphi7/lib/InTCPConnection.dcu",
+          "sha256": "c84dade638c2e306acd31eab14de1a6622ab95a819a7b0e2f14aa6a290db5575"
+        },
+        {
+          "path": "tools/Delphi7/lib/InTCPServer.dcu",
+          "sha256": "cf55e08b6936af3ca200f52f88b4f15d010bea572585fff0e2471ee6f7838f33"
+        },
+        {
+          "path": "tools/Delphi7/lib/InTCPStream.dcu",
+          "sha256": "f505be0087b98bc0e275de3ce8e8600034158fb2dae59b5d47d4f459c6f1caac"
+        },
+        {
+          "path": "tools/Delphi7/lib/INTFINFO.DCU",
+          "sha256": "d2db2a190e74206c28f0a60d889f26ba0e62c4ff27037458f9ad6c76021cc9d3"
+        },
+        {
+          "path": "tools/Delphi7/lib/INTHREAD.DCU",
+          "sha256": "7ef2fa6526c66f170ddf752c14cb43577c6c3fa15a3db596b13fc013160de385"
+        },
+        {
+          "path": "tools/Delphi7/lib/InThreadMgr.dcu",
+          "sha256": "e1bfa59d896af0bd4d1d845aa7dbe2ac80a34d6c2dc598c0a5222e2990d87124"
+        },
+        {
+          "path": "tools/Delphi7/lib/InThreadMgrDefault.dcu",
+          "sha256": "12f17a8bf6ef76a678dd8a03baf072b1492b71d344376c16a390ee192fa0fed4"
+        },
+        {
+          "path": "tools/Delphi7/lib/InThreadSafe.dcu",
+          "sha256": "4a9590f8eb779a8b49337140740959475cd64e58701982ab9b9e4476ae25a471"
+        },
+        {
+          "path": "tools/Delphi7/lib/Intraweb_50_70.dcu",
+          "sha256": "b893a9a06b2d2a2c49b7d538a2c18a4bca887c09633d4f53cd7da47f388b8662"
+        },
+        {
+          "path": "tools/Delphi7/lib/IntrawebDB_50_70.dcu",
+          "sha256": "5b013310033b3b2140aaebdc44fefd75d23bbcc252db8aff0725472e3529fec4"
+        },
+        {
+          "path": "tools/Delphi7/lib/INURI.DCU",
+          "sha256": "8c48ae1ef4297a3d9b52d76ccedd8818c2f328f3b577c41e31f07e8ba493bf69"
+        },
+        {
+          "path": "tools/Delphi7/lib/INVCONST.DCU",
+          "sha256": "6d47b68cae7e1262b9736a09b8686011b2c49b84065ce0918e6f720e1017870c"
+        },
+        {
+          "path": "tools/Delphi7/lib/INVOKER.DCU",
+          "sha256": "e29d2a8bd6df07889060224a20ed61d006d66d308c52979a9c1e7f8467405fd9"
+        },
+        {
+          "path": "tools/Delphi7/lib/InvokeRegistry.dcu",
+          "sha256": "3913089efcfb460a3ba4768015f25340c764d72de1cc405ff8bb941bfdd8da15"
+        },
+        {
+          "path": "tools/Delphi7/lib/INVRULES.DCU",
+          "sha256": "2a11a3912fa433a0edd876b1d589fa664c9dc4aa22b3374eb7a81b3f62f6856f"
+        },
+        {
+          "path": "tools/Delphi7/lib/InWinSock2.dcu",
+          "sha256": "c70c2b74afcc4b481baa066a7173a929018b3e727727022ce5ea317e938b5789"
+        },
+        {
+          "path": "tools/Delphi7/lib/ISAPI.DCU",
+          "sha256": "b369927de4d6f8e09c99d3941f9d8ef51079c2e6c6cc92dc2242253667e9b83d"
+        },
+        {
+          "path": "tools/Delphi7/lib/ISAPI2.DCU",
+          "sha256": "134f7f6f657b87cb2b3f987477970981a354e4ee5c3f511b0b718b0cf25ab5cf"
+        },
+        {
+          "path": "tools/Delphi7/lib/ISAPIAPP.DCU",
+          "sha256": "468480fc50d88d8d521ca8b7156b972bc338973e97912a641938af5e55fd0efe"
+        },
+        {
+          "path": "tools/Delphi7/lib/IsapiHTTP.dcu",
+          "sha256": "3a33ee5b037be8a63c95950fb12c99e8af33511a4a16518ac63fdd29c2508f37"
+        },
+        {
+          "path": "tools/Delphi7/lib/ISAPIThreadPool.dcu",
+          "sha256": "9b127048d05946e4f653200a2e361e35f5339848599bea5d97981379442b06a6"
+        },
+        {
+          "path": "tools/Delphi7/lib/ISP3.DCU",
+          "sha256": "7bdfbda87a479aead0aa77804365b8028e3fcfc1dd8c708076a3b60ffc6dc969"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWAppForm.dcu",
+          "sha256": "a6ebea03b306ae33dcfecb6139a04aecc22585b4566d7ceae88f80cd89d43f6b"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWApplication.dcu",
+          "sha256": "666955c5b91beeb0900321a22964759474422e62c88d22e66889787763958357"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWClientSideDataset.dcu",
+          "sha256": "bd75dce4a52879e67bb0fb0302b60751ce71c2eda7c48316949edfebf623ccaf"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWClientSideDatasetBase.dcu",
+          "sha256": "9676aa31995685ed4cac79340a4c9c49f6bc183f62d5b02d04e42b3c9bdfb835"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWClientSideDatasetDBLink.dcu",
+          "sha256": "176b56eb280e216f42b7a049e2381e654f2bce01dacddb08ad4425983a653b25"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompButton.dcu",
+          "sha256": "b8f07e5301eea7382b4a34db335f12117a175a443a434c8ea3df0cfcf8a4df9e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompCheckbox.dcu",
+          "sha256": "3501a035f0e41e0f94dcad5ab93fde650a2f09585ea8168b053f6ee775c36bbe"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompDynamicChart.dcu",
+          "sha256": "fa420ec44ea1e6fcd8dc193ae174039dcaaec46c8c46ceffb809492aeebbeab9"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompDynamicChartLegend.dcu",
+          "sha256": "1a8d122c63592addb46821bba204f2c1ec11a11190d580a67bb5302c77e22dc2"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompEdit.dcu",
+          "sha256": "8bad6063b71c5c749cab53edc7d52fd5f73dcf05164e39ab12ba49bbb1bf2198"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompFlash.dcu",
+          "sha256": "f530ccd029361a1f4a9eca692e7df140e678f34ce5f23cc634e6ce6fd6e14139"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompLabel.dcu",
+          "sha256": "61736a88359833ff24daa5173cc0e4c7fcdc41f2d8b1c0c9c0e5184eec763ca1"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompListbox.dcu",
+          "sha256": "0446d0a5beb4acc25b99da58fad89f718060d09decd89a93601533171548cd76"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompMemo.dcu",
+          "sha256": "40ee8192e88340ef338a86743fda40ad2e4e663fe7b29ce8b6f6003e73a888fa"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompMenu.dcu",
+          "sha256": "302b989088987469046a1891351a65d8a419f8edd15fe8fbd902f89d266ff75c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompRectangle.dcu",
+          "sha256": "1fc7f731d83fdc48986a49a4f451e237854a52b12e4898bc748839dd039276ea"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCompText.dcu",
+          "sha256": "59da41b34c6d4a19ddeab38fa1b3f9fa83eb03bb22a9d408d62518acda1c20a6"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWContainer.dcu",
+          "sha256": "358c819913f2045f85f62276fa37d2688d1dcf6cb1720703d76701375b66a971"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWControl.dcu",
+          "sha256": "516390c786a13a27e9b5a9f67cd2405f7299633303f2ce9d87ac3a7ed3f0f706"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWControlInterface.dcu",
+          "sha256": "9f6d6e78149dd2416e8e0fc3bae7a6b5eb51e4f823598df6b23ec825dc360de9"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWCSStdCtrls.dcu",
+          "sha256": "e0ac4461f485e07fbb3acc292f028b9cf4ad6ef7e16de7c77283f66d0819faa0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDBExtCtrls.dcu",
+          "sha256": "8cde15112339690a2a508061c11767e776d20b95b91ac6bb8eb3fbad442e9244"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDBGrids.dcu",
+          "sha256": "1d6d9113d51f65cb2c6044eaf38195fa3b085dacb87d14682c704587b13b5c60"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDBStdCtrls.dcu",
+          "sha256": "8798d406abf53d21923483b49061236cdaa693c3cb32e1b60102a7f21863bec4"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDsnFormPreview.dcu",
+          "sha256": "ea83ed9c1918bfc1707a9036759b463bb6f86a6549f227023a42a9ba7e4f8e5f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDsnHTMLMgr.dcu",
+          "sha256": "57f4de9fc03a0f7127753e87045a182bf9ef385d9915664625d674dc774d3bec"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDsnLayoutMgrHTML.dcu",
+          "sha256": "41090e4480831d797717b8c20184b9b541a3242a2e9ffe0e0f426db85e7d84a5"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDsnPaint.dcu",
+          "sha256": "36938c3c1ebaf1ed3d34eedc575a2329be23a41f9106d2101626ca107ad7afc9"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDsnPaintHandlers.dcu",
+          "sha256": "1d2d07cb2e6801d6dd2fcd1a803ec714a2e17a34b31cd38a0a3bf4d9837ba730"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDsnScriptEvents.dcu",
+          "sha256": "e33a7d897be16ff43bdf875454c6eda7f3223ac7017a9fe7ccdf46b68926bbdc"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDsnTreeView.dcu",
+          "sha256": "6a9a4ab44e564af3f7a606b69ee661d7b6876c56688218479183b6bad162ef60"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWDynGrid.dcu",
+          "sha256": "a48dcd30a0cd6c2b3200c1a5841670221d317e13ac988884dd87cf3170fff311"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWExtCtrls.dcu",
+          "sha256": "f3ad57f970d00b4f98651bd3f234139e70e4c5bf45f43579807b02abf523d59d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWFileParser.dcu",
+          "sha256": "1e857e0ed0c0ea3e9315a3c80f3c4d1e91d7b8677808b0dafb0bebc2cd85a0c3"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWFileReference.dcu",
+          "sha256": "386a5384374404231bbe1b661dd7c3fb51e59a423fd5869e2e25fc162193b0d1"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWFONT.DCU",
+          "sha256": "3e31406089201bc92e640b0b0d6aef1bb2b05ce261043286d2915d8951932e59"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWFORM.DCU",
+          "sha256": "2a8bcd17901260e1cba522ed7dfe824c9348a2800758b0d3d7d8643bdfa7fcf1"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWFormDsn.dcu",
+          "sha256": "d8bc92c474d7c2cdce81282467c00d37aea8d13e82d1ad83ec961b1c8942637d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWGLOBAL.DCU",
+          "sha256": "00fef8388721fadeba7a5052f9d39c9c16d0c7975d8e5fcaa4388b04ea277df8"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWGRIDS.DCU",
+          "sha256": "b290e16d0613eb74cb5ff5bbde2c211977320739a3603fb27d28595af2c9626d"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWHTMLControls.dcu",
+          "sha256": "c3e21f61d5ffb8255c68e62a858490dd6e5aeb829a2b443dc8f3bf731a78a0dc"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWHTMLTag.dcu",
+          "sha256": "6b06ccbaf98ab616a419aedad6ea89136dd37cef1340a76dcb098e3cd8bbb316"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWHTTPServer.dcu",
+          "sha256": "8cf7e37ef2c0ee8c2c6fdd864bb865abbe62ad3228f2af001a8426cd100682f0"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWINIT.DCU",
+          "sha256": "47349b1776f4cdd09b872d8a902b7ed893138acc873d86135af1321bb9ff6f57"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWInitApache.dcu",
+          "sha256": "8063ca2ac61a285d1df4b14e57e603d2b86ebda3457d0954400de983f6561f3a"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWInitApacheTwo.dcu",
+          "sha256": "cc7fcc98433e1755986bedd0f27d66655193cb2a4d05be7a4c6eda2ebae278ff"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWInitISAPI.dcu",
+          "sha256": "148cd609b17eff6cb976b37d2d9b3d54d8bb78c40581394d602670e44f46d583"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWInitStandAlone.dcu",
+          "sha256": "bd588dfa64d72ab166095ecf93649db9dd8590c949e12c7d3e9977e140f9dbf8"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWISAPIServer.dcu",
+          "sha256": "b633211f7b80669b250c87126bb052421593e2e4302402b7e2a2d3a6bd65822e"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWLayoutMgr.dcu",
+          "sha256": "fd47908e0c21dfe48cfee7d67060ea10b25669affcdb71c2ccb56c1ca66dd9fc"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWLayoutMgrForm.dcu",
+          "sha256": "33f8d8e4c5b660b37c5ea013180279537f5663790a295dae7d80a587be72e541"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWLayoutMgrHTML.dcu",
+          "sha256": "f4554a96e5d829e5d841186bf74675c92714f524ebcf7f08dfeb30a130868ef5"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWLayoutMgrHTMLInterface.dcu",
+          "sha256": "7e34641f91067dfe36088c78f9043b5446b2a19b7042164f6b6cee1df1aa288a"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWLicenseKey.dcu",
+          "sha256": "b5f251a9fb34adb395fa1c876c83bce48c939a95018db619a07ccddb28d8e97a"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWMAIN.DCU",
+          "sha256": "49cff8b18a45a8c1f42b6abc8943c4c29f7dead47e61a1d0be6078b384617f0a"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWModuleController.dcu",
+          "sha256": "203895dd8e629f0f7ae8e0025f82821427089715b1780e8b4f572477afcbf80f"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWPageForm.dcu",
+          "sha256": "12f80003b1c17ce2ad14d93102f055322fc2aff3aa335b00023bbc521cfbf033"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWProducer.dcu",
+          "sha256": "5725aa0f68bd6723a24ed9945e9fde9d7c97f0fbe7637f6fa383963c5a879447"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWREGION.DCU",
+          "sha256": "5159750ab8332ff926df45d414111d0d2045b9319e6ea25310a08652ae0302de"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWResourceStrings.dcu",
+          "sha256": "d7a24f7b223eee4de06ab6f1ba355828486b303ec9d0b1b8b2c50b834f56edd1"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWScriptEvents.dcu",
+          "sha256": "8cf6e74326320ed10428d0d9064203f7fba65266a40962d3c844b2274c76e5e7"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWSERVER.DCU",
+          "sha256": "7be7fea13b83b2bf9be45258d0c8208ba53d4ff6999635b0c00acfe1aea6edfd"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWServerControllerBase.dcu",
+          "sha256": "967249a2e55d073ee4fbf26c58514728da8527329f5372a2e0062fe771091689"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWStandAloneServer.dcu",
+          "sha256": "32d6e034d91c2c44a7801c3aa2040894f12a3f2674d8c93bef211f7d89cc74af"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWTemplateProcessorHTML.dcu",
+          "sha256": "30c508ff8ec1a7e3f7dae6cfa77873684bcd16fe877c2b9020307660f5757d90"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWTreeview.dcu",
+          "sha256": "698759f62b9fbf5a2a90cecac67b2baeb4dd9cfa0a1441cd3accfdb28863de1c"
+        },
+        {
+          "path": "tools/Delphi7/lib/IWTYPES.DCU",
+          "sha256": "933230d65da424be58c256265da7162960233f9807368e0e77eb8230dc819bef"
+        },
+        {
+          "path": "tools/Delphi7/lib/JCONSTS.DCU",
+          "sha256": "de8e52b6fc71e2c9a5ad47355086cc3c58b95f2e36f8e7b7685b5142ee44aa80"
+        },
+        {
+          "path": "tools/Delphi7/lib/JPEG.DCU",
+          "sha256": "3cc7747163f124a5e49cc11505af3b911cee9bb6decdb2f70bb73666f485f5b4"
+        },
+        {
+          "path": "tools/Delphi7/lib/ListActns.dcu",
+          "sha256": "da772590ddc56b2665aacfce8b076e2d3a0f38baa45885423c7b5b3f7d370dd1"
+        },
+        {
+          "path": "tools/Delphi7/lib/LZEXPAND.DCU",
+          "sha256": "3525ab433cfb747e74a05e03caac148c4357122084ce92e03abc4a0352d8216d"
+        },
+        {
+          "path": "tools/Delphi7/lib/MAPI.DCU",
+          "sha256": "e08d315ff6fa580c56b49f0af6f417832dfdeb11c71dfaffaf7245c6452e5ebb"
+        },
+        {
+          "path": "tools/Delphi7/lib/MASK.DCU",
+          "sha256": "886c12cf50ae6ebdd0d10b01841e79e4885c60c9bf5df021928c95af1236cf48"
+        },
+        {
+          "path": "tools/Delphi7/lib/MASKS.DCU",
+          "sha256": "fb29e19e3a5d7f5d5b7c7a1bc0e8e6410b42d1ddd7fbe71a1c5e679bc19c7215"
+        },
+        {
+          "path": "tools/Delphi7/lib/MaskUtils.dcu",
+          "sha256": "c699ae1d632a098dfe60c1644505b8c0ee5abb794e47e035b3bc39adb384731b"
+        },
+        {
+          "path": "tools/Delphi7/lib/MATH.DCU",
+          "sha256": "e7eb0cc384aa8af57616fab2c14d8639f19bf6418df611bc8b7b51281b15a18e"
+        },
+        {
+          "path": "tools/Delphi7/lib/MCONNECT.DCU",
+          "sha256": "983e2f1196f30c27b84d015e416046895e7a1ddc2006da046d6f5f1c4f9fa6e3"
+        },
+        {
+          "path": "tools/Delphi7/lib/MENUS.DCU",
+          "sha256": "b534baf134f565334e6d614652a9fd8babfea402e4e5e1efa9b639ceef00ef46"
+        },
+        {
+          "path": "tools/Delphi7/lib/MESSAGES.DCU",
+          "sha256": "b2aae28cc15286ce53ad434b0266d7e88ae255cf4627ed7b06a4d77468e8d9e5"
+        },
+        {
+          "path": "tools/Delphi7/lib/MIDAS.DCU",
+          "sha256": "d953b9a82a83348b35733678f95884b6dcb3429d45a560807f185d21a49df79b"
+        },
+        {
+          "path": "tools/Delphi7/lib/MIDASCON.DCU",
+          "sha256": "b3568c396f8935e6640487b82286a6e76bc32da14f7e32b0299b9dca4c939a6e"
+        },
+        {
+          "path": "tools/Delphi7/lib/MIDASLIB.DCU",
+          "sha256": "e873739f35d683cebd360bc1dafaab48a7675f514d1cdb5f0909359899c70460"
+        },
+        {
+          "path": "tools/Delphi7/lib/MIDCOMP.DCU",
+          "sha256": "2191dc7ab6a69738a02a151145c632827fbd3d0ac847a28c1c4e953465376c61"
+        },
+        {
+          "path": "tools/Delphi7/lib/MIDCONST.DCU",
+          "sha256": "adfbe135718bb26c55015af8ee1bd81581cbdd26f1eecbaaec49cd5092f930df"
+        },
+        {
+          "path": "tools/Delphi7/lib/MIDITEMS.DCU",
+          "sha256": "ead9debd75bbc55ae7bf3231a921380fd7485e57c5ce91d9746c1d15a7ae7d42"
+        },
+        {
+          "path": "tools/Delphi7/lib/MIDPROD.DCU",
+          "sha256": "d76cb50f1c0bf879065c3d27b0f5ed35379eadcfc69934e3cd96cac1a89f88ca"
+        },
+        {
+          "path": "tools/Delphi7/lib/MMSYSTEM.DCU",
+          "sha256": "0983153b4d114e2939a394d441abb2bedccf0ae95d9bbe82792f75ba7baa577e"
+        },
+        {
+          "path": "tools/Delphi7/lib/MPLAYER.DCU",
+          "sha256": "f6657451fdfae679219ba544e062a51f6f0796a76c6af70c86e52bfe18b11a39"
+        },
+        {
+          "path": "tools/Delphi7/lib/MSHTML.DCU",
+          "sha256": "f13b0f3d2122d35796b310699b4c9eb3293184a4974de6aa6e44d1f17ba16ba4"
+        },
+        {
+          "path": "tools/Delphi7/lib/MSXML.DCU",
+          "sha256": "5a973dc393be8b4a5b6d85e589a3a6f050e75272d56436ba0c60668c6e08aeed"
+        },
+        {
+          "path": "tools/Delphi7/lib/MSXMLDOM.DCU",
+          "sha256": "6f580ed955a34c092d37a0428ebb184ea03f6e3b59106f5b021134b912e4774e"
+        },
+        {
+          "path": "tools/Delphi7/lib/MTSOBJ.DCU",
+          "sha256": "17c82b4ce2a7f1ae3944bf9d7bcb0942e22e5db087ba76135499d0860b5e486e"
+        },
+        {
+          "path": "tools/Delphi7/lib/MTSRDM.DCU",
+          "sha256": "40a82b1d6fccda2ed4e2fe2bd63a5941f5db88ce06f098db73674fe8eec7588c"
+        },
+        {
+          "path": "tools/Delphi7/lib/MTX.DCU",
+          "sha256": "f9876fda90a40b0e2a9a2f0d335ee79646488dc45eb81bcde99b2e4a204417a5"
+        },
+        {
+          "path": "tools/Delphi7/lib/MULTIMON.DCU",
+          "sha256": "6fc8b47eb88951ab6341eeb4c8ff983989a4a921f18d350b473b87a872d166f4"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXARRAYS.DCU",
+          "sha256": "3af399a33954d24e5af73f5c97d0a38d9bb131eb849e316c47588b4722a6d615"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXBUTTON.DCU",
+          "sha256": "e71ef305446bfc0146c2861da59c1c381c7ad8b8c4de625fd9097d34513bf192"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXCOMMON.DCU",
+          "sha256": "169423bd958afc50c506d4230ad2301469da52c1809f8c250719a76cd5e12774"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXCONSTS.DCU",
+          "sha256": "989325e81845dedbf1aafc0007c041ad9847f9a0699ac655e6d08815f4760b64"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXDB.DCU",
+          "sha256": "690ff95264c9bdbc392b02cb337a970288ff4f8407e7518b9a6cfe2244077f78"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXDCUBE.DCU",
+          "sha256": "af22af24e4bba46003d5f3e930736e5139e8595c6c58c0b16996afa6d2ce39a3"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXDSQL.DCU",
+          "sha256": "db063480753062a7cee8875347c7f75f23c9ef3ee57b30367a4b42009f4e86c1"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXGRAPH.DCU",
+          "sha256": "1da7aa597f9bb0657560efec66db3e22a71b490acf88faa4e5737b98e326e277"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXGRID.DCU",
+          "sha256": "28a2a902297e7da19e2d93fdb5b22c9c11987ac6a2557857fff1208d5f82f3cc"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXPBAR.DCU",
+          "sha256": "e494e19f8e718a69afcdd127be44e7fab22b91941feed0cd7b49939294b173b3"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXPIVSRC.DCU",
+          "sha256": "63e74531455831fab1d331349060817e2abf8a2260e967a9d57a6506198ead78"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXQEDCOM.DCU",
+          "sha256": "675daccbe747b03f615506e7f822423d29b03f408ef7a1bc53e50da828083ce0"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXQPARSE.DCU",
+          "sha256": "db9f86de3d2a34e900b27f23dce630df748b0e5feb5668f0ac3827dc407f4ff1"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXSTORE.DCU",
+          "sha256": "770b619bc711cfbb62ba24f73464c87acbd4c6ff8f730cdf7f6bfef06389427b"
+        },
+        {
+          "path": "tools/Delphi7/lib/MXTABLES.DCU",
+          "sha256": "992f824ed30c4c1d68a4ec381102aa1a52b64357ac6efea4f270a6d456973b30"
+        },
+        {
+          "path": "tools/Delphi7/lib/NB30.DCU",
+          "sha256": "2c99cf3996500e3f401719c91ff0adebfe302841a9ee57de2ed433b24415355d"
+        },
+        {
+          "path": "tools/Delphi7/lib/NS30FIX.DCU",
+          "sha256": "0aa0b1497f94469299bb7388618d9a63b9502a4b02832a8dda5c449f7daf98ee"
+        },
+        {
+          "path": "tools/Delphi7/lib/NS35FIX.DCU",
+          "sha256": "27e89a865b57b3f30338c0587f492e99f0705cdc2b9660e916d2855a8fbb80c8"
+        },
+        {
+          "path": "tools/Delphi7/lib/NS36FIX.DCU",
+          "sha256": "f8b03dbd9aa598d8627c41fa2a0c883cfdfe79d04dfb2c05b3989fd6a75ce57c"
+        },
+        {
+          "path": "tools/Delphi7/lib/NSAPI.DCU",
+          "sha256": "6b1390b7158655289b5773fd8d7d70d374e02421f84b51ca0c1c5de82c3b8848"
+        },
+        {
+          "path": "tools/Delphi7/lib/OBJAUTO.DCU",
+          "sha256": "3162a80c3f91560f49fb8401fbf6d58001aa846b414d11b7628482f5ba8a2abf"
+        },
+        {
+          "path": "tools/Delphi7/lib/OBJBRKR.DCU",
+          "sha256": "d7ec9f29e533d3de6b0d93b55595196ea7491977ee5f34463a500fb5a6706504"
+        },
+        {
+          "path": "tools/Delphi7/lib/ObjComAuto.dcu",
+          "sha256": "685b2ad7cebafe2b40cf07b6fb4a010a030bf9657d53aa7c1c1afc84eb78f1e2"
+        },
+        {
+          "path": "tools/Delphi7/lib/OLEAUTO.DCU",
+          "sha256": "6d1c2195df215c05be9c0880b31ee0b92cc52a6ba4fdc8c194f3e9ca367639d4"
+        },
+        {
+          "path": "tools/Delphi7/lib/OLECONST.DCU",
+          "sha256": "70973dc9265414c1f6e27ed33b38384778ae84b91ad4a47c49493d9e21c3a1d3"
+        },
+        {
+          "path": "tools/Delphi7/lib/OLECTNRS.DCU",
+          "sha256": "f4580415b37c3bf53ad15981ad208a2b7f28bb8b557f431190c914398556098a"
+        },
+        {
+          "path": "tools/Delphi7/lib/OLECTRLS.DCU",
+          "sha256": "04d5060f967a1278b75b8387b27d36d169a6700ecc834119dbc6148f9b65b88c"
+        },
+        {
+          "path": "tools/Delphi7/lib/OLEDB.DCU",
+          "sha256": "4a6a364d2a2a4adcb1cda3ec7b50cca970fd3b666c42636d908906cbf365d9be"
+        },
+        {
+          "path": "tools/Delphi7/lib/OLEDLG.DCU",
+          "sha256": "bef8e8fd06d50f79794736a9b95f5061028ad4cf008cd23814e8d933d61e0fad"
+        },
+        {
+          "path": "tools/Delphi7/lib/OleServer.dcu",
+          "sha256": "cdebb720c4e8344b80d601a7c7dbea1a25fba866f0bfe83bd1b024da0a968498"
+        },
+        {
+          "path": "tools/Delphi7/lib/OPConvert.dcu",
+          "sha256": "7311bbe91769926feed0036e03aea4fd959a671d6329cc1cffce1b56c63c4c04"
+        },
+        {
+          "path": "tools/Delphi7/lib/OPENGL.DCU",
+          "sha256": "d93bf95364bd726787454d3d7e4ea321aeff1bb99af28f4574e304958f5b3fe1"
+        },
+        {
+          "path": "tools/Delphi7/lib/OPToSoapDomConv.dcu",
+          "sha256": "cba7a0b246f7a4be7a3075b25436e18881723a51440fc11889d2b9c4a449787a"
+        },
+        {
+          "path": "tools/Delphi7/lib/OPToSoapDomCustom.dcu",
+          "sha256": "948de0596622ca00068552bfadda054054206451abbdeaf046fa0002ff7bd32b"
+        },
+        {
+          "path": "tools/Delphi7/lib/OUTLINE.DCU",
+          "sha256": "8dec65d987a04ffa309a40a2af2ddba1f1bcfef2d468f54d9862192f6cdefebf"
+        },
+        {
+          "path": "tools/Delphi7/lib/OXMLDOM.DCU",
+          "sha256": "06866d28cd539dcbb3dd21257eafeb4ec9c6b716b4fea16ae68ca3adaf379bbd"
+        },
+        {
+          "path": "tools/Delphi7/lib/PAGITEMS.DCU",
+          "sha256": "7af1b4fa04dd93c2c99e402ec7cf6fc0169c144fe1f90f7ae906eb8173a71dcd"
+        },
+        {
+          "path": "tools/Delphi7/lib/PENDLG.DCU",
+          "sha256": "882767e64cbc0459330928066e77b0d73778172ce5b9bc04cd17824c6edf3012"
+        },
+        {
+          "path": "tools/Delphi7/lib/PENWIN.DCU",
+          "sha256": "85c083dc75ead5d343fc77aa12295d945b2a41ac1317b0b068832fc40ace1078"
+        },
+        {
+          "path": "tools/Delphi7/lib/PRINTERS.DCU",
+          "sha256": "b4a556cc601b0e0bd6b10a6520a4e9661e7bc045e4a97ea8fbcecbed900e1c04"
+        },
+        {
+          "path": "tools/Delphi7/lib/PROVIDER.DCU",
+          "sha256": "94dcd280b7b8f8e97c92eeda5f761189192d1a2b854cbfd628dd46c6e5c92392"
+        },
+        {
+          "path": "tools/Delphi7/lib/PSAPI.DCU",
+          "sha256": "594c064db91e10c55c1c0505f9bb4b43b63d126bcef6be68ff19abd323c3fdcb"
+        },
+        {
+          "path": "tools/Delphi7/lib/PSOCK.DCU",
+          "sha256": "2c1e9b141bf13d94f4d1932307f2b5dd450b0390bfd72ad1133a52edc05d4f39"
+        },
+        {
+          "path": "tools/Delphi7/lib/QActnList.dcu",
+          "sha256": "d6b543d4374cd635a1466233462d1e75fc52a61eec7a8ebdb0d168b91243657e"
+        },
+        {
+          "path": "tools/Delphi7/lib/QBUTTONS.DCU",
+          "sha256": "1f651b2a12c1263e3e3067e63434bc93b190aa7fce9c9aed6d5cf196f7e0270b"
+        },
+        {
+          "path": "tools/Delphi7/lib/QCheckLst.dcu",
+          "sha256": "1a53019e46ed3262a3906f8105eaef484ed4972689fe16fe2171453deed881f8"
+        },
+        {
+          "path": "tools/Delphi7/lib/QCLIPBRD.DCU",
+          "sha256": "159af34e1a3366ea04991484cfd6a90b4670f40e7fb1ec58eec7df5626c52dd7"
+        },
+        {
+          "path": "tools/Delphi7/lib/QComCtrls.dcu",
+          "sha256": "f11635a1dca72fb2cb339e1155d9b2ea5daa8baa02d8a8ae59ab35aa021dff47"
+        },
+        {
+          "path": "tools/Delphi7/lib/QCONSTS.DCU",
+          "sha256": "84449da46c9c60c84ebf8fd937cab51ab7ef495fc071937b31ec2bbf0a4d59ae"
+        },
+        {
+          "path": "tools/Delphi7/lib/QControls.dcu",
+          "sha256": "f4bce71fc6772b783f2fb19658c8a7119c0bd557b5b5fe755e1a95eb3a0205b6"
+        },
+        {
+          "path": "tools/Delphi7/lib/QDBACTNS.DCU",
+          "sha256": "4f59bbc2916bac5072d89e13a01566f03449e3e5c9f7a908432b56b12b08577e"
+        },
+        {
+          "path": "tools/Delphi7/lib/QDBConsts.dcu",
+          "sha256": "770524cd2b6b566726897e807b0544aeb7c312bb5a6211ea60802c3ab0cdac5a"
+        },
+        {
+          "path": "tools/Delphi7/lib/QDBCTRLS.DCU",
+          "sha256": "5192f5970db5aec909d774372c5f56919385a1aa7c8fcd9490646a424565511c"
+        },
+        {
+          "path": "tools/Delphi7/lib/QDBGRIDS.DCU",
+          "sha256": "1e35f0ffa6a732302ad2c6151c7f93553d93b0c7cd3b2b4afb2fd1d965b8a91c"
+        },
+        {
+          "path": "tools/Delphi7/lib/QDBLogDlg.dcu",
+          "sha256": "36b4f66910114cf10a6f2ab68ac64978e763e928e6f02626d0efbbb836d95570"
+        },
+        {
+          "path": "tools/Delphi7/lib/QDBPWDLG.DCU",
+          "sha256": "b968ab2691121caae237723776f2d5dc479c7ab48fd8e2ab9d7558ac0cc01d80"
+        },
+        {
+          "path": "tools/Delphi7/lib/QDIALOGS.DCU",
+          "sha256": "0ce78a7991c3908f73cf4eb9a719bbc24f66ba50ac31ada84d0634f86f23a266"
+        },
+        {
+          "path": "tools/Delphi7/lib/QExtCtrls.dcu",
+          "sha256": "85528ac08255fdfc12b2869fdb9f03d07646d49f6b039339b37df2e392f32ca0"
+        },
+        {
+          "path": "tools/Delphi7/lib/QFileCtrls.dcu",
+          "sha256": "86de7f589ca5d62c6e79322d1be1898681b54e5fc6d2f810107af04cb27bae2e"
+        },
+        {
+          "path": "tools/Delphi7/lib/QFileDialog.dcu",
+          "sha256": "848dc09779a4ed8bc2a5bc689eaa9981ec77b54a1dde314fdcaf9ebb1623fbc5"
+        },
+        {
+          "path": "tools/Delphi7/lib/QFORMS.DCU",
+          "sha256": "e23f52d915b0c51d67dcbc23f49de41b73d8a590a17fa98a25d0a30fb99ab4f5"
+        },
+        {
+          "path": "tools/Delphi7/lib/QGraphics.dcu",
+          "sha256": "bfae3b937b02904305900b222b9a4d622d5867695d489b5638f88061f5604375"
+        },
+        {
+          "path": "tools/Delphi7/lib/QGRIDS.DCU",
+          "sha256": "a8817ca0b72c507c856386f7f0db8e39e1a997974bcaf12db564164e8b1124e3"
+        },
+        {
+          "path": "tools/Delphi7/lib/QIMGLIST.DCU",
+          "sha256": "9f4566ee1ba91fd8b39dd70dac942cc9a35b8981dafa6995b7b51049968b0360"
+        },
+        {
+          "path": "tools/Delphi7/lib/QMASK.DCU",
+          "sha256": "5e4bb979c1f609cc4fcedc27b9b4c4147abddb16bf3ba8978f01ebdadce49288"
+        },
+        {
+          "path": "tools/Delphi7/lib/QMENUS.DCU",
+          "sha256": "fc6ed4a778ce040d11d0d8a45962dea2d440d5eca01e9ff11f8365dad4cee38c"
+        },
+        {
+          "path": "tools/Delphi7/lib/QPrinters.dcu",
+          "sha256": "47903931c5e262df76585dae46ec80825adaea904505fa5ef6f29b5db120b761"
+        },
+        {
+          "path": "tools/Delphi7/lib/QR3CONST.DCU",
+          "sha256": "7d591fad5890e63ad599b3e062a667ec19b3c9752f36c3c6055a0af5e1125404"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRABOUT.DCU",
+          "sha256": "f0569f7010d67d3b0ab9c57f64a3bb51186ea27571adceec0fb80c58f3060cce"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRCOMPED.DCU",
+          "sha256": "18e5fb720b2c2a65dbcc3813235dd3d02f4505e1930df26f105d1c1b6bda5ca6"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRCTRLS.DCU",
+          "sha256": "f3e370e351d1ad2fe7a3b98fd98400a298273ae5521cd3d69beb88866bdae7f0"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRDATASU.DCU",
+          "sha256": "108fb00b0c967914968c13596e3ba6d2f1890a0ca2d7504e1e0fef07831b9073"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRENVED.DCU",
+          "sha256": "ab9734d378000f9183d2ae91e5d72a3ebd232bb634ae5634fd7a3d0c7fa2bec2"
+        },
+        {
+          "path": "tools/Delphi7/lib/QREXPBLD.DCU",
+          "sha256": "b0a291f37cf10bbbbb6bc2e9b31b24d5442fdb4e733a5d28bec73d5c91b57c85"
+        },
+        {
+          "path": "tools/Delphi7/lib/QREXPORT.DCU",
+          "sha256": "e6c77162f1582934884c64b5da4bbf838d5d5aeb288adbf680635e68ca3119e8"
+        },
+        {
+          "path": "tools/Delphi7/lib/QREXPR.DCU",
+          "sha256": "9a64e6e26606fd40b5d061a1465046d7d08483749f8031f8ed77547eed6c8830"
+        },
+        {
+          "path": "tools/Delphi7/lib/QREXPRED.DCU",
+          "sha256": "0cf8eb74878c6f2c74806daa4ab97deff125a2ae9296efe3e5cf5abe415bd58b"
+        },
+        {
+          "path": "tools/Delphi7/lib/QREXTRA.DCU",
+          "sha256": "bae5a7d8d5aa6ee2b400d45f0d9ca7f1834d41d5c9d40616720a7122222dd30d"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRLABLED.DCU",
+          "sha256": "e0ccfe932df99b17e6eb4903e25746a6a072b831761cd077afa3a5bdddb4ddcb"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRPREV.DCU",
+          "sha256": "b1ef5300790c88e619d1da7fb342c5f6db94ca15cc70f298572ad11985b01fc0"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRPRGRES.DCU",
+          "sha256": "7e8ba575970530217236eb78a3c555c631cc51ed4ac2f3aaf0a21958bca3e5ed"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRPRNSU.DCU",
+          "sha256": "60590b0d095a7b4535fdfde962f079ea4892c8ba4793b5b41622b6bd554343d5"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRPRNTR.DCU",
+          "sha256": "49535e374685d53bb1681d0cb0f55467f9f46386a27dda98cd5cb8b76e8d4e96"
+        },
+        {
+          "path": "tools/Delphi7/lib/QRTEE.DCU",
+          "sha256": "e77a9b0ff9a9d0f0507655c8643bf91dad0be049977737d9653c369a418d0b17"
+        },
+        {
+          "path": "tools/Delphi7/lib/QSEARCH.DCU",
+          "sha256": "afd32b933460e11d777dcfe41f7c43028914f11679b860b94a96f1ad6e4a52d4"
+        },
+        {
+          "path": "tools/Delphi7/lib/QStdActns.dcu",
+          "sha256": "4f9ec63714cae02298aa8cb90937070ac7182fec2aed96767c1ec554ca1a6a7d"
+        },
+        {
+          "path": "tools/Delphi7/lib/QStdCtrls.dcu",
+          "sha256": "379e025433a8e8f0ea2a8b43338c42770299f0da1a828167148a07c896e24e51"
+        },
+        {
+          "path": "tools/Delphi7/lib/QSTYLE.DCU",
+          "sha256": "cfbf1484246f43863b2658d13e84c69a97a380d4006119e0e455cc7a2cac5e31"
+        },
+        {
+          "path": "tools/Delphi7/lib/QT.DCU",
+          "sha256": "d415bd98024998b674481f271817537abe99867117d4555c5e676346268cf31c"
+        },
+        {
+          "path": "tools/Delphi7/lib/QTYPES.DCU",
+          "sha256": "f14c24e917ad170879c7a114d9c61eb6827ed339cfd28a4e1344c5d18fda56bf"
+        },
+        {
+          "path": "tools/Delphi7/lib/QUICKRPT.DCU",
+          "sha256": "11a90702feb659a51942cbf81e2536b5f438835de7431d7d8d06636e8e70ee78"
+        },
+        {
+          "path": "tools/Delphi7/lib/RECERROR.DCU",
+          "sha256": "47de66cb20fa7facce9591cd94022b37794ce258aca86e348d77e4f811ba813b"
+        },
+        {
+          "path": "tools/Delphi7/lib/REGISTRY.DCU",
+          "sha256": "138cba06acfc18ee3ad1b2735cce625585b53c52af9942b5f54e8d812961b20a"
+        },
+        {
+          "path": "tools/Delphi7/lib/REGSTR.DCU",
+          "sha256": "abcb0ebc71874f945106ecf52fdb9fb66ce40ff67abdff7ca4fb885271deebd7"
+        },
+        {
+          "path": "tools/Delphi7/lib/REQFILES.DCU",
+          "sha256": "4b37a71055ce093408254a0b0bf0fb83efabb7966175f50e5161f95445a79064"
+        },
+        {
+          "path": "tools/Delphi7/lib/REQIMPL.DCU",
+          "sha256": "f26d29e6af200ec6c2ac80aebb3994e4e0bf37a8c1406c876341f726cc60e336"
+        },
+        {
+          "path": "tools/Delphi7/lib/REQMULTI.DCU",
+          "sha256": "6f31cdca80b532072b093d9f81135953436c158607361fe934525dc233e384f9"
+        },
+        {
+          "path": "tools/Delphi7/lib/RICHEDIT.DCU",
+          "sha256": "11f8081e0f49122e1c27b9e6bf540fdc1bb3635e2a2bf8ce5b1e170001ab6c22"
+        },
+        {
+          "path": "tools/Delphi7/lib/RIO.DCU",
+          "sha256": "f22e2f043a0fed0c0ba0cde597fe7d0b698f48ac316b1171e975e2fca393bc48"
+        },
+        {
+          "path": "tools/Delphi7/lib/ROOTEDIT.DCU",
+          "sha256": "43b325521f6131098c27f2e9b55da42dac79d3389ec21e7fe53b13fe0a0ec216"
+        },
+        {
+          "path": "tools/Delphi7/lib/RTLConsts.dcu",
+          "sha256": "584318170a1c6efd57e768759f6d953b9af6f66c9bb6de007946f99304375ff1"
+        },
+        {
+          "path": "tools/Delphi7/lib/SCKTCNST.DCU",
+          "sha256": "d0bff1371c3488166f4442152c6455847bd469aab3219c13013a7ffaa8e87223"
+        },
+        {
+          "path": "tools/Delphi7/lib/SCKTCOMP.DCU",
+          "sha256": "e1a406eaac6f50e5f878536bc741b2b1a54620f5d5a01193829ee0f2fd27922a"
+        },
+        {
+          "path": "tools/Delphi7/lib/SCKTMAIN.DCU",
+          "sha256": "8697b620823519bdc423b8636e74e678c51bf9aeb063ee45173e40db5d3223fd"
+        },
+        {
+          "path": "tools/Delphi7/lib/SCONNECT.DCU",
+          "sha256": "46d6dfc11ed16ea7044d2058b179434a6621b4387f65af6020d648384c6d846b"
+        },
+        {
+          "path": "tools/Delphi7/lib/SCRPTMGR.DCU",
+          "sha256": "e57ce9adbe61fa48276e4af60184b043b1232bb962aa3441ddaf000106fbe4d0"
+        },
+        {
+          "path": "tools/Delphi7/lib/SERIES.DCU",
+          "sha256": "c7410cd2a138fb5b224fe26884234e139882d08f734e5957cd1dfad80ff05174"
+        },
+        {
+          "path": "tools/Delphi7/lib/ServerController.dcu",
+          "sha256": "9d7798e488d0bc3636c4aa97985396dbad5bace0a8ddc26abf53499ee83761da"
+        },
+        {
+          "path": "tools/Delphi7/lib/SESSCOLN.DCU",
+          "sha256": "23eb11357da84782c8ff0f22e843c1183755ba2e03aac86bb0fcc7b9a59dadb6"
+        },
+        {
+          "path": "tools/Delphi7/lib/ShadowWnd.dcu",
+          "sha256": "d89d2ae573ba047167f25b628dbbd59b7792d48d8724459693937f7c45fa180c"
+        },
+        {
+          "path": "tools/Delphi7/lib/SHAPEEDI.DCU",
+          "sha256": "fd46a26a205f4b1e63a6900880bfad72b797895097bc3e1a90cc2c88445ed622"
+        },
+        {
+          "path": "tools/Delphi7/lib/SHAREMEM.DCU",
+          "sha256": "7df93d317baca3de7bf9b3469a6dade8a927f7ec9bbfdf89e094bd9d7609be3c"
+        },
+        {
+          "path": "tools/Delphi7/lib/SHDOCVW.DCU",
+          "sha256": "334447b8397d8bf47a0b67d0276b69ea25a1804d81269374f177410788583189"
+        },
+        {
+          "path": "tools/Delphi7/lib/SHELLAPI.DCU",
+          "sha256": "b8dadeb5b3b6155e8efe0b96fedd2bb847f12e50114274ef981fb62070b75a86"
+        },
+        {
+          "path": "tools/Delphi7/lib/ShellConsts.dcu",
+          "sha256": "88aed1e06bec3c0d77c4cc513089c3ff5446302dadb2aad0931aa3217be8e49a"
+        },
+        {
+          "path": "tools/Delphi7/lib/ShellCtrls.dcu",
+          "sha256": "f8097494671b8e175a4520e44b25e09e7b00315bf4e0237db4fd834650925287"
+        },
+        {
+          "path": "tools/Delphi7/lib/SHFOLDER.DCU",
+          "sha256": "683dcce80640d8690c37f0e794f5bfd92e380a6b32e51a0f1714e03883e44523"
+        },
+        {
+          "path": "tools/Delphi7/lib/SHLOBJ.DCU",
+          "sha256": "2d45e1163965ac34d70a56b7bc01b52b18c18744ded169b9550497b1e6ab9953"
+        },
+        {
+          "path": "tools/Delphi7/lib/SIMPLEDS.DCU",
+          "sha256": "ac8413fd352d3110a1328f8daa00bb92c3b0f54a10eec48fa3724d20a1feed75"
+        },
+        {
+          "path": "tools/Delphi7/lib/SITECOMP.DCU",
+          "sha256": "3bde11d30260ba1e46ea810c1fe139fa230ba19957d4a314962c4ccf6ce7ebc0"
+        },
+        {
+          "path": "tools/Delphi7/lib/SiteConst.dcu",
+          "sha256": "210591aeebddc114f1faea996c3fdfed9a49b88ad3b96d36edd5b97be06a2cd3"
+        },
+        {
+          "path": "tools/Delphi7/lib/SITEPROD.DCU",
+          "sha256": "e26b424f70bf0b86c7bd990ccc0b3453d0eb2fb212e48604327dbc1d77dffeb0"
+        },
+        {
+          "path": "tools/Delphi7/lib/SMINTF.DCU",
+          "sha256": "98b214ee3874be1a53745e6be59992acec93b606e7c95965690f941ec7e4b9c9"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOAPAttach.dcu",
+          "sha256": "b36559171e4e40c146495943126f13418ae29aa0ef539bc1697ef243eccc8383"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOAPAttachIntf.dcu",
+          "sha256": "32ee385dc1a8bb6bfb0200e8556c345a6d1fbf00487c39432ee55baf287e630c"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOAPCONN.DCU",
+          "sha256": "2af0a72615e30f325a4e747adcf8617941541a688c8afa6e7307e551edb3ee7f"
+        },
+        {
+          "path": "tools/Delphi7/lib/SoapConst.dcu",
+          "sha256": "1afbf777dbf9fc430ae3adacb0145355f457f862901b3099618d8bf946000f37"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOAPDM.DCU",
+          "sha256": "19b522d57aa6bf3e0674f094e6ed5348e1e159fb2243a94be55a15f83ec04ae2"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOAPDomConv.dcu",
+          "sha256": "5c74fbfae7edf7a479115268a8c844297b415868bf9d7a681fec3f6b6e891d3b"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOAPENV.DCU",
+          "sha256": "bf9800e0d3feeb57ea8bca5b14f94ef327d9db1c68ae26bb4f42a04d910be59f"
+        },
+        {
+          "path": "tools/Delphi7/lib/SoapHTTPClient.dcu",
+          "sha256": "d60a053bfe8b898136c2ab399dc23dafcf30fda2c778cfd68d63a290dfa4588e"
+        },
+        {
+          "path": "tools/Delphi7/lib/soaphttpdisp.dcu",
+          "sha256": "5ef0ee8c33af9c327ea10a25b1c25db25eeb76e50cfa7db612638e8df986d6bf"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOAPHTTPPasInv.dcu",
+          "sha256": "036902f67c914e01b76d0f122a460ac570439c2e148fc2afa5f9f7e256011aa7"
+        },
+        {
+          "path": "tools/Delphi7/lib/SoapHTTPTrans.dcu",
+          "sha256": "fb0edc53254853ac369fc864de143b709add3aa5fe7ed89a3dd82f7ed9838c10"
+        },
+        {
+          "path": "tools/Delphi7/lib/soaplinked.dcu",
+          "sha256": "bb8840b415bfd9649539e5cd95e9f24c6323c0177eff5969a41bab2c0420d1a3"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOAPMidas.dcu",
+          "sha256": "3dcd397fff3b5d304b72c1b54b437c54b8691b75bc74587f1652339a84c32ed0"
+        },
+        {
+          "path": "tools/Delphi7/lib/soappasinv.dcu",
+          "sha256": "a289799bf40408cbb7436e06160e13a7aff3c7b24cda75e3544cea401aa6f6aa"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOCKAPP.DCU",
+          "sha256": "1454705ea9bd800cc85cec95ba0f5985fab7d73778645cc578df37777c0d3209"
+        },
+        {
+          "path": "tools/Delphi7/lib/SockAppNotify.dcu",
+          "sha256": "5375ae7a6bfa424c05a4a1cc6bc7a43c589594d7a5f429e7cec345f5983a5d1f"
+        },
+        {
+          "path": "tools/Delphi7/lib/SockAppReg.dcu",
+          "sha256": "589904a03836c5ee66bc9cc2a8676d7f44127a345b1661cc9f321467ced96dae"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOCKETS.DCU",
+          "sha256": "67de223957ff51b8bc6a52638553dbbb73404c57e05fcc1f54079b873d7f5637"
+        },
+        {
+          "path": "tools/Delphi7/lib/SOCKHTTP.DCU",
+          "sha256": "de26a2fcc78c86a34540d3116ff2b94606c3c502d8841ef5bec30080adccb5fe"
+        },
+        {
+          "path": "tools/Delphi7/lib/SockRequestInterpreter.dcu",
+          "sha256": "64e661a7746d49d0cdab8e56aabb14949827c62955dab2700b8082332d5b9077"
+        },
+        {
+          "path": "tools/Delphi7/lib/SockTransport.dcu",
+          "sha256": "b7cc1240b287e1d5b4c97a9baa8d7c0084a8742002a30a92f21557c4ed96a00d"
+        },
+        {
+          "path": "tools/Delphi7/lib/SPIN.DCU",
+          "sha256": "84527429a9e8737bd26fe76b96b714d5ecf473636405cdb95befca7adf059de3"
+        },
+        {
+          "path": "tools/Delphi7/lib/SQLCONST.DCU",
+          "sha256": "cf129120dbaf5b3301dbab099eb53e4a2d6fcbb8261373dbaf41ff2c2974c727"
+        },
+        {
+          "path": "tools/Delphi7/lib/SQLEDIT.DCU",
+          "sha256": "f24b6b4c91a457c5a34c1bd99e5e57fb553e0b04bc72f1c22f07771092510a3b"
+        },
+        {
+          "path": "tools/Delphi7/lib/SQLEXPR.DCU",
+          "sha256": "e3e12ef3d221f1c06fdd035ceee5b0c74c87eb7520bb2c35968dcf90ef05dd47"
+        },
+        {
+          "path": "tools/Delphi7/lib/SQLTIMST.DCU",
+          "sha256": "9e7cc36f866f7f328d30546419d38fc60d05d622d75a2f01d2ac5a2a236188b5"
+        },
+        {
+          "path": "tools/Delphi7/lib/StdActnMenus.dcu",
+          "sha256": "6a822514eeeab152388e43a7a87d8ad00ddbc4013790b8fa184815c9ff7f0410"
+        },
+        {
+          "path": "tools/Delphi7/lib/STDACTNS.DCU",
+          "sha256": "0569dbf699297c2d9e840f066f542abeb95fb555c4e4f319ef6219f4e3369106"
+        },
+        {
+          "path": "tools/Delphi7/lib/STDCONVS.DCU",
+          "sha256": "0452c2d069cdc08ad1c428652def3091ee9c34a2fc977fa6155903b010fd8914"
+        },
+        {
+          "path": "tools/Delphi7/lib/STDCTRLS.DCU",
+          "sha256": "f32f2f01e8dc7aa29d4d52d695ebce6f5756df2a3a63ed27e1e78b697a727d29"
+        },
+        {
+          "path": "tools/Delphi7/lib/StdStyleActnCtrls.dcu",
+          "sha256": "09be5768648bcf19d889255f95ca4df2b50184736711a7d131373cdf049eade9"
+        },
+        {
+          "path": "tools/Delphi7/lib/STDVCL.DCU",
+          "sha256": "979a52a3c7b582adb8debfee4893aa58426deee44bc60dac0eb74ad16bb5ba4e"
+        },
+        {
+          "path": "tools/Delphi7/lib/STRUTILS.DCU",
+          "sha256": "ba827d151cf165bc6459c061ec303bec46a05d87c930c2e40b13758566e837d7"
+        },
+        {
+          "path": "tools/Delphi7/lib/SVCMGR.DCU",
+          "sha256": "49462cf2194cd453416220f8a6cea08076b6cd4f1074106830994acc34338b47"
+        },
+        {
+          "path": "tools/Delphi7/lib/SvrHTTPIndy.dcu",
+          "sha256": "de0eb791c417f038683f764b257ca452a09471d7cd602037edece825da8dbf10"
+        },
+        {
+          "path": "tools/Delphi7/lib/SvrInfoConst.dcu",
+          "sha256": "fb16ab5683d0bc317ebd4765fdb453547c21237ae834126bb35c64801d65856d"
+        },
+        {
+          "path": "tools/Delphi7/lib/SvrLogFrame.dcu",
+          "sha256": "e90e91cd808865a26e8e1fee565584623ce074674ea76bd6895073c78c2a055e"
+        },
+        {
+          "path": "tools/Delphi7/lib/SvrSockRequest.dcu",
+          "sha256": "4959bfeec2ebcce0e1386e14d844b3fb31d18bc63ae747eeb43e21e743c3499d"
+        },
+        {
+          "path": "tools/Delphi7/lib/SWService.dcu",
+          "sha256": "fa1ccbfaad5e5133c00d0bf475ccd5c1b19fa12258922b1c8dc0b657a8d7bbde"
+        },
+        {
+          "path": "tools/Delphi7/lib/SWStrings.dcu",
+          "sha256": "f7fd6a2a397a5dab39d1d88538b4274192ef05c6e202b7d5db198f5d39d0ec6b"
+        },
+        {
+          "path": "tools/Delphi7/lib/SWSYSTEM.DCU",
+          "sha256": "9b045d39fc70bc3c7b95f85be113af9269ee29be7957e223a73845ab4cdb3bff"
+        },
+        {
+          "path": "tools/Delphi7/lib/SYNCOBJS.DCU",
+          "sha256": "bb0444ba469a32ee2f3efe5a81cb6ac1a989011a0ef7d896e5f334e9e1441a5f"
+        },
+        {
+          "path": "tools/Delphi7/lib/SYSCONST.DCU",
+          "sha256": "749fa0b549a8e6fc7fedc05c16f03060e10d9338537d6eaaadf32664117251f2"
+        },
+        {
+          "path": "tools/Delphi7/lib/SYSINIT.DCU",
+          "sha256": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f"
+        },
+        {
+          "path": "tools/Delphi7/lib/SYSTEM.DCU",
+          "sha256": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a"
+        },
+        {
+          "path": "tools/Delphi7/lib/SYSUTILS.DCU",
+          "sha256": "afe8eef7208a311dc77a82cee9b7e699490c6221f16bfae5223b9180698b1321"
+        },
+        {
+          "path": "tools/Delphi7/lib/TABNOTBK.DCU",
+          "sha256": "4d98ead171c79de25f606097ccec0957829c82891e0e7fe629ff9b7bf8242ba9"
+        },
+        {
+          "path": "tools/Delphi7/lib/TABS.DCU",
+          "sha256": "e6aa0729f15eed860df2cd7d8b0bde81db0a1acd00ff2aa8a7e33f09af123a2c"
+        },
+        {
+          "path": "tools/Delphi7/lib/TCONNECT.DCU",
+          "sha256": "c3612313bb7e7e0332a868753a0183e3a29d2ac2c85013cbe2fc2b170e126cfb"
+        },
+        {
+          "path": "tools/Delphi7/lib/TECANVAS.DCU",
+          "sha256": "754d403096671d1a3943da9bd9ef012e10582dcee98b10ca17ecb06277641f75"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEEABOUT.DCU",
+          "sha256": "d01ebbce3a02c0a49b725a311912fa5e89700da962b2534758eadf417a6f6001"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEECONST.DCU",
+          "sha256": "f2bcd5d719d935715487edaf4fd3efa1c1bcfaa87ca0633e9c4ddd4c8f51b86f"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEEFUNCI.DCU",
+          "sha256": "1ef3cb1d7e9c3a89ed29a2e28705a015f88b843667b1c6e687828a892c3514c6"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEEGALLY.DCU",
+          "sha256": "9aeae681f177a394b1cf694d531bdbbd5774893a41e86679b81406addaad4f62"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEELISB.DCU",
+          "sha256": "06302a921ef4f402f205c0a30f7ed0095c2ef41d1bd57776cc2fa2bd6324b78f"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEENGINE.DCU",
+          "sha256": "033a6fd33233abc1d4aa37ebf48146cc8a474a197dce0414eea0f9c91144453e"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEEPOEDI.DCU",
+          "sha256": "91e149ebfb72586c29543ffbe36d7d5e07907960fbe04f5cce0e826224e32622"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEEPREVI.DCU",
+          "sha256": "f6410a8954dfcc39ac50cde8b5a0ae3df6fa5395505311191f64b93490682894"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEEPROCS.DCU",
+          "sha256": "324e8ebccf69438106e4631ec54f543a76bd12bac6f0b3fd8c263a013c87767f"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEESHAPE.DCU",
+          "sha256": "9c0b9690698822c2eb7833b2600b98edae52300af2154e5bc76a78e77ffa4e0b"
+        },
+        {
+          "path": "tools/Delphi7/lib/TEEXPORT.DCU",
+          "sha256": "a7b972aed95610f7651144416808c789343bbc8aadcb17c0e8982e85aa589871"
+        },
+        {
+          "path": "tools/Delphi7/lib/THEMES.DCU",
+          "sha256": "464c4d274de015ff4e8b1d22d40b01402cd7af1ba5f8493b8ea8b0b7275fbe71"
+        },
+        {
+          "path": "tools/Delphi7/lib/TLHELP32.DCU",
+          "sha256": "d1df5e6e78610954a8ccc93cf53f7601a72ca8dbbf7bbc36d29613f04c537314"
+        },
+        {
+          "path": "tools/Delphi7/lib/TOOLWIN.DCU",
+          "sha256": "fa66a77965de57af9223fa676421bcd7fae408b33c55ed623cc520405f1c62d8"
+        },
+        {
+          "path": "tools/Delphi7/lib/TYPES.DCU",
+          "sha256": "d034df5b7991031a673c17960b3d606766162d1871e9680a8692d8b5ab0d5a96"
+        },
+        {
+          "path": "tools/Delphi7/lib/TypeTrans.dcu",
+          "sha256": "918dd942c63187d4cd1062718a6b8ff3d8916c0d4e1cfef7620d30790c6aac96"
+        },
+        {
+          "path": "tools/Delphi7/lib/TYPINFO.DCU",
+          "sha256": "08cf5618ea785d157e0bf622b6554a691c76ecf98f1df51ab0a0d6ee07a08d73"
+        },
+        {
+          "path": "tools/Delphi7/lib/UDDIHelper.dcu",
+          "sha256": "dffb21c753f06050eaa7aaff0b7dedc7746111dc12df5fd674bd02e3defec5b3"
+        },
+        {
+          "path": "tools/Delphi7/lib/URLMON.DCU",
+          "sha256": "dcbce9dd5da4a80a5581b2ceb154ebe97a30580c0c129107b08b434a653eb4b8"
+        },
+        {
+          "path": "tools/Delphi7/lib/UXTHEME.DCU",
+          "sha256": "ee019311c5ca8707054059a737fb277684e3651269f30bb03ab66d95002e099e"
+        },
+        {
+          "path": "tools/Delphi7/lib/VALEDIT.DCU",
+          "sha256": "bbcbe9fb4c17bfd85f6be5359e67a91b39059e67195dcf46c076d44ceb14301a"
+        },
+        {
+          "path": "tools/Delphi7/lib/VARCMPLX.DCU",
+          "sha256": "ccc7611748db3542ac54b1fee25474bda64c7a5f23724812552ab1a1f088d5c2"
+        },
+        {
+          "path": "tools/Delphi7/lib/VARCONV.DCU",
+          "sha256": "191a52479a1490e51e015640300d07154468af47741afc6002431a0ab248eca8"
+        },
+        {
+          "path": "tools/Delphi7/lib/VARIANTS.DCU",
+          "sha256": "aa863d936b6548f4112a4aec3d23fdc2860ec63fb80f9ec321df01af50c62adb"
+        },
+        {
+          "path": "tools/Delphi7/lib/VARUTILS.DCU",
+          "sha256": "92a2cbb3dc131c9be756ef782f0e0b43780dd33cf667e172da34903cc3781fcd"
+        },
+        {
+          "path": "tools/Delphi7/lib/VCLCOM.DCU",
+          "sha256": "241905ddf20f5d899b36e72a2cab66976b9eb37ebc31c7a551424a7ceb557d93"
+        },
+        {
+          "path": "tools/Delphi7/lib/vclshlctrls.dcu",
+          "sha256": "191270258c14e9368c27f4545198baeaf48232004ca7ee438b6ec48aa9b03804"
+        },
+        {
+          "path": "tools/Delphi7/lib/VDBConsts.dcu",
+          "sha256": "c668bb149f461237499cdf05b9cf9216ca5f0251643293d626a5194d827a4151"
+        },
+        {
+          "path": "tools/Delphi7/lib/WBMCONST.DCU",
+          "sha256": "81bed4fdcac59c9736331c7b1938f7cff3321e99d108b66c990611829ef8ad7c"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBADAPT.DCU",
+          "sha256": "0faf9b0ed112700c72456226f6b842821aa632918a4475c517f73f672d0a64c4"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBAUTO.DCU",
+          "sha256": "738dbd0cc4f2f67b273fbfb4f49cc08197fbc665ea36d2a5e359c05d2ce78429"
+        },
+        {
+          "path": "tools/Delphi7/lib/WebBroker.dcu",
+          "sha256": "c074267fbab15d00ca8650a42326b93d1f326eed984e45e0dd97f531f2713895"
+        },
+        {
+          "path": "tools/Delphi7/lib/WebBrokerSOAP.dcu",
+          "sha256": "5ee3042a8b108c0786893d16c99d4ad0aa700181e3401854c045bfcfd8434caf"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBCAT.DCU",
+          "sha256": "326cd4979f331a2bff26aa25a26343000c7c80bdd887170868d4551052c7f028"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBCNTXT.DCU",
+          "sha256": "60016632063549bd53adb47df8c005dd427530e8e97cd6e460c6e715a96ca2db"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBCOMP.DCU",
+          "sha256": "574dbab261fd23e2e2a01c0924218ac1e43b3f75f7a2d7b328b3bd5f2a0b2e2d"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBCONST.DCU",
+          "sha256": "9bd659e1131eee37c724db03a73f354ae5033a286c20ad22cf45ae714ba48334"
+        },
+        {
+          "path": "tools/Delphi7/lib/WebContnrs.dcu",
+          "sha256": "8e30d7104993883c8653a0fe1939424e2737a4bdbaaa0652caf5363ce37cac04"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBDISP.DCU",
+          "sha256": "a90fc7edb76b19fcca909c20af105d899312bb1f0b68db7d3bdca8939d8b364a"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBFACT.DCU",
+          "sha256": "7c85df496b80ab32e5a40519645c8ebe83ca0c642292601632123e1b05d65ad2"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBFORM.DCU",
+          "sha256": "dde7fdae65f2721da5b571e30e034ff6162030f5cc6bde833c3a38dfc889fdc6"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBLIB.DCU",
+          "sha256": "3982b060f1b271a7c0d0fae3d7e69c8346ef0133fe70c2a9427ec0e8de0226e2"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBMODU.DCU",
+          "sha256": "ffbe8350662be047e195114962f8ab99867e6193a1aca51d4a144279acec8ff6"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBNODE.DCU",
+          "sha256": "9b2a163ed688d46d0ffbf7b4388a839c07146b153a93be6200b86eef2b3746fc"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBREQ.DCU",
+          "sha256": "ed03240923337130857c8d77f617a9d42fcea58655fce95e352a4d81b2749385"
+        },
+        {
+          "path": "tools/Delphi7/lib/WebScript.dcu",
+          "sha256": "e716fe8800c9fbb333d2faa294c09d2bd365f71a256341a8b7d0bf5ec207e427"
+        },
+        {
+          "path": "tools/Delphi7/lib/WebScript_TLB.dcu",
+          "sha256": "27681d353bc75959ca99919596db408db398aac753d6e89939d37e0c9c0dbf77"
+        },
+        {
+          "path": "tools/Delphi7/lib/WebScriptAS.dcu",
+          "sha256": "73a2a1b4311e5efc5ddb7a0d29905b2fee395b7c8fb81111b8e5402315c8d630"
+        },
+        {
+          "path": "tools/Delphi7/lib/WebServExp.dcu",
+          "sha256": "0a0e735b1c2d77d68cb696a45012324c72e11306b8104296c44ca7bca5679368"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBSESS.DCU",
+          "sha256": "c6f5250448dda42bcefcb561554a88a05af5e60a95cf9a1f213935d85534e54a"
+        },
+        {
+          "path": "tools/Delphi7/lib/WebSnapObjs.dcu",
+          "sha256": "a86fe2286303d7a3af51d93fa84c023fc4bcbb5bff4f0f814b84a45c4c251775"
+        },
+        {
+          "path": "tools/Delphi7/lib/WEBUSERS.DCU",
+          "sha256": "e0d0c6cebb30d5c96b5875ab47199a17fb436cd739e14fa25ca0f591d2b42821"
+        },
+        {
+          "path": "tools/Delphi7/lib/WINDOWS.DCU",
+          "sha256": "59004e008fcc0f59bdf85dc9b49b44e7d672ddd14ef4118102ea51abcdcd859b"
+        },
+        {
+          "path": "tools/Delphi7/lib/WINERROR.DCU",
+          "sha256": "f349a0d9b48cbb6074b2e67a9b14efb3cc0c0ac6132c54c8c11b1d6a6e1331e1"
+        },
+        {
+          "path": "tools/Delphi7/lib/WinHelpViewer.dcu",
+          "sha256": "4068fb6c35f3acc202ad1f1034137df962bba9973a945605c5bade9e871623ce"
+        },
+        {
+          "path": "tools/Delphi7/lib/WININET.DCU",
+          "sha256": "6041f49b750b6658b141ff1882534e14bfc371f0d790f3a4a6551142130db5a0"
+        },
+        {
+          "path": "tools/Delphi7/lib/WINSOCK.DCU",
+          "sha256": "5479f3f140cb76f6037ecc13662b6cf3328badb6f14e4f428b9755bea7cb864e"
+        },
+        {
+          "path": "tools/Delphi7/lib/WINSPOOL.DCU",
+          "sha256": "ac6a7a23d34e97d08b230483f31cc42a059508bbd9a0e141a86027bb455157c7"
+        },
+        {
+          "path": "tools/Delphi7/lib/WINSVC.DCU",
+          "sha256": "ca01849d9316e0562b29488045e10d6216a64fafc291cff620a665546f32b982"
+        },
+        {
+          "path": "tools/Delphi7/lib/WSDLBIND.DCU",
+          "sha256": "df15ba2aec9c8eb9b5c8898d558a2243b1b13de008fad981075d924b594021a2"
+        },
+        {
+          "path": "tools/Delphi7/lib/WSDLINTF.DCU",
+          "sha256": "2bdf66eed3f0c75805f23c556142fd921a0b90ba3fb1b6de3b28ca3ce23489b4"
+        },
+        {
+          "path": "tools/Delphi7/lib/WSDLItems.dcu",
+          "sha256": "b5135738ed7021edd69fd51c1fe64452f2e4f8e9bdbdbe92bc41f3d2a84e31ea"
+        },
+        {
+          "path": "tools/Delphi7/lib/WSDLNODE.DCU",
+          "sha256": "7b62a3fc0d759228459ab029569214c991cbcb7f4f435173347c58673c9766d5"
+        },
+        {
+          "path": "tools/Delphi7/lib/WSDLPUB.DCU",
+          "sha256": "382b824162533a26f72e3f2b3d67ffbefbec00f5e369ed228ebe3b59203a0fa6"
+        },
+        {
+          "path": "tools/Delphi7/lib/WSDLSOAP.DCU",
+          "sha256": "653f67b9b8faabbf29c2fff7122780169f154d411d24d719701dffeb65200c94"
+        },
+        {
+          "path": "tools/Delphi7/lib/WSILINTF.DCU",
+          "sha256": "37f4c5d5ad17ce1407b5df9477cf12c93ae57f8932f90c39d5ec61344666072a"
+        },
+        {
+          "path": "tools/Delphi7/lib/XDOM.DCU",
+          "sha256": "1c0deb5da08d633806d72b46e0faaae7cbe959074aa4c9eb461cf13aa09a7677"
+        },
+        {
+          "path": "tools/Delphi7/lib/XDRSchema.dcu",
+          "sha256": "00836a34eaf74c575839ea045046f390deb734bd1a195502fcdf8d22fb630ca4"
+        },
+        {
+          "path": "tools/Delphi7/lib/xercesxmldom.dcu",
+          "sha256": "4251bca930e99e647b62214f1865f0578fbc90f7d00111f56835b254821fb1dd"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLBindGen.dcu",
+          "sha256": "50c10e62f3f0d0bfba9539d20c8a68dd63971cbc9cd2b3d61ddd44e3f5cb02c2"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLBROKR.DCU",
+          "sha256": "5d8336020b9b995a915de7279ce3b14c911062f49f9e85d142274bc009b77f22"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLCONST.DCU",
+          "sha256": "50f5006b48528b648feda81c5bdbb484222e92612bfa7a45a85d7e77e3b5b437"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLDataToSchema.dcu",
+          "sha256": "b0cf6c42fa4753463a2a8feafe6b416bc8e34200734bb13ea3a2645ecd53df7e"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLDOC.DCU",
+          "sha256": "5cc8c734935ddd596920ac875d20bc82d94b9fe7a4eef1ae9bdc00e396e23fa3"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLDOM.DCU",
+          "sha256": "34cc62bada5561aa66580ab69f6ad7fbf01fcd0dbd6b78c32155845bc015dcc4"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLINTF.DCU",
+          "sha256": "4fb013d76b15db0230e40883bb4ea1926d3b9b2d0b0295d52c5cd9f5938d9105"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLSchema.dcu",
+          "sha256": "4676318bdf6b2abc81883afdef8d644f6febd5228fdf9f28633a90adacf0dd28"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLSchema99.dcu",
+          "sha256": "968c3ed2a5ba103fb05398ba562e60631f3e5a044c998ccc1693398117bb5441"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLSchemaTags.dcu",
+          "sha256": "06c30b2bb3a9208d3a2b81a38427a8818d4783e3b51d00c75614d37ea49dfa00"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLUTIL.DCU",
+          "sha256": "26ba1c72864bc6b602c3780f7eb7eb57e754672d896c8d022ac50e5f394761a6"
+        },
+        {
+          "path": "tools/Delphi7/lib/XMLXFORM.DCU",
+          "sha256": "49455642e3c836f48c76ad1903276e1b15308315bfe3f1625cdd3aac2f32a235"
+        },
+        {
+          "path": "tools/Delphi7/lib/XPActnCtrls.dcu",
+          "sha256": "f42b1d96ff75acbf981c918f2caad33ce9dfeb31aed6e7aa839ca5183b71f6cd"
+        },
+        {
+          "path": "tools/Delphi7/lib/XPMAN.DCU",
+          "sha256": "386da9f1e0e986b07561a8610570b551d772651b6ef75043efc39f6580b7fe77"
+        },
+        {
+          "path": "tools/Delphi7/lib/XPStyleActnCtrls.dcu",
+          "sha256": "c8f2d0f6c2bade80baecf224eb018f3ca571087ea88b7cedfaf174f130ef3c85"
+        },
+        {
+          "path": "tools/Delphi7/lib/XSBuiltIns.dcu",
+          "sha256": "540e2a7469a470efcd1f898df21ed0bae479e5b0fdb0904461fdc925bf8299e8"
+        },
+        {
+          "path": "tools/Delphi7/lib/XSLPROD.DCU",
+          "sha256": "822bba1000c1072a75722a0e27dfc5205e20864a50d9998aeac6e5ba560d41a3"
+        },
+        {
+          "path": "tools/Delphi7/lib/ZLIB.DCU",
+          "sha256": "b31734a5a8eb9cd8586670053c3f5db8dde9e2ace6e5c6be22d2bd08d8027371"
+        },
+        {
+          "path": "tools/Delphi7/lib/ZLibConst.dcu",
+          "sha256": "ce843640646cb8d6519e21bcd6cec5b8d3ffbe7c718746828da698d33795cda0"
+        }
+      ],
+      "functions": [
+        {
+          "name": "TTerrainSlope98.Minimum",
+          "map_symbol": "TerrainSlope98.TTerrainSlope98.Minimum",
+          "unit": "TerrainSlope98",
+          "va": 7484344,
+          "size": 148,
+          "indexed_bytes": 148,
+          "file_offset": 3286968,
+          "baseline_sha256": "0ca9d828e14dc6ec660e59ec10341fe5dd54e2b09cdc33e9068b6c29dcb98b44",
+          "instructions": 60,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 7484344,
+            "compiled_va": 4268124,
+            "size": 148,
+            "compiled_sha256": "d15955e25d6084363c587527f42f7351e649dd026d9caf0722af085deaab3697",
+            "native_sha256": "0ca9d828e14dc6ec660e59ec10341fe5dd54e2b09cdc33e9068b6c29dcb98b44",
+            "instruction_sizes": [
+              1,
+              2,
+              3,
+              1,
+              1,
+              1,
+              2,
+              2,
+              7,
+              2,
+              2,
+              5,
+              2,
+              3,
+              1,
+              2,
+              5,
+              2,
+              2,
+              3,
+              5,
+              3,
+              3,
+              1,
+              3,
+              5,
+              3,
+              2,
+              2,
+              1,
+              3,
+              3,
+              3,
+              2,
+              2,
+              1,
+              6,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              6,
+              3,
+              3,
+              3,
+              1,
+              1,
+              2,
+              1,
+              3,
+              2,
+              3,
+              1,
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "patches": [
+              {
+                "offset": 25,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268108,
+                "native_target": 4877592,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "4339d8ff",
+                "dependency": null
+              },
+              {
+                "offset": 38,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268104,
+                "native_target": 4877584,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "2e39d8ff",
+                "dependency": null
+              },
+              {
+                "offset": 50,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268108,
+                "native_target": 4877592,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "2a39d8ff",
+                "dependency": null
+              },
+              {
+                "offset": 65,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268104,
+                "native_target": 4877584,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "1339d8ff",
+                "dependency": null
+              },
+              {
+                "offset": 75,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268260,
+                "native_target": 7484480,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "3c",
+                "dependency": null
+              },
+              {
+                "offset": 89,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268254,
+                "native_target": 7484474,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "28",
+                "dependency": null
+              },
+              {
+                "offset": 110,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268250,
+                "native_target": 7484470,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "0f",
+                "dependency": null
+              },
+              {
+                "offset": 129,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268215,
+                "native_target": 7484435,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "d9",
+                "dependency": null
+              },
+              {
+                "offset": 135,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268204,
+                "native_target": 7484424,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "c8",
+                "dependency": null
+              }
+            ],
+            "compiled_finally_handlers": []
+          }
+        },
+        {
+          "name": "TTerrainSlope98.RejectSlope",
+          "map_symbol": "TerrainSlope98.TTerrainSlope98.RejectSlope",
+          "unit": "TerrainSlope98",
+          "va": 7483832,
+          "size": 509,
+          "indexed_bytes": 509,
+          "file_offset": 3286456,
+          "baseline_sha256": "8d0be9b53faced84348d5be358978b098d1450b439c5c8e12cc07bf1830666ae",
+          "instructions": 181,
+          "link_proof": {
+            "schema": 1,
+            "native_va": 7483832,
+            "compiled_va": 4268272,
+            "size": 509,
+            "compiled_sha256": "081884a824a5c6325e0908c6603222de6b8ce112d892ad736ffcb5748865f233",
+            "native_sha256": "8d0be9b53faced84348d5be358978b098d1450b439c5c8e12cc07bf1830666ae",
+            "instruction_sizes": [
+              1,
+              2,
+              3,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              2,
+              2,
+              3,
+              3,
+              3,
+              2,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1,
+              3,
+              3,
+              3,
+              1,
+              3,
+              3,
+              1,
+              3,
+              3,
+              3,
+              3,
+              1,
+              5,
+              2,
+              2,
+              3,
+              3,
+              3,
+              3,
+              1,
+              3,
+              3,
+              3,
+              1,
+              3,
+              3,
+              1,
+              3,
+              3,
+              3,
+              3,
+              1,
+              5,
+              2,
+              2,
+              2,
+              5,
+              6,
+              3,
+              3,
+              2,
+              3,
+              6,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              6,
+              3,
+              3,
+              2,
+              3,
+              6,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              2,
+              5,
+              6,
+              3,
+              3,
+              3,
+              2,
+              6,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              6,
+              3,
+              3,
+              3,
+              2,
+              6,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              2,
+              5,
+              6,
+              3,
+              3,
+              2,
+              3,
+              6,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              6,
+              3,
+              3,
+              2,
+              3,
+              6,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              2,
+              2,
+              6,
+              3,
+              3,
+              3,
+              2,
+              6,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              6,
+              3,
+              3,
+              3,
+              6,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "patches": [
+              {
+                "offset": 27,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268303,
+                "native_target": 7483863,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "03",
+                "dependency": null
+              },
+              {
+                "offset": 40,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268316,
+                "native_target": 7483876,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "03",
+                "dependency": null
+              },
+              {
+                "offset": 91,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268112,
+                "native_target": 4877104,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "1939d8ff",
+                "dependency": null
+              },
+              {
+                "offset": 98,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268423,
+                "native_target": 7483983,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "34",
+                "dependency": null
+              },
+              {
+                "offset": 143,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268112,
+                "native_target": 4877104,
+                "relative": true,
+                "evidence": "pinned_symbol_binding",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "e538d8ff",
+                "dependency": null
+              },
+              {
+                "offset": 150,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268430,
+                "native_target": 7483990,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "07",
+                "dependency": null
+              },
+              {
+                "offset": 154,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268772,
+                "native_target": 7484332,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "56010000",
+                "dependency": null
+              },
+              {
+                "offset": 197,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268510,
+                "native_target": 7484070,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "28",
+                "dependency": null
+              },
+              {
+                "offset": 237,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268517,
+                "native_target": 7484077,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "07",
+                "dependency": null
+              },
+              {
+                "offset": 241,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268772,
+                "native_target": 7484332,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "ff000000",
+                "dependency": null
+              },
+              {
+                "offset": 284,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268597,
+                "native_target": 7484157,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "28",
+                "dependency": null
+              },
+              {
+                "offset": 324,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268604,
+                "native_target": 7484164,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "07",
+                "dependency": null
+              },
+              {
+                "offset": 328,
+                "width": 4,
+                "kind": "relative_branch",
+                "compiled_target": 4268772,
+                "native_target": 7484332,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "a8000000",
+                "dependency": null
+              },
+              {
+                "offset": 371,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268684,
+                "native_target": 7484244,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "28",
+                "dependency": null
+              },
+              {
+                "offset": 411,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268688,
+                "native_target": 7484248,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "04",
+                "dependency": null
+              },
+              {
+                "offset": 415,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268772,
+                "native_target": 7484332,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "54",
+                "dependency": null
+              },
+              {
+                "offset": 455,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268766,
+                "native_target": 7484326,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "26",
+                "dependency": null
+              },
+              {
+                "offset": 493,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268770,
+                "native_target": 7484330,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "04",
+                "dependency": null
+              },
+              {
+                "offset": 497,
+                "width": 1,
+                "kind": "relative_branch",
+                "compiled_target": 4268772,
+                "native_target": 7484332,
+                "relative": true,
+                "evidence": "same_internal_instruction",
+                "access_width": 0,
+                "literal_read": false,
+                "native_field_hex": "02",
+                "dependency": null
+              }
+            ],
+            "compiled_finally_handlers": []
+          }
+        }
+      ],
+      "claim": "Exact terrain rectangular minimum and slope rejection; two source bodies with borrowed grid and placement options; behavior/full-image edit checks deferred by current user fast-recovery scope",
+      "compiler_support": [
+        {
+          "path": "tools/Delphi7/bin/BORLNDMM.DLL",
+          "sha256": "8af7c734698d544bff3985c973acd680cc4eeca4dc69b3b87f6a177e3aae3abe"
+        },
+        {
+          "path": "tools/Delphi7/bin/BRCIDE.DLL",
+          "sha256": "2b21680b3e5d7f753c28cf234ae603f5bfa6ce21d9793281dd36faf6749976b7"
+        },
+        {
+          "path": "tools/Delphi7/bin/CP3245MT.DLL",
+          "sha256": "914e1bc346e9ec6279f112509f5c3c38156f0bc2196fd1665dd0ee96e4b279ec"
+        },
+        {
+          "path": "tools/Delphi7/bin/DBEXPDB2.DLL",
+          "sha256": "4e781c7f61b16d34b0b308a7b7fd6b39f2c9a3d0ce06195251c4ae1d3f93b196"
+        },
+        {
+          "path": "tools/Delphi7/bin/DBEXPINF.DLL",
+          "sha256": "e0f73617e9a46e12ac6102da6b8e9aacebb583e8236d1d2c2d7fc131c3b97ed2"
+        },
+        {
+          "path": "tools/Delphi7/bin/DBEXPINT.DLL",
+          "sha256": "603a15f62647bb39e8bab3508f2a3fef25417185c4fc1281001cfb4f0a3ff5e8"
+        },
+        {
+          "path": "tools/Delphi7/bin/DBEXPMSS.DLL",
+          "sha256": "d0dc18878234722c6b83fbd26a2cdc0f931c02dcc09ebc559975270710e03f34"
+        },
+        {
+          "path": "tools/Delphi7/bin/DBEXPMYS.DLL",
+          "sha256": "5102b1c12e0c5a2a90a1d2a30b54e8cccc897b9d059bb04307eebd8aa722a2de"
+        },
+        {
+          "path": "tools/Delphi7/bin/dbexpmysql.dll",
+          "sha256": "e33e9858c736847c6abffb66c3fc1ce0664cc67080278ff25d892b2c5f7bc1d6"
+        },
+        {
+          "path": "tools/Delphi7/bin/DBEXPORA.DLL",
+          "sha256": "dcecdcc820b8f1372d57619e4515c6053b6519602e896aabafca0affae15b9df"
+        },
+        {
+          "path": "tools/Delphi7/bin/DBKORB70.DLL",
+          "sha256": "604624c2f4a9c6b0b613afc4ac6c6328264547a83ff5018e6442b8e3a723cbab"
+        },
+        {
+          "path": "tools/Delphi7/bin/DCC32.EXE",
+          "sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562"
+        },
+        {
+          "path": "tools/Delphi7/bin/DCC70.DLL",
+          "sha256": "b624f5069eb1d1a2ff1098a4a8505d6c0317117770a5e80dbd0e2a56020f9181"
+        },
+        {
+          "path": "tools/Delphi7/bin/DELPHIMM.DLL",
+          "sha256": "6aca2fa7f25aa39cfb688f9e49f235a57e61a6a20706efb1327f039d7e561a0e"
+        },
+        {
+          "path": "tools/Delphi7/bin/DFWEDIT.DLL",
+          "sha256": "6a4cc2a18704f08fafa6b9426b3af69078f95e920630374d98abab10c1af4729"
+        },
+        {
+          "path": "tools/Delphi7/bin/EXPTDEMO.DLL",
+          "sha256": "dfb5f0b12f94876109a7a9efc4b0843390bdd77aff5f7680a285522ca9fdda05"
+        },
+        {
+          "path": "tools/Delphi7/bin/HTTPSRVR.DLL",
+          "sha256": "c5cdeafc14afcc83c1a8293c6ebeceeb312de974f376cb6170c3a7d6e1f6e00d"
+        },
+        {
+          "path": "tools/Delphi7/bin/IMGED32.DLL",
+          "sha256": "18c2f72b70848b141c9f8c4de9c385bdadbcd6a9040490a06a1bfa7437e62ee9"
+        },
+        {
+          "path": "tools/Delphi7/bin/ISAPITER.DLL",
+          "sha256": "69da48331b6fa53d2c1196130b4fdbb6e2908c0e7021cd7e597de48fd57828c4"
+        },
+        {
+          "path": "tools/Delphi7/bin/LNKDFM70.DLL",
+          "sha256": "0374e51c31d6ed2a488d2b6d12e78c10217356ec515bb9bc0dee14d76f780d85"
+        },
+        {
+          "path": "tools/Delphi7/bin/ORBPAS45.DLL",
+          "sha256": "32d6097d815b1c9b9dcf979c6c2944b043268d3eb29cfe5da76e875fc4ae9ae0"
+        },
+        {
+          "path": "tools/Delphi7/bin/RLINK32.DLL",
+          "sha256": "833364ab71da405335820b3c1eb731c1791c863a79a8b05f15ccef04a3ad7267"
+        },
+        {
+          "path": "tools/Delphi7/bin/RW32CORE.DLL",
+          "sha256": "36800c3ca4f5235494f06e637eacf7a1b68cf5727f52de738a584d98bce57842"
+        },
+        {
+          "path": "tools/Delphi7/bin/SMCLIENT.DLL",
+          "sha256": "e268c37ee8ff8a3471c6a1368d1415fff7f76ba9a4688e73ad7677907dff35e2"
+        },
+        {
+          "path": "tools/Delphi7/bin/SQLB.DLL",
+          "sha256": "72b7144e2dd8398bdacd1bbece915f4cacb5b058acf60ca8919d48d00e565329"
+        },
+        {
+          "path": "tools/Delphi7/bin/VCLTEST3.DLL",
+          "sha256": "6612850e2ddf76415b2455fb440157e39602880940c81f32aa8931b2f0aa03d9"
+        },
+        {
+          "path": "tools/Delphi7/bin/XMLIDE.DLL",
+          "sha256": "cd36d8d8207dcf1eb6cf4a842f816d116928ce4d48365942e771a14f30adcd9c"
+        }
+      ],
+      "module": "fast-script-98y",
+      "origin": "recovered_pascal",
+      "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+      "source_directory": "pascal-fast-script-98y",
+      "entry_point": "ScriptProbe98y.dpr",
+      "output_image": "ScriptProbe98y.dll",
+      "unit_directories": [
+        "pascal-script-map-81"
+      ]
     }
   ]
 }
