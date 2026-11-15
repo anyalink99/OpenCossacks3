@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "vas": [
+    "00597AC0",
+    "00597C0C",
+    "00597FBC",
+    "00597F54",
+    "00598698",
+    "005986A8"
+  ],
+  "basis": "caller",
+  "references": "Native track stream roots00599588 and005996E8 call point reader/writer. Track interpolation00598138 calls the count/first/last helpers; constructor00597D34 and callback0059911C call index setter. Named script callchains AddCameraTrackPoint,SetCameraTrackSmoothMoveTime andSetCameraTrackMovementMode independently establish camera-track ownership.",
+  "parameters": "Delphi register ABI. Track point/track SelfEAX. TStreamEDX or signed indexEDX. Stream virtualRead+0C/Write+10 take byte-buffer addressEDX and countECX. Native coordinate setter00890D34 takes coordinateSelfEAX,indexEDX,by-value Single on stack. Point prefix has flags08..0C,coordinate refs10/14,Single18/1C/20/24. Coordinates components are1C/20/24. Track Points+C,CurrentIndex+1C,FirstIndex+34,LastIndex+38.",
+  "result": "Read/Write/SetCurrentIndex procedures; getters return signedIntegerEAX. Count returns0 fornilPoints,First clampsnegative to0,Last returns0 whenempty elseMin(Last,Count-1). SetCurrentIndex clampsnegative to-1 andupper values toCount-1.",
+  "ownership": "All camera objects, coordinates, lists and streams are borrowed native instances. Never allocate,free,copy or finalize views. Read writes fields and uses native coordinate setter to preserve notification. Write reads those coordinates and serializes each flag/component separately. Streams retain original return/short-read behavior without added checks. Coordinate notification, construction and track interpolation remain native.",
+  "unknowns": [],
+  "deferred": []
+}
