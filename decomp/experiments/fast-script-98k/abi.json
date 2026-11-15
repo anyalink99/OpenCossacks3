@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "0073C330 calls vector conversion765AF0 with Self EAX,const3Single vector EDX,output2Integer point ECX. Fill764F38 passes two Single stack args through765B30 (output point EDX,ret8);765B74 accepts row EDX,col ECX,vector pointer stack4 and preserves Y. Fill764F38 caller passes X/Z Single (ret8), borrowed corner vectors+AC/+B8, arithmetic coordinate swaps, source-proved Flood764E34 parameters.",
+  "ownership": "Existing98j pattern rows and view remain borrowed. Local vectors/points are owned plain value records of12/8bytes. No source class allocation, free or native data/VMT installation.",
+  "unknowns": [],
+  "deferred": [
+    {
+      "va": 7753528,
+      "reason": "Selection fill differs after initial probe and one boolean grouping correction; not installed or credited."
+    }
+  ]
+}
