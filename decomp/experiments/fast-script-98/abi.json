@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "vas": [
+    "0075F858",
+    "00760444",
+    "0075F940",
+    "0075F968",
+    "0075F990",
+    "0075F9B8",
+    "0075F9E0",
+    "0075FA08",
+    "0075FA30",
+    "0075FA58",
+    "0075FA80",
+    "007604FC",
+    "00760534",
+    "0076056C",
+    "007605A4",
+    "007605DC",
+    "00760614",
+    "0076064C",
+    "00760684",
+    "007606BC",
+    "007606F4"
+  ],
+  "basis": "caller",
+  "references": "Pinned complete instructions of0075F858/0075F940 and007604FC..007606F4 inspected. Caller collection setters load 32-bit stored borrowed service references +1C..40 into EDX after ItemAt EAX; item setters call Kind returning AL, test ordinal1..9, load Backend+10 into EAX and pass unchanged pointer EDX to native backend services. ItemAt callers pass nonnegative signed loop index EDX and consume object EAX. Classes TCollection native Count/GetItem preserve +8 FItems ABI.",
+  "parameters": "D7 register convention, borrowed object Self EAX, borrowed service pointer Value EDX; ItemAt signed32 Index EDX; Kind result unsigned Byte AL. Collection base24, item base12 established by pinned Classes and existing layout proofs.",
+  "result": "Setters are procedures; ItemAt returns borrowed item pointer EAX or nil on range failure.",
+  "ownership": "No owning allocation or managed assignment. Name string borrowed at item+0C; backend at+10. Pointers retained without refcounting, type1..9 native implementation boundaries remain explicit.",
+  "unknowns": []
+}

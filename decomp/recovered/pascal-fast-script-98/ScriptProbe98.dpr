@@ -1,0 +1,27 @@
+library ScriptProbe98;
+uses PfxBindings98;
+var Item:TPfxItemView;Collection:TPfxCollectionView;P:Pointer;I:Integer;
+procedure Keep;
+begin Item.SetCommon(P);Item:=Collection.ItemAt(I);
+ Item.SetBinding1(P);
+ Item.SetBinding2(P);
+ Item.SetBinding3(P);
+ Item.SetBinding4(P);
+ Item.SetBinding5(P);
+ Item.SetBinding6(P);
+ Item.SetBinding7(P);
+ Item.SetBinding8(P);
+ Item.SetBinding9(P);
+ Collection.SetBinding0(P);
+ Collection.SetBinding1(P);
+ Collection.SetBinding2(P);
+ Collection.SetBinding3(P);
+ Collection.SetBinding4(P);
+ Collection.SetBinding5(P);
+ Collection.SetBinding6(P);
+ Collection.SetBinding7(P);
+ Collection.SetBinding8(P);
+ Collection.SetBinding9(P);
+end;
+exports Keep;
+begin end.
