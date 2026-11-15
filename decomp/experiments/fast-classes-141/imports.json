@@ -1,0 +1,134 @@
+[
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "DeleteFileA",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.DeleteFile",
+    "va": 4227460
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "GetACP",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetACP",
+    "va": 4227604
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "GlobalAlloc",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GlobalAlloc",
+    "va": 4227860
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "GlobalFree",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GlobalFree",
+    "va": 4227884
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "GlobalLock",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GlobalLock",
+    "va": 4227892
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "GlobalHandle",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GlobalHandle",
+    "va": 4227900
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "GlobalReAlloc",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GlobalReAlloc",
+    "va": 4227916
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "GlobalUnlock",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GlobalUnlock",
+    "va": 4227924
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "CreateFileA",
+        "kind": "complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.CreateFile",
+    "va": 4227380
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "SetFilePointer",
+        "kind": "complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetFilePointer",
+    "va": 4228100
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "FindClose",
+        "kind": "complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.FindClose",
+    "va": 4227500
+  },
+  {
+    "evidence": [
+      {
+        "dll": "kernel32.dll",
+        "entry": "GetLocaleInfoA",
+        "kind": "complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetLocaleInfo",
+    "va": 4227740
+  }
+]
