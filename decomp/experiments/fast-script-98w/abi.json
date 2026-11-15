@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "basis": "native complete disassembly and saved caller 755F30",
+  "references": "755DB4 receives Self in EAX and four Single stack arguments in declaration order: CenterY at EBP+14, CenterX at +10, Radius at +0C, unused fourth slot at +08. RET16 preserves all four stack arguments. RoundNative 4A6A5C consumes Single on stack and returns EAX Integer. GetHeightNative 7553A0 uses Self EAX, X EDX, Y ECX and x87 Single result. SetHeight 7551A8 is the already proved stage98q dispatcher with same coordinates and Single value on stack. Bounds integers precede four Single samples; extended Sqr intermediates and single stores preserve exact floating point evaluation.",
+  "ownership": "Reuses stage98q actual borrowed terrain owner/world/height types, stage98l neighbors and stage81 map views. No allocation or lifetime transfer. No synthetic helper body is installed or credited.",
+  "unknowns": [
+    "The fourth Single argument is ABI-preserved but unused by the native body; its caller-level meaning remains unresolved."
+  ]
+}
