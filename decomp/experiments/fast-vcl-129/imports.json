@@ -1,0 +1,145 @@
+[
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "ExcludeClipRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.ExcludeClipRect",
+    "va": 4228436
+  },
+  {
+    "evidence": [
+      {
+        "dll": "gdi32.dll",
+        "entry": "IntersectClipRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.IntersectClipRect",
+    "va": 4228724
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "DefWindowProcA",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.DefWindowProc",
+    "va": 4229260
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "DrawEdge",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.DrawEdge",
+    "va": 4229340
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "FillRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.FillRect",
+    "va": 4229492
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "GetClientRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetClientRect",
+    "va": 4229580
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "GetClipboardData",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetClipboardData",
+    "va": 4229588
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "GetWindowRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.GetWindowRect",
+    "va": 4229948
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "MapWindowPoints",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.MapWindowPoints",
+    "va": 4230236
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "OffsetRect",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.OffsetRect",
+    "va": 4230284
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "SetClipboardData",
+        "kind": "unique_complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SetClipboardData",
+    "va": 4230500
+  },
+  {
+    "evidence": [
+      {
+        "dll": "user32.dll",
+        "entry": "SendMessageA",
+        "kind": "complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.SendMessage",
+    "va": 4230444
+  },
+  {
+    "evidence": [
+      {
+        "dll": "advapi32.dll",
+        "entry": "RegQueryValueExA",
+        "kind": "complete6byte_import_thunk_identity"
+      }
+    ],
+    "symbol": "Windows.RegQueryValueEx",
+    "va": 4227316
+  }
+]

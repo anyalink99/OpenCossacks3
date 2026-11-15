@@ -1,0 +1,407 @@
+{
+  "excluded": [
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Menus.ReturnAddr",
+      "va": 4721084
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Menus.TMenuItem.HasParent",
+      "va": 4731476
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "ListActns.TCustomListAction.GetString",
+      "va": 4503964
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "ListActns.TCustomListAction.HandlesTarget",
+      "va": 4503976
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "ListActns.TListActionLink.AddItem",
+      "va": 4506424
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Menus.TMenu.ParentBiDiModeChanged",
+      "va": 4740124
+    }
+  ],
+  "selected": [
+    {
+      "indexed_bytes": 92,
+      "profile": "ordinary",
+      "size": 92,
+      "symbol": "Menus.CompareFront",
+      "va": 4721836
+    },
+    {
+      "indexed_bytes": 25,
+      "profile": "ordinary",
+      "size": 25,
+      "symbol": "Menus.TMenuActionLink.AssignClient",
+      "va": 4722568
+    },
+    {
+      "indexed_bytes": 6,
+      "profile": "ordinary",
+      "size": 6,
+      "symbol": "Menus.TMenuItem.GetActionLinkClass",
+      "va": 4731896
+    },
+    {
+      "indexed_bytes": 338,
+      "profile": "ordinary",
+      "size": 338,
+      "symbol": "MaskUtils.MaskGetCharType",
+      "va": 6179912
+    },
+    {
+      "indexed_bytes": 120,
+      "profile": "ordinary",
+      "size": 120,
+      "symbol": "MaskUtils.MaskGetCurrentDirectives",
+      "va": 6180252
+    },
+    {
+      "indexed_bytes": 131,
+      "profile": "ordinary",
+      "size": 131,
+      "symbol": "MaskUtils.MaskGetMaskSave",
+      "va": 6180948
+    },
+    {
+      "indexed_bytes": 105,
+      "profile": "ordinary",
+      "size": 105,
+      "symbol": "MaskUtils.MaskGetMaskBlank",
+      "va": 6181080
+    },
+    {
+      "indexed_bytes": 139,
+      "profile": "ordinary",
+      "size": 139,
+      "symbol": "MaskUtils.MaskOffsetToString",
+      "va": 6181188
+    },
+    {
+      "indexed_bytes": 69,
+      "profile": "ordinary",
+      "size": 83,
+      "symbol": "MaskUtils.MaskOffsetToOffset",
+      "va": 6181328
+    },
+    {
+      "indexed_bytes": 92,
+      "profile": "ordinary",
+      "size": 92,
+      "symbol": "MaskUtils.OffsetToMaskOffset",
+      "va": 6181412
+    },
+    {
+      "indexed_bytes": 37,
+      "profile": "ordinary",
+      "size": 37,
+      "symbol": "MaskUtils.IsLiteralChar",
+      "va": 6181504
+    },
+    {
+      "indexed_bytes": 389,
+      "profile": "ordinary",
+      "size": 405,
+      "symbol": "MaskUtils.PadSubField",
+      "va": 6181544
+    },
+    {
+      "indexed_bytes": 20,
+      "profile": "ordinary",
+      "size": 20,
+      "symbol": "Registry.IsRelative",
+      "va": 4497036
+    },
+    {
+      "indexed_bytes": 45,
+      "profile": "ordinary",
+      "size": 45,
+      "symbol": "Registry.RegDataToDataType",
+      "va": 4497056
+    },
+    {
+      "indexed_bytes": 38,
+      "profile": "ordinary",
+      "size": 38,
+      "symbol": "Registry.DataTypeToRegData",
+      "va": 4497104
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Registry.TRegistry.GetBaseKey",
+      "va": 4497444
+    },
+    {
+      "indexed_bytes": 79,
+      "profile": "ordinary",
+      "size": 79,
+      "symbol": "Registry.TRegistry.GetDataInfo",
+      "va": 4498500
+    },
+    {
+      "indexed_bytes": 38,
+      "profile": "ordinary",
+      "size": 38,
+      "symbol": "Registry.TRegistry.GetDataSize",
+      "va": 4498580
+    },
+    {
+      "indexed_bytes": 13,
+      "profile": "ordinary",
+      "size": 13,
+      "symbol": "Registry.TRegistry.ValueExists",
+      "va": 4499028
+    },
+    {
+      "indexed_bytes": 14,
+      "profile": "ordinary",
+      "size": 14,
+      "symbol": "ListActns.TListControlItem.Changed",
+      "va": 4502828
+    },
+    {
+      "indexed_bytes": 26,
+      "profile": "ordinary",
+      "size": 26,
+      "symbol": "ListActns.TListControlItem.SetCaption",
+      "va": 4502948
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "ListActns.TListControlItem.SetData",
+      "va": 4502976
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "ListActns.TListControlItem.SetImageIndex",
+      "va": 4502988
+    },
+    {
+      "indexed_bytes": 15,
+      "profile": "ordinary",
+      "size": 15,
+      "symbol": "ListActns.TListControlItems.Add",
+      "va": 4503044
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "ListActns.TListControlItems.GetListItem",
+      "va": 4503408
+    },
+    {
+      "indexed_bytes": 108,
+      "profile": "ordinary",
+      "size": 108,
+      "symbol": "ListActns.TCustomListAction.SetImages",
+      "va": 4504288
+    },
+    {
+      "indexed_bytes": 91,
+      "profile": "ordinary",
+      "size": 91,
+      "symbol": "ListActns.TCustomListAction.SetItemIndex",
+      "va": 4504396
+    },
+    {
+      "indexed_bytes": 80,
+      "profile": "ordinary",
+      "size": 80,
+      "symbol": "ListActns.TVirtualListAction.GetItem",
+      "va": 4504492
+    },
+    {
+      "indexed_bytes": 207,
+      "profile": "ordinary",
+      "size": 221,
+      "symbol": "ListActns.TVirtualListAction.GetString",
+      "va": 4504572
+    },
+    {
+      "indexed_bytes": 12,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "ListActns.TStaticListAction.GetCount",
+      "va": 4505628
+    },
+    {
+      "indexed_bytes": 97,
+      "profile": "ordinary",
+      "size": 97,
+      "symbol": "ListActns.TStaticListAction.GetItem",
+      "va": 4505640
+    },
+    {
+      "indexed_bytes": 16,
+      "profile": "ordinary",
+      "size": 16,
+      "symbol": "ListActns.TStaticListAction.SetListitems",
+      "va": 4505784
+    },
+    {
+      "indexed_bytes": 19,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "ListActns.TListActionLink.IsActiveLinked",
+      "va": 4505836
+    },
+    {
+      "indexed_bytes": 43,
+      "profile": "ordinary",
+      "size": 43,
+      "symbol": "ListActns.TListActionLink.IsImagesLinked",
+      "va": 4505856
+    },
+    {
+      "indexed_bytes": 323,
+      "profile": "ordinary",
+      "size": 337,
+      "symbol": "ListActns.TListActionLink.RefreshControl",
+      "va": 4506080
+    },
+    {
+      "indexed_bytes": 58,
+      "profile": "constructor",
+      "size": 58,
+      "symbol": "HelpIntfs.THelpViewerNode.Create",
+      "va": 4437096
+    },
+    {
+      "indexed_bytes": 28,
+      "profile": "ordinary",
+      "size": 28,
+      "symbol": "Clipbrd.TClipboard.Adding",
+      "va": 4481344
+    },
+    {
+      "indexed_bytes": 32,
+      "profile": "ordinary",
+      "size": 32,
+      "symbol": "Clipbrd.TClipboard.WndProc",
+      "va": 4481508
+    },
+    {
+      "indexed_bytes": 101,
+      "profile": "ordinary",
+      "size": 101,
+      "symbol": "Clipbrd.TClipboard.AssignToBitmap",
+      "va": 4482112
+    },
+    {
+      "indexed_bytes": 78,
+      "profile": "constructor",
+      "size": 78,
+      "symbol": "ToolWin.TToolWindow.Create",
+      "va": 4445408
+    },
+    {
+      "indexed_bytes": 238,
+      "profile": "ordinary",
+      "size": 238,
+      "symbol": "ToolWin.TToolWindow.NCPaint",
+      "va": 4445572
+    },
+    {
+      "indexed_bytes": 25,
+      "profile": "ordinary",
+      "size": 25,
+      "symbol": "ToolWin.TToolWindow.CMBorderChanged",
+      "va": 4446036
+    },
+    {
+      "indexed_bytes": 89,
+      "profile": "ordinary",
+      "size": 89,
+      "symbol": "ListActns.TListControlItems.ExchangeItems",
+      "va": 4503168
+    },
+    {
+      "indexed_bytes": 249,
+      "profile": "ordinary",
+      "size": 256,
+      "symbol": "ListActns.TCustomListAction.SetActive",
+      "va": 4504032
+    },
+    {
+      "indexed_bytes": 113,
+      "profile": "constructor",
+      "size": 113,
+      "symbol": "HelpIntfs.THelpManager.Create",
+      "va": 4437156
+    },
+    {
+      "indexed_bytes": 45,
+      "profile": "ordinary",
+      "size": 45,
+      "symbol": "HelpIntfs.THelpManager.DoSoftShutDown",
+      "va": 4437624
+    },
+    {
+      "indexed_bytes": 140,
+      "profile": "ordinary",
+      "size": 140,
+      "symbol": "HelpIntfs.THelpManager.Release",
+      "va": 4439704
+    },
+    {
+      "indexed_bytes": 117,
+      "profile": "ordinary",
+      "size": 129,
+      "symbol": "Clipbrd.TClipboard.AssignPicture",
+      "va": 4482420
+    },
+    {
+      "indexed_bytes": 148,
+      "profile": "ordinary",
+      "size": 148,
+      "symbol": "ListActns.TListControlItems.QuickSort",
+      "va": 4503260
+    },
+    {
+      "indexed_bytes": 45,
+      "profile": "ordinary",
+      "size": 45,
+      "symbol": "ListActns.TListControlItems.CustomSort",
+      "va": 4503060
+    },
+    {
+      "indexed_bytes": 85,
+      "profile": "constructor",
+      "size": 85,
+      "symbol": "ListActns.TCustomListAction.Create",
+      "va": 4503536
+    },
+    {
+      "indexed_bytes": 50,
+      "profile": "ordinary",
+      "size": 50,
+      "symbol": "ListActns.TCustomListAction.Loaded",
+      "va": 4503980
+    },
+    {
+      "indexed_bytes": 68,
+      "profile": "ordinary",
+      "size": 68,
+      "symbol": "ListActns.TListActionLink.SetAction",
+      "va": 4505900
+    }
+  ]
+}
