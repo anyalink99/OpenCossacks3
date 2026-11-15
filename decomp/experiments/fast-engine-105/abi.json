@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "vas": [
+    "007B39F0",
+    "007BFF00",
+    "007B44BC",
+    "007B4520",
+    "007B4578"
+  ],
+  "basis": "native disassembly and named caller inspection",
+  "references": "GroupCalcCentralPositionByHandle calls007B39F0(SelfEAX);GroupSetCentralPosAndDirByHandle uses vector pointersEDX/ECX to007BFF00. GetGroupDirectPathToGroup uses groupEAX/EDX to007B44BC, returningBooleanAL. GroupTurnPositionToGroupByHandle and inverse wrapper at00663B94/00663B0C normalize the target direction, pass vectorEDX, hiddenoutputECX and Time/Speed stackSingles to007B4520(ret8); the prologue copies12byte value input before native calls. GroupTurnToGroupByHandle calls007B4578(SelfEAX,OtherEDX). Native helpers007B3C28/007B7264 are procedures.007B55D0 receives Self/from/to in registers and marginSingle onstack;007B5434 receives Self/from/heading in registers, distanceSingle/marginSingle/outputpointer onstack.004A3308 and004A2504 return12byte vectors via hidden EDX/ECX respectively.004A35D4 scales vector EAX in place with stackSingle.",
+  "parameters": "Group Position+48,Direction+54,DirectDirection+70 vector3;LastUpdate+110 Double. Actor transform+44 points to borrowed object position+1C vector3. UpdatePosition sums onlyX/Z and scales by1/count, preserving native calls and rounding. TurnPosition heading is valuevector3, other vector arguments are const borrowed pointers.",
+  "result": "HasDirectPath BooleanAL;TurnPosition hidden12byte vectorECX; other procedures.",
+  "ownership": "Borrowed partial classes; unmanaged stack vector3 copies. No allocations or destruction. Data cell8FC308 contains borrowed zeroVector pointer. Data cell8FC414 contains pointer to borrowed world-object slot; World.Time is Double+E0. Initialized nil compiler globals only name these pinned cells; they are not installed or credited. Original data/initialization remain explicit dependencies.",
+  "unknowns": [],
+  "deferred": [
+    {
+      "va": "007B3958",
+      "attempts": 2,
+      "reason": "152native vs153source; pointer ABI correction produced differing instruction boundaries"
+    },
+    {
+      "va": "007B3A80",
+      "attempts": 2,
+      "reason": "289native vs290source; same pointer load identity issue after one correction"
+    },
+    {
+      "va": "007BFD38",
+      "attempts": 2,
+      "reason": "88native vs82/84source; trackmode Byte correction still changes register reuse"
+    }
+  ],
+  "outcome": "Five exact bodies482bytes. Four first-pass matches;TurnTo matched explicit local delta after initial nested-expression mismatch. No further work on deferred bodies."
+}
