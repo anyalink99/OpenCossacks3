@@ -32,9 +32,23 @@
 рельефа; официальные SysUtils/Classes/Controls/Graphics и пять других VCL units.
 Новые тела имеют свежие точные Pascal/MAP/CFG/ABI/replay/ownership proofs. Исходные
 файлы Delphi7 сохранены с provenance и copyright; ASM/DCU не дают source credit.
-Публикация общей точки выполняет один exact full baseline95 и ledger-check;
+Опубликовано в main `28586cb`: один exact full baseline95 и ledger-check прошли;
 полный исторический validation, runtime/edit fixtures и игра по поручению пропущены.
 Цель50% ещё не достигнута. [Объём и ограничения](../decomp/recovered/FAST_RECOVERY_20261115.md).
+
+
+## Продолжение после28586cb — 15 ноября 2026
+
+После опубликованной точки добавлены **251 тел /
+17 775 indexed bytes** в 16 новых слоях.
+Общий итог: **928 590 /2 997 258 = 30,981316924%**.
+Новые группы: исходные RTL Math/StrUtils, VCL окон/мониторов/графики,
+Tnt Unicode и игровые операции рельефа/пространственного выбора.
+Свежие точные proofs сохранены по каждому слою; следующий полный EXE выполняется
+один раз на общую публикацию. Runtime/edit fixtures и исторические suites не
+выполнялись. Native метаданные, глобальные данные и владение остаются явными
+границами; самостоятельность подсистем не объявлена.
+[Состав и ограничения](../decomp/recovered/FAST_RECOVERY_20261115.md).
 
 ## Source-owned math data — 10 ноября 2026
 
