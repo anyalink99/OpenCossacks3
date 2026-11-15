@@ -1,0 +1,191 @@
+{
+  "selected": [
+    {
+      "symbol": "Classes.TRegGroups.Create",
+      "va": 4340708,
+      "size": 113,
+      "indexed_bytes": 113,
+      "profile": "constructor"
+    },
+    {
+      "symbol": "Classes.ClassNotFound",
+      "va": 4342168,
+      "size": 108,
+      "indexed_bytes": 96,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Classes.TThreadList.Create",
+      "va": 4346608,
+      "size": 81,
+      "indexed_bytes": 81,
+      "profile": "constructor"
+    },
+    {
+      "symbol": "Classes.TThreadList.LockList",
+      "va": 4346952,
+      "size": 17,
+      "indexed_bytes": 17,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Classes.TStrings.CompareStrings",
+      "va": 4355368,
+      "size": 10,
+      "indexed_bytes": 10,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Classes.TRegGroups.Lock",
+      "va": 4341396,
+      "size": 10,
+      "indexed_bytes": 10,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Classes.TStream.WriteBuffer",
+      "va": 4357832,
+      "size": 55,
+      "indexed_bytes": 55,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Classes.ReadError",
+      "va": 4362132,
+      "size": 24,
+      "indexed_bytes": 24,
+      "profile": "ordinary"
+    },
+    {
+      "symbol": "Classes.TReader.ReadBuffer",
+      "va": 4363552,
+      "size": 58,
+      "indexed_bytes": 58,
+      "profile": "ordinary"
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "Classes.GetFieldClassTable",
+      "va": 4342156,
+      "reason": "upstream ASM excluded"
+    },
+    {
+      "symbol": "Classes.TList.IndexOf",
+      "va": 4345260,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Classes.TCollection.BeginUpdate",
+      "va": 4349220,
+      "reason": "empty/scaffold body"
+    },
+    {
+      "symbol": "Classes.TCollection.GetAttr",
+      "va": 4349360,
+      "reason": "empty/default original scaffold"
+    },
+    {
+      "symbol": "Classes.TCollection.GetCount",
+      "va": 4349404,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Classes.TStrings.SetNameValueSeparator",
+      "va": 4355404,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Classes.TStringList.ExchangeItems",
+      "va": 4356100,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Classes.TStringList.GetCount",
+      "va": 4356312,
+      "reason": "empty/scaffold body"
+    },
+    {
+      "symbol": "Classes.THandleStream.SetSize",
+      "va": 4358464,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Classes.TCustomMemoryStream.SetPointer",
+      "va": 4358984,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Classes.TFiler.SetRoot",
+      "va": 4360548,
+      "reason": "empty/scaffold body"
+    },
+    {
+      "symbol": "Classes.TWriter.WriteInteger",
+      "va": 4375096,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Classes.TWriter.WriteInteger",
+      "va": 4375212,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Classes.OwnedBy",
+      "va": 4378296,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Classes.TComponent.GetComponentCount",
+      "va": 4385252,
+      "reason": "existing installed manifest ownership"
+    },
+    {
+      "symbol": "Classes.TComponent.UpdateRegistry",
+      "va": 4385628,
+      "reason": "empty/default original scaffold"
+    },
+    {
+      "symbol": "Classes.TList.Error",
+      "va": 4344972,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Classes.TStream.Seek",
+      "va": 4357664,
+      "reason": "nonunique overloaded MAP symbol"
+    },
+    {
+      "symbol": "Classes.PropValueError",
+      "va": 4362156,
+      "size": 11,
+      "indexed_bytes": 11,
+      "profile": "ordinary",
+      "reason": "Ambiguous resource identity in PropValueError dependency; deferred without weakening checker"
+    },
+    {
+      "symbol": "Classes.TReader.FindMethod",
+      "va": 4362656,
+      "size": 102,
+      "indexed_bytes": 102,
+      "profile": "ordinary",
+      "reason": "Ambiguous resource identity in PropValueError dependency; deferred without weakening checker"
+    },
+    {
+      "symbol": "Classes.TReader.ReadChar",
+      "va": 4363632,
+      "size": 88,
+      "indexed_bytes": 75,
+      "profile": "ordinary",
+      "reason": "Ambiguous resource identity in PropValueError dependency; deferred without weakening checker"
+    },
+    {
+      "symbol": "Classes.TReader.ReadInteger",
+      "va": 4366368,
+      "size": 107,
+      "indexed_bytes": 107,
+      "profile": "ordinary",
+      "reason": "Ambiguous resource identity in PropValueError dependency; deferred without weakening checker"
+    }
+  ]
+}

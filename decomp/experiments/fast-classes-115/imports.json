@@ -1,0 +1,288 @@
+[
+  {
+    "symbol": "Windows.CreateEvent",
+    "va": 4227372,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "CreateEventA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EnumCalendarInfoA",
+    "va": 4227476,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "EnumCalendarInfoA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetACP",
+    "va": 4227604,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetACP"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetCPInfo",
+    "va": 4227612,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetCPInfo"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDateFormat",
+    "va": 4227660,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetDateFormatA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetDiskFreeSpaceA",
+    "va": 4227668,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetDiskFreeSpaceA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetLocalTime",
+    "va": 4227732,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetLocalTime"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetStringTypeEx",
+    "va": 4227788,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetStringTypeExA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetVersionEx",
+    "va": 4227844,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetVersionExA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalAlloc",
+    "va": 4227860,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalAlloc"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalFree",
+    "va": 4227884,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalFree"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalLock",
+    "va": 4227892,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalLock"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalHandle",
+    "va": 4227900,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalHandle"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalReAlloc",
+    "va": 4227916,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalReAlloc"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GlobalUnlock",
+    "va": 4227924,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GlobalUnlock"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.ResetEvent",
+    "va": 4228044,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "ResetEvent"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetEvent",
+    "va": 4228092,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "SetEvent"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.WaitForSingleObject",
+    "va": 4228196,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "WaitForSingleObject"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CharToOemA",
+    "va": 4229124,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "CharToOemA"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetSystemMetrics",
+    "va": 4229892,
+    "evidence": [
+      {
+        "kind": "unique_complete6byte_import_thunk_identity",
+        "dll": "user32.dll",
+        "entry": "GetSystemMetrics"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.InitializeCriticalSection",
+    "va": 4227932,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "InitializeCriticalSection"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.EnterCriticalSection",
+    "va": 4227468,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "EnterCriticalSection"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.SetEndOfFile",
+    "va": 4228076,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "SetEndOfFile"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.GetLastError",
+    "va": 4227724,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "GetLastError"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.DeleteCriticalSection",
+    "va": 4227452,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "DeleteCriticalSection"
+      }
+    ]
+  },
+  {
+    "symbol": "Windows.CloseHandle",
+    "va": 4227332,
+    "evidence": [
+      {
+        "kind": "complete6byte_import_thunk_identity",
+        "dll": "kernel32.dll",
+        "entry": "CloseHandle"
+      }
+    ]
+  }
+]
