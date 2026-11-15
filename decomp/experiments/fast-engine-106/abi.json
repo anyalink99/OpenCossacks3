@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "vas": [
+    "007B5434",
+    "007BDF6C"
+  ],
+  "basis": "complete native disassembly, callers and known world helper contract",
+  "references": "007B5434 caller007B4520 (installed105) passes SelfEAX,OriginEDX,HeadingECX, then stack Distance/Step/output pointer; ret12. Normalize/Scale/Add generate vector3 returns, 005103E0 returns Single planar distance,004A6A5C rounds a stackSingle toIntegerEAX. Native007D9374 receives mapEAX,vectorEDX,hiddenpointECX and writes twoIntegers;0084A7D8 worldEAX,XEDX,YECX returnsBooleanAL, corroborated reference _World_IsCellWalkable.007BDF6C callers include GetGroupEnemyGRHandleInAreaByHandle/GetGroupFriendGRHandleInAreaByHandle/GroupGetNearestObjectsInAreaByHandle. Four stackSingles X,Z,Width,Height,ret16.007B049C returns contextEAX,0078E3D0 partitionEAX,00822F50 receives partitionEAX/listEDX and fourSingle rectangle bounds.0089DE54 listEAX/indexEDX deletes by index.",
+  "parameters": "Group.World+10C points to borrowed world with Map+4; group.Area+D0 points to borrowed list (items+8,count+C). WalkablePoint uses unmanaged vector3/point locals, signed sample count and indices. Area scan removes Self by pointer identity in descending order.",
+  "result": "Both procedures; WalkablePoint writes borrowed caller-owned vector3 output. QueryArea mutates the native-owned query list through explicit ClearArea/Delete helpers.",
+  "ownership": "All group/world/map/context/partition/list objects are borrowed; output vectors belong to caller, local points/vectors are unmanaged. Native list deletion remains responsible for its storage. No source allocation or managed copying inferred.",
+  "unknowns": [],
+  "deferred": [
+    {
+      "va": "007B658C",
+      "attempts": 2,
+      "reason": "Same-length CheckLine retained EBX/EDI allocation difference under raw Integer then LongBool contract candidate; removed from API/source, no further search."
+    }
+  ],
+  "outcome": "Two initial-pass exact matches569indexedbytes; no corrections to installed bodies. New408byte body supplies105 native turn/path boundary by sameVA after aggregate linking."
+}
