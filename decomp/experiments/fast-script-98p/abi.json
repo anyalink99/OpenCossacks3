@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "Native755F30 calls 755BC8/755C6C/755D1C with EAX unused Self,EDX by-value record pointer,ECX result pointer,Single Angle stack. Copies prove record sizes24/13/16. Existing ScriptMapTypes81.TMapTerrainCell reused; cliff preserves13-byte payload and rotates two byte quad arrays; heights is a2x2 Single array. All use radians normalized by adding2*Pi when negative, native004A6520 degrees conversion and004A6A5C integer rounding.",
+  "ownership": "Only unmanaged by-value input records and caller-owned result buffers. No native owning object creation or VMT installation. Fields not rotated are preserved by complete record copies.",
+  "unknowns": []
+}
