@@ -21,6 +21,7 @@ UNIT = "pascal-" + MODULE
 SOURCE = D / "recovered" / UNIT
 PROBE = "ScriptProbe98ab"
 HANDLER = 0x404D1C
+MAP_PROOF_ADDRESSES = {"IdStack.TIdStack.CheckForSocketError"}
 
 spec = importlib.util.spec_from_file_location("_indy98ab_jpeg", D / "experiments/fast-script-98aa/verify.py")
 jpeg = importlib.util.module_from_spec(spec)
@@ -153,6 +154,7 @@ def build():
             map_entries[row["symbol"].lower()].add(row["address"])
 
     selection = read(EXP / "selection.json")
+    assert {q["symbol"] for q in selection if len(map_entries[q["symbol"].lower()])>1} == MAP_PROOF_ADDRESSES
     idr = {int(va, 16): symbol for symbol, va in re.findall(
         r"^ 0001:[0-9A-Fa-f]{8} (.+)_([0-9A-Fa-f]{8})$",
         (EXP / "native-idr-evidence.map").read_text(), re.M)}
@@ -267,11 +269,14 @@ def install(report, native, index, manifest, update):
                  source_directory=UNIT, entry_point=PROBE + ".dpr", output_image=PROBE + ".dll",
                  claim="Original Indy Pascal socket and UDP bodies, retaining native Winsock and stack owners",
                  sources=[dict(path=UNIT+"/"+name, sha256=h) for name, h in report["sources"].items()],
-                 functions=[dict(name=row["name"], map_symbol=row["map_symbol"], unit=row["map_symbol"].split(".",1)[0],
+                 functions=[dict(name=row["name"], unit=row["map_symbol"].split(".",1)[0],
                                  va=row["va"], size=row["size"], indexed_bytes=row["indexed_bytes"],
                                  file_offset=native.get_offset_from_rva(row["va"]-manifest["image_base"]),
                                  baseline_sha256=row["native_sha256"], instructions=len(row["instruction_sizes"]),
-                                 link_proof=link_proof(row)) for row in rows])
+                                 link_proof=link_proof(row),
+                                 # The mixed builder uses proved compiled_va when a MAP name is ambiguous.
+                                 **({"map_symbol":row["map_symbol"]} if row["map_symbol"] not in MAP_PROOF_ADDRESSES else {}))
+                            for row in rows])
     old = [q for q in manifest["pascal_layers"] if q.get("module") == MODULE]
     if update:
         assert not old
