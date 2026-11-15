@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "Published DWS RaiseTerrain/LowerTerrain/RandomHeightTerrain: x,y Integer,round Boolean,mb Integer,delta Float; PlateauTerrain ends reproduce Boolean; SmoothTerrain round/mb only. Native callers0080F4A8/0080F5DC/0080F710/0080F848/0080F978 narrow radius to byte and pass Self EAX,X EDX,Y ECX with D7 stack RoundShape,Radius,Delta/Reproduce. Bodies forward to eight borrowed tile pointers+A8..C4, dimensions object+114 (Width+D4,Height+D8), Single border+118 and native Single-to-Integer004A698C.",
+  "ownership": "Borrowed terrain/tile/dimensions views. No allocation/free or source VMT installation. Native central terrain services and per-tile editing retain storage ownership. Source bodies only transform coordinates and forward original editing parameters.",
+  "unknowns": []
+}
