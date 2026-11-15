@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "755DB4 and755F30 call getter7553A0 with Self EAX,X EDX,Y ECX and consume Single ST0; setter7551A8 adds Single Value stack. Both route around half native dimensions atHeightGrid+4/+8; actual ScriptMapNative81 grid and98l neighbor types reused. Pattern Owner+4 points to object with World+10; World.Heights+C8,Neighbors+E8. Getter tile Rows+4 and setter Single border+118 determine offsets.",
+  "ownership": "Borrowed pattern/owner/world/neighbor/grid views; setter delegates cell writes and notification to existing native services. No allocation/free or source VMT installation.",
+  "unknowns": []
+}

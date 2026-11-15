@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "755F30 calls755920 with Self EAX,X EDX,Y ECX and caller-owned24-byte result pointer stack; calls755010 with same coordinate registers and13-byte const pattern pointer stack. Both reuse real98q owner/world views,98l neighbor views and81 grid/record types. Getter uses half dimensions, tile Rows+4 border offset, eight neighbor Cell services or central Cell, then permutes four corners outside central bounds.",
+  "ownership": "Borrowed terrain graph; getter returns complete unmanaged24-byte cells in caller storage; pattern pointer is borrowed for call duration. Native cell setters retain owning storage and notification lifetime.",
+  "unknowns": []
+}
