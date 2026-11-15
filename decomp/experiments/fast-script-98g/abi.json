@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "basis": "caller",
+  "references": "00762590 calls007623F0 with Self EAX,grid X EDX,Y ECX after setting source strength/source index. Complete instructions establish both bounded vertical loops, non-stronger break, source index transfer, signed div/mod and squared integer distance, Single-narrowed sqrt followed by004A6A5C rounding and integer min/max004A6D10/004A6D18.",
+  "ownership": "Borrowed98e grid/cells and98f rounding/max boundaries; no allocation/free; preserved original index/dimension preconditions.",
+  "unknowns": []
+}
