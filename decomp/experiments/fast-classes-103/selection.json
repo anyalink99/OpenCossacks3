@@ -1,0 +1,1015 @@
+{
+  "excluded": [
+    {
+      "reason": "upstream ASM excluded",
+      "symbol": "Classes.GetFieldClassTable",
+      "va": 4342156
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.TCollection.BeginUpdate",
+      "va": 4349220
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.TStringList.GetCount",
+      "va": 4356312
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.THandleStream.SetSize",
+      "va": 4358464
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.TFiler.SetRoot",
+      "va": 4360548
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TList.Error",
+      "va": 4344972
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TWriter.WriteInteger",
+      "va": 4375096
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TWriter.WriteInteger",
+      "va": 4375212
+    },
+    {
+      "reason": "Original default empty-result or empty virtual scaffold; zero source credit",
+      "symbol": "Classes.TCollection.GetAttr",
+      "va": 4349360
+    },
+    {
+      "reason": "Original default empty-result or empty virtual scaffold; zero source credit",
+      "symbol": "Classes.TComponent.UpdateRegistry",
+      "va": 4385628
+    },
+    {
+      "indexed_bytes": 31,
+      "profile": "ordinary",
+      "reason": "Existing stock DCU manifest owns installed interval; source migration deferred",
+      "size": 31,
+      "symbol": "Classes.TList.IndexOf",
+      "va": 4345260
+    },
+    {
+      "indexed_bytes": 7,
+      "profile": "ordinary",
+      "reason": "Existing stock DCU manifest owns installed interval; source migration deferred",
+      "size": 7,
+      "symbol": "Classes.TCollection.GetCount",
+      "va": 4349404
+    },
+    {
+      "indexed_bytes": 27,
+      "profile": "ordinary",
+      "reason": "Existing stock DCU manifest owns installed interval; source migration deferred",
+      "size": 27,
+      "symbol": "Classes.TStrings.SetNameValueSeparator",
+      "va": 4355404
+    },
+    {
+      "indexed_bytes": 35,
+      "profile": "ordinary",
+      "reason": "Existing stock DCU manifest owns installed interval; source migration deferred",
+      "size": 35,
+      "symbol": "Classes.TStringList.ExchangeItems",
+      "va": 4356100
+    },
+    {
+      "indexed_bytes": 7,
+      "profile": "ordinary",
+      "reason": "Existing stock DCU manifest owns installed interval; source migration deferred",
+      "size": 7,
+      "symbol": "Classes.TCustomMemoryStream.SetPointer",
+      "va": 4358984
+    },
+    {
+      "indexed_bytes": 22,
+      "profile": "ordinary",
+      "reason": "Existing stock DCU manifest owns installed interval; source migration deferred",
+      "size": 22,
+      "symbol": "Classes.OwnedBy",
+      "va": 4378296
+    },
+    {
+      "indexed_bytes": 14,
+      "profile": "ordinary",
+      "reason": "Existing stock DCU manifest owns installed interval; source migration deferred",
+      "size": 14,
+      "symbol": "Classes.TComponent.GetComponentCount",
+      "va": 4385252
+    }
+  ],
+  "selected": [
+    {
+      "indexed_bytes": 122,
+      "profile": "constructor",
+      "size": 122,
+      "symbol": "Classes.TRegGroup.Create",
+      "va": 4339892
+    },
+    {
+      "indexed_bytes": 31,
+      "profile": "ordinary",
+      "size": 31,
+      "symbol": "Classes.PointerInModule",
+      "va": 4340436
+    },
+    {
+      "indexed_bytes": 32,
+      "profile": "ordinary",
+      "size": 32,
+      "symbol": "Classes.TList.Destroy",
+      "va": 4344708
+    },
+    {
+      "indexed_bytes": 51,
+      "profile": "ordinary",
+      "size": 51,
+      "symbol": "Classes.TList.Add",
+      "va": 4344740
+    },
+    {
+      "indexed_bytes": 10,
+      "profile": "ordinary",
+      "size": 10,
+      "symbol": "Classes.TList.Last",
+      "va": 4345400
+    },
+    {
+      "indexed_bytes": 53,
+      "profile": "constructor",
+      "size": 53,
+      "symbol": "Classes.TCollectionItem.Create",
+      "va": 4348400
+    },
+    {
+      "indexed_bytes": 46,
+      "profile": "ordinary",
+      "size": 46,
+      "symbol": "Classes.TCollectionItem.Destroy",
+      "va": 4348456
+    },
+    {
+      "indexed_bytes": 33,
+      "profile": "ordinary",
+      "size": 33,
+      "symbol": "Classes.TCollectionItem.Changed",
+      "va": 4348504
+    },
+    {
+      "indexed_bytes": 21,
+      "profile": "ordinary",
+      "size": 21,
+      "symbol": "Classes.TCollectionItem.GetIndex",
+      "va": 4348540
+    },
+    {
+      "indexed_bytes": 39,
+      "profile": "ordinary",
+      "size": 39,
+      "symbol": "Classes.TCollectionItem.GetDisplayName",
+      "va": 4348564
+    },
+    {
+      "indexed_bytes": 32,
+      "profile": "ordinary",
+      "size": 32,
+      "symbol": "Classes.TCollection.Add",
+      "va": 4349036
+    },
+    {
+      "indexed_bytes": 14,
+      "profile": "ordinary",
+      "size": 14,
+      "symbol": "Classes.TCollection.Changed",
+      "va": 4349224
+    },
+    {
+      "indexed_bytes": 9,
+      "profile": "ordinary",
+      "size": 9,
+      "symbol": "Classes.TCollection.EndUpdate",
+      "va": 4349344
+    },
+    {
+      "indexed_bytes": 32,
+      "profile": "ordinary",
+      "size": 32,
+      "symbol": "Classes.TCollection.GetItemAttr",
+      "va": 4349372
+    },
+    {
+      "indexed_bytes": 19,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "Classes.TCollection.GetItem",
+      "va": 4349412
+    },
+    {
+      "indexed_bytes": 34,
+      "profile": "ordinary",
+      "size": 34,
+      "symbol": "Classes.TCollection.Notify",
+      "va": 4350240
+    },
+    {
+      "indexed_bytes": 33,
+      "profile": "ordinary",
+      "size": 33,
+      "symbol": "Classes.TStrings.AddObject",
+      "va": 4350432
+    },
+    {
+      "indexed_bytes": 23,
+      "profile": "ordinary",
+      "size": 23,
+      "symbol": "Classes.TStrings.BeginUpdate",
+      "va": 4350804
+    },
+    {
+      "indexed_bytes": 17,
+      "profile": "ordinary",
+      "size": 17,
+      "symbol": "Classes.TStrings.EndUpdate",
+      "va": 4350992
+    },
+    {
+      "indexed_bytes": 149,
+      "profile": "ordinary",
+      "size": 166,
+      "symbol": "Classes.TStrings.Equals",
+      "va": 4351012
+    },
+    {
+      "indexed_bytes": 6,
+      "profile": "ordinary",
+      "size": 6,
+      "symbol": "Classes.TStrings.GetCapacity",
+      "va": 4351684
+    },
+    {
+      "indexed_bytes": 267,
+      "profile": "ordinary",
+      "size": 281,
+      "symbol": "Classes.TStrings.GetTextStr",
+      "va": 4352508
+    },
+    {
+      "indexed_bytes": 120,
+      "profile": "ordinary",
+      "size": 137,
+      "symbol": "Classes.TStrings.IndexOf",
+      "va": 4352944
+    },
+    {
+      "indexed_bytes": 52,
+      "profile": "ordinary",
+      "size": 52,
+      "symbol": "Classes.TStrings.IndexOfObject",
+      "va": 4353296
+    },
+    {
+      "indexed_bytes": 46,
+      "profile": "ordinary",
+      "size": 46,
+      "symbol": "Classes.TStrings.InsertObject",
+      "va": 4353348
+    },
+    {
+      "indexed_bytes": 52,
+      "profile": "ordinary",
+      "size": 52,
+      "symbol": "Classes.TStrings.Put",
+      "va": 4353828
+    },
+    {
+      "indexed_bytes": 49,
+      "profile": "ordinary",
+      "size": 49,
+      "symbol": "Classes.TStrings.SetStringsAdapter",
+      "va": 4354280
+    },
+    {
+      "indexed_bytes": 23,
+      "profile": "ordinary",
+      "size": 23,
+      "symbol": "Classes.TStrings.GetNameValueSeparator",
+      "va": 4355380
+    },
+    {
+      "indexed_bytes": 10,
+      "profile": "ordinary",
+      "size": 10,
+      "symbol": "Classes.TStringList.Add",
+      "va": 4355668
+    },
+    {
+      "indexed_bytes": 118,
+      "profile": "ordinary",
+      "size": 118,
+      "symbol": "Classes.TStringList.Find",
+      "va": 4356136
+    },
+    {
+      "indexed_bytes": 51,
+      "profile": "ordinary",
+      "size": 51,
+      "symbol": "Classes.TStringList.Grow",
+      "va": 4356356
+    },
+    {
+      "indexed_bytes": 16,
+      "profile": "ordinary",
+      "size": 16,
+      "symbol": "Classes.TStringList.Insert",
+      "va": 4356468
+    },
+    {
+      "indexed_bytes": 148,
+      "profile": "ordinary",
+      "size": 148,
+      "symbol": "Classes.TStringList.QuickSort",
+      "va": 4356844
+    },
+    {
+      "indexed_bytes": 25,
+      "profile": "ordinary",
+      "size": 25,
+      "symbol": "Classes.TStringList.SetCapacity",
+      "va": 4356992
+    },
+    {
+      "indexed_bytes": 31,
+      "profile": "ordinary",
+      "size": 31,
+      "symbol": "Classes.TStream.GetPosition",
+      "va": 4357220
+    },
+    {
+      "indexed_bytes": 20,
+      "profile": "ordinary",
+      "size": 20,
+      "symbol": "Classes.TStream.SetPosition",
+      "va": 4357252
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Classes.TStream.SetSize64",
+      "va": 4357352
+    },
+    {
+      "indexed_bytes": 60,
+      "profile": "constructor",
+      "size": 60,
+      "symbol": "Classes.THandleStream.Create",
+      "va": 4358328
+    },
+    {
+      "indexed_bytes": 56,
+      "profile": "ordinary",
+      "size": 56,
+      "symbol": "Classes.TCustomMemoryStream.Read",
+      "va": 4358992
+    },
+    {
+      "indexed_bytes": 37,
+      "profile": "ordinary",
+      "size": 37,
+      "symbol": "Classes.TMemoryStream.SetCapacity",
+      "va": 4359404
+    },
+    {
+      "indexed_bytes": 80,
+      "profile": "ordinary",
+      "size": 80,
+      "symbol": "Classes.TMemoryStream.Write",
+      "va": 4359628
+    },
+    {
+      "indexed_bytes": 61,
+      "profile": "ordinary",
+      "size": 61,
+      "symbol": "Classes.TStringStream.Read",
+      "va": 4359776
+    },
+    {
+      "indexed_bytes": 40,
+      "profile": "ordinary",
+      "size": 40,
+      "symbol": "Classes.TFiler.Destroy",
+      "va": 4360508
+    },
+    {
+      "indexed_bytes": 71,
+      "profile": "ordinary",
+      "size": 71,
+      "symbol": "Classes.TPropFixup.MakeGlobalReference",
+      "va": 4360856
+    },
+    {
+      "indexed_bytes": 52,
+      "profile": "ordinary",
+      "size": 52,
+      "symbol": "Classes.TReader.DefineProperty",
+      "va": 4362332
+    },
+    {
+      "indexed_bytes": 59,
+      "profile": "ordinary",
+      "size": 59,
+      "symbol": "Classes.TReader.FreeFixups",
+      "va": 4363208
+    },
+    {
+      "indexed_bytes": 21,
+      "profile": "ordinary",
+      "size": 21,
+      "symbol": "Classes.TReader.GetPosition",
+      "va": 4363416
+    },
+    {
+      "indexed_bytes": 57,
+      "profile": "ordinary",
+      "size": 57,
+      "symbol": "Classes.AddSubComponentsToLoaded",
+      "va": 4363928
+    },
+    {
+      "indexed_bytes": 103,
+      "profile": "ordinary",
+      "size": 103,
+      "symbol": "Classes.SetSubComponentState",
+      "va": 4364108
+    },
+    {
+      "indexed_bytes": 29,
+      "profile": "ordinary",
+      "size": 29,
+      "symbol": "Classes.ComponentCreated",
+      "va": 4364212
+    },
+    {
+      "indexed_bytes": 60,
+      "profile": "ordinary",
+      "size": 60,
+      "symbol": "Classes.TReader.ReadStr",
+      "va": 4369716
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Classes.TReader.ReadValue",
+      "va": 4370192
+    },
+    {
+      "indexed_bytes": 72,
+      "profile": "ordinary",
+      "size": 72,
+      "symbol": "Classes.TReader.SkipBytes",
+      "va": 4371480
+    },
+    {
+      "indexed_bytes": 16,
+      "profile": "ordinary",
+      "size": 16,
+      "symbol": "Classes.TWriter.GetPosition",
+      "va": 4372668
+    },
+    {
+      "indexed_bytes": 21,
+      "profile": "ordinary",
+      "size": 21,
+      "symbol": "Classes.TWriter.SetRoot",
+      "va": 4372752
+    },
+    {
+      "indexed_bytes": 24,
+      "profile": "ordinary",
+      "size": 24,
+      "symbol": "Classes.TWriter.WriteBuffer",
+      "va": 4372988
+    },
+    {
+      "indexed_bytes": 77,
+      "profile": "ordinary",
+      "size": 77,
+      "symbol": "Classes.FindAncestor",
+      "va": 4373272
+    },
+    {
+      "indexed_bytes": 64,
+      "profile": "ordinary",
+      "size": 64,
+      "symbol": "Classes.ObjectAncestorMatch",
+      "va": 4376044
+    },
+    {
+      "indexed_bytes": 70,
+      "profile": "ordinary",
+      "size": 70,
+      "symbol": "Classes.TWriter.WriteStr",
+      "va": 4381080
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Classes.TWriter.WriteValue",
+      "va": 4381568
+    },
+    {
+      "indexed_bytes": 43,
+      "profile": "ordinary",
+      "size": 43,
+      "symbol": "Classes.TComponent.Insert",
+      "va": 4384036
+    },
+    {
+      "indexed_bytes": 37,
+      "profile": "ordinary",
+      "size": 37,
+      "symbol": "Classes.TComponent.Remove",
+      "va": 4384080
+    },
+    {
+      "indexed_bytes": 57,
+      "profile": "ordinary",
+      "size": 57,
+      "symbol": "Classes.TComponent.Destroying",
+      "va": 4384352
+    },
+    {
+      "indexed_bytes": 36,
+      "profile": "ordinary",
+      "size": 36,
+      "symbol": "Classes.TComponent.RemoveNotification",
+      "va": 4384412
+    },
+    {
+      "indexed_bytes": 27,
+      "profile": "ordinary",
+      "size": 27,
+      "symbol": "Classes.TComponent.RemoveFreeNotification",
+      "va": 4384448
+    },
+    {
+      "indexed_bytes": 90,
+      "profile": "ordinary",
+      "size": 90,
+      "symbol": "Classes.TComponent.Notification",
+      "va": 4384476
+    },
+    {
+      "indexed_bytes": 19,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "Classes.TComponent.GetNamePath",
+      "va": 4384724
+    },
+    {
+      "indexed_bytes": 10,
+      "profile": "ordinary",
+      "size": 10,
+      "symbol": "Classes.TComponent.Updating",
+      "va": 4384760
+    },
+    {
+      "indexed_bytes": 10,
+      "profile": "ordinary",
+      "size": 10,
+      "symbol": "Classes.TComponent.Updated",
+      "va": 4384772
+    },
+    {
+      "indexed_bytes": 10,
+      "profile": "ordinary",
+      "size": 10,
+      "symbol": "Classes.TComponent.Loaded",
+      "va": 4384784
+    },
+    {
+      "indexed_bytes": 7,
+      "profile": "ordinary",
+      "size": 7,
+      "symbol": "Classes.TComponent.WriteState",
+      "va": 4384808
+    },
+    {
+      "indexed_bytes": 18,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "Classes.TComponent.ValidateContainer",
+      "va": 4384944
+    },
+    {
+      "indexed_bytes": 77,
+      "profile": "ordinary",
+      "size": 77,
+      "symbol": "Classes.TComponent.FindComponent",
+      "va": 4384968
+    },
+    {
+      "indexed_bytes": 19,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "Classes.TComponent.ChangeName",
+      "va": 4385188
+    },
+    {
+      "indexed_bytes": 37,
+      "profile": "ordinary",
+      "size": 37,
+      "symbol": "Classes.TComponent.ExecuteAction",
+      "va": 4385504
+    },
+    {
+      "indexed_bytes": 30,
+      "profile": "ordinary",
+      "size": 30,
+      "symbol": "Classes.TComponent._AddRef",
+      "va": 4385700
+    },
+    {
+      "indexed_bytes": 94,
+      "profile": "ordinary",
+      "size": 101,
+      "symbol": "Classes.TCollection.Clear",
+      "va": 4349240
+    },
+    {
+      "indexed_bytes": 252,
+      "profile": "ordinary",
+      "size": 252,
+      "symbol": "Classes.GetComponentValue",
+      "va": 4378320
+    },
+    {
+      "indexed_bytes": 95,
+      "profile": "ordinary",
+      "size": 95,
+      "symbol": "Classes.TRegGroup.GetClass",
+      "va": 4340080
+    },
+    {
+      "indexed_bytes": 68,
+      "profile": "ordinary",
+      "size": 68,
+      "symbol": "Classes.TRegGroups.GetClass",
+      "va": 4340984
+    },
+    {
+      "indexed_bytes": 96,
+      "profile": "ordinary",
+      "size": 96,
+      "symbol": "Classes.TList.Delete",
+      "va": 4344816
+    },
+    {
+      "indexed_bytes": 39,
+      "profile": "ordinary",
+      "size": 39,
+      "symbol": "Classes.TList.Get",
+      "va": 4345168
+    },
+    {
+      "indexed_bytes": 107,
+      "profile": "ordinary",
+      "size": 107,
+      "symbol": "Classes.TList.Insert",
+      "va": 4345292
+    },
+    {
+      "indexed_bytes": 88,
+      "profile": "ordinary",
+      "size": 88,
+      "symbol": "Classes.TList.Move",
+      "va": 4345412
+    },
+    {
+      "indexed_bytes": 80,
+      "profile": "ordinary",
+      "size": 80,
+      "symbol": "Classes.TList.Put",
+      "va": 4345500
+    },
+    {
+      "indexed_bytes": 31,
+      "profile": "ordinary",
+      "size": 31,
+      "symbol": "Classes.TList.Remove",
+      "va": 4345580
+    },
+    {
+      "indexed_bytes": 58,
+      "profile": "ordinary",
+      "size": 58,
+      "symbol": "Classes.TList.SetCapacity",
+      "va": 4345656
+    },
+    {
+      "indexed_bytes": 112,
+      "profile": "ordinary",
+      "size": 112,
+      "symbol": "Classes.TList.SetCount",
+      "va": 4345716
+    },
+    {
+      "indexed_bytes": 47,
+      "profile": "ordinary",
+      "size": 47,
+      "symbol": "Classes.TCollectionItem.SetIndex",
+      "va": 4348836
+    },
+    {
+      "indexed_bytes": 46,
+      "profile": "ordinary",
+      "size": 46,
+      "symbol": "Classes.TStrings.Destroy",
+      "va": 4350348
+    },
+    {
+      "indexed_bytes": 85,
+      "profile": "ordinary",
+      "size": 85,
+      "symbol": "Classes.DoWrite",
+      "va": 4350828
+    },
+    {
+      "indexed_bytes": 24,
+      "profile": "ordinary",
+      "size": 24,
+      "symbol": "Classes.TMemoryStream.Clear",
+      "va": 4359240
+    },
+    {
+      "indexed_bytes": 15,
+      "profile": "ordinary",
+      "size": 15,
+      "symbol": "Classes.TPropFixup.ResolveReference",
+      "va": 4360928
+    },
+    {
+      "indexed_bytes": 166,
+      "profile": "ordinary",
+      "size": 183,
+      "symbol": "Classes.FindNestedComponent",
+      "va": 4361076
+    },
+    {
+      "indexed_bytes": 20,
+      "profile": "ordinary",
+      "size": 20,
+      "symbol": "Classes.TReader.EndOfList",
+      "va": 4362604
+    },
+    {
+      "indexed_bytes": 15,
+      "profile": "ordinary",
+      "size": 15,
+      "symbol": "Classes.TReader.NextValue",
+      "va": 4363440
+    },
+    {
+      "indexed_bytes": 66,
+      "profile": "ordinary",
+      "size": 66,
+      "symbol": "Classes.TReader.ReadInt64",
+      "va": 4366476
+    },
+    {
+      "indexed_bytes": 58,
+      "profile": "ordinary",
+      "size": 58,
+      "symbol": "Classes.TReader.ReadPrefix",
+      "va": 4366560
+    },
+    {
+      "indexed_bytes": 47,
+      "profile": "ordinary",
+      "size": 47,
+      "symbol": "Classes.SkipBinary",
+      "va": 4370324
+    },
+    {
+      "indexed_bytes": 58,
+      "profile": "ordinary",
+      "size": 58,
+      "symbol": "Classes.TWriter.SetPosition",
+      "va": 4372692
+    },
+    {
+      "indexed_bytes": 35,
+      "profile": "ordinary",
+      "size": 35,
+      "symbol": "Classes.TWriter.WriteFloat",
+      "va": 4374756
+    },
+    {
+      "indexed_bytes": 35,
+      "profile": "ordinary",
+      "size": 35,
+      "symbol": "Classes.TWriter.WriteSingle",
+      "va": 4374792
+    },
+    {
+      "indexed_bytes": 35,
+      "profile": "ordinary",
+      "size": 35,
+      "symbol": "Classes.TWriter.WriteCurrency",
+      "va": 4374828
+    },
+    {
+      "indexed_bytes": 35,
+      "profile": "ordinary",
+      "size": 35,
+      "symbol": "Classes.TWriter.WriteDate",
+      "va": 4374864
+    },
+    {
+      "indexed_bytes": 136,
+      "profile": "ordinary",
+      "size": 136,
+      "symbol": "Classes.TWriter.WriteIdent",
+      "va": 4374900
+    },
+    {
+      "indexed_bytes": 64,
+      "profile": "ordinary",
+      "size": 64,
+      "symbol": "Classes.TWriter.WritePrefix",
+      "va": 4375316
+    },
+    {
+      "indexed_bytes": 86,
+      "profile": "ordinary",
+      "size": 86,
+      "symbol": "Classes.IsDefaultOrdProp",
+      "va": 4375632
+    },
+    {
+      "indexed_bytes": 85,
+      "profile": "ordinary",
+      "size": 85,
+      "symbol": "Classes.IsDefaultInt64Prop",
+      "va": 4375812
+    },
+    {
+      "indexed_bytes": 86,
+      "profile": "ordinary",
+      "size": 86,
+      "symbol": "Classes.IsDefault",
+      "va": 4376108
+    },
+    {
+      "indexed_bytes": 125,
+      "profile": "ordinary",
+      "size": 125,
+      "symbol": "Classes.IsDefaultObjectProp",
+      "va": 4376196
+    },
+    {
+      "indexed_bytes": 119,
+      "profile": "ordinary",
+      "size": 119,
+      "symbol": "Classes.IsDefaultMethodProp",
+      "va": 4376748
+    },
+    {
+      "indexed_bytes": 152,
+      "profile": "ordinary",
+      "size": 152,
+      "symbol": "Classes.TWriter.WriteMinStr",
+      "va": 4381152
+    },
+    {
+      "indexed_bytes": 166,
+      "profile": "ordinary",
+      "size": 180,
+      "symbol": "Classes.TWriter.WriteWideString",
+      "va": 4381388
+    },
+    {
+      "indexed_bytes": 43,
+      "profile": "ordinary",
+      "size": 43,
+      "symbol": "Classes.TComponent.GetComponent",
+      "va": 4385208
+    },
+    {
+      "indexed_bytes": 79,
+      "profile": "ordinary",
+      "size": 79,
+      "symbol": "Classes.TComponent.SetDesigning",
+      "va": 4385352
+    },
+    {
+      "indexed_bytes": 70,
+      "profile": "ordinary",
+      "size": 70,
+      "symbol": "Classes.TComponent.SetReference",
+      "va": 4385432
+    },
+    {
+      "indexed_bytes": 162,
+      "profile": "ordinary",
+      "size": 162,
+      "symbol": "Classes.TRegGroup.UnregisterModuleClasses",
+      "va": 4340468
+    },
+    {
+      "indexed_bytes": 78,
+      "profile": "ordinary",
+      "size": 78,
+      "symbol": "Classes.TRegGroups.UnregisterModuleClasses",
+      "va": 4341592
+    },
+    {
+      "indexed_bytes": 23,
+      "profile": "ordinary",
+      "size": 23,
+      "symbol": "Classes.TList.Clear",
+      "va": 4344792
+    },
+    {
+      "indexed_bytes": 67,
+      "profile": "ordinary",
+      "size": 67,
+      "symbol": "Classes.TReader.ReadFloat",
+      "va": 4365828
+    },
+    {
+      "indexed_bytes": 67,
+      "profile": "ordinary",
+      "size": 67,
+      "symbol": "Classes.TReader.ReadSingle",
+      "va": 4365896
+    },
+    {
+      "indexed_bytes": 73,
+      "profile": "ordinary",
+      "size": 73,
+      "symbol": "Classes.TReader.ReadCurrency",
+      "va": 4365964
+    },
+    {
+      "indexed_bytes": 67,
+      "profile": "ordinary",
+      "size": 67,
+      "symbol": "Classes.TReader.ReadDate",
+      "va": 4366044
+    },
+    {
+      "indexed_bytes": 327,
+      "profile": "ordinary",
+      "size": 340,
+      "symbol": "Classes.TWriter.WriteComponent",
+      "va": 4373352
+    },
+    {
+      "indexed_bytes": 85,
+      "profile": "ordinary",
+      "size": 85,
+      "symbol": "Classes.TComponent.InsertComponent",
+      "va": 4384120
+    },
+    {
+      "indexed_bytes": 54,
+      "profile": "ordinary",
+      "size": 54,
+      "symbol": "Classes.TComponent.RemoveComponent",
+      "va": 4384208
+    },
+    {
+      "indexed_bytes": 84,
+      "profile": "ordinary",
+      "size": 84,
+      "symbol": "Classes.TComponent.DestroyComponents",
+      "va": 4384264
+    },
+    {
+      "indexed_bytes": 69,
+      "profile": "constructor",
+      "size": 69,
+      "symbol": "Classes.TComponent.Create",
+      "va": 4383680
+    },
+    {
+      "indexed_bytes": 120,
+      "profile": "ordinary",
+      "size": 120,
+      "symbol": "Classes.TComponent.Destroy",
+      "va": 4383756
+    }
+  ]
+}
