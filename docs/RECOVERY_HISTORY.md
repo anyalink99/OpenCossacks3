@@ -2729,8 +2729,12 @@ Borrowed prefixes не дают права создавать или освоб�
 Pascal/MAP/CFG/ABI/link replay и проверка владения пройдены; исходники
 подключены к основному проекту и accepted ledger. Native root, session manager
 и game info остаются заимствованными объектами, native create/join — границы.
-Правка исходника, полный EXE для этого локального HEAD и работа сети ещё не
-проверены. Публикация по поручению пользователя не выполняется.
+Правка исходника и работа сети ещё не проверены. При локальной итоговой
+проверке полный EXE собран побайтно (5 768 048 байт,
+SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`).
+Формальный fast119 checkpoint не выдал receipt: после сборки кэш сообщил
+`Project inputs changed during build`; журналы сохранены локально. Публикация
+по поручению пользователя не выполняется.
 
 [Исходник и границы](../decomp/recovered/pascal-lan-game-session-20261116/README.md),
 [полный proof](../decomp/experiments/lan-game-session-20261116/README.md).
