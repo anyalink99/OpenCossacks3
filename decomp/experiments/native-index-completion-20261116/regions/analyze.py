@@ -1,4 +1,6 @@
 import csv,hashlib,json,struct,re
+import capstone
+assert capstone.__version__ == "5.0.7"
 from pathlib import Path
 from collections import Counter
 R=Path(__file__).resolve().parents[4]
@@ -35,6 +37,15 @@ assert blob[0xb395c:0xb3969]==b'glBlendColor\0'
 metadata=json.loads((R/'decomp/reference/delphi_metadata.json').read_text())
 assert any(x['address']==0x77cc40 and x['name']=='TXTerrainBorders.vmt[38]' for x in metadata['entrypoints'])
 assert blob[0x37c040:0x37c043]==bytes.fromhex('558bec')
+cls=next(x for x in metadata['classes'] if x['name']=='TXTerrainBorders')
+vmt=cls['vmt']; assert struct.unpack_from('<I',blob,vmt-0x400c00-76)[0]==vmt
+assert struct.unpack_from('<I',blob,vmt-0x400c00+38*4)[0]==0x77cc40
+index=json.loads((R/'decomp/reference/native_ranges.json').read_text())
+chunks=[c for x in index['ranges'].values() for c in x['chunks'] if c['start']<=0x4b03d0<c['end']]
+assert len(chunks)==1
+chunk=chunks[0]; decoder=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
+instructions={i.address:i for i in decoder.disasm(blob[chunk['start']-0x400c00:chunk['end']-0x400c00],chunk['start'])}
+
 # Two narrowly bounded byte observations, not function extents.
 overrides=[(0x37c040,0x37c043,'vmt_entry_prefix','evidenced',{'basis':'Delphi metadata VMT slot TXTerrainBorders.vmt[38] targets VA 0x77cc40; bytes decode as push ebp; mov ebp,esp','bytes_hex':blob[0x37c040:0x37c043].hex()})]
 for a,b,kind,status,evidence in overrides:
@@ -57,6 +68,11 @@ for j,r in enumerate(regions):
    name=m.group(); va=pos+0x400c00
    site=blob.find(struct.pack('<I',va));assert site>=1 and blob[site-1]==0xb8 and blob[site+4]==0xe8
    target=site+9+struct.unpack_from('<i',blob,site+5)[0]+0x400c00;assert target==0x4b02fc
+   instruction_va=site-1+0x400c00
+   assert chunk['start']<=instruction_va and instruction_va+10<=chunk['end']
+   mov=instructions[instruction_va];call=instructions[instruction_va+5]
+   assert mov.mnemonic=='mov' and mov.op_str==f'eax, 0x{va:x}' and mov.size==5
+   assert call.mnemonic=='call' and call.op_str=='0x4b02fc' and call.size==5
    finish=pos+len(name)
    parts.append(dict(file_start=pos,file_end=finish,va_start=va,kind='opengl_symbol_name',status='structural_candidate',evidence={'basis':'NUL-terminated GL-style name; adjacent indexed code loads address and calls common target 0x4b02fc','name':name[:-1].decode('ascii'),'reference_file_offset':site-1}))
    aligned=(finish+3)&~3
@@ -69,7 +85,7 @@ assert sum(r['file_end']-r['file_start'] for r in regions)==1391542
 assert all(x['file_end']<=y['file_start'] for x,y in zip(regions,regions[1:]))
 summary=dict(total_bytes=1391542,classified_observation_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']!='unknown'),unresolved_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']=='unknown'),identified_region_count=sum(r['kind']!='unknown' for r in regions),evidenced_identified_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['status']=='evidenced'),hypothesis_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['status']=='structural_candidate'),uncovered_bytes=0)
 out=Path(__file__).parent
-report=dict(input_sha256={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in [physical,binary,'decomp/reference/delphi_metadata.json','decomp/experiments/native-index-completion-20261116/regions/analyze.py']},regions=regions,summary=summary)
+report=dict(input_sha256={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in [physical,binary,'decomp/reference/delphi_metadata.json','decomp/reference/native_ranges.json','decomp/experiments/native-index-completion-20261116/regions/analyze.py']},regions=regions,summary=summary)
 (out/'report.json').write_text(json.dumps(report,separators=(',',':'))+'\n',encoding='utf-8')
 with (out/'regions.csv').open('w',newline='',encoding='utf-8') as f:
  w=csv.DictWriter(f,fieldnames=['file_start','file_end','va_start','kind','status','evidence']);w.writeheader()
