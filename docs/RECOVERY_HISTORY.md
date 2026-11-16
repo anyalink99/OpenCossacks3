@@ -9,6 +9,14 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Forms, Controls and ComCtrls — 16 ноября 2026
+
+Добавлены **78 оригинальных Pascal-тел / 8 064 indexed bytes** и **27 байт
+вне индекса**. Свежая компиляция и строгие Pascal/MAP/CFG/ABI/relocation/replay
+proofs проверяют установленные интервалы. Именованные native зависимости
+остаются без source credit; проверки редактирования и поведения остаются pending.
+[Граница API и воспроизведение](../decomp/experiments/terra-vcl-20261116-b/GUIDE.md).
+
 ## Forms hint activation — 16 ноября 2026
 
 Добавлены два оригинальных Pascal-тела Forms, **1 173 indexed bytes** и
