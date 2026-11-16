@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Направления игровой камеры — 16 ноября 2026
+
+Четыре `stdcall` script callbacks left/right/forward/backward включены в
+основную сборку: **4 тела /230 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs и `camera_contract.py` прошли. Native
+root и camera-manager lookup остались явными заимствованными границами.
+Локальный ledger: **10 306 тел /1 054 389 indexed bytes = 35,178453106%**.
+Полный EXE и edited behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/camera-directions-20261116/README.md).
+
 ## LAN выборки и параметры socket — 16 ноября 2026
 
 Пять Pascal script callbacks для выборки чатов, кланов, участников и чтения
