@@ -5,6 +5,10 @@ and **88 separately owned bytes outside the fixed index**, through the
 `script-diagnostics-20261116` layer in `../project.json`. It preserves original
 behavior and adds no diagnostics. It is not a complete stack-trace subsystem.
 
+The proposed next stages and parallel work packages are in the
+[script and engine error diagnostics roadmap](../../../docs/SCRIPT_ERROR_DIAGNOSTICS_ROADMAP.md).
+That roadmap is a plan; it does not change the verified scope of this increment.
+
 The exact source/MAP/CFG/ABI/relocation/replay report and native research are in
 [`../../experiments/script-diagnostics-20261116`](../../experiments/script-diagnostics-20261116/README.md).
 Names introduced here are descriptive recovery names, not claimed original API names.
