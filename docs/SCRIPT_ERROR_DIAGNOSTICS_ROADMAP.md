@@ -257,8 +257,8 @@ PID и полный owned asset snapshot с отдельными mods/config/pro
 со своим setup и локальной веткой `work/FG/diagnostics-<package>`.
 Рабочие ветки на GitHub не публикуются, PR для них не создаются.
 
-1. Интегратор передаёт commit плана через локальный fetch или bundle. Он
-   фиксирует общий base commit и назначает владельцев A–E в таблице сдачи ниже.
+1. Интегратор передаёт commit плана и инструмента через локальный fetch или bundle.
+   Общая доска фиксирует базу; исполнители резервируют назначенные задачи через `take`.
    После G0 исполнители получают тот же commit контракта и схему примеров.
 2. До дорогой работы каждый выполняет `sync`, `status`, сверяет catalog и remote
    accepted ledger. На новые тела берёт реальные VA/range claims; для общего
@@ -289,10 +289,10 @@ python tools/recovery.py sync
 python tools/recovery.py status
 python tools/recovery.py catalog --va NATIVE_HEX_VA
 # Выбрать непересекающийся объём; placeholders заменить реальными значениями.
-python tools/recovery.py claim --actor ACTOR --task "diagnostics package A" --resource diagnostics-source
+python tools/diagnostics_workflow.py take A0 --actor ACTOR
 # Новые native-тела отдельно требуют соответствующих --va или --range claims.
-python tools/recovery.py run --claim CLAIM_UUID -- python PATH_TO_PACKAGE_VERIFIER
-python tools/recovery.py renew --claim CLAIM_UUID
+python tools/diagnostics_workflow.py run A0 -- python PATH_TO_PACKAGE_VERIFIER
+python tools/diagnostics_workflow.py renew A0 --note "Исследование продолжается"
 ```
 
 Пример передачи локального результата интегратору без публикации ветки:
