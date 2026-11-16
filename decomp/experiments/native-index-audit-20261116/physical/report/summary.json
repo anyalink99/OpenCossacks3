@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "actor": "Niotid",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "file_bytes": 5768048,
+  "status": "complete_physical_accounting_partial_semantic_identification",
+  "input_sha256": {
+    "recovery/accepted.json": "741850b96c859371d38370287500615dd120d8ffe31bd79fc2cde379af3f4392",
+    "decomp/recovered/project.json": "f589712097ff8b540a71bab11824a0288ef90825dec52fc9d7d94b7157e9d854",
+    "decomp/reference/native_ranges.json": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "decomp/reference/delphi_metadata.json": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874",
+    "decomp/reference/metadata_links.json": "96b4b14f9b3da99ca7ae9ac42290cf2b4d61c61ee4a82d8a7b5ae1aab861b8f8",
+    "decomp/reference/pe_inventory.json": "f6d518cf9b7630d8c71d0a28f3e960a92fb7761d6a91dbac7f3f567643ad8915",
+    "decomp/experiments/script-engine-20261025/fingerprint.json": "8afa570180dca57718166ee425e9ef24f8a114dfcaced6fc691291ac17cb7ad6",
+    "decomp/experiments/exe-inventory-20261116/inventory.py": "0d7c9236e05e0fb040c68d94e43d9fdbb68fff6ef06ee92b0cedfcbd6b962647",
+    "derived/cossacks_idr.map": "f2daeadfba6f0e14b9c603408a42297545c4c14f147fdeca0e740369a4eb3e06",
+    "decomp/recovered/source-data.json": "2696dccb5a19bc76131d821f59ce7f807800a363b832b48cdcb599a3bf13abee",
+    "decomp/experiments/source-data-79/proof.json": "5c142ad2db83ee3b91a3997c46801cc1f9a1e59f10a75b6ac366405ef1d83ce4",
+    "decomp/recovered/pascal-math-transform/TransformMath.pas": "b00a57da83b8ecdf4121332416bfa498e4c4405dcb7794856099b530df550885",
+    "decomp/experiments/native-index-audit-20261116/physical/inventory.py": "d4b212142d5f6b5cc103c9fbcacef3139843c481370c03d4bb7304fa97321b2c"
+  },
+  "physical_ranges": 75715,
+  "sections": [
+    {
+      "name": "CODE",
+      "va": 4198400,
+      "virtual_size": 5180840,
+      "raw_size": 5180928,
+      "raw_offset": 1024,
+      "executable": true
+    },
+    {
+      "name": "DATA",
+      "va": 9379840,
+      "virtual_size": 44580,
+      "raw_size": 45056,
+      "raw_offset": 5181952,
+      "executable": false
+    },
+    {
+      "name": "BSS",
+      "va": 9424896,
+      "virtual_size": 36977,
+      "raw_size": 0,
+      "raw_offset": 5227008,
+      "executable": false
+    },
+    {
+      "name": ".idata",
+      "va": 9465856,
+      "virtual_size": 16652,
+      "raw_size": 16896,
+      "raw_offset": 5227008,
+      "executable": false
+    },
+    {
+      "name": ".edata",
+      "va": 9486336,
+      "virtual_size": 149,
+      "raw_size": 512,
+      "raw_offset": 5243904,
+      "executable": false
+    },
+    {
+      "name": ".tls",
+      "va": 9490432,
+      "virtual_size": 44,
+      "raw_size": 0,
+      "raw_offset": 5244416,
+      "executable": false
+    },
+    {
+      "name": ".rdata",
+      "va": 9494528,
+      "virtual_size": 24,
+      "raw_size": 512,
+      "raw_offset": 5244416,
+      "executable": false
+    },
+    {
+      "name": ".reloc",
+      "va": 9498624,
+      "virtual_size": 248196,
+      "raw_size": 248320,
+      "raw_offset": 5244928,
+      "executable": false
+    },
+    {
+      "name": ".rsrc",
+      "va": 9748480,
+      "virtual_size": 128000,
+      "raw_size": 128000,
+      "raw_offset": 5493248,
+      "executable": false
+    },
+    {
+      "name": ".bind",
+      "va": 9879552,
+      "virtual_size": 146800,
+      "raw_size": 146800,
+      "raw_offset": 5621248,
+      "executable": true
+    }
+  ],
+  "memory_only_bytes": 37021,
+  "source_data_route": {
+    "command": "tools/recovery_data.py",
+    "historical_proof_reused": true,
+    "fresh_build_executed": false,
+    "bytes": 4
+  },
+  "primary_metric": {
+    "name": "file_bytes_generated_from_installed_pascal_and_source_data",
+    "numerator": 1076974,
+    "denominator": 5768048,
+    "percentage": 18.671377214614026,
+    "meaning": "File ownership coverage, not gameplay/subsystem readiness"
+  },
+  "legacy_mixed_source_bytes": 1076970,
+  "source_availability": {
+    "no_accepted_pascal": 4686248,
+    "installed_pascal": 1076970,
+    "proved_pascal_not_installed": 4826,
+    "source_owned_data": 4
+  },
+  "build_origin": {
+    "retained_opaque": 2752546,
+    "native_assembly_translation": 1923561,
+    "literal_instruction_fallback": 10852,
+    "stock_dcu": 4115,
+    "installed_pascal": 1076970,
+    "source_data_route": 4
+  },
+  "physical_classes": {
+    "pe_headers": 1024,
+    "resources": 128000,
+    "relocations": 248320,
+    "imports_exports": 17408,
+    "data_sections": 45568,
+    "executable_unresolved": 1391542,
+    "indexed_pascal": 1063556,
+    "indexed_remaining": 1933702,
+    "proved_outside_index": 18240,
+    "vmt_metadata": 215521,
+    "delphi_string_candidates": 704368,
+    "zero_runs": 799
+  },
+  "cross": [
+    {
+      "physical_kind": "data_sections",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 45564
+    },
+    {
+      "physical_kind": "data_sections",
+      "build_origin": "source_data_route",
+      "source_availability": "source_owned_data",
+      "bytes": 4
+    },
+    {
+      "physical_kind": "delphi_string_candidates",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 704368
+    },
+    {
+      "physical_kind": "executable_unresolved",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 1391542
+    },
+    {
+      "physical_kind": "imports_exports",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 17408
+    },
+    {
+      "physical_kind": "indexed_pascal",
+      "build_origin": "installed_pascal",
+      "source_availability": "installed_pascal",
+      "bytes": 1058730
+    },
+    {
+      "physical_kind": "indexed_pascal",
+      "build_origin": "native_assembly_translation",
+      "source_availability": "proved_pascal_not_installed",
+      "bytes": 4826
+    },
+    {
+      "physical_kind": "indexed_remaining",
+      "build_origin": "literal_instruction_fallback",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 10852
+    },
+    {
+      "physical_kind": "indexed_remaining",
+      "build_origin": "native_assembly_translation",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 1918735
+    },
+    {
+      "physical_kind": "indexed_remaining",
+      "build_origin": "stock_dcu",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 4115
+    },
+    {
+      "physical_kind": "pe_headers",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 1024
+    },
+    {
+      "physical_kind": "proved_outside_index",
+      "build_origin": "installed_pascal",
+      "source_availability": "installed_pascal",
+      "bytes": 18240
+    },
+    {
+      "physical_kind": "relocations",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 248320
+    },
+    {
+      "physical_kind": "resources",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 128000
+    },
+    {
+      "physical_kind": "vmt_metadata",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 215521
+    },
+    {
+      "physical_kind": "zero_runs",
+      "build_origin": "retained_opaque",
+      "source_availability": "no_accepted_pascal",
+      "bytes": 799
+    }
+  ],
+  "caveats": [
+    "Accounting every byte does not identify its semantics.",
+    "Retained ASM, DCU, heuristic strings and raw blobs earn no recovered Pascal credit.",
+    "The historical index is an evidence input, not the primary progress denominator.",
+    "Subsystem neighbourhood hints remain hypotheses, not proven ownership.",
+    "Four DATA bytes require the documented source-data route; legacy mixed retains them."
+  ]
+}
