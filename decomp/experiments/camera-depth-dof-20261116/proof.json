@@ -1,0 +1,812 @@
+{
+  "accepted_count": 4,
+  "behavior_tested": false,
+  "full_image_tested": false,
+  "full_native_bytes": 105,
+  "functions": [
+    {
+      "code": "51e83affffff8b404ce86affffff8b80a4000000890424d904245ac3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "da17d16e44bababe75d5fc0a04e70f03837e8c92b2870b4e6779ade2878f8b49",
+      "compiled_va": 4226700,
+      "graph": {
+        "MAP_upper": 4226728,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 28
+      },
+      "indexed_bytes": 28,
+      "instruction_sizes": [
+        1,
+        5,
+        3,
+        5,
+        6,
+        3,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "CameraDepthDof.GetCameraDepthOfView",
+      "name": "GetCameraDepthOfView",
+      "native": "51e8564f10008b404ce88af810008b80a4000000890424d904245ac3",
+      "native_chunks": [
+        {
+          "end": 6294020,
+          "start": 6293992
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6294020,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 28
+      },
+      "native_sha256": "0a0f4705509657bec9e2d541fada2e20191d7ec7069c5243ed371b0bc4966ea6",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "564f1000",
+          "native_target": 7362884,
+          "offset": 2,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8af81000",
+          "native_target": 7406208,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 28,
+      "status": "full_pascal_exact",
+      "symbol": "CameraDepthDof.GetCameraDepthOfView",
+      "va": 6293992
+    },
+    {
+      "code": "558becff7508e819ffffff8b404ce849ffffffe884ffffff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "b932619197a88d5b184123f8c2367b5fb5032df34af3a357c40cd01d9e901ef1",
+      "compiled_va": 4226728,
+      "graph": {
+        "MAP_upper": 4226756,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 7,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226628,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 28
+      },
+      "indexed_bytes": 28,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        5,
+        3,
+        5,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "CameraDepthDof.SetCameraDepthOfView",
+      "name": "SetCameraDepthOfView",
+      "native": "558becff7508e8354f10008b404ce869f81000e874deecff5dc20400",
+      "native_chunks": [
+        {
+          "end": 6294048,
+          "start": 6294020
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6294048,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 7,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 5040272,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 28
+      },
+      "native_sha256": "463994cb0fb03e536e9923a62b54564482b4f6be808a8c8a765fe05adee29906",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "354f1000",
+          "native_target": 7362884,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "69f81000",
+          "native_target": 7406208,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226628,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "74deecff",
+          "native_target": 5040272,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 28,
+      "status": "full_pascal_exact",
+      "symbol": "CameraDepthDof.SetCameraDepthOfView",
+      "va": 6294020
+    },
+    {
+      "code": "e803ffffff8b404ce833ffffff8a8064030000c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "aad5d1a324599b0f54a4f860c15bc1e569ad9cffd5849c87097f139125c582e0",
+      "compiled_va": 4226756,
+      "graph": {
+        "MAP_upper": 4226776,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 20
+      },
+      "indexed_bytes": 20,
+      "instruction_sizes": [
+        5,
+        3,
+        5,
+        6,
+        1
+      ],
+      "map_symbol": "CameraDepthDof.GetCameraDynamicDOF",
+      "name": "GetCameraDynamicDOF",
+      "native": "e81f4f10008b404ce853f810008a8064030000c3",
+      "native_chunks": [
+        {
+          "end": 6294068,
+          "start": 6294048
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6294068,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 20
+      },
+      "native_sha256": "091ec7b26de09f39ec6d00787f4531f1d0e563e98b2e568d1039c2817a431b47",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1f4f1000",
+          "native_target": 7362884,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "53f81000",
+          "native_target": 7406208,
+          "offset": 9,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 20,
+      "status": "full_pascal_exact",
+      "symbol": "CameraDepthDof.GetCameraDynamicDOF",
+      "va": 6294048
+    },
+    {
+      "code": "558bece8ecfeffff8b404ce81cffffff8a55088890640300005dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "96df322fd449922110183e981cf0f06eb9afdc5e2f72e000de05a9dedf55e871",
+      "compiled_va": 4226776,
+      "graph": {
+        "MAP_upper": 4226808,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 29
+      },
+      "indexed_bytes": 29,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        5,
+        3,
+        6,
+        1,
+        3
+      ],
+      "map_symbol": "CameraDepthDof.SetCameraDynamicDOF",
+      "name": "SetCameraDynamicDOF",
+      "native": "558bece8084f10008b404ce83cf810008a55088890640300005dc20400",
+      "native_chunks": [
+        {
+          "end": 6294097,
+          "start": 6294068
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6294097,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 29
+      },
+      "native_sha256": "fd8758a40336131df3e3940fb943eb2f498f286fa9e6a4dbc4081c2c7ecee216",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "084f1000",
+          "native_target": 7362884,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3cf81000",
+          "native_target": 7406208,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 29,
+      "status": "full_pascal_exact",
+      "symbol": "CameraDepthDof.SetCameraDynamicDOF",
+      "va": 6294068
+    }
+  ],
+  "indexed_bytes": 105,
+  "layouts": [
+    {
+      "class_name": "TCameraView",
+      "compiled_vmt": 4226496,
+      "native_owning_lifetime_verified": false,
+      "source_borrowed_extent": 872,
+      "source_vmt_installed": false
+    }
+  ],
+  "module": "camera-depth-dof-20261116",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 7406208,
+      "prefix_sha256": "8cff799109c2adc4bf7928eee867bb64c9413bff712a1a2f886614ef3610ba10",
+      "source_credit": 0,
+      "symbol": "CameraDepthDof.GetCameraManager"
+    },
+    {
+      "body_installed": false,
+      "native_va": 7362884,
+      "prefix_sha256": "101449974e28f859296233a069ed0c3b75c6085489f960f9d2a5219dca6a17f0",
+      "source_credit": 0,
+      "symbol": "CameraDepthDof.GetDMScriptRoot"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5040272,
+      "prefix_sha256": "a13f05184c57deba5b7b325a4f9b37de57eadcd146d07c92286102c997c03ad4",
+      "source_credit": 0,
+      "symbol": "CameraDepthDof.TCameraView.SetDepthOfView"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-camera-depth-dof-20261116/CameraDepthDof.pas": "9f9eb8d31629817067b4ef15038028cf5c1e30feb73b3e6caa8173369780717b",
+    "pascal-camera-depth-dof-20261116/CameraDepthDofProbe.dpr": "2de66b00ecbe2bb0fd0ec6642e279fc8f733be4b741e67d6926f87b479f6c710"
+  }
+}

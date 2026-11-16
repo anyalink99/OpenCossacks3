@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Глубина резкости игровой камеры — 16 ноября 2026
+
+Четыре script callbacks чтения/изменения depth of view и dynamic DOF включены
+в основную сборку: **4 тела /105 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs и `camera_contract.py` прошли. Native
+depth setter и manager lookup остаются явными границами. Локальный ledger:
+**10 318 тел /1 054 696 indexed bytes = 35,188695801%**. Полный EXE и
+edited behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/camera-depth-dof-20261116/README.md).
+
 ## Скалярные свойства игровой камеры — 16 ноября 2026
 
 Восемь script callbacks чтения и изменения свойств камеры включены в основную

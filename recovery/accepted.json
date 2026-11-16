@@ -26,6 +26,7 @@
     "decomp/experiments/audio-loader-62/proof.json": "decomp/experiments/audio-loader-62/verify.py",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/camera-depth-dof-20261116/proof.json": "decomp/experiments/camera-depth-dof-20261116/verify.py",
     "decomp/experiments/camera-directions-20261116/proof.json": "decomp/experiments/camera-directions-20261116/verify.py",
     "decomp/experiments/camera-scalars-a-20261116/proof.json": "decomp/experiments/camera-scalars-a-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
@@ -298,6 +299,7 @@
     "decomp/experiments/audio-loader-62/proof.json",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
     "decomp/experiments/bitmap-exchange-45/proof.json",
+    "decomp/experiments/camera-depth-dof-20261116/proof.json",
     "decomp/experiments/camera-directions-20261116/proof.json",
     "decomp/experiments/camera-scalars-a-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
@@ -68813,6 +68815,82 @@
         ]
       ],
       "va": 6293872
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293992,
+          6294020
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-depth-dof-20261116/proof.json",
+        "recovered/project.json:set255"
+      ],
+      "ranges": [
+        [
+          6293992,
+          6294020
+        ]
+      ],
+      "va": 6293992
+    },
+    {
+      "indexed_ranges": [
+        [
+          6294020,
+          6294048
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-depth-dof-20261116/proof.json",
+        "recovered/project.json:set255"
+      ],
+      "ranges": [
+        [
+          6294020,
+          6294048
+        ]
+      ],
+      "va": 6294020
+    },
+    {
+      "indexed_ranges": [
+        [
+          6294048,
+          6294068
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-depth-dof-20261116/proof.json",
+        "recovered/project.json:set255"
+      ],
+      "ranges": [
+        [
+          6294048,
+          6294068
+        ]
+      ],
+      "va": 6294048
+    },
+    {
+      "indexed_ranges": [
+        [
+          6294068,
+          6294097
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-depth-dof-20261116/proof.json",
+        "recovered/project.json:set255"
+      ],
+      "ranges": [
+        [
+          6294068,
+          6294097
+        ]
+      ],
+      "va": 6294068
     },
     {
       "indexed_ranges": [
@@ -195666,11 +195744,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.18519259936916,
-    "full_proved_bytes": 1072749,
-    "indexed_bytes": 1054591,
+    "byte_percentage": 35.188695801295715,
+    "full_proved_bytes": 1072854,
+    "indexed_bytes": 1054696,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10314,
-    "unique_indexed_bodies": 10243
+    "unique_bodies": 10318,
+    "unique_indexed_bodies": 10247
   }
 }
