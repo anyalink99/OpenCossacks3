@@ -94,8 +94,11 @@ git switch main
 По уточнению пользователя от 10 ноября **на GitHub** остаются только `main`
 и служебная `recovery-coordination`. **Локальные ветки разрешены**; для Niotid
 используйте `work/niotid/<task>`. Не пушьте их (`git push -u` для такой ветки
-не используйте) и не создавайте для них PR. Проверенный результат интегрируйте
-в `main`, затем публикуйте `main` через guarded publish.
+не используйте) и не создавайте для них PR. При параллельной работе исполнители
+коммитят в своих клонах, но **не пушат `main` после каждого коммита** и не
+запускают общий полный EXE. Готовые refs передают одному интегратору через
+прямой fetch из доступного клона или Git bundle. Только интегратор объединяет
+их в `main` и запускает один общий checkpoint перед guarded publish.
 Каждый участник работает в собственном клоне/рабочем каталоге; не редактируйте один
 checkout одновременно. От дублирования работ защищают shared claims и remote
 accepted ledger. Временные detached worktrees для проверки точного коммита
@@ -182,13 +185,23 @@ force-push и молчаливый takeover не являются штатным
 старые assignments и входы сохраняются. Без привязки к verifier — отказ.
 Это проверка полноты workflow, а не защита от намеренно ложного verifier.
 
+Исполнитель фиксирует source/proofs/ledger и передаёт ветку интегратору;
+его VA claim остаётся активным. Интегратор получает исключительное окно:
+
 ```powershell
-python tools/recovery.py ledger
-git add EXPLICIT_SOURCE_PROOFS_DOCS_AND_LEDGER_PATHS
-git commit -m "Describe the final recovered behavior and evidence"
-python tools/recovery_fast_validate.py --claim CLAIM_UUID --cache SHORT_OWNED_CACHE --workers 4
-python tools/recovery.py publish --claim CLAIM_UUID
+python tools/recovery.py claim --actor INTEGRATOR --task "combined checkpoint" --resource main-publication-window
+python tools/recovery_window.py --base origin/main --compose INCOMING_A INCOMING_B
+# Перенесите выданный HEAD в локальный main, разрешив обычные конфликты.
+python tools/recovery_fast_validate.py --claim WINDOW_UUID --cache SHORT_OWNED_CACHE --workers 4
+python tools/recovery.py publish --claim WINDOW_UUID
 ```
+
+После принятия каждого диапазона его владелец выполняет
+`python tools/recovery.py finish --claim VA_UUID --reason "accepted in main"`.
+При одном исполнителе он может быть и интегратором, но держит отдельный
+ресурсный window claim; полный EXE всё равно делается на готовую партию, не
+на каждый промежуточный коммит. Окно допускает только одного интегратора;
+`validate`/`publish` по VA claim откажут до запуска дорогой проверки.
 
 Это обычный маршрут для новых точных Pascal-слоёв. Он фиксирует актуальный
 remote main, сохраняет принятые код/proofs/verifier assignments и проверяет
@@ -263,8 +276,11 @@ BRANCH_A BRANCH_B`. `--compose` создаёт отдельный detached workt
 сливает ветки и выполняет тот же ранний preflight. При конфликте worktree остаётся
 для обычного разрешения; результат переносится в локальный main и проходит один
 общий fast119 checkpoint и guarded publish. На remote не появляются рабочие
-ветки. Не передавайте параллельным агентам один checkout; claims остаются
-обязательными до публикации.
+ветки. Не передавайте параллельным агентам один checkout; VA claims остаются
+активными до публикации. Guard не перехватывает прямой `git push origin main`:
+для жёсткого запрета одиночных отправок нужна серверная branch protection или
+ограничение права записи в `main` одним интегратором. Настройки сервера этот
+инструмент не меняет.
 
 Участник с Git write access может поручить агенту задачу до публикации, например:
 «Выполни эту задачу по CONTRIBUTING.md, интегрируй и опубликуй в main».

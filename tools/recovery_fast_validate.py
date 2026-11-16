@@ -21,7 +21,8 @@ def main():
     if core and Path(core).exists() and Path(core).resolve() != Path(sys.executable).resolve():
         return subprocess.run([core, str(Path(__file__).resolve()), *sys.argv[1:]], cwd=root).returncode
     repo = Repository(root)
-    _, base, _ = repo.current(args.claim)
+    row, base, _ = repo.current(args.claim)
+    repo.require_publication_window(row)
     print(json.dumps(preflight(repo, base), indent=2), flush=True)
     from importlib.util import spec_from_file_location, module_from_spec
     route_path = root / 'decomp/experiments/validation-fast-120/runner.py'

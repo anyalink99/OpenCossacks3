@@ -103,7 +103,7 @@ class Coordination(unittest.TestCase):
         git(repo.root,'checkout','-b','work-'+name);(repo.root/(name+'.txt')).write_text(name)
         git(repo.root,'add','.');git(repo.root,'commit','-m','proposal '+name)
     def test_stale_publish_preserves_work_then_rebase_validation_succeeds(self):
-        row=self.claim(self.ra,resource='maintenance-a');self.proposal(self.ra,'a')
+        row=self.claim(self.ra,resource='main-publication-window');self.proposal(self.ra,'a')
         self.ra.validate(row['id'],[[sys.executable,'-c','print("fixture validation")']]);head=self.ra.rev()
         self.proposal(self.rb,'b');git(self.b,'push','origin','HEAD:main');remote=self.rb.rev()
         with self.assertRaises(Refusal)as failure:self.ra.publish(row['id'])
@@ -113,22 +113,30 @@ class Coordination(unittest.TestCase):
         self.assertEqual(self.ra.publish(row['id'])['status'],'completed')
         self.assertEqual(git(self.remote,'rev-parse','main'),self.ra.rev());self.assertTrue((self.a/'a.txt').exists());self.assertTrue((self.a/'b.txt').exists())
     def test_failed_validation_and_released_claim_never_execute(self):
-        row=self.claim(self.ra,resource='maintenance-a');self.proposal(self.ra,'a')
+        row=self.claim(self.ra,resource='main-publication-window');self.proposal(self.ra,'a')
         with self.assertRaises(Refusal)as failure:self.ra.validate(row['id'],[[sys.executable,'-c','raise SystemExit(7)']])
         self.assertEqual(failure.exception.code,'validation_failed')
         with self.assertRaises(Refusal)as failure:self.ra.publish(row['id'])
         self.assertEqual(failure.exception.code,'validation_missing')
         self.ra.change(row['id'],'released','abandoned')
         with self.assertRaises(Refusal):self.ra.run(row['id'],[sys.executable,'-c','raise SystemExit(99)'])
-    def test_two_disjoint_publications_cannot_overwrite_each_other(self):
-        a=self.claim(self.ra,resource='maintenance-a');b=self.claim(self.rb,resource='maintenance-b')
-        for repo,name,row in [(self.ra,'a',a),(self.rb,'b',b)]:
-            self.proposal(repo,name);repo.validate(row['id'],[[sys.executable,'-c','print("fixture validation")']])
-        results=self.processes([(self.a,['publish','--claim',a['id']]),(self.b,['publish','--claim',b['id']])])
-        self.assertEqual(sorted(r[0]for r in results),[0,2],results)
-        states=[r['status']for r in self.ra.sync()['claims']];self.assertEqual(sorted(states),['active','completed'])
+    def test_only_one_integrator_can_validate_or_publish(self):
+        a=self.claim(self.ra,'00401000');b=self.claim(self.rb,'00402000')
+        with self.assertRaises(Refusal)as failure:
+            self.ra.claim('a','invalid combined owner',self.ra.targets(['00403000']),['main-publication-window'])
+        self.assertEqual(failure.exception.code,'invalid_publication_window')
+        with self.assertRaises(Refusal)as failure:self.ra.validate(a['id'],[[sys.executable,'-c','print("must not run")']])
+        self.assertEqual(failure.exception.code,'publication_window_required')
+        integrator=self.claim(self.ra,resource='main-publication-window')
+        with self.assertRaises(Refusal)as failure:self.claim(self.rb,resource='main-publication-window')
+        self.assertEqual(failure.exception.code,'claim_conflict')
+        self.proposal(self.ra,'a')
+        self.ra.validate(integrator['id'],[[sys.executable,'-c','print("one checkpoint")']])
+        self.assertEqual(self.ra.publish(integrator['id'])['status'],'completed')
+        with self.assertRaises(Refusal)as failure:self.rb.publish(b['id'])
+        self.assertEqual(failure.exception.code,'publication_window_required')
     def test_fast119_receipt_rebind_only_for_documentation(self):
-        row=self.claim(self.ra,resource='maintenance-a');self.proposal(self.ra,'a')
+        row=self.claim(self.ra,resource='main-publication-window');self.proposal(self.ra,'a')
         receipt=self.ra.validate(row['id'],[[sys.executable,'-c','print("fixture")']])
         receipt['commands'].append({'command':[sys.executable,'decomp/experiments/validation-fast-119/runner.py','execute'],
                                     'exit_code':0})

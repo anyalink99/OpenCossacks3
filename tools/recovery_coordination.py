@@ -4,6 +4,7 @@ from pathlib import Path
 
 COORD='recovery-coordination'
 LEDGER='recovery/accepted.json'
+PUBLISH_WINDOW='main-publication-window'
 READ_TRANSPORT_DELAYS=(.5,1.,2.)
 SHARED_INPUTS=('decomp/reference/native_ranges.json','decomp/toolchain/c3',
                'decomp/experiments/validation-policy-80',
@@ -141,6 +142,8 @@ class Repository:
     def claim(self,actor,task,targets,resources=(),ownership=None,upstream_inputs=()):
         if not actor.strip()or not task.strip()or any(not r.strip()for r in resources):raise Refusal('invalid_identity','Actor, task and resource names must be nonempty')
         if not targets and not resources:raise Refusal('empty_claim','Declare native targets or a named maintenance resource')
+        if PUBLISH_WINDOW in resources and targets:
+            raise Refusal('invalid_publication_window','The integrator owns a resource-only publication window; source agents keep separate VA claims')
         identity=str(uuid.uuid4());token=secrets.token_hex(32)
         inputs=[]
         for path in upstream_inputs:
@@ -176,6 +179,11 @@ class Repository:
         if row['status']not in (('active','publishing')if allow_publishing else ('active',)):raise Refusal('inactive_claim','Claim is '+row['status'])
         if check_reuse and self.reused(row['targets'],accepted)is not None:raise Refusal('accepted_skip','Upstream already accepted this work; reuse it instead of repeating analysis')
         return row,base,accepted
+    @staticmethod
+    def require_publication_window(row):
+        if PUBLISH_WINDOW not in row['resources'] or row['targets']:
+            raise Refusal('publication_window_required',
+                          'Only the active integrator claim may run a full checkpoint or publish main; hand off ready commits and retain VA claims')
     def change(self,identity,status=None,reason=None):
         def apply(state,base,accepted):
             row=next((r for r in state['claims']if r['id']==identity),None)
@@ -253,6 +261,7 @@ class Repository:
         return receipt
     def validate(self,identity,commands):
         row,base,_=self.current(identity)
+        self.require_publication_window(row)
         if self.dirty():raise Refusal('dirty_worktree','Commit the proposed source/proofs first; no stash/reset is performed')
         if self.git('merge-base','--is-ancestor',base,'HEAD',check=False).returncode:raise Refusal('stale_base','Integrate latest remote main on your isolated branch, then validate')
         local=json.loads((self.root/LEDGER).read_bytes());proved=[r for f in local['functions']for r in f['ranges']]
@@ -271,6 +280,7 @@ class Repository:
         (self.local/(identity+'.validation.json')).write_bytes(encoded(receipt));return receipt
     def publish(self,identity):
         row,base,_=self.current(identity)
+        self.require_publication_window(row)
         if self.dirty():raise Refusal('dirty_worktree','Commit source/proofs first; local changes remain intact')
         try:receipt=json.loads((self.local/(identity+'.validation.json')).read_bytes())
         except FileNotFoundError:raise Refusal('validation_missing','Validate this exact committed proposal first')
@@ -279,6 +289,7 @@ class Repository:
         def begin(state,current,accepted):
             target=next(r for r in state['claims']if r['id']==identity);self.owner(target,identity)
             if target['status']!='active':raise Refusal('inactive_claim',target['status'])
+            self.require_publication_window(target)
             if current!=base:raise Refusal('stale_base','Remote advanced before publication')
             target.update(status='publishing',publish_head=head,publish_base=base,renewed_at=now());return target
         self.mutate(begin,'Begin publication '+identity)

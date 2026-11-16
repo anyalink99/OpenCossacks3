@@ -81,6 +81,13 @@ this workflow; no permission or publication authority is inferred from this file
    publish. Do not label source growth as unchanged-code maintenance or reuse a
    checkpoint for a different installed tree. Documentation-only changes do not
    justify an automatic historical full-suite run.
+   With parallel source agents, keep each worker's commits and proofs in its own
+   clone under its VA claim. Workers do not validate the whole EXE or push main
+   per commit. One designated integrator holds the resource-only
+   `main-publication-window` claim, combines ready batches, validates the one
+   resulting HEAD and guarded-publishes it. Workers finish their VA claims after
+   their intervals appear in remote accepted ledger. A direct Git push bypasses
+   the local guard; server-side branch protection is needed to prohibit that.
    A stale base must be integrated and the affected evidence/checkpoint updated;
    a new commit alone does not invalidate every unchanged historical module.
    Use no reset/stash/force-push shortcuts. Release abandoned claims explicitly.
