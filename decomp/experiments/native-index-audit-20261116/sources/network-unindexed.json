@@ -1,0 +1,583 @@
+{
+  "source": "derived/cossacks_idr.map",
+  "index": "decomp/reference/native_ranges.json",
+  "limitations": "Read-only named entry inventory; claims, bounds, source credit and native ownership not verified.",
+  "entries": [
+    {
+      "va": 5946232,
+      "hex": "005ABB78",
+      "symbol": "ScktComp.TCustomWinSocket.DefaultHandler",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5946276,
+      "hex": "005ABBA4",
+      "symbol": "ScktComp.TCustomWinSocket.Event",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5947164,
+      "hex": "005ABF1C",
+      "symbol": "ScktComp.TCustomWinSocket.Read",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5947556,
+      "hex": "005AC0A4",
+      "symbol": "ScktComp.TCustomWinSocket.WndProc",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5947640,
+      "hex": "005AC0F8",
+      "symbol": "ScktComp.TCustomWinSocket.Write",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5947688,
+      "hex": "005AC128",
+      "symbol": "ScktComp.TCustomWinSocket.CMLookupComplete",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5948052,
+      "hex": "005AC294",
+      "symbol": "ScktComp.TClientWinSocket.SetClientType",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5948304,
+      "hex": "005AC390",
+      "symbol": "ScktComp.TServerClientWinSocket.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5948472,
+      "hex": "005AC438",
+      "symbol": "ScktComp.TServerWinSocket.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5949332,
+      "hex": "005AC794",
+      "symbol": "ScktComp.TServerWinSocket.Disconnect",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5949704,
+      "hex": "005AC908",
+      "symbol": "ScktComp.TServerWinSocket.SetServerType",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5949940,
+      "hex": "005AC9F4",
+      "symbol": "ScktComp.TServerWinSocket.GetClientSocket",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950004,
+      "hex": "005ACA34",
+      "symbol": "ScktComp.TServerWinSocket.ThreadEnd",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950036,
+      "hex": "005ACA54",
+      "symbol": "ScktComp.TServerWinSocket.ThreadStart",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950280,
+      "hex": "005ACB48",
+      "symbol": "ScktComp.TServerWinSocket.ClientConnect",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950312,
+      "hex": "005ACB68",
+      "symbol": "ScktComp.TServerWinSocket.ClientDisconnect",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950360,
+      "hex": "005ACB98",
+      "symbol": "ScktComp.TServerWinSocket.ClientRead",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950392,
+      "hex": "005ACBB8",
+      "symbol": "ScktComp.TServerWinSocket.ClientWrite",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950536,
+      "hex": "005ACC48",
+      "symbol": "ScktComp.TServerAcceptThread.Execute",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950684,
+      "hex": "005ACCDC",
+      "symbol": "ScktComp.TServerClientThread.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950876,
+      "hex": "005ACD9C",
+      "symbol": "ScktComp.TServerClientThread.DoRead",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950904,
+      "hex": "005ACDB8",
+      "symbol": "ScktComp.TServerClientThread.DoTerminate",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950932,
+      "hex": "005ACDD4",
+      "symbol": "ScktComp.TServerClientThread.DoWrite",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5950952,
+      "hex": "005ACDE8",
+      "symbol": "ScktComp.TServerClientThread.HandleEvent",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5951128,
+      "hex": "005ACE98",
+      "symbol": "ScktComp.TServerClientThread.Execute",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5951296,
+      "hex": "005ACF40",
+      "symbol": "ScktComp.TServerClientThread.ClientExecute",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5951660,
+      "hex": "005AD0AC",
+      "symbol": "ScktComp.TAbstractSocket.SetAddress",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5951960,
+      "hex": "005AD1D8",
+      "symbol": "ScktComp.TAbstractSocket.SetService",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5952104,
+      "hex": "005AD268",
+      "symbol": "ScktComp.TCustomSocket.Event",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5952360,
+      "hex": "005AD368",
+      "symbol": "ScktComp.TCustomSocket.Error",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5952500,
+      "hex": "005AD3F4",
+      "symbol": "ScktComp.TClientSocket.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5952548,
+      "hex": "005AD424",
+      "symbol": "ScktComp.TClientSocket.DoActivate",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5952652,
+      "hex": "005AD48C",
+      "symbol": "ScktComp.TCustomServerSocket.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5952700,
+      "hex": "005AD4BC",
+      "symbol": "ScktComp.TCustomServerSocket.DoActivate",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5953024,
+      "hex": "005AD600",
+      "symbol": "ScktComp.TCustomServerSocket.GetOnClientEvent",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5953436,
+      "hex": "005AD79C",
+      "symbol": "ScktComp.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5953484,
+      "hex": "005AD7CC",
+      "symbol": "ScktComp.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5953948,
+      "hex": "005AD99C",
+      "symbol": "IdException.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5953996,
+      "hex": "005AD9CC",
+      "symbol": "IdException.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5954468,
+      "hex": "005ADBA4",
+      "symbol": "IdResourceStrings.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5954516,
+      "hex": "005ADBD4",
+      "symbol": "IdResourceStrings.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5961364,
+      "hex": "005AF694",
+      "symbol": "IdStack.TIdStack.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5961548,
+      "hex": "005AF74C",
+      "symbol": "IdStack.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5961896,
+      "hex": "005AF8A8",
+      "symbol": "IdStackWindows.sub_005AF8A8",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5962092,
+      "hex": "005AF96C",
+      "symbol": "IdStackWindows.TIdStackWindows.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5962132,
+      "hex": "005AF994",
+      "symbol": "IdStackWindows.TIdStackWindows.TInAddrToString",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5962308,
+      "hex": "005AFA44",
+      "symbol": "IdStackWindows.TIdStackWindows.WSAccept",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5962652,
+      "hex": "005AFB9C",
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetHostByName",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5962744,
+      "hex": "005AFBF8",
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetHostByAddr",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5962824,
+      "hex": "005AFC48",
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetHostName",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5962924,
+      "hex": "005AFCAC",
+      "symbol": "IdStackWindows.TIdStackWindows.WSRecvFrom",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5963612,
+      "hex": "005AFF5C",
+      "symbol": "IdStackWindows.TIdStackWindows.WSSendTo",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5963752,
+      "hex": "005AFFE8",
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetLocalAddresses",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5964112,
+      "hex": "005B0150",
+      "symbol": "IdStackWindows.sub_005B0150",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5964596,
+      "hex": "005B0334",
+      "symbol": "IdStackWindows.ServeFile",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5964796,
+      "hex": "005B03FC",
+      "symbol": "IdStackWindows.TIdStackWindows.TranslateStringToTInAddr",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5965028,
+      "hex": "005B04E4",
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetPeerName",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5965188,
+      "hex": "005B0584",
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetSockName",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5965380,
+      "hex": "005B0644",
+      "symbol": "IdStackWindows.sub_005B0644",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5965484,
+      "hex": "005B06AC",
+      "symbol": "IdStackWindows.sub_005B06AC",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5965588,
+      "hex": "005B0714",
+      "symbol": "IdStackWindows.TIdSocketListWindows.Remove",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5965884,
+      "hex": "005B083C",
+      "symbol": "IdStackWindows.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5967056,
+      "hex": "005B0CD0",
+      "symbol": "IdGlobal.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5967244,
+      "hex": "005B0D8C",
+      "symbol": "IdGlobal.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5967728,
+      "hex": "005B0F70",
+      "symbol": "IdBaseComponent.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5967776,
+      "hex": "005B0FA0",
+      "symbol": "IdBaseComponent.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5968600,
+      "hex": "005B12D8",
+      "symbol": "IdComponent.TIdComponent.BeginWork",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5968656,
+      "hex": "005B1310",
+      "symbol": "IdComponent.TIdComponent.DoWork",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5968752,
+      "hex": "005B1370",
+      "symbol": "IdComponent._NF__84",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5968828,
+      "hex": "005B13BC",
+      "symbol": "IdComponent.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5968900,
+      "hex": "005B1404",
+      "symbol": "IdComponent.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5970244,
+      "hex": "005B1944",
+      "symbol": "IdSocketHandle.TIdSocketHandle.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5970292,
+      "hex": "005B1974",
+      "symbol": "IdSocketHandle.TIdSocketHandle.SetSockOpt",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5970564,
+      "hex": "005B1A84",
+      "symbol": "IdSocketHandle.TIdSocketHandle.RecvFrom",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5971516,
+      "hex": "005B1E3C",
+      "symbol": "IdSocketHandle.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5971564,
+      "hex": "005B1E6C",
+      "symbol": "IdSocketHandle.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5972040,
+      "hex": "005B2048",
+      "symbol": "IdThread.sub_005B2048",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5972180,
+      "hex": "005B20D4",
+      "symbol": "IdThread.TIdThread.Execute",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5972848,
+      "hex": "005B2370",
+      "symbol": "IdThread.TIdThread.Stop",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5973072,
+      "hex": "005B2450",
+      "symbol": "IdThread.TIdThread.DoStopped",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5973092,
+      "hex": "005B2464",
+      "symbol": "IdThread.TIdThread.DoException",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5973160,
+      "hex": "005B24A8",
+      "symbol": "IdThread.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5973208,
+      "hex": "005B24D8",
+      "symbol": "IdThread.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5973728,
+      "hex": "005B26E0",
+      "symbol": "IdUDPBase.TIdUDPBase.GetBinding",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5974068,
+      "hex": "005B2834",
+      "symbol": "IdUDPBase.TIdUDPBase.SetBroadcastFlag",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5974116,
+      "hex": "005B2864",
+      "symbol": "IdUDPBase.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5974164,
+      "hex": "005B2894",
+      "symbol": "IdUDPBase.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5974792,
+      "hex": "005B2B08",
+      "symbol": "IdUDPServer.TIdUDPServer.BroadcastEnabledChanged",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5975044,
+      "hex": "005B2C04",
+      "symbol": "IdUDPServer.TIdUDPServer.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5975104,
+      "hex": "005B2C40",
+      "symbol": "IdUDPServer.TIdUDPServer.DoUDPRead",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5975180,
+      "hex": "005B2C8C",
+      "symbol": "IdUDPServer.TIdUDPServer.GetBinding",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5975520,
+      "hex": "005B2DE0",
+      "symbol": "IdUDPServer.TIdUDPListenerThread.Destroy",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5975568,
+      "hex": "005B2E10",
+      "symbol": "IdUDPServer.TIdUDPListenerThread.Run",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5976176,
+      "hex": "005B3070",
+      "symbol": "IdUDPServer.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5976536,
+      "hex": "005B31D8",
+      "symbol": "IdUDPClient.Finalization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    },
+    {
+      "va": 5976584,
+      "hex": "005B3208",
+      "symbol": "IdUDPClient.Initialization",
+      "evidence": "derived/cossacks_idr.map named entry; absent decomp/reference/native_ranges.json; not established full extent or ownership"
+    }
+  ]
+}
