@@ -1,5 +1,9 @@
 # Native discovery index v2
 
+The active catalog also includes the [completion pass](../native-index-completion-20261116/README.md)
+for the remaining 2,953 entries and `catalog --regions` evidence. The original
+audit remains immutable; neither pass claims complete semantic identification.
+
 27,382 unique VAs: 22,368 frozen roots, 71 additional accepted roots and 4,943
 unresolved executable entry candidates. Full accepted intervals add 18,240 bytes
 outside the frozen index across 638 owners. Default discovery shows the 4,943
