@@ -1,15 +1,15 @@
 # Предварительный учёт содержимого EXE
 
-[Прогресс](../PROGRESS.md) · [Таблицы снимка](exe-inventory/tables.md) ·
-[JSON](exe-inventory/summary.json) · [Подсистемы CSV](exe-inventory/systems.csv) ·
-[Группы IDR CSV](exe-inventory/units.csv)
+[Прогресс](../../../PROGRESS.md) · [Таблицы снимка](report/tables.md) ·
+[JSON](report/summary.json) · [Подсистемы CSV](report/systems.csv) ·
+[Группы IDR CSV](report/units.csv)
 
 Первый снимок: **16 ноября 2026**, actor **Niotid**. Это карта для планирования
 исследования, не новый proof и не новый знаменатель покрытия. Она учитывает
 **все 5 768 048 байт закреплённого EXE**, каждый ровно один раз.
 Принадлежность подсистемам приблизительная.
 
-![Содержимое EXE и предварительная карта подсистем](exe-inventory/overview.png)
+![Содержимое EXE и предварительная карта подсистем](report/overview.png)
 
 ## Результат первого снимка
 
@@ -97,19 +97,19 @@ indexed Pascal, full proved union, внеиндексный proof, суммы с
 Из корня репозитория, после `sync` и регистрации ресурса обслуживания:
 
 ```powershell
-python tools/recovery.py run --claim CLAIM_UUID -- python tools/exe_inventory.py
-python tools/plot_exe_inventory.py
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/exe-inventory-20261116/inventory.py
+python decomp/experiments/exe-inventory-20261116/plot.py
 ```
 
 Анализатор требует только стандартную библиотеку Python. Картинка — отдельная
 необязательная команда с Matplotlib; использована версия 3.10.9.
-Команды обновляют только `docs/exe-inventory/`. Числа этого руководства относятся
+Команды обновляют только `decomp/experiments/exe-inventory-20261116/report/`. Числа этого руководства относятся
 к первому снимку; после повторного запуска актуальны `tables.md`/JSON/CSV.
 
 Для подробного адресного аудита:
 
 ```powershell
-python tools/recovery.py run --claim CLAIM_UUID -- python tools/exe_inventory.py --output .local/exe-inventory-audit --ranges
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/exe-inventory-20261116/inventory.py --output .local/exe-inventory-audit --ranges
 ```
 
 `physical-ranges.csv` содержит полуоткрытые физические интервалы, тип,

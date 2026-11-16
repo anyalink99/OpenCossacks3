@@ -3,7 +3,7 @@
 EXE SHA-256: `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
 Ledger SHA-256: `32d689e2cefd97c50c7778614114e39b4311a1f006b1a4a65924ac7980f4a726`.
 
-Получен `tools/exe_inventory.py`; методика — [EXE_INVENTORY.md](../EXE_INVENTORY.md).
+Получен `inventory.py`; методика — [README.md](../README.md).
 
 ## Непересекающийся учёт файла
 

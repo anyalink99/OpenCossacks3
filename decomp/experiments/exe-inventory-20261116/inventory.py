@@ -1,7 +1,7 @@
 """Read-only, approximate EXE inventory. No recovery credit or build inputs changed.
 
 Physical byte accounting is exact; subsystem attribution is explicitly heuristic.
-Only the standard library is required. See docs/EXE_INVENTORY.md.
+Only the standard library is required. See the adjacent README.md.
 """
 from __future__ import annotations
 
@@ -14,7 +14,8 @@ from pathlib import Path
 import re
 import struct
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
 KINDS = [
     'unmapped_file', 'pe_headers', 'resources', 'relocations', 'imports_exports',
     'data_sections', 'executable_unresolved', 'indexed_pascal', 'indexed_remaining',
@@ -117,7 +118,7 @@ def require(condition, message):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, default=ROOT/'decomp/game/cossacks.exe')
-    parser.add_argument('--output', type=Path, default=ROOT/'docs/exe-inventory')
+    parser.add_argument('--output', type=Path, default=HERE/'report')
     parser.add_argument('--ranges', action='store_true', help='Also export detailed physical spans CSV')
     args = parser.parse_args()
     inputs = {}
@@ -137,7 +138,7 @@ def main():
     require(inputs['decomp/reference/native_ranges.json'] == ledger['index_sha256'], 'Wrong index hash')
     require(all(x['input_sha256'] == digest for x in [metadata, links]), 'Wrong metadata image')
     require(compiler_research['binary_sha256'] == digest, 'Wrong compiler research image')
-    inputs['tools/exe_inventory.py'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    inputs[Path(__file__).relative_to(ROOT).as_posix()] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     u16 = lambda off: struct.unpack_from('<H', blob, off)[0]
     u32 = lambda off: struct.unpack_from('<I', blob, off)[0]
     require(blob[:2] == b'MZ', 'Not MZ')
@@ -360,10 +361,10 @@ def main():
                     'Outside-index proved intervals may include owned tables and cleanup tails, not only instructions.',
                     'BSS/TLS memory-only bytes are excluded from the file pie. Subsystem sizes are not effort estimates.']})
     args.output.mkdir(parents=True,exist_ok=True)
-    (args.output/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (args.output/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     def write_csv(name, rows):
         with (args.output/name).open('w',encoding='utf-8-sig',newline='') as stream:
-            w=csv.DictWriter(stream,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+            w=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
     write_csv('systems.csv',systems)
     write_csv('units.csv',[dict(unit=k,**v) for k,v in sorted(unit_rows.items(),key=lambda pair:-pair[1]['indexed_bytes'])])
     physical_labels = dict(zip(KINDS,[
@@ -374,7 +375,7 @@ def main():
         'Нулевые блоки: назначение не доказано']))
     lines=['# Снимок учёта EXE','',f'EXE SHA-256: `{digest}`.',
            f'Ledger SHA-256: `{inputs["recovery/accepted.json"]}`.',
-           '', 'Получен `tools/exe_inventory.py`; методика — [EXE_INVENTORY.md](../EXE_INVENTORY.md).',
+           '', 'Получен `inventory.py`; методика — [README.md](../README.md).',
            '', '## Непересекающийся учёт файла', '', '| Область | Байты | % EXE |', '| --- | ---: | ---: |']
     for k,v in report['physical_bytes'].items():
         lines.append(f'| {physical_labels[k]} | {v:,} | {100*v/size:.3f}% |'.replace(',',' '))
@@ -392,7 +393,7 @@ def main():
     anonymous=[(k,v) for k,v in unit_rows.items() if k.startswith('_Unit') or k=='no_exact_idr_label']
     for k,v in sorted(anonymous,key=lambda pair:-pair[1]['indexed_bytes'])[:15]:
         lines.append(f'| `{k}` | {v["indexed_bytes"]:,} | {v["recovered_indexed_bytes"]:,} |'.replace(',',' '))
-    (args.output/'tables.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (args.output/'tables.md').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
     if args.ranges:
         with (args.output/'physical-ranges.csv').open('w',encoding='utf-8',newline='') as stream:
             w=csv.writer(stream);w.writerow(['file_start','file_end','bytes','kind','system','attribution_tier'])

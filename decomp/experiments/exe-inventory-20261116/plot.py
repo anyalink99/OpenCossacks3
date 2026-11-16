@@ -1,4 +1,4 @@
-"""Optional Matplotlib view of tools/exe_inventory.py output; no analysis side effects."""
+"""Optional Matplotlib view of inventory.py output; no analysis side effects."""
 import argparse
 import json
 from pathlib import Path
@@ -10,10 +10,10 @@ from matplotlib.ticker import FuncFormatter
 
 
 def main():
-    root=Path(__file__).resolve().parents[1]
+    root=Path(__file__).resolve().parent
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input',type=Path,default=root/'docs/exe-inventory/summary.json')
-    parser.add_argument('--output',type=Path,default=root/'docs/exe-inventory/overview.png')
+    parser.add_argument('--input',type=Path,default=root/'report/summary.json')
+    parser.add_argument('--output',type=Path,default=root/'report/overview.png')
     args=parser.parse_args()
     data=json.loads(args.input.read_text(encoding='utf-8'))
     p=data['physical_bytes']; total=data['file_bytes']
