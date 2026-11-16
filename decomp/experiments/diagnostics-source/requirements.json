@@ -1,0 +1,33 @@
+{
+  "schema": "A0-research-handoff-1",
+  "status": "proposal_for_G0_not_shared_contract",
+  "task": "A0",
+  "claim": "4573ee00-393e-4ed9-b0e4-d69825e5012f",
+  "native_execution": false,
+  "source_credit_added": 0,
+  "requirements": [
+    {"id": "A0-R1", "owner": "G0/A", "requirement": "Use immutable byte snapshots for actual merged compiler input and each returned source stream; record lengths and hashes. No re-reading current installed files for old reports.", "witness": ["00708A98", "00708AAB", "0089A797-0089A7BE"]},
+    {"id": "A0-R2", "owner": "G0/A", "requirement": "Separate source identity, logical filename, resolved origin and occurrence ID. Capture actual callback/filesystem/archive/mod selection and operation outcome.", "witness": ["004C32FC", "004C3618", "008941A4", "0089CE80"]},
+    {"id": "A0-R3", "owner": "G0/A", "requirement": "Spans use half-open 0-based byte ranges; generated CRLF/markers have synthetic origin. Empty insertions remain occurrence records. Reject overlaps, out-of-bounds and nearest-file fallback at EOF.", "witness": ["00708A61-00708AB4"]},
+    {"id": "A0-R4", "owner": "G0/B", "requirement": "Carry token absolute 1-based byte position (+04), converted explicitly to offset0, alongside raw line (+19)/column (+15). Prove propagation to code positions separately in B.", "witness": ["00517400", "00517490-005174AB", "00517CCC"]},
+    {"id": "A0-R5", "owner": "G0/A/D", "requirement": "Display line/column conventions are distinct from native coordinates; define encoding, tabs, LF/CRLF/CR, BOM, NUL, malformed input and EOF. Unknown encoding must not imply Unicode-column accuracy.", "witness": ["00517CCC", "0089A764", "0042716C"]},
+    {"id": "A0-R6", "owner": "A", "requirement": "Capture parser-node source ranges before stripping initial semicolon and serializing lines; until proven, inline code maps only to generated snapshot, not exact physical framework lines.", "witness": ["007089F5-00708A17", "008978C0", "00897A90", "004269FC"]},
+    {"id": "A0-R7", "owner": "A", "requirement": "Trust observed append operations, never filename-marker regex alone. Preserve repeated occurrences. If another path expands nested includes, capture parent occurrence and explicit resume offset.", "witness": ["00709724", "00709800", "007098A8", "00517CCC"]},
+    {"id": "A0-R8", "owner": "G0/A/B", "requirement": "Tie merged snapshot to compilation/generation identity; any reloading/editing/replacement invalidates the old association. Retain archive for offline resolution.", "witness": ["00709000", "0051F804"]}
+  ],
+  "open_questions": [
+    {"id": "A0-Q1", "priority": "blocks_exact_mod_attribution", "question": "Who installs callbacks at 008F4D3C/008F4D40, what is their actual wrapper/target and lifetime? The inspected mod resolver is not yet proven to be the callback used by every loader call.", "next": "Trace writes through data aliases 008FC8F8 and 008FBCE0 and initialization/registration callers; capture selection event at successful open, not exists."},
+    {"id": "A0-Q2", "priority": "blocks_exact_inline_physical_source", "question": "Where do parser child +10 strings retain original file byte ranges, including framework replacement and semicolon stripping?", "next": "Trace parser loading 008990CC/0089917C and node construction with an owned static analysis route; record per-node origin before conversion."},
+    {"id": "A0-Q3", "priority": "contract_decision", "question": "Can B preserve Token +04 through parsing and final instruction mapping, including generated commands without tokens?", "next": "B establishes propagation; G0 defines explicit unknown/generated source and snapshot/occurrence identity."},
+    {"id": "A0-Q4", "priority": "before_resolver_reimplementation", "question": "What are complete path/case rules in 004A17E8/00892AB4, resolver cache invalidation, and the externally configured ordering of libraries?", "next": "Prefer observed stream selection; do not emulate OS/mod precedence from string paths alone."},
+    {"id": "A0-Q5", "priority": "before_inline_exactness", "question": "Prove initialization and actual VMT of shared temporary list 00905320; its +1C dispatch is observed, and standard TStringList +1C points to 004269FC, but the live binding was not established here.", "next": "Inspect initialization around raw pointer occurrence 0089A1AE using independent ownership evidence; no missing-index rejection or speculative source credit."},
+    {"id": "A0-Q6", "priority": "scope_boundary", "question": "Do any other authorized script compilation/preprocessor paths perform textual nested includes or mutate source after loader assignment?", "next": "Inventory additional callers before claiming coverage beyond the traced 007089B8 framework path; unknown paths remain unsupported."}
+  ],
+  "future_static_cases": [
+    "first_and_last_line_and_EOF", "empty_missing_and_failed_read", "LF_CRLF_CR_and_final_newline",
+    "tabs_non_ASCII_BOM_and_NUL", "same_logical_path_in_two_mods", "repeated_file_occurrences",
+    "forged_marker_in_comment_or_string", "nested_insert_and_resume_if_supported",
+    "inline_semicolon_and_parser_line_origins", "file_changed_after_compilation"
+  ],
+  "acceptance_boundary": "A0 research only. A waits for accepted A0 and G0 and both submitted commits in local ancestry. Runtime remains unauthorized."
+}
