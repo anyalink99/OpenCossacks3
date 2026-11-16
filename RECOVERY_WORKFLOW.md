@@ -295,3 +295,12 @@ requested original cold run requires explicit `--allow-cold-history` under the
 existing claim guard. The sealed local launcher should also check its profile
 before invoking this runner. Per-snapshot setup restores the supported local
 `validation_cache` setting so unchanged demos use the shared authenticated cache.
+
+## Поиск кандидатов
+
+Используйте `python tools/recovery.py catalog` для поиска по `--va`, `--name` и
+`--status`; `--limit` ограничивает выдачу, `--all` показывает все совпадения.
+Отсутствие в замороженном индексе не исключает кандидат. Предложенные и условные
+границы не устанавливают владение: для внеиндексного диапазона нужны независимое
+доказательство и shared claim с `--range` и `--ownership`. Замороженный индекс
+остаётся неизменным входом proofs.
