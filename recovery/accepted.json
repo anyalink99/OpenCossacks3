@@ -141,6 +141,7 @@
     "decomp/experiments/heightfield-cache-93/edit-demo.json": "decomp/experiments/heightfield-cache-93/edit_demo.py",
     "decomp/experiments/heightfield-cache-93/proof.json": "decomp/experiments/heightfield-cache-93/verify.py",
     "decomp/experiments/lan-client-records-20261116/proof.json": "decomp/experiments/lan-client-records-20261116/verify.py",
+    "decomp/experiments/lan-game-session-20261116/proof.json": "decomp/experiments/lan-game-session-20261116/verify.py",
     "decomp/experiments/lan-select-20261116/proof.json": "decomp/experiments/lan-select-20261116/verify.py",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/md2-model-52/edit-demo.json": "decomp/experiments/md2-model-52/edit_demo.py",
@@ -427,6 +428,7 @@
     "decomp/experiments/heightfield-cache-93/edit-demo.json",
     "decomp/experiments/heightfield-cache-93/proof.json",
     "decomp/experiments/lan-client-records-20261116/proof.json",
+    "decomp/experiments/lan-game-session-20261116/proof.json",
     "decomp/experiments/lan-select-20261116/proof.json",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
     "decomp/experiments/md2-model-52/edit-demo.json",
@@ -113021,6 +113023,63 @@
     {
       "indexed_ranges": [
         [
+          6832932,
+          6833047
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/lan-game-session-20261116/proof.json",
+        "recovered/project.json:set277"
+      ],
+      "ranges": [
+        [
+          6832932,
+          6833047
+        ]
+      ],
+      "va": 6832932
+    },
+    {
+      "indexed_ranges": [
+        [
+          6833048,
+          6833166
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/lan-game-session-20261116/proof.json",
+        "recovered/project.json:set277"
+      ],
+      "ranges": [
+        [
+          6833048,
+          6833166
+        ]
+      ],
+      "va": 6833048
+    },
+    {
+      "indexed_ranges": [
+        [
+          6833168,
+          6833201
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/lan-game-session-20261116/proof.json",
+        "recovered/project.json:set277"
+      ],
+      "ranges": [
+        [
+          6833168,
+          6833201
+        ]
+      ],
+      "va": 6833168
+    },
+    {
+      "indexed_ranges": [
+        [
           6833204,
           6833249
         ]
@@ -200251,11 +200310,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.87922694676267,
-    "full_proved_bytes": 1093633,
-    "indexed_bytes": 1075393,
+    "byte_percentage": 35.88810172497663,
+    "full_proved_bytes": 1093899,
+    "indexed_bytes": 1075659,
     "outside_index_bytes": 18240,
-    "unique_bodies": 10562,
-    "unique_indexed_bodies": 10491
+    "unique_bodies": 10565,
+    "unique_indexed_bodies": 10494
   }
 }

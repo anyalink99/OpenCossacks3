@@ -2705,3 +2705,17 @@ Borrowed prefixes не дают права создавать или освоб�
 [полные доказательства](../decomp/experiments/gui-cursor-scalars/README.md).
 Это локальная интеграция; публикация и полный исторический validation отдельно
 требуют установленного маршрута CONTRIBUTING.md.
+
+
+## Локальная партия LAN game session — 16 ноября 2026
+
+Три callback-функции настройки и подключения сетевой игры восстановлены в
+`pascal-lan-game-session-20261116`: 266 новых индексированных байт. Полный
+Pascal/MAP/CFG/ABI/link replay и проверка владения пройдены; исходники
+подключены к основному проекту и accepted ledger. Native root, session manager
+и game info остаются заимствованными объектами, native create/join — границы.
+Правка исходника, полный EXE для этого локального HEAD и работа сети ещё не
+проверены. Публикация по поручению пользователя не выполняется.
+
+[Исходник и границы](../decomp/recovered/pascal-lan-game-session-20261116/README.md),
+[полный proof](../decomp/experiments/lan-game-session-20261116/README.md).
