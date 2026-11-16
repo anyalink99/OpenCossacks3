@@ -1,0 +1,24 @@
+{
+  "archive": {
+    "date": "2004-06-30",
+    "commit": "f78614b6d550224a4e206ca603b32ae428ce886e",
+    "commit_date": "2004-06-29T07:39:24Z",
+    "url": "https://codeload.github.com/svn2github/glscene/zip/f78614b6d550224a4e206ca603b32ae428ce886e",
+    "sha256": "9448a579dac7b6712938a8b5c83103a6bfa405cd77b6cb120e6ec9254cc040da",
+    "size": 24776593,
+    "files": 577
+  },
+  "files": {
+    "GLLensFlare.pas": {
+      "original_sha256": "def6191c93b0a5e57a65d3857ed9216026b4c2f170b9b7c534e06b5d34bafbd7",
+      "size": 28428,
+      "carrier_sha256": "4432ce25d100431200a153a8deb1b54c2658fd5b0f2eef3b958832c6c31ded98"
+    },
+    "GLObjects.pas": {
+      "original_sha256": "92bfd57c020c13222447a983d5cc9c1834be6206ce4ed617b11170fdb561b1c0",
+      "size": 100616,
+      "carrier_sha256": "92bfd57c020c13222447a983d5cc9c1834be6206ce4ed617b11170fdb561b1c0"
+    }
+  },
+  "adaptation": "Add an unowned16-byte base extension before the original descendant fields; actual RTTI field and managed-array offsets independently prove the borrowed view. TGLLensFlare260-byte carrier is NOT a native296-byte allocation type."
+}

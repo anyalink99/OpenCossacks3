@@ -1,0 +1,614 @@
+[
+  {
+    "va": 4242484,
+    "symbol": "SysUtils.ConvertErrorFmt",
+    "compiled_va": 4223184,
+    "size": 34,
+    "indexed_bytes": 34,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4243608,
+    "symbol": "SysUtils.WideSameStr",
+    "compiled_va": 4224152,
+    "size": 23,
+    "indexed_bytes": 23,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4243744,
+    "symbol": "SysUtils.WideSameText",
+    "compiled_va": 4224288,
+    "size": 23,
+    "indexed_bytes": 23,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4246276,
+    "symbol": "SysUtils.StrToBoolDef",
+    "compiled_va": 4226256,
+    "size": 30,
+    "indexed_bytes": 30,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4247048,
+    "symbol": "SysUtils.FileSeek",
+    "compiled_va": 4226812,
+    "size": 56,
+    "indexed_bytes": 56,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4247492,
+    "symbol": "SysUtils.FindClose",
+    "compiled_va": 4227248,
+    "size": 26,
+    "indexed_bytes": 26,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4247520,
+    "symbol": "SysUtils.DeleteFile",
+    "compiled_va": 4227276,
+    "size": 24,
+    "indexed_bytes": 24,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4247716,
+    "symbol": "SysUtils.ExtractFilePath",
+    "compiled_va": 4227464,
+    "size": 40,
+    "indexed_bytes": 40,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4247768,
+    "symbol": "SysUtils.ExtractFileDir",
+    "compiled_va": 4227516,
+    "size": 72,
+    "indexed_bytes": 72,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4247852,
+    "symbol": "SysUtils.ExtractFileDrive",
+    "compiled_va": 4227600,
+    "size": 145,
+    "indexed_bytes": 145,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4248000,
+    "symbol": "SysUtils.ExtractFileName",
+    "compiled_va": 4227748,
+    "size": 41,
+    "indexed_bytes": 41,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4248056,
+    "symbol": "SysUtils.ExtractFileExt",
+    "compiled_va": 4227804,
+    "size": 60,
+    "indexed_bytes": 60,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4248928,
+    "symbol": "SysUtils.FileDateToDateTime",
+    "compiled_va": 4228052,
+    "size": 105,
+    "indexed_bytes": 105,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4249036,
+    "symbol": "SysUtils.DateTimeToFileDate",
+    "compiled_va": 4228160,
+    "size": 142,
+    "indexed_bytes": 142,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4254320,
+    "symbol": "SysUtils.FloatToStr",
+    "compiled_va": 4233304,
+    "size": 47,
+    "indexed_bytes": 47,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4254368,
+    "symbol": "SysUtils.CurrToStr",
+    "compiled_va": 4233352,
+    "size": 47,
+    "indexed_bytes": 47,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4254416,
+    "symbol": "SysUtils.StrToFloatDef",
+    "compiled_va": 4233400,
+    "size": 60,
+    "indexed_bytes": 60,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4254548,
+    "symbol": "SysUtils.TryStrToFloat",
+    "compiled_va": 4233532,
+    "size": 41,
+    "indexed_bytes": 41,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4254592,
+    "symbol": "SysUtils.TryStrToCurr",
+    "compiled_va": 4233576,
+    "size": 25,
+    "indexed_bytes": 25,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4254864,
+    "symbol": "SysUtils.DecodeTime",
+    "compiled_va": 4233848,
+    "size": 92,
+    "indexed_bytes": 92,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4254956,
+    "symbol": "SysUtils.IsLeapYear",
+    "compiled_va": 4233940,
+    "size": 57,
+    "indexed_bytes": 57,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4255608,
+    "symbol": "SysUtils.DecodeDate",
+    "compiled_va": 4234580,
+    "size": 30,
+    "indexed_bytes": 30,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4255640,
+    "symbol": "SysUtils.DayOfWeek",
+    "compiled_va": 4234612,
+    "size": 40,
+    "indexed_bytes": 40,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4255752,
+    "symbol": "SysUtils.Now",
+    "compiled_va": 4234724,
+    "size": 79,
+    "indexed_bytes": 79,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4256076,
+    "symbol": "SysUtils.GetDate",
+    "compiled_va": 4235044,
+    "size": 56,
+    "indexed_bytes": 56,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4256132,
+    "symbol": "SysUtils.GetTime",
+    "compiled_va": 4235100,
+    "size": 63,
+    "indexed_bytes": 63,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4258948,
+    "symbol": "SysUtils.DateTimeToStr",
+    "compiled_va": 4237876,
+    "size": 20,
+    "indexed_bytes": 20,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4261028,
+    "symbol": "SysUtils.TryStrToDate",
+    "compiled_va": 4239956,
+    "size": 51,
+    "indexed_bytes": 51,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4261132,
+    "symbol": "SysUtils.TryStrToDateTime",
+    "compiled_va": 4240060,
+    "size": 136,
+    "indexed_bytes": 136,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4264344,
+    "symbol": "SysUtils.MapException",
+    "compiled_va": 4243184,
+    "size": 127,
+    "indexed_bytes": 127,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4266012,
+    "symbol": "SysUtils.ByteToCharLen",
+    "compiled_va": 4244836,
+    "size": 38,
+    "indexed_bytes": 38,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4266708,
+    "symbol": "SysUtils.IsDelimiter",
+    "compiled_va": 4245516,
+    "size": 68,
+    "indexed_bytes": 68,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4267560,
+    "symbol": "SysUtils.LCIDToCodePage",
+    "compiled_va": 4246312,
+    "size": 114,
+    "indexed_bytes": 100,
+    "outside_index_bytes": 14,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4269060,
+    "symbol": "SysUtils.StringReplace",
+    "compiled_va": 4247808,
+    "size": 307,
+    "indexed_bytes": 291,
+    "outside_index_bytes": 16,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4329500,
+    "symbol": "TypInfo.GetOrdProp",
+    "compiled_va": 4281312,
+    "size": 113,
+    "indexed_bytes": 113,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4329616,
+    "symbol": "TypInfo.SetOrdProp",
+    "compiled_va": 4281428,
+    "size": 91,
+    "indexed_bytes": 91,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4330276,
+    "symbol": "TypInfo.GetStrProp",
+    "compiled_va": 4282088,
+    "size": 61,
+    "indexed_bytes": 61,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4330340,
+    "symbol": "TypInfo.SetStrProp",
+    "compiled_va": 4282152,
+    "size": 44,
+    "indexed_bytes": 44,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4331632,
+    "symbol": "TypInfo.GetVariantProp",
+    "compiled_va": 4283444,
+    "size": 62,
+    "indexed_bytes": 62,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4331696,
+    "symbol": "TypInfo.SetVariantProp",
+    "compiled_va": 4283508,
+    "size": 61,
+    "indexed_bytes": 61,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4331760,
+    "symbol": "TypInfo.GetMethodProp",
+    "compiled_va": 4283572,
+    "size": 64,
+    "indexed_bytes": 64,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4339328,
+    "symbol": "Classes.Point",
+    "compiled_va": 4289812,
+    "size": 24,
+    "indexed_bytes": 24,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4341408,
+    "symbol": "Classes.TRegGroups.RegisterClass",
+    "compiled_va": 4291828,
+    "size": 23,
+    "indexed_bytes": 23,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4342920,
+    "symbol": "Classes.TIntConst.Create",
+    "compiled_va": 4293340,
+    "size": 53,
+    "indexed_bytes": 53,
+    "outside_index_bytes": 0,
+    "profile": "linked"
+  },
+  {
+    "va": 4344312,
+    "symbol": "Classes.WriteCollection",
+    "compiled_va": 4294732,
+    "size": 105,
+    "indexed_bytes": 105,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4344972,
+    "symbol": "Classes.TList.Error",
+    "compiled_va": 4295392,
+    "size": 84,
+    "indexed_bytes": 84,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4345260,
+    "symbol": "Classes.TList.IndexOf",
+    "compiled_va": 4295648,
+    "size": 31,
+    "indexed_bytes": 31,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4349432,
+    "symbol": "Classes.TCollection.GetNamePath",
+    "compiled_va": 4299932,
+    "size": 188,
+    "indexed_bytes": 174,
+    "outside_index_bytes": 14,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4350048,
+    "symbol": "Classes.TCollection.RemoveItem",
+    "compiled_va": 4300520,
+    "size": 81,
+    "indexed_bytes": 81,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4355404,
+    "symbol": "Classes.TStrings.SetNameValueSeparator",
+    "compiled_va": 4304116,
+    "size": 27,
+    "indexed_bytes": 27,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4356100,
+    "symbol": "Classes.TStringList.ExchangeItems",
+    "compiled_va": 4304668,
+    "size": 35,
+    "indexed_bytes": 35,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4357664,
+    "symbol": "Classes.TStream.Seek",
+    "compiled_va": 4306176,
+    "size": 110,
+    "indexed_bytes": 110,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4358132,
+    "symbol": "Classes.TStream.ReadComponent",
+    "compiled_va": 4306344,
+    "size": 95,
+    "indexed_bytes": 80,
+    "outside_index_bytes": 15,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4360048,
+    "symbol": "Classes.TResourceStream.Create",
+    "compiled_va": 4307804,
+    "size": 86,
+    "indexed_bytes": 86,
+    "outside_index_bytes": 0,
+    "profile": "linked"
+  },
+  {
+    "va": 4360436,
+    "symbol": "Classes.TFiler.Create",
+    "compiled_va": 4308192,
+    "size": 71,
+    "indexed_bytes": 71,
+    "outside_index_bytes": 0,
+    "profile": "linked"
+  },
+  {
+    "va": 4360768,
+    "symbol": "Classes.TPropFixup.Create",
+    "compiled_va": 4308524,
+    "size": 87,
+    "indexed_bytes": 87,
+    "outside_index_bytes": 0,
+    "profile": "linked"
+  },
+  {
+    "va": 4362296,
+    "symbol": "Classes.TReader.CheckValue",
+    "compiled_va": 4310052,
+    "size": 35,
+    "indexed_bytes": 35,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4362384,
+    "symbol": "Classes.TReader.DefineBinaryProperty",
+    "compiled_va": 4310140,
+    "size": 218,
+    "indexed_bytes": 200,
+    "outside_index_bytes": 18,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4363720,
+    "symbol": "Classes.TReader.ReadCollection",
+    "compiled_va": 4311456,
+    "size": 172,
+    "indexed_bytes": 172,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4369776,
+    "symbol": "Classes.TReader.ReadString",
+    "compiled_va": 4317512,
+    "size": 186,
+    "indexed_bytes": 186,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4370212,
+    "symbol": "Classes.TReader.SkipSetBody",
+    "compiled_va": 4317948,
+    "size": 71,
+    "indexed_bytes": 71,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4370284,
+    "symbol": "Classes.SkipList",
+    "compiled_va": 4318020,
+    "size": 40,
+    "indexed_bytes": 40,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4370372,
+    "symbol": "Classes.SkipCollection",
+    "compiled_va": 4318108,
+    "size": 92,
+    "indexed_bytes": 92,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4370876,
+    "symbol": "Classes.TReader.SkipProperty",
+    "compiled_va": 4318612,
+    "size": 72,
+    "indexed_bytes": 72,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4373112,
+    "symbol": "Classes.TWriter.WriteCollection",
+    "compiled_va": 4320828,
+    "size": 160,
+    "indexed_bytes": 160,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4375212,
+    "symbol": "Classes.TWriter.WriteInteger",
+    "compiled_va": 4322888,
+    "size": 87,
+    "indexed_bytes": 87,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4378140,
+    "symbol": "Classes.WriteInt64Prop",
+    "compiled_va": 4325816,
+    "size": 60,
+    "indexed_bytes": 60,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4378296,
+    "symbol": "Classes.OwnedBy",
+    "compiled_va": 4325972,
+    "size": 22,
+    "indexed_bytes": 22,
+    "outside_index_bytes": 0,
+    "profile": "ordinary"
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "excluded": [
+    {
+      "reason": "upstream ASM excluded",
+      "symbol": "Classes.GetFieldClassTable",
+      "va": 4342156
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.ReturnAddr",
+      "va": 4344912
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TList.Error",
+      "va": 4344972
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "Classes.TCollection.GetAttr",
+      "va": 4349360
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.GetUltimateOwner",
+      "va": 4350220
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.ReturnAddr",
+      "va": 4344912
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TStream.Seek",
+      "va": 4357664
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.THandleStream.SetSize",
+      "va": 4358464
+    },
+    {
+      "reason": "empty/default original scaffold",
+      "symbol": "Classes.TReader.SkipSetBody",
+      "va": 4370212
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.TWriter.WriteInteger",
+      "va": 4375096
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.TComponent.HasParent",
+      "va": 4384704
+    },
+    {
+      "reason": "empty/scaffold body",
+      "symbol": "Classes.TComponent.GetParentComponent",
+      "va": 4384752
+    },
+    {
+      "reason": "nonunique overloaded MAP symbol",
+      "symbol": "Classes.Point",
+      "va": 4339328
+    }
+  ],
+  "selected": [
+    {
+      "indexed_bytes": 47,
+      "profile": "ordinary",
+      "size": 47,
+      "symbol": "Classes.AncestorIsValid",
+      "va": 4375584
+    },
+    {
+      "indexed_bytes": 148,
+      "profile": "ordinary",
+      "size": 148,
+      "symbol": "Classes.TReader.GetFieldClass",
+      "va": 4363268
+    },
+    {
+      "indexed_bytes": 113,
+      "profile": "ordinary",
+      "size": 113,
+      "symbol": "Classes.TReader.FindComponentClass",
+      "va": 4371364
+    }
+  ]
+}

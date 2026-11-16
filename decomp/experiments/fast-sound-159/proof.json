@@ -1,0 +1,3290 @@
+{
+  "accepted_count": 12,
+  "full_native_bytes": 562,
+  "functions": [
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundSamples",
+        "compiled_extent": 28,
+        "field_accesses": [
+          [
+            24,
+            4
+          ]
+        ],
+        "native_extent": 28
+      },
+      "code": "535684d2740883c4f0e882f0f8ff8bda8bf0894e188b0dd032470033d28bc6e8b84dfaff8bc684db740fe8b9f0f8ff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "09dd48aa883bc815193ccec438353b8cd1ab554066c70a3748bef676fde6e716",
+      "compiled_upper": 4670572,
+      "compiled_va": 4670508,
+      "graph": {
+        "afterconstruction": 4207892,
+        "allocation_guard": 4670510,
+        "classcreate": 4207804,
+        "end": 4670570,
+        "entry": 4670508,
+        "fs_unlink": 4670555,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "indexed_bytes": 62,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        3,
+        6,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "GLSound.TGLSoundSamples.Create",
+      "name": "TGLSoundSamples.Create",
+      "native": "535684d2740883c4f0e842fceeff8bda8bf0894e188b0dbc3a510033d28bc6e8140ff1ff8bc684db740fe879fceeff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 5328090,
+          "start": 5328028
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 5328030,
+        "classcreate": 4212972,
+        "end": 5328090,
+        "entry": 5328028,
+        "fs_unlink": 5328075,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "native_sha256": "265899f337acdb021da5fdf6505b85758bd00fce0ab923aca13b20df7fe0bd1a",
+      "native_upper": 5328090,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4670522,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 5328042,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207804,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "42fceeff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4666064,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "bc3a5100",
+          "native_target": 5323452,
+          "offset": 23,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4297224,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "140ff1ff",
+          "native_target": 4348884,
+          "offset": 32,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4670565,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 5328085,
+          "offset": 41,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207892,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "79fceeff",
+          "native_target": 4213060,
+          "offset": 43,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "constructor",
+      "size": 62,
+      "status": "full_pascal_exact",
+      "symbol": "GLSound.TGLSoundSamples.Create",
+      "unit": "GLSound",
+      "va": 5328028
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundSamples",
+        "compiled_extent": 28,
+        "field_accesses": [],
+        "native_extent": 28
+      },
+      "code": "53568bf28bd88bd68bc3e8994ffaff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f76483c51d81e37be9424c01316dd6cc831820a6572805098f681fdf1f0b64e1",
+      "compiled_upper": 4670596,
+      "compiled_va": 4670576,
+      "graph": {
+        "MAP_upper": 4670596,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4297752,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 18
+      },
+      "indexed_bytes": 18,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "GLSound.TGLSoundSamples.GetItems",
+      "name": "TGLSoundSamples.GetItems",
+      "native": "53568bf28bd88bd68bc3e8f510f1ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5328114,
+          "start": 5328096
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5328114,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4349412,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 18
+      },
+      "native_sha256": "f20ff1e24f438553c3f8a1ae65d3eaf65c716074dbc9dac0ca8ffafd2bebb1cc",
+      "native_upper": 5328114,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4297752,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f510f1ff",
+          "native_target": 4349412,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 18,
+      "status": "full_pascal_exact",
+      "symbol": "GLSound.TGLSoundSamples.GetItems",
+      "unit": "GLSound",
+      "va": 5328096
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundSamples",
+        "compiled_extent": 28,
+        "field_accesses": [
+          [
+            12,
+            4
+          ]
+        ],
+        "name_field": {
+          "address": 5323646,
+          "default": -2147483648,
+          "get": {
+            "kind": "Field",
+            "value": 12
+          },
+          "index": -2147483648,
+          "name": "Name",
+          "set": {
+            "kind": "Field",
+            "value": 12
+          },
+          "stored": {
+            "kind": "Static",
+            "value": 1
+          },
+          "type": "String",
+          "type_ref": 4198680
+        },
+        "native_extent": 28
+      },
+      "code": "53565755518bea8bf833c08904248bc7e8774ffaff8bf04e85f67c2c4633db8bd38bc7e8c4ffffff8b400c8bd5e88639f9ff85c0750e8bd38bc7e8adffffff890424eb04434e75d78b04245a5d5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "7b4a670ccee87423c69e3272b32587fe676625145c6bc4f5eb3ec7b2d8236b93",
+      "compiled_upper": 4670680,
+      "compiled_va": 4670596,
+      "graph": {
+        "MAP_upper": 4670680,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4297744,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4670668,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 4670576,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226620,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 4670664,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 59,
+            "read_width": 0,
+            "relative": true,
+            "target": 4670576,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 67,
+            "read_width": 0,
+            "relative": true,
+            "target": 4670668,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 71,
+            "read_width": 0,
+            "relative": true,
+            "target": 4670627,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            3
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            5
+          ],
+          [
+            50,
+            2
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            56,
+            2
+          ],
+          [
+            58,
+            5
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            66,
+            2
+          ],
+          [
+            68,
+            1
+          ],
+          [
+            69,
+            1
+          ],
+          [
+            70,
+            2
+          ],
+          [
+            72,
+            3
+          ],
+          [
+            75,
+            1
+          ],
+          [
+            76,
+            1
+          ],
+          [
+            77,
+            1
+          ],
+          [
+            78,
+            1
+          ],
+          [
+            79,
+            1
+          ],
+          [
+            80,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 81
+      },
+      "indexed_bytes": 81,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        5,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        5,
+        3,
+        2,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        3,
+        2,
+        1,
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "GLSound.TGLSoundSamples.GetByName",
+      "name": "TGLSoundSamples.GetByName",
+      "native": "53565755518bea8bf833c08904248bc7e8bb10f1ff8bf04e85f67c2c4633db8bd38bc7e8acffffff8b400c8bd5e89e70efff85c0750e8bd38bc7e895ffffff890424eb04434e75d78b04245a5d5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5328221,
+          "start": 5328140
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5328221,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4349404,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 5328212,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 5328096,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 4242908,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 5328208,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 59,
+            "read_width": 0,
+            "relative": true,
+            "target": 5328096,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 67,
+            "read_width": 0,
+            "relative": true,
+            "target": 5328212,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 71,
+            "read_width": 0,
+            "relative": true,
+            "target": 5328171,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            3
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            5
+          ],
+          [
+            50,
+            2
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            56,
+            2
+          ],
+          [
+            58,
+            5
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            66,
+            2
+          ],
+          [
+            68,
+            1
+          ],
+          [
+            69,
+            1
+          ],
+          [
+            70,
+            2
+          ],
+          [
+            72,
+            3
+          ],
+          [
+            75,
+            1
+          ],
+          [
+            76,
+            1
+          ],
+          [
+            77,
+            1
+          ],
+          [
+            78,
+            1
+          ],
+          [
+            79,
+            1
+          ],
+          [
+            80,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 81
+      },
+      "native_sha256": "b456a7282da25d9df5b32e5c666b23cc7b0c7e7d4a23a8bbb564a99addd66140",
+      "native_upper": 5328221,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4297744,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "bb10f1ff",
+          "native_target": 4349404,
+          "offset": 17,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4670668,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2c",
+          "native_target": 5328212,
+          "offset": 27,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4670576,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "acffffff",
+          "native_target": 5328096,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226620,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9e70efff",
+          "native_target": 4242908,
+          "offset": 46,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4670664,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "native_target": 5328208,
+          "offset": 53,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4670576,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "95ffffff",
+          "native_target": 5328096,
+          "offset": 59,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4670668,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 5328212,
+          "offset": 67,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4670627,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d7",
+          "native_target": 5328171,
+          "offset": 71,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "profile": "ordinary",
+      "size": 81,
+      "status": "full_pascal_exact",
+      "symbol": "GLSound.TGLSoundSamples.GetByName",
+      "unit": "GLSound",
+      "va": 5328140
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundLibrary",
+        "compiled_extent": 52,
+        "field_accesses": [
+          [
+            0,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "native_extent": 52,
+        "samples_field": {
+          "address": 5324727,
+          "default": -2147483648,
+          "get": {
+            "kind": "Field",
+            "value": 48
+          },
+          "index": -2147483648,
+          "name": "Samples",
+          "set": {
+            "kind": "Static",
+            "value": 5328436
+          },
+          "stored": {
+            "kind": "Static",
+            "value": 1
+          },
+          "type": "TOSWSoundSamples",
+          "type_ref": 5324496
+        }
+      },
+      "code": "568bf08b46308b08ff51085ec3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "c56a95b18f7b7ac4b6c550d468ec0c54559be4ca89bcf180a5e6672e1cfbb6a2",
+      "compiled_upper": 4670848,
+      "compiled_va": 4670832,
+      "graph": {
+        "MAP_upper": 4670848,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 13
+      },
+      "indexed_bytes": 13,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "GLSound.TGLSoundLibrary.SetSamples",
+      "name": "TGLSoundLibrary.SetSamples",
+      "native": "568bf08b46308b08ff51085ec3",
+      "native_chunks": [
+        {
+          "end": 5328449,
+          "start": 5328436
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5328449,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 13
+      },
+      "native_sha256": "c56a95b18f7b7ac4b6c550d468ec0c54559be4ca89bcf180a5e6672e1cfbb6a2",
+      "native_upper": 5328449,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "profile": "ordinary",
+      "size": 13,
+      "status": "full_pascal_exact",
+      "symbol": "GLSound.TGLSoundLibrary.SetSamples",
+      "unit": "GLSound",
+      "va": 5328436
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWBSoundEmitter",
+        "compiled_extent": 24,
+        "field_accesses": [],
+        "native_extent": 88,
+        "native_virtual_slot": 32
+      },
+      "code": "538bda8bc3ba08544700e8c9ebf8ff5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "6370e1147ff8b237227624dbf4979e2dda71515827c1bafa859f2204d470748c",
+      "compiled_upper": 4674584,
+      "compiled_va": 4674540,
+      "graph": {
+        "MAP_upper": 4674584,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": false,
+            "target": 4674568,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4210628,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 17
+      },
+      "indexed_bytes": 17,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        5,
+        1,
+        1
+      ],
+      "map_symbol": "GLSound.TGLBSoundEmitter.FriendlyName",
+      "name": "TGLBSoundEmitter.FriendlyName",
+      "native": "538bda8bc3ba286a5100e839eaeeff5bc3",
+      "native_chunks": [
+        {
+          "end": 5335581,
+          "start": 5335564
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5335581,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": false,
+            "target": 5335592,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215892,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 17
+      },
+      "native_sha256": "0a4e40f9ecb2a4c6788eb9cd057f156ad216d1c9fcbbbfaeeb0effc1e7762359",
+      "native_upper": 5335581,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4674568,
+          "dependency": {
+            "sha256": "b6dbbe2f10198fd56ce2613945a45c7331f44d9bcfae1eb82bf5585c9151070a",
+            "size": 22,
+            "va": 4674560
+          },
+          "evidence": "immortal_ansi_string_b6dbbe2f10198fd56ce2613945a45c7331f44d9bcfae1eb82bf5585c9151070a",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "286a5100",
+          "native_target": 5335592,
+          "offset": 6,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210628,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "39eaeeff",
+          "native_target": 4215892,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 17,
+      "status": "full_pascal_exact",
+      "symbol": "GLSound.TGLBSoundEmitter.FriendlyName",
+      "unit": "GLSound",
+      "va": 5335564
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWBSoundEmitter",
+        "compiled_extent": 24,
+        "field_accesses": [],
+        "native_extent": 88,
+        "native_virtual_slot": 36
+      },
+      "code": "538bda8bc3ba34544700e89debf8ff5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f34004382a6f952be89e11aae323cae8c5acbc037a65e92138819d8e6ef9357f",
+      "compiled_upper": 4674648,
+      "compiled_va": 4674584,
+      "graph": {
+        "MAP_upper": 4674648,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": false,
+            "target": 4674612,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4210628,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 17
+      },
+      "indexed_bytes": 17,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        5,
+        1,
+        1
+      ],
+      "map_symbol": "GLSound.TGLBSoundEmitter.FriendlyDescription",
+      "name": "TGLBSoundEmitter.FriendlyDescription",
+      "native": "538bda8bc3ba546a5100e80deaeeff5bc3",
+      "native_chunks": [
+        {
+          "end": 5335625,
+          "start": 5335608
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5335625,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": false,
+            "target": 5335636,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215892,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 17
+      },
+      "native_sha256": "a56e3cb371a1385c4b5f591e8dc05a588d9798e55c6a438c1e1d6b128708db42",
+      "native_upper": 5335625,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4674612,
+          "dependency": {
+            "sha256": "1821dd0bbaa129168ad6812fe00a3f58a19d21380936fb8c4cc7ff55a27b7dda",
+            "size": 41,
+            "va": 4674604
+          },
+          "evidence": "immortal_ansi_string_1821dd0bbaa129168ad6812fe00a3f58a19d21380936fb8c4cc7ff55a27b7dda",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "546a5100",
+          "native_target": 5335636,
+          "offset": 6,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210628,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0deaeeff",
+          "native_target": 4215892,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 17,
+      "status": "full_pascal_exact",
+      "symbol": "GLSound.TGLBSoundEmitter.FriendlyDescription",
+      "unit": "GLSound",
+      "va": 5335608
+    },
+    {
+      "borrowed_layout": {
+        "callback": "WinMM stdcall with five DWORD arguments",
+        "parameters": "PCM pointer, byte length, sampling object"
+      },
+      "code": "53565783c4c88bf98bf28bd88d5424048bc7e83d01000068000003006a0068d08f42008d442410506aff8d44241450e8048fffff8974241c895c241833c089442428c744242c0100000033c0894424306a208d44241c508b44240850e8df8effff6a208d44241c508b44240850e8d68effff83c4385f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "89f9913a29c896f5b1be3368cab02cfe4b5d86ef140162ee38acf5538f8cd338",
+      "compiled_upper": 4362344,
+      "compiled_va": 4362220,
+      "graph": {
+        "MAP_upper": 4362344,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 4362560,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 0,
+            "relative": false,
+            "target": 4362192,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 48,
+            "read_width": 0,
+            "relative": true,
+            "target": 4333348,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 93,
+            "read_width": 0,
+            "relative": true,
+            "target": 4333356,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 110,
+            "read_width": 0,
+            "relative": true,
+            "target": 4333364,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            5
+          ],
+          [
+            35,
+            4
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            2
+          ],
+          [
+            42,
+            4
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            47,
+            5
+          ],
+          [
+            52,
+            4
+          ],
+          [
+            56,
+            4
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            62,
+            4
+          ],
+          [
+            66,
+            8
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            76,
+            4
+          ],
+          [
+            80,
+            2
+          ],
+          [
+            82,
+            4
+          ],
+          [
+            86,
+            1
+          ],
+          [
+            87,
+            4
+          ],
+          [
+            91,
+            1
+          ],
+          [
+            92,
+            5
+          ],
+          [
+            97,
+            2
+          ],
+          [
+            99,
+            4
+          ],
+          [
+            103,
+            1
+          ],
+          [
+            104,
+            4
+          ],
+          [
+            108,
+            1
+          ],
+          [
+            109,
+            5
+          ],
+          [
+            114,
+            3
+          ],
+          [
+            117,
+            1
+          ],
+          [
+            118,
+            1
+          ],
+          [
+            119,
+            1
+          ],
+          [
+            120,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 121
+      },
+      "indexed_bytes": 121,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        4,
+        2,
+        5,
+        5,
+        2,
+        5,
+        4,
+        1,
+        2,
+        4,
+        1,
+        5,
+        4,
+        4,
+        2,
+        4,
+        8,
+        2,
+        4,
+        2,
+        4,
+        1,
+        4,
+        1,
+        5,
+        2,
+        4,
+        1,
+        4,
+        1,
+        5,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "GLSoundFileObjects.PlayOnWaveOut",
+      "name": "PlayOnWaveOut",
+      "native": "53565783c4c88bf98bf28bd88d5424048bc7e83d01000068000003006a0068cc2f51008d442410506aff8d44241450e85cf9ffff8974241c895c241833c089442428c744242c0100000033c0894424306a208d44241c508b44240850e837f9ffff6a208d44241c508b44240850e82ef9ffff83c4385f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5320801,
+          "start": 5320680
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5320801,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 5321020,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 0,
+            "relative": false,
+            "target": 5320652,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 48,
+            "read_width": 0,
+            "relative": true,
+            "target": 5319032,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 93,
+            "read_width": 0,
+            "relative": true,
+            "target": 5319040,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 110,
+            "read_width": 0,
+            "relative": true,
+            "target": 5319048,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            5
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            5
+          ],
+          [
+            35,
+            4
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            2
+          ],
+          [
+            42,
+            4
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            47,
+            5
+          ],
+          [
+            52,
+            4
+          ],
+          [
+            56,
+            4
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            62,
+            4
+          ],
+          [
+            66,
+            8
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            76,
+            4
+          ],
+          [
+            80,
+            2
+          ],
+          [
+            82,
+            4
+          ],
+          [
+            86,
+            1
+          ],
+          [
+            87,
+            4
+          ],
+          [
+            91,
+            1
+          ],
+          [
+            92,
+            5
+          ],
+          [
+            97,
+            2
+          ],
+          [
+            99,
+            4
+          ],
+          [
+            103,
+            1
+          ],
+          [
+            104,
+            4
+          ],
+          [
+            108,
+            1
+          ],
+          [
+            109,
+            5
+          ],
+          [
+            114,
+            3
+          ],
+          [
+            117,
+            1
+          ],
+          [
+            118,
+            1
+          ],
+          [
+            119,
+            1
+          ],
+          [
+            120,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 121
+      },
+      "native_sha256": "1209d1feacc2eb95b2ba8ac634021697a4c3171e3ee33b00596d7d8c9bb1cfe9",
+      "native_upper": 5320801,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4362560,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3d010000",
+          "native_target": 5321020,
+          "offset": 19,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4362192,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "cc2f5100",
+          "native_target": 5320652,
+          "offset": 31,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4333348,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5cf9ffff",
+          "native_target": 5319032,
+          "offset": 48,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4333356,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "37f9ffff",
+          "native_target": 5319040,
+          "offset": 93,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4333364,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2ef9ffff",
+          "native_target": 5319048,
+          "offset": 110,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 121,
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.PlayOnWaveOut",
+      "unit": "GLSoundFileObjects",
+      "va": 5320680
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundSampling",
+        "compiled_extent": 20,
+        "field_accesses": [
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            4
+          ]
+        ],
+        "native_extent": 20,
+        "sampling_fields": [
+          {
+            "address": 5319283,
+            "default": 22050,
+            "get": {
+              "kind": "Field",
+              "value": 8
+            },
+            "index": -2147483648,
+            "name": "Frequency",
+            "set": {
+              "kind": "Field",
+              "value": 8
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          },
+          {
+            "address": 5319319,
+            "default": 1,
+            "get": {
+              "kind": "Field",
+              "value": 12
+            },
+            "index": -2147483648,
+            "name": "NbChannels",
+            "set": {
+              "kind": "Field",
+              "value": 12
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          },
+          {
+            "address": 5319356,
+            "default": 8,
+            "get": {
+              "kind": "Field",
+              "value": 16
+            },
+            "index": -2147483648,
+            "name": "BitsPerSample",
+            "set": {
+              "kind": "Field",
+              "value": 16
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          }
+        ]
+      },
+      "code": "53565784d2740883c4f0e845a4fdff8bf18bda8bf833d28bc7e8a2a0fdff897704c7470822560000c7470c01000000c74710080000008bc784db740fe86ba4fdff648f050000000083c40c8bc75f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "b81760c80bbf97f408b9a3f346013f145db8c8b87424fb6723c0b9eb51ece5c7",
+      "compiled_upper": 4362428,
+      "compiled_va": 4362344,
+      "graph": {
+        "afterconstruction": 4207892,
+        "allocation_guard": 4362347,
+        "classcreate": 4207804,
+        "end": 4362425,
+        "entry": 4362344,
+        "fs_unlink": 4362409,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "535657",
+        "saved_flag": "84db"
+      },
+      "indexed_bytes": 81,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        3,
+        7,
+        7,
+        7,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "GLSoundFileObjects.TGLSoundSampling.Create",
+      "name": "TGLSoundSampling.Create",
+      "native": "53565784d2740883c4f0e87918efff8bf18bda8bf833d28bc7e8c214efff897704c7470822560000c7470c01000000c74710080000008bc784db740fe89f18efff648f050000000083c40c8bc75f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5320885,
+          "start": 5320804
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 5320807,
+        "classcreate": 4212972,
+        "end": 5320885,
+        "entry": 5320804,
+        "fs_unlink": 5320869,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "535657",
+        "saved_flag": "84db"
+      },
+      "native_sha256": "723262795bb1512f649c82d220f50a6d3b29a1986b68d24ae607e91286f674f5",
+      "native_upper": 5320885,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4362359,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 5320819,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207804,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7918efff",
+          "native_target": 4212972,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c214efff",
+          "native_target": 4212036,
+          "offset": 26,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4362419,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 5320879,
+          "offset": 59,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207892,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9f18efff",
+          "native_target": 4213060,
+          "offset": 61,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "constructor",
+      "size": 81,
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.TGLSoundSampling.Create",
+      "unit": "GLSoundFileObjects",
+      "va": 5320804
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundSampling",
+        "compiled_extent": 20,
+        "field_accesses": [
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            4
+          ]
+        ],
+        "native_extent": 20,
+        "sampling_fields": [
+          {
+            "address": 5319283,
+            "default": 22050,
+            "get": {
+              "kind": "Field",
+              "value": 8
+            },
+            "index": -2147483648,
+            "name": "Frequency",
+            "set": {
+              "kind": "Field",
+              "value": 8
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          },
+          {
+            "address": 5319319,
+            "default": 1,
+            "get": {
+              "kind": "Field",
+              "value": 12
+            },
+            "index": -2147483648,
+            "name": "NbChannels",
+            "set": {
+              "kind": "Field",
+              "value": 12
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          },
+          {
+            "address": 5319356,
+            "default": 8,
+            "get": {
+              "kind": "Field",
+              "value": 16
+            },
+            "index": -2147483648,
+            "name": "BitsPerSample",
+            "set": {
+              "kind": "Field",
+              "value": 16
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          }
+        ]
+      },
+      "code": "8b50080faf50100faf500cc1ea038bc2c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "451fcee38cd10343d08af19c2b32aa2d6ce4e9081c82da481cbfcbe6f508313d",
+      "compiled_upper": 4362552,
+      "compiled_va": 4362532,
+      "graph": {
+        "MAP_upper": 4362552,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 17
+      },
+      "indexed_bytes": 17,
+      "instruction_sizes": [
+        3,
+        4,
+        4,
+        3,
+        2,
+        1
+      ],
+      "map_symbol": "GLSoundFileObjects.TGLSoundSampling.BytesPerSec",
+      "name": "TGLSoundSampling.BytesPerSec",
+      "native": "8b50080faf50100faf500cc1ea038bc2c3",
+      "native_chunks": [
+        {
+          "end": 5321009,
+          "start": 5320992
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5321009,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 17
+      },
+      "native_sha256": "451fcee38cd10343d08af19c2b32aa2d6ce4e9081c82da481cbfcbe6f508313d",
+      "native_upper": 5321009,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "profile": "ordinary",
+      "size": 17,
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.TGLSoundSampling.BytesPerSec",
+      "unit": "GLSoundFileObjects",
+      "va": 5320992
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundSampling",
+        "compiled_extent": 20,
+        "field_accesses": [
+          [
+            16,
+            4
+          ]
+        ],
+        "native_extent": 20,
+        "sampling_fields": [
+          {
+            "address": 5319283,
+            "default": 22050,
+            "get": {
+              "kind": "Field",
+              "value": 8
+            },
+            "index": -2147483648,
+            "name": "Frequency",
+            "set": {
+              "kind": "Field",
+              "value": 8
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          },
+          {
+            "address": 5319319,
+            "default": 1,
+            "get": {
+              "kind": "Field",
+              "value": 12
+            },
+            "index": -2147483648,
+            "name": "NbChannels",
+            "set": {
+              "kind": "Field",
+              "value": 12
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          },
+          {
+            "address": 5319356,
+            "default": 8,
+            "get": {
+              "kind": "Field",
+              "value": 16
+            },
+            "index": -2147483648,
+            "name": "BitsPerSample",
+            "set": {
+              "kind": "Field",
+              "value": 16
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          }
+        ]
+      },
+      "code": "8b4010c1e803c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1caa7ecd24f08a051d808b2d39dd465666087ad4029b0cafca8c654f75ef2f43",
+      "compiled_upper": 4362560,
+      "compiled_va": 4362552,
+      "graph": {
+        "MAP_upper": 4362560,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 7
+      },
+      "indexed_bytes": 7,
+      "instruction_sizes": [
+        3,
+        3,
+        1
+      ],
+      "map_symbol": "GLSoundFileObjects.TGLSoundSampling.BytesPerSample",
+      "name": "TGLSoundSampling.BytesPerSample",
+      "native": "8b4010c1e803c3",
+      "native_chunks": [
+        {
+          "end": 5321019,
+          "start": 5321012
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5321019,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 7
+      },
+      "native_sha256": "1caa7ecd24f08a051d808b2d39dd465666087ad4029b0cafca8c654f75ef2f43",
+      "native_upper": 5321019,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "profile": "ordinary",
+      "size": 7,
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.TGLSoundSampling.BytesPerSample",
+      "unit": "GLSoundFileObjects",
+      "va": 5321012
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundSampling",
+        "compiled_extent": 20,
+        "field_accesses": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ]
+        ],
+        "native_extent": 20,
+        "sampling_fields": [
+          {
+            "address": 5319283,
+            "default": 22050,
+            "get": {
+              "kind": "Field",
+              "value": 8
+            },
+            "index": -2147483648,
+            "name": "Frequency",
+            "set": {
+              "kind": "Field",
+              "value": 8
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          },
+          {
+            "address": 5319319,
+            "default": 1,
+            "get": {
+              "kind": "Field",
+              "value": 12
+            },
+            "index": -2147483648,
+            "name": "NbChannels",
+            "set": {
+              "kind": "Field",
+              "value": 12
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          },
+          {
+            "address": 5319356,
+            "default": 8,
+            "get": {
+              "kind": "Field",
+              "value": 16
+            },
+            "index": -2147483648,
+            "name": "BitsPerSample",
+            "set": {
+              "kind": "Field",
+              "value": 16
+            },
+            "stored": {
+              "kind": "Static",
+              "value": 1
+            },
+            "type": "Integer",
+            "type_ref": 4198532
+          }
+        ]
+      },
+      "code": "53568bda8bf08b4608894304668b460c6689430266c70301008bc6e8c4ffffff894308668b46106689430e66c7430c000466c7431012005e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "80bcf18627014d06537a4e50223bcb281419139ac75cffc466e684f6af4bbee2",
+      "compiled_upper": 4362620,
+      "compiled_va": 4362560,
+      "graph": {
+        "MAP_upper": 4362620,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4362532,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            35,
+            4
+          ],
+          [
+            39,
+            4
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            49,
+            6
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 58
+      },
+      "indexed_bytes": 58,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        2,
+        5,
+        3,
+        4,
+        4,
+        6,
+        6,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "GLSoundFileObjects.TGLSoundSampling.WaveFormat",
+      "name": "TGLSoundSampling.WaveFormat",
+      "native": "53568bda8bf08b4608894304668b460c6689430266c70301008bc6e8c4ffffff894308668b46106689430e66c7430c000466c7431012005e5bc3",
+      "native_chunks": [
+        {
+          "end": 5321078,
+          "start": 5321020
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5321078,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 5320992,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            35,
+            4
+          ],
+          [
+            39,
+            4
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            49,
+            6
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 58
+      },
+      "native_sha256": "80bcf18627014d06537a4e50223bcb281419139ac75cffc466e684f6af4bbee2",
+      "native_upper": 5321078,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4362532,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c4ffffff",
+          "native_target": 5320992,
+          "offset": 28,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 58,
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.TGLSoundSampling.WaveFormat",
+      "unit": "GLSoundFileObjects",
+      "va": 5321020
+    },
+    {
+      "borrowed_layout": {
+        "class_name": "TOSWSoundFile",
+        "compiled_extent": 16,
+        "field_accesses": [
+          [
+            12,
+            4
+          ]
+        ],
+        "native_extent": 16
+      },
+      "code": "535684d2740883c4f0e832a3fdff8bda8bf033d28bc6e8bdb2ffff8bceb201a15c8b4200e8c3feffff89460c8bc684db740fe861a3fdff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "ec7c9c3c97014026b5390a986a3a7d0ba34e7a18325473ce57a4c6c294382a53",
+      "compiled_upper": 4362692,
+      "compiled_va": 4362620,
+      "graph": {
+        "afterconstruction": 4207892,
+        "allocation_guard": 4362622,
+        "classcreate": 4207804,
+        "end": 4362690,
+        "entry": 4362620,
+        "fs_unlink": 4362675,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "indexed_bytes": 70,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        5,
+        5,
+        3,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "GLSoundFileObjects.TGLSoundFile.Create",
+      "name": "TGLSoundFile.Create",
+      "native": "535684d2740883c4f0e86617efff8bda8bf033d28bc6e8990bfbff8bceb201a1c8295100e8c3feffff89460c8bc684db740fe89517efff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 5321150,
+          "start": 5321080
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 5321082,
+        "classcreate": 4212972,
+        "end": 5321150,
+        "entry": 5321080,
+        "fs_unlink": 5321135,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "native_sha256": "953b9d21a30f294b65d7a4856662d00470f0d443137de8e75e11c6940ece9642",
+      "native_upper": 5321150,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4362634,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 5321094,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207804,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6617efff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4342868,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "990bfbff",
+          "native_target": 4996396,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4361052,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "c8295100",
+          "native_target": 5319112,
+          "offset": 32,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4362344,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c3feffff",
+          "native_target": 5320804,
+          "offset": 37,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4362685,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 5321145,
+          "offset": 49,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207892,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9517efff",
+          "native_target": 4213060,
+          "offset": 51,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "constructor",
+      "size": 70,
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.TGLSoundFile.Create",
+      "unit": "GLSoundFileObjects",
+      "va": 5321080
+    }
+  ],
+  "indexed_bytes": 562,
+  "module": "fast-sound-159",
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas": "01b2e921f0269b0b90e9655a5b80e6e867adf458f78ca7742e3bb4938cfb7044",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas": "9454a5b6fea6cc2a0539a2e3cfb95694ff44c4a1a8c7838a7086f59b92c4a4d7",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas": "5ebc8fa687be55881568342d1b81639811b076fad1530e41c7ab0b20b3ce146a",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas": "74cb654ab5a9af929c685064eca8e854410b27e82b55576e7584b683a8317f44",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas": "1a004d56523740ff7894d173704ef033574391d79cc62f13bdcbf16f43c77878",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.inc": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas": "726d44610d75ac3ffba002993bc6c9fe3ee649bb291c271d37c6f4363f0a0e36",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas": "34987fc81d6b5ebf74e1cefa36e4bb3f05622ea053d2196306a1fff7208f6c4e",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas": "7f63db2f37667c6e41c4116242cdf0a61fc1ed6e2bb0deab412478bd45cf2b39",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas": "ce91b07b2ec0928e3418ae1a550f159b33c15a7dee28c0c5f45ffe823b03038b",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryCatalogProbe.dpr": "16037fc9be9008f2a872c11a3a0af7fe952c37dee7e35b7ab11c38c4b4c6fcb0",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas": "c32f584f8d11639a0669339bbc500089ffa9aed5e8f73c34a730a3a5a64a8491",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas": "41872aece8ab68b951efaa87d2d66672e4e9be23860571a5511ad12546405492",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas": "48f9fe9906fc0a0436e82d9dd1c4b8269df388dac175e8fbdacfcf74b3ee03b6",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas": "04760a880c375ad5097f826de5f13ad0afb7463a6bd4733565a44f8216931b20",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas": "e0d5771f2cfe742a1d6014503833c101bed72c51e3886539fdfe5e0b2be0eaec",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas": "151ad147c238f769aa317d5d6642d15db4bf97cae53d019cb9020b03591f760b",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0",
+    "pascal-glscene-sound-159/GLCadencer.pas": "97e80bc2acbd4bc785d7078cc5fac6c944bfc8f3a627a942af0b50debb00da90",
+    "pascal-glscene-sound-159/GLSound.pas": "4bfb957ecff156783c52404117ba5d4dce529e344d6a924390894ca621102a4e",
+    "pascal-glscene-sound-159/GLSoundFileObjects.pas": "5bbcd7d7e4510d26157c0dfc08fc750e56fd7609ab6fbc821ea7c73deda2e960",
+    "pascal-glscene-sound-159/SoundProbe159.dpr": "84c070cf01ee7fc40548968adbc3efbcf0275d491e3d5d594afba26dec1323b1"
+  }
+}

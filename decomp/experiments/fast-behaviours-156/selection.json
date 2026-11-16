@@ -1,0 +1,341 @@
+{
+  "selected": [
+    {
+      "chunks": [
+        {
+          "end": 5629408,
+          "start": 5629364
+        }
+      ],
+      "edges": [
+        {
+          "compiled_class": "TGLStaticImposterBuilderCoronas",
+          "kind": "vmt_self_cell",
+          "native_class": "TOSWStaticImposterBuilderCoronas",
+          "native_va": 5620172
+        },
+        {
+          "kind": "named",
+          "native_va": 4212528,
+          "symbol": "System.@AsClass"
+        }
+      ],
+      "native_upper": 5629408,
+      "profile": "ordinary",
+      "size": 44,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCorona.SetSamples",
+      "va": 5629364
+    },
+    {
+      "chunks": [
+        {
+          "end": 5629531,
+          "start": 5629472
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4212972,
+          "symbol": "System.@ClassCreate"
+        },
+        {
+          "compiled_class": "TGLStaticImposterBuilderCorona",
+          "kind": "vmt_self_cell",
+          "native_class": "TOSWStaticImposterBuilderCorona",
+          "native_va": 5619864
+        },
+        {
+          "kind": "named",
+          "native_va": 4350276,
+          "symbol": "Classes.TOwnedCollection.Create"
+        },
+        {
+          "kind": "named",
+          "native_va": 4213060,
+          "symbol": "System.@AfterConstruction"
+        }
+      ],
+      "native_upper": 5629531,
+      "profile": "constructor",
+      "size": 59,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.Create",
+      "va": 5629472
+    },
+    {
+      "chunks": [
+        {
+          "end": 5629630,
+          "start": 5629612
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4349412,
+          "symbol": "Classes.TCollection.GetItem"
+        }
+      ],
+      "native_upper": 5629630,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.GetItems",
+      "va": 5629612
+    },
+    {
+      "chunks": [
+        {
+          "end": 5629651,
+          "start": 5629632
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4350168,
+          "symbol": "Classes.TCollection.Update"
+        }
+      ],
+      "native_upper": 5629651,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.Update",
+      "va": 5629632
+    },
+    {
+      "chunks": [
+        {
+          "end": 5629724,
+          "start": 5629652
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4212604,
+          "symbol": "System.@CallDynaInst"
+        },
+        {
+          "compiled_class": "TGLUpdateAbleComponent",
+          "kind": "vmt_self_cell",
+          "native_class": "TOSWUpdateAbleComponent",
+          "native_va": 8979012
+        },
+        {
+          "kind": "named",
+          "native_va": 4212492,
+          "symbol": "System.@IsClass"
+        }
+      ],
+      "native_upper": 5629724,
+      "profile": "ordinary",
+      "size": 72,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.NotifyChange",
+      "va": 5629652
+    },
+    {
+      "chunks": [
+        {
+          "end": 5629743,
+          "start": 5629724
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4349344,
+          "symbol": "Classes.TCollection.EndUpdate"
+        }
+      ],
+      "native_upper": 5629743,
+      "profile": "ordinary",
+      "size": 19,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.EndUpdate",
+      "va": 5629724
+    },
+    {
+      "chunks": [
+        {
+          "end": 5629792,
+          "start": 5629744
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4349404,
+          "symbol": "Classes.TCollection.GetCount"
+        },
+        {
+          "kind": "selected_body",
+          "native_va": 5629612,
+          "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.GetItems"
+        }
+      ],
+      "native_upper": 5629792,
+      "profile": "ordinary",
+      "size": 48,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.SampleCount",
+      "va": 5629744
+    },
+    {
+      "chunks": [
+        {
+          "end": 5629850,
+          "start": 5629792
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4349404,
+          "symbol": "Classes.TCollection.GetCount"
+        },
+        {
+          "kind": "selected_body",
+          "native_va": 5629612,
+          "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.GetItems"
+        }
+      ],
+      "native_upper": 5629850,
+      "profile": "ordinary",
+      "size": 58,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.PrepareSampleBaseIndices",
+      "va": 5629792
+    },
+    {
+      "chunks": [
+        {
+          "end": 5630346,
+          "start": 5630204
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4221820,
+          "symbol": "System.@DynArrayHigh"
+        }
+      ],
+      "native_upper": 5630346,
+      "profile": "ordinary",
+      "size": 142,
+      "symbol": "GLImposter.TGLStaticImposterBuilderCoronas.CoronaForElevationTangent",
+      "va": 5630204
+    },
+    {
+      "chunks": [
+        {
+          "end": 6231932,
+          "start": 6231800
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4375096,
+          "symbol": "Classes.TWriter.WriteInteger"
+        },
+        {
+          "kind": "named",
+          "native_va": 4373012,
+          "symbol": "Classes.TWriter.WriteBoolean"
+        },
+        {
+          "kind": "named",
+          "native_va": 4374756,
+          "symbol": "Classes.TWriter.WriteFloat"
+        }
+      ],
+      "native_upper": 6231932,
+      "profile": "ordinary",
+      "size": 132,
+      "symbol": "GLBehaviours.TGLDamping.WriteToFiler",
+      "va": 6231800
+    },
+    {
+      "chunks": [
+        {
+          "end": 6232014,
+          "start": 6231936
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4366368,
+          "symbol": "Classes.TReader.ReadInteger"
+        },
+        {
+          "kind": "named",
+          "native_va": 4363612,
+          "symbol": "Classes.TReader.ReadBoolean"
+        },
+        {
+          "kind": "named",
+          "native_va": 4365828,
+          "symbol": "Classes.TReader.ReadFloat"
+        }
+      ],
+      "native_upper": 6232014,
+      "profile": "ordinary",
+      "size": 78,
+      "symbol": "GLBehaviours.TGLDamping.ReadFromFiler",
+      "va": 6231936
+    },
+    {
+      "chunks": [
+        {
+          "end": 6232149,
+          "start": 6232016
+        }
+      ],
+      "edges": [],
+      "native_upper": 6232149,
+      "profile": "ordinary",
+      "size": 133,
+      "symbol": "GLBehaviours.TGLDamping.Calculate",
+      "va": 6232016
+    },
+    {
+      "chunks": [
+        {
+          "end": 6232793,
+          "start": 6232776
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4215892,
+          "symbol": "System.@LStrAsg"
+        }
+      ],
+      "native_upper": 6232793,
+      "profile": "ordinary",
+      "size": 17,
+      "symbol": "GLBehaviours.TGLBInertia.FriendlyName",
+      "va": 6232776
+    },
+    {
+      "chunks": [
+        {
+          "end": 6232837,
+          "start": 6232820
+        }
+      ],
+      "edges": [
+        {
+          "kind": "named",
+          "native_va": 4215892,
+          "symbol": "System.@LStrAsg"
+        }
+      ],
+      "native_upper": 6232837,
+      "profile": "ordinary",
+      "size": 17,
+      "symbol": "GLBehaviours.TGLBInertia.FriendlyDescription",
+      "va": 6232820
+    }
+  ]
+}

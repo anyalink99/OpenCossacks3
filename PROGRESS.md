@@ -2,7 +2,7 @@
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
 
-Состояние исходников: **16 ноября 2026**, после слоя параметров эффектов XObjectEffect (84 тела /5 000 indexed bytes).
+Состояние исходников: **16 ноября 2026**, итоговая контрольная точка перед перерывом.
 Счётчики сверены с [accepted ledger](recovery/accepted.json) 16 ноября.
 
 ## Конечная цель: сборка без фрагментов оригинального EXE
@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 9 809 | 1 015 168 | 33,869890413% |
+| Pascal в основной сборке | 9 832 | 1 017 317 | 33,941589279% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **9 889** | **1 019 994** | **34,030904246%** |
+| **Всего Pascal без повторов** | **9 912** | **1 022 143** | **34,102603113%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
-Дополнительно доказан **17 248 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **1 037 242 байт**. Внеиндексные байты исключены из процента.
-9 782 из 9 841 тел пересекают индекс; остальные имеют отдельное доказательство
+Дополнительно доказаны **17 385 байт вне индекса**. Полный объём доказанных
+Pascal-интервалов — **1 039 528 байт**. Внеиндексные байты исключены из процента.
+9 846 из 9 912 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -87,9 +87,7 @@ Pascal-исходниками. Перенос уже доказанного те
 | [Контакты групп](decomp/recovered/pascal-group-contacts-73/README.md), [геометрия](decomp/recovered/pascal-contact-geometry-75/README.md) | Чтение/создание выбранных контактов, дистанция; проверки выбранных функций из полного образа с реальной скалярной геометрией | Весь XGroup updater, естественное исполнение и lifetime |
 | [Библиотеки ассетов, этап83](decomp/recovered/pascal-asset-libraries-83/README.md) | 44 тела /3 559 indexed bytes: тайлы, corner-дескрипторы, XML-профиль распределения, animation-name setters, cliff assignment/сетка/материалы/очистка; точный полный baseline, две исходные правки и три CPU-фикстуры | Конструкторы, полные загрузчики библиотек, owning types, native lifetime и естественная загрузка/отрисовка; borrowed views не становятся самостоятельными объектами |
 | [Ресурсы воды, этап84](decomp/recovered/pascal-water-resources-84/README.md) | 13 тел /2 419 indexed bytes: lookup/clear, uniform names/defaults, material caches, передача параметров в runtime и условная отправка uniforms; исходная правка полного EXE и owned CPU-фикстура | Полный XML-loader, native GL/custom/shadow/lifetime и естественное rendering; схемы параметров переиспользованы, views остаются borrowed |
-| [Параметры эффектов XObjectEffect, 16 ноября](decomp/recovered/pascal-object-life-20261116/README.md) | 84 полных тела /5 000 indexed bytes: кадры, параметры, сериализация, callbacks, фильтр анимации и выбранные операции render-state; свежие Pascal/MAP/CFG/ABI/replay и отсутствие пересечений | Данные/VMT, owning lifetime, оставшиеся apply/restore и native services; source-edit и runtime нового слоя ещё не проверены |
 | [SynEdit](decomp/recovered/pascal-synedit78/README.md) | 169 выбранных тел; изменение tab policy в двух полных EXE и проверка чистых helpers | Интерактивный редактор, создание/разрушение native-объектов и исключения |
-| [Редактирование SynEdit, 15 ноября](decomp/recovered/pascal-synedit-editing-20261115/README.md) | Ещё 28 полных тел /5 289 indexed bytes: курсор, выделение, вставка столбцов, undo-состояние и отображение текста; оригинальные Pascal-исходники, полный MAP/CFG/ABI/replay и отсутствие пересечений | AddChange, данные/VMT/инициализация и owning lifetime остаются native; source-edit и интерактивные runtime-сценарии новой порции ещё не проверены |
 | [Native tools](decomp/recovered/pascal-native-tools78/README.md) | Таблица клавиш и выбранные manager readers, 3 тела; правка полного EXE | Поиск/владение native managers и естественное исполнение |
 | [Script state API, этап80](decomp/recovered/pascal-script-state-80/README.md) | 502 полных тела /50 560 indexed bytes; объектные, групповые, player/GUI API в общей сборке; полный EXE и правка 12 callbacks в CPU fixtures | Native VM/GUI, owning lifetime и естественные игровые кадры |
 | [Map/track/terrain, этап81](decomp/recovered/pascal-script-map-81/README.md) | 308 полных тел /50 112 indexed bytes; карта, граф путей, рельеф, вода, AI-регионы; полный EXE и правка 12 тел в CPU fixtures | Оставшиеся native services/data/VMT, owning lifetime, естественная игра и rendering |
@@ -100,7 +98,7 @@ Pascal-исходниками. Перенос уже доказанного те
 
 | [Политика и обновление GUI cursor](decomp/recovered/pascal-gui-cursor-scalars/README.md) | Восемь полных тел /402 indexed bytes; scalar API, поиск в каталоге, attachment и Refresh; Pascal/MAP/CFG/replay, полный baseline и правка одного branch byte; 102 scalar и76 связанных source CPU вызовов на политику | Native host/material/visibility services, VMT/data, owning lifetime и rendering; настоящая игра и функции из mapped EXE этим стендом не исполнялись |
 
-| [Быстрый точный проход](decomp/recovered/FAST_RECOVERY_20261115.md) | 1 820 новых Pascal-тел /131 359 indexed bytes в 66 слоях. Свежие source/MAP/CFG/replay, ABI и ownership proofs | Новые пачки доказаны в рабочих клонах; для публикации — сохранность входов и один текущий полный EXE. Повторное исполнение старых proofs и behavior/edit fixtures по поручению пропущено. Native data/VMT/lifetime остаются открыты |
+| [Быстрый точный проход](decomp/recovered/FAST_RECOVERY_20261115.md) | Закрыт контрольной точкой 34,102603113%: все готовые пачки подключены, новые Pascal/MAP/CFG/replay proofs сохранены | Перед публикацией — сохранность входов и один текущий полный EXE. Повторное исполнение готовых proofs и исторических suites не выполняется; runtime/edit стадии остаются pending. Native data/VMT/lifetime остаются открыты |
 
 Импорт моделей, навигация, OSW, списки, ресурсы и другие принятые объёмы
 перечислены со ссылками в [истории восстановления](docs/RECOVERY_HISTORY.md).
