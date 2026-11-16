@@ -1,0 +1,166 @@
+{
+  "scope": "compile and static PE inspection only; no native execution",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "dll_sha256": "7bc23a6f6ca89e2bd21950d5c9361c3ff59fd6bb01250c0a740669c049f19432",
+  "exports": {
+    "CaptureDescriptorSize": 14636,
+    "ContextEipOffset": 14684,
+    "ContextPointerOffset": 14644,
+    "ContextPrefixSize": 14676,
+    "CoreCapture": 13840,
+    "CoreConfigure": 13664,
+    "CoreDrain": 14248,
+    "CoreDropped": 14564,
+    "CoreStop": 14512,
+    "SequenceHighOffset": 14660
+  },
+  "layout_probes": {
+    "CaptureDescriptorSize": [
+      {
+        "va": 4208940,
+        "bytes": "b874000000",
+        "op": "mov",
+        "args": "eax, 0x74"
+      },
+      {
+        "va": 4208945,
+        "bytes": "c3",
+        "op": "ret",
+        "args": ""
+      }
+    ],
+    "ContextPointerOffset": [
+      {
+        "va": 4208948,
+        "bytes": "83c48c",
+        "op": "add",
+        "args": "esp, -0x74"
+      },
+      {
+        "va": 4208951,
+        "bytes": "8d442458",
+        "op": "lea",
+        "args": "eax, [esp + 0x58]"
+      },
+      {
+        "va": 4208955,
+        "bytes": "8bd4",
+        "op": "mov",
+        "args": "edx, esp"
+      },
+      {
+        "va": 4208957,
+        "bytes": "2bc2",
+        "op": "sub",
+        "args": "eax, edx"
+      },
+      {
+        "va": 4208959,
+        "bytes": "83c474",
+        "op": "add",
+        "args": "esp, 0x74"
+      },
+      {
+        "va": 4208962,
+        "bytes": "c3",
+        "op": "ret",
+        "args": ""
+      }
+    ],
+    "SequenceHighOffset": [
+      {
+        "va": 4208964,
+        "bytes": "83c48c",
+        "op": "add",
+        "args": "esp, -0x74"
+      },
+      {
+        "va": 4208967,
+        "bytes": "8d442470",
+        "op": "lea",
+        "args": "eax, [esp + 0x70]"
+      },
+      {
+        "va": 4208971,
+        "bytes": "8bd4",
+        "op": "mov",
+        "args": "edx, esp"
+      },
+      {
+        "va": 4208973,
+        "bytes": "2bc2",
+        "op": "sub",
+        "args": "eax, edx"
+      },
+      {
+        "va": 4208975,
+        "bytes": "83c474",
+        "op": "add",
+        "args": "esp, 0x74"
+      },
+      {
+        "va": 4208978,
+        "bytes": "c3",
+        "op": "ret",
+        "args": ""
+      }
+    ],
+    "ContextPrefixSize": [
+      {
+        "va": 4208980,
+        "bytes": "b8cc000000",
+        "op": "mov",
+        "args": "eax, 0xcc"
+      },
+      {
+        "va": 4208985,
+        "bytes": "c3",
+        "op": "ret",
+        "args": ""
+      }
+    ],
+    "ContextEipOffset": [
+      {
+        "va": 4208988,
+        "bytes": "81c434ffffff",
+        "op": "add",
+        "args": "esp, 0xffffff34"
+      },
+      {
+        "va": 4208994,
+        "bytes": "8d8424b8000000",
+        "op": "lea",
+        "args": "eax, [esp + 0xb8]"
+      },
+      {
+        "va": 4209001,
+        "bytes": "8bd4",
+        "op": "mov",
+        "args": "edx, esp"
+      },
+      {
+        "va": 4209003,
+        "bytes": "2bc2",
+        "op": "sub",
+        "args": "eax, edx"
+      },
+      {
+        "va": 4209005,
+        "bytes": "81c4cc000000",
+        "op": "add",
+        "args": "esp, 0xcc"
+      },
+      {
+        "va": 4209011,
+        "bytes": "c3",
+        "op": "ret",
+        "args": ""
+      }
+    ]
+  },
+  "source_hashes": {
+    "CaptureCore.pas": "d5d43df26c3fe9215de86a0ea46a071a0741c3b1a38e597e5ed75f13a5bcb351",
+    "CaptureCoreProbe.dpr": "334bded92938c5333d717cd42d986705969042d2377d5a340a5fbf2b879e5161",
+    "DiagnosticsABI.pas": "492eb260f019657630d4a506deb2a452990a274305ba972c8b2eba037f8a1973"
+  }
+}
