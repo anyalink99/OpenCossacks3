@@ -62,8 +62,15 @@ def main():
    at=method['address']; slot=cls['vmt']+method['offset']; header=cls['vmt_header']
    valid=(header==cls['vmt']-76 and int.from_bytes(image_bytes(native,header,4),'little')==cls['vmt'] and int.from_bytes(image_bytes(native,slot,4),'little')==at and reloc.get(slot)==3)
    if valid:vmt.setdefault(at,[]).append({'class':cls['name'],'vmt':cls['vmt'],'header':header,'slot':slot,'offset':method['offset'],'relocation':'HIGHLOW','header_self_pointer_verified':True,'slot_value_verified':True})
- for q in survey['entries']:
-  va=q['va'];assert (q['symbol'],va) in idr_set;entry={'root_va':va,'symbol':q['symbol'],'entry_evidence':'tracked IDR named entry; VMT evidence is recorded separately','vmt_entry_evidence':vmt.get(va,[]),'in_index':str(va) in index,'accepted_root':any(x['va']==va for x in ledger['functions'])}
+ pool=list(survey['entries']);seen={q['va'] for q in pool}; accepted_ranges=merge(r for row in ledger['functions'] for r in row['ranges'])
+ idr_by_va={}
+ for name,va in idr_rows:idr_by_va.setdefault(va,[]).append(name)
+ for va in sorted(vmt):
+  sec=native.get_section_by_rva(va-native.OPTIONAL_HEADER.ImageBase)
+  if va in seen or not sec or not(sec.Characteristics & 0x20000000) or overlaps([[va,va+1]],global_index) or overlaps([[va,va+1]],accepted_ranges):continue
+  names=idr_by_va.get(va,[]);pool.append({'va':va,'symbol':names[0] if names else None,'pool':'unindexed_vmt'})
+ for q in pool:
+  va=q['va'];assert q['symbol'] is None or (q['symbol'],va) in idr_set;entry={'root_va':va,'symbol':q['symbol'],'entry_evidence':'tracked IDR named entry; VMT evidence is recorded separately' if q['symbol'] else 'VMT entry only; no IDR name', 'pool':q.get('pool','network_survey'), 'idr_names':idr_by_va.get(va,[]),'vmt_entry_evidence':vmt.get(va,[]),'in_index':str(va) in index,'accepted_root':any(x['va']==va for x in ledger['functions'])}
   sec=native.get_section_by_rva(va-native.OPTIONAL_HEADER.ImageBase)
   if not sec or not(sec.Characteristics & 0x20000000):entry.update(status='deferred',reason='entry not in executable section');entries.append(entry);continue
   upper=min(va+4096,native.OPTIONAL_HEADER.ImageBase+sec.VirtualAddress+sec.Misc_VirtualSize)
@@ -78,15 +85,14 @@ def main():
      elif not va<=i.operands[0].imm<va+len(code):ext_jumps.append(hex(i.operands[0].imm & 0xffffffff))
    span=[[va,va+len(code)]];index_overlap=overlaps(span,global_index)
    accepted_overlap=[{'root_va':r['va'],'ranges':overlaps(span,r['ranges'])} for r in ledger['functions'] if overlaps(span,r['ranges'])]
-   entry.update(status='deferred',reason='CFG profile closed under bounded search, but entry ownership, incoming edges, shared tails, external transfers and nonreturn call behavior require independent evidence',candidate_cfg={'range':span[0],'size':len(code),'sha256':sha(code),'profile':'graph_link.recovery','search_horizon':upper,'instruction_count':len(ins),'external_jumps':ext_jumps,'direct_calls':calls,'indirect_transfers':indirect,'index_overlaps':index_overlap,'accepted_overlaps':accepted_overlap,'other_idr_labels_in_span':[{'symbol':name,'va':at} for name,at in idr_rows if va<=at<va+len(code) and (name,at)!=(q['symbol'],va)]},proved_ranges=[])
+   entry.update(status='deferred',reason='CFG profile closed under bounded search, but entry ownership, incoming edges, shared tails, external transfers and nonreturn call behavior require independent evidence',candidate_cfg={'range':span[0],'size':len(code),'sha256':sha(code),'code_hex':code.hex(),'profile':'graph_link.recovery','search_horizon':upper,'instruction_count':len(ins),'instructions':[{'va':i.address,'size':i.size,'mnemonic':i.mnemonic,'operands':i.op_str} for i in ins],'external_jumps':ext_jumps,'direct_calls':calls,'indirect_transfers':indirect,'index_overlaps':index_overlap,'accepted_overlaps':accepted_overlap,'other_idr_labels_in_span':[{'symbol':name,'va':at} for name,at in idr_rows if va<=at<va+len(code) and (name,at)!=(q['symbol'],va)]},proved_ranges=[])
   except (ValueError,AssertionError,KeyError,IndexError) as e:entry.update(status='deferred',reason='existing CFG profile did not close: '+str(e),proved_ranges=[])
   entries.append(entry)
- # Scan direct transfers from all decodable frozen indexed chunks. This is a
- # scoped observation; it does not claim globally complete incoming xrefs.
+ # Decode indexed instructions once; retain sorted direct targets and sites.
  strong=[q for q in entries if q.get('candidate_cfg') and q['vmt_entry_evidence']]
  ranges=sorted((q['candidate_cfg']['range'][0],q['candidate_cfg']['range'][1],q) for q in strong)
  md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32);md.detail=True
- incoming={q['root_va']:[] for q in strong};undecoded=[];scanned=0
+ targets={};undecoded=[];scanned=0
  for va,owner in index.items():
   for chunk in owner['chunks']:
    a,b=chunk['start'],chunk['end']
@@ -97,19 +103,31 @@ def main():
    for i in ins:
     if (i.group(capstone.CS_GRP_CALL) or i.group(capstone.CS_GRP_JUMP)) and len(i.operands)==1 and i.operands[0].type==X86_OP_IMM:
      target=i.operands[0].imm & 0xffffffff
-     for lo,hi,q in ranges:
-      if lo<=target<hi:incoming[q['root_va']].append({'instruction_va':i.address,'target':target,'indexed_owner':int(va),'into_interior':target!=lo})
+     targets.setdefault(target,[]).append({'instruction_va':i.address,'target':target,'indexed_owner':int(va)})
+ target_keys=sorted(targets);vmt_keys=sorted(vmt)
  for lo,hi,q in ranges:
-  c=q['candidate_cfg']; inner_vmt=[{'va':at,'slots':slots} for at,slots in vmt.items() if lo<at<hi]
-  refs=incoming[q['root_va']];interior=[x for x in refs if x['into_interior']]
+  c=q['candidate_cfg']; inner_vmt=[{'va':at,'slots':vmt[at]} for at in vmt_keys[bisect.bisect_right(vmt_keys,lo):bisect.bisect_left(vmt_keys,hi)]]
+  refs=[dict(x,into_interior=(t!=lo)) for t in target_keys[bisect.bisect_left(target_keys,lo):bisect.bisect_left(target_keys,hi)] for x in targets[t]];interior=[x for x in refs if x['into_interior']]
   q['indexed_incoming_scan']={'scanned_bytes':scanned,'undecoded_chunks':undecoded,'direct_transfers':refs,'vmt_entries_into_interior':inner_vmt,'scope':'Frozen indexed chunks only; unindexed code and undecoded chunks are not covered.'}
-  if not any(c[k] for k in ('external_jumps','index_overlaps','accepted_overlaps','other_idr_labels_in_span')) and not interior and not inner_vmt:
+  if q['idr_names'] and not any(c[k] for k in ('external_jumps','index_overlaps','accepted_overlaps','other_idr_labels_in_span')) and not interior and not inner_vmt:
    if not c['direct_calls'] and not c['indirect_transfers']:
     q['status']='proposed_vmt_cfg_owner';q['reason']='Validated VMT entry and complete contiguous terminal CFG; no calls, external jumps, known overlaps, or observed interior entry. Unindexed incoming references remain unknown.'
    else:
     q['status']='conditional_vmt_cfg_candidate';q['reason']='Validated VMT entry and contiguous terminal CFG without known conflicts; proposed extent is conditional on the listed direct and indirect calls returning. Nonreturn behavior and unindexed incoming references remain unresolved.'
- report={'schema':1,'input_sha256':hashes,'accepted_proof_source_sha256':proof_hashes,'capstone_version':capstone.__version__,'method':'Accepted ledger range differences against union of frozen index chunks; search horizon is a limit, not a boundary. Survey IDR names alone cannot establish function extent. No native candidates promoted on decoder closure alone.','accepted_outside':{'entries':rows,'outside_bytes':sum(q['outside_bytes'] for q in rows),'kind_counts':dict(Counter(q['kind'] for q in rows))},'candidates':entries,'candidate_status_counts':dict(Counter(q['status'] for q in entries))}
+ # Reject both sides of overlapping candidate extents, including when one side
+ # had already been deferred for a different reason.
+ closed=sorted((q['candidate_cfg']['range'][0],q['candidate_cfg']['range'][1],q) for q in entries if 'candidate_cfg' in q)
+ for i,(a,b,q) in enumerate(closed):
+  for c,d,r in closed[i+1:]:
+   if c>=b:break
+   if a<d:
+    q.setdefault('candidate_extent_conflicts',[]).append({'root_va':c,'range':[max(a,c),min(b,d)]})
+    r.setdefault('candidate_extent_conflicts',[]).append({'root_va':a,'range':[max(a,c),min(b,d)]})
+ for q in entries:
+  if q.get('candidate_extent_conflicts') and q['status'] in ('proposed_vmt_cfg_owner','conditional_vmt_cfg_candidate'):
+   q['status']='deferred';q['reason']='Candidate CFG extent overlaps another candidate owner; resolve aliases/shared tails before proposing ownership.'
+ report={'schema':1,'input_sha256':hashes,'accepted_proof_source_sha256':proof_hashes,'capstone_version':capstone.__version__,'method':'Accepted ledger range differences against union of frozen index chunks; search horizon is a limit, not a boundary. All executable VMT roots outside accepted and index were examined, alongside the network survey. Survey IDR names alone cannot establish function extent. No native candidates promoted on decoder closure alone.','accepted_outside':{'entries':rows,'outside_bytes':sum(q['outside_bytes'] for q in rows),'kind_counts':dict(Counter(q['kind'] for q in rows))},'candidates':entries,'candidate_pool_counts':dict(Counter(q['pool'] for q in entries)),'candidate_status_counts':dict(Counter(q['status'] for q in entries))}
  proposal={'schema':1,'status':'review_only_not_applied','input_sha256':hashes,'ranges':[{'root_va':q['root_va'],'kind':q['kind'],'ranges':q['outside_all_index_ranges'],'proof_sources':q['proof_sources'],'other_index_owner_overlaps':q['other_index_owner_overlaps']} for q in rows], 'new_native_candidates':[{'root_va':q['root_va'],'range':q['candidate_cfg']['range'],'status':q['status'],'reason':q['reason']} for q in entries if q['status'] in ('proposed_vmt_cfg_owner','conditional_vmt_cfg_candidate')], 'rule':'Existing accepted proof ranges are evidence for an owner-aware extension after independent ownership/conflict audit; VMT/CFG proposed owners and conditional call-dependent candidates are review proposals, not source credit; unindexed incoming completeness remains unknown.'}
  for name,value in [('report.json',report),('index-extension-proposal.json',proposal)]: (HERE/name).write_text(json.dumps(value,indent=2,sort_keys=True)+'\n',encoding='utf8')
- print(json.dumps({'accepted_entries':len(rows),'outside_bytes':report['accepted_outside']['outside_bytes'],'kinds':report['accepted_outside']['kind_counts'],'survey_candidates':len(entries),'status':report['candidate_status_counts']}))
+ print(json.dumps({'accepted_entries':len(rows),'outside_bytes':report['accepted_outside']['outside_bytes'],'kinds':report['accepted_outside']['kind_counts'],'candidates':len(entries),'status':report['candidate_status_counts']}))
 if __name__=='__main__':main()
