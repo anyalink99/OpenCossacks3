@@ -25,6 +25,7 @@ MODULE = 'rtl-streaming-20261116'
 AMBIGUOUS = frozenset({
     'SysUtils.FileSeek', 'SysUtils.TryStrToFloat', 'SysUtils.GetTime',
     'TypInfo.GetStrProp', 'TypInfo.SetStrProp',
+    'TypInfo.GetPropInfo',
     'TypInfo.GetInterfaceProp', 'TypInfo.SetInterfaceProp',
     'Classes.TList.Error', 'Classes.TStream.Seek',
     'Classes.TWriter.WriteInteger',
@@ -34,7 +35,8 @@ read = lambda p: json.loads(Path(p).read_bytes())
 
 def inputs():
     paths = {D/p for p in read(D/'experiments/fast-rtl-123/inputs-sha256.json')}
-    paths.update([D/'experiments/fast-rtl-123/proof.json', EXP/'verify.py', EXP/'selection.json', EXP/'required-named-symbols.json', EXP/'.gitattributes'])
+    paths.update([D/'experiments/fast-rtl-123/proof.json', D/'experiments/fast-classes-141/native-identities.map',
+                  EXP/'verify.py', EXP/'selection.json', EXP/'required-named-symbols.json', EXP/'.gitattributes'])
     for module in list(sys.modules.values()):
         value = getattr(module, '__file__', None)
         if value:
@@ -48,11 +50,12 @@ def named_bindings(names, bindings, native):
     # Keep the equality assertion for every registered ABI pair. Unrelated
     # overloaded destructor aliases are outside this batch's call graph.
     required = set(read(EXP/'required-named-symbols.json'))
-    assert len(required) == 75
+    assert len(required) == 81
     identities = (D/'experiments/fast-rtl-123/native-identities.map').read_text(encoding='latin1')
+    identities += '\n' + (D/'experiments/fast-classes-141/native-identities.map').read_text(encoding='latin1')
     byname, byva = {}, {}
     for symbol, addr in re.findall(r'^ 0001:[0-9A-Fa-f]{8} (.*?)_([0-9A-Fa-f]{8})$', identities, re.M):
-        if '.sub_' in symbol or not symbol.lower().startswith(('classes.','sysutils.','typinfo.')):
+        if '.sub_' in symbol or not (symbol.lower().startswith(('classes.','sysutils.','typinfo.')) or symbol.lower()=='system.@wstrfromlstr'):
             continue
         va = int(addr,16)
         byname.setdefault(symbol.lower(),set()).add(va)
@@ -71,7 +74,7 @@ def named_bindings(names, bindings, native):
             bindings[at] = va
             independent[at] = dict(symbol=symbol,compiled_va=at,native_va=va,
                                    native_owner=sorted(byva[va]),prefix_sha256=sha(image_bytes(native,va,16)),
-                                   basis='Independent exact IDR name and unique Delphi MAP symbol; original typed source retained; no source credit')
+                                   basis='Independent exact IDR name and Delphi MAP symbol; no source credit')
     return independent, byva
 
 def source_ownership(rows, compiled, text, owners):
@@ -102,13 +105,12 @@ def source_ownership(rows, compiled, text, owners):
 def ownership(rows,index,manifest):
     spans=sorted((q['va'],q['va']+q['size']) for q in rows)
     vas={q['va']for q in rows}
-    assert len(rows)==len(vas)==67 and sum(q['indexed_bytes']for q in rows)==5035
-    assert sum(q['size']for q in rows)==5112 and all(b<=c for (a,b),(c,d)in zip(spans,spans[1:]))
+    assert len(rows)==len(vas)==66 and sum(q['indexed_bytes']for q in rows)==5061
+    assert sum(q['size']for q in rows)==5138 and all(b<=c for (a,b),(c,d)in zip(spans,spans[1:]))
     overlap=lambda lo,hi:any(lo<b and a<hi for a,b in spans)
     for va,record in index['ranges'].items():
         if int(va)not in vas:assert not any(overlap(p['start'],p['end'])for p in record['chunks'])
     for layer in [manifest['pascal'],*manifest['pascal_layers']]:
-        if layer.get('origin')=='stock_dcu':continue  # Compiler library links have no Pascal source credit.
         if layer.get('module')!=MODULE:assert not any(overlap(q['va'],q['va']+q['size'])for q in layer['functions'])
     for q in read(ROOT/'recovery/accepted.json')['functions']:
         if q['va']in vas:assert 'decomp/experiments/'+MODULE+'/proof.json'in q['proof_sources']
@@ -118,7 +120,7 @@ def produce():
     historical,compiled,native,index,names,bindings,out,cfg=old.run()
     text=(out/old.UNIT/'build/RTLProbe123.map').read_text()
     selection=read(EXP/'selection.json')
-    assert len(selection)==67 and len({q['va']for q in selection})==67
+    assert len(selection)==66 and len({q['va']for q in selection})==66
     unique=unique_names(map_entries(text,compiled))
     ambiguous={q['symbol']for q in selection if unique.get(canonical(q['symbol']))!=q['compiled_va']}
     assert ambiguous==AMBIGUOUS,sorted(ambiguous)
@@ -179,7 +181,7 @@ def produce():
     report=dict(schema=1,module=MODULE,functions=rows,
                 native_boundaries=named,prior_native_boundaries=old_evidence,
                 pins=historical['pins'],sources={q['path']:q['sha256']for q in next(x for x in old.base.p.inputs()[2]['pascal_layers']if x.get('module')=='fast-rtl-123')['sources']},
-                accepted_count=67,indexed_bytes=5035,full_native_bytes=5112,outside_index_bytes=77,
+                accepted_count=66,indexed_bytes=5061,full_native_bytes=5138,outside_index_bytes=77,
                 source_edit_completed=False,behavior_tested=False,full_image_tested=False)
     return json.loads(ENC(report)),native
 
@@ -196,13 +198,16 @@ def install(report,native,write):
         # A unique MAP name remains the preferred build-time lookup.
         if q['symbol'] not in AMBIGUOUS:row['map_symbol']=q['symbol']
         functions.append(row)
-    layer.update(module=MODULE,origin='recovered_pascal',claim='67 unclaimed original Classes/SysUtils/TypInfo Pascal methods; 5035 indexed and 77 separately owned finally bytes; ASM excluded, runtime pending',
+    layer.update(module=MODULE,origin='recovered_pascal',claim='66 unclaimed original Classes/SysUtils/TypInfo Pascal methods; 5061 indexed and 77 separately owned finally bytes; ASM and stock DCU overlaps excluded, runtime pending',
                  functions=functions)
     found=[q for q in manifest['pascal_layers']if q.get('module')==MODULE]
     if write:
         assert not found
         manifest['pascal_layers'].append(layer)
-        path.write_bytes(ENC(manifest))
+        temporary=path.with_name('project.rtl-streaming.tmp')
+        assert not temporary.exists()
+        temporary.write_bytes(ENC(manifest))
+        temporary.replace(path)
     else:assert found==[layer]
 
 def main():
@@ -215,6 +220,6 @@ def main():
         assert not (EXP/'proof.json').exists()
         (EXP/'proof.json').write_bytes(ENC(report));(EXP/'inputs-sha256.json').write_bytes(ENC(before))
     else:assert report==read(EXP/'proof.json')
-    print(json.dumps(dict(passed=True,fresh_compilation=True,functions=67,indexed_bytes=5035,outside_index_bytes=77)),flush=True)
+    print(json.dumps(dict(passed=True,fresh_compilation=True,functions=66,indexed_bytes=5061,outside_index_bytes=77)),flush=True)
 
 if __name__=='__main__':main()
