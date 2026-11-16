@@ -9,6 +9,14 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## VCL controls — 16 ноября 2026
+
+Добавлены **27 оригинальных Pascal-тел / 2 371 indexed byte** в StdCtrls,
+Buttons, ExtCtrls, Grids и Themes. Свежие компиляция и строгие
+Pascal/MAP/CFG/ABI/relocation/replay proofs проверяют установленные интервалы.
+Именованные native зависимости остаются без source credit; редактирование и
+поведение не проверялись. [Граница API и воспроизведение](../decomp/experiments/terra-vcl-20261116-c/GUIDE.md).
+
 ## Forms, Controls and ComCtrls — 16 ноября 2026
 
 Добавлены **78 оригинальных Pascal-тел / 8 064 indexed bytes** и **27 байт
