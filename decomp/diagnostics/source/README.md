@@ -42,7 +42,8 @@ python tools/diagnostics_workflow.py run A -- python decomp/diagnostics/source/v
 ```
 
 Initial guarded attempt on 2026-11-16 refused with `stale_base` before tests ran:
-remote main advanced during work. Integrate that upstream revision before retry.
+remote main advanced during work. Upstream `a4b1f2ae` was subsequently merged
+without conflicts; the repeated guarded run passed all **10 tests**.
 The cases cover forged markers, repeat/mod identities, zero-length outcomes,
 boundaries, explicit nested/resume events, transformed anchors, actual-input
 mismatch, atomic refusal, raw byte preservation and a synthetic A -> B -> D chain.
