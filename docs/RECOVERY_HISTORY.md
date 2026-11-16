@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Игровые обработчики collision — 16 ноября 2026
+
+Два соседних обработчика game object script API восстановлены из Pascal и
+подключены к основной сборке: **2 тела /127 unique indexed bytes**. Строгий
+native/MAP/CFG/ABI/link replay proof прошёл для обоих; исходные VMT и методы
+дочернего объекта остаются native boundaries. Обработчик LOD с нестандартным
+входом через EBX и вложенный root-handle callback не засчитаны. Общий ledger:
+**10 169 тел /1 047 706 indexed bytes = 34,955482644%**, ещё 18 158 вне индекса.
+Общий полный EXE и изменённое поведение относятся к следующему checkpoint.
+[Доказательства и границы](../decomp/experiments/game-object-handles-20261116/README.md).
+
 ## Delphi RTL: streaming, strings and properties — 16 ноября 2026
 
 После интеграции обновлённого `main` добавлены **66 исходных Pascal-тел /5 061
