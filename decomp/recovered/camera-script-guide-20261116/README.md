@@ -1,8 +1,8 @@
 # Скриптовые API камеры, 16 ноября 2026
 
 Это дополнение к историческому [руководству камеры](../CAMERA.md). В основную
-сборку включены 35 новых Pascal callback-тел / 1 797 уникальных индексированных
-байт. Всего у камеры теперь 94 доказанных тела: 93 тела в слоях камеры и уже
+сборку включены 48 новых Pascal callback-тел / 2 100 уникальных индексированных
+байт. Всего у камеры теперь 107 доказанных тел: 106 тел в слоях камеры и уже
 учтённый `GetCameraInfoManager` из другого слоя. Принятие нового callback
 означает точное совпадение Pascal/MAP/CFG/ABI/link replay; поведение правки
 этих script API в игре отдельно не проверялось.
@@ -15,6 +15,7 @@
 | [CameraInfoRecords.pas](../pascal-camera-info-records-20261116/CameraInfoRecords.pas) | Ограничения и free rotation record | 4 native callback-тела |
 | [CameraFocalScene.pas](../pascal-camera-focal-scene-20261116/CameraFocalScene.pas) | Focal length, scene scale, frustum quadrangle | 5 native callback-тел |
 | [CameraMark.pas](../pascal-camera-mark-20261116/CameraMark.pas) | Движение/поворот к метке и autoraycast | 10 native callback-тел |
+| [CameraControls.pas](../pascal-camera-controls-20261116/CameraControls.pas) | Progress, wheel flags, mouse speed/factor, handles, event distance | 13 native callback-тел |
 
 Новые классы в этих единицах — заимствованные представления engine-owned
 объектов. Их compiler VMT не устанавливается. Нельзя создавать, удалять или
@@ -30,6 +31,10 @@ credit: у первого 16-байтный вектор и другой пор�
 исходника/типов, затем пробовать связывать уже принятые реализации через явные
 символы. Нельзя считать эти native границы устранёнными по наличию Pascal
 декларации или compiler-only заглушки.
+
+`SetCameraEventWheelDelta` (`00601060`) также отложен: текущий Pascal probe
+разошёлся по ветвлению и стеку FPU. Его 139 байт остаются native и не входят
+в 2 100 байт нового покрытия камеры.
 
 Путь правки: измените Pascal-единицу, выполните её `verify.py` через
 `tools/recovery.py run` под claim, затем `camera_contract.py` и единый

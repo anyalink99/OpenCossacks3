@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Управление камерой и колесо мыши — 16 ноября 2026
+
+Тринадцать script callbacks progress, wheel flags, mouse speed/factor,
+handles и event distance включены в основную сборку: **13 тел /303 unique
+indexed bytes**. Свежие Pascal/MAP/CFG/ABI/link replay proofs и
+`camera_contract.py` (105 layout checks) прошли. Native lookup и setters
+остались явными границами; `SetCameraEventWheelDelta` не зачтён после
+несовпадения машинного тела. Локальный ledger: **10 350 тел /1 056 259 indexed
+bytes = 35,240843464%**. Поведение правки в игре пока не проверялось.
+[Доказательства и границы](../decomp/experiments/camera-controls-20261116/README.md).
+
 ## Движение камеры к метке — 16 ноября 2026
 
 Десять script callbacks скорости, режимов маркера и autoraycast включены в
