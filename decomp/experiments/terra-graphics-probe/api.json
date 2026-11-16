@@ -1,0 +1,254 @@
+[
+  {
+    "va": 4395896,
+    "symbol": "Graphics.StringToColor",
+    "size": 33,
+    "indexed_bytes": 33,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4397576,
+    "symbol": "Graphics.TFont.SetHandle",
+    "size": 33,
+    "indexed_bytes": 33,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4399496,
+    "symbol": "Graphics.TCanvas.Create",
+    "size": 190,
+    "indexed_bytes": 190,
+    "profile": "constructor"
+  },
+  {
+    "va": 4403108,
+    "symbol": "Graphics.GDIError",
+    "size": 168,
+    "indexed_bytes": 156,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4403276,
+    "symbol": "Graphics.GDICheck",
+    "size": 16,
+    "indexed_bytes": 16,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4405052,
+    "symbol": "Graphics.PaletteFromDIBColorTable",
+    "size": 161,
+    "indexed_bytes": 161,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4405216,
+    "symbol": "Graphics.PaletteToDIBColorTable",
+    "size": 81,
+    "indexed_bytes": 81,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4410240,
+    "symbol": "Graphics.TClipboardFormats.Create",
+    "size": 125,
+    "indexed_bytes": 125,
+    "profile": "constructor"
+  },
+  {
+    "va": 4410712,
+    "symbol": "Graphics.TPicture.Create",
+    "size": 63,
+    "indexed_bytes": 63,
+    "profile": "constructor"
+  },
+  {
+    "va": 4410876,
+    "symbol": "Graphics.TPicture.ForceType",
+    "size": 98,
+    "indexed_bytes": 98,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4411772,
+    "symbol": "Graphics.TPicture.SupportsClipboardFormat",
+    "size": 22,
+    "indexed_bytes": 22,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4412592,
+    "symbol": "Graphics.TPicture.DefineProperties",
+    "size": 58,
+    "indexed_bytes": 58,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4413664,
+    "symbol": "Graphics.TMetafile.ReadData",
+    "size": 107,
+    "indexed_bytes": 107,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4415172,
+    "symbol": "Graphics.TMetafile.WriteData",
+    "size": 128,
+    "indexed_bytes": 128,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4416404,
+    "symbol": "Graphics.TBitmapCanvas.Create",
+    "size": 60,
+    "indexed_bytes": 60,
+    "profile": "constructor"
+  },
+  {
+    "va": 4420236,
+    "symbol": "Graphics.TBitmap.Changing",
+    "size": 33,
+    "indexed_bytes": 33,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4420284,
+    "symbol": "Graphics.TBitmap.Dormant",
+    "size": 113,
+    "indexed_bytes": 113,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4420992,
+    "symbol": "Graphics.TBitmap.FreeImage",
+    "size": 99,
+    "indexed_bytes": 99,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4421120,
+    "symbol": "Graphics.TBitmap.GetCanvas",
+    "size": 69,
+    "indexed_bytes": 69,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4421288,
+    "symbol": "Graphics.TBitmap.GetMaskHandle",
+    "size": 18,
+    "indexed_bytes": 18,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4421336,
+    "symbol": "Graphics.TBitmap.GetPalette",
+    "size": 18,
+    "indexed_bytes": 18,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4421592,
+    "symbol": "Graphics.TBitmap.GetTransparentColor",
+    "size": 69,
+    "indexed_bytes": 69,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4421672,
+    "symbol": "Graphics.TBitmap.DIBNeeded",
+    "size": 115,
+    "indexed_bytes": 115,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4422188,
+    "symbol": "Graphics.TBitmap.MaskHandleNeeded",
+    "size": 96,
+    "indexed_bytes": 96,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4422284,
+    "symbol": "Graphics.TBitmap.PaletteNeeded",
+    "size": 184,
+    "indexed_bytes": 184,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4422468,
+    "symbol": "Graphics.TBitmap.LoadFromClipboardFormat",
+    "size": 132,
+    "indexed_bytes": 132,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4424416,
+    "symbol": "Graphics.TBitmap.ReadStream",
+    "size": 110,
+    "indexed_bytes": 110,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4425036,
+    "symbol": "Graphics.TBitmap.SetHeight",
+    "size": 81,
+    "indexed_bytes": 81,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4425120,
+    "symbol": "Graphics.TBitmap.SetMonochrome",
+    "size": 125,
+    "indexed_bytes": 125,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4425820,
+    "symbol": "Graphics.TBitmap.SetTransparentColor",
+    "size": 77,
+    "indexed_bytes": 77,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4426688,
+    "symbol": "Graphics.TBitmap.ReleaseHandle",
+    "size": 51,
+    "indexed_bytes": 51,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4427296,
+    "symbol": "Graphics.TIcon.GetHandle",
+    "size": 18,
+    "indexed_bytes": 18,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4427356,
+    "symbol": "Graphics.TIcon.HandleNeeded",
+    "size": 120,
+    "indexed_bytes": 120,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4427956,
+    "symbol": "Graphics.TIcon.SetHandle",
+    "size": 23,
+    "indexed_bytes": 23,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4428644,
+    "symbol": "Graphics.TPatternManager.AllocPattern",
+    "size": 178,
+    "indexed_bytes": 161,
+    "profile": "ordinary"
+  },
+  {
+    "va": 4429200,
+    "symbol": "Graphics.AllocPatternBitmap",
+    "size": 54,
+    "indexed_bytes": 54,
+    "profile": "ordinary"
+  }
+]
