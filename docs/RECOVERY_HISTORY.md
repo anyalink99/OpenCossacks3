@@ -9,6 +9,30 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## VCL controls — 16 ноября 2026
+
+Добавлены **27 оригинальных Pascal-тел / 2 371 indexed byte** в StdCtrls,
+Buttons, ExtCtrls, Grids и Themes. Свежие компиляция и строгие
+Pascal/MAP/CFG/ABI/relocation/replay proofs проверяют установленные интервалы.
+Именованные native зависимости остаются без source credit; редактирование и
+поведение не проверялись. [Граница API и воспроизведение](../decomp/experiments/terra-vcl-20261116-c/GUIDE.md).
+
+## Forms, Controls and ComCtrls — 16 ноября 2026
+
+Добавлены **78 оригинальных Pascal-тел / 8 064 indexed bytes** и **27 байт
+вне индекса**. Свежая компиляция и строгие Pascal/MAP/CFG/ABI/relocation/replay
+proofs проверяют установленные интервалы. Именованные native зависимости
+остаются без source credit; проверки редактирования и поведения остаются pending.
+[Граница API и воспроизведение](../decomp/experiments/terra-vcl-20261116-b/GUIDE.md).
+
+## Forms hint activation — 16 ноября 2026
+
+Добавлены два оригинальных Pascal-тела Forms, **1 173 indexed bytes** и
+**14 байт вне индекса**. Свежие компиляция, MAP, CFG, ABI, relocation и
+replay proof охватывают целые тела. Независимо названные native вызовы
+остаются границами без повторного зачёта; GUI runtime и проверка правки
+остаются pending. [Руководство и воспроизведение](../decomp/experiments/terra-vcl-20261116/GUIDE.md).
+
 ## Delphi RTL: streaming, strings and properties — 16 ноября 2026
 
 После интеграции обновлённого `main` добавлены **66 исходных Pascal-тел /5 061
