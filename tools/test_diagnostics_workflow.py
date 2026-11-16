@@ -158,6 +158,49 @@ class DiagnosticsWorkflow(unittest.TestCase):
         self.ra.mutate(change, 'fixture incompatible board')
         self.refusal('workflow_version', self.wb.take, 'A0', 'b')
 
+    def test_coordinator_migration_needs_offer_and_exact_checkpoint(self):
+        self.refusal('handoff_not_open', self.wb.adopt, 'new-coordinator')
+        self.accept_g0()
+        accepted = copy.deepcopy(self.wa.status()['tasks']['G0'])
+        task = self.wa.take('B0', 'integrator')['claim']
+        unrelated = self.ra.claim('integrator', 'separate native work', self.ra.targets(['00401000']))
+        offer = self.wa.handoff(['B0'], 'Move diagnostic work to another computer')
+        self.refusal('handoff_not_integrated', self.wb.adopt, 'new-coordinator')
+        fixture.git(self.b, 'fetch', str(self.a), 'main')
+        fixture.git(self.b, 'merge', '--ff-only', 'FETCH_HEAD')
+        adopted = self.wb.adopt('new-coordinator')
+        self.assertNotEqual(offer['from_claim'], adopted['coordinator_claim'])
+        self.refusal('handoff_not_open', self.wa.adopt, 'old-coordinator')
+        self.refusal('not_owner', self.wa.handoff, [], 'old token must not work')
+        self.wb.take('B0', 'new-coordinator')
+        state, board, _ = self.wb.snapshot()
+        self.assertEqual(accepted['submission'], board['tasks']['G0']['submission'])
+        claims = {r['id']: r for r in state['claims']}
+        self.assertEqual('released', claims[task['id']]['status'])
+        self.assertEqual('active', claims[unrelated['id']]['status'])
+        self.assertFalse(self.rb.token_path(offer['from_claim']).exists())
+
+    def test_handoff_cannot_release_foreign_task_and_is_atomic(self):
+        mine = self.wa.take('B0', 'integrator')['claim']
+        self.wb.take('A0', 'worker')
+        self.refusal('not_owner', self.wb.handoff, [], 'pretend coordinator')
+        self.refusal('not_owner', self.wa.handoff, ['B0', 'A0'], 'cannot transfer worker token')
+        state, board, _ = self.wa.snapshot()
+        self.assertEqual('active', board['tasks']['B0']['status'])
+        self.assertEqual('active', next(r for r in state['claims'] if r['id'] == mine['id'])['status'])
+        self.assertNotIn('coordinator_handoff', board)
+
+    def test_adopt_race_has_one_coordinator(self):
+        self.wa.handoff([], 'race fixture')
+        processes = [subprocess.Popen([sys.executable, str(CLI), '--repo', str(repo),
+                                       'adopt', '--actor', repo.name],
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                     for repo in (self.a, self.b)]
+        results = [(p.returncode, out, err) for p in processes
+                   for out, err in [p.communicate(timeout=60)]]
+        self.assertEqual([0, 2], sorted(r[0] for r in results), results)
+        self.assertIn('handoff_not_open', ''.join(r[2] for r in results))
+
 
 if __name__ == '__main__':
     unittest.main()

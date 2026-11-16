@@ -247,6 +247,59 @@ class Workflow:
         # This is a cooperative guard, not a sandbox or a runtime authorization.
         return self.repo.run(task['claim'], command)
 
+    def handoff(self, tasks, explanation):
+        """Owner-authorized move to another clone, without transporting secrets."""
+        explanation = note(explanation)
+        require(not self.repo.dirty(), 'dirty_worktree', 'Commit the portable checkpoint before handoff')
+        require(len(tasks) == len(set(tasks)), 'duplicate_task', 'List each task once')
+        checkpoint = self.repo.rev()
+
+        def apply(state, base, accepted):
+            board = self.board(state)
+            coordinator = self.coordinator(state, board)
+            selected = []
+            for key in tasks:
+                task = self.task(board, key)
+                require(task['status'] in ('active', 'blocked'), 'wrong_status',
+                        'Only active/blocked work can be requeued for migration: ' + key)
+                selected.append((key, task, self.claim_row(state, task['claim'])))
+            # Validate every owner before mutating anything. Foreign task/VA
+            # claims and accepted work are never released by this operation.
+            for key, task, claim in selected:
+                claim.update(status='released', finished_at=now(), reason=explanation)
+                self.event(task, 'handoff', note=explanation, claim=claim['id'], checkpoint=checkpoint)
+                task.update(status='planned', claim=None)
+            coordinator.update(status='released', finished_at=now(), reason=explanation)
+            offer = dict(status='open', offered_at=now(), from_claim=coordinator['id'],
+                         checkpoint=checkpoint, branch=self.repo.git('branch', '--show-current').stdout.strip(),
+                         tasks=list(tasks), note=explanation)
+            board['coordinator_handoff'] = offer
+            board.setdefault('coordinator_history', []).append(dict(action='handoff', **copy.deepcopy(offer)))
+            return offer
+        return self.repo.mutate(apply, 'Offer diagnostics coordinator handoff')
+
+    def adopt(self, actor):
+        require(not self.repo.dirty(), 'dirty_worktree', 'Use a committed checkout for adoption')
+        row = self.capability(actor, 'Diagnostics coordinator', [PREFIX + 'coordinator'])
+
+        def apply(state, base, accepted):
+            board = self.board(state)
+            offer = board.get('coordinator_handoff', {})
+            require(offer.get('status') == 'open', 'handoff_not_open',
+                    'Current coordinator must explicitly offer handoff first')
+            old = next((r for r in state['claims'] if r['id'] == board['coordinator_claim']), None)
+            require(old is not None and old['status'] == 'released' and old['id'] == offer['from_claim'],
+                    'handoff_inconsistent', 'Previous coordinator was not released by this offer')
+            require(self.repo.git('merge-base', '--is-ancestor', offer['checkpoint'], 'HEAD', check=False).returncode == 0,
+                    'handoff_not_integrated', 'Fetch and merge handoff checkpoint ' + offer['checkpoint'])
+            claim = self.register(state, base, accepted, row)
+            board['coordinator_claim'] = claim['id']
+            offer.update(status='adopted', adopted_at=now(), to_claim=claim['id'], actor=actor,
+                         clone=str(self.repo.root))
+            board.setdefault('coordinator_history', []).append(dict(action='adopt', **copy.deepcopy(offer)))
+            return dict(coordinator_claim=claim['id'], handoff=offer)
+        return self.repo.mutate(apply, 'Adopt diagnostics coordinator handoff')
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -255,6 +308,10 @@ def main(argv=None):
     commands = parser.add_subparsers(dest='action', required=True)
     init = commands.add_parser('init'); init.add_argument('--actor', required=True)
     commands.add_parser('status'); commands.add_parser('next')
+    handoff = commands.add_parser('handoff')
+    handoff.add_argument('--tasks', nargs='*', choices=TASKS, default=[])
+    handoff.add_argument('--note', required=True)
+    adopt = commands.add_parser('adopt'); adopt.add_argument('--actor', required=True)
     take = commands.add_parser('take'); take.add_argument('task', choices=TASKS)
     take.add_argument('--actor', required=True)
     for action in ('renew', 'block', 'resume', 'submit', 'accept', 'return', 'release'):
@@ -275,6 +332,10 @@ def main(argv=None):
                           scope=result['scope'], bootstrap_commit=result['bootstrap_commit'])
     elif args.action == 'take':
         result = flow.take(args.task, args.actor)
+    elif args.action == 'handoff':
+        result = flow.handoff(args.tasks, args.note)
+    elif args.action == 'adopt':
+        result = flow.adopt(args.actor)
     elif args.action == 'run':
         command = args.command[1:] if args.command[:1] == ['--'] else args.command
         if command and command[0].lower() in ('python', 'python.exe'):
