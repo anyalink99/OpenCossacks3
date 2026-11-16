@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Клиенты публичного LAN-сервера — 16 ноября 2026
+
+Тринадцать Pascal callback-тел поиска клиента и ID-обёрток статистики включены в
+основную сборку: **13 тел /390 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs прошли. Native readiness и by-index
+getter остаются границами без source credit. Четыре числовых by-index getter
+отложены из-за отдельного try/except handler; их claims освобождены.
+Локальный ledger: **10 282 тела /1 052 936 indexed bytes = 35,129975464%**.
+Полный EXE и edited behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/game-lan-client-20261116/README.md).
+
 ## Выгрузка и запросы игровых звуков — 16 ноября 2026
 
 Пять Pascal callback-тел для sound source, библиотеки и ambient-потоков включены в

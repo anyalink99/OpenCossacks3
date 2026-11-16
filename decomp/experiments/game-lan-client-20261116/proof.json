@@ -1,0 +1,3199 @@
+{
+  "accepted_count": 13,
+  "behavior_tested": false,
+  "full_image_tested": false,
+  "full_native_bytes": 390,
+  "functions": [
+    {
+      "code": "558bece8d8fbffff8b404c8b406ce881fcffff84c07418e8c4fbffff8b404c8b406c8b407c8b5508e8effbffffeb0383c8ff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "ac265b37e90aa3a77f08f1b2b3c1965033efc1bcc05751f2779999929589269f",
+      "compiled_va": 4227572,
+      "graph": {
+        "MAP_upper": 4227628,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226516,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226696,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227619,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226516,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226576,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227622,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            28,
+            3
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            37,
+            3
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            3
+          ],
+          [
+            50,
+            1
+          ],
+          [
+            51,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 54
+      },
+      "indexed_bytes": 54,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        3,
+        5,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        3,
+        5,
+        2,
+        3,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientIndexByClientID",
+      "name": "LanPublicServerGetClientIndexByClientID",
+      "native": "558bece8a40608008b404c8b406ce81520f3ff84c07418e8900608008b404c8b406c8b407c8b5508e887e2f2ffeb0383c8ff5dc20400",
+      "native_chunks": [
+        {
+          "end": 6836942,
+          "start": 6836888
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6836942,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 5993152,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836935,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 5977420,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836938,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            28,
+            3
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            37,
+            3
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            3
+          ],
+          [
+            50,
+            1
+          ],
+          [
+            51,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 54
+      },
+      "native_sha256": "9c61a156e3580df9779c1e6a466cbc032e738350e9c35d7b1b8a0896fe2d12cc",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226516,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a4060800",
+          "native_target": 7362884,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226696,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1520f3ff",
+          "native_target": 5993152,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227619,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "18",
+          "native_target": 6836935,
+          "offset": 22,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226516,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "90060800",
+          "native_target": 7362884,
+          "offset": 24,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226576,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "87e2f2ff",
+          "native_target": 5977420,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227622,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03",
+          "native_target": 6836938,
+          "offset": 46,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 54,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientIndexByClientID",
+      "va": 6836888
+    },
+    {
+      "code": "558bece8a0fbffff8b404c8b406ce849fcffff84c07418e88cfbffff8b404c8b406c8b407c8b5508e8f3fbffffeb0383c8ff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f0d3b2d7fa09c69a03832df48d872043f4b02b149ec4e8664f2e0e948075ff52",
+      "compiled_va": 4227628,
+      "graph": {
+        "MAP_upper": 4227684,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226516,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226696,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227675,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226516,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226636,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227678,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            28,
+            3
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            37,
+            3
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            3
+          ],
+          [
+            50,
+            1
+          ],
+          [
+            51,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 54
+      },
+      "indexed_bytes": 54,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        3,
+        5,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        3,
+        5,
+        2,
+        3,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientIndexByClientNick",
+      "name": "LanPublicServerGetClientIndexByClientNick",
+      "native": "558bece86c0608008b404c8b406ce8dd1ff3ff84c07418e8580608008b404c8b406c8b407c8b5508e87fe2f2ffeb0383c8ff5dc20400",
+      "native_chunks": [
+        {
+          "end": 6836998,
+          "start": 6836944
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6836998,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 5993152,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836991,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 5977468,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836994,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            28,
+            3
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            37,
+            3
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            3
+          ],
+          [
+            50,
+            1
+          ],
+          [
+            51,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 54
+      },
+      "native_sha256": "f09d741d72b23d7147abf4ba45809fb3916d288a6ea70b968471f0d7978adb4d",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226516,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6c060800",
+          "native_target": 7362884,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226696,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dd1ff3ff",
+          "native_target": 5993152,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227675,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "18",
+          "native_target": 6836991,
+          "offset": 22,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226516,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "58060800",
+          "native_target": 7362884,
+          "offset": 24,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226636,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7fe2f2ff",
+          "native_target": 5977468,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227678,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03",
+          "native_target": 6836994,
+          "offset": 46,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 54,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientIndexByClientNick",
+      "va": 6836944
+    },
+    {
+      "code": "558bec8b450850e884ffffff50e84efcffff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "789f7e154b4546807f5365e6331ecffa96c6dbeaa91e65ef286e2bd5e7e0f3f0",
+      "compiled_va": 4227684,
+      "graph": {
+        "MAP_upper": 4227708,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226756,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientGamesPlayedByClientID",
+      "name": "LanPublicServerGetClientGamesPlayedByClientID",
+      "native": "558bec8b450850e84004000050e872ffffff5dc20400",
+      "native_chunks": [
+        {
+          "end": 6835810,
+          "start": 6835788
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6835810,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 6835664,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "9aa556c163722513407c3f5d56dc1bb119321ce2899e3642b04755537e15ac49",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "40040000",
+          "native_target": 6836888,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226756,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "72ffffff",
+          "native_target": 6835664,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientGamesPlayedByClientID",
+      "va": 6835788
+    },
+    {
+      "code": "558bec8b450850e86cffffff50e87afcffff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "692a23cb23fdbb8b9bc373f4481ab8578f77d5b4a0a276cd1eed8ee08b4e3ed9",
+      "compiled_va": 4227708,
+      "graph": {
+        "MAP_upper": 4227732,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226824,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientGamesWinByClientID",
+      "name": "LanPublicServerGetClientGamesWinByClientID",
+      "native": "558bec8b450850e8ac03000050e872ffffff5dc20400",
+      "native_chunks": [
+        {
+          "end": 6835958,
+          "start": 6835936
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6835958,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 6835812,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "e966dd50b52b79c34935d7754112b7777335eabe4973876817235e6f0edb969c",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ac030000",
+          "native_target": 6836888,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226824,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "72ffffff",
+          "native_target": 6835812,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientGamesWinByClientID",
+      "va": 6835936
+    },
+    {
+      "code": "558bec8b450850e854ffffff50e8a6fcffff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "b2178b2b49b2862f764b2da3e89796fd901ad54e7ba01ef343b49d5febf8692d",
+      "compiled_va": 4227732,
+      "graph": {
+        "MAP_upper": 4227756,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226892,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientScoreByClientID",
+      "name": "LanPublicServerGetClientScoreByClientID",
+      "native": "558bec8b450850e8a405000050e872ffffff5dc20400",
+      "native_chunks": [
+        {
+          "end": 6835454,
+          "start": 6835432
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6835454,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 6835308,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "500eb674a05bb052ec264905fa84510be3ae4196ac0e0939f40a19808094bf5e",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a4050000",
+          "native_target": 6836888,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226892,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "72ffffff",
+          "native_target": 6835308,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientScoreByClientID",
+      "va": 6835432
+    },
+    {
+      "code": "558bec8b450850e83cffffff50e8d2fcffff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "2941a56ee454e1bf0c5b1c1e9d3643d78876f992691b5e34f68cb3335c83e5c1",
+      "compiled_va": 4227756,
+      "graph": {
+        "MAP_upper": 4227780,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226960,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientPingtimeByClientID",
+      "name": "LanPublicServerGetClientPingtimeByClientID",
+      "native": "558bec8b450850e8c801000050e85effffff5dc20400",
+      "native_chunks": [
+        {
+          "end": 6836442,
+          "start": 6836420
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6836442,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836276,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "23e1b059509dd2c2783cfcae0f3ac0622b395c03d444ad22821d26d1abcf37aa",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c8010000",
+          "native_target": 6836888,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226960,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5effffff",
+          "native_target": 6836276,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientPingtimeByClientID",
+      "va": 6836420
+    },
+    {
+      "code": "558bec8b450c50e824ffffff508b450850e8fafcffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "36b2e565463a7d376335c702e6414ea2b15a941effd242af232224760feb07de",
+      "compiled_va": 4227780,
+      "graph": {
+        "MAP_upper": 4227808,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227028,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        3,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientCountryByClientID",
+      "name": "LanPublicServerGetClientCountryByClientID",
+      "native": "558bec8b450c50e8b8060000508b450850e86affffff5dc20800",
+      "native_chunks": [
+        {
+          "end": 6835182,
+          "start": 6835156
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6835182,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 6835028,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "c7da6762af2dd0d3529ed9c9f04e2a813f61b72a1128c322d9808053ef0ab9cb",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b8060000",
+          "native_target": 6836888,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227028,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6affffff",
+          "native_target": 6835028,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientCountryByClientID",
+      "va": 6835156
+    },
+    {
+      "code": "558bec8b450c50e808ffffff508b450850e822fdffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "aa9248b94e22572e95499d2bceab76db88b387b7c7e55c130a5501642b1db73d",
+      "compiled_va": 4227808,
+      "graph": {
+        "MAP_upper": 4227836,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227096,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        3,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientInfoByClientID",
+      "name": "LanPublicServerGetClientInfoByClientID",
+      "native": "558bec8b450c50e874020000508b450850e86affffff5dc20800",
+      "native_chunks": [
+        {
+          "end": 6836274,
+          "start": 6836248
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6836274,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836120,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "8d440f02db4c637390ca62e64925be37d3d6f1097d34b8e7526c50d0ccf68b21",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "74020000",
+          "native_target": 6836888,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227096,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6affffff",
+          "native_target": 6836120,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientInfoByClientID",
+      "va": 6836248
+    },
+    {
+      "code": "558bec8b450c508b450850e8e8feffff50e8d2fdffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "7d0ce776fc8ca0d08f172caf4c3028bf7b1cceeabbffa8ef84e1b080cb4ac6c4",
+      "compiled_va": 4227836,
+      "graph": {
+        "MAP_upper": 4227864,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227300,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        3,
+        1,
+        5,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientInfoToParserByClientID",
+      "name": "LanPublicServerGetClientInfoToParserByClientID",
+      "native": "558bec8b450c508b450850e8ec07000050e846ffffff5dc20800",
+      "native_chunks": [
+        {
+          "end": 6834870,
+          "start": 6834844
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6834870,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 6834680,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "beba49d1d5046b547f1ba202e82ae65584ec8fe803a072c97689346febdeedd2",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ec070000",
+          "native_target": 6836888,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227300,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "46ffffff",
+          "native_target": 6834680,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientInfoToParserByClientID",
+      "va": 6834844
+    },
+    {
+      "code": "558bec8b450c50e8d0feffff508b450850e82efdffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "97374c43bee88fd6ba98c9a9a689fb1af01471de3525ee6cb45fe079a1bc1ec6",
+      "compiled_va": 4227864,
+      "graph": {
+        "MAP_upper": 4227892,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227164,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        3,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientLastGamePlayedByClientID",
+      "name": "LanPublicServerGetClientLastGamePlayedByClientID",
+      "native": "558bec8b450c50e810030000508b450850e866ffffff5dc20800",
+      "native_chunks": [
+        {
+          "end": 6836118,
+          "start": 6836092
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6836118,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 6835960,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "f78fe8bacd91fe969ed192bf0efb9722442a568ebdc498413d6912dce4a2c39c",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10030000",
+          "native_target": 6836888,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227164,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "66ffffff",
+          "native_target": 6835960,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientLastGamePlayedByClientID",
+      "va": 6836092
+    },
+    {
+      "code": "558bec8b450c50e8b4feffff508b450850e856fdffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "c8d63b8dff486e1b94af9fef8e706c60fada8f93368b2e48a86150d9344adaa3",
+      "compiled_va": 4227892,
+      "graph": {
+        "MAP_upper": 4227920,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227232,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        5,
+        1,
+        3,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientNickByClientID",
+      "name": "LanPublicServerGetClientNickByClientID",
+      "native": "558bec8b450c50e854070000508b450850e86affffff5dc20800",
+      "native_chunks": [
+        {
+          "end": 6835026,
+          "start": 6835000
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6835026,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 6834872,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "e06fad20634b26a720fa99bdd3ba9957b752381237084bb5c78dadf6bfea4232",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "54070000",
+          "native_target": 6836888,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227232,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6affffff",
+          "native_target": 6834872,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientNickByClientID",
+      "va": 6835000
+    },
+    {
+      "code": "558bec8b450c508b450850e8c8fdffff50e806feffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "e09bac76079a6bb4fdd0aa8f7027a40dc65b4d185bb3466b0605d398afbeab58",
+      "compiled_va": 4227920,
+      "graph": {
+        "MAP_upper": 4227948,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227368,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227436,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        3,
+        1,
+        5,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetSessionInfoToParserByClientID",
+      "name": "LanPublicServerGetSessionInfoToParserByClientID",
+      "native": "558bec8b450c508b450850e87801000050e846ffffff5dc20800",
+      "native_chunks": [
+        {
+          "end": 6836634,
+          "start": 6836608
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6836634,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 6837000,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "090520cce85e76c37023629a12613dcdb2f85f011d13004680cd73d1ae485df2",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227368,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "78010000",
+          "native_target": 6837000,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227436,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "46ffffff",
+          "native_target": 6836444,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetSessionInfoToParserByClientID",
+      "va": 6836608
+    },
+    {
+      "code": "558bec8b4518508b4514508b4510508b450c508b450850e86cfeffff50e822feffff5dc21400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d4fc464f223320c01e2ea0c8ef738ae0535dc737c44717118584c72f79fabdd5",
+      "compiled_va": 4227948,
+      "graph": {
+        "MAP_upper": 4227988,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227504,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 38
+      },
+      "indexed_bytes": 38,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1,
+        5,
+        1,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "LanClient.LanPublicServerGetClientStatesByClientID",
+      "name": "LanPublicServerGetClientStatesByClientID",
+      "native": "558bec8b4518508b4514508b4510508b450c508b450850e8d404000050e836ffffff5dc21400",
+      "native_chunks": [
+        {
+          "end": 6835662,
+          "start": 6835624
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6835662,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 6836888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 6835456,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 38
+      },
+      "native_sha256": "25732350a1cd0d6c737f1b3d97a20badf612b2739bea0d8f87f07e62ad84a5dc",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d4040000",
+          "native_target": 6836888,
+          "offset": 24,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227504,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "36ffffff",
+          "native_target": 6835456,
+          "offset": 30,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 38,
+      "status": "full_pascal_exact",
+      "symbol": "LanClient.LanPublicServerGetClientStatesByClientID",
+      "va": 6835624
+    }
+  ],
+  "indexed_bytes": 390,
+  "layouts": [
+    {
+      "class_name": "TPublicServerView",
+      "compiled_vmt": 4226496,
+      "native_owning_lifetime_verified": false,
+      "source_borrowed_extent": 128,
+      "source_vmt_installed": false
+    }
+  ],
+  "module": "game-lan-client-20261116",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 7362884,
+      "prefix_sha256": "101449974e28f859296233a069ed0c3b75c6085489f960f9d2a5219dca6a17f0",
+      "source_credit": 0,
+      "symbol": "LanClient.GetDMScriptRoot"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6835028,
+      "prefix_sha256": "32854cae497597536162580c16c022bc45641ea3ed998e36f59fb6b550e98beb",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientCountryByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6835664,
+      "prefix_sha256": "6ad2bd510329043f08120c329e79b877460026420f6c0282c4d78c0cee1e3490",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientGamesPlayedByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6835812,
+      "prefix_sha256": "5e35b3cb2b4a9dee665a9a2a1d85d5f4ce6b654d7f7d0b5dd8f68094b7c706af",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientGamesWinByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6836120,
+      "prefix_sha256": "71725bba41060d364bfc92deb31bc963aad1611bfb2b8db259659c3e9a9df3ac",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientInfoByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6834680,
+      "prefix_sha256": "51b1b0f21d636d26524bd0abd2363611c9070c5aafc9e3e69bb2238877d2b044",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientInfoToParserByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6835960,
+      "prefix_sha256": "8dfa57271566851b63bed7beb8eb45e08fb03e70f1703cd57d4097fde2904867",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientLastGamePlayedByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6834872,
+      "prefix_sha256": "a2cea4fade817367fea8ad493951880f59ed55f96bd795c5dcb4702bfaccf928",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientNickByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6836276,
+      "prefix_sha256": "93507f5c98b527270688a12ae44abf5f569c4785bba82166de6e067d6d5c28b4",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientPingtimeByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6835308,
+      "prefix_sha256": "6c81358a8baa31b880f82e955c5af030a10d37621dfcf94a50b7c78bc49f1131",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientScoreByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6835456,
+      "prefix_sha256": "7aaa8a4101a9bfe6f792f579e9feeafad61bca3ed11e9581f561a4efc2a98601",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetClientStatesByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6837000,
+      "prefix_sha256": "19b18c53202eae39b2b7420da3ca94cf5a4feb71aa847a197d0bf8d85410adfe",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetSessionIndexByClientID"
+    },
+    {
+      "body_installed": false,
+      "native_va": 6836444,
+      "prefix_sha256": "ca253ca5cbe7072e3f7b09dac25eeefec96e8b15992010cd92ab261500ee93a2",
+      "source_credit": 0,
+      "symbol": "LanClient.LanPublicServerGetSessionInfoToParserByIndex"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5977420,
+      "prefix_sha256": "b8fd5bbbf2ba9f2e5a92afd7545cf04fa3cf6b96634a557e413b0ac86256ffdb",
+      "source_credit": 0,
+      "symbol": "LanClient.TPublicClientListView.FindIndexById"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5977468,
+      "prefix_sha256": "b8fd5bbbf2ba9f2e5a92afd7545cf04fa3cf6b96634a557e413b0ac86256ffdb",
+      "source_credit": 0,
+      "symbol": "LanClient.TPublicClientListView.FindIndexByNick"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5993152,
+      "prefix_sha256": "1fbf944cf58a3b3c997ba8cf3638700d0f1ffdc0cbdb09d64cb5b9cf8c1d9850",
+      "source_credit": 0,
+      "symbol": "LanClient.TPublicServerView.IsReady"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-lan-client-20261116/LanClient.pas": "70e685924b199d78781787025334ff2538054cf569c76be79d68c7af2e15c8ab",
+    "pascal-game-lan-client-20261116/LanProbe.dpr": "e3841f54393745e67706f3faa2d3f861b4f989a99bcd33e921b058e78bda6a30"
+  }
+}
