@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Список треков камеры — 16 ноября 2026
+
+Четыре script callbacks очистки, удаления, подсчёта и добавления треков
+включены в основную сборку: **4 тела /155 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs и `camera_contract.py` (105 layout
+checks) прошли. Native manager и list methods остались границами. При nil
+manager исходный `GetCameraTrackListCount` имеет неопределённый результат;
+эта ветка сохранена без выдуманного нуля. Локальный ledger: **10 359 тел
+/1 056 582 indexed bytes = 35,251619981%**. Поведение правки не проверялось.
+[Доказательства и границы](../decomp/experiments/camera-track-list-20261116/README.md).
+
 ## Треки и движение камеры — 16 ноября 2026
 
 Пять script callbacks текущего индекса трека, enable списка треков и флага
