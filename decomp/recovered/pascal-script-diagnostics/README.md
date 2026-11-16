@@ -95,12 +95,16 @@ From the repository root, after `sync` and the appropriate shared claim:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/script-diagnostics-20261116/verify.py
-python tools/recovery.py run --claim WINDOW -- python decomp/experiments/validation-baseline-95/baseline.py --cache C:/cossacks-deep/.local/cache310
+python decomp/experiments/network-sockets-20261115/checkpoint.py validate --claim WINDOW --storage C:/fv119-b4ed2d81 --cache C:/cossacks-deep/.local/cache310 --workers 4
 python tools/recovery.py ledger --check
 ```
 
 Use the configured Python from `.local/recovery-config.json` when `python` is
-not on PATH. The complete baseline is `decomp/recovered/build/cossacks.exe`.
+not on PATH. The complete baseline is `decomp/recovered/build/cossacks.exe` in
+the returned validation snapshot. The existing checkpoint adapter archives
+exactly three generated JPEG sidecars before the unchanged cache inventory
+checks. The local RTL adapter in `script-diagnostics-integration-20261116`
+preserves its frozen proof while resolving a CODE/DATA `Format` name collision.
 The verifier freshly compiles actual Pascal and checks 42 layout constants,
 native class extents, explicit boundaries, complete CFG/finally tails,
 relocations, interval ownership and exact replay. Historical proofs are preserved.

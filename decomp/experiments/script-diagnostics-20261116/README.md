@@ -34,5 +34,8 @@ or completed diagnostics feature is asserted.
 Run `verify.py` through the recovery guard. `--draft --install` is a development
 operation; `--freeze` writes new immutable proof files once. Default verification
 compares freshly compiled evidence with the frozen report and installed manifest.
-The complete EXE is checked once for the final aggregate through canonical cache95.
+The complete EXE is checked for the final aggregate through canonical cache95,
+using the existing `network-sockets-20261115/checkpoint.py` adapter to archive
+the three generated JPEG sidecars. The local RTL integration repair is separately
+verified in `script-diagnostics-integration-20261116`; original proofs stay frozen.
 All validation is static; no generated DLL, game or runtime fixture is launched.
