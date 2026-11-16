@@ -1,0 +1,9 @@
+# Native boundary inventory
+
+Reproduce with `python tools/recovery.py run --claim CLAIM -- python decomp/experiments/native-index-audit-20261116/boundaries/audit.py`. The tool reads the pinned EXE, index, ledger, IDR and Delphi metadata, and writes this directory only. It does not modify the index or grant source credit.
+
+`report.json` lists every accepted outside-index interval and all 96 supplied network candidates, their hashes, VMT evidence, bounded CFG outcomes and overlap/incoming scans. The 18,240 outside-index bytes are partitioned into 11,485 associated with 567 indexed owners and 6,755 for 71 accepted roots absent from the frozen index; there are no observed conflicts with another indexed owner. These are already accepted proofs, not new Pascal coverage. Source report hashes are pinned in the report.
+
+The separate `index-extension-proposal.json` is a review artifact only. The 52-byte IdStackWindows.TIdSocketListWindows.Remove proposed owner has independently checked IDR and relocated VMT slot, a complete terminal CFG without calls, no indexed/accepted overlap, no interior IDR/VMT entry, and no direct interior transfer found across 2,997,258 decoded indexed bytes. Unindexed incoming references remain unexamined. Eighteen other VMT entries have conditional CFG extents whose outgoing calls may not return; those are explicitly conditional, not closed ownership. The other 77 are deferred. Existing graph/recovery profiles reject unsupported SEH, indirect jumps and other unclosed graphs. No next IDR label is used as a function boundary. Unknown code, shared tails and unindexed incoming references prevent claims of complete inventory.
+
+The frozen native index, ledger and old proofs are unchanged. This is native-only evidence; neither Delphi compilation nor a full EXE build or runtime test was performed.
