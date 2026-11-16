@@ -19,6 +19,9 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 [Полная инвентаризация EXE и пропусков индекса](decomp/experiments/native-index-audit-20261116/README.md)
 
+Кандидаты для восстановления, включая пропуски старого индекса:
+`python tools/recovery.py catalog` — [рабочий индекс](decomp/experiments/native-index-expansion-20261116/README.md).
+
 [Точные счётчики и готовность модулей → PROGRESS.md](PROGRESS.md)
 
 ## Начать работу
