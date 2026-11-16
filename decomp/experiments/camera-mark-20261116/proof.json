@@ -1,0 +1,2972 @@
+{
+  "accepted_count": 10,
+  "behavior_tested": false,
+  "full_image_tested": false,
+  "full_native_bytes": 392,
+  "functions": [
+    {
+      "code": "558bece8f4feffff83784c007416e8e9feffff8b404ce819ffffff8b55088990c00100005dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "04a868aa0d051d6f6d4497fafe575bfe0577741db3ea17668cd4de17125dc318",
+      "compiled_va": 4226768,
+      "graph": {
+        "MAP_upper": 4226808,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226804,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            37,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "indexed_bytes": 40,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        3,
+        6,
+        1,
+        3
+      ],
+      "map_symbol": "CameraMark.SetCameraMoveSpeedToMark",
+      "name": "SetCameraMoveSpeedToMark",
+      "native": "558bece8545d100083784c007416e8495d10008b404ce87d0611008b55088990c00100005dc20400",
+      "native_chunks": [
+        {
+          "end": 6290448,
+          "start": 6290408
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290448,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290444,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            37,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "native_sha256": "0a18ec4796e7f52be9a343fe2ae3de253174abcb272ef6cba55bf851b96d5556",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "545d1000",
+          "native_target": 7362884,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226804,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "16",
+          "native_target": 6290444,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "495d1000",
+          "native_target": 7362884,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7d061100",
+          "native_target": 7406208,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 40,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.SetCameraMoveSpeedToMark",
+      "va": 6290408
+    },
+    {
+      "code": "51e8cefeffff83784c007418e8c3feffff8b404ce8f3feffff8b80c0010000890424eb0533c0890424d904245ac3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "e1c7b34612403cf23f331faec1b8716c4479f8a9157ef504f19062afe93d9ae7",
+      "compiled_va": 4226808,
+      "graph": {
+        "MAP_upper": 4226856,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226844,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226849,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 46
+      },
+      "indexed_bytes": 46,
+      "instruction_sizes": [
+        1,
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        6,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "CameraMark.GetCameraMoveSpeedToMark",
+      "name": "GetCameraMoveSpeedToMark",
+      "native": "51e82e5d100083784c007418e8235d10008b404ce8570611008b80c0010000890424eb0533c0890424d904245ac3",
+      "native_chunks": [
+        {
+          "end": 6290494,
+          "start": 6290448
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290494,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290484,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290489,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 46
+      },
+      "native_sha256": "f41fa1a343e19a3861c1727819532b5da12a1eb2080274189b60b00e0c73e94a",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2e5d1000",
+          "native_target": 7362884,
+          "offset": 2,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226844,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "18",
+          "native_target": 6290484,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "235d1000",
+          "native_target": 7362884,
+          "offset": 13,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "57061100",
+          "native_target": 7406208,
+          "offset": 21,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226849,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 6290489,
+          "offset": 35,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 46,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.GetCameraMoveSpeedToMark",
+      "va": 6290448
+    },
+    {
+      "code": "558bece89cfeffff83784c007416e891feffff8b404ce8c1feffff8b55088990c40100005dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "4cf7824147c11496bb04e4bd0bba6d83c93ccbc5356b95742e70e9e6978c3fb4",
+      "compiled_va": 4226856,
+      "graph": {
+        "MAP_upper": 4226896,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226892,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            37,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "indexed_bytes": 40,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        3,
+        6,
+        1,
+        3
+      ],
+      "map_symbol": "CameraMark.SetCameraTurnSpeedToMark",
+      "name": "SetCameraTurnSpeedToMark",
+      "native": "558bece8fc5c100083784c007416e8f15c10008b404ce8250611008b55088990c40100005dc20400",
+      "native_chunks": [
+        {
+          "end": 6290536,
+          "start": 6290496
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290536,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290532,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            37,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "native_sha256": "bc9679070a96c1f6186a08559f2e6d59c5bf9a2d8e8362f44f97f3fe06a46090",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fc5c1000",
+          "native_target": 7362884,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226892,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "16",
+          "native_target": 6290532,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f15c1000",
+          "native_target": 7362884,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "25061100",
+          "native_target": 7406208,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 40,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.SetCameraTurnSpeedToMark",
+      "va": 6290496
+    },
+    {
+      "code": "51e876feffff83784c007418e86bfeffff8b404ce89bfeffff8b80c4010000890424eb0533c0890424d904245ac3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1634e3bd0358cd53b8df59b694184afec8b5a58f048d89d102c16d9a09130ebf",
+      "compiled_va": 4226896,
+      "graph": {
+        "MAP_upper": 4226944,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226932,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226937,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 46
+      },
+      "indexed_bytes": 46,
+      "instruction_sizes": [
+        1,
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        6,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "CameraMark.GetCameraTurnSpeedToMark",
+      "name": "GetCameraTurnSpeedToMark",
+      "native": "51e8d65c100083784c007418e8cb5c10008b404ce8ff0511008b80c4010000890424eb0533c0890424d904245ac3",
+      "native_chunks": [
+        {
+          "end": 6290582,
+          "start": 6290536
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290582,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290572,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290577,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 46
+      },
+      "native_sha256": "9836eb13ed4126da71d941c4e82e476d13d19987cc3999b181259b9cb1f89fdb",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d65c1000",
+          "native_target": 7362884,
+          "offset": 2,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226932,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "18",
+          "native_target": 6290572,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "cb5c1000",
+          "native_target": 7362884,
+          "offset": 13,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ff051100",
+          "native_target": 7406208,
+          "offset": 21,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226937,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 6290577,
+          "offset": 35,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 46,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.GetCameraTurnSpeedToMark",
+      "va": 6290536
+    },
+    {
+      "code": "558bece844feffff83784c007415e839feffff8b404ce869feffff8a5508e8a1feffff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f8fb3cee4e8b3227bd285baf7c4d675968afb52d3d1d0961090b456729eb00ee",
+      "compiled_va": 4226944,
+      "graph": {
+        "MAP_upper": 4226984,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226979,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226628,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            5
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 39
+      },
+      "indexed_bytes": 39,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "CameraMark.SetCameraMoveToMarkObject",
+      "name": "SetCameraMoveToMarkObject",
+      "native": "558bece8385c100083784c007415e82d5c10008b404ce8610511008a5508e8ed8e1a005dc20400",
+      "native_chunks": [
+        {
+          "end": 6290731,
+          "start": 6290692
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290731,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290727,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 0,
+            "relative": true,
+            "target": 8031252,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            5
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 39
+      },
+      "native_sha256": "2ae579c73e48bd9a05a33e2a82868e209966f044bbd2b545bae46876a0dca3dc",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "385c1000",
+          "native_target": 7362884,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226979,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15",
+          "native_target": 6290727,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2d5c1000",
+          "native_target": 7362884,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "61051100",
+          "native_target": 7406208,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226628,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ed8e1a00",
+          "native_target": 8031252,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 39,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.SetCameraMoveToMarkObject",
+      "va": 6290692
+    },
+    {
+      "code": "e81ffeffff83784c007414e814feffff8b404ce844feffff8a80c9010000c333c0c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f0f48520b8692d3bb4ec4fc922a60fd8742c40b72a9f5b588c3a59886858e315",
+      "compiled_va": 4226984,
+      "graph": {
+        "MAP_upper": 4227020,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227015,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 34
+      },
+      "indexed_bytes": 34,
+      "instruction_sizes": [
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        6,
+        1,
+        2,
+        1
+      ],
+      "map_symbol": "CameraMark.GetCameraMoveToMarkObject",
+      "name": "GetCameraMoveToMarkObject",
+      "native": "e8135c100083784c007414e8085c10008b404ce83c0511008a80c9010000c333c0c3",
+      "native_chunks": [
+        {
+          "end": 6290766,
+          "start": 6290732
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290766,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290763,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 34
+      },
+      "native_sha256": "9e5a2aa1868935942a9ac094d543f5d13d1aeafca02f5a5904c4ae140ee840d2",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "135c1000",
+          "native_target": 7362884,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227015,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "14",
+          "native_target": 6290763,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "085c1000",
+          "native_target": 7362884,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3c051100",
+          "native_target": 7406208,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 34,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.GetCameraMoveToMarkObject",
+      "va": 6290732
+    },
+    {
+      "code": "558bece8f8fdffff83784c007415e8edfdffff8b404ce81dfeffff8a5508e89dfeffff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d110144c581c741ea183e7ac7c4e1aa74a7f96c1b61e07b1a4597cb1357a7cdd",
+      "compiled_va": 4227020,
+      "graph": {
+        "MAP_upper": 4227060,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227055,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226700,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            5
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 39
+      },
+      "indexed_bytes": 39,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "CameraMark.SetCameraTurnToMarkObject",
+      "name": "SetCameraTurnToMarkObject",
+      "native": "558bece8ec5b100083784c007415e8e15b10008b404ce8150511008a5508e8f98f1a005dc20400",
+      "native_chunks": [
+        {
+          "end": 6290807,
+          "start": 6290768
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290807,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290803,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 0,
+            "relative": true,
+            "target": 8031596,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            5
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 39
+      },
+      "native_sha256": "e37ad4d40adc57537c002344218178230ba3b2ff5b47445af78084c032ae62a5",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ec5b1000",
+          "native_target": 7362884,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227055,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15",
+          "native_target": 6290803,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e15b1000",
+          "native_target": 7362884,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15051100",
+          "native_target": 7406208,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226700,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f98f1a00",
+          "native_target": 8031596,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 39,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.SetCameraTurnToMarkObject",
+      "va": 6290768
+    },
+    {
+      "code": "e8d3fdffff83784c007414e8c8fdffff8b404ce8f8fdffff8a80ca010000c333c0c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "976c7f0ef8cedba4c77812b1393e4cba4821af4e357f0457a7c2e006db9af97c",
+      "compiled_va": 4227060,
+      "graph": {
+        "MAP_upper": 4227096,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227091,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 34
+      },
+      "indexed_bytes": 34,
+      "instruction_sizes": [
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        6,
+        1,
+        2,
+        1
+      ],
+      "map_symbol": "CameraMark.GetCameraTurnToMarkObject",
+      "name": "GetCameraTurnToMarkObject",
+      "native": "e8c75b100083784c007414e8bc5b10008b404ce8f00411008a80ca010000c333c0c3",
+      "native_chunks": [
+        {
+          "end": 6290842,
+          "start": 6290808
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290842,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290839,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 34
+      },
+      "native_sha256": "75723b7fc0cc87f9792182a05a1b4e4baf33f8f7e6eafcf9b11cc50dca07edbb",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c75b1000",
+          "native_target": 7362884,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227091,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "14",
+          "native_target": 6290839,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "bc5b1000",
+          "native_target": 7362884,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f0041100",
+          "native_target": 7406208,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 34,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.GetCameraTurnToMarkObject",
+      "va": 6290808
+    },
+    {
+      "code": "558bece8acfdffff83784c007416e8a1fdffff8b404ce8d1fdffff8a55088890e00100005dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "7565267716d1099ccd38c3ad93c5e21aab1501439067ce573ef5a0f226752690",
+      "compiled_va": 4227096,
+      "graph": {
+        "MAP_upper": 4227136,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227132,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            37,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "indexed_bytes": 40,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        3,
+        6,
+        1,
+        3
+      ],
+      "map_symbol": "CameraMark.SetCameraAutoRayCast",
+      "name": "SetCameraAutoRayCast",
+      "native": "558bece8485b100083784c007416e83d5b10008b404ce8710411008a55088890e00100005dc20400",
+      "native_chunks": [
+        {
+          "end": 6290972,
+          "start": 6290932
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6290972,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 6290968,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            37,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "native_sha256": "3edbe555699246be614dc62e4a3afa6da5f32f59bf444c66a89385fe01a5562b",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "485b1000",
+          "native_target": 7362884,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227132,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "16",
+          "native_target": 6290968,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3d5b1000",
+          "native_target": 7362884,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "71041100",
+          "native_target": 7406208,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 40,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.SetCameraAutoRayCast",
+      "va": 6290932
+    },
+    {
+      "code": "e887fdffff83784c007414e87cfdffff8b404ce8acfdffff8a80e0010000c333c0c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "26e250d5e62ae1fbdfd8d11b72b0b705f6de992a5fcf3b107f81fb1d874a221b",
+      "compiled_va": 4227136,
+      "graph": {
+        "MAP_upper": 4227172,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227167,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226508,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 34
+      },
+      "indexed_bytes": 34,
+      "instruction_sizes": [
+        5,
+        4,
+        2,
+        5,
+        3,
+        5,
+        6,
+        1,
+        2,
+        1
+      ],
+      "map_symbol": "CameraMark.GetCameraAutoRayCast",
+      "name": "GetCameraAutoRayCast",
+      "native": "e8235b100083784c007414e8185b10008b404ce84c0411008a80e0010000c333c0c3",
+      "native_chunks": [
+        {
+          "end": 6291006,
+          "start": 6290972
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 6291006,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 6291003,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7362884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 7406208,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 34
+      },
+      "native_sha256": "bed6c924c84bd4cc1fe473e4eb1c3c8eb489aa865071fbc2f8184e181c7aa00b",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "235b1000",
+          "native_target": 7362884,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227167,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "14",
+          "native_target": 6291003,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "185b1000",
+          "native_target": 7362884,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "4c041100",
+          "native_target": 7406208,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 34,
+      "status": "full_pascal_exact",
+      "symbol": "CameraMark.GetCameraAutoRayCast",
+      "va": 6290972
+    }
+  ],
+  "indexed_bytes": 392,
+  "layouts": [
+    {
+      "class_name": "TCameraView",
+      "compiled_vmt": 4226496,
+      "native_owning_lifetime_verified": false,
+      "source_borrowed_extent": 484,
+      "source_vmt_installed": false
+    }
+  ],
+  "module": "camera-mark-20261116",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 7406208,
+      "prefix_sha256": "8cff799109c2adc4bf7928eee867bb64c9413bff712a1a2f886614ef3610ba10",
+      "source_credit": 0,
+      "symbol": "CameraMark.GetCameraManager"
+    },
+    {
+      "body_installed": false,
+      "native_va": 7362884,
+      "prefix_sha256": "101449974e28f859296233a069ed0c3b75c6085489f960f9d2a5219dca6a17f0",
+      "source_credit": 0,
+      "symbol": "CameraMark.GetDMScriptRoot"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8031252,
+      "prefix_sha256": "f7db4e0d56a33c385fce2acc495a454901991156148dc3b4bed0e485e6b7749b",
+      "source_credit": 0,
+      "symbol": "CameraMark.TCameraView.ApplyMoveToMarkObject"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8031596,
+      "prefix_sha256": "8c8766df9085adc296dca49a644a95e5786f1ab91dea50341ed12f82928a89b6",
+      "source_credit": 0,
+      "symbol": "CameraMark.TCameraView.ApplyTurnToMarkObject"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-camera-mark-20261116/CameraMark.pas": "6ad7302061debbf89967a1df7ffe76d75ac7a6472b02a3145dd141463b6a7a7a",
+    "pascal-camera-mark-20261116/CameraMarkProbe.dpr": "30d8ffe75fc328164419356065af1824cb4430d1d68dadf0679f6ebebdecd596"
+  }
+}

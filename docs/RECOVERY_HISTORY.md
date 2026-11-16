@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Движение камеры к метке — 16 ноября 2026
+
+Десять script callbacks скорости, режимов маркера и autoraycast включены в
+основную сборку: **10 тел /392 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs и `camera_contract.py` прошли. Native
+setters и manager lookup остались явными границами. Локальный ledger:
+**10 337 тел /1 055 956 indexed bytes = 35,230734224%**. Полный EXE и edited
+behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/camera-mark-20261116/README.md).
+
 ## Фокус, масштаб и frustum камеры — 16 ноября 2026
 
 Пять script callbacks focal length, scene scale и frustum quadrangle включены

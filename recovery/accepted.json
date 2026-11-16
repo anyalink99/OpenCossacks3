@@ -30,6 +30,7 @@
     "decomp/experiments/camera-directions-20261116/proof.json": "decomp/experiments/camera-directions-20261116/verify.py",
     "decomp/experiments/camera-focal-scene-20261116/proof.json": "decomp/experiments/camera-focal-scene-20261116/verify.py",
     "decomp/experiments/camera-info-records-20261116/proof.json": "decomp/experiments/camera-info-records-20261116/verify.py",
+    "decomp/experiments/camera-mark-20261116/proof.json": "decomp/experiments/camera-mark-20261116/verify.py",
     "decomp/experiments/camera-scalars-a-20261116/proof.json": "decomp/experiments/camera-scalars-a-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
@@ -305,6 +306,7 @@
     "decomp/experiments/camera-directions-20261116/proof.json",
     "decomp/experiments/camera-focal-scene-20261116/proof.json",
     "decomp/experiments/camera-info-records-20261116/proof.json",
+    "decomp/experiments/camera-mark-20261116/proof.json",
     "decomp/experiments/camera-scalars-a-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
@@ -68325,6 +68327,196 @@
         ]
       ],
       "va": 6288640
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290408,
+          6290448
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290408,
+          6290448
+        ]
+      ],
+      "va": 6290408
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290448,
+          6290494
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290448,
+          6290494
+        ]
+      ],
+      "va": 6290448
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290496,
+          6290536
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290496,
+          6290536
+        ]
+      ],
+      "va": 6290496
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290536,
+          6290582
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290536,
+          6290582
+        ]
+      ],
+      "va": 6290536
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290692,
+          6290731
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290692,
+          6290731
+        ]
+      ],
+      "va": 6290692
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290732,
+          6290766
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290732,
+          6290766
+        ]
+      ],
+      "va": 6290732
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290768,
+          6290807
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290768,
+          6290807
+        ]
+      ],
+      "va": 6290768
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290808,
+          6290842
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290808,
+          6290842
+        ]
+      ],
+      "va": 6290808
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290932,
+          6290972
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290932,
+          6290972
+        ]
+      ],
+      "va": 6290932
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290972,
+          6291006
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-mark-20261116/proof.json",
+        "recovered/project.json:set258"
+      ],
+      "ranges": [
+        [
+          6290972,
+          6291006
+        ]
+      ],
+      "va": 6290972
     },
     {
       "indexed_ranges": [
@@ -195919,11 +196111,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.21765560388862,
-    "full_proved_bytes": 1073722,
-    "indexed_bytes": 1055564,
+    "byte_percentage": 35.23073422441445,
+    "full_proved_bytes": 1074114,
+    "indexed_bytes": 1055956,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10327,
-    "unique_indexed_bodies": 10256
+    "unique_bodies": 10337,
+    "unique_indexed_bodies": 10266
   }
 }

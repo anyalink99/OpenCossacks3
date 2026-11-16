@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 10 247 | 1 050 738 | 35,056641771% |
+| Pascal в основной сборке | 10 257 | 1 051 130 | 35,069720391% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **10 327** | **1 055 564** | **35,217655604%** |
+| **Всего Pascal без повторов** | **10 337** | **1 055 956** | **35,230734224%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
 Дополнительно доказаны **18 158 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **1 073 722 байта**. Внеиндексные байты исключены из процента.
-10 256 из 10 327 тел пересекают индекс; остальные имеют отдельное доказательство
+Pascal-интервалов — **1 074 114 байт**. Внеиндексные байты исключены из процента.
+10 266 из 10 337 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -90,7 +90,7 @@ Pascal-исходниками. Перенос уже доказанного те
 | [Unicode UI — продолжение](decomp/experiments/unicode-ui-20261116b/README.md) | Ещё 48 полных Pascal-тел /5 435 indexed bytes и 927 байт вне индекса; MAP/CFG/ABI/replay/ownership, все пути retained WStrCat ABI и 10 mutation checks; общий checkpoint | Native globals, VMT/RTTI, runtime и OS boundaries сохранены; source-edit и window/game runtime pending |
 | [Unicode UI — 16 ноября](decomp/experiments/unicode-ui-20261116/README.md) | 76 полных исходных тел /5 192 indexed bytes в основной сборке; Pascal/MAP/полный CFG/ABI/replay и 260 отдельно учтённых байт вне индекса; общий fast-checkpoint | Native owning-list initialization, VMT/RTTI и прочие GUI/RTL boundaries; source-edit, owned lifetime, реальные window messages и игровые сценарии pending |
 | [Сокеты Windows и Indy](decomp/experiments/network-sockets-20261115/README.md) | 50 новых полных тел /5 114 indexed bytes, 107 cleanup bytes вне индекса; исходные API и два слоя основной сборки; свежие Pascal/MAP/CFG/ABI/replay/ownership proofs | Полный образ проверяется общим checkpoint перед публикацией. Source-edit, loopback/UDP runtime и owning initialization остаются pending; native data/VMT/OS boundaries сохранены |
-| [Камера](decomp/recovered/CAMERA.md) | Pascal-слои, направления и 21 script callback параметров/геометрии в общей сборке, CLI правок, контракт типов; ограниченный baseline/cubic A/B на карте с естественным таймером | Активные границы, обычный ввод после остановки, новые callbacks, остальные режимы и rendering |
+| [Камера](decomp/recovered/CAMERA.md) | Pascal-слои, направления и 31 script callback параметров/геометрии в общей сборке, CLI правок, контракт типов; ограниченный baseline/cubic A/B на карте с естественным таймером | Активные границы, обычный ввод после остановки, новые callbacks, остальные режимы и rendering |
 | [Сохранения и карты](decomp/recovered/pascal-save-closure/README.md) | Восстановлены связанные сериализаторы, загрузчики и части графа объектов; доказательства и правки полного EXE | Остаточные child/native-вызовы, реальные файлы, lifetime и естественные save/load/replay |
 | [Ландшафт](decomp/recovered/pascal-terrain-mesh/README.md) | Код восстановления сеток и мешей интегрирован; исходные правки и CPU-фикстуры | Оставшиеся зависимости и естественная загрузка/отрисовка |
 | [Подготовка и геометрия рельефа, этап96](decomp/recovered/pascal-terrain-preparation-96/README.md) | 11 тел / 2 801 indexed bytes: слои высот, граничный треугольник, нормаль, pattern height, контекст и callback setters; точный полный EXE и правка уведомления из Pascal | Центральная триангуляция, CanJoin, library setter, renderer, native owning lifetime и реальные кадры остаются открыты |

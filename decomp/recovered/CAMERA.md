@@ -1,9 +1,9 @@
 # Модуль камеры
 
-Основная сборка использует 84 доказанных тела камеры: 18 CameraInfo API,
+Основная сборка использует 94 доказанных тела камеры: 18 CameraInfo API,
 внутренние операции пресетов, девять функций движения, 20 тел кадрового слоя,
-четыре скриптовых callback направления и 21 callback параметров/геометрии.
-83 тела добавлены этими слоями; `GetCameraInfoManager` уже включён другим слоем
+четыре скриптовых callback направления и 31 callback параметров/геометрии.
+93 тела добавлены этими слоями; `GetCameraInfoManager` уже включён другим слоем
 и не дублируется. Это обозначенная часть камеры, не вся подсистема треков и управления.
 
 - [CameraPresets.pas](pascal-camera-presets/CameraPresets.pas): именованные
@@ -28,6 +28,9 @@
 - [CameraFocalScene.pas](pascal-camera-focal-scene-20261116/CameraFocalScene.pas):
   пять script API focal length, scene scale и frustum quadrangle; native
   setter и manager lookup ещё нужны, пять callback тел заменены Pascal.
+- [CameraMark.pas](pascal-camera-mark-20261116/CameraMark.pas):
+  десять script API для скорости движения/поворота к метке, режимов маркера и
+  autoraycast; native setter и manager lookup ещё нужны, callback тела Pascal.
 - `project.json`: принятые тела, native VA, MAP-имена и доказательства линковки.
 - [Направление проекта](../../DEVELOPMENT_DIRECTION.md): критерии готовности
   и следующая связанная задача.
