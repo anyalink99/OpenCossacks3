@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 10 109 | 1 043 874 | 34,827632456% |
+| Pascal в основной сборке | 10 132 | 1 044 405 | 34,845348649% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **10 189** | **1 048 700** | **34,988646289%** |
+| **Всего Pascal без повторов** | **10 212** | **1 049 231** | **35,006362482%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
 Дополнительно доказаны **18 158 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **1 066 858 байт**. Внеиндексные байты исключены из процента.
-10 118 из 10 189 тел пересекают индекс; остальные имеют отдельное доказательство
+Pascal-интервалов — **1 067 389 байт**. Внеиндексные байты исключены из процента.
+10 141 из 10 212 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -77,6 +77,7 @@ Pascal-исходниками. Перенос уже доказанного те
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [Игровой ambient sound script API](decomp/recovered/pascal-game-ambient-sound-20261116/README.md) | 23 новых Pascal-тела /531 indexed bytes; свойства live thread подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native sound manager/methods и lifetime; source-edit и поведение pending |
 | [Игровые сервисы state machine](decomp/recovered/pascal-state-machine-services-20261116/README.md) | 12 новых Pascal-тел /687 indexed bytes; файлы, parser/stack переменные, аргументы и checksums подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native runtime, parser, списки и managed lifetime; source-edit и поведение pending |
 | [Игровые обработчики state machine](decomp/recovered/pascal-state-machine-handles-20261116/README.md) | 8 новых Pascal-тел /307 indexed bytes; clear, аргументы и execution подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native runtime, validator, методы machine/list; source-edit и поведение pending |
 | [Игровой флаг collision](decomp/recovered/pascal-game-object-handles-20261116/README.md) | 2 новых Pascal-тела /127 indexed bytes; исходники подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native runtime, handle validator, class VMT и дочерние методы; source-edit и поведение pending |

@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Игровой ambient sound script API — 16 ноября 2026
+
+Двадцать три Pascal callback-тела для свойств live sound thread подключены к
+основной сборке: **23 тела /531 unique indexed bytes**. После уточнения типа
+borrowed параметра range getter/setter получили native регистровую раскладку;
+все прошли свежий Pascal/MAP/CFG/ABI/link replay proof. Итог локального ledger:
+**10 212 тел /1 049 231 indexed bytes = 35,006362482%**. Native методы и
+время жизни thread остаются зависимостями; полный EXE и edited behavior pending.
+[Доказательства и границы](../decomp/experiments/game-ambient-sound-20261116/README.md).
+
 ## Игровые сервисы state machine — 16 ноября 2026
 
 Двенадцать Pascal callback-тел для file/parser/stack сервисов, аргументов и

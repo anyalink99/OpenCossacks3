@@ -1,0 +1,4567 @@
+{
+  "accepted_count": 23,
+  "behavior_tested": false,
+  "full_image_tested": false,
+  "full_native_bytes": 531,
+  "functions": [
+    {
+      "code": "558bec8b450885c074060fb64039eb05b8ff0000005dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "18c97cf97f9f23f4986712a2df789b69d0ec4e3f58a187717b004934f51197d1",
+      "compiled_va": 4227140,
+      "graph": {
+        "MAP_upper": 4227168,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227156,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227161,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 25
+      },
+      "indexed_bytes": 25,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        2,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadCurrentRange",
+      "name": "GetSndAmbientThreadCurrentRange",
+      "native": "558bec8b450885c074060fb64039eb05b8ff0000005dc20400",
+      "native_chunks": [
+        {
+          "end": 7059341,
+          "start": 7059316
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059341,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059332,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059337,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 25
+      },
+      "native_sha256": "18c97cf97f9f23f4986712a2df789b69d0ec4e3f58a187717b004934f51197d1",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227156,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "06",
+          "native_target": 7059332,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227161,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7059337,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 25,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadCurrentRange",
+      "va": 7059316
+    },
+    {
+      "code": "558bec8b450885c074058a4013eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0165aa1269aa9918511c8aaa3106ddb4bcc3f02e1cdf4026be0a2cc4b96e3d9a",
+      "compiled_va": 4227168,
+      "graph": {
+        "MAP_upper": 4227192,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227183,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227185,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadLoop",
+      "name": "GetSndAmbientThreadLoop",
+      "native": "558bec8b450885c074058a4013eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7059045,
+          "start": 7059024
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059045,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059039,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059041,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "native_sha256": "0165aa1269aa9918511c8aaa3106ddb4bcc3f02e1cdf4026be0a2cc4b96e3d9a",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227183,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7059039,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227185,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7059041,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 21,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadLoop",
+      "va": 7059024
+    },
+    {
+      "code": "558bec8b450885c074058a4011eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d7234d34e131aa38d3a803d752986ae825aaec8d26fd0dad2c2c16745d137bbb",
+      "compiled_va": 4227192,
+      "graph": {
+        "MAP_upper": 4227216,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227207,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227209,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadMute",
+      "name": "GetSndAmbientThreadMute",
+      "native": "558bec8b450885c074058a4011eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7058997,
+          "start": 7058976
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7058997,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058991,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058993,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "native_sha256": "d7234d34e131aa38d3a803d752986ae825aaec8d26fd0dad2c2c16745d137bbb",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227207,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7058991,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227209,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7058993,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 21,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadMute",
+      "va": 7058976
+    },
+    {
+      "code": "558bec8b450885c074058a4012eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "520755bcc2fb32f763dd74350a3113b985aeb0d2e3e5f72989211367e992de06",
+      "compiled_va": 4227216,
+      "graph": {
+        "MAP_upper": 4227240,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227231,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227233,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadPause",
+      "name": "GetSndAmbientThreadPause",
+      "native": "558bec8b450885c074058a4012eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7058949,
+          "start": 7058928
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7058949,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058943,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058945,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "native_sha256": "520755bcc2fb32f763dd74350a3113b985aeb0d2e3e5f72989211367e992de06",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227231,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7058943,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227233,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7058945,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 21,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadPause",
+      "va": 7058928
+    },
+    {
+      "code": "558bec8b450885c074058b4014eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "3277feae26eefc8cc89bc01470a96a7e83530c9ff0e797f9efe5c5f367fdc4fb",
+      "compiled_va": 4227240,
+      "graph": {
+        "MAP_upper": 4227264,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227255,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227257,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadPriority",
+      "name": "GetSndAmbientThreadPriority",
+      "native": "558bec8b450885c074058b4014eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7058901,
+          "start": 7058880
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7058901,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058895,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058897,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "native_sha256": "3277feae26eefc8cc89bc01470a96a7e83530c9ff0e797f9efe5c5f367fdc4fb",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227255,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7058895,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227257,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7058897,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 21,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadPriority",
+      "va": 7058880
+    },
+    {
+      "code": "558bec8b450885c074108b550c8b4830890a8b55108b403489025dc20c00",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "6ba8e23e372cd75e348777bbff26e4f264cf126c84a14362f4c4b42fc4af1179",
+      "compiled_va": 4227264,
+      "graph": {
+        "MAP_upper": 4227296,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227290,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 30
+      },
+      "indexed_bytes": 30,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadRanges",
+      "name": "GetSndAmbientThreadRanges",
+      "native": "558bec8b450885c074108b550c8b4830890a8b55108b403489025dc20c00",
+      "native_chunks": [
+        {
+          "end": 7059314,
+          "start": 7059284
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059314,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059310,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 30
+      },
+      "native_sha256": "6ba8e23e372cd75e348777bbff26e4f264cf126c84a14362f4c4b42fc4af1179",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227290,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7059310,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 30,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadRanges",
+      "va": 7059284
+    },
+    {
+      "code": "558bec8b450885c074038a50108bc25dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "286b6eb75f1653193874db75d4f1d17e5708817b449b716fa03691c3c0959c64",
+      "compiled_va": 4227296,
+      "graph": {
+        "MAP_upper": 4227316,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227309,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 19
+      },
+      "indexed_bytes": 19,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSetPlaying",
+      "name": "GetSndAmbientThreadSetPlaying",
+      "native": "558bec8b450885c074038a50108bc25dc20400",
+      "native_chunks": [
+        {
+          "end": 7058659,
+          "start": 7058640
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7058659,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058653,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 19
+      },
+      "native_sha256": "286b6eb75f1653193874db75d4f1d17e5708817b449b716fa03691c3c0959c64",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227309,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03",
+          "native_target": 7058653,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 19,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSetPlaying",
+      "va": 7058640
+    },
+    {
+      "code": "558bec518b450885c074088b40148945fceb0533c08945fcd945fc595dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "c935f7a6c2ea5a18e33df9dd8b7c5f4601c14ae3d3b6b408e7d6bb830665ba00",
+      "compiled_va": 4227316,
+      "graph": {
+        "MAP_upper": 4227348,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227335,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227340,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "indexed_bytes": 32,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundDelay",
+      "name": "GetSndAmbientThreadSoundDelay",
+      "native": "558bec518b450885c074088b40148945fceb0533c08945fcd945fc595dc20400",
+      "native_chunks": [
+        {
+          "end": 7059208,
+          "start": 7059176
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059208,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059195,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059200,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "native_sha256": "c935f7a6c2ea5a18e33df9dd8b7c5f4601c14ae3d3b6b408e7d6bb830665ba00",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227335,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7059195,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227340,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7059200,
+          "offset": 18,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 32,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundDelay",
+      "va": 7059176
+    },
+    {
+      "code": "558bec8b450885c074058b401ceb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d332a0decc9c8bc8c0718c5ca9f1cb63ba4688f2fabca2ba7385bc2b80089d9f",
+      "compiled_va": 4227348,
+      "graph": {
+        "MAP_upper": 4227372,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227363,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227365,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundFrequency",
+      "name": "GetSndAmbientThreadSoundFrequency",
+      "native": "558bec8b450885c074058b401ceb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7059149,
+          "start": 7059128
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059149,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059143,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059145,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "native_sha256": "d332a0decc9c8bc8c0718c5ca9f1cb63ba4688f2fabca2ba7385bc2b80089d9f",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227363,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7059143,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227365,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7059145,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 21,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundFrequency",
+      "va": 7059128
+    },
+    {
+      "code": "558bec518b450885c074088b40188945fceb0533c08945fcd945fc595dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8b8e1f09109ed5d6853504c8036730e014f8b7d781fb288329b20c3145445623",
+      "compiled_va": 4227372,
+      "graph": {
+        "MAP_upper": 4227404,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227391,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227396,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "indexed_bytes": 32,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundVolume",
+      "name": "GetSndAmbientThreadSoundVolume",
+      "native": "558bec518b450885c074088b40188945fceb0533c08945fcd945fc595dc20400",
+      "native_chunks": [
+        {
+          "end": 7059104,
+          "start": 7059072
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059104,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059091,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059096,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "native_sha256": "8b8e1f09109ed5d6853504c8036730e014f8b7d781fb288329b20c3145445623",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227391,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7059091,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227396,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7059096,
+          "offset": 18,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 32,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundVolume",
+      "va": 7059072
+    },
+    {
+      "code": "558bec8b450885c074058a4038eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "e937293531fbce3eef3dc5c8546882362242268d0cb0c1d8a9c769f292846fc8",
+      "compiled_va": 4227404,
+      "graph": {
+        "MAP_upper": 4227428,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227419,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227421,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadUseRanges",
+      "name": "GetSndAmbientThreadUseRanges",
+      "native": "558bec8b450885c074058a4038eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7059253,
+          "start": 7059232
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059253,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059247,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059249,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "native_sha256": "e937293531fbce3eef3dc5c8546882362242268d0cb0c1d8a9c769f292846fc8",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227419,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7059247,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227421,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7059249,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 21,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.GetSndAmbientThreadUseRanges",
+      "va": 7059232
+    },
+    {
+      "code": "558bec8b450885c074068a550c8850395dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "ee92f482a5074a43ef50f0abcaa96279fb686038be54db0e71bd37d77714b0b9",
+      "compiled_va": 4227428,
+      "graph": {
+        "MAP_upper": 4227448,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227444,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 20
+      },
+      "indexed_bytes": 20,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadCurrentRange",
+      "name": "SetSndAmbientThreadCurrentRange",
+      "native": "558bec8b450885c074068a550c8850395dc20800",
+      "native_chunks": [
+        {
+          "end": 7059364,
+          "start": 7059344
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059364,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059360,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 20
+      },
+      "native_sha256": "ee92f482a5074a43ef50f0abcaa96279fb686038be54db0e71bd37d77714b0b9",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227444,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "06",
+          "native_target": 7059360,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 20,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadCurrentRange",
+      "va": 7059344
+    },
+    {
+      "code": "558bec8b450c85c074088a5508e84afcffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "cde34c507a520112dabca1e8a047cf681e4cdf3e9309b39b79375bd099c9cb6c",
+      "compiled_va": 4227448,
+      "graph": {
+        "MAP_upper": 4227472,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227466,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226516,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadLoop",
+      "name": "SetSndAmbientThreadLoop",
+      "native": "558bec8b450c85c074088a5508e8dea617005dc20800",
+      "native_chunks": [
+        {
+          "end": 7059022,
+          "start": 7059000
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059022,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059018,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 8609064,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "a450f2956289f931f450bffac9a7f930bf36f7214cae13e3a18fd64db38381ad",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227466,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7059018,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226516,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dea61700",
+          "native_target": 8609064,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadLoop",
+      "va": 7059000
+    },
+    {
+      "code": "558bec8b450c85c074088a5508e86efcffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "5c01a3ef5e530ec462935eece14bb605fcd2094f4ab82731d116b8b9da75973f",
+      "compiled_va": 4227472,
+      "graph": {
+        "MAP_upper": 4227496,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227490,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226576,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadMute",
+      "name": "SetSndAmbientThreadMute",
+      "native": "558bec8b450c85c074088a5508e8f6a617005dc20800",
+      "native_chunks": [
+        {
+          "end": 7058974,
+          "start": 7058952
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7058974,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058970,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 8609040,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "abdc6c33bb63545de4b736424a4e428af19325ee11641102a0f474ab74a2a3af",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227490,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7058970,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226576,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f6a61700",
+          "native_target": 8609040,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadMute",
+      "va": 7058952
+    },
+    {
+      "code": "558bec8b450c85c074088a5508e892fcffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "3e9bf514b9e170436475e235db1f317fb7b1e7f429e4e57bf94bd7f62d319630",
+      "compiled_va": 4227496,
+      "graph": {
+        "MAP_upper": 4227520,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227514,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226636,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadPause",
+      "name": "SetSndAmbientThreadPause",
+      "native": "558bec8b450c85c074088a5508e8b2a717005dc20800",
+      "native_chunks": [
+        {
+          "end": 7058926,
+          "start": 7058904
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7058926,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058922,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 8609180,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "4cf2ddeac793e8d89805225a69fe467d0dd280f0ba949f36df0f0dd2edebfcaf",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227514,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7058922,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226636,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b2a71700",
+          "native_target": 8609180,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadPause",
+      "va": 7058904
+    },
+    {
+      "code": "558bec8b450c85c074088b5508e8b6fcffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "61253899112bdc94bc997e54a475aec91f186eaf26b8472eefeb53b650bdc083",
+      "compiled_va": 4227520,
+      "graph": {
+        "MAP_upper": 4227544,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227538,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226696,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadPriority",
+      "name": "SetSndAmbientThreadPriority",
+      "native": "558bec8b450c85c074088b5508e8faa717005dc20800",
+      "native_chunks": [
+        {
+          "end": 7058878,
+          "start": 7058856
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7058878,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058874,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 8609204,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "ebae0d74cf688acb7f0d9095c3a2737207a99daa311fe2753c438d43f389dd55",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227538,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7058874,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226696,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "faa71700",
+          "native_target": 8609204,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadPriority",
+      "va": 7058856
+    },
+    {
+      "code": "558bec8b450885c0740c8b550c8950308b55108950345dc20c00",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "6195261d262b72357a753e305ccf00ed89cde51763cc2a744ad6956bf59e0c11",
+      "compiled_va": 4227544,
+      "graph": {
+        "MAP_upper": 4227572,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227566,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadRanges",
+      "name": "SetSndAmbientThreadRanges",
+      "native": "558bec8b450885c0740c8b550c8950308b55108950345dc20c00",
+      "native_chunks": [
+        {
+          "end": 7059282,
+          "start": 7059256
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059282,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059278,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "6195261d262b72357a753e305ccf00ed89cde51763cc2a744ad6956bf59e0c11",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227566,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 7059278,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadRanges",
+      "va": 7059256
+    },
+    {
+      "code": "558bec8b450885c07405e8c1fcffff5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "541589b6177e6ad078b4c89ccb071d7b910b4a6a3353ddab1322ca1dc712764c",
+      "compiled_va": 4227572,
+      "graph": {
+        "MAP_upper": 4227592,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227587,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226756,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 19
+      },
+      "indexed_bytes": 19,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadResetCurrentDelay",
+      "name": "SetSndAmbientThreadResetCurrentDelay",
+      "native": "558bec8b450885c07405e821b317005dc20400",
+      "native_chunks": [
+        {
+          "end": 7059407,
+          "start": 7059388
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059407,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059403,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 8612588,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 19
+      },
+      "native_sha256": "6df1d871b0db75515ef634d51474b620c48f904065f8cd9cb4adcaaf2e462d77",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227587,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 7059403,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226756,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "21b31700",
+          "native_target": 8612588,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 19,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadResetCurrentDelay",
+      "va": 7059388
+    },
+    {
+      "code": "558bec8b450c85c0740c6a0033c98a5508e8e2fcffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "55e98f2d168427fcaf2a8541fecfddd828b1fcb7ac51c160e934a7d09164f583",
+      "compiled_va": 4227592,
+      "graph": {
+        "MAP_upper": 4227620,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227614,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226816,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSetPlaying",
+      "name": "SetSndAmbientThreadSetPlaying",
+      "native": "558bec8b450c85c0740c6a0033c98a5508e8fab017005dc20800",
+      "native_chunks": [
+        {
+          "end": 7058394,
+          "start": 7058368
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7058394,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7058390,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 8611024,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "e83a09ac835378c1505f0cb5de2d68c8cd12be32f7ce3cbccaa90a5d57935388",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227614,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 7058390,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226816,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fab01700",
+          "native_target": 8611024,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSetPlaying",
+      "va": 7058368
+    },
+    {
+      "code": "558bec8b450c85c07408ff7508e80efdffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "836fa0fc4e6411063e0f6c1d2cf93fb456bf3c9ed38c52d5b0a9e8f9113dff49",
+      "compiled_va": 4227620,
+      "graph": {
+        "MAP_upper": 4227644,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227638,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226884,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundDelay",
+      "name": "SetSndAmbientThreadSoundDelay",
+      "native": "558bec8b450c85c07408ff7508e8869417005dc20800",
+      "native_chunks": [
+        {
+          "end": 7059174,
+          "start": 7059152
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059174,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059170,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 8604520,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "3beb43748eff7509f7e5bc783f227583a4fb593dd725d9ec4dd731639b45af15",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227638,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7059170,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226884,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "86941700",
+          "native_target": 8604520,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundDelay",
+      "va": 7059152
+    },
+    {
+      "code": "558bec8b450c85c074088b5508e83afdffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "7545dd60e213d75b04b35b7f3aa800d34d0c83c56d9e39ed23da29cf2c4ea152",
+      "compiled_va": 4227644,
+      "graph": {
+        "MAP_upper": 4227668,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227662,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226952,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundFrequency",
+      "name": "SetSndAmbientThreadSoundFrequency",
+      "native": "558bec8b450c85c074088b5508e8fa9417005dc20800",
+      "native_chunks": [
+        {
+          "end": 7059126,
+          "start": 7059104
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059126,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059122,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 8604588,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "0d5dccdb2090531ea5242f3211df152c9119494dc57d18529d92f06503aaa660",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227662,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7059122,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226952,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fa941700",
+          "native_target": 8604588,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundFrequency",
+      "va": 7059104
+    },
+    {
+      "code": "558bec8b450c85c07408ff7508e85efdffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "733632b00c53ea54dcee850f3c8c1c5860b36cb577e54e4043d10a63582f3c7e",
+      "compiled_va": 4227668,
+      "graph": {
+        "MAP_upper": 4227692,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227686,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227012,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundVolume",
+      "name": "SetSndAmbientThreadSoundVolume",
+      "native": "558bec8b450c85c07408ff7508e8829517005dc20800",
+      "native_chunks": [
+        {
+          "end": 7059070,
+          "start": 7059048
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059070,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059066,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 8604668,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "55546c35c2108ec733b12cb5bfbf07db0acb4086ea1ffe2c3fec22c3808b082a",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227686,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7059066,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227012,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "82951700",
+          "native_target": 8604668,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundVolume",
+      "va": 7059048
+    },
+    {
+      "code": "558bec8b450885c074088a550ce88afdffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "68c4029b9760935cbb0f24ee225db42921ba327371ca11db2fc0c96a39bdfcad",
+      "compiled_va": 4227692,
+      "graph": {
+        "MAP_upper": 4227716,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227710,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227080,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadUseRanges",
+      "name": "SetSndAmbientThreadUseRanges",
+      "native": "558bec8b450885c074088a550ce8aab317005dc20800",
+      "native_chunks": [
+        {
+          "end": 7059230,
+          "start": 7059208
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7059230,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 7059226,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 8612548,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "4482aed6ccc61e8de8bef10902b329da6f0e8ddc4a35b64ce9efb19061a06062",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227710,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7059226,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4227080,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "aab31700",
+          "native_target": 8612548,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "AmbientSoundCallbacks.SetSndAmbientThreadUseRanges",
+      "va": 7059208
+    }
+  ],
+  "indexed_bytes": 531,
+  "layouts": [
+    {
+      "class_name": "TAmbientThreadView",
+      "compiled_vmt": 4226496,
+      "native_owning_lifetime_verified": false,
+      "source_borrowed_extent": 60,
+      "source_vmt_installed": false
+    }
+  ],
+  "module": "game-ambient-sound-20261116",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 8612588,
+      "prefix_sha256": "551d50e7bc6e144cc007ef52d4564cc151cac28992bec89a835dbb60c9b5e801",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.ResetCurrentDelay"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8604520,
+      "prefix_sha256": "62a7c12cf4917468069cf8c61a8913e2a7abb9a657e516c16a1a1351bec26ad0",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetDelayNative"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8604588,
+      "prefix_sha256": "b14eaa207f374d97b649ace64edd0ad8c24066874311b249845723abbf33e53b",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetFrequencyNative"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8609064,
+      "prefix_sha256": "95a48689ff331b39d48f42807bb765044e436f7c24198d52ba548dad96ae3939",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetLoopNative"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8609040,
+      "prefix_sha256": "f61f7b14db5cc994f54d4fda9af9b6fe054b9106ed36765220509692a1175a7d",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetMuteNative"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8609180,
+      "prefix_sha256": "2a0f0bcf3b6993f52288bb456c4240c4f1b3d11a505ab57ae69b93f12dd8e8b3",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetPauseNative"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8611024,
+      "prefix_sha256": "62fb98cbccaa0bddafc4a38ad022baffe1eb8c33490847dfca71f1f13dd9cd27",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetPlayingNative"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8609204,
+      "prefix_sha256": "c33a2cec48d4642f1457f74741ccc77c5afc32f2e8e90540abb39fab02ec6434",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetPriorityNative"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8612548,
+      "prefix_sha256": "99df0406e8846a46aee1010fb4e647e775d3de281c6e9ed55e802f80ded9c676",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetUseRangesNative"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8604668,
+      "prefix_sha256": "28216c7090230bd3d4e27b06e9acb272b0fded896e9b9b82919eb5c12f70346e",
+      "source_credit": 0,
+      "symbol": "AmbientSoundCallbacks.TAmbientThreadView.SetVolumeNative"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-ambient-sound-20261116/AmbientProbe.dpr": "b66c978cb2cca1b782186ad656255ce490e84123d0c2a2d279a1bbcbe5f5fcdf",
+    "pascal-game-ambient-sound-20261116/AmbientSoundCallbacks.pas": "b2ae7334b4ef8b830019d4ce0556aceaa433964a8f9271b686fcfbcb6fb42eb0"
+  }
+}
