@@ -74,6 +74,15 @@ class Coordination(unittest.TestCase):
         with self.assertRaises(Refusal)as failure:self.ra.run(row['id'],[sys.executable,'-c',"open('should-not-run','w').write('bad')"])
         self.assertEqual(failure.exception.code,'stale_base');self.assertEqual(self.ra.rev(),head)
         self.assertFalse((self.a/'should-not-run').exists());self.assertEqual((self.a/'user-work.txt').read_text(),'keep me')
+    def test_declared_dependencies_allow_unrelated_main_but_block_changed_input(self):
+        (self.seed/'source.pas').write_text('original source');git(self.seed,'add','.');git(self.seed,'commit','-m','add dependency');git(self.seed,'push','origin','main')
+        self.ra.sync();git(self.a,'merge','--ff-only','origin/main')
+        row=self.ra.claim('a','dependency task',[],['maintenance-a'],upstream_inputs=['source.pas'])
+        (self.seed/'README.md').write_text('unrelated documentation');git(self.seed,'add','.');git(self.seed,'commit','-m','docs');git(self.seed,'push','origin','main')
+        self.assertEqual(self.ra.run(row['id'],[sys.executable,'-c','print("allowed")'])['exit_code'],0)
+        (self.seed/'source.pas').write_text('changed source');git(self.seed,'add','.');git(self.seed,'commit','-m','change dependency');git(self.seed,'push','origin','main')
+        with self.assertRaises(Refusal)as failure:self.ra.run(row['id'],[sys.executable,'-c','print("blocked")'])
+        self.assertEqual(failure.exception.code,'stale_base');self.assertIn('source.pas',str(failure.exception))
     def test_old_claim_does_not_expire_and_pushes_never_force(self):
         pushes=[];original=self.ra.git
         def record(*args,**kwargs):
@@ -118,5 +127,31 @@ class Coordination(unittest.TestCase):
         results=self.processes([(self.a,['publish','--claim',a['id']]),(self.b,['publish','--claim',b['id']])])
         self.assertEqual(sorted(r[0]for r in results),[0,2],results)
         states=[r['status']for r in self.ra.sync()['claims']];self.assertEqual(sorted(states),['active','completed'])
+    def test_fast119_receipt_rebind_only_for_documentation(self):
+        row=self.claim(self.ra,resource='maintenance-a');self.proposal(self.ra,'a')
+        receipt=self.ra.validate(row['id'],[[sys.executable,'-c','print("fixture")']])
+        receipt['commands'].append({'command':[sys.executable,'decomp/experiments/validation-fast-119/runner.py','execute'],
+                                    'exit_code':0})
+        (self.ra.local/(row['id']+'.validation.json')).write_bytes(encoded(receipt))
+        evidence=Path(receipt['worktree'])/'.local/fast119/execution-fixture.json'
+        evidence.parent.mkdir(parents=True)
+        evidence.write_bytes(encoded({'route':'fast119','passed':True,'complete':True,
+                                      'head':receipt['head'],'remote_base':receipt['remote_base'],
+                                      'full_EXE_sha256':self.ledger['binary_sha256'],
+                                      'audit':{'protected_digest':'fixture','new':[]},'new_executions':[],
+                                      'current_baseline':{'route':'canonical-cache95','whole_file_byte_exact':True,
+                                                          'sha256':self.ledger['binary_sha256']}}))
+        (self.seed/'README.md').write_text('docs only');git(self.seed,'add','.');git(self.seed,'commit','-m','docs');git(self.seed,'push','origin','main')
+        self.ra.sync();git(self.a,'merge','--no-edit','origin/main')
+        rebound=self.ra.rebind(row['id'])
+        self.assertEqual(rebound['head'],self.ra.rev());self.assertEqual(rebound['remote_base'],self.ra.rev('origin/main'))
+        self.assertIn('rebound_from',rebound)
+        (self.seed/'CONTRIBUTING.md').write_text('second docs update');git(self.seed,'add','.');git(self.seed,'commit','-m','more docs');git(self.seed,'push','origin','main')
+        self.ra.sync();git(self.a,'merge','--no-edit','origin/main')
+        self.assertEqual(len(self.ra.rebind(row['id'])['rebinds']),2)
+        (self.seed/'source.pas').write_text('code');git(self.seed,'add','.');git(self.seed,'commit','-m','code');git(self.seed,'push','origin','main')
+        self.ra.sync();git(self.a,'merge','--no-edit','origin/main')
+        with self.assertRaises(Refusal)as failure:self.ra.rebind(row['id'])
+        self.assertEqual(failure.exception.code,'executable_inputs_changed')
 
 if __name__=='__main__':unittest.main()

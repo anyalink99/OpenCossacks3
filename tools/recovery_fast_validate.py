@@ -1,0 +1,38 @@
+"""Run cheap integration checks before the immutable fast119 checkpoint."""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from recovery_coordination import Repository, Refusal
+from recovery_preflight import preflight
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--claim', required=True)
+    parser.add_argument('--cache', required=True)
+    parser.add_argument('--workers', type=int, default=4)
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    from recovery_setup import load_config
+    core = load_config(root).get('core_python')
+    if core and Path(core).exists() and Path(core).resolve() != Path(sys.executable).resolve():
+        return subprocess.run([core, str(Path(__file__).resolve()), *sys.argv[1:]], cwd=root).returncode
+    repo = Repository(root)
+    _, base, _ = repo.current(args.claim)
+    print(json.dumps(preflight(repo, base), indent=2), flush=True)
+    command = [sys.executable, 'decomp/experiments/validation-fast-119/runner.py',
+               'validate', '--claim', args.claim, '--cache', args.cache,
+               '--workers', str(args.workers)]
+    return subprocess.run(command, cwd=repo.root).returncode
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(main())
+    except Refusal as error:
+        print(json.dumps({'passed': False, 'code': error.code, 'message': str(error)}),
+              file=sys.stderr)
+        raise SystemExit(2)

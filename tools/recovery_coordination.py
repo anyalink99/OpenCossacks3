@@ -5,6 +5,11 @@ from pathlib import Path
 COORD='recovery-coordination'
 LEDGER='recovery/accepted.json'
 READ_TRANSPORT_DELAYS=(.5,1.,2.)
+SHARED_INPUTS=('decomp/reference/native_ranges.json','decomp/toolchain/c3',
+               'decomp/experiments/validation-policy-80',
+               'decomp/experiments/validation-baseline-95',
+               'decomp/experiments/validation-fast-119',
+               'tools/recovery.py','tools/recovery_coordination.py')
 
 def transient_read_failure(args,stderr):
     # These commands read the server. Never replay push or a local mutation:
@@ -63,6 +68,22 @@ class Repository:
         index=self.root/'decomp/reference/native_ranges.json'
         if index.exists()and digest(index.read_bytes())!=local['index_sha256']:raise Refusal('index_changed','Local index differs from the accepted ledger version')
         return upstream
+    def tree_object(self,ref,path):
+        result=self.git('rev-parse',f'{ref}:{path}',check=False)
+        return result.stdout.strip() if result.returncode==0 else None
+    def dependency_changes(self,row,base):
+        """A declared, pinned upstream dependency set permits unrelated main growth.
+
+        Legacy claims remain ancestry-gated.  Missing paths are compared too, so
+        a newly introduced dependency cannot silently pass as unchanged.
+        """
+        declared=row.get('upstream_inputs')
+        if not declared:return None
+        old=row['base_sha']
+        if self.git('merge-base','--is-ancestor',old,base,check=False).returncode:
+            raise Refusal('base_diverged','Remote main no longer descends from the claimed base')
+        paths=sorted(set(SHARED_INPUTS)|set(declared))
+        return [path for path in paths if self.tree_object(old,path)!=self.tree_object(base,path)]
     def state(self,parent):
         return self.json_at(parent,'claims.json')if parent else {'schema':1,'claims':[],'claim':'Atomic Git ref updates; no automatic expiration or takeover.'}
     def token_path(self,identity):return self.local/(identity+'.owner.json')
@@ -117,10 +138,16 @@ class Repository:
             for row in accepted['functions']:
                 if target['va']==row['va']or cls.overlap(target['ranges'],row['ranges']):return row['va']
         return None
-    def claim(self,actor,task,targets,resources=(),ownership=None):
+    def claim(self,actor,task,targets,resources=(),ownership=None,upstream_inputs=()):
         if not actor.strip()or not task.strip()or any(not r.strip()for r in resources):raise Refusal('invalid_identity','Actor, task and resource names must be nonempty')
         if not targets and not resources:raise Refusal('empty_claim','Declare native targets or a named maintenance resource')
         identity=str(uuid.uuid4());token=secrets.token_hex(32)
+        inputs=[]
+        for path in upstream_inputs:
+            item=Path(path)
+            if item.is_absolute() or '..' in item.parts or not path.strip():
+                raise Refusal('invalid_dependency','Use repository-relative upstream input paths')
+            inputs.append(item.as_posix().rstrip('/'))
         row={'id':identity,'actor':actor,'task':task,'targets':targets,'resources':sorted(set(resources)),
              'status':'active','created_at':now(),'renewed_at':now(),'owner_token_sha256':digest(token.encode()),'ownership_note':ownership}
         def apply(state,base,accepted):
@@ -131,6 +158,10 @@ class Repository:
                 overlap=self.overlap([r for t in targets for r in t['ranges']],[r for t in other['targets']for r in t['ranges']])
                 if overlap or set(resources)&set(other['resources']):raise Refusal('claim_conflict','Target is owned by '+other['id']+' ('+other['task']+')')
             row.update(binary_sha256=accepted['binary_sha256'],index_sha256=accepted['index_sha256'],base_sha=base)
+            if inputs:
+                missing=[path for path in inputs if not self.tree_object(base,path)]
+                if missing:raise Refusal('dependency_missing','Upstream input absent at claim base: '+', '.join(missing))
+                row['upstream_inputs']=sorted(set(inputs))
             state['claims'].append(row);return row
         self.token_path(identity).write_bytes(encoded({'id':identity,'token':token}))
         try:return self.mutate(apply,'Claim '+task)
@@ -161,11 +192,64 @@ class Repository:
             return row
         return self.mutate(apply,'Update claim '+identity)
     def run(self,identity,command):
-        _,base,_=self.current(identity)
-        if self.git('merge-base','--is-ancestor',base,'HEAD',check=False).returncode:raise Refusal('stale_base','Integrate latest remote main before expensive work; local changes remain intact')
+        row,base,_=self.current(identity)
+        if self.git('merge-base','--is-ancestor',base,'HEAD',check=False).returncode:
+            changed=self.dependency_changes(row,base)
+            if changed is None or changed:
+                detail='; changed upstream inputs: '+', '.join(changed) if changed else ''
+                raise Refusal('stale_base','Integrate latest remote main before expensive work'+detail)
         if not command:raise Refusal('command_missing','Supply a command after --')
         result=subprocess.run(command,cwd=self.root)
         return {'claim':identity,'exit_code':result.returncode}
+    def rebind(self,identity):
+        """Rebind a fast119 receipt only across documentation-only integration."""
+        _,base,accepted=self.current(identity)
+        if self.dirty():raise Refusal('dirty_worktree','Commit integrated documentation before rebinding')
+        path=self.local/(identity+'.validation.json')
+        try:receipt=json.loads(path.read_bytes())
+        except FileNotFoundError:raise Refusal('validation_missing','No prior validation receipt')
+        commands=receipt.get('commands',[])
+        fast119=any('validation-fast-119/runner.py' in str(argument).replace('\\','/')
+                    for command in commands for argument in command.get('command',[]))
+        if (receipt.get('claim')!=identity or not commands or not fast119
+            or any(command.get('exit_code')!=0 for command in commands)):
+            raise Refusal('receipt_invalid','Original validation receipt does not match this successful claim')
+        old_head,old_base=receipt['head'],receipt['remote_base']
+        evidence_head=receipt.get('rebound_from',{}).get('head',old_head)
+        evidence_base=receipt.get('rebound_from',{}).get('remote_base',old_base)
+        head=self.rev()
+        if self.git('merge-base','--is-ancestor',base,head,check=False).returncode:
+            raise Refusal('stale_base','Integrate current remote main before rebinding')
+        if self.git('merge-base','--is-ancestor',old_head,head,check=False).returncode:
+            raise Refusal('validation_diverged','Integrated HEAD must descend from validated HEAD')
+        if self.git('merge-base','--is-ancestor',old_base,base,check=False).returncode:
+            raise Refusal('base_diverged','Remote main must descend from the validated base')
+        from recovery_preflight import documentation_only
+        if not documentation_only(self,old_base,base) or not documentation_only(self,old_head,head):
+            raise Refusal('executable_inputs_changed','Code, data, ledger, proof or build input changed; run full validation')
+        work=Path(receipt['worktree'])
+        executions=list((work/'.local/fast119').glob('execution-*.json'))
+        valid=[]
+        for item in executions:
+            evidence=json.loads(item.read_bytes())
+            if (evidence.get('route')=='fast119' and evidence.get('passed') is True
+                and evidence.get('complete') is True and evidence.get('head')==evidence_head
+                and evidence.get('remote_base')==evidence_base
+                and evidence.get('full_EXE_sha256')==accepted['binary_sha256']
+                and evidence.get('current_baseline',{}).get('route')=='canonical-cache95'
+                and evidence.get('current_baseline',{}).get('sha256')==accepted['binary_sha256']
+                and evidence.get('current_baseline',{}).get('whole_file_byte_exact') is True
+                and evidence.get('audit',{}).get('protected_digest')
+                and sorted(x.get('script') for x in evidence.get('new_executions',[]))
+                    == sorted(evidence['audit'].get('new',[]))):
+                valid.append(item)
+        if len(valid)!=1:raise Refusal('evidence_missing','Require one intact fast119 execution record from the original validation')
+        receipt.setdefault('rebound_from',{'head':evidence_head,'remote_base':evidence_base,
+                                          'execution':str(valid[0]),'at':now()})
+        receipt.setdefault('rebinds',[]).append({'head':head,'remote_base':base,'at':now()})
+        receipt.update(head=head,remote_base=base)
+        path.write_bytes(encoded(receipt))
+        return receipt
     def validate(self,identity,commands):
         row,base,_=self.current(identity)
         if self.dirty():raise Refusal('dirty_worktree','Commit the proposed source/proofs first; no stash/reset is performed')

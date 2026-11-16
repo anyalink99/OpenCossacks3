@@ -58,12 +58,13 @@ def main(argv=None):
     commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
     setup=commands.add_parser('setup');setup.add_argument('--ghidra-install');setup.add_argument('--ghidra-project');setup.add_argument('--uv');setup.add_argument('--reference-exe');setup.add_argument('--install-rpc',action='store_true');setup.add_argument('--skip-venv',action='store_true')
     commands.add_parser('ghidra-init')
-    claim=commands.add_parser('claim');claim.add_argument('--actor',required=True);claim.add_argument('--task',required=True);claim.add_argument('--va',action='append',default=[]);claim.add_argument('--range',action='append',default=[]);claim.add_argument('--ownership');claim.add_argument('--resource',action='append',default=[])
-    for action in ['renew','finish','release','recover','publish']:
+    claim=commands.add_parser('claim');claim.add_argument('--actor',required=True);claim.add_argument('--task',required=True);claim.add_argument('--va',action='append',default=[]);claim.add_argument('--range',action='append',default=[]);claim.add_argument('--ownership');claim.add_argument('--resource',action='append',default=[]);claim.add_argument('--upstream-input',action='append',default=[],help='Tracked source/checker dependency; enables unrelated-main run after a complete declaration')
+    for action in ['renew','finish','release','recover','publish','rebind']:
         parser=commands.add_parser(action);parser.add_argument('--claim',required=True)
         if action in ['finish','release']:parser.add_argument('--reason',required=True)
     run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('command',nargs=argparse.REMAINDER)
     validate=commands.add_parser('validate');validate.add_argument('--claim',required=True);validate.add_argument('--proof-script',action='append',default=[])
+    early=commands.add_parser('preflight');early.add_argument('--base',default='origin/main')
     reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--experiment-verifier',action='append',default=[],metavar='REPORT=SCRIPT');reg.add_argument('--check',action='store_true')
     assets=commands.add_parser('runtime-assets');assets.add_argument('--installed',type=Path,required=True);assets.add_argument('--destination',type=Path,required=True)
     args=ap.parse_args(argv);root=args.repo.resolve()
@@ -78,6 +79,9 @@ def main(argv=None):
         elif args.action=='ghidra-init':result=initialize_ghidra(root)
         else:result=install(root,args.ghidra_install,args.uv,args.reference_exe,args.install_rpc,args.skip_venv,args.ghidra_project)
     elif args.action=='ledger':result=ledger(root,args.experiment,args.check,args.experiment_verifier)
+    elif args.action=='preflight':
+        from recovery_preflight import preflight
+        result=preflight(Repository(root,args.remote,args.main),args.base)
     elif args.action=='runtime-assets':
         sys.path.insert(0,str(root/'decomp/toolchain/c3'));from runtime_environment import snapshot
         args.destination.resolve().relative_to(root)
@@ -88,12 +92,13 @@ def main(argv=None):
         if args.action in ['sync','status']:result=repo.sync()
         elif args.action=='claim':
             if args.range and not args.ownership:raise Refusal('ownership_missing','Explicit unindexed ranges need independent ownership evidence/note')
-            result=repo.claim(args.actor,args.task,repo.targets(args.va,args.range),args.resource,args.ownership)
+            result=repo.claim(args.actor,args.task,repo.targets(args.va,args.range),args.resource,args.ownership,args.upstream_input)
         elif args.action=='renew':result=repo.change(args.claim)
         elif args.action=='release':result=repo.change(args.claim,'released',args.reason)
         elif args.action=='finish':result=repo.change(args.claim,'completed',args.reason)
         elif args.action=='recover':result=repo.recover(args.claim)
         elif args.action=='publish':result=repo.publish(args.claim)
+        elif args.action=='rebind':result=repo.rebind(args.claim)
         elif args.action=='run':
             command=args.command[1:]if args.command[:1]==['--']else args.command
             if command and command[0].lower()in ('python','python.exe'):command[0]=sys.executable

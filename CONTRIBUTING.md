@@ -119,7 +119,14 @@ Ledger `recovery/accepted.json` содержит binary hash, версию index
 VA/интервалы полных Pascal-доказательств. Имена/алиасы не дают второй зачёт.
 Если upstream уже принял тело или пересекающийся диапазон, `claim` и `run`
 возвращают `accepted_skip`. `run` также отказывает с `stale_base`, если remote main
-не является предком текущего HEAD: сначала интегрируйте свежие tools/source.
+не является предком текущего HEAD. Для новой работы можно перечислить **все**
+существенные upstream исходники/checkers через повторяемый `claim --upstream-input
+RELATIVE_PATH`: тогда `run` продолжает работу при непересекающемся новом main,
+если эти пути и общие toolchain/validator/index входы имеют прежние Git objects.
+Принятые интервалы всё равно сверяются с remote ledger при каждом запуске.
+Старые claims без декларации остаются ancestry-gated; финальные validate/publish
+всегда требуют интегрированный актуальный main. Изменённый dependency требует
+интеграции и пересмотра затронутых доказательств.
 Повторный анализ не запускается. Интеграция старого
 доказательства меняет production-показатель, но не общий числитель.
 Отказы повторно проверяются только при изменении ключей входов, исходника,
@@ -179,7 +186,7 @@ force-push и молчаливый takeover не являются штатным
 python tools/recovery.py ledger
 git add EXPLICIT_SOURCE_PROOFS_DOCS_AND_LEDGER_PATHS
 git commit -m "Describe the final recovered behavior and evidence"
-python decomp/experiments/validation-fast-119/runner.py validate --claim CLAIM_UUID --cache SHORT_OWNED_CACHE --workers 4
+python tools/recovery_fast_validate.py --claim CLAIM_UUID --cache SHORT_OWNED_CACHE --workers 4
 python tools/recovery.py publish --claim CLAIM_UUID
 ```
 
@@ -191,6 +198,10 @@ remote main, сохраняет принятые код/proofs/verifier assignme
 
 На общий checkpoint приходится один полный EXE через существующий canonical
 cache baseline95, с проверкой всего размера и SHA256, затем `ledger --check`.
+Новый wrapper сначала проверяет manifest prefix, прежний ledger, пересечения
+новых установленных тел со старыми слоями (включая stock DCU/ASM), source origin
+и compiled VA bindings. Это ранний отказ, а не замена свежего MAP/CFG proof.
+Для ручной ранней проверки: `python tools/recovery.py preflight`.
 Новые независимые verifiers можно исполнять параллельно, максимум четыре.
 Обычный лог агента, старый DLL или JSON со словом passed не являются сертификатом
 исполнения. Проверка отсутствующего подтверждения ограничивается новым объёмом;
@@ -232,6 +243,23 @@ setup ссылки на pinned EXE, обязательную полную baseli
 manifest/README/ledger и повторите validation. Инструмент не делает это за вас
 в чужом или грязном checkout. Разные VA не исключают конфликт общего manifest;
 полная сборка и повторная проверка после интеграции обязательны.
+Если между успешным fast119 checkpoint и публикацией upstream меняет только
+разрешённые narrative Markdown-файлы, интегрируйте новый main и выполните
+`python tools/recovery.py rebind --claim UUID`. Команда сверяет оба Git trees
+(старый/новый remote base и проверенный/новый HEAD) по каждому исполняемому
+файлу, требует тот же ledger/proofs/build inputs и исходную запись успешного
+fast119 с точным полным EXE. Она переносит локальный receipt на новый HEAD/base,
+не выдавая старую сборку за новое исполнение. Любая правка кода, данных,
+checker, manifest или ledger требует обычного повторного validation.
+
+Для нескольких готовых локальных веток один интегратор получает их refs из
+отдельных клонов и проверяет `python tools/recovery_window.py --base origin/main
+BRANCH_A BRANCH_B`. `--compose` создаёт отдельный detached worktree, последовательно
+сливает ветки и выполняет тот же ранний preflight. При конфликте worktree остаётся
+для обычного разрешения; результат переносится в локальный main и проходит один
+общий fast119 checkpoint и guarded publish. На remote не появляются рабочие
+ветки. Не передавайте параллельным агентам один checkout; claims остаются
+обязательными до публикации.
 
 Участник с Git write access может поручить агенту задачу до публикации, например:
 «Выполни эту задачу по CONTRIBUTING.md, интегрируй и опубликуй в main».
