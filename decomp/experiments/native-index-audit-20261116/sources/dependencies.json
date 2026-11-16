@@ -1,0 +1,63 @@
+[
+  {
+    "category": "source_owned_data",
+    "item": "EPSILON2 initial Single",
+    "status": "source-owned 4 bytes only in source-data build route; legacy mixed builder retains opaque bytes",
+    "evidence": [
+      "decomp/recovered/SOURCE_DATA.md",
+      "decomp/recovered/source-data.json",
+      "decomp/experiments/source-data-79/verify.py"
+    ],
+    "next_step": "Audit other data and actual runtime writes; do not infer whole subsystem independence"
+  },
+  {
+    "category": "source_owned_code",
+    "item": "Accepted Pascal bodies",
+    "status": "Only intervals in ledger and installed layer entries; availability of source snapshots alone confers no credit",
+    "evidence": [
+      "recovery/accepted.json",
+      "decomp/recovered/project.json"
+    ],
+    "next_step": "Prove and integrate remaining bodies and connect explicit APIs"
+  },
+  {
+    "category": "retained_original_or_unknown",
+    "item": "Opaque image, ASM fallbacks, stock DCU",
+    "status": "Mixed build still retains original data and metadata and includes ASM/DCU; counts before replacements overlap source layers",
+    "evidence": [
+      "decomp/recovered/project.json",
+      "PROGRESS.md",
+      "decomp/recovered/SOURCE_DATA.md"
+    ],
+    "next_step": "Establish ownership for code/data/metadata/init and remove preserved original inputs"
+  },
+  {
+    "category": "metadata_and_initialization",
+    "item": "VMT, RTTI, globals, initializers and resources",
+    "status": "Partially retained native; complete inventory and independence unknown",
+    "evidence": [
+      "PROGRESS.md",
+      "decomp/experiments/exe-inventory-20261116/README.md"
+    ],
+    "next_step": "Identify ownership and source-generate with proof"
+  },
+  {
+    "category": "external_dependencies",
+    "item": "OS/system and third-party libraries; game assets",
+    "status": "Allowed in principle when documented; exact runtime closure remains unknown",
+    "evidence": [
+      "PROGRESS.md",
+      "DEVELOPMENT_DIRECTION.md"
+    ],
+    "next_step": "Identify actual imports, versions, licenses and owned asset/runtime test coverage"
+  },
+  {
+    "category": "network_unindexed",
+    "item": "Named IDR network entries outside frozen index",
+    "status": "96 names with no indexed start; identity, extents and ownership not yet established",
+    "evidence": [
+      "decomp/experiments/native-index-audit-20261116/sources/network-unindexed.json"
+    ],
+    "next_step": "Bound with independent evidence, distinguish aliases/tails and audit potential index additions"
+  }
+]

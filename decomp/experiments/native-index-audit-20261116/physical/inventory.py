@@ -1,0 +1,235 @@
+"""Whole-file accounting and source ownership, without changing recovery inputs.
+
+Reuses the preceding read-only semantic classifier. Every output interval has
+an independent build-origin and source-availability classification. No heuristic
+string, label, reconstructed ASM or compiler DCU receives Pascal source credit.
+"""
+from __future__ import annotations
+
+import argparse
+from array import array
+from collections import Counter
+import contextlib
+import csv
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+ORIGINS = ['retained_opaque', 'native_assembly_translation',
+           'literal_instruction_fallback', 'stock_dcu', 'installed_pascal',
+           'source_data_route']
+AVAILABILITY = ['no_accepted_pascal', 'installed_pascal',
+                'proved_pascal_not_installed', 'source_owned_data']
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def dump(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n',
+                    encoding='utf-8', newline='\n')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=HERE / 'report')
+    args = parser.parse_args()
+    inputs = {}
+
+    def read(path):
+        data = (ROOT / path).read_bytes()
+        inputs[path] = sha(data)
+        return data
+
+    ledger = json.loads(read('recovery/accepted.json'))
+    manifest = json.loads(read('decomp/recovered/project.json'))
+    index = json.loads(read('decomp/reference/native_ranges.json'))
+    blob = read('decomp/game/cossacks.exe')
+    require(sha(blob) == ledger['binary_sha256'] == manifest['original_sha256'],
+            'Wrong reference binary')
+    size = len(blob)
+    require(size == manifest['original_size'], 'Wrong image size')
+    old_path = ROOT / 'decomp/experiments/exe-inventory-20261116/inventory.py'
+    spec = importlib.util.spec_from_file_location('_prior_inventory', old_path)
+    prior = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(prior)
+
+    # The previous report is historical evidence; generate a current temporary
+    # classifier result instead of overwriting it or trusting stale counters.
+    with tempfile.TemporaryDirectory(prefix='c3-full-inventory-') as temporary:
+        temporary = Path(temporary)
+        previous_argv = sys.argv
+        try:
+            sys.argv = [str(old_path), '--output', str(temporary), '--ranges']
+            with contextlib.redirect_stdout(io.StringIO()):
+                prior.main()
+        finally:
+            sys.argv = previous_argv
+        base = json.loads((temporary / 'summary.json').read_bytes())
+        inputs.update(base['input_sha256'])
+        kind, system, confidence = bytearray(size), bytearray(size), bytearray(size)
+        cursor = 0
+        with (temporary / 'physical-ranges.csv').open(encoding='utf-8', newline='') as stream:
+            for row in csv.DictReader(stream):
+                lo, hi = int(row['file_start'], 16), int(row['file_end'], 16)
+                require(lo == cursor < hi <= size, 'Prior classifier gap/overlap')
+                kind[lo:hi] = bytes([prior.KINDS.index(row['kind'])]) * (hi - lo)
+                system[lo:hi] = bytes([prior.SYSTEMS.index(row['system'])]) * (hi - lo)
+                confidence[lo:hi] = bytes([int(row['attribution_tier'])]) * (hi - lo)
+                cursor = hi
+        require(cursor == size, 'Prior classifier incomplete')
+
+    sections = base['sections']
+    section_ids = bytearray(size)
+    for number, section in enumerate(sections, 1):
+        lo, hi = section['raw_offset'], section['raw_offset'] + section['raw_size']
+        section_ids[lo:hi] = bytes([number]) * (hi - lo)
+
+    def offsets(lo, hi):
+        require(lo < hi, 'Empty ownership interval')
+        for section in sections:
+            if section['va'] <= lo < hi <= section['va'] + section['raw_size']:
+                return (section['raw_offset'] + lo - section['va'],
+                        section['raw_offset'] + hi - section['va'])
+        raise ValueError(f'Ownership outside file-backed sections: {lo:08X}:{hi:08X}')
+
+    origin, available = bytearray(size), bytearray(size)
+    owner_ids = array('I', [0]) * size
+    owners = [dict(kind='retained_original_or_unassigned')]
+    for row in index['ranges'].values():
+        for part in row['chunks']:
+            lo, hi = offsets(part['start'], part['end'])
+            require(not any(origin[lo:hi]), 'Overlapping historical index')
+            origin[lo:hi] = bytes([1]) * (hi - lo)
+    for chunk in manifest['chunks']:
+        for fallback in chunk['fallbacks']:
+            lo, hi = offsets(fallback['va'], fallback['va'] + fallback['size'])
+            require(all(value == 1 for value in origin[lo:hi]), 'Fallback outside indexed ASM')
+            origin[lo:hi] = bytes([2]) * (hi - lo)
+
+    accepted = {row['va']: row for row in ledger['functions']}
+    installed = {}
+    for layer_number, layer in enumerate([manifest['pascal'], *manifest['pascal_layers']]):
+        for row in layer['functions']:
+            va, length = row['va'], row['size']
+            lo, hi = offsets(va, va + length)
+            require(not any(owner_ids[lo:hi]), 'Overlapping installed function ownership')
+            require(sha(blob[lo:hi]) == row['baseline_sha256'], 'Installed native hash mismatch')
+            is_source = va in accepted
+            if is_source:
+                owned = accepted[va]['ranges']
+                require(sum(b-a for a,b in owned) == length and owned[0][0] == va
+                        and owned[-1][1] == va + length, 'Installed/accepted extent disagreement')
+            installed[va] = row
+            owners.append(dict(kind='installed_pascal' if is_source else 'stock_dcu',
+                               va=va, size=length, module=layer.get('module', f'legacy-layer-{layer_number}'),
+                               name=row['name'], source_directory=layer.get('source_directory'),
+                               proof_sources=accepted[va]['proof_sources'] if is_source else [],
+                               baseline_sha256=row['baseline_sha256']))
+            owner_ids[lo:hi] = array('I', [len(owners)-1]) * length
+            origin[lo:hi] = bytes([4 if is_source else 3]) * length
+            if is_source:
+                available[lo:hi] = bytes([1]) * length
+    for va, row in accepted.items():
+        if va in installed:
+            continue
+        owners.append(dict(kind='proved_pascal_not_installed', va=va,
+                           ranges=row['ranges'], proof_sources=row['proof_sources']))
+        for start, end in row['ranges']:
+            lo, hi = offsets(start, end)
+            require(not any(owner_ids[lo:hi]), 'Experimental source overlaps installed source')
+            owner_ids[lo:hi] = array('I', [len(owners)-1]) * (hi-lo)
+            available[lo:hi] = bytes([2]) * (hi-lo)
+
+    # Four bytes have an independently tested source-owned DATA route. They
+    # remain opaque in the legacy mixed command, which is reported separately.
+    data = json.loads(read('decomp/recovered/source-data.json'))
+    evidence = json.loads(read('decomp/experiments/source-data-79/proof.json'))
+    emitted = evidence['emitted']
+    source = f"decomp/recovered/{data['source_directory']}/{data['unit']}.pas"
+    require(sha(read(source)) == emitted['source_sha256'], 'Source-data proof source changed')
+    require(data['va'] == emitted['va'] and data['size'] == emitted['size'] == 4,
+            'Source-data proof extent changed')
+    lo, hi = offsets(data['va'], data['va'] + data['size'])
+    require(lo == data['file_offset'] and blob[lo:hi].hex() == emitted['emitted_bytes'],
+            'Source DATA does not match image')
+    require(not any(owner_ids[lo:hi]) and not any(origin[lo:hi]), 'Source-data overlap')
+    owners.append(dict(kind='source_owned_data', va=data['va'], size=4,
+                       symbol=emitted['symbol'], source=source,
+                       route='tools/recovery_data.py',
+                       evidence='decomp/experiments/source-data-79/proof.json'))
+    owner_ids[lo:hi] = array('I', [len(owners)-1]) * 4
+    origin[lo:hi], available[lo:hi] = bytes([5])*4, bytes([3])*4
+
+    origins, availability = Counter(origin), Counter(available)
+    require(sum(origins.values()) == sum(availability.values()) == size, 'Whole-image accounting mismatch')
+    proved = availability[1] + availability[2]
+    require(proved == ledger['source']['full_proved_bytes'], 'Full source union mismatch')
+    require(sum(owner['kind'] == 'installed_pascal' for owner in owners) == len(set(installed) & set(accepted)),
+            'Installed body count mismatch')
+    args.output.mkdir(parents=True, exist_ok=True)
+    cross = Counter()
+    count, cursor = 0, 0
+    with (args.output / 'physical-ranges.csv').open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['file_start', 'file_end', 'bytes', 'va_start', 'section',
+                         'physical_kind', 'build_origin', 'source_availability',
+                         'system_hint', 'attribution_tier', 'owner_id'])
+        for end in range(1, size + 1):
+            if end < size and (kind[end], system[end], confidence[end], origin[end], available[end],
+                              owner_ids[end], section_ids[end]) == (kind[cursor], system[cursor], confidence[cursor],
+                              origin[cursor], available[cursor], owner_ids[cursor], section_ids[cursor]):
+                continue
+            length = end-cursor
+            section = sections[section_ids[cursor]-1] if section_ids[cursor] else None
+            va = section['va'] + cursor-section['raw_offset'] if section else None
+            writer.writerow([hex(cursor), hex(end), length, hex(va) if va is not None else '',
+                             section['name'] if section else 'headers_or_unmapped',
+                             prior.KINDS[kind[cursor]], ORIGINS[origin[cursor]], AVAILABILITY[available[cursor]],
+                             prior.SYSTEMS[system[cursor]], confidence[cursor], owner_ids[cursor]])
+            cross[(prior.KINDS[kind[cursor]], ORIGINS[origin[cursor]], AVAILABILITY[available[cursor]])] += length
+            cursor = end
+            count += 1
+    require(cursor == size and sum(cross.values()) == size, 'Output partition incomplete')
+    inputs[Path(__file__).relative_to(ROOT).as_posix()] = sha(Path(__file__).read_bytes())
+    report = dict(schema=1, actor='Niotid', binary_sha256=sha(blob), file_bytes=size,
+                  status='complete_physical_accounting_partial_semantic_identification',
+                  input_sha256=inputs, physical_ranges=count, sections=sections,
+                  memory_only_bytes=base['memory_only_bytes'],
+                  source_data_route=dict(command='tools/recovery_data.py', historical_proof_reused=True,
+                                         fresh_build_executed=False, bytes=4),
+                  primary_metric=dict(name='file_bytes_generated_from_installed_pascal_and_source_data',
+                                      numerator=availability[1]+availability[3], denominator=size,
+                                      percentage=(availability[1]+availability[3])/size*100,
+                                      meaning='File ownership coverage, not gameplay/subsystem readiness'),
+                  legacy_mixed_source_bytes=availability[1],
+                  source_availability={AVAILABILITY[k]:v for k,v in sorted(availability.items())},
+                  build_origin={ORIGINS[k]:v for k,v in sorted(origins.items())},
+                  physical_classes={prior.KINDS[k]:v for k,v in sorted(Counter(kind).items())},
+                  cross=[dict(physical_kind=k[0],build_origin=k[1],source_availability=k[2],bytes=v)
+                         for k,v in sorted(cross.items())],
+                  caveats=['Accounting every byte does not identify its semantics.',
+                           'Retained ASM, DCU, heuristic strings and raw blobs earn no recovered Pascal credit.',
+                           'The historical index is an evidence input, not the primary progress denominator.',
+                           'Subsystem neighbourhood hints remain hypotheses, not proven ownership.',
+                           'Four DATA bytes require the documented source-data route; legacy mixed retains them.'])
+    dump(args.output / 'summary.json', report)
+    dump(args.output / 'owners.json', owners)
+    print(json.dumps(dict(passed=True, file_bytes=size, physical_ranges=count,
+                         primary_metric=report['primary_metric'], source_availability=report['source_availability'])))
+
+
+if __name__ == '__main__':
+    main()

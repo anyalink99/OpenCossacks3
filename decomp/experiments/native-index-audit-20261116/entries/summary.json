@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "frozen_index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "inputs_sha256": {
+    "idr": "f2daeadfba6f0e14b9c603408a42297545c4c14f147fdeca0e740369a4eb3e06",
+    "index": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "ledger": "741850b96c859371d38370287500615dd120d8ffe31bd79fc2cde379af3f4392",
+    "metadata": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874",
+    "links": "96b4b14f9b3da99ca7ae9ac42290cf2b4d61c61ee4a82d8a7b5ae1aab861b8f8",
+    "pe": "f6d518cf9b7630d8c71d0a28f3e960a92fb7761d6a91dbac7f3f567643ad8915",
+    "claims": "324fb459bd0fdcace99862cd7497260601a8ecce934c9f7e61bea536a3a3c470"
+  },
+  "records": 74559,
+  "idr_records": 25561,
+  "idr_offset_mismatches": [
+    {
+      "source_line": 25569,
+      "name": "EntryPoint",
+      "address": 9880336,
+      "offset": 5255952
+    }
+  ],
+  "metadata_entry_records": 28205,
+  "vmt_slot_records": 20793,
+  "distinct_addresses": 25769,
+  "distinct_addresses_by_classification": {
+    "accepted_outside_index_owner": 56,
+    "exact_indexed_entry": 20727,
+    "indexed_gap": 4,
+    "interior_indexed_chunk_possible_alias": 6,
+    "invalid_name_or_address": 2,
+    "mapped_executable_unindexed_candidate": 4943,
+    "non_exec_or_unmapped": 31
+  },
+  "classifications": {
+    "accepted_outside_index_owner": 102,
+    "exact_indexed_entry": 53956,
+    "indexed_gap": 4,
+    "interior_indexed_chunk_possible_alias": 10,
+    "invalid_name_or_address": 426,
+    "mapped_executable_unindexed_candidate": 16686,
+    "non_exec_or_unmapped": 3375
+  },
+  "vmt_slot_bytes_verified": 20793,
+  "vmt_header_self_verified": 20793,
+  "active_claim_count": 151,
+  "active_claim_remote_main": "b61c80faf730cb66ab979465e9a32f7aeb0764af",
+  "limitations": "Labels and metadata slots are observations, not proved function entries or lengths; envelope gaps can overlap owners. Claims reflect snapshot only."
+}
