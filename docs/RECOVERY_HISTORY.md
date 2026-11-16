@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Raycast и отсечение игровых объектов — 16 ноября 2026
+
+Пять Pascal callback-тел управления native frame-changed callback, TLF и
+проверки volume clipping включены в основную сборку: **5 тел /450 unique
+indexed bytes**. Свежие Pascal/MAP/CFG/ABI/link replay proofs прошли. Native
+объекты и world lookup остаются borrowed границами без source credit. Локальный
+ledger: **10 297 тел /1 054 002 indexed bytes = 35,165541305%**. Соседняя
+root-handle функция со static link оставлена для отдельного ABI исследования.
+Полный EXE и edited behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/game-object-raycast-20261116/README.md).
+
 ## Звуковые потоки и fade — 16 ноября 2026
 
 Два script callback-тела для поиска/создания ambient thread и fade звука

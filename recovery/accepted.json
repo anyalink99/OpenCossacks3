@@ -102,6 +102,7 @@
     "decomp/experiments/game-array-vectors-20261116/proof.json": "decomp/experiments/game-array-vectors-20261116/verify.py",
     "decomp/experiments/game-lan-client-20261116/proof.json": "decomp/experiments/game-lan-client-20261116/verify.py",
     "decomp/experiments/game-object-handles-20261116/proof.json": "decomp/experiments/game-object-handles-20261116/verify.py",
+    "decomp/experiments/game-object-raycast-20261116/proof.json": "decomp/experiments/game-object-raycast-20261116/verify.py",
     "decomp/experiments/game-record-sync-20261116/proof.json": "decomp/experiments/game-record-sync-20261116/verify.py",
     "decomp/experiments/game-script-arrays-20261116/proof.json": "decomp/experiments/game-script-arrays-20261116/verify.py",
     "decomp/experiments/game-sound-factors-20261116/proof.json": "decomp/experiments/game-sound-factors-20261116/verify.py",
@@ -370,6 +371,7 @@
     "decomp/experiments/game-array-vectors-20261116/proof.json",
     "decomp/experiments/game-lan-client-20261116/proof.json",
     "decomp/experiments/game-object-handles-20261116/proof.json",
+    "decomp/experiments/game-object-raycast-20261116/proof.json",
     "decomp/experiments/game-record-sync-20261116/proof.json",
     "decomp/experiments/game-script-arrays-20261116/proof.json",
     "decomp/experiments/game-sound-factors-20261116/proof.json",
@@ -85382,6 +85384,44 @@
     {
       "indexed_ranges": [
         [
+          6621672,
+          6621734
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-object-raycast-20261116/proof.json",
+        "recovered/project.json:set251"
+      ],
+      "ranges": [
+        [
+          6621672,
+          6621734
+        ]
+      ],
+      "va": 6621672
+    },
+    {
+      "indexed_ranges": [
+        [
+          6621736,
+          6621829
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-object-raycast-20261116/proof.json",
+        "recovered/project.json:set251"
+      ],
+      "ranges": [
+        [
+          6621736,
+          6621829
+        ]
+      ],
+      "va": 6621736
+    },
+    {
+      "indexed_ranges": [
+        [
           6621832,
           6621871
         ]
@@ -86921,6 +86961,25 @@
     {
       "indexed_ranges": [
         [
+          6629252,
+          6629376
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-object-raycast-20261116/proof.json",
+        "recovered/project.json:set251"
+      ],
+      "ranges": [
+        [
+          6629252,
+          6629376
+        ]
+      ],
+      "va": 6629252
+    },
+    {
+      "indexed_ranges": [
+        [
           6629376,
           6629459
         ]
@@ -87335,6 +87394,44 @@
         ]
       ],
       "va": 6630568
+    },
+    {
+      "indexed_ranges": [
+        [
+          6630616,
+          6630702
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-object-raycast-20261116/proof.json",
+        "recovered/project.json:set251"
+      ],
+      "ranges": [
+        [
+          6630616,
+          6630702
+        ]
+      ],
+      "va": 6630616
+    },
+    {
+      "indexed_ranges": [
+        [
+          6630704,
+          6630789
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-object-raycast-20261116/proof.json",
+        "recovered/project.json:set251"
+      ],
+      "ranges": [
+        [
+          6630704,
+          6630789
+        ]
+      ],
+      "va": 6630704
     },
     {
       "indexed_ranges": [
@@ -195240,11 +195337,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.15052758221014,
-    "full_proved_bytes": 1071710,
-    "indexed_bytes": 1053552,
+    "byte_percentage": 35.165541304752544,
+    "full_proved_bytes": 1072160,
+    "indexed_bytes": 1054002,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10292,
-    "unique_indexed_bodies": 10221
+    "unique_bodies": 10297,
+    "unique_indexed_bodies": 10226
   }
 }
