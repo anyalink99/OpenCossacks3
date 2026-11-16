@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Векторы и сортировка script-массива — 16 ноября 2026
+
+Четыре Pascal callback-тела для чтения/pop affine-vector и разворота/сортировки
+integer массива включены в основную сборку: **4 тела /624 unique indexed bytes**.
+Свежий Pascal/MAP/CFG/ABI/link replay proof прошёл. Push и indexed set
+отложены из-за порядка вычисления адреса вектора; их claims освобождены.
+Локальный ledger: **10 264 тела /1 051 955 indexed bytes = 35,097245549%**.
+Полный EXE и изменённое поведение остаются непроверенными.
+[Доказательства и границы](../decomp/experiments/game-array-vectors-20261116/README.md).
+
 ## Операции игровых script-массивов — 16 ноября 2026
 
 Семь Pascal callback-тел для integer/affine-vector массивов включены в
