@@ -1,0 +1,53 @@
+{
+  "claim": "28988cad-68cc-4156-9c04-388b325eadb8",
+  "commands": [
+    {
+      "command": [
+        "C:\\projects\\other\\cossacks-deep\\.local\\recovery-venv\\Scripts\\python.exe",
+        "tools/recovery.py",
+        "setup",
+        "--skip-venv"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\projects\\other\\cossacks-deep\\.local\\recovery-venv\\Scripts\\python.exe",
+        "decomp/experiments/validation-fast-119/runner.py",
+        "audit",
+        "--base",
+        "6a4347e894f175176376130f52b5e006930111cc",
+        "--head",
+        "b61c80faf730cb66ab979465e9a32f7aeb0764af"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\projects\\other\\cossacks-deep\\.local\\recovery-venv\\Scripts\\python.exe",
+        "decomp/experiments/network-sockets-20261115/checkpoint.py",
+        "baseline",
+        "--cache",
+        "C:/c3n-lb6asd76/c",
+        "--workers",
+        "4",
+        "--nonce",
+        "niotid-terra-final-before-index-audit-20261116"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\projects\\other\\cossacks-deep\\.local\\recovery-venv\\Scripts\\python.exe",
+        "tools/recovery.py",
+        "ledger",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "head": "b61c80faf730cb66ab979465e9a32f7aeb0764af",
+  "remote_base": "6a4347e894f175176376130f52b5e006930111cc",
+  "validated_at": "2026-11-16T16:00:49.670914+00:00",
+  "worktree": "C:\\projects\\other\\cossacks-deep\\.local\\recovery\\validation-5ff8675a-a1eb-4280-9803-1c29d733b9b7"
+}

@@ -7,10 +7,10 @@ OUT=Path(__file__).resolve().parent
 def load(path): return json.loads((ROOT/path).read_bytes())
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def write(name, rows):
-    (OUT/(name+'.json')).write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (OUT/(name+'.json')).write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     if rows:
         with (OUT/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
-            w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader()
+            w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader()
             for row in rows:w.writerow({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(list,dict)) else v for k,v in row.items()})
 
 project=load('decomp/recovered/project.json');ledger=load('recovery/accepted.json');accepted={r['va']:r for r in ledger['functions']}
@@ -93,7 +93,7 @@ for d in dependencies:
 write('dependencies',dependencies)
 
 summary=dict(schema=1,actor='Niotid',base='b61c80faf730cb66ab979465e9a32f7aeb0764af',purpose='source ownership inventory; not physical EXE partition or new proof',exe_file_bytes=project['original_size'],source_ledger=ledger['source'],installed_layers=len(layers),installed_function_entries=len(seen),installed_accepted_bodies=sum(x['accepted_bodies'] for x in layers),stock_dcu_entries=sum(x['installed_bodies'] for x in layers if x['origin']=='stock_dcu'),asm_reassembled_bytes_before_layer_replacements=project['coverage']['nasm_reassembled_bytes'],opaque_indexed_instruction_bytes_before_layer_replacements=project['coverage']['opaque_indexed_instruction_bytes'],warning='ASM/opaque counters overlap later replacement layers; do not sum as a physical partition. See current whole-file audit.',delphi_reference_files=len(ref),delphi_reference_license_files=sum(f['role']=='delphi_reference_license' for f in files),accepted_not_installed_entries=len(uninstalled),delphi_reference_pascal_files=sum(x['extension']=='.pas' for x in ref),source_file_rows=len(files),source_unique_content=len(bysha),progress_readiness_rows=len(readiness),input_sha256={p:digest(ROOT/p) for p in ['decomp/recovered/project.json','recovery/accepted.json','PROGRESS.md','decomp/recovered/SOURCE_DATA.md','decomp/recovered/source-data.json','decomp/reference/delphi7/manifest.json','decomp/experiments/exe-inventory-20261116/report/summary.json']})
-(OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(json.dumps(summary,ensure_ascii=False,indent=2))
 
 
