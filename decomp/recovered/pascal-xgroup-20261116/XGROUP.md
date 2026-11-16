@@ -11,12 +11,12 @@ allocation, copying as owners, or destruction.
 
 | Layer | Methods | Unique code bytes | Main API |
 | --- | ---: | ---: | --- |
-| [State and formation](pascal-xgroup-20261116/README.md) | 12 | 399 | State access, name, collecting state, current/target positions |
-| [Direction and lists](pascal-xgroup-extra-20261116/README.md) | 6 | 285 | Delay, list clearing, direction history, collecting index |
-| [Members and commands](pascal-xgroup-ops-20261116/README.md) | 8 | 471 | Add/clear members, rebuild commands, state execution |
-| [Collection access](pascal-xgroup-collection-20261116/README.md) | 3 | 91 | GroupAt, AddGroup, ExecuteTick |
-| [Member removal](pascal-xgroup-remove-20261116/README.md) | 1 | 221 | Remove member and update all references and counts |
-| [Actions](pascal-xgroup-actions-20261116/README.md) | 2 | 89 | Add and remove action |
+| [State and formation](../pascal-xgroup-20261116/README.md) | 12 | 399 | State access, name, collecting state, current/target positions |
+| [Direction and lists](../pascal-xgroup-extra-20261116/README.md) | 6 | 285 | Delay, list clearing, direction history, collecting index |
+| [Members and commands](../pascal-xgroup-ops-20261116/README.md) | 8 | 471 | Add/clear members, rebuild commands, state execution |
+| [Collection access](../pascal-xgroup-collection-20261116/README.md) | 3 | 91 | GroupAt, AddGroup, ExecuteTick |
+| [Member removal](../pascal-xgroup-remove-20261116/README.md) | 1 | 221 | Remove member and update all references and counts |
+| [Actions](../pascal-xgroup-actions-20261116/README.md) | 2 | 89 | Add and remove action |
 | **Total** | **32** | **1 556** | Fresh strict Pascal/MAP/CFG/ABI/relocation/replay proofs |
 
 The new member-removal source supplies a native call boundary used by the
