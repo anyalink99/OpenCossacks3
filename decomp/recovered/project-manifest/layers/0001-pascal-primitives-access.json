@@ -1,0 +1,1774 @@
+{
+  "claim": "Generated Pascal primitives; original prototypes/names are unknown; exact native bodies required",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "C3Primitives.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "17cb8fc26b1eac72a019e83124e33085c73c05a9d42c439de68a26d8120929d5",
+      "file_offset": 4032672,
+      "instructions": 2,
+      "name": "sub_007D94A0",
+      "origin": "generated_pascal_template",
+      "pattern": "scalar_arithmetic",
+      "size": 4,
+      "unit": "C3NativePrimitives",
+      "va": 8230048
+    },
+    {
+      "baseline_sha256": "67f71f47fc575b80276033060e5ce8dc9b09bb4cf98630c1b295c2558c97a2c4",
+      "file_offset": 4032676,
+      "instructions": 2,
+      "name": "sub_007D94A4",
+      "origin": "generated_pascal_template",
+      "pattern": "scalar_arithmetic",
+      "size": 4,
+      "unit": "C3NativePrimitives",
+      "va": 8230052
+    },
+    {
+      "baseline_sha256": "7e6908908d69bbc6b7ef0a4defffa11982860d2acad547ad92991f17386a69df",
+      "file_offset": 4784332,
+      "instructions": 2,
+      "name": "sub_00890CCC",
+      "origin": "generated_pascal_template",
+      "pattern": "scalar_arithmetic",
+      "size": 4,
+      "unit": "C3NativePrimitives",
+      "va": 8981708
+    },
+    {
+      "baseline_sha256": "1bc073dfe0eb446a5855881e7b177e2bf701a9f91465655ec5197905366d625c",
+      "file_offset": 4785960,
+      "instructions": 2,
+      "name": "sub_00891328",
+      "origin": "generated_pascal_template",
+      "pattern": "scalar_arithmetic",
+      "size": 4,
+      "unit": "C3NativePrimitives",
+      "va": 8983336
+    },
+    {
+      "baseline_sha256": "3a1dc9489989e84b8b48fe265b0ac20a0dc26b6dba4ea3b864452973e5ee252d",
+      "file_offset": 4785964,
+      "instructions": 2,
+      "name": "sub_0089132C",
+      "origin": "generated_pascal_template",
+      "pattern": "scalar_arithmetic",
+      "size": 4,
+      "unit": "C3NativePrimitives",
+      "va": 8983340
+    },
+    {
+      "baseline_sha256": "dd7844af01d30424ecb0eaad06b13a35235cb92870d73eef73bdd97c228ff11a",
+      "file_offset": 4825980,
+      "instructions": 2,
+      "name": "sub_0089AF7C",
+      "origin": "generated_pascal_template",
+      "pattern": "unary",
+      "size": 2,
+      "unit": "C3NativePrimitives",
+      "va": 9023356
+    },
+    {
+      "baseline_sha256": "7adb2a5467d3718ab3b55c6851599af573d4fbeadcd90dd961cfd69d4f94cc9f",
+      "file_offset": 4316748,
+      "instructions": 2,
+      "name": "sub_0081EA4C",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 6,
+      "unit": "C3NativePrimitives",
+      "va": 8514124
+    },
+    {
+      "baseline_sha256": "3034cabbaac5df2ee676717c9b3332609b4e5902a471e00f7342f2575f62c106",
+      "file_offset": 4316776,
+      "instructions": 2,
+      "name": "sub_0081EA68",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 6,
+      "unit": "C3NativePrimitives",
+      "va": 8514152
+    },
+    {
+      "baseline_sha256": "3034cabbaac5df2ee676717c9b3332609b4e5902a471e00f7342f2575f62c106",
+      "file_offset": 4543448,
+      "instructions": 2,
+      "name": "sub_00855FD8",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 6,
+      "unit": "C3NativePrimitives",
+      "va": 8740824
+    },
+    {
+      "baseline_sha256": "3034cabbaac5df2ee676717c9b3332609b4e5902a471e00f7342f2575f62c106",
+      "file_offset": 4769216,
+      "instructions": 2,
+      "name": "sub_0088D1C0",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 6,
+      "unit": "C3NativePrimitives",
+      "va": 8966592
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4002344,
+      "instructions": 2,
+      "name": "sub_007D1E28",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8199720
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4133612,
+      "instructions": 2,
+      "name": "sub_007F1EEC",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8330988
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4166604,
+      "instructions": 2,
+      "name": "sub_007F9FCC",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8363980
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4232932,
+      "instructions": 2,
+      "name": "sub_0080A2E4",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8430308
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4244252,
+      "instructions": 2,
+      "name": "sub_0080CF1C",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8441628
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4291212,
+      "instructions": 2,
+      "name": "sub_0081868C",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8488588
+    },
+    {
+      "baseline_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+      "file_offset": 4356012,
+      "instructions": 2,
+      "name": "sub_008283AC",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8553388
+    },
+    {
+      "baseline_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+      "file_offset": 4480420,
+      "instructions": 2,
+      "name": "sub_008469A4",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8677796
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4523844,
+      "instructions": 2,
+      "name": "sub_00851344",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8721220
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4525468,
+      "instructions": 2,
+      "name": "sub_0085199C",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8722844
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4603024,
+      "instructions": 2,
+      "name": "sub_00864890",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8800400
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4603028,
+      "instructions": 2,
+      "name": "sub_00864894",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8800404
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4603032,
+      "instructions": 2,
+      "name": "sub_00864898",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8800408
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4628536,
+      "instructions": 2,
+      "name": "sub_0086AC38",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 8825912
+    },
+    {
+      "baseline_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+      "file_offset": 4829000,
+      "instructions": 2,
+      "name": "sub_0089BB48",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9026376
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4833400,
+      "instructions": 2,
+      "name": "sub_0089CC78",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9030776
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4856816,
+      "instructions": 2,
+      "name": "sub_008A27F0",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9054192
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4857516,
+      "instructions": 2,
+      "name": "sub_008A2AAC",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9054892
+    },
+    {
+      "baseline_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+      "file_offset": 4857556,
+      "instructions": 2,
+      "name": "sub_008A2AD4",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9054932
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 4857560,
+      "instructions": 2,
+      "name": "sub_008A2AD8",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9054936
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 5072948,
+      "instructions": 2,
+      "name": "sub_008D7434",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9270324
+    },
+    {
+      "baseline_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+      "file_offset": 5102448,
+      "instructions": 2,
+      "name": "sub_008DE770",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9299824
+    },
+    {
+      "baseline_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "file_offset": 5102452,
+      "instructions": 2,
+      "name": "sub_008DE774",
+      "origin": "generated_pascal_template",
+      "pattern": "constant",
+      "size": 3,
+      "unit": "C3NativePrimitives",
+      "va": 9299828
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 3971872,
+      "instructions": 1,
+      "name": "sub_007CA720",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8169248
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4115140,
+      "instructions": 1,
+      "name": "sub_007ED6C4",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8312516
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4125912,
+      "instructions": 1,
+      "name": "sub_007F00D8",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8323288
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4162596,
+      "instructions": 1,
+      "name": "sub_007F9024",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8359972
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4190904,
+      "instructions": 1,
+      "name": "sub_007FFEB8",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8388280
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4204496,
+      "instructions": 1,
+      "name": "sub_008033D0",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8401872
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4520552,
+      "instructions": 1,
+      "name": "sub_00850668",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8717928
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4523840,
+      "instructions": 1,
+      "name": "sub_00851340",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8721216
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4621908,
+      "instructions": 1,
+      "name": "sub_00869254",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8819284
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4621912,
+      "instructions": 1,
+      "name": "sub_00869258",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8819288
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4621916,
+      "instructions": 1,
+      "name": "sub_0086925C",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8819292
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4621920,
+      "instructions": 1,
+      "name": "sub_00869260",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8819296
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4625052,
+      "instructions": 1,
+      "name": "sub_00869E9C",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8822428
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4633480,
+      "instructions": 1,
+      "name": "sub_0086BF88",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8830856
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4734096,
+      "instructions": 1,
+      "name": "sub_00884890",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8931472
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4734180,
+      "instructions": 1,
+      "name": "sub_008848E4",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8931556
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4783184,
+      "instructions": 1,
+      "name": "sub_00890850",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8980560
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4785956,
+      "instructions": 1,
+      "name": "sub_00891324",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 8983332
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4833404,
+      "instructions": 1,
+      "name": "sub_0089CC7C",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9030780
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4839764,
+      "instructions": 1,
+      "name": "sub_0089E554",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9037140
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4857592,
+      "instructions": 1,
+      "name": "sub_008A2AF8",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9054968
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4857664,
+      "instructions": 1,
+      "name": "sub_008A2B40",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9055040
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4868852,
+      "instructions": 1,
+      "name": "sub_008A56F4",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9066228
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 4922584,
+      "instructions": 1,
+      "name": "sub_008B28D8",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9119960
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 5010768,
+      "instructions": 1,
+      "name": "sub_008C8150",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9208144
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 5050476,
+      "instructions": 1,
+      "name": "sub_008D1C6C",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9247852
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 5074292,
+      "instructions": 1,
+      "name": "sub_008D7974",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9271668
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 5074832,
+      "instructions": 1,
+      "name": "sub_008D7B90",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9272208
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 5075204,
+      "instructions": 1,
+      "name": "sub_008D7D04",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9272580
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 5137496,
+      "instructions": 1,
+      "name": "sub_008E7058",
+      "origin": "generated_pascal_template",
+      "pattern": "empty",
+      "size": 1,
+      "unit": "C3NativePrimitives",
+      "va": 9334872
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "output_image": "C3Primitives.dll",
+  "skipped": [
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00553934",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 5585204
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0058DE50",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 5824080
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_005909D4",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 5835220
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_005A9D14",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 5938452
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_005E92F8",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 6198008
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00735B64",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 7560036
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00740768",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 7604072
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_007707C8",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 7800776
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00771CDC",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 7806172
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_007775DC",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 7828956
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_007775E4",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 7828964
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_007775EC",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 7828972
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_007A8C0C",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8031244
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_007BDF10",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8118032
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008030E4",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8401124
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008133C8",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8467400
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00822024",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8527908
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008687C0",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8816576
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008687C8",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8816584
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0086BF38",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8830776
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0086BF40",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8830784
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00876C54",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8875092
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00876C5C",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8875100
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00876C64",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8875108
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00876C6C",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 8875116
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008BCF18",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 9162520
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008BCF20",
+      "pattern": "field_set",
+      "reason": "instruction_boundaries_differ",
+      "va": 9162528
+    },
+    {
+      "detail": "incomplete_decode: 0x403530",
+      "name": "sub_0058EC00",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5827584
+    },
+    {
+      "detail": "incomplete_decode: 0x403538",
+      "name": "sub_0058EC08",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5827592
+    },
+    {
+      "detail": "incomplete_decode: 0x403540",
+      "name": "sub_00509210",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5280272
+    },
+    {
+      "detail": "incomplete_decode: 0x403548",
+      "name": "sub_0050AE48",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5287496
+    },
+    {
+      "detail": "incomplete_decode: 0x403550",
+      "name": "sub_00515E20",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5332512
+    },
+    {
+      "detail": "incomplete_decode: 0x403558",
+      "name": "sub_0051603C",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5333052
+    },
+    {
+      "detail": "incomplete_decode: 0x403560",
+      "name": "sub_0051D47C",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5362812
+    },
+    {
+      "detail": "incomplete_decode: 0x403568",
+      "name": "sub_0051D480",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5362816
+    },
+    {
+      "detail": "incomplete_decode: 0x403570",
+      "name": "sub_0055CE04",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5623300
+    },
+    {
+      "detail": "incomplete_decode: 0x403578",
+      "name": "sub_00576E30",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5729840
+    },
+    {
+      "detail": "incomplete_decode: 0x403580",
+      "name": "sub_0058B680",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5813888
+    },
+    {
+      "detail": "incomplete_decode: 0x403588",
+      "name": "sub_0058B684",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5813892
+    },
+    {
+      "detail": "incomplete_decode: 0x403590",
+      "name": "sub_0058B688",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5813896
+    },
+    {
+      "detail": "incomplete_decode: 0x403598",
+      "name": "sub_0058B69C",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5813916
+    },
+    {
+      "detail": "incomplete_decode: 0x4035a0",
+      "name": "sub_0058B6A0",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5813920
+    },
+    {
+      "detail": "incomplete_decode: 0x4035a8",
+      "name": "sub_0058B6A4",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5813924
+    },
+    {
+      "detail": "incomplete_decode: 0x4035b0",
+      "name": "sub_0058B6A8",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5813928
+    },
+    {
+      "detail": "incomplete_decode: 0x4035b8",
+      "name": "sub_0058EBFC",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5827580
+    },
+    {
+      "detail": "incomplete_decode: 0x4035c0",
+      "name": "sub_0058ED04",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5827844
+    },
+    {
+      "detail": "incomplete_decode: 0x4035c8",
+      "name": "sub_00592BB8",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5843896
+    },
+    {
+      "detail": "incomplete_decode: 0x4035d0",
+      "name": "sub_00595074",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5853300
+    },
+    {
+      "detail": "incomplete_decode: 0x4035d8",
+      "name": "sub_00599888",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5871752
+    },
+    {
+      "detail": "incomplete_decode: 0x4035e0",
+      "name": "sub_0059988C",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5871756
+    },
+    {
+      "detail": "incomplete_decode: 0x4035e8",
+      "name": "sub_00599900",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5871872
+    },
+    {
+      "detail": "incomplete_decode: 0x4035f0",
+      "name": "sub_005A68BC",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 5925052
+    },
+    {
+      "detail": "incomplete_decode: 0x4035f8",
+      "name": "sub_00705D34",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 7363892
+    },
+    {
+      "detail": "incomplete_decode: 0x403600",
+      "name": "sub_0073E6C0",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 7595712
+    },
+    {
+      "detail": "incomplete_decode: 0x403608",
+      "name": "sub_0078E444",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 7922756
+    },
+    {
+      "detail": "incomplete_decode: 0x403610",
+      "name": "sub_007B1F54",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 8068948
+    },
+    {
+      "detail": "incomplete_decode: 0x403618",
+      "name": "sub_007B5430",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 8082480
+    },
+    {
+      "detail": "incomplete_decode: 0x403620",
+      "name": "sub_0080C9E4",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 8440292
+    },
+    {
+      "detail": "incomplete_decode: 0x403628",
+      "name": "sub_00860F78",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 8785784
+    },
+    {
+      "detail": "incomplete_decode: 0x403630",
+      "name": "sub_0086479C",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 8800156
+    },
+    {
+      "detail": "incomplete_decode: 0x403638",
+      "name": "sub_0086FD30",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 8846640
+    },
+    {
+      "detail": "incomplete_decode: 0x403640",
+      "name": "sub_008BCFAC",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 9162668
+    },
+    {
+      "detail": "incomplete_decode: 0x403648",
+      "name": "sub_008BFCB4",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 9174196
+    },
+    {
+      "detail": "incomplete_decode: 0x403650",
+      "name": "sub_008DE828",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 9300008
+    },
+    {
+      "detail": "incomplete_decode: 0x403658",
+      "name": "sub_008E71C8",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 9335240
+    },
+    {
+      "detail": "incomplete_decode: 0x403660",
+      "name": "sub_008E71E4",
+      "pattern": "field_set",
+      "reason": "incomplete_decode",
+      "va": 9335268
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_004CEE64",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5041764
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_004D1860",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5052512
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_004D1868",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5052520
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00509C98",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5282968
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0055392C",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5585196
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0056DD68",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5692776
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0057145C",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5706844
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00571464",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5706852
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0057146C",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5706860
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00571474",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5706868
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0057C9EC",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5753324
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0057D3A8",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 5755816
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_005E600C",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 6184972
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_005EA0C4",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 6201540
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_007047AC",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 7358380
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0074148C",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 7607436
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00742094",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 7610516
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00771CE4",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 7806180
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0081EA70",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 8514160
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00834564",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 8602980
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008345BC",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 8603068
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_00834614",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 8603156
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0083466C",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 8603244
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_0088F9F4",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 8976884
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008BB7CC",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 9156556
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008BFCA4",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 9174180
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008C0AB0",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 9177776
+    },
+    {
+      "detail": "instruction_boundaries_differ",
+      "name": "sub_008DE714",
+      "pattern": "field_get",
+      "reason": "instruction_boundaries_differ",
+      "va": 9299732
+    },
+    {
+      "detail": "incomplete_decode: 0x403748",
+      "name": "sub_008BFCAC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9174188
+    },
+    {
+      "detail": "incomplete_decode: 0x403750",
+      "name": "sub_004C3D9C",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 4996508
+    },
+    {
+      "detail": "incomplete_decode: 0x403758",
+      "name": "sub_004CACA0",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5024928
+    },
+    {
+      "detail": "incomplete_decode: 0x403760",
+      "name": "sub_004CC3B0",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5030832
+    },
+    {
+      "detail": "incomplete_decode: 0x403768",
+      "name": "sub_004EA3FC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5153788
+    },
+    {
+      "detail": "incomplete_decode: 0x403770",
+      "name": "sub_004EA41C",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5153820
+    },
+    {
+      "detail": "incomplete_decode: 0x403778",
+      "name": "sub_004EE5EC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5170668
+    },
+    {
+      "detail": "incomplete_decode: 0x403780",
+      "name": "sub_004EE804",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5171204
+    },
+    {
+      "detail": "incomplete_decode: 0x403788",
+      "name": "sub_004F2210",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5186064
+    },
+    {
+      "detail": "incomplete_decode: 0x403790",
+      "name": "sub_004F2230",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5186096
+    },
+    {
+      "detail": "incomplete_decode: 0x403798",
+      "name": "sub_004F2C14",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5188628
+    },
+    {
+      "detail": "incomplete_decode: 0x4037a0",
+      "name": "sub_004F2C28",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5188648
+    },
+    {
+      "detail": "incomplete_decode: 0x4037a8",
+      "name": "sub_0051311C",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5320988
+    },
+    {
+      "detail": "incomplete_decode: 0x4037b0",
+      "name": "sub_005134B8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5321912
+    },
+    {
+      "detail": "incomplete_decode: 0x4037b8",
+      "name": "sub_00514CDC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5328092
+    },
+    {
+      "detail": "incomplete_decode: 0x4037c0",
+      "name": "sub_00516980",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5335424
+    },
+    {
+      "detail": "incomplete_decode: 0x4037c8",
+      "name": "sub_0051D3F8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5362680
+    },
+    {
+      "detail": "incomplete_decode: 0x4037d0",
+      "name": "sub_00556034",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5595188
+    },
+    {
+      "detail": "incomplete_decode: 0x4037d8",
+      "name": "sub_00571FAC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5709740
+    },
+    {
+      "detail": "incomplete_decode: 0x4037e0",
+      "name": "sub_00572B74",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5712756
+    },
+    {
+      "detail": "incomplete_decode: 0x4037e8",
+      "name": "sub_00573AD8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5716696
+    },
+    {
+      "detail": "incomplete_decode: 0x4037f0",
+      "name": "sub_00573DD8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5717464
+    },
+    {
+      "detail": "incomplete_decode: 0x4037f8",
+      "name": "sub_005794B8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5739704
+    },
+    {
+      "detail": "incomplete_decode: 0x403800",
+      "name": "sub_0057C5A4",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5752228
+    },
+    {
+      "detail": "incomplete_decode: 0x403808",
+      "name": "sub_0057C964",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5753188
+    },
+    {
+      "detail": "incomplete_decode: 0x403810",
+      "name": "sub_0057C998",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5753240
+    },
+    {
+      "detail": "incomplete_decode: 0x403818",
+      "name": "sub_00593D44",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5848388
+    },
+    {
+      "detail": "incomplete_decode: 0x403820",
+      "name": "sub_00593D48",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5848392
+    },
+    {
+      "detail": "incomplete_decode: 0x403828",
+      "name": "sub_00597E0C",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5864972
+    },
+    {
+      "detail": "incomplete_decode: 0x403830",
+      "name": "sub_00597F88",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5865352
+    },
+    {
+      "detail": "incomplete_decode: 0x403838",
+      "name": "sub_005A5784",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5920644
+    },
+    {
+      "detail": "incomplete_decode: 0x403840",
+      "name": "sub_005B06A8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 5965480
+    },
+    {
+      "detail": "incomplete_decode: 0x403848",
+      "name": "sub_00604B30",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 6310704
+    },
+    {
+      "detail": "incomplete_decode: 0x403850",
+      "name": "sub_00605908",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 6314248
+    },
+    {
+      "detail": "incomplete_decode: 0x403858",
+      "name": "sub_006D5A90",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 7166608
+    },
+    {
+      "detail": "incomplete_decode: 0x403860",
+      "name": "sub_006ECC0C",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 7261196
+    },
+    {
+      "detail": "incomplete_decode: 0x403868",
+      "name": "sub_007101EC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 7406060
+    },
+    {
+      "detail": "incomplete_decode: 0x403870",
+      "name": "sub_00736B08",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 7564040
+    },
+    {
+      "detail": "incomplete_decode: 0x403878",
+      "name": "sub_0073EA68",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 7596648
+    },
+    {
+      "detail": "incomplete_decode: 0x403880",
+      "name": "sub_007413D0",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 7607248
+    },
+    {
+      "detail": "incomplete_decode: 0x403888",
+      "name": "sub_007604F8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 7734520
+    },
+    {
+      "detail": "incomplete_decode: 0x403890",
+      "name": "sub_0083E724",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 8644388
+    },
+    {
+      "detail": "incomplete_decode: 0x403898",
+      "name": "sub_00849430",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 8688688
+    },
+    {
+      "detail": "incomplete_decode: 0x4038a0",
+      "name": "sub_008647A0",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 8800160
+    },
+    {
+      "detail": "incomplete_decode: 0x4038a8",
+      "name": "sub_00871334",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 8852276
+    },
+    {
+      "detail": "incomplete_decode: 0x4038b0",
+      "name": "sub_00890818",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 8980504
+    },
+    {
+      "detail": "incomplete_decode: 0x4038b8",
+      "name": "sub_0089C6FC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9029372
+    },
+    {
+      "detail": "incomplete_decode: 0x4038c0",
+      "name": "sub_0089C720",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9029408
+    },
+    {
+      "detail": "incomplete_decode: 0x4038c8",
+      "name": "sub_008A0FFC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9048060
+    },
+    {
+      "detail": "incomplete_decode: 0x4038d0",
+      "name": "sub_008A5EDC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9068252
+    },
+    {
+      "detail": "incomplete_decode: 0x4038d8",
+      "name": "sub_008A5EE0",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9068256
+    },
+    {
+      "detail": "incomplete_decode: 0x4038e0",
+      "name": "sub_008A7EAC",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9076396
+    },
+    {
+      "detail": "incomplete_decode: 0x4038e8",
+      "name": "sub_008AC1C8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9093576
+    },
+    {
+      "detail": "incomplete_decode: 0x4038f0",
+      "name": "sub_008D61D4",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9265620
+    },
+    {
+      "detail": "incomplete_decode: 0x4038f8",
+      "name": "sub_008D61D8",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9265624
+    },
+    {
+      "detail": "incomplete_decode: 0x403900",
+      "name": "sub_008DE824",
+      "pattern": "field_get",
+      "reason": "incomplete_decode",
+      "va": 9300004
+    }
+  ],
+  "source_directory": "pascal-primitives-access",
+  "sources": [
+    {
+      "path": "pascal-primitives-access/C3NativePrimitives.pas",
+      "sha256": "14a383cfd12dd93e5092c580a67aa58af60b5b573690dcf10f2f73290735812f"
+    },
+    {
+      "path": "pascal-primitives-access/C3Primitives.dpr",
+      "sha256": "01c60d7ecf08f22671f963feaab32af31f97846f4976593d0e118d03b46a4bfe"
+    }
+  ]
+}

@@ -1,0 +1,1541 @@
+{
+  "claim": "Complete strict Smooth body with17 independently owned finally bytes. Existing scalar SEH, metadata, allocator and the whole previous chain remain unchanged. Reproved captured helper aliases receive no duplicate installation or credit. Observed frame reservation and typed nonowning XY lanes preserve the native ABI; models and fixture VMTs are excluded.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "LifetimeProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "8adcebd535be86f3e3181cad4236d2677fc8d7b008378c6175733bc6f62947d0",
+      "file_offset": 4024256,
+      "indexed_bytes": 0,
+      "instructions": 90,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "33d9c2af60f54211f4ed92784bf558cea57cbf097063f37c28d366536600f040",
+        "compiled_va": 4228692,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          2,
+          2,
+          5,
+          3,
+          1,
+          2,
+          2,
+          1,
+          4,
+          2,
+          3,
+          1,
+          2,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          3,
+          1,
+          1,
+          2,
+          1,
+          4,
+          2,
+          3,
+          6,
+          5,
+          3,
+          6,
+          5,
+          3,
+          6,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          3,
+          5,
+          2,
+          5,
+          3,
+          5,
+          3,
+          5,
+          3,
+          3,
+          2,
+          5,
+          4,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "8adcebd535be86f3e3181cad4236d2677fc8d7b008378c6175733bc6f62947d0",
+        "native_va": 8221632,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4206152,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "88d5c2ff",
+            "native_target": 4213076,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228968,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fc000000",
+            "native_target": 8221908,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228769,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2d",
+            "native_target": 8221709,
+            "offset": 31,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228762,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "17",
+            "native_target": 8221702,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228742,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ec",
+            "native_target": 8221682,
+            "offset": 69,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228731,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "da",
+            "native_target": 8221671,
+            "offset": 76,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4227228,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "e06f7d00",
+            "native_target": 8220640,
+            "offset": 82,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209988,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "61fac2ff",
+            "native_target": 4222588,
+            "offset": 87,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4227320,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "80175400",
+            "native_target": 5511040,
+            "offset": 96,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209988,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "53fac2ff",
+            "native_target": 4222588,
+            "offset": 101,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4227412,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "d8175400",
+            "native_target": 5511128,
+            "offset": 110,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209988,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "45fac2ff",
+            "native_target": 4222588,
+            "offset": 115,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "35d1c2ff",
+            "native_target": 4212084,
+            "offset": 123,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2dd1c2ff",
+            "native_target": 4212084,
+            "offset": 131,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "25d1c2ff",
+            "native_target": 4212084,
+            "offset": 139,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1dd1c2ff",
+            "native_target": 4212084,
+            "offset": 147,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "15d1c2ff",
+            "native_target": 4212084,
+            "offset": 155,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0dd1c2ff",
+            "native_target": 4212084,
+            "offset": 163,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05d1c2ff",
+            "native_target": 4212084,
+            "offset": 171,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fdd0c2ff",
+            "native_target": 4212084,
+            "offset": 179,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f5d0c2ff",
+            "native_target": 4212084,
+            "offset": 187,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "edd0c2ff",
+            "native_target": 4212084,
+            "offset": 195,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e5d0c2ff",
+            "native_target": 4212084,
+            "offset": 203,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dad0c2ff",
+            "native_target": 4212084,
+            "offset": 214,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d3d0c2ff",
+            "native_target": 4212084,
+            "offset": 221,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228680,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b6d0c00",
+            "native_target": 9036212,
+            "offset": 229,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c3d0c2ff",
+            "native_target": 4212084,
+            "offset": 237,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205736,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a6d0c2ff",
+            "native_target": 4212068,
+            "offset": 250,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228959,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8221899,
+            "offset": 259,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206128,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "71d4c2ff",
+            "native_target": 4213052,
+            "offset": 263,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 274
+      },
+      "map_symbol": "C3PoolLifetime.TPool.Destroy",
+      "name": "TPool.Destroy",
+      "size": 274,
+      "unit": "C3PoolLifetime",
+      "va": 8221632
+    },
+    {
+      "baseline_sha256": "36562d991e17e9d15800fb365157bf7964d25ba12094ac9c06495c2f9b6c4ecd",
+      "file_offset": 4024532,
+      "indexed_bytes": 30,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "f8ac309b5bd2f652aba3015c16026c600c07e49f9e946f840b2228da5829e78a",
+        "compiled_va": 4228968,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          5,
+          3,
+          5,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "36562d991e17e9d15800fb365157bf7964d25ba12094ac9c06495c2f9b6c4ecd",
+        "native_va": 8221908,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4228996,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12",
+            "native_target": 8221936,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228436,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ed6c0700",
+            "native_target": 8708560,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "89d0c2ff",
+            "native_target": 4212084,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "C3PoolLifetime.TPool.DisposeWorker",
+      "name": "TPool.DisposeWorker",
+      "size": 30,
+      "unit": "C3PoolLifetime",
+      "va": 8221908
+    },
+    {
+      "baseline_sha256": "9a3b404bc4890cd293a644896df185e0f7cbf4d65f70b25d09c38401f1085f01",
+      "file_offset": 4024564,
+      "indexed_bytes": 21,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "cbf9df73735ac0c87cf9380ac1e742f1c0fe76ab3dbf443c437b281d34d4c240",
+        "compiled_va": 4229000,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          4,
+          2,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "9a3b404bc4890cd293a644896df185e0f7cbf4d65f70b25d09c38401f1085f01",
+        "native_va": 8221940,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229020,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0d",
+            "native_target": 8221960,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4229020,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8221960,
+            "offset": 12,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228412,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "786dc5ff",
+            "native_target": 4383360,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SuspendWorker",
+      "name": "TPool.SuspendWorker",
+      "size": 21,
+      "unit": "C3PoolLifetime",
+      "va": 8221940
+    },
+    {
+      "baseline_sha256": "21e9c6d8f342a2736aa72066524dae752ff7c912c99df40e398c72e0f5f7a707",
+      "file_offset": 4024588,
+      "indexed_bytes": 21,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "40a55d4376bd8b3b1301d3b0cc1e5c375fe614cb6eaf9d5e06a8d23086292063",
+        "compiled_va": 4229024,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          4,
+          2,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "21e9c6d8f342a2736aa72066524dae752ff7c912c99df40e398c72e0f5f7a707",
+        "native_va": 8221964,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229044,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0d",
+            "native_target": 8221984,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4229044,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8221984,
+            "offset": 12,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228424,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cc6dc5ff",
+            "native_target": 4383468,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "C3PoolLifetime.TPool.ResumeWorker",
+      "name": "TPool.ResumeWorker",
+      "size": 21,
+      "unit": "C3PoolLifetime",
+      "va": 8221964
+    },
+    {
+      "baseline_sha256": "471b1afc9535886ce52a7fab6f28164a9b7b7e79d4cde95620eaf854fdc95934",
+      "file_offset": 4024612,
+      "indexed_bytes": 114,
+      "instructions": 51,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "766d05a09cbd05eab93658e6f7cd8d38a25783b06b60c6ce4d1f5c6d30be6e30",
+        "compiled_va": 4229048,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          5,
+          2,
+          1,
+          5,
+          3,
+          3,
+          3,
+          2,
+          2,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "471b1afc9535886ce52a7fab6f28164a9b7b7e79d4cde95620eaf854fdc95934",
+        "native_va": 8221988,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209184,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "78e3c2ff",
+            "native_target": 4217008,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4229148,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "88757d00",
+            "native_target": 8222088,
+            "offset": 24,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4229126,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "25",
+            "native_target": 8222066,
+            "offset": 40,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228484,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2e6b0700",
+            "native_target": 8708256,
+            "offset": 74,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4229155,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "8f757d00",
+            "native_target": 8222095,
+            "offset": 87,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208340,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "79dec2ff",
+            "native_target": 4215808,
+            "offset": 95,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8fd7c2ff",
+            "native_target": 4214044,
+            "offset": 101,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4229139,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f0",
+            "native_target": 8222079,
+            "offset": 106,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 114
+      },
+      "map_symbol": "C3PoolLifetime.TPool.Submit",
+      "name": "TPool.Submit",
+      "size": 114,
+      "unit": "C3PoolLifetime",
+      "va": 8221988
+    },
+    {
+      "baseline_sha256": "d645ef35e0f6804269bead2b1e063a8cad5aa2ea05b62719e03570b523658cd0",
+      "file_offset": 4024728,
+      "indexed_bytes": 15,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "42a1ddccaece7419030f68d6de92d710a52cae70cdafec89668e18a3955f982f",
+        "compiled_va": 4229164,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "d645ef35e0f6804269bead2b1e063a8cad5aa2ea05b62719e03570b523658cd0",
+        "native_va": 8222104,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229178,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8222118,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228436,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2a6c0700",
+            "native_target": 8708560,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 15
+      },
+      "map_symbol": "C3PoolLifetime.TPool.StopAndWait",
+      "name": "TPool.StopAndWait",
+      "size": 15,
+      "unit": "C3PoolLifetime",
+      "va": 8222104
+    },
+    {
+      "baseline_sha256": "d482de9c876125634e3dae8fba69243234dc96f562e8ec0b6aebcf71f17c314d",
+      "file_offset": 4024744,
+      "indexed_bytes": 14,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "d482de9c876125634e3dae8fba69243234dc96f562e8ec0b6aebcf71f17c314d",
+        "compiled_va": 4229180,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1,
+          2,
+          1
+        ],
+        "native_sha256": "d482de9c876125634e3dae8fba69243234dc96f562e8ec0b6aebcf71f17c314d",
+        "native_va": 8222120,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229191,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 8222131,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 14
+      },
+      "map_symbol": "C3PoolLifetime.TPool.IsSuspended",
+      "name": "TPool.IsSuspended",
+      "size": 14,
+      "unit": "C3PoolLifetime",
+      "va": 8222120
+    },
+    {
+      "baseline_sha256": "a24bc55e0b4e3d5ce54d7af9bcda34626e8b6917f31448a751718d1f7b059435",
+      "file_offset": 4024760,
+      "indexed_bytes": 15,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "d69cf21f38b6b321ca163e74cc6b541fbcd39d261b6fc36c72820f80504b4488",
+        "compiled_va": 4229196,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "a24bc55e0b4e3d5ce54d7af9bcda34626e8b6917f31448a751718d1f7b059435",
+        "native_va": 8222136,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229210,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8222150,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228448,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "326c0700",
+            "native_target": 8708600,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 15
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SynchronizeRequests",
+      "name": "TPool.SynchronizeRequests",
+      "size": 15,
+      "unit": "C3PoolLifetime",
+      "va": 8222136
+    },
+    {
+      "baseline_sha256": "379caad97138b63f6dbf1934ac31d291ab76b9ae8052d9290b324beb009f8726",
+      "file_offset": 4024776,
+      "indexed_bytes": 11,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "379caad97138b63f6dbf1934ac31d291ab76b9ae8052d9290b324beb009f8726",
+        "compiled_va": 4229212,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "379caad97138b63f6dbf1934ac31d291ab76b9ae8052d9290b324beb009f8726",
+        "native_va": 8222152,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229222,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 8222162,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SetOption58",
+      "name": "TPool.SetOption58",
+      "size": 11,
+      "unit": "C3PoolLifetime",
+      "va": 8222152
+    },
+    {
+      "baseline_sha256": "90835ee413339552890b188ef937fa3bc2a3ce098b73806f0b8e324da8748acd",
+      "file_offset": 4024788,
+      "indexed_bytes": 11,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "90835ee413339552890b188ef937fa3bc2a3ce098b73806f0b8e324da8748acd",
+        "compiled_va": 4229224,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "90835ee413339552890b188ef937fa3bc2a3ce098b73806f0b8e324da8748acd",
+        "native_va": 8222164,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229234,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 8222174,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SetOption5C",
+      "name": "TPool.SetOption5C",
+      "size": 11,
+      "unit": "C3PoolLifetime",
+      "va": 8222164
+    },
+    {
+      "baseline_sha256": "d53087e6b39ceee58ae1b2d608b722be75bb600035b4ef737211d2c00f800e8f",
+      "file_offset": 4024800,
+      "indexed_bytes": 11,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "d53087e6b39ceee58ae1b2d608b722be75bb600035b4ef737211d2c00f800e8f",
+        "compiled_va": 4229236,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "d53087e6b39ceee58ae1b2d608b722be75bb600035b4ef737211d2c00f800e8f",
+        "native_va": 8222176,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229246,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 8222186,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SetOption5D",
+      "name": "TPool.SetOption5D",
+      "size": 11,
+      "unit": "C3PoolLifetime",
+      "va": 8222176
+    },
+    {
+      "baseline_sha256": "890aa8aeee924326f423396b95293d146b283f5618b612ab073038eb61d7f8ff",
+      "file_offset": 4024812,
+      "indexed_bytes": 11,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "890aa8aeee924326f423396b95293d146b283f5618b612ab073038eb61d7f8ff",
+        "compiled_va": 4229248,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "890aa8aeee924326f423396b95293d146b283f5618b612ab073038eb61d7f8ff",
+        "native_va": 8222188,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229258,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 8222198,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SetOption5E",
+      "name": "TPool.SetOption5E",
+      "size": 11,
+      "unit": "C3PoolLifetime",
+      "va": 8222188
+    },
+    {
+      "baseline_sha256": "348d41e82588d1406e866ab781df83733f1dbf56aaecae10a1fc7e3a9285bc19",
+      "file_offset": 4024824,
+      "indexed_bytes": 11,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "348d41e82588d1406e866ab781df83733f1dbf56aaecae10a1fc7e3a9285bc19",
+        "compiled_va": 4229260,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "348d41e82588d1406e866ab781df83733f1dbf56aaecae10a1fc7e3a9285bc19",
+        "native_va": 8222200,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229270,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 8222210,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SetOption5F",
+      "name": "TPool.SetOption5F",
+      "size": 11,
+      "unit": "C3PoolLifetime",
+      "va": 8222200
+    },
+    {
+      "baseline_sha256": "ce4933012f1bd4bb2c61f4587d8c19a0c2a4e5f97f7731b6763652c0604d9463",
+      "file_offset": 4024836,
+      "indexed_bytes": 11,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "ce4933012f1bd4bb2c61f4587d8c19a0c2a4e5f97f7731b6763652c0604d9463",
+        "compiled_va": 4229272,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "ce4933012f1bd4bb2c61f4587d8c19a0c2a4e5f97f7731b6763652c0604d9463",
+        "native_va": 8222212,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229282,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 8222222,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SetOption60",
+      "name": "TPool.SetOption60",
+      "size": 11,
+      "unit": "C3PoolLifetime",
+      "va": 8222212
+    },
+    {
+      "baseline_sha256": "c9517823f09a999631bc6931bfe2af82902afc41a79707b93f76383c626e1e34",
+      "file_offset": 4024848,
+      "indexed_bytes": 11,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "c9517823f09a999631bc6931bfe2af82902afc41a79707b93f76383c626e1e34",
+        "compiled_va": 4229284,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "c9517823f09a999631bc6931bfe2af82902afc41a79707b93f76383c626e1e34",
+        "native_va": 8222224,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229294,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 8222234,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "C3PoolLifetime.TPool.SetOption64",
+      "name": "TPool.SetOption64",
+      "size": 11,
+      "unit": "C3PoolLifetime",
+      "va": 8222224
+    },
+    {
+      "baseline_sha256": "49c489aa3d607997976237cf522ec83c3e73dc457e466fe27191a57a2ea50c67",
+      "file_offset": 4024860,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "b9c079299e8ce8b0ce5e4c495d367af7b4855d23f70c6a3b584ac4bb5245cb96",
+        "compiled_va": 4229296,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          2,
+          5,
+          1,
+          2,
+          1
+        ],
+        "native_sha256": "49c489aa3d607997976237cf522ec83c3e73dc457e466fe27191a57a2ea50c67",
+        "native_va": 8222236,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229311,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 8222251,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228460,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6e6a0700",
+            "native_target": 8708248,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "map_symbol": "C3PoolLifetime.TPool.QueueCount",
+      "name": "TPool.QueueCount",
+      "size": 18,
+      "unit": "C3PoolLifetime",
+      "va": 8222236
+    },
+    {
+      "baseline_sha256": "487c64d4f755e77c9766ab8b3170632339f85fc3b0bb897947011a98446e03c4",
+      "file_offset": 4024880,
+      "indexed_bytes": 15,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206708
+        ],
+        "compiled_sha256": "ea11cd93d42a3ab47e0a0c6835eec11caf25c4460d490f879af949127729d2db",
+        "compiled_va": 4229316,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "487c64d4f755e77c9766ab8b3170632339f85fc3b0bb897947011a98446e03c4",
+        "native_va": 8222256,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229330,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8222270,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228472,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "366a0700",
+            "native_target": 8708212,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 15
+      },
+      "map_symbol": "C3PoolLifetime.TPool.CancelActor",
+      "name": "TPool.CancelActor",
+      "size": 15,
+      "unit": "C3PoolLifetime",
+      "va": 8222256
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "save-replay-34-lifetime",
+  "origin": "recovered_pascal",
+  "output_image": "LifetimeProbe.dll",
+  "skipped": [],
+  "source_directory": "pascal-pool-lifecycle",
+  "sources": [
+    {
+      "path": "pascal-pool-collision/C3PoolCollision.pas",
+      "sha256": "0d260b28816fd9f488a453d134aeb68a4fefe18d40a2552f8925f65d1f171996"
+    },
+    {
+      "path": "pascal-pool-lifecycle/C3PoolLifetime.pas",
+      "sha256": "9afb48e8ab1ca4d9620c6c016b5f0debd3dfc89d74c39a87455f5544d0fa9099"
+    },
+    {
+      "path": "pascal-pool-lifecycle/LifetimeChecks.dpr",
+      "sha256": "38986cdf7fb093e5e81b6c392e09d2ccb691a8418c2d0b2cead0cae4b5af1273"
+    },
+    {
+      "path": "pascal-pool-lifecycle/LifetimeProbe.dpr",
+      "sha256": "65e0fd2556395977e0d648de6818c4c29367797606cd9752be83b20f8a4a6505"
+    }
+  ],
+  "unit_directories": [
+    "pascal-pool-collision"
+  ]
+}

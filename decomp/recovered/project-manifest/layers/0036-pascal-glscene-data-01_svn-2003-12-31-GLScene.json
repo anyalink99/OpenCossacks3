@@ -1,0 +1,1482 @@
+{
+  "claim": "Fresh Pascal bodies with checked native references; callees may remain native",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GeometryCatalogProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "565dbfdba16a907b0111f12a346c04b6826a32db5921b5a6397ac324cb2cb1f0",
+      "file_offset": 693472,
+      "indexed_bytes": 67,
+      "instructions": 23,
+      "link_proof": {
+        "compiled_sha256": "0ed7232d0cc20b1d9dcf951c3834207f50eab697250583e5d3d931e061e6c872",
+        "compiled_va": 4351800,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          7,
+          2,
+          2,
+          5,
+          7,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "565dbfdba16a907b0111f12a346c04b6826a32db5921b5a6397ac324cb2cb1f0",
+        "native_va": 4890848,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4351814,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4890862,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fea7f5ff",
+            "native_target": 4212972,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4350388,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3af3ffff",
+            "native_target": 4887612,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351862,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4890910,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207872,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "30a8f5ff",
+            "native_target": 4213060,
+            "offset": 48,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 67
+      },
+      "name": "VectorLists_TVectorList_Create_004AA0E0",
+      "size": 67,
+      "unit": "VectorLists",
+      "va": 4890848
+    },
+    {
+      "baseline_sha256": "d47643a516d9a8d7c9713b9c79d945557e27ecff6616e1eeed4618762f0789ca",
+      "file_offset": 694500,
+      "indexed_bytes": 67,
+      "instructions": 23,
+      "link_proof": {
+        "compiled_sha256": "7d8593b410258f4f0c622766c1805acd2a01b93f413f434db2e9732aad52e74c",
+        "compiled_va": 4352300,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          7,
+          2,
+          2,
+          5,
+          7,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "d47643a516d9a8d7c9713b9c79d945557e27ecff6616e1eeed4618762f0789ca",
+        "native_va": 4891876,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4352314,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4891890,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "faa3f5ff",
+            "native_target": 4212972,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4350388,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "36efffff",
+            "native_target": 4887612,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4352362,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4891938,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207872,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2ca4f5ff",
+            "native_target": 4213060,
+            "offset": 48,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 67
+      },
+      "name": "VectorLists_TIntegerList_Create_004AA4E4",
+      "size": 67,
+      "unit": "VectorLists",
+      "va": 4891876
+    },
+    {
+      "baseline_sha256": "75f86ce8182febef876839bffaee3f6fb9e8e95ba4a6aa8d2a37550e70b915c3",
+      "file_offset": 695076,
+      "indexed_bytes": 67,
+      "instructions": 23,
+      "link_proof": {
+        "compiled_sha256": "891bc79dadbb256569d0aebbd5361d5118128ad0135e6c304d41933b00680536",
+        "compiled_va": 4352584,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          7,
+          2,
+          2,
+          5,
+          7,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "75f86ce8182febef876839bffaee3f6fb9e8e95ba4a6aa8d2a37550e70b915c3",
+        "native_va": 4892452,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4352598,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4892466,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "baa1f5ff",
+            "native_target": 4212972,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4350388,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f6ecffff",
+            "native_target": 4887612,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4352646,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4892514,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207872,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "eca1f5ff",
+            "native_target": 4213060,
+            "offset": 48,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 67
+      },
+      "name": "VectorLists_TSingleList_Create_004AA724",
+      "size": 67,
+      "unit": "VectorLists",
+      "va": 4892452
+    },
+    {
+      "baseline_sha256": "9559a7d0bf38f4b121fae310d68ac0db817e1bc2d3eafa25b6ca2704fa3256f8",
+      "file_offset": 4782976,
+      "indexed_bytes": 60,
+      "instructions": 25,
+      "link_proof": {
+        "compiled_sha256": "20ab214615897b1a0236f0704362f3dda8097e9444976c7246dbb7f3fe2cfe84",
+        "compiled_va": 4641128,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          3,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "9559a7d0bf38f4b121fae310d68ac0db817e1bc2d3eafa25b6ca2704fa3256f8",
+        "native_va": 8980352,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4641143,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 8980367,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5d41b7ff",
+            "native_target": 4212972,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206868,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a63db7ff",
+            "native_target": 4212036,
+            "offset": 26,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4641182,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 8980406,
+            "offset": 38,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207872,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9841b7ff",
+            "native_target": 4213060,
+            "offset": 40,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 60
+      },
+      "name": "GLMisc_TGLUpdateAbleObject_Create_00890780",
+      "size": 60,
+      "unit": "GLMisc",
+      "va": 8980352
+    },
+    {
+      "baseline_sha256": "02db4925e7d40720cc67c60eff766017a20d2ac55e35c37cf85476c43a4bb6b3",
+      "file_offset": 4783036,
+      "indexed_bytes": 91,
+      "instructions": 35,
+      "link_proof": {
+        "compiled_sha256": "6ecc091e925cbf5e7f0173bac2ed5cabc3c0a50b05fc8db8dd89afccc185e812",
+        "compiled_va": 4641188,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          4,
+          2,
+          4,
+          2,
+          3,
+          2,
+          6,
+          5,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          6,
+          5,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "02db4925e7d40720cc67c60eff766017a20d2ac55e35c37cf85476c43a4bb6b3",
+        "native_va": 8980412,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4641276,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4e",
+            "native_target": 8980500,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4641276,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "48",
+            "native_target": 8980500,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4640140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "c4008900",
+            "native_target": 8978628,
+            "offset": 23,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207312,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "303fb7ff",
+            "native_target": 4212492,
+            "offset": 28,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4641235,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 8980459,
+            "offset": 35,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4641261,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1a",
+            "native_target": 8980485,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4640508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "44028900",
+            "native_target": 8979012,
+            "offset": 51,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207312,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "143fb7ff",
+            "native_target": 4212492,
+            "offset": 56,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4641261,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 8980485,
+            "offset": 63,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4641276,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 8980500,
+            "offset": 79,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 91
+      },
+      "name": "GLMisc_TGLUpdateAbleObject_NotifyChange_008907BC",
+      "size": 91,
+      "unit": "GLMisc",
+      "va": 8980412
+    },
+    {
+      "baseline_sha256": "243233f21fb6521d75ff30cbd485920f109587c635d2da23277b68a08b4ed0ba",
+      "file_offset": 4783188,
+      "indexed_bytes": 51,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_sha256": "ea81faca3eaf537fff0a84dda22c2430bda2f3c011ff492eab419bd61eb69815",
+        "compiled_va": 4641288,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          3,
+          2,
+          2,
+          2,
+          6,
+          5,
+          2,
+          2,
+          2,
+          6,
+          5,
+          2,
+          2,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "243233f21fb6521d75ff30cbd485920f109587c635d2da23277b68a08b4ed0ba",
+        "native_va": 8980564,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4641336,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "25",
+            "native_target": 8980612,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4640508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "44028900",
+            "native_target": 8979012,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207312,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a03eb7ff",
+            "native_target": 4212492,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4641336,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 8980612,
+            "offset": 27,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4640508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "44028900",
+            "native_target": 8979012,
+            "offset": 32,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207348,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b33eb7ff",
+            "native_target": 4212528,
+            "offset": 37,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 51
+      },
+      "name": "GLMisc_TGLUpdateAbleComponent_NotifyChange_00890854",
+      "size": 51,
+      "unit": "GLMisc",
+      "va": 8980564
+    },
+    {
+      "baseline_sha256": "831204828b0950d5f346dc81bc0b74f672c7eba7a37dc384ab0a12fe598a761c",
+      "file_offset": 4840840,
+      "indexed_bytes": 22,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "a0b14b84448d56f7950c3cef76536ceb2e6d742a67fd67433c581fe4425a4733",
+        "compiled_va": 4347912,
+        "instruction_sizes": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "831204828b0950d5f346dc81bc0b74f672c7eba7a37dc384ab0a12fe598a761c",
+        "native_va": 9038216,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4646676,
+            "dependency": null,
+            "evidence": "typed_symbol_span_2",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "54b48f00",
+            "native_target": 9417812,
+            "offset": 6,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "name": "PersistentClasses_TBinaryWriter_WriteBoolean_0089E988",
+      "size": 22,
+      "unit": "PersistentClasses",
+      "va": 9038216
+    },
+    {
+      "baseline_sha256": "b1c59c9712a57ec088e2b9dd8fb9d7476dfef1eba28fd50cc921d9198a13906a",
+      "file_offset": 691216,
+      "indexed_bytes": 21,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_sha256": "b91de69a33383369afc02a6d6aa28e394c7ececc597a8987295feb6c11cf4b58",
+        "compiled_va": 4350892,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "b1c59c9712a57ec088e2b9dd8fb9d7476dfef1eba28fd50cc921d9198a13906a",
+        "native_va": 4888592,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350576,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f2fcffff",
+            "native_target": 4887820,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "name": "VectorLists_TBaseVectorList_WriteToFiler_004A9810",
+      "size": 21,
+      "unit": "VectorLists",
+      "va": 4888592
+    },
+    {
+      "baseline_sha256": "3f26d7a5290e9e3de0e947bde3da955c1c8d57a0a566319bfe9e00aeda17fee8",
+      "file_offset": 692868,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "be0b13cdfa3eaa4580b161b90b4348b80c4eaa7b18698c49eb21eef9263e333f",
+        "compiled_va": 4351656,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "3f26d7a5290e9e3de0e947bde3da955c1c8d57a0a566319bfe9e00aeda17fee8",
+        "native_va": 4890244,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6ef7ffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "VectorLists_TAffineVectorList_SetCapacity_004A9E84",
+      "size": 18,
+      "unit": "VectorLists",
+      "va": 4890244
+    },
+    {
+      "baseline_sha256": "c965dd60d50bafa60a0ac62f76685ed9fdc7115a1345dd15b9d2d527ccbbf324",
+      "file_offset": 693840,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "f727279d59ae5f4f09ca0245e5bbba22e9bcac6d63a0334342802f2fd411ed26",
+        "compiled_va": 4352028,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "c965dd60d50bafa60a0ac62f76685ed9fdc7115a1345dd15b9d2d527ccbbf324",
+        "native_va": 4891216,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a2f3ffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "VectorLists_TVectorList_SetCapacity_004AA250",
+      "size": 18,
+      "unit": "VectorLists",
+      "va": 4891216
+    },
+    {
+      "baseline_sha256": "9605b67a0b1e9fe06415773cc7c17c3da3728c1be661d67f6a825b481f4d98bf",
+      "file_offset": 694244,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "b761ccdddd4c40417af000e2aa296bc4fbc098a89bf641ca58af08d96cce0761",
+        "compiled_va": 4642540,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "9605b67a0b1e9fe06415773cc7c17c3da3728c1be661d67f6a825b481f4d98bf",
+        "native_va": 4891620,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0ef2ffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "NativeDataLists_TMatrixList_SetCapacity_004AA3E4",
+      "size": 18,
+      "unit": "NativeDataLists",
+      "va": 4891620
+    },
+    {
+      "baseline_sha256": "e622064ea5d1b63ead251d157b156d4c2c79b10b5b14e51e80e1c4d427ac1430",
+      "file_offset": 694480,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "36944d55eee30fee1a2f649f6887b3e0c7b6c2ac0eb97855ad7683e63016f5b2",
+        "compiled_va": 4352280,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "e622064ea5d1b63ead251d157b156d4c2c79b10b5b14e51e80e1c4d427ac1430",
+        "native_va": 4891856,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "22f1ffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "VectorLists_TTexPointList_SetCapacity_004AA4D0",
+      "size": 18,
+      "unit": "VectorLists",
+      "va": 4891856
+    },
+    {
+      "baseline_sha256": "53f5f44721c764543feb9124a4879b51e65045f6332d6f75a928336f266e94a1",
+      "file_offset": 694892,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "4ffc44acfcfd01e4d2bc135f1f1f49676e529b4a73d9d9a2e9b8e1d6d74dde39",
+        "compiled_va": 4352564,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "53f5f44721c764543feb9124a4879b51e65045f6332d6f75a928336f266e94a1",
+        "native_va": 4892268,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "86efffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "VectorLists_TIntegerList_SetCapacity_004AA66C",
+      "size": 18,
+      "unit": "VectorLists",
+      "va": 4892268
+    },
+    {
+      "baseline_sha256": "65e6a24d4dbcb91af457447012074b56dd2e23b26f95344e0d01afced469e05b",
+      "file_offset": 695280,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "f048496b2a7ebf845a62030343b926d1dbcc53d7f0499c66e816fecba13701c1",
+        "compiled_va": 4352772,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "65e6a24d4dbcb91af457447012074b56dd2e23b26f95344e0d01afced469e05b",
+        "native_va": 4892656,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02eeffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "VectorLists_TSingleList_SetCapacity_004AA7F0",
+      "size": 18,
+      "unit": "VectorLists",
+      "va": 4892656
+    },
+    {
+      "baseline_sha256": "484aa7c76630cc8fcfa08a6613268390204631144f63b62da4b7f976e4b0dd67",
+      "file_offset": 695484,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "7808cef248290e03d3993f25b94d48db1b5ef108fae9de6419020e286ee2d406",
+        "compiled_va": 4352924,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "484aa7c76630cc8fcfa08a6613268390204631144f63b62da4b7f976e4b0dd67",
+        "native_va": 4892860,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "36edffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "VectorLists_TByteList_SetCapacity_004AA8BC",
+      "size": 18,
+      "unit": "VectorLists",
+      "va": 4892860
+    },
+    {
+      "baseline_sha256": "44051f4c00a790cfa5f269832ef28f67ed4d416fee0db43c472f8f4b6ca60b32",
+      "file_offset": 695808,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "ba1b28935d142dd59a33a748d3b6ecd3a2fc115d68f093e140aaeca5e24de205",
+        "compiled_va": 4353128,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "44051f4c00a790cfa5f269832ef28f67ed4d416fee0db43c472f8f4b6ca60b32",
+        "native_va": 4893184,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f2ebffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "VectorLists_TQuaternionList_SetCapacity_004AAA00",
+      "size": 18,
+      "unit": "VectorLists",
+      "va": 4893184
+    },
+    {
+      "baseline_sha256": "6f591604787531aeb9098fbd0a95f69bd584f16ad05c617d73a568695a58be9f",
+      "file_offset": 696148,
+      "indexed_bytes": 67,
+      "instructions": 23,
+      "link_proof": {
+        "compiled_sha256": "55fd7a81a7778fd779337ad7e34e4dc2e6a2490df69d1029a1f30cae3e68d0e3",
+        "compiled_va": 4642560,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          7,
+          2,
+          2,
+          5,
+          7,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "6f591604787531aeb9098fbd0a95f69bd584f16ad05c617d73a568695a58be9f",
+        "native_va": 4893524,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4642574,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4893538,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8a9df5ff",
+            "native_target": 4212972,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4350388,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c6e8ffff",
+            "native_target": 4887612,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4642622,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4893586,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207872,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bc9df5ff",
+            "native_target": 4213060,
+            "offset": 48,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 67
+      },
+      "name": "NativeDataLists_TPtrList_Create_004AAB54",
+      "size": 67,
+      "unit": "NativeDataLists",
+      "va": 4893524
+    },
+    {
+      "baseline_sha256": "87de795cc29de8707ca9cd29fc173ae559c3b492fb93786f2bb3282459b469e8",
+      "file_offset": 696284,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_sha256": "ff5363b7fd9a10c1e67756127456459da34f5893760414e0ced9afdfff6ba9aa",
+        "compiled_va": 4642628,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "87de795cc29de8707ca9cd29fc173ae559c3b492fb93786f2bb3282459b469e8",
+        "native_va": 4893660,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4350816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16eaffff",
+            "native_target": 4888060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "NativeDataLists_TPtrList_SetCapacity_004AABDC",
+      "size": 18,
+      "unit": "NativeDataLists",
+      "va": 4893660
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "glscene-data-01-svn-2003-12-31-GLScene",
+  "origin": "recovered_pascal",
+  "output_image": "GeometryCatalogProbe.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-glscene-data-01/svn-2003-12-31-GLScene",
+  "sources": [
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/ApplicationFileIO.pas",
+      "sha256": "ee8422e6a24daf25035ebc89c919c0285795c8c68b89010f7949eab6170e6f53"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GeometryBB.pas",
+      "sha256": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLContext.pas",
+      "sha256": "4c7d8e57c411a258529e9a09864f55d3166fc8c39314f16c99a4053cb215baed"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLCrossPlatform.pas",
+      "sha256": "626ab512b62aac33841d89dd3191e7d91cb7c8d3a426605d5a6d344c8fad7863"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLGraphics.pas",
+      "sha256": "de1c6a9c4d833cc209cee4ea9c341b7f1a050955323f98b48c05d9657fbead54"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLMisc.pas",
+      "sha256": "f2846a83c0fa2dc3d579fd15dfab49a59b7ff95f7c8c2a234e820f38b97d2e33"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLScene.pas",
+      "sha256": "8d9c7a10ae6dc0517e9fe25c81f56c751c952599460433d88e694e1c11ed88bd"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLSilhouette.pas",
+      "sha256": "c13e213eab65ebfdfcb0a60e07979c5e8b896c9926649b48a8027168ba7cd051"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLState.pas",
+      "sha256": "657c764830f98f75c86087aa09ccf5f2fb91ec85c47a9bdd49d58712807b8684"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLStrings.pas",
+      "sha256": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLTexture.pas",
+      "sha256": "71e21b536a3b075800a8131ce2aa082db2d1db480f2f5feef7348f2e20520efb"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLUtils.pas",
+      "sha256": "00ea9ae6e38dccfd5fd2d82ec97ac319de103ffe231ab48adea192553b59adbf"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/OpenGL1x.pas",
+      "sha256": "ea8db7133cba34d031b10c61c68b1a87d062fdc6eaf99054230aae5a08d78584"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/Spline.pas",
+      "sha256": "7b67c81848e5f668e0750483433e2c1b005252f803fcd892d122aa03f3b0a15e"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorGeometry.pas",
+      "sha256": "9833a14c599cafad329a193b27cd739081ccc2868ce33ffe2b1896915ef2ddaf"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorLists.pas",
+      "sha256": "9c60acbd6b7fd2e144fa1e9205ce94d93601448da285ead7bde3d059fdb6c0d3"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/VectorTypes.pas",
+      "sha256": "9498154fd39eed3078e6575f94b07f5952b3bf83354b54dce5f8fd24c497af7d"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/XCollection.pas",
+      "sha256": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/XOpenGL.pas",
+      "sha256": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2003-12-31-GLScene/GLScene.inc",
+      "sha256": "b63f3da3c25b9d684bba3708b8912195271f29fe8dff326b500830b9d67095d6"
+    },
+    {
+      "path": "pascal-glscene-data-01/svn-2003-12-31-GLScene/GeometryCatalogProbe.dpr",
+      "sha256": "4c852b89ac6c0abf8e3da11c06d4ea73c3fd767c696b03f764e2de246590b449"
+    },
+    {
+      "path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+      "sha256": "8af0792c9ef3be3e627918ead9e123040e8967cfb3c4ec769d0388fca7d99c54"
+    },
+    {
+      "path": "pascal-glscene-data-01/common/NativeDataLists.pas",
+      "sha256": "fab3b8547e1eceffb501e2f91dde361a71cf58bb48ebe97a3d3d8e9f627b3d3f"
+    }
+  ],
+  "unit_directories": [
+    "pascal-glscene-data-01/common",
+    "pascal-glscene-scene/svn-2003-12-31-GLScene"
+  ]
+}

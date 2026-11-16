@@ -10,6 +10,9 @@ sys.path.insert(0, str(ROOT / 'toolchain' / 'c3'))
 
 
 def main():
+    sys.path.insert(0, str(ROOT.parent / 'tools'))
+    from project_manifest import ensure
+    ensure(ROOT / 'recovered')
     os.chdir(ROOT)
     if len(sys.argv) < 2:
         sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify|mixed|batch|primitives|library-batch|behavior|pipeline|out-of-line|graph-link|census|runtime|camera')

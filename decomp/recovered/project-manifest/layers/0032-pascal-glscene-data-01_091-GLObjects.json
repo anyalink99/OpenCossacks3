@@ -1,0 +1,233 @@
+{
+  "claim": "Fresh Pascal bodies with checked native references; callees may remain native",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GeometryCatalogProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "3b819634a76bf5c721f47d6c2eb7db545ac1c8633fc2a2b56a73b12ca8edc833",
+      "file_offset": 716432,
+      "indexed_bytes": 68,
+      "instructions": 28,
+      "link_proof": {
+        "compiled_sha256": "3b819634a76bf5c721f47d6c2eb7db545ac1c8633fc2a2b56a73b12ca8edc833",
+        "compiled_va": 4347752,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          5,
+          2,
+          1,
+          3,
+          3,
+          3,
+          5,
+          3,
+          1,
+          3,
+          3,
+          3,
+          5,
+          3,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "3b819634a76bf5c721f47d6c2eb7db545ac1c8633fc2a2b56a73b12ca8edc833",
+        "native_va": 4913808,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4347288,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "19feffff",
+            "native_target": 4913344,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4347288,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08feffff",
+            "native_target": 4913344,
+            "offset": 36,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4347288,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f6fdffff",
+            "native_target": 4913344,
+            "offset": 54,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 68
+      },
+      "name": "Spline_TCubicSpline_SplineAffineVector_004AFA90",
+      "size": 68,
+      "unit": "Spline",
+      "va": 4913808
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "glscene-data-01-091-GLObjects",
+  "origin": "recovered_pascal",
+  "output_image": "GeometryCatalogProbe.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-glscene-data-01/091-GLObjects",
+  "sources": [
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/ApplicationFileIO.pas",
+      "sha256": "4ab49b4667026ed0152fc3fac314534e78486474257edf91e12a7ef4f8b5577b"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/Geometry.pas",
+      "sha256": "3c38f48e6220e900e05f41dd966e75c771326f49bbaa7300786e709d34c41399"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GeometryBB.pas",
+      "sha256": "ce91c41ac32cf28d05325edd413df6db0004a2cd5aeb4c15bf9d2ed381d4cfc3"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLContext.pas",
+      "sha256": "cd8e2da4f64a675140550d6fc73309ec7b1ce510241013a8e3136e2db72a9fc9"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLCrossPlatform.pas",
+      "sha256": "ddf9a8521b2641f1a2581e4b695df1a8b92cf76c186425cc6ad2189aa96cca00"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLGraphics.pas",
+      "sha256": "76a16bd289b8e27ec9cfe701097630ef4d287153ae9c84efa16222e99d6c6abc"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLMisc.pas",
+      "sha256": "7f08bbbdfa1835a06afc2282780cc2c165185ae2068072dbf751abfa2fdf03c4"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLObjects.pas",
+      "sha256": "1a6fa431f54ca3da2a8a8c51a1aa7a6e4677189084e22f89929a2b5a19b245f9"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLScene.pas",
+      "sha256": "ef8789a792fcbbe57d3d860f4ab91206edc0834b4c244e22682fae3e8fe92890"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLSilhouette.pas",
+      "sha256": "83b66c59ea8e4e76685d9550766c7a0f77908bbfd804be026f751aabca3ca012"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLStrings.pas",
+      "sha256": "01b153b4e5734f3021816f91b2cb696b532669f7ef96404f2ff31b6a956498f2"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLTexture.pas",
+      "sha256": "2d7cc393a6304d5c8087f5c10f3d23da36471d4564146c1d70a803468c88db5e"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/OpenGL12.pas",
+      "sha256": "74d0ec992a7441de19f1704b01be69086dfcbc8c951869ac8b56405858e03120"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/Polynomials.pas",
+      "sha256": "b0b6b902ae17bb89b8fffac5eec556f8ceb842ac4bc05d554f6d25e9da94f4dc"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/Spline.pas",
+      "sha256": "2b954390f9b49ecc6590fb4f47310ecdc93f97ee753c1821b0c6056a14066743"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/VectorLists.pas",
+      "sha256": "8292dd2b9cf44d5939883f9ce08781b14be41014a06026aec008a7116b778fa4"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/VectorTypes.pas",
+      "sha256": "a7d3e5389ff4922c11c734c75b91fea72e874f6b8b87f5379e10438d649549e6"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/XCollection.pas",
+      "sha256": "faa8988f7998909c2cd88c59bd91b3e43431d9dfc0f4d482cd6e090cf24d66fb"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/XOpenGL.pas",
+      "sha256": "592a2ba21f9236f55fb23e5d57188de73cd90081acb1d559327aad444b04a455"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLObjects/GLScene.inc",
+      "sha256": "acc43c6afa3d467666ef1afb0ef9efb0c049b4e0e37e2b8b408f3be4719b07fa"
+    },
+    {
+      "path": "pascal-glscene-data-01/091-GLObjects/GeometryCatalogProbe.dpr",
+      "sha256": "664769605684368815fd365cc902ba4afaa82dd9bf5d38aaef9c783c790bd590"
+    },
+    {
+      "path": "pascal-glscene-data-01/common/PersistentClasses.pas",
+      "sha256": "8af0792c9ef3be3e627918ead9e123040e8967cfb3c4ec769d0388fca7d99c54"
+    }
+  ],
+  "unit_directories": [
+    "pascal-glscene-data-01/common",
+    "pascal-glscene-scene/091-GLObjects"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "claim": "Generated Pascal primitives; original prototypes/names are unknown; exact native bodies required",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "C3Primitives.dpr",
+  "functions": [],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "output_image": "C3Primitives.dll",
+  "skipped": [
+    {
+      "detail": "incomplete_decode: 0x403458",
+      "name": "sub_00742054",
+      "pattern": "constant_field_set",
+      "reason": "incomplete_decode",
+      "va": 7610452
+    },
+    {
+      "detail": "incomplete_decode: 0x403470",
+      "name": "sub_005D1EE8",
+      "pattern": "constant_field_set",
+      "reason": "incomplete_decode",
+      "va": 6102760
+    },
+    {
+      "detail": "incomplete_decode: 0x403484",
+      "name": "sub_0051B4CC",
+      "pattern": "constant_field_set",
+      "reason": "incomplete_decode",
+      "va": 5354700
+    },
+    {
+      "detail": "incomplete_decode: 0x403498",
+      "name": "sub_0052137C",
+      "pattern": "constant_field_set",
+      "reason": "incomplete_decode",
+      "va": 5378940
+    },
+    {
+      "detail": "incomplete_decode: 0x4034a8",
+      "name": "sub_0052D7C4",
+      "pattern": "constant_field_set",
+      "reason": "incomplete_decode",
+      "va": 5429188
+    },
+    {
+      "detail": "incomplete_decode: 0x4034b8",
+      "name": "sub_0051B298",
+      "pattern": "constant_field_set",
+      "reason": "incomplete_decode",
+      "va": 5354136
+    }
+  ],
+  "source_directory": "pascal-auto-a78a679f78-1",
+  "sources": [
+    {
+      "path": "pascal-auto-a78a679f78-1/C3NativePrimitives.pas",
+      "sha256": "3d68eaed4c1abf4c31f98392a1e4405527402c37c435ec015239ffbd5bb82ab1"
+    },
+    {
+      "path": "pascal-auto-a78a679f78-1/C3Primitives.dpr",
+      "sha256": "296be18a749e2a78541e25198d47ca052ebf0908150ff600259023357ace8377"
+    }
+  ]
+}

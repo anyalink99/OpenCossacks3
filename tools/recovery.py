@@ -6,6 +6,8 @@ from recovery_coordination import Repository,Refusal,encoded,digest
 
 def ledger(root,experiments=(),check=False,verifiers=()):
     root=Path(root).resolve();sys.path.insert(0,str(root/'decomp/toolchain/c3'))
+    from project_manifest import ensure
+    ensure(root/'decomp/recovered')
     from source_coverage import measure,union
     path=root/'recovery/accepted.json'
     old=json.loads(path.read_bytes())if path.exists()else{}
@@ -111,11 +113,20 @@ def main(argv=None):
         elif args.action=='publish':result=repo.publish(args.claim)
         elif args.action=='rebind':result=repo.rebind(args.claim)
         elif args.action=='run':
+            from project_manifest import ensure
+            ensure(root/'decomp/recovered')
             command=args.command[1:]if args.command[:1]==['--']else args.command
             if command and command[0].lower()in ('python','python.exe'):command[0]=sys.executable
             result=repo.run(args.claim,command)
             if result['exit_code']:print(json.dumps(result));return result['exit_code']
         elif args.action=='validate':
+            if (root/'decomp/recovered/project-manifest.json').exists():
+                if args.proof_script:
+                    raise Refusal('manifest_proof_assignment',
+                                  'Declare new proof scripts in ledger first; manifest121 verifies their pinned inputs')
+                cache=load_config(root).get('validation_cache',str(root/'.local/cache54'))
+                return subprocess.run([sys.executable,str(root/'tools/recovery_fast_validate.py'),
+                                       '--claim',args.claim,'--cache',cache],cwd=root).returncode
             # Exact build/ledger are mandatory; optional task scripts supplement them.
             validation=[[sys.executable,'tools/recovery.py','setup','--skip-venv'],[sys.executable,'decomp/decomp.py','mixed','build','--project','recovered'],[sys.executable,'tools/recovery.py','ledger','--check']]
             required=experiment_scripts(root,json.loads((root/'recovery/accepted.json').read_bytes()))

@@ -1,0 +1,339 @@
+{
+  "claim": "Exact borrowed LAN public select and socket callbacks; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "LanSelectProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "efd81b29050fd502320331b242e2e4f322792d51489b7f124e937097011d72dd",
+      "file_offset": 2644992,
+      "indexed_bytes": 37,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a09c133436dcff8f2a1320934eb4da226154cd9712b83d1430f40cc63b0f9c2b",
+        "compiled_va": 4226912,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          3,
+          1,
+          5,
+          3,
+          3,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "efd81b29050fd502320331b242e2e4f322792d51489b7f124e937097011d72dd",
+        "native_va": 6842368,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "34f10700",
+            "native_target": 7362884,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0bfff2ff",
+            "native_target": 5990188,
+            "offset": 29,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 37
+      },
+      "map_symbol": "LanSelect.LanPublicServerSelectChats",
+      "name": "LanPublicServerSelectChats",
+      "size": 37,
+      "unit": "LanSelect",
+      "va": 6842368
+    },
+    {
+      "baseline_sha256": "c553b94d3bb707ccbb04b7a8f0e0a358adb58d26ab93a46d6097edabdb4a18f9",
+      "file_offset": 2645176,
+      "indexed_bytes": 37,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f0449cf355790ada6f287fcbf54a131e9e6d9d5db44bfb1ff2c2000a72615bcb",
+        "compiled_va": 4226952,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          3,
+          1,
+          5,
+          3,
+          3,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "c553b94d3bb707ccbb04b7a8f0e0a358adb58d26ab93a46d6097edabdb4a18f9",
+        "native_va": 6842552,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7cf00700",
+            "native_target": 7362884,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226644,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bb00f3ff",
+            "native_target": 5990804,
+            "offset": 29,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 37
+      },
+      "map_symbol": "LanSelect.LanPublicServerSelectClans",
+      "name": "LanPublicServerSelectClans",
+      "size": 37,
+      "unit": "LanSelect",
+      "va": 6842552
+    },
+    {
+      "baseline_sha256": "dd0d5f737db138693e4505ed8095daa1bb0b576c14bd02129d8ef9ed31f906b2",
+      "file_offset": 2645408,
+      "indexed_bytes": 37,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "4aaac6919bbc6f23dd58f3ddade795c53fbab8e03574dd1a059d71e9434fd04c",
+        "compiled_va": 4226992,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          3,
+          1,
+          5,
+          3,
+          3,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "dd0d5f737db138693e4505ed8095daa1bb0b576c14bd02129d8ef9ed31f906b2",
+        "native_va": 6842784,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "94ef0700",
+            "native_target": 7362884,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226716,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6f02f3ff",
+            "native_target": 5991472,
+            "offset": 29,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 37
+      },
+      "map_symbol": "LanSelect.LanPublicServerSelectMembers",
+      "name": "LanPublicServerSelectMembers",
+      "size": 37,
+      "unit": "LanSelect",
+      "va": 6842784
+    },
+    {
+      "baseline_sha256": "aea224d0be40c0e4f72cb42383a688e53a9013fe529deda8d661cf4172dabd3c",
+      "file_offset": 2645936,
+      "indexed_bytes": 26,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "935784e9f0652cb5b7111aa791012fe865034848c302bebc6c87de5676575657",
+        "compiled_va": 4227032,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "aea224d0be40c0e4f72cb42383a688e53a9013fe529deda8d661cf4172dabd3c",
+        "native_va": 6843312,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8ced0700",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226792,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5645f3ff",
+            "native_target": 6009116,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "LanSelect.LanPublicServerGetClientSocketHost",
+      "name": "LanPublicServerGetClientSocketHost",
+      "size": 26,
+      "unit": "LanSelect",
+      "va": 6843312
+    },
+    {
+      "baseline_sha256": "af32f2cfb9f4a65c1ffdd58815c2124bfa6ac2093f479e577a2fdd5412f8ddb0",
+      "file_offset": 2645992,
+      "indexed_bytes": 20,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3ae831236929b21faabbc25aa6247687b0737181968377f1a55c6fc2c110f7a7",
+        "compiled_va": 4227060,
+        "instruction_sizes": [
+          5,
+          3,
+          3,
+          5,
+          3,
+          1
+        ],
+        "native_sha256": "af32f2cfb9f4a65c1ffdd58815c2124bfa6ac2093f479e577a2fdd5412f8ddb0",
+        "native_va": 6843368,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "57ed0700",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226852,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5c45f3ff",
+            "native_target": 6009172,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "LanSelect.LanPublicServerGetClientSocketPort",
+      "name": "LanPublicServerGetClientSocketPort",
+      "size": 20,
+      "unit": "LanSelect",
+      "va": 6843368
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "lan-select-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "LanSelectProbe.dll",
+  "source_directory": "pascal-lan-select-20261116",
+  "sources": [
+    {
+      "path": "pascal-lan-select-20261116/LanSelect.pas",
+      "sha256": "47e281c3590d0a8f6d9df02f555864e217cada4ef584f8db785555ab64ea93c0"
+    },
+    {
+      "path": "pascal-lan-select-20261116/LanSelectProbe.dpr",
+      "sha256": "29ec0771e810ac31705195cc72edc5834742ef8b646908c982dfc98c2b2eb474"
+    }
+  ]
+}

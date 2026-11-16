@@ -107,6 +107,10 @@ def inspect_ledger(repo, base, ledger, fresh):
 
 
 def preflight(repo, base):
+    from project_manifest import ensure, check, INDEX
+    ensure(repo.root / 'decomp/recovered')
+    if (repo.root / 'decomp/recovered' / INDEX).exists():
+        check(repo.root / 'decomp/recovered')
     project = json.loads((repo.root / 'decomp/recovered/project.json').read_bytes())
     ledger = json.loads((repo.root / 'recovery/accepted.json').read_bytes())
     additions, fresh = inspect_project(repo, base, project)

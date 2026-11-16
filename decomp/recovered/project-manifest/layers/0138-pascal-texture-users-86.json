@@ -1,0 +1,129 @@
+{
+  "claim": "Fresh Pascal bodies with checked native references; callees may remain native",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "TextureUsersProbe86.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "9a9e5617d8bce5c35a7f3a5ecfc197fcf15c53746578585288d81d1b22aa8e5f",
+      "file_offset": 981276,
+      "indexed_bytes": 9,
+      "instructions": 3,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "533b8914f3856aa77b913d1d59a6cb812ef564be1fcb0c7561c848e83c4e9263",
+        "compiled_va": 4267892,
+        "instruction_sizes": [
+          3,
+          5,
+          1
+        ],
+        "native_sha256": "9a9e5617d8bce5c35a7f3a5ecfc197fcf15c53746578585288d81d1b22aa8e5f",
+        "native_va": 5178652,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4257540,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8046f3ff",
+            "native_target": 4344740,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 9
+      },
+      "map_symbol": "TextureUsers86.TTextureUsersView.AddUser",
+      "name": "TTextureUsersView.AddUser",
+      "size": 9,
+      "unit": "TextureUsers86",
+      "va": 5178652
+    },
+    {
+      "baseline_sha256": "6e4fdaf4e55a0fcd9bc7f33522cc4a67b158c926be9f75a7594d48114e93b76d",
+      "file_offset": 981288,
+      "indexed_bytes": 9,
+      "instructions": 3,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "869bf8543d48c7d2d9b8c4ed293eaa2cb3e05df60e82ba5fea934d8ea2dcd5c6",
+        "compiled_va": 4267904,
+        "instruction_sizes": [
+          3,
+          5,
+          1
+        ],
+        "native_sha256": "6e4fdaf4e55a0fcd9bc7f33522cc4a67b158c926be9f75a7594d48114e93b76d",
+        "native_va": 5178664,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4257980,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bc49f3ff",
+            "native_target": 4345580,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 9
+      },
+      "map_symbol": "TextureUsers86.TTextureUsersView.RemoveUser",
+      "name": "TTextureUsersView.RemoveUser",
+      "size": 9,
+      "unit": "TextureUsers86",
+      "va": 5178664
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "texture-users-86",
+  "origin": "recovered_pascal",
+  "output_image": "TextureUsersProbe86.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-texture-users-86",
+  "sources": [
+    {
+      "path": "pascal-texture-users-86/TextureUsers86.pas",
+      "sha256": "78246f41b19b1a2820c10b745f6fd5b0858c09bc9f1352af3d581420e36e750d"
+    },
+    {
+      "path": "pascal-texture-users-86/TextureUsersProbe86.dpr",
+      "sha256": "2616505465236387f36b9e55065b4df35c358422424beada8a9dfb14c11adcaa"
+    }
+  ]
+}
