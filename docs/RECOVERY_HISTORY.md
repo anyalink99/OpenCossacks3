@@ -24,6 +24,22 @@
 интеграция, проверенное поведение, ограничения и ссылки на отчёты. Подробные
 команды и доказательства остаются в руководстве модуля и `decomp/experiments/`.
 
+## Unicode UI — продолжение 16 ноября 2026
+
+**+48 полных Pascal-тел /5 435 indexed bytes**, ещё **927 байт вне индекса**,
+включая семь private callbacks и полные cleanup tails. Новый итог:
+**1 009 705 /2 997 258 = 33,687623822%**, 9 777 уникальных тел.
+Подключены исходные menu/shortcut/hint, property-streaming, list-box drawing/copy,
+action assignment и wide-file APIs. Источники Tnt 2.3.0 переиспользованы без изменений.
+
+Полные Pascal/MAP/CFG/ABI/relocation/replay и ownership proofs защищают новый слой.
+Отдельный retained WStrCat ABI подтверждён символическим исполнением всех путей
+и 10 mutation checks; runtime ASM не устанавливается и не получает source credit.
+Общий checkpoint свежо компилирует слой и проверяет полный EXE через canonical
+cache, ledger и сохранность исторических входов. Shared checkers не изменялись.
+Source-edit/runtime стадии остаются pending; native data/lifetime/OS dependencies
+сохранены и перечислены в [руководстве](../decomp/experiments/unicode-ui-20261116b/README.md).
+
 ## Параметры эффектов XObjectEffect — 16 ноября 2026
 
 **+84 полных Pascal-тела /5 000 indexed bytes**, ещё **29 байт вне индекса**
