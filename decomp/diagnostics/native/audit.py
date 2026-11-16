@@ -1,5 +1,6 @@
 """Static audit of the compiled fault callback and its direct dependencies."""
 import json
+import argparse
 import hashlib
 from pathlib import Path
 import re
@@ -61,4 +62,7 @@ def audit():
     print(json.dumps(report))
 
 
-if __name__=='__main__':audit()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--build-dir',type=Path,default=OUT/'no-steam')
+    args=parser.parse_args();OUT=args.build_dir.resolve();audit()

@@ -168,5 +168,17 @@ class NativeDiagnostics(unittest.TestCase):
             path=Path(name)/'faults.bin';raw=fault_bytes();struct.pack_into('<I',raw,72,0xffffffff);path.write_bytes(raw)
             self.assertEqual([],decode.read_faults(path)[1])
 
+    def test_no_steam_entry_preserves_native_game_code(self):
+        original=(build.ROOT/'decomp/game/cossacks.exe').read_bytes()
+        patched,report=build.patch_image(original,no_steam=True)
+        self.assertTrue(report['steam_startup_disabled'])
+        self.assertEqual(0x4f1a08,report['resume_entry'])
+        md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
+        rows=list(md.disasm(bytes.fromhex(report['entry_stub']),0x400000+report['section_rva']))
+        self.assertEqual('0x8f1a08',rows[-1].op_str)
+        old,new=pefile.PE(data=original),pefile.PE(data=patched)
+        self.assertEqual(old.sections[0].get_data(),new.sections[0].get_data())
+        self.assertFalse(any(b'steam' in d.dll.lower() for d in new.DIRECTORY_ENTRY_IMPORT))
+
 
 if __name__=='__main__':unittest.main(verbosity=2)

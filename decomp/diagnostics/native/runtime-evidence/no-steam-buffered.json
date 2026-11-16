@@ -1,0 +1,51 @@
+{
+  "case": "Direct Delphi entry without Steam DLLs; cached journal writes",
+  "exe_sha256": "1fd8327c056a10381d2e319c571ad44b4350478663b6d3f9ae9604ccba89713f",
+  "dll_sha256": "eaed553ee5d004273dd60a4edf149ff45f8bf76fc096a5208f6ce6d729181f68",
+  "pid": 6360,
+  "owned_process_stopped": true,
+  "exit_before_stop": null,
+  "final_exit_after_forced_stop": 1,
+  "duration": 48.48,
+  "steam_modules": [],
+  "dll_observed": true,
+  "window_classes": [
+    "IME",
+    "TApplication",
+    "TFormDWSDebugger",
+    "TMainForm",
+    "TPUtilWindow"
+  ],
+  "visible_windows": [],
+  "journal_bytes": 229817978,
+  "journal_records": {
+    "1": 2,
+    "13": 2,
+    "3": 941309,
+    "2": 35992,
+    "12": 102901,
+    "4": 160110,
+    "5": 715,
+    "6": 715,
+    "0": 1,
+    "7": 1,
+    "8": 80,
+    "9": 80,
+    "11": 1,
+    "10": 28
+  },
+  "partial_observations": 0,
+  "incomplete_tail": "Incomplete final payload",
+  "fault_count": 0,
+  "fault_header": {
+    "build_sha256": "1fd8327c056a10381d2e319c571ad44b4350478663b6d3f9ae9604ccba89713f",
+    "image_base": 4194304,
+    "image_size": 5836800,
+    "code_page": 1251,
+    "dropped": 0,
+    "journal_failed": 0
+  },
+  "full_menu_verified": false,
+  "source_line_runtime_verified": false,
+  "original_report_sha256": "0f25bd7d77f1e6a2a647b2fe84ba308ff1af7abb450bc70253660bf6ecf1c291"
+}

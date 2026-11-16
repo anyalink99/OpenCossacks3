@@ -1,9 +1,11 @@
-# Подключение к настоящему EXE: статический кандидат
+# Подключение к настоящему EXE: диагностический кандидат
 
 17 ноября 2026. Здесь реализован отдельный диагностический путь сборки:
-`cossacks-diagnostics.exe` + `c3diagnostics.dll`. Полученные файлы **не запускались**.
-Это следующий кандидат для проверки в изолированной копии игры, а не готовая
-версия для распространения конечным пользователям.
+`cossacks-diagnostics.exe` + `c3diagnostics.dll`. После разрешения пользователя
+выполнены первые запуски в полной тестовой копии игры. По умолчанию сборка
+стартует движок напрямую без Steam startup; Steam DLL исключены из стенда.
+Результаты и воспроизведение — [RUNTIME.md](RUNTIME.md). Меню и реальная строка
+исключения ещё не проверены; это кандидат, не готовый пользовательский релиз.
 
 ## Что подключено
 
@@ -53,14 +55,16 @@ expression-to-command provenance для большей точности.
 & .local/recovery-venv/Scripts/python.exe decomp/diagnostics/native/verify.py
 ```
 
-Выходы в `.local/diagnostics-native/`: EXE, DLL, MAP, `static-build.json`,
-`pascal-lines.json`, `callback-audit.json`. В Git сохраняются исходники и
+Выходы текущего `build.py` в `.local/diagnostics-native/no-steam/`: EXE, DLL, MAP,
+`static-build.json`, `callback-audit.json`. Исторические выходы, включая
+`pascal-lines.json`, находятся в `.local/diagnostics-native/`. В Git сохраняются исходники и
 проверяемые отчёты checkpoint; executable outputs воспроизводятся локально.
 Базовый EXE, installed game, recovered manifest и ledger не меняются.
 
 Новая секция EXE добавляет импорт DLL и entry stub. Старые секции на диске
 сохраняются побайтово. Bootstrap вызывает инициализацию вне DllMain, затем
-старую точку входа; при ошибке initialization завершает процесс с ненулевым кодом.
+Delphi entry (в сравнительном Steam-варианте — старую точку входа); при ошибке
+initialization завершает процесс с ненулевым кодом.
 Используется только preferred base `00400000`: diagnostic EXE помечен fixed-base.
 Это намеренное ограничение экспериментальной сборки. 41 точка перехвата проверяется
 по полному baseline SHA при сборке и ожидаемым байтам перед установкой.
@@ -102,7 +106,8 @@ CALL thunks сохраняют Delphi stack cleanup; только два про�
 
 ## Граница следующей проверки
 
-Теперь необходим первый запуск **этой пары EXE/DLL** в owned asset snapshot:
+Ниже — критерии исходного static checkpoint; фактические первые запуски и
+оставшиеся проверки описаны в [RUNTIME.md](RUNTIME.md). Необходимо
 проверить совместимость entry/import с `.bind`/Steam startup, установку hooks до
 первой компиляции, реальные вызовы loader/tokenizer/encoder, отсутствие изменений
 управления, callback при исключении и сохранность журнала при аварийном выходе.

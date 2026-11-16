@@ -1,5 +1,6 @@
 """Build a dedicated x86 DLL and an offline-patched EXE. Never execute either."""
 import hashlib
+import argparse
 import json
 import os
 from pathlib import Path
@@ -61,9 +62,15 @@ def sites(pe):
     return rows
 
 
-def patch_image(original):
+def patch_image(original, *, no_steam=False):
     """Append an import/entry section; original game code bytes stay unchanged on disk."""
     pe = pefile.PE(data=original)
+    game_entry = 0x4f1a08 if no_steam else pe.OPTIONAL_HEADER.AddressOfEntryPoint
+    if no_steam:
+        # The supplied cossacks_mod.exe independently identifies the Delphi entry.
+        # Keep the original game code, including its single-instance guard.
+        assert sha(original)==BASELINE
+        assert pe.get_data(game_entry,16)==bytes.fromhex('558becb9060000006a006a004975f953')
     assert pe.OPTIONAL_HEADER.ImageBase == 0x400000
     assert pe.OPTIONAL_HEADER.DATA_DIRECTORY[4].Size == 0, 'Signed input unsupported'
     section_header = pe.sections[-1].get_file_offset()+40
@@ -88,7 +95,7 @@ def patch_image(original):
     stub = bytearray.fromhex('9c608bdc81ec1002000083e4f00fae0424fcff15') + struct.pack('<I',address(iat_pos))
     stub += b'\x85\xc0\x74\x09\x50\xff\x15'+struct.pack('<I',exits[0])+b'\x0f\x0b'
     stub += bytes.fromhex('0fae0c248be3619de9')
-    stub += struct.pack('<I',(0x400000+pe.OPTIONAL_HEADER.AddressOfEntryPoint-(address(0)+len(stub)+4))&0xffffffff)
+    stub += struct.pack('<I',(0x400000+game_entry-(address(0)+len(stub)+4))&0xffffffff)
     data[:len(stub)] = stub
     # This diagnostic build explicitly requires the native preferred base.
     # Strip relocations in headers so the loader fails rather than silently rebasing hard-coded native hooks.
@@ -111,10 +118,19 @@ def patch_image(original):
     for section in pe.sections:
         start=section.PointerToRawData; end=start+section.SizeOfRawData
         assert result[start:end]==original[start:end], section.Name
-    return bytes(result), dict(section_rva=rva,entry_stub=stub.hex(),original_entry=pe.OPTIONAL_HEADER.AddressOfEntryPoint,patch_section_offset=offset)
+    return bytes(result), dict(section_rva=rva,entry_stub=stub.hex(),original_entry=pe.OPTIONAL_HEADER.AddressOfEntryPoint,resume_entry=game_entry,steam_startup_disabled=no_steam,patch_section_offset=offset)
 
 
 def main():
+    global OUT
+    parser=argparse.ArgumentParser(description=__doc__)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--no-steam',dest='no_steam',action='store_true',help='Default: start the original Delphi entry directly; exclude Steam DLLs from deployment')
+    mode.add_argument('--with-steam-startup',dest='no_steam',action='store_false',help='Explicit historical comparison only: retain the original .bind startup')
+    parser.set_defaults(no_steam=True)
+    args=parser.parse_args()
+    if args.no_steam:
+        OUT=OUT/'no-steam'
     OUT.mkdir(parents=True,exist_ok=True)
     raw=(ROOT/'decomp/game/cossacks.exe').read_bytes(); assert sha(raw)==BASELINE
     rows=sites(pefile.PE(data=raw))
@@ -133,7 +149,7 @@ def main():
     dll=pefile.PE(str(OUT/'c3diagnostics.dll'))
     assert dll.FILE_HEADER.Machine==0x14c
     assert any(e.name==b'_DiagnosticsInitialize@0' for e in dll.DIRECTORY_ENTRY_EXPORT.symbols)
-    executable, patch=patch_image(raw)
+    executable, patch=patch_image(raw,no_steam=args.no_steam)
     (OUT/'cossacks-diagnostics.exe').write_bytes(executable)
     report=dict(schema=1,baseline_sha256=BASELINE,diagnostic_sha256=sha(executable),dll_sha256=sha((OUT/'c3diagnostics.dll').read_bytes()),sites=rows,patch=patch,source_hashes={p.name:sha(p.read_bytes()) for p in (HERE/'runtime.cpp',HERE/'journal.h',HERE/'build.py')},native_execution=False,validated='compiler and static PE/instruction checks only')
     compiler=Path((OUT/'compiler-path.txt').read_text().splitlines()[0])

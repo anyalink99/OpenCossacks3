@@ -214,7 +214,7 @@ static DWORD initialize_impl() {
     dir.resize(slash+1); FILETIME time; GetSystemTimeAsFileTime(&time);
     wchar_t suffix[100]; wsprintfW(suffix,L"diagnostics-%lu-%08lx%08lx",GetCurrentProcessId(),time.dwHighDateTime,time.dwLowDateTime); dir+=suffix;
     if (!CreateDirectoryW(dir.c_str(),0)) return 4;
-    journal=CreateFileW((dir+L"\\journal.bin").c_str(),GENERIC_WRITE,FILE_SHARE_READ,0,CREATE_NEW,FILE_ATTRIBUTE_NORMAL|FILE_FLAG_WRITE_THROUGH,0);
+    journal=CreateFileW((dir+L"\\journal.bin").c_str(),GENERIC_WRITE,FILE_SHARE_READ,0,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,0);
     fault_handle=CreateFileW((dir+L"\\faults.bin").c_str(),GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ,0,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,0);
     if (journal==INVALID_HANDLE_VALUE || fault_handle==INVALID_HANDLE_VALUE) return 5;
     fault_mapping=CreateFileMappingW(fault_handle,0,PAGE_READWRITE,0,sizeof(FaultFile),0); if (!fault_mapping) return 6;
