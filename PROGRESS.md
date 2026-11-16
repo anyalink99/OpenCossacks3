@@ -8,7 +8,8 @@
 остановлено; следующий объём выбирается по инвентаризации, включая пропуски индекса.
 По текущему отдельному поручению локально добавлены 26 тел предпосылок диагностики скриптов.
 Отдельная локальная партия XGroup добавила 34 точных тела /1 607 индексированных байт
-в семи слоях основной сборки; полный общий checkpoint для этого HEAD ещё pending.
+в семи слоях основной сборки; общий полный EXE checkpoint исходного HEAD
+`8e5f7c60` прошёл.
 Общий статический checkpoint четырёх локальных партий прошёл: свежие proofs,
 сохранность исторических входов, ledger и полный побайтово точный EXE. Runtime не запускался.
 Исторические отчёты аудита сохранены; текущие счётчики ниже взяты из manifest/ledger.
@@ -61,7 +62,7 @@ Legacy mixed-команда остаётся доступной с прежни�
 Сумма на опубликованном checkpoint: 1 117 745 исходных байт и 4 650 303 прочих байт.
 Локальный полный физический аудит после семи слоёв XGroup: **1 131 455 / 5 768 048
 = 19,615908189%** исходных байт и **4 636 593** остальных байта; общий точный
-EXE checkpoint нового HEAD ещё pending. Отчёт хранится локально в
+EXE checkpoint исходного HEAD `8e5f7c60` прошёл. Отчёт хранится локально в
 `.local/xgroup-physical-20261116-tail/summary.json`.
 Ниже сохранена подробная классификация аудита для upstream `b61c80fa`;
 она не выдаётся за новый аудит объединённого локального HEAD.
@@ -137,7 +138,7 @@ Pascal-интервалов — **1 136 226 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
-| [XGroup: состояние, участники и коллекция](decomp/recovered/pascal-xgroup-20261116/XGROUP.md) | 34 новых Pascal-тела /1 607 indexed bytes в семи слоях; свежие Pascal/MAP/CFG/ABI/relocation/replay proofs, владение интервалами и локальный ledger | Полный общий EXE checkpoint, source-edit и поведение pending; native VMT, данные, история, геометрия, путь и lifetime остаются; отдельные границы в руководствах семи слоёв |
+| [XGroup: состояние, участники и коллекция](decomp/recovered/pascal-xgroup-20261116/XGROUP.md) | 34 новых Pascal-тела /1 607 indexed bytes в семи слоях; свежие Pascal/MAP/CFG/ABI/relocation/replay proofs, владение интервалами, ledger и полный byte-exact EXE | Source-edit и поведение pending; native VMT, данные, история, геометрия, путь и lifetime остаются; отдельные границы в руководствах семи слоёв |
 | [Игровая синхронизация записи](decomp/recovered/pascal-game-record-sync-20261116/README.md) | 8 новых Pascal-тел /499 indexed bytes; выбор переменной, состояния и контекста по handle подключён к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native variable/state lookup, validators, record manager и lifetime; source-edit, поведение и полный EXE pending |
 | [Клиенты публичного LAN-сервера](decomp/recovered/pascal-game-lan-client-20261116/README.md) | 13 новых Pascal-тел /390 indexed bytes; поиск клиента по ID/нику и ID-обёртки статистики подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native readiness, client list, by-index getters и network lifetime; source-edit, поведение и полный EXE pending |
 | [Выгрузка и запросы игровых звуков](decomp/recovered/pascal-game-sound-unload-20261116/README.md) | 5 новых Pascal-тел /591 indexed bytes; предзагрузка источника, выгрузка источника и библиотеки, запрос и выгрузка ambient-потоков подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native sound engine, lookup и lifetime; source-edit, поведение и полный EXE pending |

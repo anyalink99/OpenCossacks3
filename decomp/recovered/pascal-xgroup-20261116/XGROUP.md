@@ -59,8 +59,9 @@ cache and the combined validation command in `CONTRIBUTING.md` to build the
 complete EXE and compare every byte to the pinned baseline. A behavioral edit
 requires an edited full EXE and an owned game/runtime fixture that exercises
 the changed path, with asset and process ownership recorded. The seven fresh
-source proofs have been run. The combined full EXE checkpoint for all seven
-layers and an edited-image behavior run remain pending.
+source proofs and the combined full EXE checkpoint for all seven layers have
+passed at local source commit `8e5f7c60`. An edited-image behavior run remains
+pending.
 
 This is an increment to the mixed build. The XGroup subsystem is not complete,
 and the project still depends on fragments of the original EXE.
