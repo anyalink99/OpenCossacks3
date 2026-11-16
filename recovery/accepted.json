@@ -35,6 +35,7 @@
     "decomp/experiments/camera-scalars-a-20261116/proof.json": "decomp/experiments/camera-scalars-a-20261116/verify.py",
     "decomp/experiments/camera-track-controls-20261116/proof.json": "decomp/experiments/camera-track-controls-20261116/verify.py",
     "decomp/experiments/camera-track-list-20261116/proof.json": "decomp/experiments/camera-track-list-20261116/verify.py",
+    "decomp/experiments/camera-track-smooth-api-20261116/proof.json": "decomp/experiments/camera-track-smooth-api-20261116/verify.py",
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
@@ -315,6 +316,7 @@
     "decomp/experiments/camera-scalars-a-20261116/proof.json",
     "decomp/experiments/camera-track-controls-20261116/proof.json",
     "decomp/experiments/camera-track-list-20261116/proof.json",
+    "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
@@ -68662,6 +68664,44 @@
     {
       "indexed_ranges": [
         [
+          6289968,
+          6290019
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
+        "recovered/project.json:set263"
+      ],
+      "ranges": [
+        [
+          6289968,
+          6290019
+        ]
+      ],
+      "va": 6289968
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290020,
+          6290071
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
+        "recovered/project.json:set263"
+      ],
+      "ranges": [
+        [
+          6290020,
+          6290071
+        ]
+      ],
+      "va": 6290020
+    },
+    {
+      "indexed_ranges": [
+        [
           6290072,
           6290117
         ]
@@ -68696,6 +68736,82 @@
         ]
       ],
       "va": 6290120
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290172,
+          6290223
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
+        "recovered/project.json:set263"
+      ],
+      "ranges": [
+        [
+          6290172,
+          6290223
+        ]
+      ],
+      "va": 6290172
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290224,
+          6290278
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
+        "recovered/project.json:set263"
+      ],
+      "ranges": [
+        [
+          6290224,
+          6290278
+        ]
+      ],
+      "va": 6290224
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290280,
+          6290344
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
+        "recovered/project.json:set263"
+      ],
+      "ranges": [
+        [
+          6290280,
+          6290344
+        ]
+      ],
+      "va": 6290280
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290344,
+          6290408
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
+        "recovered/project.json:set263"
+      ],
+      "ranges": [
+        [
+          6290344,
+          6290408
+        ]
+      ],
+      "va": 6290344
     },
     {
       "indexed_ranges": [
@@ -196632,11 +196748,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.259260297245014,
-    "full_proved_bytes": 1074969,
-    "indexed_bytes": 1056811,
+    "byte_percentage": 35.27043717958214,
+    "full_proved_bytes": 1075304,
+    "indexed_bytes": 1057146,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10364,
-    "unique_indexed_bodies": 10293
+    "unique_bodies": 10370,
+    "unique_indexed_bodies": 10299
   }
 }
