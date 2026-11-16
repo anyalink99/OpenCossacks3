@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "unit": "XGroup",
+  "basis": "Pinned native instructions, caller edges, Delphi 7 register ABI, byte-verified local Single literals and borrowed object layout",
+  "native_layout": {
+    "TXGroup_bytes": 432,
+    "offsets_hex": {"Direction": "54", "DirectDirection": "70", "Area": "D0", "Actions": "180", "Delay": "1A4", "CollectingIndex": "AC"},
+    "list_count_offset_hex": "0C",
+    "area_clear_vmt_slot_hex": "48",
+    "actions_clear_vmt_slot_hex": "4C"
+  },
+  "bindings": {
+    "player": "TXGroup.PlayerNative at 007B049C; XPlayer delay cancellation at 0078F73C.",
+    "max": "Math.Max at 0043A1F4 is an unchanged RTL dependency, not recovered or credited here.",
+    "direction": "History count at 007B5424, history angle at 007B5364, vector rotation at 00510674. Each native direction body reads its own 180.0 Single literal immediately after the code: 007B504C or 007B50B4. The verifier checks all four literal bytes against the corresponding fresh Delphi typed constant before binding. Literal data receives no source-code credit."
+  },
+  "ownership": "Group, player, action/area lists and histories are borrowed native objects. Abstract virtual slots model existing native VMT offsets only; no class view may be allocated or freed. The output vector belongs to the caller. Native VMT, list storage, history and player behavior remain external dependencies.",
+  "deferred": [
+    {"va": "007B519C", "reason": "ActionAt still differs by one byte after the 64-bit bounds-check correction."},
+    {"va": "007B51D8", "reason": "ActionRemove still differs in control flow after the 64-bit bounds-check correction."},
+    {"va": "007B59C0", "reason": "World-height wrapper differs in register allocation and stack push shape."},
+    {"va": "007B5274", "reason": "Track clearing differs after modeling the native global manager guard."}
+  ]
+}

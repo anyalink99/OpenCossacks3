@@ -18,7 +18,7 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 Это покрытие исходниками, а не процент готовности игры; сборка остаётся смешанной.
 
 [Полная инвентаризация EXE и пропусков индекса](decomp/experiments/native-index-audit-20261116/README.md)
-Локальный ledger с непубликованными блоками: **10 943 тела / 1 115 609 индексированных байт**; аудит полного EXE для этого HEAD ещё предстоит.
+Локальный ledger с непубликованными блоками: **10 975 тел / 1 117 165 индексированных байт**; аудит полного EXE для этого HEAD ещё предстоит.
 
 Кандидаты для восстановления, включая пропуски старого индекса:
 `python tools/recovery.py catalog` — [рабочий индекс](decomp/experiments/native-index-expansion-20261116/README.md).
@@ -54,7 +54,7 @@ python tools/recovery.py doctor
 | Ограничения разведки и выполнение задач | [Рабочий процесс](RECOVERY_WORKFLOW.md) |
 | Уровни проверок и ускорение validation | [Проверки](docs/VALIDATION.md) |
 | Каталоги, сборка и исследовательские инструменты | [Карта проекта](PROJECT_LAYOUT.md), [справочник](docs/RESEARCH_GUIDE.md) |
-| Сборка и редактирование восстановленных модулей | [Руководство decomp](decomp/README.md), [камера](decomp/recovered/CAMERA.md) |
+| Сборка и редактирование восстановленных модулей | [Руководство decomp](decomp/README.md), [камера](decomp/recovered/CAMERA.md), [XGroup](decomp/recovered/XGROUP.md) |
 | Скриптовые адреса, исходники и диагностика | [Механизм и оставшиеся границы](decomp/recovered/pascal-script-diagnostics/README.md) |
 | Игровые AI-агенты — отдельное направление | [c3ai](c3ai/README.md) |
 | Правила для агентов | [AGENTS.md](AGENTS.md), [recovery skill](.agents/skills/cossacks-recovery/SKILL.md) |

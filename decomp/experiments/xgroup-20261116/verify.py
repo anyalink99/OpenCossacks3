@@ -1,0 +1,60 @@
+"""Fresh exact source proof and overlap checks; no historical validation or game run."""
+import argparse,copy,json,sys
+from pathlib import Path
+import build
+from address_link import sha,replay_link,decode
+EXP,D,ROOT,ENC=build.EXP,build.D,build.ROOT,build.ENC
+def sources():
+ return {p.relative_to(D/'recovered').as_posix():sha(p.read_bytes())for p in sorted((D/'recovered'/build.UNIT).iterdir())if p.suffix in ('.pas','.dpr')}
+def inputs():
+ paths=set(EXP.glob('*.py'))|{EXP/'api.json',EXP/'targets.json',EXP/'abi.json',EXP/'README.md',D/'recovered'/build.UNIT/'README.md'}
+ paths.update(D/'recovered'/p for p in sources())
+ for m in list(sys.modules.values()):
+  name=getattr(m,'__file__',None)
+  if name:
+   p=Path(name).resolve()
+   if p.suffix=='.py'and p.is_relative_to(D.resolve()):paths.add(p)
+ return {p.relative_to(D).as_posix():sha(p.read_bytes())for p in sorted(paths)}
+def ownership(rows,index):
+ spans=[(q['va'],q['va']+q['size'])for q in rows];assert len(spans)==len(set(spans))
+ overlaps=lambda a,b:any(a<hi and lo<b for lo,hi in spans)
+ for va,entry in index['ranges'].items():
+  for p in entry['chunks']:
+   if overlaps(p['start'],p['end']):assert int(va)in {q['va']for q in rows}
+ m=json.loads((D/'recovered/project.json').read_bytes())
+ for layer in [m['pascal'],*m['pascal_layers']]:
+  if layer.get('module')!=build.MODULE:
+   for q in layer.get('functions',[]):assert not overlaps(q['va'],q['va']+q['size'])
+ for row in json.loads((ROOT/'recovery/accepted.json').read_bytes())['functions']:
+  if row['va']in {q['va']for q in rows}:assert 'decomp/experiments/xgroup-20261116/proof.json'in row['proof_sources']
+  else:
+   for a,b in row['ranges']:assert not overlaps(a,b)
+def produce():
+ report,n,index,names,bindings,c,out,cfg=build.run();rows=report['functions'];assert all(q['status']=='full_pascal_exact'for q in rows)
+ ownership(rows,index);checks=[]
+ for row in rows:
+  raw=bytes.fromhex(row['code']);at=row['compiled_va'];va=row['va'];pr=build.proof(row)
+  for label,data in [('truncated',raw[:-1]),('opcode',bytes([raw[0]^1])+raw[1:])]:
+   try:replay_link(data,at,c,va,pr)
+   except (ValueError,AssertionError):checks.append(dict(va=va,case=label,rejected=True))
+   else:raise AssertionError('Corruption accepted')
+ report.update(sources=sources(),accepted_count=len(rows),indexed_bytes=sum(q['indexed_bytes']for q in rows),full_native_bytes=sum(q['size']for q in rows),outside_index_bytes=0,negative_checks=checks,source_edit_completed=False,validation_scope='Exact native/Pascal/MAP/complete CFG/replay and interval ownership only. Aggregate full build handled by integrating parent; behavior and edit demonstration pending.')
+ return report,n
+def install(report,n,write):
+ p=D/'recovered/project.json';m=json.loads(p.read_bytes());functions=[]
+ for q in report['functions']:
+  functions.append(dict(name=q['name'],map_symbol=q['symbol'],unit=q['symbol'].split('.')[0],va=q['va'],size=q['size'],indexed_bytes=q['indexed_bytes'],file_offset=n.get_offset_from_rva(q['va']-m['image_base']),baseline_sha256=q['native_sha256'],instructions=len(q['instruction_sizes']),link_proof=build.proof(q)))
+ layer=dict(copy.deepcopy(m['pascal']),module=build.MODULE,origin='recovered_pascal',compiler_profile=build.base.carrier_compile.PROFILE,source_directory=build.UNIT,entry_point=build.ENTRY+'.dpr',output_image=build.ENTRY+'.dll',functions=functions,sources=[dict(path=k,sha256=v)for k,v in report['sources'].items()],claim='Exact XGroup state and formation bodies; aggregate full image and behavior are separate obligations')
+ layer.pop('skipped',None);old=[q for q in m['pascal_layers']if q.get('module')==build.MODULE]
+ if write:
+  assert len(old)<=1;m['pascal_layers']=[q for q in m['pascal_layers']if q.get('module')!=build.MODULE]+[layer];p.write_bytes((json.dumps(m,indent=2)+'\n').encode())
+ else:assert old==[json.loads(ENC(layer))]
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--freeze',action='store_true');p.add_argument('--install',action='store_true');a=p.parse_args()
+ if not a.freeze:assert json.loads((EXP/'inputs-sha256.json').read_bytes())==inputs()
+ before=inputs();report,n=produce();assert before==inputs();install(report,n,a.install)
+ if a.freeze:
+  assert not(EXP/'proof.json').exists();(EXP/'proof.json').write_bytes(ENC(report));(EXP/'inputs-sha256.json').write_bytes(ENC(inputs()))
+ else:assert json.loads((EXP/'proof.json').read_bytes())==report
+ print(json.dumps(dict(passed=True,functions=report['accepted_count'],indexed_bytes=report['indexed_bytes'],full_build=False,behavior=False)),flush=True)
+if __name__=='__main__':main()

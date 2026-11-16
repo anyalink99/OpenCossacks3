@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "unit": "XGroup",
+  "basis": "Pinned native disassembly and callers for 007B516C and 007B51D8, Delphi 7 class-reference constructor and 64-bit signed bounds-check ABI",
+  "layout": "Borrowed TXGroup size 432, Actions at +180; borrowed action list count at +0C.",
+  "bindings": "Action class-reference cell 00862314, native action constructor 008652A4, list append 0089E558 and list removal 0089E128. The constructor and list storage remain native-owned; source only selects their calls.",
+  "ownership": "Action items and the list are native-owned. Source does not allocate class views directly or free them. The class-reference cell selects the original native action class.",
+  "deferred": [
+    {"va": "007B519C", "reason": "ActionAt remains one byte different after correcting the 64-bit comparison and shared result path."},
+    {"va": "007B529C", "reason": "TrackRemove remains one byte different after preserving the world-root local."}
+  ]
+}

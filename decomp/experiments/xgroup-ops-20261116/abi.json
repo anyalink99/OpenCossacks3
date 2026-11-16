@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "unit": "XGroup",
+  "basis": "Pinned native disassembly and incoming calls at all eight owned entries, Delphi 7 register and stack ABI, borrowed object offsets and named native callees",
+  "native_layout": {
+    "TXGroup_bytes": 432,
+    "group_offsets_hex": {"Members": "10", "Formation": "14", "StateMachine": "18", "STO": "34", "PositionRef": "38", "AddedCount": "A8", "Commands": "CC", "ActiveCount": "148", "TotalWeight": "19C", "NoRebuild": "1AC"},
+    "member_offsets_hex": {"Owner": "AC", "Visual": "CC", "Weight": "158"},
+    "visual_flag_offset_hex": "48"
+  },
+  "bindings": {
+    "members": "Member count 007B1F4C, remove 007B1DF0, accepted remove-and-rebuild 007B1DD0, native collection IndexOf 0089DF38 and Add 0089DD90.",
+    "commands": "Formation clear 007C04F0, command list clear 00425D38, member object accessor 007C73D0 and command append 00849518.",
+    "state": "Accepted STO setter 007B1F54, native vector holder 00890D00, state setter/reset 00863A38, alternate activate 00863A54 and installed update 007B0508.",
+    "player": "Accepted player accessor 007B049C; native current-state check 0078E4B4, army accessor 0078E4A8, bind 007A4A00 and finalize 007A4A6C."
+  },
+  "ownership": "Group, member, list, formation, command, state, player and army classes are borrowed views. Only native owners allocate or free them. Vector value argument is compiler-copied into a local record before the native holder call; no managed fields are inferred. Source methods preserve the native calls and list ownership.",
+  "deferred": [
+    {"va": "007BFD38", "reason": "Active-count branch matched total body size but CFG instruction boundaries differed after one source correction."},
+    {"va": "007B5CE0", "reason": "Nested walkability callback requires captured-frame ABI and ownership inspection before a source probe."}
+  ]
+}

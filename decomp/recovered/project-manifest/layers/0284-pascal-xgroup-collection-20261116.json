@@ -1,0 +1,266 @@
+{
+  "claim": "Exact XGroup state and formation bodies; aggregate full image and behavior are separate obligations",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "XGroupCollectionProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "90e40422a64025032f85c58a12058d56906e00c429f71ca115311234d5c06f77",
+      "file_offset": 3929328,
+      "indexed_bytes": 18,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0d1f8ba60e21464c7917ceafa1055c46df51b8ad5697c16a5c80ab77f2682ba6",
+        "compiled_va": 4269500,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "90e40422a64025032f85c58a12058d56906e00c429f71ca115311234d5c06f77",
+        "native_va": 8126704,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4260112,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e55cc6ff",
+            "native_target": 4349412,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "map_symbol": "XGroupCollectionRecovered.TGroups.GroupAt",
+      "name": "TGroups.GroupAt",
+      "size": 18,
+      "unit": "XGroupCollectionRecovered",
+      "va": 8126704
+    },
+    {
+      "baseline_sha256": "3de63ed20766be141c0d64f9eabdce8dd5de071127960ed186eb01befe72c29f",
+      "file_offset": 3929488,
+      "indexed_bytes": 23,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f607efeeb25c49750f3ea01d8b402b975abfef907782995b67df8bcfe7e02a90",
+        "compiled_va": 4269520,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          6,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "3de63ed20766be141c0d64f9eabdce8dd5de071127960ed186eb01befe72c29f",
+        "native_va": 8126864,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4260056,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d25ac6ff",
+            "native_target": 4349036,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4269320,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "e8f57a00",
+            "native_target": 8058344,
+            "offset": 12,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206580,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8b45c4ff",
+            "native_target": 4212528,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "XGroupCollectionRecovered.TGroups.AddGroup",
+      "name": "TGroups.AddGroup",
+      "size": 23,
+      "unit": "XGroupCollectionRecovered",
+      "va": 8126864
+    },
+    {
+      "baseline_sha256": "7b18e47227c5bb58426211661c76ad824c9bde817ff4dd3871ba18e762b2821d",
+      "file_offset": 3929512,
+      "indexed_bytes": 50,
+      "instructions": 27,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "dfe05e9d0e8d749c0224aa8b440d8cd64ec9572ee458180e9bee4e1d4ac67356",
+        "compiled_va": 4269544,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          1,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "7b18e47227c5bb58426211661c76ad824c9bde817ff4dd3871ba18e762b2821d",
+        "native_va": 8126888,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4260104,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "255cc6ff",
+            "native_target": 4349404,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269589,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "17",
+            "native_target": 8126933,
+            "offset": 21,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269500,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "26ffffff",
+            "native_target": 8126704,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269496,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4703ffff",
+            "native_target": 8062232,
+            "offset": 37,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269569,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ec",
+            "native_target": 8126913,
+            "offset": 44,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 50
+      },
+      "map_symbol": "XGroupCollectionRecovered.TGroups.ExecuteTick",
+      "name": "TGroups.ExecuteTick",
+      "size": 50,
+      "unit": "XGroupCollectionRecovered",
+      "va": 8126888
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "xgroup-collection-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "XGroupCollectionProbe.dll",
+  "source_directory": "pascal-xgroup-collection-20261116",
+  "sources": [
+    {
+      "path": "pascal-xgroup-collection-20261116/XGroupCollectionProbe.dpr",
+      "sha256": "db3d578656c8a30621d9f1e589c3e689f0cf8907672367470711d5d35982eb85"
+    },
+    {
+      "path": "pascal-xgroup-collection-20261116/XGroupCollectionRecovered.pas",
+      "sha256": "ac3900c7a2f13576f1493a6b7360dfce4c5dab6c99a5a142e57d1b449df5098b"
+    }
+  ]
+}
