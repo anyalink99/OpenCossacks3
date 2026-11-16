@@ -77,7 +77,7 @@ def main(argv=None):
             value=getattr(args,key)
             if value is not None:options.extend(['--'+key,str(value)])
         if args.all:options.append('--all')
-        return native_index.main(options)
+        return native_index.main(options,root=root)
     from recovery_setup import load_config
     core=load_config(root).get('core_python')
     if args.action!='setup'and core and Path(core).resolve()!=Path(sys.executable).resolve():

@@ -12,6 +12,12 @@
 - Используйте [repo-owned recovery skill](.agents/skills/cossacks-recovery/SKILL.md).
   Для настройки/проверки: `python tools/recovery.py setup|doctor`.
 - Перед новой дорогой работой: `sync`, shared `claim` и guarded `run` из quickstart.
+  Для отбора используйте `python tools/recovery.py catalog`: рабочий индекс
+  `decomp/reference/native_index_v2.json` включает внеиндексные доказанные тела
+  и кандидатов. Отсутствие VA в историческом `native_ranges.json` не является
+  причиной отбрасывать функцию. Доказанные `ranges` и `candidate_ranges` различаются:
+  proposed/conditional/deferred записи требуют установления владения перед proof,
+  а наличие записи не даёт source credit и не заменяет shared claim.
   Remote accepted ledger определяет уже доказанные VA/интервалы. Не начинайте
   принятые или занятые диапазоны. Не меняйте dirty tree через reset/stash/pull.
 - Локальные рабочие ветки разрешены; для Niotid используйте `work/niotid/<task>`.
