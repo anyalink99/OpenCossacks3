@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Параметры ограничений и вращения камеры — 16 ноября 2026
+
+Четыре script callbacks копирования параметров ограничений и свободного
+вращения включены в основную сборку: **4 тела /468 unique indexed bytes**.
+Свежие Pascal/MAP/CFG/ABI/link replay proofs и `camera_contract.py` прошли.
+Native restrict setter и manager lookup остались явными границами. Локальный
+ledger: **10 322 тела /1 055 164 indexed bytes = 35,204310073%**. Полный EXE
+и edited behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/camera-info-records-20261116/README.md).
+
 ## Глубина резкости игровой камеры — 16 ноября 2026
 
 Четыре script callbacks чтения/изменения depth of view и dynamic DOF включены

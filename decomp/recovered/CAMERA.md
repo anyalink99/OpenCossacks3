@@ -1,9 +1,9 @@
 # Модуль камеры
 
-Основная сборка использует 75 доказанных тел камеры: 18 CameraInfo API,
+Основная сборка использует 79 доказанных тел камеры: 18 CameraInfo API,
 внутренние операции пресетов, девять функций движения, 20 тел кадрового слоя,
-четыре скриптовых callback направления и 12 callback свойств.
-74 тела добавлены этими слоями; `GetCameraInfoManager` уже включён другим слоем
+четыре скриптовых callback направления и 16 callback свойств.
+78 тел добавлены этими слоями; `GetCameraInfoManager` уже включён другим слоем
 и не дублируется. Это обозначенная часть камеры, не вся подсистема треков и управления.
 
 - [CameraPresets.pas](pascal-camera-presets/CameraPresets.pas): именованные
@@ -22,6 +22,9 @@
 - [CameraDepthDof.pas](pascal-camera-depth-dof-20261116/CameraDepthDof.pas):
   четыре script API depth of view и dynamic DOF; native depth setter и manager
   lookup остаются явными границами, четыре callback тела заменены Pascal.
+- [CameraInfoRecords.pas](pascal-camera-info-records-20261116/CameraInfoRecords.pas):
+  четыре script API для record ограничений и свободного вращения; native
+  restrict setter и manager lookup ещё нужны, сами callback тела уже Pascal.
 - `project.json`: принятые тела, native VA, MAP-имена и доказательства линковки.
 - [Направление проекта](../../DEVELOPMENT_DIRECTION.md): критерии готовности
   и следующая связанная задача.
