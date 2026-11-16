@@ -9,6 +9,14 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Forms hint activation — 16 ноября 2026
+
+Добавлены два оригинальных Pascal-тела Forms, **1 173 indexed bytes** и
+**14 байт вне индекса**. Свежие компиляция, MAP, CFG, ABI, relocation и
+replay proof охватывают целые тела. Независимо названные native вызовы
+остаются границами без повторного зачёта; GUI runtime и проверка правки
+остаются pending. [Руководство и воспроизведение](../decomp/experiments/terra-vcl-20261116/GUIDE.md).
+
 ## Delphi RTL: streaming, strings and properties — 16 ноября 2026
 
 После интеграции обновлённого `main` добавлены **66 исходных Pascal-тел /5 061
