@@ -144,6 +144,24 @@ class AddressLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(LinkFailure,'unreachable_body_bytes'):
             closed_cfg(rows,start,fields,[])
 
+    def test_positive_delphi_near_finally_requires_backward_continuation(self):
+        start=0x401000
+        prefix=b'\x68'+struct.pack('<I',start+7)+b'\x58\xc3'
+        thunk=b'\xe9'+struct.pack('<i',0x403000-(start+12))
+        near=b'\xe9'+struct.pack('<i',(start+5)-(start+17))
+        pe=FakePE([start+1])
+        code=prefix+thunk+near
+        rows=decode(code,start);fields=address_fields(rows,start,pe)
+        closed_cfg(rows,start,fields,[0x403000])
+        with self.assertRaisesRegex(LinkFailure,'unreachable_body_bytes'):
+            closed_cfg(rows,start,fields,[])
+        forward=b'\xe9'+struct.pack('<i',(start+12)-(start+17))
+        # The continuation must jump strictly before the handler thunk.
+        code=prefix+thunk+forward
+        rows=decode(code,start);fields=address_fields(rows,start,pe)
+        with self.assertRaisesRegex(LinkFailure,'unreachable_body_bytes'):
+            closed_cfg(rows,start,fields,[0x403000])
+
 
 if __name__=='__main__':
     unittest.main()
