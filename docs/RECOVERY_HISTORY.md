@@ -9,6 +9,28 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Grids и masked-input — 16 ноября 2026, только локально
+
+По поручению «pull origin, recover next 10k–15k bytes, do not push» локальный main
+обновлён fast-forward до `1d70c40`. Remote accepted ledger и shared claims
+исключены до новой работы. Из исходного VCL carrier выбрана связанная партия:
+**Grids 54 тела /7 267 indexed bytes**, **Mask 17 /3 434**; всего
+**71 тело /10 701 indexed bytes**, плюс 213 отдельно учтённых байт вне индекса.
+
+Настоящие исходные Pascal, MAP lines, полный CFG, ABI, relocation и exact replay
+прошли свежую проверку; выбранная группа замкнута без установки прочих кандидатов.
+Новая запись `project.json` дополняет существующий manifest; preflight подтвердил
+сохранность 10 167 прежних ledger entries и отсутствие interval overlaps.
+Исторические исходники, checkers и frozen reports не изменены. Оригинальный
+`pascal-vcl-142` переиспользован без новой копии исходников.
+
+Локальный итог: 10 238 тел /1 058 280 indexed bytes = 35,308271760%; в основной
+сборке 10 158 тел. Эта партия **не отправлена в origin**. Неиспользованные
+назначения освобождены, 71 готовый интервал оставлен под local-ready shared claim.
+Общий full EXE checkpoint отложен до разрешённого интеграционного окна;
+source-edit demonstration и window/game runtime остаются pending.
+См. [API, ownership и команды](../decomp/experiments/vcl-grid-mask-20261116/README.md).
+
 ## Delphi RTL: streaming, strings and properties — 16 ноября 2026
 
 После интеграции обновлённого `main` добавлены **66 исходных Pascal-тел /5 061
