@@ -24,12 +24,35 @@ for row in rows:
     cursor=end;i=end;continue
   i+=1
  add(cursor,b,v+cursor-a,'unknown','unresolved',{'section':row['section'],'basis':'physical audit unresolved; no established semantic extent'})
+# Merge only contiguous unknown rows with identical section, evidence and VA mapping.
+merged=[]
+for r in regions:
+ if merged and r['kind']=='unknown' and merged[-1]['kind']=='unknown' and merged[-1]['file_end']==r['file_start'] and merged[-1]['va_start']+merged[-1]['file_end']-merged[-1]['file_start']==r['va_start'] and merged[-1]['evidence']==r['evidence']:
+  merged[-1]['file_end']=r['file_end']
+ else: merged.append(r)
+regions=merged
+assert blob[0xb395c:0xb3969]==b'glBlendColor\0'
+metadata=json.loads((R/'decomp/reference/delphi_metadata.json').read_text())
+assert any(x['address']==0x77cc40 and x['name']=='TXTerrainBorders.vmt[38]' for x in metadata['entrypoints'])
+assert blob[0x37c040:0x37c043]==bytes.fromhex('558bec')
+# Two narrowly bounded byte observations, not function extents.
+overrides=[(0xb395c,0xb3969,'ascii_gl_symbol','evidenced',{'basis':'exact NUL-terminated ASCII glBlendColor, followed by another glBlend... symbol name','bytes_hex':blob[0xb395c:0xb3969].hex()}),(0x37c040,0x37c043,'vmt_entry_prefix','evidenced',{'basis':'Delphi metadata VMT slot TXTerrainBorders.vmt[38] targets VA 0x77cc40; bytes decode as push ebp; mov ebp,esp','bytes_hex':blob[0x37c040:0x37c043].hex()})]
+for a,b,kind,status,evidence in overrides:
+ for j,r in enumerate(regions):
+  if r['file_start']<=a and b<=r['file_end']:
+   assert r['kind']=='unknown'
+   start,end,va=r['file_start'],r['file_end'],r['va_start']; replacement=[]
+   if start<a: replacement.append({**r,'file_end':a})
+   replacement.append(dict(file_start=a,file_end=b,va_start=va+a-start,kind=kind,status=status,evidence=evidence))
+   if b<end: replacement.append({**r,'file_start':b,'va_start':va+b-start})
+   regions[j:j+1]=replacement;break
+ else: raise AssertionError('override outside unresolved range')
 assert sum(r['file_end']-r['file_start'] for r in regions)==1391542
 assert all(x['file_end']<=y['file_start'] for x,y in zip(regions,regions[1:]))
-summary=dict(total_bytes=1391542,identified_structural_candidate_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']!='unknown'),unresolved_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']=='unknown'),candidate_count=sum(r['kind']!='unknown' for r in regions),evidenced_identified_bytes=0,hypothesis_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']!='unknown'),uncovered_bytes=0)
+summary=dict(total_bytes=1391542,identified_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']!='unknown'),unresolved_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']=='unknown'),identified_region_count=sum(r['kind']!='unknown' for r in regions),evidenced_identified_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['status']=='evidenced'),hypothesis_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['status']=='structural_candidate'),uncovered_bytes=0)
 out=Path(__file__).parent
-report=dict(input_sha256={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in [physical,binary]},regions=regions,summary=summary)
-(out/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+report=dict(input_sha256={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in [physical,binary,'decomp/reference/delphi_metadata.json','decomp/experiments/native-index-completion-20261116/regions/analyze.py']},regions=regions,summary=summary)
+(out/'report.json').write_text(json.dumps(report,separators=(',',':'))+'\n',encoding='utf-8')
 with (out/'regions.csv').open('w',newline='',encoding='utf-8') as f:
  w=csv.DictWriter(f,fieldnames=['file_start','file_end','va_start','kind','status','evidence']);w.writeheader()
  for r in regions:w.writerow({**r,'evidence':json.dumps(r['evidence'],ensure_ascii=True,sort_keys=True)})
