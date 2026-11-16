@@ -236,6 +236,7 @@
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
+    "decomp/experiments/terra-rtl-20261116/proof.json": "decomp/experiments/terra-rtl-20261116/verify.py",
     "decomp/experiments/terrain-preparation-96/edit-demo.json": "decomp/experiments/terrain-preparation-96/edit_demo.py",
     "decomp/experiments/terrain-preparation-96/proof.json": "decomp/experiments/terrain-preparation-96/verify.py",
     "decomp/experiments/terrain-queries-92/proof.json": "decomp/experiments/terrain-queries-92/verify.py",
@@ -490,6 +491,7 @@
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
+    "decomp/experiments/terra-rtl-20261116/proof.json",
     "decomp/experiments/terrain-preparation-96/edit-demo.json",
     "decomp/experiments/terrain-preparation-96/proof.json",
     "decomp/experiments/terrain-queries-92/proof.json",
@@ -532,6 +534,63 @@
         ]
       ],
       "va": 4212264
+    },
+    {
+      "indexed_ranges": [
+        [
+          4225344,
+          4225515
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terra-rtl-20261116/proof.json",
+        "recovered/project.json:set237"
+      ],
+      "ranges": [
+        [
+          4225344,
+          4225515
+        ]
+      ],
+      "va": 4225344
+    },
+    {
+      "indexed_ranges": [
+        [
+          4225516,
+          4225679
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terra-rtl-20261116/proof.json",
+        "recovered/project.json:set237"
+      ],
+      "ranges": [
+        [
+          4225516,
+          4225679
+        ]
+      ],
+      "va": 4225516
+    },
+    {
+      "indexed_ranges": [
+        [
+          4225680,
+          4225759
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/terra-rtl-20261116/proof.json",
+        "recovered/project.json:set237"
+      ],
+      "ranges": [
+        [
+          4225680,
+          4225759
+        ]
+      ],
+      "va": 4225680
     },
     {
       "indexed_ranges": [
@@ -192837,11 +192896,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 34.95124543833064,
-    "full_proved_bytes": 1065737,
-    "indexed_bytes": 1047579,
+    "byte_percentage": 34.96502469924177,
+    "full_proved_bytes": 1066150,
+    "indexed_bytes": 1047992,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10167,
-    "unique_indexed_bodies": 10096
+    "unique_bodies": 10170,
+    "unique_indexed_bodies": 10099
   }
 }
