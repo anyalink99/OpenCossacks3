@@ -243,6 +243,7 @@
     "decomp/experiments/sector-geometry-94/proof.json": "decomp/experiments/sector-geometry-94/verify.py",
     "decomp/experiments/sequential-recovery-76/edit-demo.json": "decomp/experiments/sequential-recovery-76/edit_demo.py",
     "decomp/experiments/sequential-recovery-76/proof.json": "decomp/experiments/sequential-recovery-76/verify.py",
+    "decomp/experiments/snd-ambient-20261116/proof.json": "decomp/experiments/snd-ambient-20261116/verify.py",
     "decomp/experiments/source-data-79/proof.json": "decomp/experiments/source-data-79/verify.py",
     "decomp/experiments/state-machine-handles-20261116/proof.json": "decomp/experiments/state-machine-handles-20261116/verify.py",
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
@@ -510,6 +511,7 @@
     "decomp/experiments/sector-geometry-94/proof.json",
     "decomp/experiments/sequential-recovery-76/edit-demo.json",
     "decomp/experiments/sequential-recovery-76/proof.json",
+    "decomp/experiments/snd-ambient-20261116/proof.json",
     "decomp/experiments/source-data-79/proof.json",
     "decomp/experiments/state-machine-handles-20261116/proof.json",
     "decomp/experiments/state-machine-services-20261116/proof.json",
@@ -130723,6 +130725,25 @@
     {
       "indexed_ranges": [
         [
+          7058212,
+          7058283
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/snd-ambient-20261116/proof.json",
+        "recovered/project.json:set250"
+      ],
+      "ranges": [
+        [
+          7058212,
+          7058283
+        ]
+      ],
+      "va": 7058212
+    },
+    {
+      "indexed_ranges": [
+        [
           7058368,
           7058394
         ]
@@ -131289,6 +131310,25 @@
         ]
       ],
       "va": 7059732
+    },
+    {
+      "indexed_ranges": [
+        [
+          7059856,
+          7059902
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/snd-ambient-20261116/proof.json",
+        "recovered/project.json:set250"
+      ],
+      "ranges": [
+        [
+          7059856,
+          7059902
+        ]
+      ],
+      "va": 7059856
     },
     {
       "indexed_ranges": [
@@ -195200,11 +195240,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.146624014349115,
-    "full_proved_bytes": 1071593,
-    "indexed_bytes": 1053435,
+    "byte_percentage": 35.15052758221014,
+    "full_proved_bytes": 1071710,
+    "indexed_bytes": 1053552,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10290,
-    "unique_indexed_bodies": 10219
+    "unique_bodies": 10292,
+    "unique_indexed_bodies": 10221
   }
 }

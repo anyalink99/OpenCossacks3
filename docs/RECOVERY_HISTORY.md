@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Звуковые потоки и fade — 16 ноября 2026
+
+Два script callback-тела для поиска/создания ambient thread и fade звука
+включены в основную сборку: **2 тела /117 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs прошли. Native ambient manager и sound
+handle остаются borrowed границами без source credit. Локальный ledger:
+**10 292 тела /1 053 552 indexed bytes = 35,150527582%**. Соседние sound-list
+и ambient fade callbacks отложены после точного probe из-за register allocation;
+их claim освобождён. Полный EXE и edited behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/snd-ambient-20261116/README.md).
+
 ## Игровая синхронизация записи — 16 ноября 2026
 
 Восемь Pascal callback-тел выбора переменной, состояния и контекста по handle
