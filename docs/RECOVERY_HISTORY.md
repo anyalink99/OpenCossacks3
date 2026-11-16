@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Игровые свойства sound source — 16 ноября 2026
+
+Тридцать три Pascal callback-тела для свойств sound handle/source подключены к
+основной сборке: **33 тела /913 unique indexed bytes**. Все прошли свежий
+Pascal/MAP/CFG/ABI/link replay proof. Null проверяется у handle; живой source
+и время его жизни остаются native контрактом. Локальный ledger после партии:
+**10 245 тел /1 050 144 indexed bytes = 35,036823657%**. Общий полный EXE и
+изменённое поведение пока не запускались для этого слоя.
+[Доказательства и границы](../decomp/experiments/game-sound-properties-20261116/README.md).
+
 ## Игровой ambient sound script API — 16 ноября 2026
 
 Двадцать три Pascal callback-тела для свойств live sound thread подключены к
