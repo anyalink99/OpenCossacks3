@@ -1,0 +1,416 @@
+{
+  "claim": "Complete strict Pascal roots for typed script-state persistence. Every code and dense-case table byte is proved. Native/model facades and compiler startup are not installed or counted.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "TypedLookupProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "51248a575510c4c1f8c4c6a170aef2a225718b7185b09a0be08269e7235606a6",
+      "file_offset": 3203628,
+      "indexed_bytes": 27,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "984d49e0995a9776fa6dfaa42a3c786e580db560963fe7fd611fe27247fa68b1",
+        "compiled_va": 4268016,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          2,
+          2,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "51248a575510c4c1f8c4c6a170aef2a225718b7185b09a0be08269e7235606a6",
+        "native_va": 7401004,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268092,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2e000000",
+            "native_target": 7401060,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268035,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 7401023,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "C3TypedState.CallbackForName",
+      "name": "CallbackForName",
+      "size": 27,
+      "unit": "C3TypedState",
+      "va": 7401004
+    },
+    {
+      "baseline_sha256": "c1a27c753bef409e94e7e058aee6b320a691b0aee83efaff5ecdf1131965d8ef",
+      "file_offset": 3203656,
+      "indexed_bytes": 27,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "59a8271f96678cc369e8b9c451484ba4a9bfae306920510e57b496bd4cef550d",
+        "compiled_va": 4267988,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          2,
+          2,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "c1a27c753bef409e94e7e058aee6b320a691b0aee83efaff5ecdf1131965d8ef",
+        "native_va": 7401032,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268160,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "56000000",
+            "native_target": 7401128,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268007,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 7401051,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "C3TypedState.CallbackFor",
+      "name": "CallbackFor",
+      "size": 27,
+      "unit": "C3TypedState",
+      "va": 7401032
+    },
+    {
+      "baseline_sha256": "25d7e271bc944c645bf917eb7a64ec45d0f12f962c9b1ac47026debbcff99b90",
+      "file_offset": 3203684,
+      "indexed_bytes": 65,
+      "instructions": 33,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "5fe76bc7c30efe72bfd7121b4d34f7eb8c060ecb79c17f5619290250db60db63",
+        "compiled_va": 4268092,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          7,
+          3,
+          1,
+          2,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          5,
+          2,
+          2,
+          3,
+          2,
+          1,
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "25d7e271bc944c645bf917eb7a64ec45d0f12f962c9b1ac47026debbcff99b90",
+        "native_va": 7401060,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268148,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "20",
+            "native_target": 7401116,
+            "offset": 23,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267956,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a1cfcfff",
+            "native_target": 4242992,
+            "offset": 39,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268144,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7401112,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268148,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 7401116,
+            "offset": 51,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268119,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e3",
+            "native_target": 7401087,
+            "offset": 55,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 65
+      },
+      "map_symbol": "C3TypedState.TCallbackTable.FindName",
+      "name": "TCallbackTable.FindName",
+      "size": 65,
+      "unit": "C3TypedState",
+      "va": 7401060
+    },
+    {
+      "baseline_sha256": "bfaba336de2a46fb6c3983017be1e75ad09a639d333eed118211664721a918e5",
+      "file_offset": 3203752,
+      "indexed_bytes": 42,
+      "instructions": 24,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "bfaba336de2a46fb6c3983017be1e75ad09a639d333eed118211664721a918e5",
+        "compiled_va": 4268160,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          3,
+          3,
+          1,
+          2,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "bfaba336de2a46fb6c3983017be1e75ad09a639d333eed118211664721a918e5",
+        "native_va": 7401128,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268196,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16",
+            "native_target": 7401164,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268192,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 7401160,
+            "offset": 27,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268196,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 7401164,
+            "offset": 31,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268177,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ed",
+            "native_target": 7401145,
+            "offset": 35,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 42
+      },
+      "map_symbol": "C3TypedState.TCallbackTable.FindType",
+      "name": "TCallbackTable.FindType",
+      "size": 42,
+      "unit": "C3TypedState",
+      "va": 7401128
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "save-replay-16-lookup",
+  "origin": "recovered_pascal",
+  "output_image": "TypedLookupProbe.dll",
+  "skipped": [],
+  "source_directory": "pascal-typed-state",
+  "sources": [
+    {
+      "path": "pascal-typed-state/C3TypedState.pas",
+      "sha256": "bb6092320ab75a72efad8def2f60ee067dca0e58cc09a34e813e2b8031eb8c0d"
+    },
+    {
+      "path": "pascal-typed-state/C3TypedStateModels.pas",
+      "sha256": "235aaf2314edca8ee1a1b2ee0717ee2f3733211332aaa8857760fd0124cd0de1"
+    },
+    {
+      "path": "pascal-typed-state/TypedCallbackProbe.dpr",
+      "sha256": "9e7ec58b224a7992a1cbcdd67530df3e66bbc24c8b88093d62e800b28191f9b1"
+    },
+    {
+      "path": "pascal-typed-state/TypedLookupProbe.dpr",
+      "sha256": "f3872f4ae7083e5d5b9373fba8c6481a7cb572559ba7cb6c07dbb807f139e8f8"
+    },
+    {
+      "path": "pascal-typed-state/TypedNodeProbe.dpr",
+      "sha256": "240d09e54174df63ec66f74764e23427a949c374ef9ab5b63577d9613bb3d732"
+    },
+    {
+      "path": "pascal-typed-state/TypedStateChecks.dpr",
+      "sha256": "b851ff24b575e7b110c33d3d8733a3303b9bcf6942ba764cba95f807e758cd30"
+    },
+    {
+      "path": "pascal-typed-state/TypedStateProbe.dpr",
+      "sha256": "1cd91ef874498019be209f82d449151fe3226cff774c93c9535c61819b0a4aa4"
+    },
+    {
+      "path": "pascal-typed-state/TypedValueProbe.dpr",
+      "sha256": "2d930838f449ce573a4ff7ee11cc2411eb6136c306e05d0599f90b1b8d2dbe4f"
+    }
+  ],
+  "unit_directories": [
+    "pascal-save-extensions",
+    "pascal-scene-state"
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "claim": "Exact borrowed camera script depth and dynamic DOF callbacks; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "CameraDepthDofProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "0a0f4705509657bec9e2d541fada2e20191d7ec7069c5243ed371b0bc4966ea6",
+      "file_offset": 2096616,
+      "indexed_bytes": 28,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "da17d16e44bababe75d5fc0a04e70f03837e8c92b2870b4e6779ade2878f8b49",
+        "compiled_va": 4226700,
+        "instruction_sizes": [
+          1,
+          5,
+          3,
+          5,
+          6,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "0a0f4705509657bec9e2d541fada2e20191d7ec7069c5243ed371b0bc4966ea6",
+        "native_va": 6293992,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "564f1000",
+            "native_target": 7362884,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226564,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8af81000",
+            "native_target": 7406208,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "CameraDepthDof.GetCameraDepthOfView",
+      "name": "GetCameraDepthOfView",
+      "size": 28,
+      "unit": "CameraDepthDof",
+      "va": 6293992
+    },
+    {
+      "baseline_sha256": "463994cb0fb03e536e9923a62b54564482b4f6be808a8c8a765fe05adee29906",
+      "file_offset": 2096644,
+      "indexed_bytes": 28,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b932619197a88d5b184123f8c2367b5fb5032df34af3a357c40cd01d9e901ef1",
+        "compiled_va": 4226728,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          5,
+          3,
+          5,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "463994cb0fb03e536e9923a62b54564482b4f6be808a8c8a765fe05adee29906",
+        "native_va": 6294020,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "354f1000",
+            "native_target": 7362884,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226564,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "69f81000",
+            "native_target": 7406208,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226628,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "74deecff",
+            "native_target": 5040272,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "CameraDepthDof.SetCameraDepthOfView",
+      "name": "SetCameraDepthOfView",
+      "size": 28,
+      "unit": "CameraDepthDof",
+      "va": 6294020
+    },
+    {
+      "baseline_sha256": "091ec7b26de09f39ec6d00787f4531f1d0e563e98b2e568d1039c2817a431b47",
+      "file_offset": 2096672,
+      "indexed_bytes": 20,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "aad5d1a324599b0f54a4f860c15bc1e569ad9cffd5849c87097f139125c582e0",
+        "compiled_va": 4226756,
+        "instruction_sizes": [
+          5,
+          3,
+          5,
+          6,
+          1
+        ],
+        "native_sha256": "091ec7b26de09f39ec6d00787f4531f1d0e563e98b2e568d1039c2817a431b47",
+        "native_va": 6294048,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1f4f1000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226564,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "53f81000",
+            "native_target": 7406208,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "CameraDepthDof.GetCameraDynamicDOF",
+      "name": "GetCameraDynamicDOF",
+      "size": 20,
+      "unit": "CameraDepthDof",
+      "va": 6294048
+    },
+    {
+      "baseline_sha256": "fd8758a40336131df3e3940fb943eb2f498f286fa9e6a4dbc4081c2c7ecee216",
+      "file_offset": 2096692,
+      "indexed_bytes": 29,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "96df322fd449922110183e981cf0f06eb9afdc5e2f72e000de05a9dedf55e871",
+        "compiled_va": 4226776,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          5,
+          3,
+          6,
+          1,
+          3
+        ],
+        "native_sha256": "fd8758a40336131df3e3940fb943eb2f498f286fa9e6a4dbc4081c2c7ecee216",
+        "native_va": 6294068,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "084f1000",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226564,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3cf81000",
+            "native_target": 7406208,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29
+      },
+      "map_symbol": "CameraDepthDof.SetCameraDynamicDOF",
+      "name": "SetCameraDynamicDOF",
+      "size": 29,
+      "unit": "CameraDepthDof",
+      "va": 6294068
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "camera-depth-dof-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "CameraDepthDofProbe.dll",
+  "source_directory": "pascal-camera-depth-dof-20261116",
+  "sources": [
+    {
+      "path": "pascal-camera-depth-dof-20261116/CameraDepthDof.pas",
+      "sha256": "9f9eb8d31629817067b4ef15038028cf5c1e30feb73b3e6caa8173369780717b"
+    },
+    {
+      "path": "pascal-camera-depth-dof-20261116/CameraDepthDofProbe.dpr",
+      "sha256": "2de66b00ecbe2bb0fd0ec6642e279fc8f733be4b741e67d6926f87b479f6c710"
+    }
+  ]
+}

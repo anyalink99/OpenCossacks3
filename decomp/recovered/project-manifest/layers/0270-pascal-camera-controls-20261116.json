@@ -1,0 +1,700 @@
+{
+  "claim": "Exact borrowed camera progress and mouse-wheel control callbacks; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "CameraControlsProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "b01771b4b88c8c31c95ef7b44173a9436683436daf478ec865dcbdc8ce773669",
+      "file_offset": 2089864,
+      "indexed_bytes": 29,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "227d9e49bf59552e63c6e6de12260e0b73c2027859f5938bc14f9859504d0ed0",
+        "compiled_va": 4227056,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          5,
+          3,
+          6,
+          1,
+          3
+        ],
+        "native_sha256": "b01771b4b88c8c31c95ef7b44173a9436683436daf478ec865dcbdc8ce773669",
+        "native_va": 6287240,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b4691000",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e8121100",
+            "native_target": 7406208,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29
+      },
+      "map_symbol": "CameraControls.SetCameraProgressEnable",
+      "name": "SetCameraProgressEnable",
+      "size": 29,
+      "unit": "CameraControls",
+      "va": 6287240
+    },
+    {
+      "baseline_sha256": "1f06394d2d4d14c1c4f21da17c39614c6f528b16736828cb1adee32947bed1d3",
+      "file_offset": 2089896,
+      "indexed_bytes": 20,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "1a4179925de33372e6a6a5d46991a9861bd8c3fead5c0f2c9d1b410e5af7674d",
+        "compiled_va": 4227088,
+        "instruction_sizes": [
+          5,
+          3,
+          5,
+          6,
+          1
+        ],
+        "native_sha256": "1f06394d2d4d14c1c4f21da17c39614c6f528b16736828cb1adee32947bed1d3",
+        "native_va": 6287272,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "97691000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cb121100",
+            "native_target": 7406208,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "CameraControls.GetCameraProgressEnable",
+      "name": "GetCameraProgressEnable",
+      "size": 20,
+      "unit": "CameraControls",
+      "va": 6287272
+    },
+    {
+      "baseline_sha256": "7de5ce2d0c8a50ecc2b4ae2bd678397be2a1a0139a0144800efc5871f8768a72",
+      "file_offset": 2089984,
+      "indexed_bytes": 27,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "35bfc35a97c9446180d3246206717922046011eea4595b6cf15424e1cc7df804",
+        "compiled_va": 4227108,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          3,
+          3,
+          6,
+          1,
+          3
+        ],
+        "native_sha256": "7de5ce2d0c8a50ecc2b4ae2bd678397be2a1a0139a0144800efc5871f8768a72",
+        "native_va": 6287360,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3c691000",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "CameraControls.SetCameraControlMouseWheelRotate",
+      "name": "SetCameraControlMouseWheelRotate",
+      "size": 27,
+      "unit": "CameraControls",
+      "va": 6287360
+    },
+    {
+      "baseline_sha256": "edf735cb96b31de38aa6212f80d9f018fb46f970b0dd6e1e8acb5f2b7c6ea058",
+      "file_offset": 2090012,
+      "indexed_bytes": 27,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "444597a05a078c7e21825ab9170bc64de3bce105039665cc07ad47a8ec573f42",
+        "compiled_va": 4227136,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          3,
+          3,
+          6,
+          1,
+          3
+        ],
+        "native_sha256": "edf735cb96b31de38aa6212f80d9f018fb46f970b0dd6e1e8acb5f2b7c6ea058",
+        "native_va": 6287388,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "20691000",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "CameraControls.SetCameraControlMouseWheelDistance",
+      "name": "SetCameraControlMouseWheelDistance",
+      "size": 27,
+      "unit": "CameraControls",
+      "va": 6287388
+    },
+    {
+      "baseline_sha256": "5ca7d7f25c456f6653bb600dd4d9019978974c705f99a436083ff918d34d1b3e",
+      "file_offset": 2090040,
+      "indexed_bytes": 18,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2830378f717c5f380f4e43b20b29272b2a242144b38b8308785ebdddec1c12a8",
+        "compiled_va": 4227164,
+        "instruction_sizes": [
+          5,
+          3,
+          3,
+          6,
+          1
+        ],
+        "native_sha256": "5ca7d7f25c456f6653bb600dd4d9019978974c705f99a436083ff918d34d1b3e",
+        "native_va": 6287416,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07691000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "map_symbol": "CameraControls.GetCameraControlMouseWheelRotate",
+      "name": "GetCameraControlMouseWheelRotate",
+      "size": 18,
+      "unit": "CameraControls",
+      "va": 6287416
+    },
+    {
+      "baseline_sha256": "619359811815cc015173e991e348852cd482884c293aaee39f7765f7c83ec9bb",
+      "file_offset": 2090060,
+      "indexed_bytes": 18,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5c7b9852bde60e8b2cda0f9204f3fd5904e87fbc13ee66faf655b534a670af81",
+        "compiled_va": 4227184,
+        "instruction_sizes": [
+          5,
+          3,
+          3,
+          6,
+          1
+        ],
+        "native_sha256": "619359811815cc015173e991e348852cd482884c293aaee39f7765f7c83ec9bb",
+        "native_va": 6287436,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f3681000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "map_symbol": "CameraControls.GetCameraControlMouseWheelDistance",
+      "name": "GetCameraControlMouseWheelDistance",
+      "size": 18,
+      "unit": "CameraControls",
+      "va": 6287436
+    },
+    {
+      "baseline_sha256": "079a0e8c64040e9a03e16cd12d1fb26b9f6ff616bd94f38a7879cfda2f34a355",
+      "file_offset": 2098124,
+      "indexed_bytes": 14,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3fc87f5b591e4d915d55d858e335d09396fb72808eda71e2e98e3f76ec39f0c0",
+        "compiled_va": 4227204,
+        "instruction_sizes": [
+          5,
+          3,
+          5,
+          1
+        ],
+        "native_sha256": "079a0e8c64040e9a03e16cd12d1fb26b9f6ff616bd94f38a7879cfda2f34a355",
+        "native_va": 6295500,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "73491000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a7f21000",
+            "native_target": 7406208,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 14
+      },
+      "map_symbol": "CameraControls.GetCameraHandle",
+      "name": "GetCameraHandle",
+      "size": 14,
+      "unit": "CameraControls",
+      "va": 6295500
+    },
+    {
+      "baseline_sha256": "a40a2fa78c14a83f663ea3efad19483af2c400baab086725683b0ecfc5612088",
+      "file_offset": 2098140,
+      "indexed_bytes": 20,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3d6381a2142934f939b48dab501b46fc95fe3271c13344183ba126c6186eb8e9",
+        "compiled_va": 4227220,
+        "instruction_sizes": [
+          5,
+          3,
+          5,
+          6,
+          1
+        ],
+        "native_sha256": "a40a2fa78c14a83f663ea3efad19483af2c400baab086725683b0ecfc5612088",
+        "native_va": 6295516,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "63491000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "97f21000",
+            "native_target": 7406208,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "CameraControls.GetCameraTargetHandle",
+      "name": "GetCameraTargetHandle",
+      "size": 20,
+      "unit": "CameraControls",
+      "va": 6295516
+    },
+    {
+      "baseline_sha256": "ff62d46e60ddf0ecfb2ed55aa955bd5f15950f757e0dc710089e2fcd6d65165f",
+      "file_offset": 2098160,
+      "indexed_bytes": 26,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6cfd871753f7b9627bdf5e496c2ab6a7835b7958b873ad87b69d07f657651bc2",
+        "compiled_va": 4227240,
+        "instruction_sizes": [
+          1,
+          5,
+          3,
+          3,
+          6,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "ff62d46e60ddf0ecfb2ed55aa955bd5f15950f757e0dc710089e2fcd6d65165f",
+        "native_va": 6295536,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4e491000",
+            "native_target": 7362884,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CameraControls.GetCameraMouseDistanceSpeed",
+      "name": "GetCameraMouseDistanceSpeed",
+      "size": 26,
+      "unit": "CameraControls",
+      "va": 6295536
+    },
+    {
+      "baseline_sha256": "fc3c7891a2270befaca30a6d23ca4e9721282fd6da1e63859f08b276f109d978",
+      "file_offset": 2098188,
+      "indexed_bytes": 26,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "930a4c09c7fc6e457fabfd4a1a5c3a99ddfa1fe3ededcdd3d03d45e23d13f6a6",
+        "compiled_va": 4227268,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          5,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "fc3c7891a2270befaca30a6d23ca4e9721282fd6da1e63859f08b276f109d978",
+        "native_va": 6295564,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2d491000",
+            "native_target": 7362884,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7e1a1400",
+            "native_target": 7613088,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CameraControls.SetCameraMouseDistanceSpeed",
+      "name": "SetCameraMouseDistanceSpeed",
+      "size": 26,
+      "unit": "CameraControls",
+      "va": 6295564
+    },
+    {
+      "baseline_sha256": "0cc03c721d5d196246070234af769f0fa796666ebbf606e73285c0edab5cff56",
+      "file_offset": 2098216,
+      "indexed_bytes": 26,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f249e65cb92aa604fd4457cb20d0ad201980711e6b250a85c650101e34ed7498",
+        "compiled_va": 4227296,
+        "instruction_sizes": [
+          1,
+          5,
+          3,
+          3,
+          6,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "0cc03c721d5d196246070234af769f0fa796666ebbf606e73285c0edab5cff56",
+        "native_va": 6295592,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16491000",
+            "native_target": 7362884,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CameraControls.GetCameraMouseRotateFactor",
+      "name": "GetCameraMouseRotateFactor",
+      "size": 26,
+      "unit": "CameraControls",
+      "va": 6295592
+    },
+    {
+      "baseline_sha256": "ec180394cc807cf93af84f5426df67419fb88dea9331a62c88320e8954fba2ae",
+      "file_offset": 2098244,
+      "indexed_bytes": 26,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2a9a5173a18041f741466292b1acd56e3f536400853f0a289a9df092869d868b",
+        "compiled_va": 4227324,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          5,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "ec180394cc807cf93af84f5426df67419fb88dea9331a62c88320e8954fba2ae",
+        "native_va": 6295620,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f5481000",
+            "native_target": 7362884,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226896,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "561a1400",
+            "native_target": 7613104,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CameraControls.SetCameraMouseRotateFactor",
+      "name": "SetCameraMouseRotateFactor",
+      "size": 26,
+      "unit": "CameraControls",
+      "va": 6295620
+    },
+    {
+      "baseline_sha256": "838fed1f765e084a90b12e15142a927a0f41580ab30a44c619fe821e8524714a",
+      "file_offset": 2098412,
+      "indexed_bytes": 26,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7f680edf6b54b2c84b3b43a41d3450e7ad74afd7fd88dfc62407d556186f821f",
+        "compiled_va": 4227352,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          5,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "838fed1f765e084a90b12e15142a927a0f41580ab30a44c619fe821e8524714a",
+        "native_va": 6295788,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4d481000",
+            "native_target": 7362884,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226976,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ee031400",
+            "native_target": 7607536,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CameraControls.SetCameraEventDistance",
+      "name": "SetCameraEventDistance",
+      "size": 26,
+      "unit": "CameraControls",
+      "va": 6295788
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "camera-controls-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "CameraControlsProbe.dll",
+  "source_directory": "pascal-camera-controls-20261116",
+  "sources": [
+    {
+      "path": "pascal-camera-controls-20261116/CameraControls.pas",
+      "sha256": "21fcabe2b4208b87ebcb231774b79fc6028545237d7885b284af588be8037f0c"
+    },
+    {
+      "path": "pascal-camera-controls-20261116/CameraControlsProbe.dpr",
+      "sha256": "a6d879f0327c6195999ec35d790cf1058395e03fa4edf2c7d379ca2bdbc23fc3"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ from recovery_coordination import Repository,Refusal,encoded,digest
 
 def ledger(root,experiments=(),check=False,verifiers=()):
     root=Path(root).resolve();sys.path.insert(0,str(root/'decomp/toolchain/c3'))
+    from project_manifest import ensure
+    ensure(root/'decomp/recovered')
     from source_coverage import measure,union
     path=root/'recovery/accepted.json'
     old=json.loads(path.read_bytes())if path.exists()else{}
@@ -111,6 +113,8 @@ def main(argv=None):
         elif args.action=='publish':result=repo.publish(args.claim)
         elif args.action=='rebind':result=repo.rebind(args.claim)
         elif args.action=='run':
+            from project_manifest import ensure
+            ensure(root/'decomp/recovered')
             command=args.command[1:]if args.command[:1]==['--']else args.command
             if command and command[0].lower()in ('python','python.exe'):command[0]=sys.executable
             result=repo.run(args.claim,command)

@@ -1,0 +1,505 @@
+{
+  "claim": "Exact borrowed camera script scalar property callbacks; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "CameraScalarsAProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "7c5ab0da0973b73b738ba47c6d39a8a9720c0e026aa651b8e36fa3de8937a02a",
+      "file_offset": 2095928,
+      "indexed_bytes": 28,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c934df0edf13b1b94bce1c4c568f2278ec2ab23c5f8b7e9a9fdf67379c2187a3",
+        "compiled_va": 4226852,
+        "instruction_sizes": [
+          1,
+          5,
+          3,
+          5,
+          6,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "7c5ab0da0973b73b738ba47c6d39a8a9720c0e026aa651b8e36fa3de8937a02a",
+        "native_va": 6293304,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226600,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06521000",
+            "native_target": 7362884,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226720,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2afb1000",
+            "native_target": 7406192,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "CameraScalarsA.GetCameraDistToGroups",
+      "name": "GetCameraDistToGroups",
+      "size": 28,
+      "unit": "CameraScalarsA",
+      "va": 6293304
+    },
+    {
+      "baseline_sha256": "5041e180f09bcfdd709ef0213f04bcd4a85305eb2fbceb203b9ff011ae80699a",
+      "file_offset": 2095956,
+      "indexed_bytes": 29,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f30a210fc51ceb9e468d5f9ee3f57bedc29d272f6d25b6aaf81c9439d867a5a0",
+        "compiled_va": 4226880,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          5,
+          3,
+          6,
+          1,
+          3
+        ],
+        "native_sha256": "5041e180f09bcfdd709ef0213f04bcd4a85305eb2fbceb203b9ff011ae80699a",
+        "native_va": 6293332,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226600,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e8511000",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226720,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0cfb1000",
+            "native_target": 7406192,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29
+      },
+      "map_symbol": "CameraScalarsA.SetCameraDistToGroups",
+      "name": "SetCameraDistToGroups",
+      "size": 29,
+      "unit": "CameraScalarsA",
+      "va": 6293332
+    },
+    {
+      "baseline_sha256": "458186ff44bbca80068281a12061c53f14a8c43de05e340dd90e1e5436c2b8ca",
+      "file_offset": 2095988,
+      "indexed_bytes": 20,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a68504bdd2a8974fea26fb1e3195f1ff90c25ba5c62baa6875d1406184ddc7aa",
+        "compiled_va": 4226912,
+        "instruction_sizes": [
+          5,
+          3,
+          5,
+          6,
+          1
+        ],
+        "native_sha256": "458186ff44bbca80068281a12061c53f14a8c43de05e340dd90e1e5436c2b8ca",
+        "native_va": 6293364,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226600,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cb511000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fffa1000",
+            "native_target": 7406208,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "CameraScalarsA.GetCameraBounded",
+      "name": "GetCameraBounded",
+      "size": 20,
+      "unit": "CameraScalarsA",
+      "va": 6293364
+    },
+    {
+      "baseline_sha256": "1504c3d00f074d7f3aa870a6146a45e04a4d348b6a260775f7edb4f7be79c2b7",
+      "file_offset": 2096008,
+      "indexed_bytes": 28,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "9c17658c032ed02f6fe09b783995c0fd858ba579145e115f198f5aa60f2d93f7",
+        "compiled_va": 4226932,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          5,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "1504c3d00f074d7f3aa870a6146a45e04a4d348b6a260775f7edb4f7be79c2b7",
+        "native_va": 6293384,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226600,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b4511000",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e8fa1000",
+            "native_target": 7406208,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4c8c1a00",
+            "native_target": 8033260,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "CameraScalarsA.SetCameraBounded",
+      "name": "SetCameraBounded",
+      "size": 28,
+      "unit": "CameraScalarsA",
+      "va": 6293384
+    },
+    {
+      "baseline_sha256": "c84629689b43c9d19515aa76d3a518b4f900428150794c001f09294ba6d43154",
+      "file_offset": 2096036,
+      "indexed_bytes": 28,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a033799b56f4307c4378e16ba5ed0b34d6ac63819e6f9718f869d3c796fa0552",
+        "compiled_va": 4226960,
+        "instruction_sizes": [
+          1,
+          5,
+          3,
+          5,
+          6,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "c84629689b43c9d19515aa76d3a518b4f900428150794c001f09294ba6d43154",
+        "native_va": 6293412,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226600,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9a511000",
+            "native_target": 7362884,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cefa1000",
+            "native_target": 7406208,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "CameraScalarsA.GetCameraHeightTarget",
+      "name": "GetCameraHeightTarget",
+      "size": 28,
+      "unit": "CameraScalarsA",
+      "va": 6293412
+    },
+    {
+      "baseline_sha256": "44ab8c37bf608a02ddb085042e41e2170576244bf53b8a6a57d644a025740b13",
+      "file_offset": 2096192,
+      "indexed_bytes": 20,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "87f19a189dbf30d9fac3a4fd1b7271a666ce5af0399b76183d2df2a9495e69b4",
+        "compiled_va": 4226988,
+        "instruction_sizes": [
+          5,
+          3,
+          5,
+          6,
+          1
+        ],
+        "native_sha256": "44ab8c37bf608a02ddb085042e41e2170576244bf53b8a6a57d644a025740b13",
+        "native_va": 6293568,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226600,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ff501000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "33fa1000",
+            "native_target": 7406208,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "CameraScalarsA.GetCameraFreeRotationMode",
+      "name": "GetCameraFreeRotationMode",
+      "size": 20,
+      "unit": "CameraScalarsA",
+      "va": 6293568
+    },
+    {
+      "baseline_sha256": "0af637ce7b1c2bebcb0fa654c97408fcab16317f85cb5db4cb1e995e46e9c686",
+      "file_offset": 2096260,
+      "indexed_bytes": 20,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d51119c09fc302b2ded55d092f1fc469ae123d82c8a0c1ddfc3219f7d9413416",
+        "compiled_va": 4227008,
+        "instruction_sizes": [
+          5,
+          3,
+          5,
+          6,
+          1
+        ],
+        "native_sha256": "0af637ce7b1c2bebcb0fa654c97408fcab16317f85cb5db4cb1e995e46e9c686",
+        "native_va": 6293636,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226600,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bb501000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "eff91000",
+            "native_target": 7406208,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "CameraScalarsA.GetCameraDynamicFocalLength",
+      "name": "GetCameraDynamicFocalLength",
+      "size": 20,
+      "unit": "CameraScalarsA",
+      "va": 6293636
+    },
+    {
+      "baseline_sha256": "fa40cd07c867d85740468981cbe7abf2e7de2b142d428096a6aff7145a86c08d",
+      "file_offset": 2096280,
+      "indexed_bytes": 29,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a9ecde95fe664ff2f6ff4ea43aa682b1d48d6e169d6af412974b3eb1c512077a",
+        "compiled_va": 4227028,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          5,
+          3,
+          6,
+          1,
+          3
+        ],
+        "native_sha256": "fa40cd07c867d85740468981cbe7abf2e7de2b142d428096a6aff7145a86c08d",
+        "native_va": 6293656,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226600,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a4501000",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d8f91000",
+            "native_target": 7406208,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29
+      },
+      "map_symbol": "CameraScalarsA.SetCameraDynamicFocalLength",
+      "name": "SetCameraDynamicFocalLength",
+      "size": 29,
+      "unit": "CameraScalarsA",
+      "va": 6293656
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "camera-scalars-a-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "CameraScalarsAProbe.dll",
+  "source_directory": "pascal-camera-scalars-a-20261116",
+  "sources": [
+    {
+      "path": "pascal-camera-scalars-a-20261116/CameraScalarsA.pas",
+      "sha256": "4b1ad992ef3e091ac1a7ecd1cd779819b6e605b18cb1104ddfba0aa68a85c100"
+    },
+    {
+      "path": "pascal-camera-scalars-a-20261116/CameraScalarsAProbe.dpr",
+      "sha256": "c4c2844f798ed61ce38ab57c92920c0aacfd0d4dc13ea090afb0af0e3079aace"
+    }
+  ]
+}

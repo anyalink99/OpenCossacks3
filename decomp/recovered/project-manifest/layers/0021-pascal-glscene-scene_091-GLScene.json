@@ -1,0 +1,812 @@
+{
+  "claim": "Fresh Pascal bodies with checked native references; callees may remain native",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GeometryCatalogProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "bd9150265cf55c9f0d08ae0de3b0dedb93a6b40781c0aeaafa72b5dde100d40a",
+      "file_offset": 982096,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_sha256": "605579961e33abfc8743e22b8e7cef1ee223eb6b4fa4f0e3f127d19ffdc60f42",
+        "compiled_va": 4685996,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          5,
+          2,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "bd9150265cf55c9f0d08ae0de3b0dedb93a6b40781c0aeaafa72b5dde100d40a",
+        "native_va": 5179472,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4693264,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "70043a00",
+            "native_target": 8981712,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4686164,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "41010000",
+            "native_target": 5179816,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "name": "SetTextureOffset_004F0850",
+      "size": 25,
+      "unit": "GLTexture",
+      "va": 5179472
+    },
+    {
+      "baseline_sha256": "2bf50bb0c326729cf95ff76cd2934278ccc5a486ddac1e484b6aaa26ee685a7d",
+      "file_offset": 982124,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_sha256": "55dd89e22ad30e8c8f19cf071886817167bd33df5a427f5564ac1138f1c95e30",
+        "compiled_va": 4686024,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          5,
+          2,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "2bf50bb0c326729cf95ff76cd2934278ccc5a486ddac1e484b6aaa26ee685a7d",
+        "native_va": 5179500,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4693264,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "54043a00",
+            "native_target": 8981712,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4686164,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "25010000",
+            "native_target": 5179816,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "name": "SetTextureScale_004F086C",
+      "size": 25,
+      "unit": "GLTexture",
+      "va": 5179500
+    },
+    {
+      "baseline_sha256": "cdad69b9397fd5cb636d1a6744835853cd546b14c779a15abf50f460008daa99",
+      "file_offset": 982440,
+      "indexed_bytes": 99,
+      "instructions": 35,
+      "link_proof": {
+        "compiled_sha256": "c296afc54376c9984271c10ba905fbb846972343522ee8afa24ebe19ce9709c8",
+        "compiled_va": 4686164,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          6,
+          3,
+          5,
+          2,
+          2,
+          6,
+          3,
+          5,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          3,
+          3,
+          3,
+          3,
+          5,
+          2,
+          3,
+          5,
+          2,
+          2,
+          5,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "cdad69b9397fd5cb636d1a6744835853cd546b14c779a15abf50f460008daa99",
+        "native_va": 5179816,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4703396,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "00bd8f00",
+            "native_target": 9420032,
+            "offset": 10,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4693128,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "46023a00",
+            "native_target": 8981508,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4686214,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "18",
+            "native_target": 5179866,
+            "offset": 25,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4704256,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "80c88f00",
+            "native_target": 9422976,
+            "offset": 28,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4693128,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "34023a00",
+            "native_target": 8981508,
+            "offset": 36,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4686214,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 5179866,
+            "offset": 43,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4686249,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "23",
+            "native_target": 5179901,
+            "offset": 49,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4336880,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3f34fbff",
+            "native_target": 4865584,
+            "offset": 69,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4685248,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "48fbffff",
+            "native_target": 5178700,
+            "offset": 88,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 99
+      },
+      "name": "CalculateTextureMatrix_004F09A8",
+      "size": 99,
+      "unit": "GLTexture",
+      "va": 5179816
+    },
+    {
+      "baseline_sha256": "55be80928ead31447f2ad6bc924fd4e69ae6d5eff5bc859eaf9fdaa967b05ec0",
+      "file_offset": 689532,
+      "indexed_bytes": 215,
+      "instructions": 89,
+      "link_proof": {
+        "compiled_sha256": "4de1202f210f40cd4e0899d98cf15caf3a63871f5d7fa012bbc70467f4dbabe5",
+        "compiled_va": 4351372,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          1,
+          3,
+          3,
+          3,
+          2,
+          1,
+          2,
+          2,
+          1,
+          3,
+          3,
+          3,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          3,
+          5,
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          3,
+          1,
+          2,
+          2,
+          3,
+          5,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          2,
+          3,
+          3,
+          2,
+          5,
+          3,
+          3,
+          3,
+          5,
+          1,
+          1,
+          1,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "55be80928ead31447f2ad6bc924fd4e69ae6d5eff5bc859eaf9fdaa967b05ec0",
+        "native_va": 4886908,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4351518,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "76",
+            "native_target": 4887054,
+            "offset": 27,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351423,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "01",
+            "native_target": 4886959,
+            "offset": 49,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351422,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f1",
+            "native_target": 4886958,
+            "offset": 64,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351440,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "01",
+            "native_target": 4886976,
+            "offset": 66,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351439,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f1",
+            "native_target": 4886975,
+            "offset": 81,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351483,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "19",
+            "native_target": 4887019,
+            "offset": 85,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4352340,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "93050000",
+            "native_target": 4888432,
+            "offset": 93,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4294492,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f7baf7ff",
+            "native_target": 4345056,
+            "offset": 105,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351423,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c0",
+            "native_target": 4886959,
+            "offset": 114,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351508,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "10",
+            "native_target": 4887044,
+            "offset": 119,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351372,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "78ffffff",
+            "native_target": 4886908,
+            "offset": 132,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351400,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8c",
+            "native_target": 4886936,
+            "offset": 143,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351578,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3c",
+            "native_target": 4887114,
+            "offset": 145,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351578,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "38",
+            "native_target": 4887114,
+            "offset": 149,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4351578,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1b",
+            "native_target": 4887114,
+            "offset": 178,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4352340,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "34050000",
+            "native_target": 4888432,
+            "offset": 188,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4294492,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "96baf7ff",
+            "native_target": 4345056,
+            "offset": 202,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 215
+      },
+      "name": "QuickSortLists_004A917C",
+      "size": 215,
+      "unit": "VectorLists",
+      "va": 4886908
+    },
+    {
+      "baseline_sha256": "fe332b155bfda349f60e03f1f135023894026d468e0947d5fa7ddcdea971abfa",
+      "file_offset": 690824,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_sha256": "e111a3bfc18cc38ea0e2c4cd99eb013a41bb6e48ad1b79f54528fe6835733c72",
+        "compiled_va": 4352284,
+        "instruction_sizes": [
+          1,
+          2,
+          4,
+          2,
+          3,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "fe332b155bfda349f60e03f1f135023894026d468e0947d5fa7ddcdea971abfa",
+        "native_va": 4888200,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4352304,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 4888220,
+            "offset": 8,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204268,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e397f5ff",
+            "native_target": 4206204,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "name": "BufferItem_004A9688",
+      "size": 25,
+      "unit": "VectorLists",
+      "va": 4888200
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "glscene-scene-091-GLScene",
+  "origin": "recovered_pascal",
+  "output_image": "GeometryCatalogProbe.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-glscene-scene/091-GLScene",
+  "sources": [
+    {
+      "path": "pascal-glscene-scene/091-GLScene/ApplicationFileIO.pas",
+      "sha256": "4ab49b4667026ed0152fc3fac314534e78486474257edf91e12a7ef4f8b5577b"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/Geometry.pas",
+      "sha256": "3c38f48e6220e900e05f41dd966e75c771326f49bbaa7300786e709d34c41399"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GeometryBB.pas",
+      "sha256": "ce91c41ac32cf28d05325edd413df6db0004a2cd5aeb4c15bf9d2ed381d4cfc3"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLContext.pas",
+      "sha256": "cd8e2da4f64a675140550d6fc73309ec7b1ce510241013a8e3136e2db72a9fc9"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLCrossPlatform.pas",
+      "sha256": "ddf9a8521b2641f1a2581e4b695df1a8b92cf76c186425cc6ad2189aa96cca00"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLGraphics.pas",
+      "sha256": "76a16bd289b8e27ec9cfe701097630ef4d287153ae9c84efa16222e99d6c6abc"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLMisc.pas",
+      "sha256": "7f08bbbdfa1835a06afc2282780cc2c165185ae2068072dbf751abfa2fdf03c4"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLScene.pas",
+      "sha256": "ef8789a792fcbbe57d3d860f4ab91206edc0834b4c244e22682fae3e8fe92890"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLSilhouette.pas",
+      "sha256": "83b66c59ea8e4e76685d9550766c7a0f77908bbfd804be026f751aabca3ca012"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLStrings.pas",
+      "sha256": "01b153b4e5734f3021816f91b2cb696b532669f7ef96404f2ff31b6a956498f2"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLTexture.pas",
+      "sha256": "2d7cc393a6304d5c8087f5c10f3d23da36471d4564146c1d70a803468c88db5e"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/OpenGL12.pas",
+      "sha256": "74d0ec992a7441de19f1704b01be69086dfcbc8c951869ac8b56405858e03120"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/PersistentClasses.pas",
+      "sha256": "0d569cd4df0fd389cf944b714d7161149388d14823dd6ff8ae67eebe28675415"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/Spline.pas",
+      "sha256": "2b954390f9b49ecc6590fb4f47310ecdc93f97ee753c1821b0c6056a14066743"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/VectorLists.pas",
+      "sha256": "8292dd2b9cf44d5939883f9ce08781b14be41014a06026aec008a7116b778fa4"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/VectorTypes.pas",
+      "sha256": "a7d3e5389ff4922c11c734c75b91fea72e874f6b8b87f5379e10438d649549e6"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/XCollection.pas",
+      "sha256": "faa8988f7998909c2cd88c59bd91b3e43431d9dfc0f4d482cd6e090cf24d66fb"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/XOpenGL.pas",
+      "sha256": "592a2ba21f9236f55fb23e5d57188de73cd90081acb1d559327aad444b04a455"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GLScene.inc",
+      "sha256": "acc43c6afa3d467666ef1afb0ef9efb0c049b4e0e37e2b8b408f3be4719b07fa"
+    },
+    {
+      "path": "pascal-glscene-scene/091-GLScene/GeometryCatalogProbe.dpr",
+      "sha256": "726ddb3d13e1fcdb10ad908a6d1f880af684f286b9794fcf5f3c531caba75cbd"
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "claim": "Exact borrowed camera track controls; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "CameraTrackControlsProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "1a714b469b4a40b84945f074452914cd90e256db109275392f7d4daf07a3e244",
+      "file_offset": 2090348,
+      "indexed_bytes": 31,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "1b1a0f853010bedbc2458980ecb1b4b369f0223cfe5776fa10527cc8fbcfec01",
+        "compiled_va": 4227112,
+        "instruction_sizes": [
+          5,
+          5,
+          2,
+          2,
+          5,
+          5,
+          3,
+          1,
+          2,
+          1
+        ],
+        "native_sha256": "1a714b469b4a40b84945f074452914cd90e256db109275392f7d4daf07a3e244",
+        "native_va": 6287724,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d3671000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7e6c1000",
+            "native_target": 7364084,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227140,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 6287752,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c5671000",
+            "native_target": 7362884,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "706c1000",
+            "native_target": 7364084,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 31
+      },
+      "map_symbol": "CameraTrackControls.GetCameraCurrentTrackIndex",
+      "name": "GetCameraCurrentTrackIndex",
+      "size": 31,
+      "unit": "CameraTrackControls",
+      "va": 6287724
+    },
+    {
+      "baseline_sha256": "b1835ae204271333402bd93af81c5b90df8c5841268b8fba916fbbd738b5fa5a",
+      "file_offset": 2090708,
+      "indexed_bytes": 43,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "27fe9c394004a6d1dd5e4b1296b98529c7ac82e84e5366fa875550ee315311e3",
+        "compiled_va": 4227144,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          5,
+          5,
+          2,
+          2,
+          3,
+          5,
+          5,
+          2,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "b1835ae204271333402bd93af81c5b90df8c5841268b8fba916fbbd738b5fa5a",
+        "native_va": 6288084,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "67661000",
+            "native_target": 7362884,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "126b1000",
+            "native_target": 7364084,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227182,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 6288122,
+            "offset": 17,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "56661000",
+            "native_target": 7362884,
+            "offset": 22,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "016b1000",
+            "native_target": 7364084,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226976,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "96a5f9ff",
+            "native_target": 5871760,
+            "offset": 34,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 43
+      },
+      "map_symbol": "CameraTrackControls.SetCameraCurrentTrackIndex",
+      "name": "SetCameraCurrentTrackIndex",
+      "size": 43,
+      "unit": "CameraTrackControls",
+      "va": 6288084
+    },
+    {
+      "baseline_sha256": "cf5709d5a06134f4633e6667287318f58bd43da693994ab60904e98c78b4192b",
+      "file_offset": 2095796,
+      "indexed_bytes": 20,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "34c55d8be646bbafefffad9d45647cf156ef67a54f80890c99199eb6ab7282d9",
+        "compiled_va": 4227188,
+        "instruction_sizes": [
+          5,
+          3,
+          5,
+          6,
+          1
+        ],
+        "native_sha256": "cf5709d5a06134f4633e6667287318f58bd43da693994ab60904e98c78b4192b",
+        "native_va": 6293172,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8b521000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226912,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bffb1000",
+            "native_target": 7406208,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "CameraTrackControls.IsCameraMoveToPosition",
+      "name": "IsCameraMoveToPosition",
+      "size": 20,
+      "unit": "CameraTrackControls",
+      "va": 6293172
+    },
+    {
+      "baseline_sha256": "97289971cfa3cc70d1598fb126c4ed3ca04e65d6bc5a031ed4b48890e12065a2",
+      "file_offset": 2090080,
+      "indexed_bytes": 43,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8f1deeee3958f54a3a1373306d2065c217961e9e7b130eb65130f7b679f41ed6",
+        "compiled_va": 4227208,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          5,
+          5,
+          2,
+          2,
+          3,
+          5,
+          5,
+          2,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "97289971cfa3cc70d1598fb126c4ed3ca04e65d6bc5a031ed4b48890e12065a2",
+        "native_va": 6287456,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "db681000",
+            "native_target": 7362884,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "866d1000",
+            "native_target": 7364084,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227246,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 6287494,
+            "offset": 17,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ca681000",
+            "native_target": 7362884,
+            "offset": 22,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "756d1000",
+            "native_target": 7364084,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227044,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7aa8f9ff",
+            "native_target": 5871872,
+            "offset": 34,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 43
+      },
+      "map_symbol": "CameraTrackControls.SetCameraTrackListEnable",
+      "name": "SetCameraTrackListEnable",
+      "size": 43,
+      "unit": "CameraTrackControls",
+      "va": 6287456
+    },
+    {
+      "baseline_sha256": "b18b9a8ae695f9f5caa482a1194d1b9457ae345e1c72d27d37964c3fa4278395",
+      "file_offset": 2090124,
+      "indexed_bytes": 31,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "571f4a2b7c1ba87c92c49a2f992d4d5649124c121d5618e262554636e3d6daa6",
+        "compiled_va": 4227252,
+        "instruction_sizes": [
+          5,
+          5,
+          2,
+          2,
+          5,
+          5,
+          3,
+          1,
+          2,
+          1
+        ],
+        "native_sha256": "b18b9a8ae695f9f5caa482a1194d1b9457ae345e1c72d27d37964c3fa4278395",
+        "native_va": 6287500,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b3681000",
+            "native_target": 7362884,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5e6d1000",
+            "native_target": 7364084,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227280,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 6287528,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a5681000",
+            "native_target": 7362884,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "506d1000",
+            "native_target": 7364084,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 31
+      },
+      "map_symbol": "CameraTrackControls.GetCameraTrackListEnable",
+      "name": "GetCameraTrackListEnable",
+      "size": 31,
+      "unit": "CameraTrackControls",
+      "va": 6287500
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "camera-track-controls-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "CameraTrackControlsProbe.dll",
+  "source_directory": "pascal-camera-track-controls-20261116",
+  "sources": [
+    {
+      "path": "pascal-camera-track-controls-20261116/CameraTrackControls.pas",
+      "sha256": "510768cf299f2f1bb465314758ba07f2d702b92c8de51aa2ac8094be210cd39c"
+    },
+    {
+      "path": "pascal-camera-track-controls-20261116/CameraTrackControlsProbe.dpr",
+      "sha256": "c1274458cfcedfee81d8f94ae58a09c614584456ce251b9e3938d3c09565cb11"
+    }
+  ]
+}

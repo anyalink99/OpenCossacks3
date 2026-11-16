@@ -79,6 +79,43 @@ core venv; guarded `run -- ... python ...` также выбирает этот 
 
 ## Синхронизация и одна работа на диапазон
 
+### Хранение manifest основного проекта
+
+В Git хранится `decomp/recovered/project-manifest.json` и каталог
+`decomp/recovered/project-manifest/`: отдельные Pascal-слои, базовые параметры
+и общие списки библиотек. Каждая часть закреплена SHA256; предел части — 10 MiB.
+Полные proofs, порядок слоёв и все значения прежнего manifest сохранены.
+
+`project.json` теперь генерируется локально для неизменённых исторических
+сборщиков и исключён из Git. `setup`, `doctor`, guarded `run`, `ledger`,
+`preflight` и основные команды сборки подготавливают его автоматически.
+Перед прямым запуском исторического скрипта выполните:
+
+```powershell
+python tools/project_manifest.py materialize
+```
+
+Если recovery-скрипт изменил `project.json`, сохраните изменения в частях:
+
+```powershell
+python tools/project_manifest.py pack
+python tools/project_manifest.py check
+```
+
+Просмотрите diff частей и индекс, добавьте их в commit. Не добавляйте
+`project.json` с `git add -f`. Автоматическая подготовка откажет, если обнаружит
+несохранённые изменения этого файла; она не выбрасывает ручные правки.
+После обновления ветки неизменённая локальная копия обновляется из частей.
+Не редактируйте SHA256 вручную: `pack` вычисляет ссылки и общий digest.
+
+`recovery_fast_validate.py` выбирает версионированный маршрут
+[manifest121](decomp/experiments/validation-manifest-121/README.md).
+Он сравнивает развёрнутые manifests обоих Git commits прежним строгим
+контрактом, защищает исторические входы, проверяет storage/coordination tests,
+ledger и один полный EXE через canonical cache. Старые frozen checkers не
+редактируются. Разбиение не меняет source credit и не удаляет большие blobs
+из уже опубликованной Git-истории.
+
 Обычный путь восстановления обязательно проходит через `sync → claim → run`.
 Сначала настройте окружение, затем выбирайте незанятый, ещё не принятый объём.
 

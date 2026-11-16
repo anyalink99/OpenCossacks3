@@ -12,6 +12,8 @@ def load_config(root):
     path=config_path(root);return json.loads(path.read_text())if path.exists()else{}
 def setup(root,ghidra_install=None,uv=None,reference=None,install_rpc=False,skip_venv=False,ghidra_project=None):
     root=Path(root).resolve();local=root/'.local';local.mkdir(exist_ok=True)
+    from project_manifest import ensure
+    ensure(root/'decomp/recovered')
     config=load_config(root)
     if not skip_venv:
         environment=local/'recovery-venv'
@@ -54,6 +56,8 @@ def setup(root,ghidra_install=None,uv=None,reference=None,install_rpc=False,skip
 
 def doctor(root):
     root=Path(root).resolve();config=load_config(root);checks=[]
+    from project_manifest import ensure
+    ensure(root/'decomp/recovered')
     def add(name,ready,detail,required='build'):checks.append({'check':name,'ready':bool(ready),'detail':detail,'required_for':required})
     add('platform',os.name=='nt','Native Delphi/NASM build and engine tests require Windows x64')
     add('python',sys.version_info>=(3,10),platform.python_version())

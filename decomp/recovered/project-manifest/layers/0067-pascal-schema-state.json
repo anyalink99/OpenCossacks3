@@ -1,0 +1,845 @@
+{
+  "claim": "Complete strict Pascal bodies for array schema creation/names, argument access and post queue lifecycle. Native/model facades, runtime identities, metadata and unproved drafts are not installed or credited.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "PostStateProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "c8290eea5965f4762bb35fb937fe945fa7d29e53937e9e303498ceb35949acf3",
+      "file_offset": 3202768,
+      "indexed_bytes": 67,
+      "instructions": 26,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "80871b00fdd5b0b365b0b14605d130441185ed8f09f5f7c983e167388cbcac06",
+        "compiled_va": 4269344,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          5,
+          5,
+          2,
+          3,
+          4,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "c8290eea5965f4762bb35fb937fe945fa7d29e53937e9e303498ceb35949acf3",
+        "native_va": 7400144,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4269359,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7400159,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206732,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0d5ecfff",
+            "native_target": 4212972,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4278420,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "dcd18900",
+            "native_target": 9032156,
+            "offset": 22,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268956,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1df21800",
+            "native_target": 9035020,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269405,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 7400205,
+            "offset": 45,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206820,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "415ecfff",
+            "native_target": 4213060,
+            "offset": 47,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 67
+      },
+      "map_symbol": "C3PostState.TCallback.Create",
+      "name": "TCallback.Create",
+      "size": 67,
+      "unit": "C3PostState",
+      "va": 7400144
+    },
+    {
+      "baseline_sha256": "d75e17dec57c219d132272e06856c7bda224b835e89ee1134d3bb87c628a3694",
+      "file_offset": 3203404,
+      "indexed_bytes": 66,
+      "instructions": 28,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "da1d762365d3b24bf4bd8c889ecc71fc29eada2ef25c2dfd2e27a366878d51f8",
+        "compiled_va": 4269412,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          2,
+          5,
+          5,
+          2,
+          3,
+          3,
+          3,
+          5,
+          3,
+          3,
+          2,
+          3,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "d75e17dec57c219d132272e06856c7bda224b835e89ee1134d3bb87c628a3694",
+        "native_va": 7400780,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4278416,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "70567000",
+            "native_target": 7362160,
+            "offset": 17,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206100,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "de57cfff",
+            "native_target": 4212036,
+            "offset": 22,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209108,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "de66cfff",
+            "native_target": 4215892,
+            "offset": 38,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269204,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0af01800",
+            "native_target": 9035152,
+            "offset": 54,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 66
+      },
+      "map_symbol": "C3PostState.TCallback.QueuePost",
+      "name": "TCallback.QueuePost",
+      "size": 66,
+      "unit": "C3PostState",
+      "va": 7400780
+    },
+    {
+      "baseline_sha256": "205a22403f107dbdbdda78cac71af439380fd9782a0aff67872c266f4c42fb44",
+      "file_offset": 3203256,
+      "indexed_bytes": 89,
+      "instructions": 37,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "91d27fae872b9cfea22f1ae2eacc5916918c9ccfeec324737eb54e73a315ecea",
+        "compiled_va": 4269480,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          2,
+          4,
+          2,
+          3,
+          4,
+          2,
+          3,
+          5,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "205a22403f107dbdbdda78cac71af439380fd9782a0aff67872c266f4c42fb44",
+        "native_va": 7400632,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4269566,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4c",
+            "native_target": 7400718,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269566,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "44",
+            "native_target": 7400718,
+            "offset": 17,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269566,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3e",
+            "native_target": 7400718,
+            "offset": 23,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269566,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "35",
+            "native_target": 7400718,
+            "offset": 32,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268040,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b322e1ff",
+            "native_target": 5377940,
+            "offset": 37,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269566,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "28",
+            "native_target": 7400718,
+            "offset": 45,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268860,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "22fdffff",
+            "native_target": 7399984,
+            "offset": 82,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 89
+      },
+      "map_symbol": "C3PostState.TCallback.ReleasePost",
+      "name": "TCallback.ReleasePost",
+      "size": 89,
+      "unit": "C3PostState",
+      "va": 7400632
+    },
+    {
+      "baseline_sha256": "f61c4586b987db0a09b46a29c566f7afae1d082d29891836fdcbb3f86762840c",
+      "file_offset": 3203392,
+      "indexed_bytes": 9,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "f61c4586b987db0a09b46a29c566f7afae1d082d29891836fdcbb3f86762840c",
+        "compiled_va": 4269572,
+        "instruction_sizes": [
+          3,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "f61c4586b987db0a09b46a29c566f7afae1d082d29891836fdcbb3f86762840c",
+        "native_va": 7400768,
+        "patches": [],
+        "schema": 1,
+        "size": 9
+      },
+      "map_symbol": "C3PostState.TCallback.FinishPost",
+      "name": "TCallback.FinishPost",
+      "size": 9,
+      "unit": "C3PostState",
+      "va": 7400768
+    },
+    {
+      "baseline_sha256": "28926fb2fb1449169f63201e683bfb19207b09f5b533d5fb00124db1d4469419",
+      "file_offset": 3203472,
+      "indexed_bytes": 57,
+      "instructions": 22,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "46a0440d5f8adeb48e719d876561a0ec4990a66b9ade062c1e04cac6818147df",
+        "compiled_va": 4269584,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          5,
+          4,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "28926fb2fb1449169f63201e683bfb19207b09f5b533d5fb00124db1d4469419",
+        "native_va": 7400848,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4269598,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7400862,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206732,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4e5bcfff",
+            "native_target": 4212972,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268956,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "61ef1800",
+            "native_target": 9035020,
+            "offset": 23,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269636,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 7400900,
+            "offset": 36,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206820,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8a5bcfff",
+            "native_target": 4213060,
+            "offset": 38,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 57
+      },
+      "map_symbol": "C3PostState.TCallbackList.Create",
+      "name": "TCallbackList.Create",
+      "size": 57,
+      "unit": "C3PostState",
+      "va": 7400848
+    },
+    {
+      "baseline_sha256": "849f180f9352699e975da79ad8b0688a232c8213b709257184fcedd734a62aa7",
+      "file_offset": 3203576,
+      "indexed_bytes": 32,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "57d6615f933f746dc55b8b974062bb9874d32e84521ef4caad6f761e94284c12",
+        "compiled_va": 4269644,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          5,
+          2,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "849f180f9352699e975da79ad8b0688a232c8213b709257184fcedd734a62aa7",
+        "native_va": 7400952,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4278424,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "e0567000",
+            "native_target": 7362272,
+            "offset": 7,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269344,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c8fcffff",
+            "native_target": 7400144,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269204,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7def1800",
+            "native_target": 9035152,
+            "offset": 23,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 32
+      },
+      "map_symbol": "C3PostState.TCallbackList.AddCallback",
+      "name": "TCallbackList.AddCallback",
+      "size": 32,
+      "unit": "C3PostState",
+      "va": 7400952
+    },
+    {
+      "baseline_sha256": "b9dc867c642f2bcf3d533b18d6702ded61b6c6e6891de8b107ab67c144b36309",
+      "file_offset": 3198712,
+      "indexed_bytes": 38,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "727f3fa320ac2cd805c11b5e7c444db12ce11eb4b0ae978c6306183226a7167c",
+        "compiled_va": 4269676,
+        "instruction_sizes": [
+          1,
+          2,
+          7,
+          2,
+          2,
+          5,
+          5,
+          6,
+          6,
+          1,
+          1
+        ],
+        "native_sha256": "b9dc867c642f2bcf3d533b18d6702ded61b6c6e6891de8b107ab67c144b36309",
+        "native_va": 7396088,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4269706,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12",
+            "native_target": 7396118,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4278428,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "78577000",
+            "native_target": 7362424,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269584,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "80120000",
+            "native_target": 7400848,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "map_symbol": "C3PostState.TContext.EnsureCallbacks",
+      "name": "TContext.EnsureCallbacks",
+      "size": 38,
+      "unit": "C3PostState",
+      "va": 7396088
+    },
+    {
+      "baseline_sha256": "19d6418c7b181cb8cb4344feb7c1c60b861ef06cb425e39ff61f490350c03aa1",
+      "file_offset": 3198776,
+      "indexed_bytes": 20,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "19d6418c7b181cb8cb4344feb7c1c60b861ef06cb425e39ff61f490350c03aa1",
+        "compiled_va": 4269716,
+        "instruction_sizes": [
+          1,
+          6,
+          2,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "19d6418c7b181cb8cb4344feb7c1c60b861ef06cb425e39ff61f490350c03aa1",
+        "native_va": 7396152,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4269734,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 7396170,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "C3PostState.TContext.ClearCallbacks",
+      "name": "TContext.ClearCallbacks",
+      "size": 20,
+      "unit": "C3PostState",
+      "va": 7396152
+    },
+    {
+      "baseline_sha256": "9270de6ea1e705cc394e4352b6904b88a933901a580812b60cfd818d15313925",
+      "file_offset": 3198752,
+      "indexed_bytes": 23,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "d68c6277fa9b8eb41ab29aa4a012d707abf636b4810df1cbeda31cd60da084bb",
+        "compiled_va": 4269736,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          6,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "9270de6ea1e705cc394e4352b6904b88a933901a580812b60cfd818d15313925",
+        "native_va": 7396128,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4269716,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e000000",
+            "native_target": 7396152,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4240524,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e34fd0ff",
+            "native_target": 4270872,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "C3PostState.TContext.ReleaseCallbacks",
+      "name": "TContext.ReleaseCallbacks",
+      "size": 23,
+      "unit": "C3PostState",
+      "va": 7396128
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "save-replay-18-post",
+  "origin": "recovered_pascal",
+  "output_image": "PostStateProbe.dll",
+  "skipped": [],
+  "source_directory": "pascal-schema-state",
+  "sources": [
+    {
+      "path": "pascal-schema-state/C3PostState.pas",
+      "sha256": "940a8a1c222658b9a6edf869c9fa22cc7a751a04d767d9d46dff39e0ed3aa71e"
+    },
+    {
+      "path": "pascal-schema-state/C3SchemaState.pas",
+      "sha256": "3c1b1874b27eae0d6c30eacb21a934ffeaa0c55db190bfca7a20cd5f4566b007"
+    },
+    {
+      "path": "pascal-schema-state/PostStateProbe.dpr",
+      "sha256": "fc4319b9ad6981f997c4ba9fc66470b81621bb4f7c4950dff9331636065aff69"
+    },
+    {
+      "path": "pascal-schema-state/SchemaChecks.dpr",
+      "sha256": "746de008390979d92145c098aa08e5a9909cabc1c71e5fcb98b1c986cba03ad9"
+    },
+    {
+      "path": "pascal-schema-state/SchemaStateProbe.dpr",
+      "sha256": "04627e8f40940ba9e789c375c799fc295c071a5d69f5ab87ec7989bacfbd25f5"
+    }
+  ],
+  "unit_directories": [
+    "pascal-typed-lifecycle",
+    "pascal-typed-state",
+    "pascal-save-extensions",
+    "pascal-scene-state"
+  ]
+}

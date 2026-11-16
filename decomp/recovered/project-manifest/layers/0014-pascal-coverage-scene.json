@@ -1,0 +1,1039 @@
+{
+  "claim": "Proved borrowed transform operations; compiler-only helper bodies, carrier VMT and anchors excluded.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "Pilot.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+      "file_offset": 4783820,
+      "indexed_bytes": 37,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+        "compiled_va": 4207780,
+        "instruction_sizes": [
+          3,
+          2,
+          3,
+          1,
+          3,
+          3,
+          3,
+          1,
+          3,
+          3,
+          3,
+          1,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+        "native_va": 8981196,
+        "patches": [],
+        "schema": 1,
+        "size": 37
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.Translate",
+      "name": "TTransformView.Translate",
+      "size": 37,
+      "unit": "ScenePrimitives",
+      "va": 8981196
+    },
+    {
+      "baseline_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+      "file_offset": 4783860,
+      "indexed_bytes": 37,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+        "compiled_va": 4207820,
+        "instruction_sizes": [
+          3,
+          2,
+          3,
+          1,
+          3,
+          3,
+          3,
+          1,
+          3,
+          3,
+          3,
+          1,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "d6a771649e44b3e45525c54c3eaed083cc578a1bfa1c8e63b65d44ad5aed2493",
+        "native_va": 8981236,
+        "patches": [],
+        "schema": 1,
+        "size": 37
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.TranslateAffine",
+      "name": "TTransformView.TranslateAffine",
+      "size": 37,
+      "unit": "ScenePrimitives",
+      "va": 8981236
+    },
+    {
+      "baseline_sha256": "87b4d917b605cf961f517c3568a037e9befdaf3e72cf0f24104f4fa6b53a2dae",
+      "file_offset": 4783900,
+      "indexed_bytes": 39,
+      "instructions": 18,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "898378d6f8de10e7bdd7450edc2ca69958a3a9af46021ca66997c0ed22236198",
+        "compiled_va": 4207860,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "87b4d917b605cf961f517c3568a037e9befdaf3e72cf0f24104f4fa6b53a2dae",
+        "native_va": 8981276,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207704,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d81cc1ff",
+            "native_target": 4859916,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 39
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.AddScaled",
+      "name": "TTransformView.AddScaled",
+      "size": 39,
+      "unit": "ScenePrimitives",
+      "va": 8981276
+    },
+    {
+      "baseline_sha256": "efdcc83c7e6d94a2c7ac7ccfde920c31b1bd4a110c74cc779c2be7a58e560bed",
+      "file_offset": 4783940,
+      "indexed_bytes": 39,
+      "instructions": 18,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c818ed85c575221ab496c5ffa85a221a11cbab152795b042e16ca1e5c2a00b42",
+        "compiled_va": 4207900,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "efdcc83c7e6d94a2c7ac7ccfde920c31b1bd4a110c74cc779c2be7a58e560bed",
+        "native_va": 8981316,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c1dc1ff",
+            "native_target": 4860008,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 39
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.SubtractScaled",
+      "name": "TTransformView.SubtractScaled",
+      "size": 39,
+      "unit": "ScenePrimitives",
+      "va": 8981316
+    },
+    {
+      "baseline_sha256": "251f0f795d24583044653d6fb488f4194b33370b0d3a8ae469fd1b93633faf24",
+      "file_offset": 4784012,
+      "indexed_bytes": 22,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0dcabf773843bbbf7da8ada412e4521776ee3ba3be948f29709fcbb49dcb7fd5",
+        "compiled_va": 4207940,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "251f0f795d24583044653d6fb488f4194b33370b0d3a8ae469fd1b93633faf24",
+        "native_va": 8981388,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207712,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8128c1ff",
+            "native_target": 4863000,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.Normalize",
+      "name": "TTransformView.Normalize",
+      "size": 22,
+      "unit": "ScenePrimitives",
+      "va": 8981388
+    },
+    {
+      "baseline_sha256": "8bf3721d8eb7eac1685634fac35312119d2f363c7f2d0b47bcdd8f8d71285de1",
+      "file_offset": 4784036,
+      "indexed_bytes": 22,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "4b1fa1ed6d38fc7fdb1d9d8e127797537e033f4f1525319d711ddc1349bd3931",
+        "compiled_va": 4207964,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "8bf3721d8eb7eac1685634fac35312119d2f363c7f2d0b47bcdd8f8d71285de1",
+        "native_va": 8981412,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207716,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "052ac1ff",
+            "native_target": 4863412,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.Negate",
+      "name": "TTransformView.Negate",
+      "size": 22,
+      "unit": "ScenePrimitives",
+      "va": 8981412
+    },
+    {
+      "baseline_sha256": "9b267f2a637faf5524d304b629f293f7c3dc1c211606f77c8b1d744ac3a66b92",
+      "file_offset": 4784060,
+      "indexed_bytes": 31,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b66b4c66a55dc197f0cff46dcb04ffe3f66861ff664d131af1d146992785a2ba",
+        "compiled_va": 4207988,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "9b267f2a637faf5524d304b629f293f7c3dc1c211606f77c8b1d744ac3a66b92",
+        "native_va": 8981436,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207720,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "072ac1ff",
+            "native_target": 4863444,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 31
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.Scale",
+      "name": "TTransformView.Scale",
+      "size": 31,
+      "unit": "ScenePrimitives",
+      "va": 8981436
+    },
+    {
+      "baseline_sha256": "403d4d4774376f1e09d2f46c05a0b69aaf3e3a2565e7db84128799724eacd8ed",
+      "file_offset": 4784092,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "28ac61e6bf90e6b972fdd47c2f8e6f11a354d0edc26f6b836381355c43ad9c29",
+        "compiled_va": 4208020,
+        "instruction_sizes": [
+          1,
+          3,
+          5,
+          3,
+          1,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "403d4d4774376f1e09d2f46c05a0b69aaf3e3a2565e7db84128799724eacd8ed",
+        "native_va": 8981468,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207728,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3f26c1ff",
+            "native_target": 4862500,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.LengthValue",
+      "name": "TTransformView.LengthValue",
+      "size": 18,
+      "unit": "ScenePrimitives",
+      "va": 8981468
+    },
+    {
+      "baseline_sha256": "6a9e424489b1f76eb7106422d1bb4d8b6e4f7aa62951235831a213af7937d1b7",
+      "file_offset": 4784112,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7b6e99dc53f970c08d5ce6bf8c9b5fef6928d6c3a3352fabdc27a7357674098e",
+        "compiled_va": 4208040,
+        "instruction_sizes": [
+          1,
+          3,
+          5,
+          3,
+          1,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "6a9e424489b1f76eb7106422d1bb4d8b6e4f7aa62951235831a213af7937d1b7",
+        "native_va": 8981488,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207740,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8361c1ff",
+            "native_target": 4877692,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 18
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.MaxComponent",
+      "name": "TTransformView.MaxComponent",
+      "size": 18,
+      "unit": "ScenePrimitives",
+      "va": 8981488
+    },
+    {
+      "baseline_sha256": "a76a6b9498aee608edd6e9611edc56e5a6a83f4b1eb7b5bc3fb2ebc5f2c064bd",
+      "file_offset": 4784144,
+      "indexed_bytes": 39,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "36d36c296d0f4ef62384f4fab0cfa99b239a4e792698e033bec26c323b6080bb",
+        "compiled_va": 4208060,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "a76a6b9498aee608edd6e9611edc56e5a6a83f4b1eb7b5bc3fb2ebc5f2c064bd",
+        "native_va": 8981520,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3316c1ff",
+            "native_target": 4858460,
+            "offset": 21,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 39
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.SetXYZZeroW",
+      "name": "TTransformView.SetXYZZeroW",
+      "size": 39,
+      "unit": "ScenePrimitives",
+      "va": 8981520
+    },
+    {
+      "baseline_sha256": "6c39cce2e27d4ff5afcf5a670dcef8fb0e9ec76c063896c03ade6d1294349206",
+      "file_offset": 4784184,
+      "indexed_bytes": 40,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "90894db78360c04d0b572e4c67453cc765969d57b4a8ce970cc85e9fc3ee9d05",
+        "compiled_va": 4208100,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "6c39cce2e27d4ff5afcf5a670dcef8fb0e9ec76c063896c03ade6d1294349206",
+        "native_va": 8981560,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a16c1ff",
+            "native_target": 4858460,
+            "offset": 22,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 40
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.SetXYZW",
+      "name": "TTransformView.SetXYZW",
+      "size": 40,
+      "unit": "ScenePrimitives",
+      "va": 8981560
+    },
+    {
+      "baseline_sha256": "16363b65819a1790c8ce15260116533b2d069d35dbf5c433feee3978e6325173",
+      "file_offset": 4784224,
+      "indexed_bytes": 27,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "68c704ff0205a755cdc06968518775c914b1c0c229f123410e38e206fe021d51",
+        "compiled_va": 4208140,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "16363b65819a1790c8ce15260116533b2d069d35dbf5c433feee3978e6325173",
+        "native_va": 8981600,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e515c1ff",
+            "native_target": 4858460,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.SetXYZWWithoutNotification",
+      "name": "TTransformView.SetXYZWWithoutNotification",
+      "size": 27,
+      "unit": "ScenePrimitives",
+      "va": 8981600
+    },
+    {
+      "baseline_sha256": "7d6fcef4533860e8792bb50e28a9c6eb255367d710753efd802b2b20e41b9879",
+      "file_offset": 4784252,
+      "indexed_bytes": 26,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "392ebb1aaa7316e1e3566ded1b1b4c7f7714f69d504e50992a3c071a6eed2355",
+        "compiled_va": 4208168,
+        "instruction_sizes": [
+          3,
+          3,
+          2,
+          3,
+          5,
+          1,
+          3,
+          5,
+          1
+        ],
+        "native_sha256": "7d6fcef4533860e8792bb50e28a9c6eb255367d710753efd802b2b20e41b9879",
+        "native_va": 8981628,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208185,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 8981645,
+            "offset": 7,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207768,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4c16c1ff",
+            "native_target": 4858584,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207772,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7716c1ff",
+            "native_target": 4858636,
+            "offset": 21,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.SetAffineWithoutNotification",
+      "name": "TTransformView.SetAffineWithoutNotification",
+      "size": 26,
+      "unit": "ScenePrimitives",
+      "va": 8981628
+    },
+    {
+      "baseline_sha256": "2cd21d598fd9f9fb38d6009b6d2cbb4aae4013f8826ce1bf928ebb0ba95b726a",
+      "file_offset": 4784280,
+      "indexed_bytes": 10,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ca7293697761fb2ad8028a2c937be193165bc64c8295237055372606a32ce6a8",
+        "compiled_va": 4208196,
+        "instruction_sizes": [
+          3,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "2cd21d598fd9f9fb38d6009b6d2cbb4aae4013f8826ce1bf928ebb0ba95b726a",
+        "native_va": 8981656,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207776,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ff14c1ff",
+            "native_target": 4858272,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 10
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.ReadXYZWithoutNotification",
+      "name": "TTransformView.ReadXYZWithoutNotification",
+      "size": 10,
+      "unit": "ScenePrimitives",
+      "va": 8981656
+    },
+    {
+      "baseline_sha256": "7e264532dad85279263378fbc7808fdc758f439de85afabbcd16450ae5377840",
+      "file_offset": 4784292,
+      "indexed_bytes": 37,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6717a3c9a13f17dcc9c5723f615a0297bae6bc286c30a8d71c4f0f5a9c0ec262",
+        "compiled_va": 4208208,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "7e264532dad85279263378fbc7808fdc758f439de85afabbcd16450ae5377840",
+        "native_va": 8981668,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f915c1ff",
+            "native_target": 4858548,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 37
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.SetPoint",
+      "name": "TTransformView.SetPoint",
+      "size": 37,
+      "unit": "ScenePrimitives",
+      "va": 8981668
+    },
+    {
+      "baseline_sha256": "329dd7d7e98444ddca03d967833e9f77af19d3969b9345d8029688ca0bef9084",
+      "file_offset": 4784336,
+      "indexed_bytes": 47,
+      "instructions": 23,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "329dd7d7e98444ddca03d967833e9f77af19d3969b9345d8029688ca0bef9084",
+        "compiled_va": 4208248,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          2,
+          2,
+          2,
+          7,
+          2,
+          2,
+          3,
+          2,
+          2,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "329dd7d7e98444ddca03d967833e9f77af19d3969b9345d8029688ca0bef9084",
+        "native_va": 8981712,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208271,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 8981735,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208280,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 8981744,
+            "offset": 20,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208285,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 8981749,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208285,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 8981749,
+            "offset": 31,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 47
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.AssignVector",
+      "name": "TTransformView.AssignVector",
+      "size": 47,
+      "unit": "ScenePrimitives",
+      "va": 8981712
+    },
+    {
+      "baseline_sha256": "fe5310e02b5ae04d47b65ee08bf7e37098c582a97930a5683c6d0f0124181c38",
+      "file_offset": 4784384,
+      "indexed_bytes": 39,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b28834906a448977733407f6adc49604d3be6c912169ade21bcc35d2b76dff59",
+        "compiled_va": 4208296,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "fe5310e02b5ae04d47b65ee08bf7e37098c582a97930a5683c6d0f0124181c38",
+        "native_va": 8981760,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208316,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 8981780,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207768,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c615c1ff",
+            "native_target": 4858584,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208324,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 8981788,
+            "offset": 19,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207772,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f015c1ff",
+            "native_target": 4858636,
+            "offset": 24,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 39
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.SetAffine",
+      "name": "TTransformView.SetAffine",
+      "size": 39,
+      "unit": "ScenePrimitives",
+      "va": 8981760
+    },
+    {
+      "baseline_sha256": "ae5ca9d3a49b9d361e9bbab29c0588613c2369b77a572bcac76e995ca38d218c",
+      "file_offset": 4784424,
+      "indexed_bytes": 10,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "25925db38e52c3b781fb668c7e54633fa8389911622ab0cbfd700b1dacd11f49",
+        "compiled_va": 4208336,
+        "instruction_sizes": [
+          3,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "ae5ca9d3a49b9d361e9bbab29c0588613c2369b77a572bcac76e995ca38d218c",
+        "native_va": 8981800,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207776,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6f14c1ff",
+            "native_target": 4858272,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 10
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.ReadXYZ",
+      "name": "TTransformView.ReadXYZ",
+      "size": 10,
+      "unit": "ScenePrimitives",
+      "va": 8981800
+    },
+    {
+      "baseline_sha256": "28eb7c82f1720846566cfd7c7c6ce9eea63928f1a1ecb11e681390c49ab8fc56",
+      "file_offset": 4784436,
+      "indexed_bytes": 21,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "28eb7c82f1720846566cfd7c7c6ce9eea63928f1a1ecb11e681390c49ab8fc56",
+        "compiled_va": 4208348,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          2,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "28eb7c82f1720846566cfd7c7c6ce9eea63928f1a1ecb11e681390c49ab8fc56",
+        "native_va": 8981812,
+        "patches": [],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "ScenePrimitives.TTransformView.SetComponent",
+      "name": "TTransformView.SetComponent",
+      "size": 21,
+      "unit": "ScenePrimitives",
+      "va": 8981812
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "scene-primitives",
+  "origin": "recovered_pascal",
+  "output_image": "Pilot.dll",
+  "source_directory": "pascal-coverage-scene",
+  "sources": [
+    {
+      "path": "pascal-coverage-scene/ScenePrimitives.pas",
+      "sha256": "d1a1abfc0e5237959268349beab4b34253cc996ae4a8f17867ac972cee958839"
+    },
+    {
+      "path": "pascal-coverage-scene/Pilot.dpr",
+      "sha256": "582919b3901399d29e3f83d1d9f2104a89003f1b86db9b8e437fa9f254e091a7"
+    }
+  ]
+}

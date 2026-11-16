@@ -1,0 +1,1138 @@
+{
+  "base": {
+    "path": "project-manifest/base.json",
+    "sha256": "1b206142575a7c6bcc24bf1d0bb625643d30b10fa7b1f28cd3d35f9c2ee72b12"
+  },
+  "expanded_sha256": "fe2d0ed039da85f487b34343915e876fad15ec749b2e506543c3f781e87a70a5",
+  "format": "cossacks-project-manifest-v1",
+  "pascal": {
+    "path": "project-manifest/layers/base-pascal.json",
+    "sha256": "6533f3679596dabf62979381369fa2cdd70c6910e82444e820aae883181d39cf"
+  },
+  "pascal_layers": [
+    {
+      "path": "project-manifest/layers/0000-pascal-primitives.json",
+      "sha256": "6fad5e600f8f26286ffdda63dde5ab5322258d158da751dc2bd1e7882a024dd8"
+    },
+    {
+      "path": "project-manifest/layers/0001-pascal-primitives-access.json",
+      "sha256": "316e1301ab0979f97de61ec95a6820e93ffc88ccc9027f47104710df340d238e"
+    },
+    {
+      "path": "project-manifest/layers/0002-pascal-primitives-fields.json",
+      "sha256": "4a6138e8609993fce5362b62a9edbe26eec410bfa2cc23c058fcb9701bbf28e8"
+    },
+    {
+      "path": "project-manifest/layers/0003-pascal-stock-rtl.json",
+      "sha256": "8f0584f9b916ee3b77ef71a1a0a01a3655b762a0c5fa56f8f2936b257c651517"
+    },
+    {
+      "path": "project-manifest/layers/0004-pascal-primitives-compound.json",
+      "sha256": "6c6ec0d0c04c1b7ac2d9c1cdddb215fc21090f79128edfbcd1aa3dddf3308947"
+    },
+    {
+      "path": "project-manifest/layers/0005-pascal-auto-3caa985e20-1.json",
+      "sha256": "a6b4bfc3a49205fecc5662b1c72d263ba88a24ef1bdbd55018092b063ce6ab52"
+    },
+    {
+      "path": "project-manifest/layers/0006-pascal-auto-3a3824ef02-1.json",
+      "sha256": "098a57a7dea2c00be4f476cba1cb59e7c7506ea793e01d9f03f2b9d4c533e4c3"
+    },
+    {
+      "path": "project-manifest/layers/0007-pascal-auto-a78a679f78-1.json",
+      "sha256": "5166137d4c769ff58e0c72cf03792ad766ad23a77ad8241c4eb3a0f04fea7565"
+    },
+    {
+      "path": "project-manifest/layers/0008-pascal-camera-presets.json",
+      "sha256": "7941a0a1029535bf701ba81184c4769dfce77ed13d21fa2f0eeaab563713f49e"
+    },
+    {
+      "path": "project-manifest/layers/0009-pascal-camera-motion.json",
+      "sha256": "4e711eea14d6746949d1f228ecefdcb4509292c3406ec2e4711b157d2f32c0ce"
+    },
+    {
+      "path": "project-manifest/layers/0010-pascal-camera-frame.json",
+      "sha256": "5a6916f932887b928d25f37e6a21b268162ef66b6b6fcc5dfc795d5863939249"
+    },
+    {
+      "path": "project-manifest/layers/0011-pascal-coverage-math.json",
+      "sha256": "37c704c947781e326738b8f9c83ae9b9559c7e733e5f6b13429fd8e94a368d91"
+    },
+    {
+      "path": "project-manifest/layers/0012-pascal-coverage-data.json",
+      "sha256": "e9398f0575c099c98c37bb21c7bb225c6cad5943c2547eea08e3917a83150b59"
+    },
+    {
+      "path": "project-manifest/layers/0013-pascal-coverage-math_geometry.json",
+      "sha256": "2cea9dae04dfc834e9b7c5e77c79bb56863dd7748abcb4d53b3fdfce61c8bc0e"
+    },
+    {
+      "path": "project-manifest/layers/0014-pascal-coverage-scene.json",
+      "sha256": "aecbf3e1ea78961d26c5b5c4191941667ae5d3591f0c2f71069d41ce2d4f9f60"
+    },
+    {
+      "path": "project-manifest/layers/0015-pascal-coverage-math_axis.json",
+      "sha256": "4767cee93fe20852c42f7dfb8cc7583e2dd6966a696c82f0077a4f1e134dd542"
+    },
+    {
+      "path": "project-manifest/layers/0016-pascal-coverage-data_text.json",
+      "sha256": "89c09e96f0e63dbe073df6f2ba9e1d62f66117025d8eeb5555de774baa5c291e"
+    },
+    {
+      "path": "project-manifest/layers/0017-pascal-coverage-scene_objects.json",
+      "sha256": "80d60c4c4d36d8403cff3c90a112eccb6720995a24124f0ed1911b959e14f6b8"
+    },
+    {
+      "path": "project-manifest/layers/0018-pascal-math-transform.json",
+      "sha256": "ca087123ff31ef376830a3cfea1497e17c7a757a595a4e4f8e1641b47e8631b3"
+    },
+    {
+      "path": "project-manifest/layers/0019-pascal-glscene-math_2003.json",
+      "sha256": "56f03b988e1b2d6bba0d34f322cad31a07f019f61f99f2405b58dd5fc593fa86"
+    },
+    {
+      "path": "project-manifest/layers/0020-pascal-glscene-math_2006.json",
+      "sha256": "238242d4df2b4677b82dde54fdcf7af4f428322bae561de0ec7514bed025d7b3"
+    },
+    {
+      "path": "project-manifest/layers/0021-pascal-glscene-scene_091-GLScene.json",
+      "sha256": "bc5e0ad7f514cfbffcc4f8d267a5afeea48e3afe1078e60c3ad8719ab40a756f"
+    },
+    {
+      "path": "project-manifest/layers/0022-pascal-glscene-scene_svn-2003-12-31-GLScene.json",
+      "sha256": "f6f3708aa20f604b187c0b83857808f9e00421555ab84dac8a1b90c73b635c68"
+    },
+    {
+      "path": "project-manifest/layers/0023-pascal-glscene-scene_svn-2003-12-31-GLObjects.json",
+      "sha256": "b740e920ae88c7917e04ab665f6878f670c388381440276708ba834430ed7bb5"
+    },
+    {
+      "path": "project-manifest/layers/0024-pascal-glscene-scene_091-GLObjects.json",
+      "sha256": "975fa88e4b58cdbeba585f26c36b1efe13e5180a62af50cff6f56ca082805859"
+    },
+    {
+      "path": "project-manifest/layers/0025-pascal-glscene-scene_svn-2004-06-30-GLScene.json",
+      "sha256": "3d0db5203117affd683547ffc75d49efc5dd4514b63c48bbcb335b9093e457b7"
+    },
+    {
+      "path": "project-manifest/layers/0026-pascal-glscene-scene_1000714-GLScene.json",
+      "sha256": "ba8536529cf9e1e73ccc979a096bedfcca6724dfd900e8675b1b201c69aa592c"
+    },
+    {
+      "path": "project-manifest/layers/0027-pascal-glscene-scene_svn-2004-06-30-GLObjects.json",
+      "sha256": "47fa3a87e006e725a5ee9334822f5e92726a5616626b42b2883ec82b6f18ae27"
+    },
+    {
+      "path": "project-manifest/layers/0028-pascal-glscene-lifecycle_svn-2003-12-31-GLScene.json",
+      "sha256": "a842e7253ba57244ec53efacb0df85ac743b82f876255d92b3c360e174388044"
+    },
+    {
+      "path": "project-manifest/layers/0029-pascal-glscene-lifecycle_svn-2003-12-31-GLObjects.json",
+      "sha256": "371662202e9a4e410ada335938fbbd99336b10863e3ba144340abd124abdb31e"
+    },
+    {
+      "path": "project-manifest/layers/0030-pascal-glscene-lifecycle_svn-2004-06-30-GLScene.json",
+      "sha256": "ca57437d01184824282f5eb3b200706f80430bdfe6731353d2988c6c46e9ad73"
+    },
+    {
+      "path": "project-manifest/layers/0031-pascal-glscene-lifecycle_1000714-GLScene.json",
+      "sha256": "908dec829d10d4b36ef9364a6d72567c866a7ba166f668f4569a4ba449f7104c"
+    },
+    {
+      "path": "project-manifest/layers/0032-pascal-glscene-data-01_091-GLObjects.json",
+      "sha256": "6f12cf2af2a18cc5215f206cf5eaa36546e6abbb28ccd198f95a567b1dc249e3"
+    },
+    {
+      "path": "project-manifest/layers/0033-pascal-glscene-data-01_091-GLScene.json",
+      "sha256": "37741c5406c2c7468350c9a3c7d76e31ce3bcd36455f303a66a4ffc3b52b0313"
+    },
+    {
+      "path": "project-manifest/layers/0034-pascal-glscene-data-01_1000714-GLScene.json",
+      "sha256": "b68a97a1e9b2326c30923e30b31d7dc81ec6cd82e186ba42f536298e0ad72f7a"
+    },
+    {
+      "path": "project-manifest/layers/0035-pascal-glscene-data-01_svn-2003-12-31-GLObjects.json",
+      "sha256": "6deaad4d081c4d9c7b9a21839666bdbf09bf9877509cb3c879db2de591e032ae"
+    },
+    {
+      "path": "project-manifest/layers/0036-pascal-glscene-data-01_svn-2003-12-31-GLScene.json",
+      "sha256": "a181edb825044e8a7f01b83d578b5476bb55cad497eeec094f183702e4ab3338"
+    },
+    {
+      "path": "project-manifest/layers/0037-pascal-save-replay.json",
+      "sha256": "5bec2577e927f32c8def73e2e98a2f1aa2c328b0cb26e65120bee5a2813e89a9"
+    },
+    {
+      "path": "project-manifest/layers/0038-pascal-map-io.json",
+      "sha256": "0d73102bd9d251706f6599fe48d2ead25fa5f341631c493e31a9e99e49977fdc"
+    },
+    {
+      "path": "project-manifest/layers/0039-pascal-map-loader.json",
+      "sha256": "8b1e237c25eda6c0828533e31fd9e00fb0f6b5b51f277470ef874705a7833d44"
+    },
+    {
+      "path": "project-manifest/layers/0040-pascal-castle-graph.json",
+      "sha256": "4412eab717744ac8d841fc0f41b6da02c49b099e334c3a8e4731dc81bdc0ce41"
+    },
+    {
+      "path": "project-manifest/layers/0041-pascal-castle-import.json",
+      "sha256": "22ec8352fed94a8ab2086a8edef2f7b6065f9913aff3370cfbabd8292dfad106"
+    },
+    {
+      "path": "project-manifest/layers/0042-pascal-castle-presets.json",
+      "sha256": "562c2662ca7eb96e177904fa15e882925bc4381569af115612f4dc20be3685d6"
+    },
+    {
+      "path": "project-manifest/layers/0043-pascal-osw-codecs.json",
+      "sha256": "4fcca2815545280d566f96082fcc4966fc824b5ce7729189ffd61c7978f7f4c0"
+    },
+    {
+      "path": "project-manifest/layers/0044-pascal-osw-graph.json",
+      "sha256": "fa5a5e41965b856157598d9523735a587788119066328ecb77ed87fefb6452f0"
+    },
+    {
+      "path": "project-manifest/layers/0045-pascal-osw-search.json",
+      "sha256": "42c96e849803eac03c390a7bdd900fb6f78ddfbfe4ae24af058a0a66b2334c8d"
+    },
+    {
+      "path": "project-manifest/layers/0046-pascal-osw-indices.json",
+      "sha256": "818244724e056efbba46be093f399afa01ffd67a864168c88a193e7e4a2d91f6"
+    },
+    {
+      "path": "project-manifest/layers/0047-pascal-replay-codecs.json",
+      "sha256": "019b8cc80338c6551dc8a86f25a683eca1e970910a4a9f7c7a1a67eb55c48d76"
+    },
+    {
+      "path": "project-manifest/layers/0048-pascal-map-state.json",
+      "sha256": "724c19b13128bc4acca49ac3f088d3e8595ae32147cd8d28f745ad860207292d"
+    },
+    {
+      "path": "project-manifest/layers/0049-pascal-environment-state.json",
+      "sha256": "1663bcc6db5c2b6e02a4396c330ab34b188ba1264707404b94f87b9a633dee85"
+    },
+    {
+      "path": "project-manifest/layers/0050-pascal-scene-state.json",
+      "sha256": "99787e5d50085c2a087215e5bd35429dfafe885d92cb9edeeba7d36213736d44"
+    },
+    {
+      "path": "project-manifest/layers/0051-pascal-save-extensions.json",
+      "sha256": "5c35a523ea42a66d80b6769e45e6fe4779fe2e2b72ef357d1ee310afdf086fe1"
+    },
+    {
+      "path": "project-manifest/layers/0052-pascal-osw-properties.json",
+      "sha256": "943dae4530159b68213a3d21c8d3e03aec0b596e0a23795e969747c85a23093f"
+    },
+    {
+      "path": "project-manifest/layers/0053-pascal-osw-document.json",
+      "sha256": "7fcff432e2e440d1e2c262289ce1b32321f047a40ab4bd163a2c05ecfb5e3130"
+    },
+    {
+      "path": "project-manifest/layers/0054-pascal-osw-values.json",
+      "sha256": "e510306bb8bfa6bba2195f93d6b5b7b2acc6feaddeee9c643a761102ac3f1483"
+    },
+    {
+      "path": "project-manifest/layers/0055-pascal-player-graph.json",
+      "sha256": "335228e68ef88eda39f036e644e5b6b37d62b8904f7ab478f3b996ce4400f3ec"
+    },
+    {
+      "path": "project-manifest/layers/0056-pascal-save-state.json",
+      "sha256": "2fb8d74ead22f3d15371bb4a591031e7aed58692c076461b67df78daa80b6000"
+    },
+    {
+      "path": "project-manifest/layers/0057-pascal-terrain-mesh.json",
+      "sha256": "893b32ce545e1954a5b1ca3bf2a5f0fbee1b4aba22bc6666f6a27cd5254c7660"
+    },
+    {
+      "path": "project-manifest/layers/0058-pascal-terrain-osw.json",
+      "sha256": "ea8a6109a4e0b89d62fbce69b365e47cfde1a1fa16f009dae8c57aa64e75c243"
+    },
+    {
+      "path": "project-manifest/layers/0059-pascal-typed-state.json",
+      "sha256": "a76bac456669a81883e3da6e61364fe32d00f7ca9d5550000d6e654f5be34ea4"
+    },
+    {
+      "path": "project-manifest/layers/0060-pascal-typed-state.json",
+      "sha256": "8abae93112693a399628f46fbd0e5792b5aa4ddcf78b504d975cc1290ecc0a3c"
+    },
+    {
+      "path": "project-manifest/layers/0061-pascal-typed-state.json",
+      "sha256": "9f97e0c9a42452b5d253472abd42a92babaeef495b5a65d99860cc92f145bc26"
+    },
+    {
+      "path": "project-manifest/layers/0062-pascal-typed-state.json",
+      "sha256": "1e6d5aa898bc21ce1fffabb6d48c52c21bb28756059ed530ac2df57c88caa954"
+    },
+    {
+      "path": "project-manifest/layers/0063-pascal-typed-state.json",
+      "sha256": "4d8fb457b6db3019d5de2c0cce4fca9338bdb6e99ddcd7b967ef4b31b64e2436"
+    },
+    {
+      "path": "project-manifest/layers/0064-pascal-typed-lifecycle.json",
+      "sha256": "4428c61e0d6f697150f664ac0862c92eaa0bcf01aecd8ef0de193fca2f268497"
+    },
+    {
+      "path": "project-manifest/layers/0065-pascal-typed-lifecycle.json",
+      "sha256": "67e85c487bf20f505843b5c474a7d2227bb0e201e232e50e830b6a1f47ee3e22"
+    },
+    {
+      "path": "project-manifest/layers/0066-pascal-typed-lifecycle.json",
+      "sha256": "a628d89f920ceedc7bcf16a9e69212bfa3c32418532a8e0e5f3d50e440565ec0"
+    },
+    {
+      "path": "project-manifest/layers/0067-pascal-schema-state.json",
+      "sha256": "55b046ff5268332c70965bec9d8f43a998ca60b4d763428e92c7fb7d196ac9b8"
+    },
+    {
+      "path": "project-manifest/layers/0068-pascal-schema-state.json",
+      "sha256": "64820d4ef2d4ee387ed4cd734313b0ab50910a7bb26b146a4051e501bec02c67"
+    },
+    {
+      "path": "project-manifest/layers/0069-pascal-serialization-kernels.json",
+      "sha256": "709a284b20c4bfd06d8ebc8c9d318ed27fd97ee93acb789c1c665dd196f94912"
+    },
+    {
+      "path": "project-manifest/layers/0070-pascal-serialization-kernels.json",
+      "sha256": "c0e306d7ef10383cd9a33d441cfb0ea14f3a052dfcd8b0d83710ce8a1be43796"
+    },
+    {
+      "path": "project-manifest/layers/0071-pascal-serialization-kernels.json",
+      "sha256": "9bbe92f85ad275ff7881eb30155635a04ab414a74dadc8eafc754589bdd75123"
+    },
+    {
+      "path": "project-manifest/layers/0072-pascal-serialization-kernels.json",
+      "sha256": "5d7fb92237c6279162f363615b2b249f61e2c9baedef02bd0336f1a6f75ca00b"
+    },
+    {
+      "path": "project-manifest/layers/0073-pascal-serialization-kernels.json",
+      "sha256": "044006e7bda1cd4b56fbf4b359dd33765ca55a2a393415e6c8e48bf8687050d6"
+    },
+    {
+      "path": "project-manifest/layers/0074-pascal-serialization-kernels.json",
+      "sha256": "8f4fc232a4303ebc037584a7e434b0381a34475f47c664f7b4f944a9a6e6cd81"
+    },
+    {
+      "path": "project-manifest/layers/0075-pascal-serialization-kernels.json",
+      "sha256": "939bfab80cc33b161391b6657ee381ef033d67a7ea32311f10448c08dfc468b3"
+    },
+    {
+      "path": "project-manifest/layers/0076-pascal-serialization-kernels.json",
+      "sha256": "b1da65694fb8ca8e0e7e9da80efec77437d28bb4f4684e600aee5e2d16fb908a"
+    },
+    {
+      "path": "project-manifest/layers/0077-pascal-topology-storage.json",
+      "sha256": "9eb68dc7b2d345a03ef8903e14e78ece3caf46d4461fe2b41634112f2de68247"
+    },
+    {
+      "path": "project-manifest/layers/0078-pascal-topology-grid.json",
+      "sha256": "e0e39b1ed5e0c0e24c3a873cc998802e188071d1819055af064805aac36d755a"
+    },
+    {
+      "path": "project-manifest/layers/0079-pascal-topology-paths.json",
+      "sha256": "a3d8d690c12c17b39308d3161c85acf7f3bada5ba9a55fc614e0bf44b1175108"
+    },
+    {
+      "path": "project-manifest/layers/0080-pascal-topology-search.json",
+      "sha256": "245750166721ab507618092ede6fc1e8e120363a9781b1d8278e15704bb5e0d5"
+    },
+    {
+      "path": "project-manifest/layers/0081-pascal-topology-components.json",
+      "sha256": "e0278394eead751fb5eee4c1b7fc6b6cbce321e3356167f0f67cdb2c03a34654"
+    },
+    {
+      "path": "project-manifest/layers/0082-pascal-topology-connectivity.json",
+      "sha256": "039460db1e415c84003e98b34b2f4cb49ae626eea9cd692f4c6a171242aeefd4"
+    },
+    {
+      "path": "project-manifest/layers/0083-pascal-topology-update.json",
+      "sha256": "9caa5b7d2df14b576f6c9006f87bf40b9824c01a62ad887ab1f607b9866dc45b"
+    },
+    {
+      "path": "project-manifest/layers/0084-pascal-topology-contours.json",
+      "sha256": "b0424d523d7b993a66e315d1570b6fb14379a1334989ee0162519b94908d5871"
+    },
+    {
+      "path": "project-manifest/layers/0085-pascal-topology-geometry.json",
+      "sha256": "a33e4e4b9ba1d57cdbf5881a3cf037aff92ec8d910b3a7783ccc4f8ef4582af7"
+    },
+    {
+      "path": "project-manifest/layers/0086-pascal-route-planner.json",
+      "sha256": "4186bd8d1e4bf14c0969da3f4d4784abe9f44d850c6a9508a1bebb752088829b"
+    },
+    {
+      "path": "project-manifest/layers/0087-pascal-route-smoothing.json",
+      "sha256": "b2c0c9d0860cc480bc65efd850733a1ba3952e325263c89f0e9b8ec4d5cd319d"
+    },
+    {
+      "path": "project-manifest/layers/0088-pascal-route-planning.json",
+      "sha256": "117ea9444698f8aec281335de14994d200a3ff961dab03614e1be9c19d568199"
+    },
+    {
+      "path": "project-manifest/layers/0089-pascal-navigation-pool.json",
+      "sha256": "ff6a2f2923efba83ad9f7489d253b3d1457923bff46f4f3529f68b499e5c56a4"
+    },
+    {
+      "path": "project-manifest/layers/0090-pascal-pool-collision.json",
+      "sha256": "e6a59b50ba89f2401d44b6c1207c6692cad0b072f6d35310fba98d4bee8d43a6"
+    },
+    {
+      "path": "project-manifest/layers/0091-pascal-pool-lifecycle.json",
+      "sha256": "706485bff384f121d35aafd4594afd0a229581bcf0ca552c8d1aa090a21b38cd"
+    },
+    {
+      "path": "project-manifest/layers/0092-pascal-worker-queue.json",
+      "sha256": "3a647f3ba2c643a535ea67ebcb255fd85fd4df6841d9b14faaf9e6d99303e4e1"
+    },
+    {
+      "path": "project-manifest/layers/0093-pascal-topology-api.json",
+      "sha256": "3411abb6f5e30c0dfa5aca0a4696e0c77cb498b19aa692735f099de9e4797bc0"
+    },
+    {
+      "path": "project-manifest/layers/0094-pascal-save-tail.json",
+      "sha256": "417dbc140b5a12dc37889d2788a5163cb95f749a75cd5edf68663bb6f28a0757"
+    },
+    {
+      "path": "project-manifest/layers/0095-pascal-save-closure.json",
+      "sha256": "6ed90d1a8b94a79046691e6ddc8223a98cacfbe5f4b5472f1fb6d78c166cf6d9"
+    },
+    {
+      "path": "project-manifest/layers/0096-pascal-group-streams.json",
+      "sha256": "aee46a8443f02ec34aba099686114978d767fb5bfa4ce56248fe9a993c70adbd"
+    },
+    {
+      "path": "project-manifest/layers/0097-pascal-child-streams.json",
+      "sha256": "582e46f34238b1a2e929b1936c486fc40217b192e26c060ccf07f981cbea045f"
+    },
+    {
+      "path": "project-manifest/layers/0098-pascal-state-children.json",
+      "sha256": "082cdab836e90817d3d8418f6817861fd71661245b3839850c1284817fe7e949"
+    },
+    {
+      "path": "project-manifest/layers/0099-pascal-object-writer.json",
+      "sha256": "6db7b9854b558708c401a32df7d14f84f0b4eb6f476174255269cd16330138ff"
+    },
+    {
+      "path": "project-manifest/layers/0100-pascal-bitmap-cpu.json",
+      "sha256": "523a54336bda040ceea0c4e257746f150dc8ca5b0424f32fc2cdf5e239317d24"
+    },
+    {
+      "path": "project-manifest/layers/0101-pascal-bitmap-exchange.json",
+      "sha256": "29399d3ff56c6793627ad8bb325a2c2d9ced6d76d56b8547267055126b7760c6"
+    },
+    {
+      "path": "project-manifest/layers/0102-pascal-mesh-geometry.json",
+      "sha256": "c3f3007c493bcbe20aa8d69d8640c78a4022fe86c6afab35e3c1882eab2bf025"
+    },
+    {
+      "path": "project-manifest/layers/0103-pascal-3ds-support.json",
+      "sha256": "364abc464f0533a1e5cf7fb812563ab3a9767218511cf64ce6e0043252df1f0c"
+    },
+    {
+      "path": "project-manifest/layers/0104-pascal-3ds-payload.json",
+      "sha256": "f03729a1b6d4d39446648fdca7cc79af71d5093c564d5159e17cf36e5d229a31"
+    },
+    {
+      "path": "project-manifest/layers/0105-pascal-3ds-import.json",
+      "sha256": "5917ae2e272213ab6a4b947c7365128a45e2616a6d3c99be0a8a3cec1d3b5daa"
+    },
+    {
+      "path": "project-manifest/layers/0106-pascal-3ds-material.json",
+      "sha256": "75ba8c7cc1e1ba937f650fa45b3edb484354cba1ebe144ede85484801b95e1f0"
+    },
+    {
+      "path": "project-manifest/layers/0107-pascal-3ds-mesh.json",
+      "sha256": "f5279efb16ba95478b1feccf80012e103f24bfc543156016bd50d8481639ec12"
+    },
+    {
+      "path": "project-manifest/layers/0108-pascal-md2-model.json",
+      "sha256": "984447e2ab043a0dee0ade15197e1696949f59c789932e4234402f680caa194f"
+    },
+    {
+      "path": "project-manifest/layers/0109-pascal-lwo-model.json",
+      "sha256": "4a7a5c229728d4a56543ea88683d668d9199727a65915c303152f7af13b3d9ad"
+    },
+    {
+      "path": "project-manifest/layers/0110-pascal-model-assets.json",
+      "sha256": "fb8939d4f5c05e5f11341c296c1171dfe1a366b88a3ceaf0c958179b13d091c8"
+    },
+    {
+      "path": "project-manifest/layers/0111-pascal-vector-lists.json",
+      "sha256": "93e03028788dec0ea93ed7645968783bce9f9a3174b0f36b934426d1e2c02d92"
+    },
+    {
+      "path": "project-manifest/layers/0112-pascal-opengl.json",
+      "sha256": "bc2c769f02a95b01d39619c5daad3b234c69a19c652cff315019b48418e86d06"
+    },
+    {
+      "path": "project-manifest/layers/0113-pascal-script-api.json",
+      "sha256": "91bd6b59bb0b60d18911b58c4c4927ad7a597908b497e18d250da8b2712a01c4"
+    },
+    {
+      "path": "project-manifest/layers/0114-pascal-script-gameplay.json",
+      "sha256": "9f3e19f57d9f7b8a6ed3b6690a2479672e592032951b0967d3c8c2b451fe37f5"
+    },
+    {
+      "path": "project-manifest/layers/0115-pascal-script-numeric.json",
+      "sha256": "b3fa91a47122da88bc720ddebcaa9b171de2a8990dd5c25050e1ca71583289cd"
+    },
+    {
+      "path": "project-manifest/layers/0116-pascal-script-values.json",
+      "sha256": "033b4e0e382fc4c9b0af06bc383c3886ce4793e01d191de43f1d0d8e39173eb8"
+    },
+    {
+      "path": "project-manifest/layers/0117-pascal-regex.json",
+      "sha256": "979d1f9acdb3c1398755b30b9a36da017bc5568872eb3a4c91a4c26bc1215eb0"
+    },
+    {
+      "path": "project-manifest/layers/0118-pascal-environment-colours.json",
+      "sha256": "bbfe9378055da194a7beef85600f85dc0cc96631fe00377cdea4391bacd23e70"
+    },
+    {
+      "path": "project-manifest/layers/0119-pascal-audio-loader.json",
+      "sha256": "98b51ea7dae34aeeef5ab0629ebd801bcf62d69c6d208bdd2a919384ba05112a"
+    },
+    {
+      "path": "project-manifest/layers/0120-pascal-render-settings.json",
+      "sha256": "4d23998dbb118b392ce99143a2cbbb9d9ebebdfbdaf5f98b715fdeb4865bde58"
+    },
+    {
+      "path": "project-manifest/layers/0121-pascal-scene-profiles.json",
+      "sha256": "d6aac28b6ad1a68d5dd8192b3505c0dd20623bbca8b5b7ac5c6707e5068ad634"
+    },
+    {
+      "path": "project-manifest/layers/0122-pascal-scene-resource-parameters.json",
+      "sha256": "9b4ba52d75308d31446de1b5f55c33d53f3f4ed736588e9221ac74170669c7e1"
+    },
+    {
+      "path": "project-manifest/layers/0123-pascal-scene-profile-readers.json",
+      "sha256": "7763fd34ea806a852c06524c3621afb73b635c92bbcbb0f3a32027a5f42a7fbc"
+    },
+    {
+      "path": "project-manifest/layers/0124-pascal-script-object-api-65.json",
+      "sha256": "f5e3d4c5179df096ee1cf43b745f958f98d84dfac3ae844de4507d9024cd7caf"
+    },
+    {
+      "path": "project-manifest/layers/0125-pascal-project-options-66.json",
+      "sha256": "cb1435aad56209e03094a28ef7b88df3905bef918046f55ef6c773b65fb1b68a"
+    },
+    {
+      "path": "project-manifest/layers/0126-pascal-archive-loaders-70.json",
+      "sha256": "12a6ef8d8bbc42e658fec2376d151f73f7f3e670d2bb85e6746ea54e9dde755c"
+    },
+    {
+      "path": "project-manifest/layers/0127-pascal-script-registry-71.json",
+      "sha256": "52c5441773a38d8a735a0a884e51e7c928abf4c59ea70bbf54c461d70e42f086"
+    },
+    {
+      "path": "project-manifest/layers/0128-pascal-group-contacts-73.json",
+      "sha256": "3c899a033f6561706a2fc95125e6f369d4dc2256ffc436510cedf0b7785900bd"
+    },
+    {
+      "path": "project-manifest/layers/0129-pascal-group-producer-74.json",
+      "sha256": "0f81e451f897eb3fcacb5eaa1bf20fbf6db326b6e2b0dd486b71a581a9475312"
+    },
+    {
+      "path": "project-manifest/layers/0130-pascal-contact-geometry-75.json",
+      "sha256": "bd6c3c3690380fef8be06fa0a5cd104aca5a24d512ed879f0d0ee7634740facc"
+    },
+    {
+      "path": "project-manifest/layers/0131-pascal-recovery-queue-76.json",
+      "sha256": "885f5fe9e27009a98ed3ec51fa5e0b238696b0bc03332b8cfdb1d724a1746db0"
+    },
+    {
+      "path": "project-manifest/layers/0132-pascal-native-tools78.json",
+      "sha256": "34485c29597a4a51eefe0419bb4fba8050dabc7517b907fe11ce029e3d688499"
+    },
+    {
+      "path": "project-manifest/layers/0133-pascal-synedit78.json",
+      "sha256": "bdf1065a8c3f03833832ef05e0e9e454c9e9f37890f54306d9efdfa3c72aa274"
+    },
+    {
+      "path": "project-manifest/layers/0134-pascal-script-state-80.json",
+      "sha256": "4b62075de5fba25c186fdca280e59d3efd690abb50b6aa0a5a0ef623464e4903"
+    },
+    {
+      "path": "project-manifest/layers/0135-pascal-script-map-81.json",
+      "sha256": "6860c9cee4cea4f812fcbbe33ade39a07686ccc900bbde9a37392835bd55d571"
+    },
+    {
+      "path": "project-manifest/layers/0136-pascal-asset-libraries-83.json",
+      "sha256": "3dee009e99ece3fde5ec5ec8429425f67dde533ccfa11d2f1120e38113760536"
+    },
+    {
+      "path": "project-manifest/layers/0137-pascal-water-resources-84.json",
+      "sha256": "0c0626b41210a925cb310b9a3c1136b91fe5af7d77baabc365dba87775ca56ad"
+    },
+    {
+      "path": "project-manifest/layers/0138-pascal-texture-users-86.json",
+      "sha256": "460ab0f9dbc7960af44b710633c966747bd732a3785f7d673908c54e1cf0a9d5"
+    },
+    {
+      "path": "project-manifest/layers/0139-pascal-assets-88.json",
+      "sha256": "00ff7a3916189e3be75a272f3c70d2d3e9a1e64fa3e84728610f241b09b72105"
+    },
+    {
+      "path": "project-manifest/layers/0140-pascal-texture-controls-90.json",
+      "sha256": "4b97ccdaa1f04b25b8fc482fd04005e8c6b2e0291bacc5462180915430186d0a"
+    },
+    {
+      "path": "project-manifest/layers/0141-pascal-script-services-91.json",
+      "sha256": "670849488858b022e75827549b1f7fdd08b5f852228ecd9b1a9ccca67aac854d"
+    },
+    {
+      "path": "project-manifest/layers/0142-pascal-terrain-queries-92.json",
+      "sha256": "b161f025141f4860370619116d1f03079984ac13faeaf9da5256096b9c55d33a"
+    },
+    {
+      "path": "project-manifest/layers/0143-pascal-heightfield-cache-93.json",
+      "sha256": "af5bd83101bcc14c4f89ad737e14a0877357b6068674f711de58adcc7ffdc025"
+    },
+    {
+      "path": "project-manifest/layers/0144-pascal-sector-geometry-94.json",
+      "sha256": "4bf1cb93ef7fe8dd2712aa7f916252eaffddfe745e22cd4300a31b3ba3531e60"
+    },
+    {
+      "path": "project-manifest/layers/0145-pascal-gui-scroll-position.json",
+      "sha256": "9cc07a4d203e3f8686e8139df6bb8837261f3babf99e55e92109d40c39c42ae5"
+    },
+    {
+      "path": "project-manifest/layers/0146-pascal-terrain-preparation-96.json",
+      "sha256": "81c1197f0fd2c1d69689d09fd9a85c8003b65368d9d2974bbcb56c6ede744f62"
+    },
+    {
+      "path": "project-manifest/layers/0147-pascal-gui-cursor-scalars.json",
+      "sha256": "3b06cd03ea94b92173851af94c02fe3d808774ea1eba446cfb02003c523acbbd"
+    },
+    {
+      "path": "project-manifest/layers/0148-pascal-fast-script-98.json",
+      "sha256": "b8cf2e3d1735fd6fc13fed4de70b8c09cbc326403fe8f481438bf9850a7ba499"
+    },
+    {
+      "path": "project-manifest/layers/0149-pascal-fast-engine-99.json",
+      "sha256": "8d04ac3df2f817b89eb788bba6d59b60e64471aa7a019605253a1d5db5c077db"
+    },
+    {
+      "path": "project-manifest/layers/0150-pascal-fast-library-97.json",
+      "sha256": "fb72fb338eec239d3173c8dfb74b73060c6824bce3c17c9d7b94ed99ca438684"
+    },
+    {
+      "path": "project-manifest/layers/0151-pascal-fast-engine-100.json",
+      "sha256": "54dd8ce11b14b5a5378914f671d10fabe2da7a2f23cf154be1ac23b3531599ec"
+    },
+    {
+      "path": "project-manifest/layers/0152-pascal-fast-script-98b.json",
+      "sha256": "7ca78d579aaa0890b2c9488977290223963be9f89754b112e7b83c6633abc337"
+    },
+    {
+      "path": "project-manifest/layers/0153-pascal-fast-engine-101.json",
+      "sha256": "fe13247e56960df3c64936e0510b545ca26b03d704da8e760271a87334b15b51"
+    },
+    {
+      "path": "project-manifest/layers/0154-pascal-fast-script-98c.json",
+      "sha256": "2331c676059f3646998ef27f2cf94e3bfac5f0bbfb41bb4a356cbb22df14f60b"
+    },
+    {
+      "path": "project-manifest/layers/0155-pascal-fast-library-100.json",
+      "sha256": "f1918ab158f82ab3267f9f9ecb873496cee37f5b785a81a6fbc5d143c059081c"
+    },
+    {
+      "path": "project-manifest/layers/0156-pascal-fast-track-101.json",
+      "sha256": "dabddae7776da0d6907f3a3e725c672c3167c9e7264d64f9396e7172e8018abd"
+    },
+    {
+      "path": "project-manifest/layers/0157-pascal-fast-script-98d.json",
+      "sha256": "76d5b0887e2fae6a321a18b31dbfb28512df6208b2becc958642e0c1ba9e7922"
+    },
+    {
+      "path": "project-manifest/layers/0158-pascal-fast-script-98e.json",
+      "sha256": "53bdb0c6747524ce9d9466a115cd75d9ea9a0c2e09c1c87d96f26f89f651400f"
+    },
+    {
+      "path": "project-manifest/layers/0159-pascal-fast-script-98f.json",
+      "sha256": "8f7d0cf65bd272518e4e9acf67a9079718699ae013fe5b4fe4a0f90227452939"
+    },
+    {
+      "path": "project-manifest/layers/0160-pascal-fast-script-98g.json",
+      "sha256": "a0638a0b8a46e96e7a22a76e42e21d6f88384b133df3c813fdaf5769eccc52e2"
+    },
+    {
+      "path": "project-manifest/layers/0161-pascal-fast-engine-102.json",
+      "sha256": "a42ce38ac39fe820ba5a262e9a92d7ef40d59303f88b539475bca22db7a28788"
+    },
+    {
+      "path": "project-manifest/layers/0162-pascal-fast-engine-103.json",
+      "sha256": "5c4116bdd531a8cd69928d321a475900628e5e86866461cf19179168379aa42c"
+    },
+    {
+      "path": "project-manifest/layers/0163-pascal-fast-engine-104.json",
+      "sha256": "92b500af368fa4271796eab623183940326b900e1d1e46ed8c8f8950ff5c50d2"
+    },
+    {
+      "path": "project-manifest/layers/0164-pascal-fast-script-98i.json",
+      "sha256": "a146bdbaf6bbf7b03a20f6f163b5b378e6fafb1ca0132b1f4f22ad544f7cc3b4"
+    },
+    {
+      "path": "project-manifest/layers/0165-pascal-fast-script-98j.json",
+      "sha256": "b997f871887767241e05e2f1422d450d312429a67a308ff1c968bd88fe0f6a2e"
+    },
+    {
+      "path": "project-manifest/layers/0166-pascal-fast-engine-105.json",
+      "sha256": "91a821ae38afba913c1714928f68c780e174baf438c6daa4174133b9c4e468c6"
+    },
+    {
+      "path": "project-manifest/layers/0167-pascal-fast-engine-106.json",
+      "sha256": "603f1aa802c373e331714d1a5aa5274c2d695ed9d50fad828a936ed112a5c475"
+    },
+    {
+      "path": "project-manifest/layers/0168-pascal-fast-sysutils-106.json",
+      "sha256": "74cf585f8fb875a87ef70f8ea0121b3ad8ece60b416e175edd82dada1ff4e6e6"
+    },
+    {
+      "path": "project-manifest/layers/0169-pascal-fast-classes-103.json",
+      "sha256": "9f2569692c86d51f62359e442e290356e4060a8f5cf6dfdab0d21915f6f491bf"
+    },
+    {
+      "path": "project-manifest/layers/0170-pascal-fast-script-98k.json",
+      "sha256": "b7fe2b02a69c044b4302dcd7c6d8e1fe2c6fc96c4dee4e149910291e752be79f"
+    },
+    {
+      "path": "project-manifest/layers/0171-pascal-fast-script-98l.json",
+      "sha256": "107af59ca84b6fa7af4e313e4f9b0269d19b72a883c86e743cce22d6c6aa1861"
+    },
+    {
+      "path": "project-manifest/layers/0172-pascal-vcl-107.json",
+      "sha256": "8002c6c0574617f23a1efd999676dd19c05a99729a80a702a226a4e6e2589194"
+    },
+    {
+      "path": "project-manifest/layers/0173-pascal-fast-script-98m.json",
+      "sha256": "c323f3e88a75de85b177730832140ec1a15b16efa02ba4a3ff1a3042c3a5b2e8"
+    },
+    {
+      "path": "project-manifest/layers/0174-pascal-fast-vcl-109.json",
+      "sha256": "6dccc64170d75094ac448efbe529caf44a471d7359c42b7041a7d122f532dbc5"
+    },
+    {
+      "path": "project-manifest/layers/0175-pascal-fast-rtl-108.json",
+      "sha256": "22e20ce52ed4350c37fddee26e24d5073631ba9e3603ae09315d35e4fc7ec8b4"
+    },
+    {
+      "path": "project-manifest/layers/0176-pascal-vcl-107.json",
+      "sha256": "430ede1b4414e515782b62322401cb29959916f5b6fff62370509af8d4fe31e0"
+    },
+    {
+      "path": "project-manifest/layers/0177-pascal-fast-vcl-111.json",
+      "sha256": "7287a5ad283e72d8ba56bbdd01bfe5bda3a337161a811227fac98326090d363a"
+    },
+    {
+      "path": "project-manifest/layers/0178-pascal-fast-script-98o.json",
+      "sha256": "892eaefd433cb049d651c636d62347f629a9ed4ee8057b120173ea39f9a98528"
+    },
+    {
+      "path": "project-manifest/layers/0179-pascal-fast-script-98p.json",
+      "sha256": "499d39fef1388ff44342c54e1ecd374c9b8f6e618147bee07934bc0aff15961e"
+    },
+    {
+      "path": "project-manifest/layers/0180-pascal-fast-script-98q.json",
+      "sha256": "2a8304398dae657c8a7574e60e1e43f40a115f31a9c2fb578f3dc068f8a51e4f"
+    },
+    {
+      "path": "project-manifest/layers/0181-pascal-fast-script-98r.json",
+      "sha256": "46dcc6d50b9c7885a7e49a02da0f40e9bedb3153ad04e112ad432c3bcbf25c3a"
+    },
+    {
+      "path": "project-manifest/layers/0182-pascal-fast-script-98s.json",
+      "sha256": "3de00ebfe9e6b79376b4fe007aec72f733bc31f47059aefab7a4390871eb8c92"
+    },
+    {
+      "path": "project-manifest/layers/0183-pascal-fast-script-98t.json",
+      "sha256": "f53396b04fdb25090fcd9b094ac6d69dfbfd0f55082062e4534ac36b994ed85a"
+    },
+    {
+      "path": "project-manifest/layers/0184-pascal-vcl-107.json",
+      "sha256": "b3b18e33356b85a51612a1ae739b883902d312389636895085d3f0827d12e451"
+    },
+    {
+      "path": "project-manifest/layers/0185-pascal-fast-vcl-113.json",
+      "sha256": "435919c75f0577fcbfdc3550eed7a5b5e5e06690820372d893a0381da8b3336a"
+    },
+    {
+      "path": "project-manifest/layers/0186-pascal-fast-script-98u.json",
+      "sha256": "7235e89e9333e4a04b73596c26e611b089599905caa3884252e82fa39729cee0"
+    },
+    {
+      "path": "project-manifest/layers/0187-pascal-fast-tnt-112.json",
+      "sha256": "fb95a28bcbb509c23937d7d82e9ccd3b4bf44b058ec6ea0600b99861780e46c2"
+    },
+    {
+      "path": "project-manifest/layers/0188-pascal-fast-script-98w.json",
+      "sha256": "bcb1fa4d0bf94d9a952f74617f73e421c986eeff97e396bdb8aacc173b10e9b9"
+    },
+    {
+      "path": "project-manifest/layers/0189-pascal-fast-classes-115.json",
+      "sha256": "8ac8c9d85853dfbadd6df50d6ae7db6ed7ad72a538a533b3fd13d407360691e2"
+    },
+    {
+      "path": "project-manifest/layers/0190-pascal-fast-script-98x.json",
+      "sha256": "f78cbed441d5f1ad828558867341cd6101c369fc4be4fd74930d4b15366c869f"
+    },
+    {
+      "path": "project-manifest/layers/0191-pascal-fast-script-98y.json",
+      "sha256": "8f8892957d161bfe158a8b9e9c99f0a8db9d278badc57e9b34431b64124fad00"
+    },
+    {
+      "path": "project-manifest/layers/0192-pascal-fast-tnt-112.json",
+      "sha256": "2a75501d22c2bd38afe46e850421967dbb4631471441612ecad173e5f2ff9bf4"
+    },
+    {
+      "path": "project-manifest/layers/0193-pascal-vcl-107.json",
+      "sha256": "860ef6160cee336ce3098399d744e07eacda95f1e70b7269f63b9c8cca3dc829"
+    },
+    {
+      "path": "project-manifest/layers/0194-pascal-fast-vcl-117.json",
+      "sha256": "a44c6de128e9b29814737444336a70dedf462d0ae04911121d2b65f56b8a382e"
+    },
+    {
+      "path": "project-manifest/layers/0195-pascal-fast-vcl-120.json",
+      "sha256": "0c01594e5c70af7faa475660a8af69dfea1bff7c148501fe66dce29d896a3367"
+    },
+    {
+      "path": "project-manifest/layers/0196-pascal-fast-script-98z.json",
+      "sha256": "c60bfe5f0a7b4fe3ef76428e971ab42b1a7bd871ce5e163c90350caaf6d24377"
+    },
+    {
+      "path": "project-manifest/layers/0197-pascal-vcl-121.json",
+      "sha256": "92869d81ec8c97b89a919c169b891313e48653f3fc06be81e6fad27d26deb79c"
+    },
+    {
+      "path": "project-manifest/layers/0198-pascal-fast-tnt-112.json",
+      "sha256": "a901f981d5cb16f3ee1345e1536a0afc124a5e0062b96e83eb8973f12b32c331"
+    },
+    {
+      "path": "project-manifest/layers/0199-pascal-fast-script-98aa.json",
+      "sha256": "5d0a2b6cc1d339cfe64152f3a8e576ead8673a48ffd0752f078e90d94f27ece4"
+    },
+    {
+      "path": "project-manifest/layers/0200-pascal-fast-rtl-123.json",
+      "sha256": "92591d2c540c2a1d1324e7bd1975865a555133412b63a37c99fc29c8cb5c6542"
+    },
+    {
+      "path": "project-manifest/layers/0201-pascal-fast-tnt-112.json",
+      "sha256": "c80e4fe7adb1167de76310970f4c9ad213db39d846ad2f5cb65220111aae8bf4"
+    },
+    {
+      "path": "project-manifest/layers/0202-pascal-synedit78.json",
+      "sha256": "5eb4b1fc090a88bf91fb0c1eb965e64b54752aa3fbc7d9a7ad241b967c00cae7"
+    },
+    {
+      "path": "project-manifest/layers/0203-pascal-vcl-121.json",
+      "sha256": "e02cf1ed4e07c6e56b57d8804b4ff4716ba7b944f48fa73cb2d3143657a83a27"
+    },
+    {
+      "path": "project-manifest/layers/0204-pascal-fast-rtl-128.json",
+      "sha256": "0093b42380e796134e10a9da62dc32a14b86d1fb9680e083af208f86608b9ff8"
+    },
+    {
+      "path": "project-manifest/layers/0205-pascal-fast-script-98ab.json",
+      "sha256": "1ee7ab615163308b9859b5ac383489a38b4f10d97eaad64fd8fc25894b4f7279"
+    },
+    {
+      "path": "project-manifest/layers/0206-pascal-fast-script-98ac.json",
+      "sha256": "7f46b213ac76d78b6a8d731908bd9ba89cf93a8e7adb41ee81942f4d1c302f77"
+    },
+    {
+      "path": "project-manifest/layers/0207-pascal-vcl-127.json",
+      "sha256": "5bbe7b1bd7e07e1a27748dc6cecedbcdda9ecfa38448fdd4f7b4962acbad35fc"
+    },
+    {
+      "path": "project-manifest/layers/0208-pascal-fast-vcl-129.json",
+      "sha256": "866d9d366534a942eda944e8b4d4b1c2fa89b5c091482de98e9424406fd69ce0"
+    },
+    {
+      "path": "project-manifest/layers/0209-pascal-fast-rtl-123.json",
+      "sha256": "6d8eb28e87556d6a116983af6fda288ba7bd9bb6cd94d4f3db34e56449b1c91c"
+    },
+    {
+      "path": "project-manifest/layers/0210-pascal-fast-rtl-123.json",
+      "sha256": "cce83d3c58e4d138c7821132885a7eb61e08b9cbb9823c06fe8e5d18fbd61e2a"
+    },
+    {
+      "path": "project-manifest/layers/0211-pascal-fast-script-98ac.json",
+      "sha256": "35038bb1cc04b38e2e90edf3bfc85b9547166a2029b58816af3fee3dea9ff338"
+    },
+    {
+      "path": "project-manifest/layers/0212-pascal-vcl-130.json",
+      "sha256": "c173b60358033d0c890819c8baf73b3a788d85cc99605b75102e54ac7ff0ba28"
+    },
+    {
+      "path": "project-manifest/layers/0213-pascal-fast-rtl-123.json",
+      "sha256": "dbf6c20de6cc46c2f5d37690c27f6dc430c86b036e573f8d084c554ed4e9d0d0"
+    },
+    {
+      "path": "project-manifest/layers/0214-pascal-network-sckt-20261115.json",
+      "sha256": "e91aadc4af9faf1109b84f84b8125741d0e54cc3b8c53fcd82a5bf2021c0a760"
+    },
+    {
+      "path": "project-manifest/layers/0215-pascal-network-indy-20261115.json",
+      "sha256": "2fa995c62a400fc7b3ebcd98ff7f9b27b01793efa154563bd80100ff152e2763"
+    },
+    {
+      "path": "project-manifest/layers/0216-pascal-fast-tnt-112.json",
+      "sha256": "273c1403b503a9c276d53593fbe3e3c5389239bcea399b26617ff4138ea3d16e"
+    },
+    {
+      "path": "project-manifest/layers/0217-pascal-fast-tnt-112.json",
+      "sha256": "78d8c3fbf0ea7e5d7d587a01d8cfe26fdad5958e5266d2a39f48bd09c979cbf1"
+    },
+    {
+      "path": "project-manifest/layers/0218-pascal-fast-rtl-123.json",
+      "sha256": "5a744fd01e2d235aaf7cca1459dc2480961b2972e1c021f377af06f198017451"
+    },
+    {
+      "path": "project-manifest/layers/0219-pascal-vcl-133.json",
+      "sha256": "f150cb6aeb020dbd6ea6331188140d894ff4e760ca8b7f8f24d011825c0a5002"
+    },
+    {
+      "path": "project-manifest/layers/0220-pascal-vcl-136.json",
+      "sha256": "d60354cd371e336cba9800521991fb1543c2bb53196611ea5dbc21466a0021a0"
+    },
+    {
+      "path": "project-manifest/layers/0221-pascal-glscene-scene_1000714-GLScene.json",
+      "sha256": "8a02825b9c2786ea0dbd9d597b9a308d4490f7bd378934e11d51aa1558773ef7"
+    },
+    {
+      "path": "project-manifest/layers/0222-pascal-fast-tnt-112.json",
+      "sha256": "c7c79f1624371de44c97ba5ad778c67498e11e5a2a05bbbd5e790d1beb471952"
+    },
+    {
+      "path": "project-manifest/layers/0223-pascal-glscene-effects-153.json",
+      "sha256": "17858230b9094ab4c5691e951edb1771690a97715c47f78a944c59a8b75fa3d3"
+    },
+    {
+      "path": "project-manifest/layers/0224-pascal-fast-lens-137.json",
+      "sha256": "986d07222caec53a1e2fc066a1da3dfd8d6a304d2ce957c5f5cb3d2a391ab6eb"
+    },
+    {
+      "path": "project-manifest/layers/0225-pascal-fast-script-98af.json",
+      "sha256": "c79b05bb7c2df6137b53bfb4ab4d2328e0969586d2916e36dca54dd2834f81fc"
+    },
+    {
+      "path": "project-manifest/layers/0226-pascal-vcl-136.json",
+      "sha256": "c2812caabd0ac740c888ffabb5aa0ce64aa078dab2174489e2cea174283e773a"
+    },
+    {
+      "path": "project-manifest/layers/0227-pascal-vcl-142.json",
+      "sha256": "9e6a062688cf32ae454565b9aa0067403b323d460320a4baefa7de76f9478502"
+    },
+    {
+      "path": "project-manifest/layers/0228-pascal-glscene-behaviours-156.json",
+      "sha256": "a340b3989a62516b6c97e2824b892745548d16c05d88d070d26093b0c1c052e7"
+    },
+    {
+      "path": "project-manifest/layers/0229-pascal-fast-script-98af.json",
+      "sha256": "df52f927984080c82ee7665c7141bfb994b61853a3e8336136488dd5e9679968"
+    },
+    {
+      "path": "project-manifest/layers/0230-pascal-glscene-sound-159.json",
+      "sha256": "2a988be536451b5644e39993becd1488a3766007b91c7b3c790371fcbfba91b3"
+    },
+    {
+      "path": "project-manifest/layers/0231-pascal-ui-synedit-20261116c.json",
+      "sha256": "c76a6409c7c9d7fbf77bc72a548e246df672b7d77a676138591a2f63bd2ca87b"
+    },
+    {
+      "path": "project-manifest/layers/0232-pascal-fast-tnt-112.json",
+      "sha256": "fe2ea00285c27b8f97f20ee583a37cfdc9f1856effb6b9c46d6a85492c8cc66a"
+    },
+    {
+      "path": "project-manifest/layers/0233-pascal-synedit78.json",
+      "sha256": "b5f635e2074ac6c36db0ff9c4569034f5aab1ee35cbf3855f80d46dbee42bdd0"
+    },
+    {
+      "path": "project-manifest/layers/0234-pascal-object-life-20261116.json",
+      "sha256": "eb9b5f85b9be0a72b076ab1c5e9c234b610f964c18c04bd3ca092c2f465e64a9"
+    },
+    {
+      "path": "project-manifest/layers/0235-pascal-fast-rtl-123.json",
+      "sha256": "59d4327d93f43a4d8910c31c9289c03ec441bd349fbf908b90347f0d3ecd7117"
+    },
+    {
+      "path": "project-manifest/layers/0236-pascal-terra-rtl-20261116.json",
+      "sha256": "a66426f300b633b46c6bdb347f9c1c4567e25d8c3b64cd7eb9a0f01f142d1a0e"
+    },
+    {
+      "path": "project-manifest/layers/0237-pascal-fast-rtl-123.json",
+      "sha256": "3a092fe8abf74ac4d6881eb43107187aaf427d5a5cdc36a06b32cd43f0319ed7"
+    },
+    {
+      "path": "project-manifest/layers/0238-pascal-fast-rtl-123.json",
+      "sha256": "1949e54e06c9f3f5b33527fe467e1fe87f3ff14aaf7a263cdd347350e31a7c2f"
+    },
+    {
+      "path": "project-manifest/layers/0239-pascal-vcl-142.json",
+      "sha256": "575ffbb116718ecbbb1cd1e29eee3e15218fb852ab5631f04e68456b978cd015"
+    },
+    {
+      "path": "project-manifest/layers/0240-pascal-vcl-142.json",
+      "sha256": "8b01e527e183b9df174996a97726469872f0db0262f3c25720c11a019ebff2dd"
+    },
+    {
+      "path": "project-manifest/layers/0241-pascal-vcl-142.json",
+      "sha256": "177d1d68943edf697330c30fbc9307381ce9f9d06c6782d74c2c95a71ef83af8"
+    },
+    {
+      "path": "project-manifest/layers/0242-pascal-terra-libraries-20261116.json",
+      "sha256": "259604dddf05e81d38b5263d84a1efeaaf9e13405f1d832fd793330f44c0eb1e"
+    },
+    {
+      "path": "project-manifest/layers/0243-pascal-terra-libraries-20261116.json",
+      "sha256": "bae7561c36b7966bd1a4c154f749ec89deee4f0c01ebc82d8eebe9f3062a0842"
+    },
+    {
+      "path": "project-manifest/layers/0244-pascal-vcl-142.json",
+      "sha256": "628ab3fa65403a2a2e67a261d44237610a13f5cdc32b8c46f263819e93c62c93"
+    },
+    {
+      "path": "project-manifest/layers/0245-pascal-vcl-142.json",
+      "sha256": "ae53a32fa09c15ef1b50debad2f132e6a493253415299f601960a8816860393a"
+    },
+    {
+      "path": "project-manifest/layers/0246-pascal-rtl-core-20261116.json",
+      "sha256": "f0fa67cdb3e11385b22b3ccded08a97c459e09bec233e8d83da995cebb18eac9"
+    },
+    {
+      "path": "project-manifest/layers/0247-pascal-script-diagnostics.json",
+      "sha256": "232bf8153083b690284102e18288e92e1cfb767ec2d9e943a3b40e8b51795281"
+    },
+    {
+      "path": "project-manifest/layers/0248-pascal-game-object-handles-20261116.json",
+      "sha256": "f8dd4aa0f29b8096d5d563e2be17beae0c898c1e2d15f973c5636a6e0a727728"
+    },
+    {
+      "path": "project-manifest/layers/0249-pascal-state-machine-handles-20261116.json",
+      "sha256": "f314a64c59374a986436152211bffc2636a622b8f3d4aaec7dbe749aa36d9dec"
+    },
+    {
+      "path": "project-manifest/layers/0250-pascal-state-machine-services-20261116.json",
+      "sha256": "ebe0162554f735ea6c95f0c2cdc67cefcdf47d51e009f8fdfff5a405b52cb940"
+    },
+    {
+      "path": "project-manifest/layers/0251-pascal-game-ambient-sound-20261116.json",
+      "sha256": "ce354afea672c8e799bc448c0c18e67cf522db592909ae7858f5c5e956188fe1"
+    },
+    {
+      "path": "project-manifest/layers/0252-pascal-game-sound-properties-20261116.json",
+      "sha256": "8fa90f6b842c6a52916d89165a9822e5368b52b2b5531d416d96c376c05d2791"
+    },
+    {
+      "path": "project-manifest/layers/0253-pascal-game-sound-factors-20261116.json",
+      "sha256": "1a4f461d1bade61885a3299b0ccc93f9da53774988e910cb92d8f921cafe7d31"
+    },
+    {
+      "path": "project-manifest/layers/0254-pascal-game-ambient-handles-20261116.json",
+      "sha256": "bc020b9aa9f1ea8193c309bbec2a10a1c8ee1a078080f07593527b92265b369b"
+    },
+    {
+      "path": "project-manifest/layers/0255-pascal-game-sound-modes-20261116.json",
+      "sha256": "38cde4c3088830b2d095f7c824263d6bc43a585572dad0af6716504348e2ab79"
+    },
+    {
+      "path": "project-manifest/layers/0256-pascal-game-script-arrays-20261116.json",
+      "sha256": "124bf6d77f8c94b01033e178f31fd01964067b8773c13429843784742e56f2e1"
+    },
+    {
+      "path": "project-manifest/layers/0257-pascal-game-array-vectors-20261116.json",
+      "sha256": "c4fcc55af25d30c89e5ec515d8e6fe1a3679e4b73aab49d23b755d2be5e023fc"
+    },
+    {
+      "path": "project-manifest/layers/0258-pascal-game-sound-unload-20261116.json",
+      "sha256": "671659e521c7df779fed361092bb0360221bff5a9d14d06b50db8e91382ba0b1"
+    },
+    {
+      "path": "project-manifest/layers/0259-pascal-game-lan-client-20261116.json",
+      "sha256": "ad48b288937843e691f864c516805ea12dd79eee4f6a38c04f1e16df58dc8210"
+    },
+    {
+      "path": "project-manifest/layers/0260-pascal-game-record-sync-20261116.json",
+      "sha256": "69fd4262d6915ce63bf5775d384921a81ad86213987729f0c45ef50495964167"
+    },
+    {
+      "path": "project-manifest/layers/0261-pascal-snd-ambient-20261116.json",
+      "sha256": "5bed6f22b0541c05e6179efe63bb1e66f40a1bdbca067cf43768674fdf2271a2"
+    },
+    {
+      "path": "project-manifest/layers/0262-pascal-game-object-raycast-20261116.json",
+      "sha256": "0f50ce9af13cf36681b2ba080734758b2617cfc80d8680dd584ccbcc19386bb9"
+    },
+    {
+      "path": "project-manifest/layers/0263-pascal-lan-select-20261116.json",
+      "sha256": "49b3af726e17a539d98ee612ad29d5667cb814ae7046271874a324c0b5dedb26"
+    },
+    {
+      "path": "project-manifest/layers/0264-pascal-camera-directions-20261116.json",
+      "sha256": "c16aaee83fde13fb96fc655f509caae11fb74925ac2416150db2f25b8f06f94a"
+    },
+    {
+      "path": "project-manifest/layers/0265-pascal-camera-scalars-a-20261116.json",
+      "sha256": "b35202007e4a42d28f883876174bd5175d27685e7e9db3621e88bdc65b88be5b"
+    },
+    {
+      "path": "project-manifest/layers/0266-pascal-camera-depth-dof-20261116.json",
+      "sha256": "6e96233390896737525170ca606b20c7b63bfdf3f5effcfc76d2d869fe315a2a"
+    },
+    {
+      "path": "project-manifest/layers/0267-pascal-camera-info-records-20261116.json",
+      "sha256": "207e918dea504ed5c637d772cd4ae11d0bbc27a796cfcb9b90c6f85c36d82002"
+    },
+    {
+      "path": "project-manifest/layers/0268-pascal-camera-focal-scene-20261116.json",
+      "sha256": "c2c663030a302a46ebcf2c004554b2c5a1cdb83dad76f9d6b8c8809e1692f589"
+    },
+    {
+      "path": "project-manifest/layers/0269-pascal-camera-mark-20261116.json",
+      "sha256": "719113b78fa9a2913e665f7b5f153ba403ba9d04b6325d28226849a579e75f8b"
+    },
+    {
+      "path": "project-manifest/layers/0270-pascal-camera-controls-20261116.json",
+      "sha256": "3ec567e65e13160f8a94c32617f32a3acdddc576030f00a2f5d417784d4ce1c6"
+    },
+    {
+      "path": "project-manifest/layers/0271-pascal-camera-track-controls-20261116.json",
+      "sha256": "4c0362cc7428a115a28724fee7e8be2241b9dd8ac03547142336fcd6c06903df"
+    },
+    {
+      "path": "project-manifest/layers/0272-pascal-camera-track-list-20261116.json",
+      "sha256": "76db400de9c2b3567ce541429925451a9ba6603c15a1df1061ecf8b1cbb45f74"
+    },
+    {
+      "path": "project-manifest/layers/0273-pascal-camera-track-smoothing-20261116.json",
+      "sha256": "75871514ecfa1cb610d78aa1d40c3b79e205659e9b7cf41fa1a2cc1a8cf783a3"
+    },
+    {
+      "path": "project-manifest/layers/0274-pascal-camera-track-smooth-api-20261116.json",
+      "sha256": "7d8b4629a3c474d650daa635074f1ba4ee0ca9a6f0e25086196fbc43eef230b3"
+    },
+    {
+      "path": "project-manifest/layers/0275-pascal-lan-client-records-20261116.json",
+      "sha256": "ed6f0a0805fa2e610a32c65a0c636ccce788916b90a6d4ecd3d22fd7fc8e90eb"
+    },
+    {
+      "path": "project-manifest/layers/0276-pascal-camera-elastic-api-20261116.json",
+      "sha256": "0a5367665f65b8db654c6fb8d185a32bcae6c49f30fd4dfab0c1115cb0296b4d"
+    },
+    {
+      "path": "project-manifest/layers/0277-pascal-camera-track-fog-extras-20261116.json",
+      "sha256": "77651ca4242d36592c4263cdf25613ab271b2c94c1e42c97b2174f7a27fff29e"
+    },
+    {
+      "path": "project-manifest/layers/0278-pascal-state-machine-library-iteration-20261116.json",
+      "sha256": "98c0282fb2d5243c6ddf03fff05f0bcdc8e16f5e9775c2bdd95832b6614430bd"
+    },
+    {
+      "path": "project-manifest/layers/0279-pascal-state-machine-neighbor-api-20261116.json",
+      "sha256": "6031749f187c6149ea1b1e32ade58b13c90fefa6762c8b96db3049b35c93ed14"
+    },
+    {
+      "path": "project-manifest/layers/0280-pascal-lan-game-session-20261116.json",
+      "sha256": "c62ee5dc3eb1bdba96e74f2e9ab92960932530e037152cc8af1ef52cd916f588"
+    }
+  ]
+}

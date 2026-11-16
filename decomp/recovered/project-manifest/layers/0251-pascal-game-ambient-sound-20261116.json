@@ -1,0 +1,1363 @@
+{
+  "claim": "Exact borrowed game ambient sound script properties; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "AmbientProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "18c97cf97f9f23f4986712a2df789b69d0ec4e3f58a187717b004934f51197d1",
+      "file_offset": 2861940,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "18c97cf97f9f23f4986712a2df789b69d0ec4e3f58a187717b004934f51197d1",
+        "compiled_va": 4227140,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "18c97cf97f9f23f4986712a2df789b69d0ec4e3f58a187717b004934f51197d1",
+        "native_va": 7059316,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227156,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 7059332,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227161,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7059337,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadCurrentRange",
+      "name": "GetSndAmbientThreadCurrentRange",
+      "size": 25,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059316
+    },
+    {
+      "baseline_sha256": "0165aa1269aa9918511c8aaa3106ddb4bcc3f02e1cdf4026be0a2cc4b96e3d9a",
+      "file_offset": 2861648,
+      "indexed_bytes": 21,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0165aa1269aa9918511c8aaa3106ddb4bcc3f02e1cdf4026be0a2cc4b96e3d9a",
+        "compiled_va": 4227168,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "0165aa1269aa9918511c8aaa3106ddb4bcc3f02e1cdf4026be0a2cc4b96e3d9a",
+        "native_va": 7059024,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227183,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7059039,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227185,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 7059041,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadLoop",
+      "name": "GetSndAmbientThreadLoop",
+      "size": 21,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059024
+    },
+    {
+      "baseline_sha256": "d7234d34e131aa38d3a803d752986ae825aaec8d26fd0dad2c2c16745d137bbb",
+      "file_offset": 2861600,
+      "indexed_bytes": 21,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d7234d34e131aa38d3a803d752986ae825aaec8d26fd0dad2c2c16745d137bbb",
+        "compiled_va": 4227192,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "d7234d34e131aa38d3a803d752986ae825aaec8d26fd0dad2c2c16745d137bbb",
+        "native_va": 7058976,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227207,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7058991,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227209,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 7058993,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadMute",
+      "name": "GetSndAmbientThreadMute",
+      "size": 21,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7058976
+    },
+    {
+      "baseline_sha256": "520755bcc2fb32f763dd74350a3113b985aeb0d2e3e5f72989211367e992de06",
+      "file_offset": 2861552,
+      "indexed_bytes": 21,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "520755bcc2fb32f763dd74350a3113b985aeb0d2e3e5f72989211367e992de06",
+        "compiled_va": 4227216,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "520755bcc2fb32f763dd74350a3113b985aeb0d2e3e5f72989211367e992de06",
+        "native_va": 7058928,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227231,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7058943,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227233,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 7058945,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadPause",
+      "name": "GetSndAmbientThreadPause",
+      "size": 21,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7058928
+    },
+    {
+      "baseline_sha256": "3277feae26eefc8cc89bc01470a96a7e83530c9ff0e797f9efe5c5f367fdc4fb",
+      "file_offset": 2861504,
+      "indexed_bytes": 21,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3277feae26eefc8cc89bc01470a96a7e83530c9ff0e797f9efe5c5f367fdc4fb",
+        "compiled_va": 4227240,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "3277feae26eefc8cc89bc01470a96a7e83530c9ff0e797f9efe5c5f367fdc4fb",
+        "native_va": 7058880,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227255,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7058895,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227257,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 7058897,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadPriority",
+      "name": "GetSndAmbientThreadPriority",
+      "size": 21,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7058880
+    },
+    {
+      "baseline_sha256": "6ba8e23e372cd75e348777bbff26e4f264cf126c84a14362f4c4b42fc4af1179",
+      "file_offset": 2861908,
+      "indexed_bytes": 30,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6ba8e23e372cd75e348777bbff26e4f264cf126c84a14362f4c4b42fc4af1179",
+        "compiled_va": 4227264,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "6ba8e23e372cd75e348777bbff26e4f264cf126c84a14362f4c4b42fc4af1179",
+        "native_va": 7059284,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227290,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "10",
+            "native_target": 7059310,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadRanges",
+      "name": "GetSndAmbientThreadRanges",
+      "size": 30,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059284
+    },
+    {
+      "baseline_sha256": "286b6eb75f1653193874db75d4f1d17e5708817b449b716fa03691c3c0959c64",
+      "file_offset": 2861264,
+      "indexed_bytes": 19,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "286b6eb75f1653193874db75d4f1d17e5708817b449b716fa03691c3c0959c64",
+        "compiled_va": 4227296,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "286b6eb75f1653193874db75d4f1d17e5708817b449b716fa03691c3c0959c64",
+        "native_va": 7058640,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227309,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7058653,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 19
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSetPlaying",
+      "name": "GetSndAmbientThreadSetPlaying",
+      "size": 19,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7058640
+    },
+    {
+      "baseline_sha256": "c935f7a6c2ea5a18e33df9dd8b7c5f4601c14ae3d3b6b408e7d6bb830665ba00",
+      "file_offset": 2861800,
+      "indexed_bytes": 32,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c935f7a6c2ea5a18e33df9dd8b7c5f4601c14ae3d3b6b408e7d6bb830665ba00",
+        "compiled_va": 4227316,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          3,
+          2,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "c935f7a6c2ea5a18e33df9dd8b7c5f4601c14ae3d3b6b408e7d6bb830665ba00",
+        "native_va": 7059176,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227335,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7059195,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227340,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7059200,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 32
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundDelay",
+      "name": "GetSndAmbientThreadSoundDelay",
+      "size": 32,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059176
+    },
+    {
+      "baseline_sha256": "d332a0decc9c8bc8c0718c5ca9f1cb63ba4688f2fabca2ba7385bc2b80089d9f",
+      "file_offset": 2861752,
+      "indexed_bytes": 21,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d332a0decc9c8bc8c0718c5ca9f1cb63ba4688f2fabca2ba7385bc2b80089d9f",
+        "compiled_va": 4227348,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "d332a0decc9c8bc8c0718c5ca9f1cb63ba4688f2fabca2ba7385bc2b80089d9f",
+        "native_va": 7059128,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227363,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7059143,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227365,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 7059145,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundFrequency",
+      "name": "GetSndAmbientThreadSoundFrequency",
+      "size": 21,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059128
+    },
+    {
+      "baseline_sha256": "8b8e1f09109ed5d6853504c8036730e014f8b7d781fb288329b20c3145445623",
+      "file_offset": 2861696,
+      "indexed_bytes": 32,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8b8e1f09109ed5d6853504c8036730e014f8b7d781fb288329b20c3145445623",
+        "compiled_va": 4227372,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          3,
+          2,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "8b8e1f09109ed5d6853504c8036730e014f8b7d781fb288329b20c3145445623",
+        "native_va": 7059072,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227391,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7059091,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227396,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7059096,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 32
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadSoundVolume",
+      "name": "GetSndAmbientThreadSoundVolume",
+      "size": 32,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059072
+    },
+    {
+      "baseline_sha256": "e937293531fbce3eef3dc5c8546882362242268d0cb0c1d8a9c769f292846fc8",
+      "file_offset": 2861856,
+      "indexed_bytes": 21,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e937293531fbce3eef3dc5c8546882362242268d0cb0c1d8a9c769f292846fc8",
+        "compiled_va": 4227404,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "e937293531fbce3eef3dc5c8546882362242268d0cb0c1d8a9c769f292846fc8",
+        "native_va": 7059232,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227419,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7059247,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227421,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 7059249,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "AmbientSoundCallbacks.GetSndAmbientThreadUseRanges",
+      "name": "GetSndAmbientThreadUseRanges",
+      "size": 21,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059232
+    },
+    {
+      "baseline_sha256": "ee92f482a5074a43ef50f0abcaa96279fb686038be54db0e71bd37d77714b0b9",
+      "file_offset": 2861968,
+      "indexed_bytes": 20,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ee92f482a5074a43ef50f0abcaa96279fb686038be54db0e71bd37d77714b0b9",
+        "compiled_va": 4227428,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "ee92f482a5074a43ef50f0abcaa96279fb686038be54db0e71bd37d77714b0b9",
+        "native_va": 7059344,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227444,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 7059360,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadCurrentRange",
+      "name": "SetSndAmbientThreadCurrentRange",
+      "size": 20,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059344
+    },
+    {
+      "baseline_sha256": "a450f2956289f931f450bffac9a7f930bf36f7214cae13e3a18fd64db38381ad",
+      "file_offset": 2861624,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "cde34c507a520112dabca1e8a047cf681e4cdf3e9309b39b79375bd099c9cb6c",
+        "compiled_va": 4227448,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "a450f2956289f931f450bffac9a7f930bf36f7214cae13e3a18fd64db38381ad",
+        "native_va": 7059000,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227466,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7059018,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dea61700",
+            "native_target": 8609064,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadLoop",
+      "name": "SetSndAmbientThreadLoop",
+      "size": 22,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059000
+    },
+    {
+      "baseline_sha256": "abdc6c33bb63545de4b736424a4e428af19325ee11641102a0f474ab74a2a3af",
+      "file_offset": 2861576,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5c01a3ef5e530ec462935eece14bb605fcd2094f4ab82731d116b8b9da75973f",
+        "compiled_va": 4227472,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "abdc6c33bb63545de4b736424a4e428af19325ee11641102a0f474ab74a2a3af",
+        "native_va": 7058952,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227490,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7058970,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226576,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f6a61700",
+            "native_target": 8609040,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadMute",
+      "name": "SetSndAmbientThreadMute",
+      "size": 22,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7058952
+    },
+    {
+      "baseline_sha256": "4cf2ddeac793e8d89805225a69fe467d0dd280f0ba949f36df0f0dd2edebfcaf",
+      "file_offset": 2861528,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3e9bf514b9e170436475e235db1f317fb7b1e7f429e4e57bf94bd7f62d319630",
+        "compiled_va": 4227496,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "4cf2ddeac793e8d89805225a69fe467d0dd280f0ba949f36df0f0dd2edebfcaf",
+        "native_va": 7058904,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227514,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7058922,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226636,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b2a71700",
+            "native_target": 8609180,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadPause",
+      "name": "SetSndAmbientThreadPause",
+      "size": 22,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7058904
+    },
+    {
+      "baseline_sha256": "ebae0d74cf688acb7f0d9095c3a2737207a99daa311fe2753c438d43f389dd55",
+      "file_offset": 2861480,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "61253899112bdc94bc997e54a475aec91f186eaf26b8472eefeb53b650bdc083",
+        "compiled_va": 4227520,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "ebae0d74cf688acb7f0d9095c3a2737207a99daa311fe2753c438d43f389dd55",
+        "native_va": 7058856,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227538,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7058874,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "faa71700",
+            "native_target": 8609204,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadPriority",
+      "name": "SetSndAmbientThreadPriority",
+      "size": 22,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7058856
+    },
+    {
+      "baseline_sha256": "6195261d262b72357a753e305ccf00ed89cde51763cc2a744ad6956bf59e0c11",
+      "file_offset": 2861880,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6195261d262b72357a753e305ccf00ed89cde51763cc2a744ad6956bf59e0c11",
+        "compiled_va": 4227544,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "6195261d262b72357a753e305ccf00ed89cde51763cc2a744ad6956bf59e0c11",
+        "native_va": 7059256,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227566,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c",
+            "native_target": 7059278,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadRanges",
+      "name": "SetSndAmbientThreadRanges",
+      "size": 26,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059256
+    },
+    {
+      "baseline_sha256": "6df1d871b0db75515ef634d51474b620c48f904065f8cd9cb4adcaaf2e462d77",
+      "file_offset": 2862012,
+      "indexed_bytes": 19,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "541589b6177e6ad078b4c89ccb071d7b910b4a6a3353ddab1322ca1dc712764c",
+        "compiled_va": 4227572,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "6df1d871b0db75515ef634d51474b620c48f904065f8cd9cb4adcaaf2e462d77",
+        "native_va": 7059388,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227587,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 7059403,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226756,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "21b31700",
+            "native_target": 8612588,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 19
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadResetCurrentDelay",
+      "name": "SetSndAmbientThreadResetCurrentDelay",
+      "size": 19,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059388
+    },
+    {
+      "baseline_sha256": "e83a09ac835378c1505f0cb5de2d68c8cd12be32f7ce3cbccaa90a5d57935388",
+      "file_offset": 2860992,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "55e98f2d168427fcaf2a8541fecfddd828b1fcb7ac51c160e934a7d09164f583",
+        "compiled_va": 4227592,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "e83a09ac835378c1505f0cb5de2d68c8cd12be32f7ce3cbccaa90a5d57935388",
+        "native_va": 7058368,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227614,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c",
+            "native_target": 7058390,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226816,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fab01700",
+            "native_target": 8611024,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSetPlaying",
+      "name": "SetSndAmbientThreadSetPlaying",
+      "size": 26,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7058368
+    },
+    {
+      "baseline_sha256": "3beb43748eff7509f7e5bc783f227583a4fb593dd725d9ec4dd731639b45af15",
+      "file_offset": 2861776,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "836fa0fc4e6411063e0f6c1d2cf93fb456bf3c9ed38c52d5b0a9e8f9113dff49",
+        "compiled_va": 4227620,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "3beb43748eff7509f7e5bc783f227583a4fb593dd725d9ec4dd731639b45af15",
+        "native_va": 7059152,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227638,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7059170,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226884,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "86941700",
+            "native_target": 8604520,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundDelay",
+      "name": "SetSndAmbientThreadSoundDelay",
+      "size": 22,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059152
+    },
+    {
+      "baseline_sha256": "0d5dccdb2090531ea5242f3211df152c9119494dc57d18529d92f06503aaa660",
+      "file_offset": 2861728,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7545dd60e213d75b04b35b7f3aa800d34d0c83c56d9e39ed23da29cf2c4ea152",
+        "compiled_va": 4227644,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "0d5dccdb2090531ea5242f3211df152c9119494dc57d18529d92f06503aaa660",
+        "native_va": 7059104,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227662,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7059122,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226952,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fa941700",
+            "native_target": 8604588,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundFrequency",
+      "name": "SetSndAmbientThreadSoundFrequency",
+      "size": 22,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059104
+    },
+    {
+      "baseline_sha256": "55546c35c2108ec733b12cb5bfbf07db0acb4086ea1ffe2c3fec22c3808b082a",
+      "file_offset": 2861672,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "733632b00c53ea54dcee850f3c8c1c5860b36cb577e54e4043d10a63582f3c7e",
+        "compiled_va": 4227668,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "55546c35c2108ec733b12cb5bfbf07db0acb4086ea1ffe2c3fec22c3808b082a",
+        "native_va": 7059048,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227686,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7059066,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227012,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "82951700",
+            "native_target": 8604668,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadSoundVolume",
+      "name": "SetSndAmbientThreadSoundVolume",
+      "size": 22,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059048
+    },
+    {
+      "baseline_sha256": "4482aed6ccc61e8de8bef10902b329da6f0e8ddc4a35b64ce9efb19061a06062",
+      "file_offset": 2861832,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "68c4029b9760935cbb0f24ee225db42921ba327371ca11db2fc0c96a39bdfcad",
+        "compiled_va": 4227692,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "4482aed6ccc61e8de8bef10902b329da6f0e8ddc4a35b64ce9efb19061a06062",
+        "native_va": 7059208,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227710,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7059226,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227080,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "aab31700",
+            "native_target": 8612548,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "AmbientSoundCallbacks.SetSndAmbientThreadUseRanges",
+      "name": "SetSndAmbientThreadUseRanges",
+      "size": 22,
+      "unit": "AmbientSoundCallbacks",
+      "va": 7059208
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-ambient-sound-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "AmbientProbe.dll",
+  "source_directory": "pascal-game-ambient-sound-20261116",
+  "sources": [
+    {
+      "path": "pascal-game-ambient-sound-20261116/AmbientProbe.dpr",
+      "sha256": "b66c978cb2cca1b782186ad656255ce490e84123d0c2a2d279a1bbcbe5f5fcdf"
+    },
+    {
+      "path": "pascal-game-ambient-sound-20261116/AmbientSoundCallbacks.pas",
+      "sha256": "b2ae7334b4ef8b830019d4ce0556aceaa433964a8f9271b686fcfbcb6fb42eb0"
+    }
+  ]
+}

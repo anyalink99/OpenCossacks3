@@ -1,0 +1,205 @@
+{
+  "claim": "Exact terrain mask snapshot over borrowed generator grids; source-edit and behavior checks pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ScriptProbe98z.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "111bb85ca87cf2368009e0cc9fd550e5636e8b94eb3352fcad9b93863a1f729a",
+      "file_offset": 3283568,
+      "indexed_bytes": 88,
+      "instructions": 39,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8e03e084f2803f7ed95a96525aaa1c117f34b7038588108de0639097f8a1ff51",
+        "compiled_va": 4268160,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          6,
+          5,
+          2,
+          2,
+          2,
+          1,
+          2,
+          6,
+          5,
+          2,
+          2,
+          2,
+          1,
+          2,
+          6,
+          3,
+          3,
+          1,
+          6,
+          3,
+          3,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "111bb85ca87cf2368009e0cc9fd550e5636e8b94eb3352fcad9b93863a1f729a",
+        "native_va": 7480944,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4212140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fb44ceff",
+            "native_target": 4221820,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268243,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3c",
+            "native_target": 7481027,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e744ceff",
+            "native_target": 4221820,
+            "offset": 33,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268239,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "24",
+            "native_target": 7481023,
+            "offset": 42,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268206,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "df",
+            "native_target": 7480990,
+            "offset": 78,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268186,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c7",
+            "native_target": 7480970,
+            "offset": 82,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 88
+      },
+      "map_symbol": "TerrainMask98.TTerrainMask98.SnapshotMask",
+      "name": "TTerrainMask98.SnapshotMask",
+      "size": 88,
+      "unit": "TerrainMask98",
+      "va": 7480944
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "fast-script-98z",
+  "origin": "recovered_pascal",
+  "output_image": "ScriptProbe98z.dll",
+  "source_directory": "pascal-fast-script-98z",
+  "sources": [
+    {
+      "path": "pascal-fast-script-98y/ScriptProbe98y.dpr",
+      "sha256": "3938da33b1a05218a82b264dbba99357001b10ce5dd356e513a9328bc5b0c254"
+    },
+    {
+      "path": "pascal-fast-script-98y/TerrainSlope98.pas",
+      "sha256": "ee3d4f44ae7913c5afc779960c5f0d856551270cc54dee0bee986412e39d2cd3"
+    },
+    {
+      "path": "pascal-fast-script-98z/ScriptProbe98z.dpr",
+      "sha256": "c5adbdd1aa6ba40ce1b1821ad69b6b3dc900b1b8c30ae39c229b7f30e9c863e3"
+    },
+    {
+      "path": "pascal-fast-script-98z/TerrainMask98.pas",
+      "sha256": "1640c313dd79af49ee4c7fd86e43ace0123520381e8b1d58fd6d86551b5d7ac4"
+    },
+    {
+      "path": "pascal-script-map-81/MapProbe81.dpr",
+      "sha256": "c5cc454ce256e74f4430e6f50773e63114b026fd14be3931b68c90b4e593daff"
+    },
+    {
+      "path": "pascal-script-map-81/ScriptMap81.pas",
+      "sha256": "d181335f03f8089bdee74eec517f9b81c85b18a0de22025f16d6a0552ca793e4"
+    },
+    {
+      "path": "pascal-script-map-81/ScriptMapGlobals81.pas",
+      "sha256": "1e0d3949bf003b76e3ab09b36d44c2296d84272a56e36b6ee85685ed7be589cc"
+    },
+    {
+      "path": "pascal-script-map-81/ScriptMapNative81.pas",
+      "sha256": "980f4bf39d92c06d467991bd294e149737c8daf0203d155a2bf5378f24499dc4"
+    },
+    {
+      "path": "pascal-script-map-81/ScriptMapTypes81.pas",
+      "sha256": "8220bf50c8212f6a62255ce4ef273e7320b1823345a5bbd8f48d3b2d20cfb621"
+    }
+  ],
+  "unit_directories": [
+    "pascal-script-map-81",
+    "pascal-fast-script-98y"
+  ]
+}

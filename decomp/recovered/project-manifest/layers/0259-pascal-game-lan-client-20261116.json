@@ -1,0 +1,941 @@
+{
+  "claim": "Exact borrowed LAN public client ID wrappers; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "LanProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "9c61a156e3580df9779c1e6a466cbc032e738350e9c35d7b1b8a0896fe2d12cc",
+      "file_offset": 2639512,
+      "indexed_bytes": 54,
+      "instructions": 18,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ac265b37e90aa3a77f08f1b2b3c1965033efc1bcc05751f2779999929589269f",
+        "compiled_va": 4227572,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          3,
+          5,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          3,
+          5,
+          2,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "9c61a156e3580df9779c1e6a466cbc032e738350e9c35d7b1b8a0896fe2d12cc",
+        "native_va": 6836888,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a4060800",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1520f3ff",
+            "native_target": 5993152,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227619,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "18",
+            "native_target": 6836935,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "90060800",
+            "native_target": 7362884,
+            "offset": 24,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226576,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "87e2f2ff",
+            "native_target": 5977420,
+            "offset": 41,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227622,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 6836938,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 54
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientIndexByClientID",
+      "name": "LanPublicServerGetClientIndexByClientID",
+      "size": 54,
+      "unit": "LanClient",
+      "va": 6836888
+    },
+    {
+      "baseline_sha256": "f09d741d72b23d7147abf4ba45809fb3916d288a6ea70b968471f0d7978adb4d",
+      "file_offset": 2639568,
+      "indexed_bytes": 54,
+      "instructions": 18,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f0d3b2d7fa09c69a03832df48d872043f4b02b149ec4e8664f2e0e948075ff52",
+        "compiled_va": 4227628,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          3,
+          3,
+          5,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          3,
+          5,
+          2,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "f09d741d72b23d7147abf4ba45809fb3916d288a6ea70b968471f0d7978adb4d",
+        "native_va": 6836944,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6c060800",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dd1ff3ff",
+            "native_target": 5993152,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227675,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "18",
+            "native_target": 6836991,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "58060800",
+            "native_target": 7362884,
+            "offset": 24,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226636,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7fe2f2ff",
+            "native_target": 5977468,
+            "offset": 41,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227678,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 6836994,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 54
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientIndexByClientNick",
+      "name": "LanPublicServerGetClientIndexByClientNick",
+      "size": 54,
+      "unit": "LanClient",
+      "va": 6836944
+    },
+    {
+      "baseline_sha256": "9aa556c163722513407c3f5d56dc1bb119321ce2899e3642b04755537e15ac49",
+      "file_offset": 2638412,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "789f7e154b4546807f5365e6331ecffa96c6dbeaa91e65ef286e2bd5e7e0f3f0",
+        "compiled_va": 4227684,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "9aa556c163722513407c3f5d56dc1bb119321ce2899e3642b04755537e15ac49",
+        "native_va": 6835788,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "40040000",
+            "native_target": 6836888,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226756,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72ffffff",
+            "native_target": 6835664,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientGamesPlayedByClientID",
+      "name": "LanPublicServerGetClientGamesPlayedByClientID",
+      "size": 22,
+      "unit": "LanClient",
+      "va": 6835788
+    },
+    {
+      "baseline_sha256": "e966dd50b52b79c34935d7754112b7777335eabe4973876817235e6f0edb969c",
+      "file_offset": 2638560,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "692a23cb23fdbb8b9bc373f4481ab8578f77d5b4a0a276cd1eed8ee08b4e3ed9",
+        "compiled_va": 4227708,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "e966dd50b52b79c34935d7754112b7777335eabe4973876817235e6f0edb969c",
+        "native_va": 6835936,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ac030000",
+            "native_target": 6836888,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226824,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72ffffff",
+            "native_target": 6835812,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientGamesWinByClientID",
+      "name": "LanPublicServerGetClientGamesWinByClientID",
+      "size": 22,
+      "unit": "LanClient",
+      "va": 6835936
+    },
+    {
+      "baseline_sha256": "500eb674a05bb052ec264905fa84510be3ae4196ac0e0939f40a19808094bf5e",
+      "file_offset": 2638056,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b2178b2b49b2862f764b2da3e89796fd901ad54e7ba01ef343b49d5febf8692d",
+        "compiled_va": 4227732,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "500eb674a05bb052ec264905fa84510be3ae4196ac0e0939f40a19808094bf5e",
+        "native_va": 6835432,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a4050000",
+            "native_target": 6836888,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226892,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72ffffff",
+            "native_target": 6835308,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientScoreByClientID",
+      "name": "LanPublicServerGetClientScoreByClientID",
+      "size": 22,
+      "unit": "LanClient",
+      "va": 6835432
+    },
+    {
+      "baseline_sha256": "23e1b059509dd2c2783cfcae0f3ac0622b395c03d444ad22821d26d1abcf37aa",
+      "file_offset": 2639044,
+      "indexed_bytes": 22,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2941a56ee454e1bf0c5b1c1e9d3643d78876f992691b5e34f68cb3335c83e5c1",
+        "compiled_va": 4227756,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "23e1b059509dd2c2783cfcae0f3ac0622b395c03d444ad22821d26d1abcf37aa",
+        "native_va": 6836420,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c8010000",
+            "native_target": 6836888,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226960,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5effffff",
+            "native_target": 6836276,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientPingtimeByClientID",
+      "name": "LanPublicServerGetClientPingtimeByClientID",
+      "size": 22,
+      "unit": "LanClient",
+      "va": 6836420
+    },
+    {
+      "baseline_sha256": "c7da6762af2dd0d3529ed9c9f04e2a813f61b72a1128c322d9808053ef0ab9cb",
+      "file_offset": 2637780,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "36b2e565463a7d376335c702e6414ea2b15a941effd242af232224760feb07de",
+        "compiled_va": 4227780,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          1,
+          3,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "c7da6762af2dd0d3529ed9c9f04e2a813f61b72a1128c322d9808053ef0ab9cb",
+        "native_va": 6835156,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b8060000",
+            "native_target": 6836888,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227028,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6affffff",
+            "native_target": 6835028,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientCountryByClientID",
+      "name": "LanPublicServerGetClientCountryByClientID",
+      "size": 26,
+      "unit": "LanClient",
+      "va": 6835156
+    },
+    {
+      "baseline_sha256": "8d440f02db4c637390ca62e64925be37d3d6f1097d34b8e7526c50d0ccf68b21",
+      "file_offset": 2638872,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "aa9248b94e22572e95499d2bceab76db88b387b7c7e55c130a5501642b1db73d",
+        "compiled_va": 4227808,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          1,
+          3,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "8d440f02db4c637390ca62e64925be37d3d6f1097d34b8e7526c50d0ccf68b21",
+        "native_va": 6836248,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "74020000",
+            "native_target": 6836888,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227096,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6affffff",
+            "native_target": 6836120,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientInfoByClientID",
+      "name": "LanPublicServerGetClientInfoByClientID",
+      "size": 26,
+      "unit": "LanClient",
+      "va": 6836248
+    },
+    {
+      "baseline_sha256": "beba49d1d5046b547f1ba202e82ae65584ec8fe803a072c97689346febdeedd2",
+      "file_offset": 2637468,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7d0ce776fc8ca0d08f172caf4c3028bf7b1cceeabbffa8ef84e1b080cb4ac6c4",
+        "compiled_va": 4227836,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          3,
+          1,
+          5,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "beba49d1d5046b547f1ba202e82ae65584ec8fe803a072c97689346febdeedd2",
+        "native_va": 6834844,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ec070000",
+            "native_target": 6836888,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227300,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "46ffffff",
+            "native_target": 6834680,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientInfoToParserByClientID",
+      "name": "LanPublicServerGetClientInfoToParserByClientID",
+      "size": 26,
+      "unit": "LanClient",
+      "va": 6834844
+    },
+    {
+      "baseline_sha256": "f78fe8bacd91fe969ed192bf0efb9722442a568ebdc498413d6912dce4a2c39c",
+      "file_offset": 2638716,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "97374c43bee88fd6ba98c9a9a689fb1af01471de3525ee6cb45fe079a1bc1ec6",
+        "compiled_va": 4227864,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          1,
+          3,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "f78fe8bacd91fe969ed192bf0efb9722442a568ebdc498413d6912dce4a2c39c",
+        "native_va": 6836092,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "10030000",
+            "native_target": 6836888,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227164,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "66ffffff",
+            "native_target": 6835960,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientLastGamePlayedByClientID",
+      "name": "LanPublicServerGetClientLastGamePlayedByClientID",
+      "size": 26,
+      "unit": "LanClient",
+      "va": 6836092
+    },
+    {
+      "baseline_sha256": "e06fad20634b26a720fa99bdd3ba9957b752381237084bb5c78dadf6bfea4232",
+      "file_offset": 2637624,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c8d63b8dff486e1b94af9fef8e706c60fada8f93368b2e48a86150d9344adaa3",
+        "compiled_va": 4227892,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          1,
+          3,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "e06fad20634b26a720fa99bdd3ba9957b752381237084bb5c78dadf6bfea4232",
+        "native_va": 6835000,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "54070000",
+            "native_target": 6836888,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227232,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6affffff",
+            "native_target": 6834872,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientNickByClientID",
+      "name": "LanPublicServerGetClientNickByClientID",
+      "size": 26,
+      "unit": "LanClient",
+      "va": 6835000
+    },
+    {
+      "baseline_sha256": "090520cce85e76c37023629a12613dcdb2f85f011d13004680cd73d1ae485df2",
+      "file_offset": 2639232,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e09bac76079a6bb4fdd0aa8f7027a40dc65b4d185bb3466b0605d398afbeab58",
+        "compiled_va": 4227920,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          3,
+          1,
+          5,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "090520cce85e76c37023629a12613dcdb2f85f011d13004680cd73d1ae485df2",
+        "native_va": 6836608,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227368,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "78010000",
+            "native_target": 6837000,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227436,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "46ffffff",
+            "native_target": 6836444,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "LanClient.LanPublicServerGetSessionInfoToParserByClientID",
+      "name": "LanPublicServerGetSessionInfoToParserByClientID",
+      "size": 26,
+      "unit": "LanClient",
+      "va": 6836608
+    },
+    {
+      "baseline_sha256": "25732350a1cd0d6c737f1b3d97a20badf612b2739bea0d8f87f07e62ad84a5dc",
+      "file_offset": 2638248,
+      "indexed_bytes": 38,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d4fc464f223320c01e2ea0c8ef738ae0535dc737c44717118584c72f79fabdd5",
+        "compiled_va": 4227948,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          5,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "25732350a1cd0d6c737f1b3d97a20badf612b2739bea0d8f87f07e62ad84a5dc",
+        "native_va": 6835624,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4227572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d4040000",
+            "native_target": 6836888,
+            "offset": 24,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227504,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "36ffffff",
+            "native_target": 6835456,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "map_symbol": "LanClient.LanPublicServerGetClientStatesByClientID",
+      "name": "LanPublicServerGetClientStatesByClientID",
+      "size": 38,
+      "unit": "LanClient",
+      "va": 6835624
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-lan-client-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "LanProbe.dll",
+  "source_directory": "pascal-game-lan-client-20261116",
+  "sources": [
+    {
+      "path": "pascal-game-lan-client-20261116/LanClient.pas",
+      "sha256": "70e685924b199d78781787025334ff2538054cf569c76be79d68c7af2e15c8ab"
+    },
+    {
+      "path": "pascal-game-lan-client-20261116/LanProbe.dpr",
+      "sha256": "e3841f54393745e67706f3faa2d3f861b4f989a99bcd33e921b058e78bda6a30"
+    }
+  ]
+}

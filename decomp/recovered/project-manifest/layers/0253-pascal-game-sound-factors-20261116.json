@@ -1,0 +1,270 @@
+{
+  "claim": "Exact borrowed game sound manager factors; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "SoundProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "cff1a0ce21ce37fc0b89fc44701a7c44cecc14c976b6c80ab206c899e91856cc",
+      "file_offset": 2865564,
+      "indexed_bytes": 29,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "73a6949353667081d194520a07d9e2ad9a0512c62718bdc35b0ac479a5159e97",
+        "compiled_va": 4226840,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          5,
+          3,
+          6,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "cff1a0ce21ce37fc0b89fc44701a7c44cecc14c976b6c80ab206c899e91856cc",
+        "native_va": 7062940,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9d930400",
+            "native_target": 7362884,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226576,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "678e1700",
+            "native_target": 8606748,
+            "offset": 21,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29
+      },
+      "map_symbol": "SoundFactors.SetSoundManagerHeightFactor",
+      "name": "SetSoundManagerHeightFactor",
+      "size": 29,
+      "unit": "SoundFactors",
+      "va": 7062940
+    },
+    {
+      "baseline_sha256": "c906d6504bc1adf91fee07e5ad6c22c8d0d94614d76c8a653590c0f60ae8ffd9",
+      "file_offset": 2865596,
+      "indexed_bytes": 29,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "249bbc0fd9607eec3265a5cfb4a33a18e3ff09e246c30d6d84b0b100b34fd31a",
+        "compiled_va": 4226872,
+        "instruction_sizes": [
+          1,
+          5,
+          3,
+          6,
+          5,
+          3,
+          1,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "c906d6504bc1adf91fee07e5ad6c22c8d0d94614d76c8a653590c0f60ae8ffd9",
+        "native_va": 7062972,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "82930400",
+            "native_target": 7362884,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226644,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "288e1700",
+            "native_target": 8606712,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29
+      },
+      "map_symbol": "SoundFactors.GetSoundManagerHeightFactor",
+      "name": "GetSoundManagerHeightFactor",
+      "size": 29,
+      "unit": "SoundFactors",
+      "va": 7062972
+    },
+    {
+      "baseline_sha256": "b0b6a8e709e74c9055ec5f1b64135026b669305ab6c7ca5229261512519a8ecf",
+      "file_offset": 2865628,
+      "indexed_bytes": 29,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7f6ddd1f1f3d0dac93d0d1ab4bc9c144559977830e42461316603d0e9e843bc9",
+        "compiled_va": 4226904,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          5,
+          3,
+          6,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "b0b6a8e709e74c9055ec5f1b64135026b669305ab6c7ca5229261512519a8ecf",
+        "native_va": 7063004,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5d930400",
+            "native_target": 7362884,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "678e1700",
+            "native_target": 8606812,
+            "offset": 21,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29
+      },
+      "map_symbol": "SoundFactors.SetSoundManagerScaleFactor",
+      "name": "SetSoundManagerScaleFactor",
+      "size": 29,
+      "unit": "SoundFactors",
+      "va": 7063004
+    },
+    {
+      "baseline_sha256": "b3a793ef400433951c202586922475769c0387bc39d111841827fe52568a6d5d",
+      "file_offset": 2865660,
+      "indexed_bytes": 29,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3f0520141c96d399306dd5ff5facaee8afa3256bdccb0591c706a480b23794f6",
+        "compiled_va": 4226936,
+        "instruction_sizes": [
+          1,
+          5,
+          3,
+          6,
+          5,
+          3,
+          1,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "b3a793ef400433951c202586922475769c0387bc39d111841827fe52568a6d5d",
+        "native_va": 7063036,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "42930400",
+            "native_target": 7362884,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226776,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "288e1700",
+            "native_target": 8606776,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29
+      },
+      "map_symbol": "SoundFactors.GetSoundManagerScaleFactor",
+      "name": "GetSoundManagerScaleFactor",
+      "size": 29,
+      "unit": "SoundFactors",
+      "va": 7063036
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-sound-factors-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "SoundProbe.dll",
+  "source_directory": "pascal-game-sound-factors-20261116",
+  "sources": [
+    {
+      "path": "pascal-game-sound-factors-20261116/SoundFactors.pas",
+      "sha256": "36bd21adcf673e489c5a9de76e9944285d0733d5b52ccbc3bb6ad18c7a1dc0e6"
+    },
+    {
+      "path": "pascal-game-sound-factors-20261116/SoundProbe.dpr",
+      "sha256": "2fcb4495e3a66ac319eb9d54b71bb6214ac5a8b25312c8ef818c90e689418b7c"
+    }
+  ]
+}

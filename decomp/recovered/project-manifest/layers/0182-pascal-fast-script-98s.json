@@ -1,0 +1,351 @@
+{
+  "claim": "Exact pattern grid tag reader and enabled adapter; 2 source bodies, borrowed real grid types and accepted map setter binding; behavior/full-image edit checks deferred by current user fast-recovery scope",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ScriptProbe98s.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "3cfa742c7bb542c826d7061756e92ef8efcab955d375c15f491467c3ed9eb7de",
+      "file_offset": 3491064,
+      "indexed_bytes": 111,
+      "instructions": 52,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3cfa742c7bb542c826d7061756e92ef8efcab955d375c15f491467c3ed9eb7de",
+        "compiled_va": 4268172,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          3,
+          2,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "3cfa742c7bb542c826d7061756e92ef8efcab955d375c15f491467c3ed9eb7de",
+        "native_va": 7688440,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268196,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7688464,
+            "offset": 20,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268276,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4c",
+            "native_target": 7688544,
+            "offset": 27,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268209,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7688477,
+            "offset": 33,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268276,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3f",
+            "native_target": 7688544,
+            "offset": 40,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268225,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7688493,
+            "offset": 49,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268276,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2f",
+            "native_target": 7688544,
+            "offset": 56,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268239,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7688507,
+            "offset": 63,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268276,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "21",
+            "native_target": 7688544,
+            "offset": 70,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268250,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7688518,
+            "offset": 74,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268268,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7688536,
+            "offset": 92,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 111
+      },
+      "map_symbol": "TerrainPatternTags98.TTerrainPatternTags98.Tag",
+      "name": "TTerrainPatternTags98.Tag",
+      "size": 111,
+      "unit": "TerrainPatternTags98",
+      "va": 7688440
+    },
+    {
+      "baseline_sha256": "8311f30e1384df1f0b2a119ca7e28bba1531df692e3f02273341613cd0860296",
+      "file_offset": 3491176,
+      "indexed_bytes": 62,
+      "instructions": 27,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e8b998fb981e1aebac7f08438a0dcb2735c16b08fbe48acec4875178667d65ca",
+        "compiled_va": 4268284,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          3,
+          1,
+          3,
+          3,
+          2,
+          6,
+          2,
+          2,
+          3,
+          2,
+          6,
+          2,
+          2,
+          3,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "8311f30e1384df1f0b2a119ca7e28bba1531df692e3f02273341613cd0860296",
+        "native_va": 7688552,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268315,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7688583,
+            "offset": 27,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268330,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7688598,
+            "offset": 42,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268048,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "65fc0000",
+            "native_target": 7753220,
+            "offset": 51,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 62
+      },
+      "map_symbol": "TerrainPatternTags98.TTerrainPatternTags98.SetEnabled",
+      "name": "TTerrainPatternTags98.SetEnabled",
+      "size": 62,
+      "unit": "TerrainPatternTags98",
+      "va": 7688552
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "fast-script-98s",
+  "origin": "recovered_pascal",
+  "output_image": "ScriptProbe98s.dll",
+  "source_directory": "pascal-fast-script-98s",
+  "sources": [
+    {
+      "path": "pascal-fast-script-98s/ScriptProbe98s.dpr",
+      "sha256": "56875cca60a96d0e57305ce4685c4b81551fb9b7efd0fad7feb9262edc721bba"
+    },
+    {
+      "path": "pascal-fast-script-98s/TerrainPatternTags98.pas",
+      "sha256": "3f3e9cf1aa9ede32d996c682a0d136cb2fd387da79ca247040d2bad8925ea21c"
+    },
+    {
+      "path": "pascal-script-map-81/MapProbe81.dpr",
+      "sha256": "c5cc454ce256e74f4430e6f50773e63114b026fd14be3931b68c90b4e593daff"
+    },
+    {
+      "path": "pascal-script-map-81/ScriptMap81.pas",
+      "sha256": "d181335f03f8089bdee74eec517f9b81c85b18a0de22025f16d6a0552ca793e4"
+    },
+    {
+      "path": "pascal-script-map-81/ScriptMapGlobals81.pas",
+      "sha256": "1e0d3949bf003b76e3ab09b36d44c2296d84272a56e36b6ee85685ed7be589cc"
+    },
+    {
+      "path": "pascal-script-map-81/ScriptMapNative81.pas",
+      "sha256": "980f4bf39d92c06d467991bd294e149737c8daf0203d155a2bf5378f24499dc4"
+    },
+    {
+      "path": "pascal-script-map-81/ScriptMapTypes81.pas",
+      "sha256": "8220bf50c8212f6a62255ce4ef273e7320b1823345a5bbd8f48d3b2d20cfb621"
+    }
+  ],
+  "unit_directories": [
+    "pascal-script-map-81"
+  ]
+}

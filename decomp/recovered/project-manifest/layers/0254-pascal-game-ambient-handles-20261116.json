@@ -1,0 +1,275 @@
+{
+  "claim": "Exact borrowed ambient sound handle services; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "AmbientProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "768eecfa8888ce8ff554b2ef40664c6cb717c847d0e51f559e50a788df3ce88e",
+      "file_offset": 2861284,
+      "indexed_bytes": 43,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5f50669ce421c5cadf0696537e05f69e0363faf3bb5529c33c13333eb2c2507b",
+        "compiled_va": 4226816,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          4,
+          2,
+          2,
+          2,
+          5,
+          3,
+          5,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "768eecfa8888ce8ff554b2ef40664c6cb717c847d0e51f559e50a788df3ce88e",
+        "native_va": 7058660,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "58a40400",
+            "native_target": 7362884,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226834,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 7058678,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226855,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "15",
+            "native_target": 7058699,
+            "offset": 17,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "49a40400",
+            "native_target": 7362884,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226756,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a14d0500",
+            "native_target": 7406244,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "89ad1700",
+            "native_target": 8610452,
+            "offset": 35,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 43
+      },
+      "map_symbol": "AmbientHandles.GetSndAmbientThreadHandleByName",
+      "name": "GetSndAmbientThreadHandleByName",
+      "size": 43,
+      "unit": "AmbientHandles",
+      "va": 7058660
+    },
+    {
+      "baseline_sha256": "757bf60919d63c7d0d591936cec0d0611025265a8578874a2a4a2745a63bc63f",
+      "file_offset": 2861424,
+      "indexed_bytes": 54,
+      "instructions": 25,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3aa7dee72e04aac9d4cb7b2c14cf0632514e42eae1406f30013909354ebe3396",
+        "compiled_va": 4226860,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          2,
+          2,
+          3,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "757bf60919d63c7d0d591936cec0d0611025265a8578874a2a4a2745a63bc63f",
+        "native_va": 7058800,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226904,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "20",
+            "native_target": 7058844,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226576,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ad981700",
+            "native_target": 8605236,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226891,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 7058831,
+            "offset": 26,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226906,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 7058846,
+            "offset": 30,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226636,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72a91700",
+            "native_target": 8609548,
+            "offset": 38,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226906,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 7058846,
+            "offset": 43,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 54
+      },
+      "map_symbol": "AmbientHandles.SetSndAmbientThreadActiveSoundByName",
+      "name": "SetSndAmbientThreadActiveSoundByName",
+      "size": 54,
+      "unit": "AmbientHandles",
+      "va": 7058800
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-ambient-handles-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "AmbientProbe.dll",
+  "source_directory": "pascal-game-ambient-handles-20261116",
+  "sources": [
+    {
+      "path": "pascal-game-ambient-handles-20261116/AmbientHandles.pas",
+      "sha256": "05ac04eea23d196a50abb505ef255b97de08eb69a78e8abef2ffd3e89d2becf6"
+    },
+    {
+      "path": "pascal-game-ambient-handles-20261116/AmbientProbe.dpr",
+      "sha256": "6a04fd6a51c5645b622cee4f0e255f3d59930180150f477a7ef8bc8947e7ad10"
+    }
+  ]
+}

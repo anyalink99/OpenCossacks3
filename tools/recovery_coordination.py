@@ -10,7 +10,8 @@ SHARED_INPUTS=('decomp/reference/native_ranges.json','decomp/toolchain/c3',
                'decomp/experiments/validation-policy-80',
                'decomp/experiments/validation-baseline-95',
                'decomp/experiments/validation-fast-119',
-               'tools/recovery.py','tools/recovery_coordination.py')
+               'tools/recovery.py','tools/recovery_coordination.py',
+               'tools/project_manifest.py','decomp/experiments/validation-manifest-121')
 
 def transient_read_failure(args,stderr):
     # These commands read the server. Never replay push or a local mutation:
@@ -61,7 +62,11 @@ class Repository:
         else:raise Refusal('remote_unavailable',exists.stderr.strip())
         base=self.rev(f'refs/remotes/{self.remote}/{self.main}')
         return base,parent
-    def json_at(self,ref,path):return json.loads(self.git('show',ref+':'+path).stdout)
+    def json_at(self,ref,path):
+        if path=='decomp/recovered/project.json':
+            from project_manifest import load_git
+            return load_git(self.root,ref)
+        return json.loads(self.git('show',ref+':'+path).stdout)
     def accepted(self,base):
         upstream=self.json_at(base,LEDGER);local=json.loads((self.root/LEDGER).read_text(encoding='utf-8'))
         for key in ['binary_sha256','index_sha256']:
