@@ -1,5 +1,5 @@
 import csv,hashlib,json,struct,re
-import capstone
+import capstone,pefile
 assert capstone.__version__ == "5.0.7"
 from pathlib import Path
 from collections import Counter
@@ -58,6 +58,11 @@ for a,b,kind,status,evidence in overrides:
    if b<end: replacement.append({**r,'file_start':b,'va_start':va+b-start})
    regions[j:j+1]=replacement;break
  else: raise AssertionError('override outside unresolved range')
+# Confirm the static wrapper forwards EAX to the PE import wglGetProcAddress.
+pe=pefile.PE(data=blob,fast_load=False)
+assert any(d.dll.lower()==b'opengl32.dll' and any(i.address==0x907bbc and i.name==b'wglGetProcAddress' for i in d.imports) for d in pe.DIRECTORY_ENTRY_IMPORT)
+assert blob[0xaf6fc:0xaf703]==bytes.fromhex('50e83afcffffc3')
+assert blob[0xaf33c:0xaf342]==bytes.fromhex('ff25bc7b9000')
 # Bounded GL-name run, anchored by 1114 calls in the adjacent indexed owner.
 start,end=0xb395c,0xb98a4
 for j,r in enumerate(regions):
@@ -74,7 +79,7 @@ for j,r in enumerate(regions):
    assert mov.mnemonic=='mov' and mov.op_str==f'eax, 0x{va:x}' and mov.size==5
    assert call.mnemonic=='call' and call.op_str=='0x4b02fc' and call.size==5
    finish=pos+len(name)
-   parts.append(dict(file_start=pos,file_end=finish,va_start=va,kind='opengl_symbol_name',status='structural_candidate',evidence={'basis':'NUL-terminated GL-style name; adjacent indexed code loads address and calls common target 0x4b02fc','name':name[:-1].decode('ascii'),'reference_file_offset':site-1}))
+   parts.append(dict(file_start=pos,file_end=finish,va_start=va,kind='opengl_symbol_name',status='evidenced',evidence={'basis':'NUL-terminated API name; indexed code loads address into EAX, wrapper forwards it to imported opengl32.dll!wglGetProcAddress','name':name[:-1].decode('ascii'),'reference_file_offset':site-1}))
    aligned=(finish+3)&~3
    if finish<aligned: parts.append(dict(file_start=finish,file_end=aligned,va_start=finish+0x400c00,kind='unknown',status='unresolved',evidence={'section':'CODE','basis':'zero bytes between aligned names; padding role not established'}))
    pos=aligned
