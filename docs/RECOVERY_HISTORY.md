@@ -9,6 +9,27 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+
+## Предпосылки диагностики скриптов — 16 ноября 2026, локально
+
+В основной проект интегрированы 26 точных Pascal-тел /1 581 indexed byte и88
+байт вне фиксированного индекса. Восстановлены сохранение source/token locations,
+регистрация IDSDebugger, filename markers объединённого исходника, запись
+symbol/code-offset, назначение адреса символа, форматирование ошибок и финализация
+линкера. Все тела получили свежие Pascal/MAP/полные CFG/finally/ABI/relocation/
+replay proofs; 42 compile-only layout checks и targeted rejection checks.
+
+Установлена прямая связь symbol → buffer+offset → assigned address. Debug hooks
+передают block/frame/line/column; общий обратный PC → функция → исходный файл/строка
+и stack walker не восстановлены. Пять emitter/bridge drafts отклонены строгим
+proof и не установлены. Native metadata/loader/encoder/relocator/unwinding остаются.
+Игра, generated DLL и runtime fixtures не запускались; новая диагностика не добавлена.
+
+Upstream b61c80fa интегрирован с сохранением трёх прежних локальных партий и
+всех исторических proofs. Ledger: 10 700 тел /1 103 506 indexed bytes =
+36,817184240%; основной проект содержит10 620 тел. Текущий общий EXE checkpoint
+pending; публикация main не выполнялась. Подробности: [API и механизм](../decomp/recovered/pascal-script-diagnostics/README.md).
+
 ## RTL без VCL — 16 ноября 2026, только локально
 
 По поручению восстановить ещё 10 000–15 000 indexed bytes вне VCL добавлена
