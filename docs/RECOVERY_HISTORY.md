@@ -30,7 +30,7 @@ source credit. Новые локальные helpers прошли 42 focused mut
 Свежие компиляции новых партий и один общий полный EXE выполняются штатным
 canonical checkpoint; старые suites и frozen reports не переписываются.
 Source-edit demonstration, clipboard/window/game runtime остаются pending.
-Подробности и команды — [UI_RECOVERY](../decomp/recovered/UI_RECOVERY.md).
+Подробности и команды — [UI recovery](../decomp/recovered/pascal-ui-synedit-20261116c/README.md).
 
 ## Контрольная точка перед перерывом — 16 ноября 2026
 
