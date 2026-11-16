@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Скалярные свойства игровой камеры — 16 ноября 2026
+
+Восемь script callbacks чтения и изменения свойств камеры включены в основную
+сборку: **8 тел /202 unique indexed bytes**. Свежие Pascal/MAP/CFG/ABI/link
+replay proofs и `camera_contract.py` прошли. Native manager lookup и bounded
+setter остались явными границами. Локальный ledger: **10 314 тел /1 054 591
+indexed bytes = 35,185192599%**. Полный EXE и edited behavior ожидают
+агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/camera-scalars-a-20261116/README.md).
+
 ## Направления игровой камеры — 16 ноября 2026
 
 Четыре `stdcall` script callbacks left/right/forward/backward включены в

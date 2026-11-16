@@ -27,6 +27,7 @@
     "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/camera-directions-20261116/proof.json": "decomp/experiments/camera-directions-20261116/verify.py",
+    "decomp/experiments/camera-scalars-a-20261116/proof.json": "decomp/experiments/camera-scalars-a-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
     "decomp/experiments/environment-colours-62/edit-demo.json": "decomp/experiments/environment-colours-62/edit_demo.py",
@@ -298,6 +299,7 @@
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
     "decomp/experiments/bitmap-exchange-45/proof.json",
     "decomp/experiments/camera-directions-20261116/proof.json",
+    "decomp/experiments/camera-scalars-a-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
     "decomp/experiments/environment-colours-62/edit-demo.json",
@@ -68621,6 +68623,158 @@
         ]
       ],
       "va": 6292980
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293304,
+          6293332
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-scalars-a-20261116/proof.json",
+        "recovered/project.json:set254"
+      ],
+      "ranges": [
+        [
+          6293304,
+          6293332
+        ]
+      ],
+      "va": 6293304
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293332,
+          6293361
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-scalars-a-20261116/proof.json",
+        "recovered/project.json:set254"
+      ],
+      "ranges": [
+        [
+          6293332,
+          6293361
+        ]
+      ],
+      "va": 6293332
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293364,
+          6293384
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-scalars-a-20261116/proof.json",
+        "recovered/project.json:set254"
+      ],
+      "ranges": [
+        [
+          6293364,
+          6293384
+        ]
+      ],
+      "va": 6293364
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293384,
+          6293412
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-scalars-a-20261116/proof.json",
+        "recovered/project.json:set254"
+      ],
+      "ranges": [
+        [
+          6293384,
+          6293412
+        ]
+      ],
+      "va": 6293384
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293412,
+          6293440
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-scalars-a-20261116/proof.json",
+        "recovered/project.json:set254"
+      ],
+      "ranges": [
+        [
+          6293412,
+          6293440
+        ]
+      ],
+      "va": 6293412
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293568,
+          6293588
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-scalars-a-20261116/proof.json",
+        "recovered/project.json:set254"
+      ],
+      "ranges": [
+        [
+          6293568,
+          6293588
+        ]
+      ],
+      "va": 6293568
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293636,
+          6293656
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-scalars-a-20261116/proof.json",
+        "recovered/project.json:set254"
+      ],
+      "ranges": [
+        [
+          6293636,
+          6293656
+        ]
+      ],
+      "va": 6293636
+    },
+    {
+      "indexed_ranges": [
+        [
+          6293656,
+          6293685
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-scalars-a-20261116/proof.json",
+        "recovered/project.json:set254"
+      ],
+      "ranges": [
+        [
+          6293656,
+          6293685
+        ]
+      ],
+      "va": 6293656
     },
     {
       "indexed_ranges": [
@@ -195512,11 +195666,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.17845310613901,
-    "full_proved_bytes": 1072547,
-    "indexed_bytes": 1054389,
+    "byte_percentage": 35.18519259936916,
+    "full_proved_bytes": 1072749,
+    "indexed_bytes": 1054591,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10306,
-    "unique_indexed_bodies": 10235
+    "unique_bodies": 10314,
+    "unique_indexed_bodies": 10243
   }
 }
