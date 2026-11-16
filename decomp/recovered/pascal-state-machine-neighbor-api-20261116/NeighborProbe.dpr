@@ -1,0 +1,5 @@
+library NeighborProbe;
+uses StateMachineNeighborApi;
+exports StateMachineGetObjSMHandle, StateMachineGetObjSMHandleByRaceInd,
+  StateMachineGetStateHndByInd, StateMachineGetStateHndByName;
+begin end.

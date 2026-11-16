@@ -263,6 +263,7 @@
     "decomp/experiments/source-data-79/proof.json": "decomp/experiments/source-data-79/verify.py",
     "decomp/experiments/state-machine-handles-20261116/proof.json": "decomp/experiments/state-machine-handles-20261116/verify.py",
     "decomp/experiments/state-machine-library-iteration-20261116/proof.json": "decomp/experiments/state-machine-library-iteration-20261116/verify.py",
+    "decomp/experiments/state-machine-neighbor-api-20261116/proof.json": "decomp/experiments/state-machine-neighbor-api-20261116/verify.py",
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
@@ -548,6 +549,7 @@
     "decomp/experiments/source-data-79/proof.json",
     "decomp/experiments/state-machine-handles-20261116/proof.json",
     "decomp/experiments/state-machine-library-iteration-20261116/proof.json",
+    "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
     "decomp/experiments/state-machine-services-20261116/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
@@ -138981,6 +138983,25 @@
     {
       "indexed_ranges": [
         [
+          7097188,
+          7097268
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
+        "recovered/project.json:set276"
+      ],
+      "ranges": [
+        [
+          7097188,
+          7097268
+        ]
+      ],
+      "va": 7097188
+    },
+    {
+      "indexed_ranges": [
+        [
           7097268,
           7097307
         ]
@@ -139015,6 +139036,25 @@
         ]
       ],
       "va": 7097308
+    },
+    {
+      "indexed_ranges": [
+        [
+          7097348,
+          7097441
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
+        "recovered/project.json:set276"
+      ],
+      "ranges": [
+        [
+          7097348,
+          7097441
+        ]
+      ],
+      "va": 7097348
     },
     {
       "indexed_ranges": [
@@ -139072,6 +139112,44 @@
         ]
       ],
       "va": 7097532
+    },
+    {
+      "indexed_ranges": [
+        [
+          7097572,
+          7097614
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
+        "recovered/project.json:set276"
+      ],
+      "ranges": [
+        [
+          7097572,
+          7097614
+        ]
+      ],
+      "va": 7097572
+    },
+    {
+      "indexed_ranges": [
+        [
+          7097616,
+          7097658
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
+        "recovered/project.json:set276"
+      ],
+      "ranges": [
+        [
+          7097616,
+          7097658
+        ]
+      ],
+      "va": 7097616
     },
     {
       "indexed_ranges": [
@@ -200173,11 +200251,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.87065244299957,
-    "full_proved_bytes": 1093376,
-    "indexed_bytes": 1075136,
+    "byte_percentage": 35.87922694676267,
+    "full_proved_bytes": 1093633,
+    "indexed_bytes": 1075393,
     "outside_index_bytes": 18240,
-    "unique_bodies": 10558,
-    "unique_indexed_bodies": 10487
+    "unique_bodies": 10562,
+    "unique_indexed_bodies": 10491
   }
 }
