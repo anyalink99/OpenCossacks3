@@ -25,3 +25,10 @@ edited image and exercise the corresponding string conversion, component
 stream or RTTI method in an owned test environment. Source-edit and runtime
 demonstrations are pending. Larger conversion and registry bodies still
 depend on unresolved call or state bindings.
+
+The [streaming/string/property continuation](../../experiments/rtl-streaming-20261116/README.md)
+adds 67 complete Pascal bodies from these same retained units. It extends the
+installed source and exact native code intervals, while native VMT, RTTI,
+global state, stream buffers and OS boundaries remain owned by the mixed
+image. Source-edit and live stream/interface behavior for this continuation
+remain pending.

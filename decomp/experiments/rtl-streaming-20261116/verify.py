@@ -39,7 +39,7 @@ def named_bindings(names, bindings, native):
     # Keep the equality assertion for every registered ABI pair. Unrelated
     # overloaded destructor aliases are outside this batch's call graph.
     required = set(read(EXP/'required-named-symbols.json'))
-    assert len(required) == 73
+    assert len(required) == 75
     identities = (D/'experiments/fast-rtl-123/native-identities.map').read_text(encoding='latin1')
     byname, byva = {}, {}
     for symbol, addr in re.findall(r'^ 0001:[0-9A-Fa-f]{8} (.*?)_([0-9A-Fa-f]{8})$', identities, re.M):
@@ -85,7 +85,7 @@ def source_ownership(rows, compiled, text, owners):
             at,size = row['compiled_va'],row['size']
             candidates = [(lo,hi) for lo,hi in parts[row['symbol'].lower()]
                           if any(at<=addr<at+size and lo<=line<=hi for addr,line in lines)]
-            assert candidates,(row['symbol'],'missing source/MAP ownership')
+            assert candidates,(row['symbol'],'missing source/MAP ownership',parts.get(row['symbol'].lower()),[(hex(addr),line) for addr,line in lines if at-64<=addr<at+size+64])
             row['source_lines'] = list(candidates[0])
             assert any(name.lower()==row['symbol'].lower() for name in owners[row['va']])
             row['native_IDR_owners'] = sorted(owners[row['va']])
@@ -93,12 +93,13 @@ def source_ownership(rows, compiled, text, owners):
 def ownership(rows,index,manifest):
     spans=sorted((q['va'],q['va']+q['size']) for q in rows)
     vas={q['va']for q in rows}
-    assert len(rows)==len(vas)==68 and sum(q['indexed_bytes']for q in rows)==5053
-    assert sum(q['size']for q in rows)==5130 and all(b<=c for (a,b),(c,d)in zip(spans,spans[1:]))
+    assert len(rows)==len(vas)==67 and sum(q['indexed_bytes']for q in rows)==5035
+    assert sum(q['size']for q in rows)==5112 and all(b<=c for (a,b),(c,d)in zip(spans,spans[1:]))
     overlap=lambda lo,hi:any(lo<b and a<hi for a,b in spans)
     for va,record in index['ranges'].items():
         if int(va)not in vas:assert not any(overlap(p['start'],p['end'])for p in record['chunks'])
     for layer in [manifest['pascal'],*manifest['pascal_layers']]:
+        if layer.get('origin')=='stock_dcu':continue  # Compiler library links have no Pascal source credit.
         if layer.get('module')!=MODULE:assert not any(overlap(q['va'],q['va']+q['size'])for q in layer['functions'])
     for q in read(ROOT/'recovery/accepted.json')['functions']:
         if q['va']in vas:assert 'decomp/experiments/'+MODULE+'/proof.json'in q['proof_sources']
@@ -108,7 +109,7 @@ def produce():
     historical,compiled,native,index,names,bindings,out,cfg=old.run()
     text=(out/old.UNIT/'build/RTLProbe123.map').read_text()
     selection=read(EXP/'selection.json')
-    assert len(selection)==68 and len({q['va']for q in selection})==68
+    assert len(selection)==67 and len({q['va']for q in selection})==67
     symbol_tables={unit:code_symbols(text,compiled,unit,allow_methods=True)for unit in ('Classes','SysUtils','TypInfo')}
     old_bindings=dict(bindings)
     independent,owners=named_bindings(names,bindings,native)
@@ -154,8 +155,11 @@ def produce():
     source_ownership(rows,compiled,text,owners)
     ownership(rows,index,old.base.p.inputs()[2])
     used={(p['compiled_target'],p['native_target'])for row in rows for p in row['patches']if p['evidence']=='pinned_symbol_binding'}
-    assert all(at in old_bindings or at in independent for at,va in used)
-    assert all(old_bindings.get(at,independent.get(at,{}).get('native_va'))==va for at,va in used)
+    # Earlier bodies in this same batch can also be called once their complete
+    # source, CFG, native owner and exact replay have been established above.
+    selected_bindings={q['compiled_va']:q['va']for q in rows}
+    assert all(at in old_bindings or at in independent or at in selected_bindings for at,va in used)
+    assert all(old_bindings.get(at,independent.get(at,{}).get('native_va',selected_bindings.get(at)))==va for at,va in used)
     old_evidence=historical['native_boundaries']
     # Every retained operand was established before proving a candidate.
     named=[q for at,q in independent.items()if (at,q['native_va'])in used]
@@ -163,7 +167,7 @@ def produce():
     report=dict(schema=1,module=MODULE,functions=rows,
                 native_boundaries=named,prior_native_boundaries=old_evidence,
                 pins=historical['pins'],sources={q['path']:q['sha256']for q in next(x for x in old.base.p.inputs()[2]['pascal_layers']if x.get('module')=='fast-rtl-123')['sources']},
-                accepted_count=68,indexed_bytes=5053,full_native_bytes=5130,outside_index_bytes=77,
+                accepted_count=67,indexed_bytes=5035,full_native_bytes=5112,outside_index_bytes=77,
                 source_edit_completed=False,behavior_tested=False,full_image_tested=False)
     return json.loads(ENC(report)),native
 
@@ -171,7 +175,7 @@ def install(report,native,write):
     path=D/'recovered/project.json';manifest=read(path)
     prior=next(q for q in manifest['pascal_layers']if q.get('module')=='fast-rtl-123')
     layer=copy.deepcopy(prior)
-    layer.update(module=MODULE,origin='recovered_pascal',claim='68 unclaimed original Classes/SysUtils/TypInfo Pascal methods; 5053 indexed and 77 separately owned finally bytes; ASM excluded, runtime pending',
+    layer.update(module=MODULE,origin='recovered_pascal',claim='67 unclaimed original Classes/SysUtils/TypInfo Pascal methods; 5035 indexed and 77 separately owned finally bytes; ASM excluded, runtime pending',
                  functions=[dict(name=q['name'],map_symbol=q['symbol'],unit=q['symbol'].split('.')[0],va=q['va'],size=q['size'],indexed_bytes=q['indexed_bytes'],
                                  file_offset=native.get_offset_from_rva(q['va']-manifest['image_base']),baseline_sha256=q['native_sha256'],
                                  instructions=len(q['instruction_sizes']),link_proof=old.proof(q))for q in report['functions']])
@@ -192,6 +196,6 @@ def main():
         assert not (EXP/'proof.json').exists()
         (EXP/'proof.json').write_bytes(ENC(report));(EXP/'inputs-sha256.json').write_bytes(ENC(before))
     else:assert report==read(EXP/'proof.json')
-    print(json.dumps(dict(passed=True,fresh_compilation=True,functions=68,indexed_bytes=5053,outside_index_bytes=77)),flush=True)
+    print(json.dumps(dict(passed=True,fresh_compilation=True,functions=67,indexed_bytes=5035,outside_index_bytes=77)),flush=True)
 
 if __name__=='__main__':main()
