@@ -308,7 +308,8 @@
     "decomp/experiments/xgroup-collection-20261116/proof.json": "decomp/experiments/xgroup-collection-20261116/verify.py",
     "decomp/experiments/xgroup-extra-20261116/proof.json": "decomp/experiments/xgroup-extra-20261116/verify.py",
     "decomp/experiments/xgroup-ops-20261116/proof.json": "decomp/experiments/xgroup-ops-20261116/verify.py",
-    "decomp/experiments/xgroup-remove-20261116/proof.json": "decomp/experiments/xgroup-remove-20261116/verify.py"
+    "decomp/experiments/xgroup-remove-20261116/proof.json": "decomp/experiments/xgroup-remove-20261116/verify.py",
+    "decomp/experiments/xgroup-tail-20261116/proof.json": "decomp/experiments/xgroup-tail-20261116/verify.py"
   },
   "experiments": [
     "decomp/experiments/3ds-import-49/edit-demo.json",
@@ -613,7 +614,8 @@
     "decomp/experiments/xgroup-collection-20261116/proof.json",
     "decomp/experiments/xgroup-extra-20261116/proof.json",
     "decomp/experiments/xgroup-ops-20261116/proof.json",
-    "decomp/experiments/xgroup-remove-20261116/proof.json"
+    "decomp/experiments/xgroup-remove-20261116/proof.json",
+    "decomp/experiments/xgroup-tail-20261116/proof.json"
   ],
   "functions": [
     {
@@ -172085,6 +172087,25 @@
     {
       "indexed_ranges": [
         [
+          8084656,
+          8084698
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xgroup-tail-20261116/proof.json",
+        "recovered/project.json:set288"
+      ],
+      "ranges": [
+        [
+          8084656,
+          8084698
+        ]
+      ],
+      "va": 8084656
+    },
+    {
+      "indexed_ranges": [
+        [
           8117848,
           8117887
         ]
@@ -172611,6 +172632,25 @@
         ]
       ],
       "va": 8125724
+    },
+    {
+      "indexed_ranges": [
+        [
+          8125740,
+          8125749
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xgroup-tail-20261116/proof.json",
+        "recovered/project.json:set288"
+      ],
+      "ranges": [
+        [
+          8125740,
+          8125749
+        ]
+      ],
+      "va": 8125740
     },
     {
       "indexed_ranges": [
@@ -208297,11 +208337,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.272900764632205,
-    "full_proved_bytes": 1136226,
-    "indexed_bytes": 1117165,
+    "byte_percentage": 37.27460231985368,
+    "full_proved_bytes": 1136277,
+    "indexed_bytes": 1117216,
     "outside_index_bytes": 19061,
-    "unique_bodies": 10975,
-    "unique_indexed_bodies": 10902
+    "unique_bodies": 10977,
+    "unique_indexed_bodies": 10904
   }
 }

@@ -1,0 +1,154 @@
+{
+  "claim": "Exact XGroup scalar and member-count bodies; aggregate full image and behavior are separate obligations",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "XGroupTailProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "d2664aad9db1a4e7d5ee30aa0425af9fb32cba0ebeb5525c89850469b7a2f2ac",
+      "file_offset": 3928364,
+      "indexed_bytes": 9,
+      "instructions": 3,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "29111e49f4332a82eb0e24a8c882023cb353322c05ac42bca3c757ba80a45a57",
+        "compiled_va": 4207708,
+        "instruction_sizes": [
+          3,
+          5,
+          1
+        ],
+        "native_sha256": "d2664aad9db1a4e7d5ee30aa0425af9fb32cba0ebeb5525c89850469b7a2f2ac",
+        "native_va": 8125740,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207704,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04e20d00",
+            "native_target": 9035576,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 9
+      },
+      "map_symbol": "XGroupTailRecovered.TGroup.MemberCount",
+      "name": "TGroup.MemberCount",
+      "size": 9,
+      "unit": "XGroupTailRecovered",
+      "va": 8125740
+    },
+    {
+      "baseline_sha256": "4d5a4fe7fba31a6fa6a2ad5633ed2f015e5248652f60a224412d670280ed994f",
+      "file_offset": 3887280,
+      "indexed_bytes": 42,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5082d51d45ac0ad8085b443e22cf1a5009da4f4f8bfe2f4d3cdacaf81d6cb6cd",
+        "compiled_va": 4207720,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          3,
+          6,
+          2,
+          1,
+          2,
+          7,
+          2,
+          7,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "4d5a4fe7fba31a6fa6a2ad5633ed2f015e5248652f60a224412d670280ed994f",
+        "native_va": 8084656,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4207764,
+            "dependency": {
+              "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+              "size": 4,
+              "va": 4207764
+            },
+            "evidence": "readonly_literal_df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "dc5c7b00",
+            "native_target": 8084700,
+            "offset": 9,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207747,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 8084683,
+            "offset": 17,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207754,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8084690,
+            "offset": 26,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 42
+      },
+      "map_symbol": "XGroupTailRecovered.SignedUnit",
+      "name": "SignedUnit",
+      "size": 42,
+      "unit": "XGroupTailRecovered",
+      "va": 8084656
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "xgroup-tail-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "XGroupTailProbe.dll",
+  "source_directory": "pascal-xgroup-tail-20261116",
+  "sources": [
+    {
+      "path": "pascal-xgroup-tail-20261116/XGroupTailProbe.dpr",
+      "sha256": "80e3a6f36e04970e55735222c521eef1d443969f98fd7bca7e100897b42c6b7b"
+    },
+    {
+      "path": "pascal-xgroup-tail-20261116/XGroupTailRecovered.pas",
+      "sha256": "9ae0ca7f5ca7e9d863731220eee54d3b01faec802fd88febab67f576402c1b05"
+    }
+  ]
+}

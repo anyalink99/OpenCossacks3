@@ -17,7 +17,8 @@ allocation, copying as owners, or destruction.
 | [Collection access](../pascal-xgroup-collection-20261116/README.md) | 3 | 91 | GroupAt, AddGroup, ExecuteTick |
 | [Member removal](../pascal-xgroup-remove-20261116/README.md) | 1 | 221 | Remove member and update all references and counts |
 | [Actions](../pascal-xgroup-actions-20261116/README.md) | 2 | 89 | Add and remove action |
-| **Total** | **32** | **1 556** | Fresh strict Pascal/MAP/CFG/ABI/relocation/replay proofs |
+| [Scalar and count](../pascal-xgroup-tail-20261116/README.md) | 2 | 51 | Signed scalar and member-count accessor |
+| **Total** | **34** | **1 607** | Fresh strict Pascal/MAP/CFG/ABI/relocation/replay proofs |
 
 The new member-removal source supplies a native call boundary used by the
 member-clear source and earlier accepted group functions. Already accepted
@@ -25,8 +26,8 @@ helpers are linked by their VA without another byte of source credit. The
 Delphi 7 `Classes` and `System` units are unchanged dependencies.
 
 The working index v2 currently shows 62 589 known indexed XGroup bytes in
-the selected native unit region. With this local increment, 17 386 of those
-bytes have accepted or locally proved source; 45 203 remain without source
+the selected native unit region. With this local increment, 17 437 of those
+bytes have accepted or locally proved source; 45 152 remain without source
 proof. This is a bounded index inventory, not a completeness statement for
 the unit: outside-index code, proposed boundaries, data, metadata and
 initialization still need separate ownership and source evidence.
@@ -41,7 +42,7 @@ world, state machine, geometry and path helpers remain explicit call
 boundaries. Those boundaries were retained because their independent source
 and lifetime contracts were outside this exact byte-preserving increment.
 
-Failed limited probes are recorded in the six experiment `abi.json` files.
+Failed limited probes are recorded in the experiment `abi.json` files.
 They include action lookup, track operations, active-count update, width and
 height, rotation, and formation-column centers. The collection constructor
 needs exception-frame proof; nested walkability code needs captured-stack ABI
@@ -51,15 +52,15 @@ fresh batches without weakening any checker or counting aliases and stubs.
 
 ## Reproduce a source edit
 
-Edit only an installed method in one of the six Pascal units. Recompile and
+Edit only an installed method in one of the seven Pascal units. Recompile and
 run its fresh verifier under a VA claim, update that layer's proof and source
 pin, then pack/check the manifest and refresh the ledger. Use the canonical
 cache and the combined validation command in `CONTRIBUTING.md` to build the
 complete EXE and compare every byte to the pinned baseline. A behavioral edit
 requires an edited full EXE and an owned game/runtime fixture that exercises
-the changed path, with asset and process ownership recorded. The six fresh
-source proofs have been run. The combined full EXE checkpoint and an
-edited-image behavior run remain pending.
+the changed path, with asset and process ownership recorded. The seven fresh
+source proofs have been run. The combined full EXE checkpoint for all seven
+layers and an edited-image behavior run remain pending.
 
 This is an increment to the mixed build. The XGroup subsystem is not complete,
 and the project still depends on fragments of the original EXE.
