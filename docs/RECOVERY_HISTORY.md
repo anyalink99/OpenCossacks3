@@ -24,6 +24,55 @@
 интеграция, проверенное поведение, ограничения и ссылки на отчёты. Подробные
 команды и доказательства остаются в руководстве модуля и `decomp/experiments/`.
 
+## Unicode UI — продолжение 16 ноября 2026
+
+**+48 полных Pascal-тел /5 435 indexed bytes**, ещё **927 байт вне индекса**,
+включая семь private callbacks и полные cleanup tails. Новый итог:
+**1 009 705 /2 997 258 = 33,687623822%**, 9 777 уникальных тел.
+Подключены исходные menu/shortcut/hint, property-streaming, list-box drawing/copy,
+action assignment и wide-file APIs. Источники Tnt 2.3.0 переиспользованы без изменений.
+
+Полные Pascal/MAP/CFG/ABI/relocation/replay и ownership proofs защищают новый слой.
+Отдельный retained WStrCat ABI подтверждён символическим исполнением всех путей
+и 10 mutation checks; runtime ASM не устанавливается и не получает source credit.
+Общий checkpoint свежо компилирует слой и проверяет полный EXE через canonical
+cache, ledger и сохранность исторических входов. Shared checkers не изменялись.
+Source-edit/runtime стадии остаются pending; native data/lifetime/OS dependencies
+сохранены и перечислены в [руководстве](../decomp/experiments/unicode-ui-20261116b/README.md).
+
+## Unicode UI — 16 ноября 2026
+
+**+76 полных Pascal-тел /5 192 indexed bytes**, ещё **260 байт вне индекса**:
+230 байт cleanup tails и отдельный 30-байтовый callback сравнения helpers.
+Итог: **1 004 270 /2 997 258 = 33,506291417%**, 9 729 уникальных тел.
+Подключены исходные Unicode text/hint/action getters, проверка связей actions,
+selection/text helpers редакторов и combobox, list-box API, streaming и menu helpers.
+Переиспользованы неизменные исходники Tnt 2.3.0; aliases и DCU исключены.
+
+Полные MAP/CFG/ABI/relocation/replay и ownership proofs воспроизводятся новым
+verifier. Подготовка использует discovery carrier без повторной компиляции;
+свежая итоговая компиляция выполняется в общем checkpoint вместе с одним полным
+EXE через canonical cache, проверкой ledger и сохранности исторических входов.
+Native helper-list/Boolean initialization доказаны как оставшиеся границы,
+а не перенесены в source-owned storage. Source-edit/runtime стадии pending.
+Неудачный GLScene effects probe и остальные кандидаты не засчитаны, claims освобождены.
+[Точные исходники, владение, доказательства и путь правки](../decomp/experiments/unicode-ui-20261116/README.md).
+
+## Отдельный сетевой этап — 15 ноября 2026
+
+**+50 полных Pascal-тел /5 114 indexed bytes**, ещё 107 cleanup bytes вне
+фиксированного индекса. Общий итог: **999 078 /2 997 258 = 33,333066423%**.
+Работа выполнена в отдельном клоне по собственным shared claims, вне активных
+VCL/RTL, GLScene и SynEdit диапазонов. Из 78 кандидатов 28 отложены с причиной
+и освобождены; финальный claim охватывает только полные 50 доказанных интервалов.
+Оригинальные ScktComp и Indy исходники подключены двумя слоями основной сборки.
+Свежая компиляция, MAP/source ownership, полный CFG, ABI/relocation/replay и
+проверка интервалов прошли без изменения прежних checkers или frozen proofs.
+Новые доказательства и один текущий полный EXE проверяются на общем fast119
+checkpoint; старые неизменные suites не запускаются. Source-edit, runtime и
+source-owned initialization остаются pending; подсистема не объявлена завершённой.
+[API, исходники, доказательства и ограничения](../decomp/experiments/network-sockets-20261115/README.md).
+
 ## Параллельное восстановление97–109 — 15 ноября 2026
 
 Контрольная точка текущего прохода: **723 новые функции /48 210 indexed bytes**

@@ -1,0 +1,406 @@
+{
+  "indy": [
+    {
+      "indexed_bytes": 78,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 78,
+      "symbol": "IdStack.TIdStack.ResolveHost",
+      "va": 5959948
+    },
+    {
+      "indexed_bytes": 43,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 43,
+      "symbol": "IdStack.ByteIsOk",
+      "va": 5961100
+    },
+    {
+      "indexed_bytes": 191,
+      "outside_index_bytes": 14,
+      "profile": "ordinary",
+      "size": 205,
+      "symbol": "IdStack.TIdStack.IsIP",
+      "va": 5961144
+    },
+    {
+      "indexed_bytes": 18,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 18,
+      "symbol": "IdGlobal.IncludeTrailingSlash",
+      "va": 5966284
+    },
+    {
+      "indexed_bytes": 106,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 106,
+      "symbol": "IdGlobal.TempPath",
+      "va": 5966532
+    },
+    {
+      "indexed_bytes": 60,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 60,
+      "symbol": "IdSocketHandle.TIdSocketHandle.AllocateSocket",
+      "va": 5970076
+    },
+    {
+      "indexed_bytes": 76,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 76,
+      "symbol": "IdSocketHandle.TIdSocketHandle.Assign",
+      "va": 5971012
+    },
+    {
+      "indexed_bytes": 59,
+      "outside_index_bytes": 0,
+      "profile": "constructor",
+      "size": 59,
+      "symbol": "IdSocketHandle.TIdSocketHandles.Create",
+      "va": 5971436
+    },
+    {
+      "indexed_bytes": 56,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 56,
+      "symbol": "IdThread.TIdThread.Destroy",
+      "va": 5972696
+    },
+    {
+      "indexed_bytes": 96,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 96,
+      "symbol": "IdThread.TIdThread.Start",
+      "va": 5972752
+    },
+    {
+      "indexed_bytes": 10,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 10,
+      "symbol": "IdThread.TIdThread.Terminate",
+      "va": 5973116
+    },
+    {
+      "indexed_bytes": 14,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 14,
+      "symbol": "IdUDPBase.TIdUDPBase.BroadcastEnabledChanged",
+      "va": 5973556
+    },
+    {
+      "indexed_bytes": 46,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 46,
+      "symbol": "IdUDPBase.TIdUDPBase.Destroy",
+      "va": 5973652
+    },
+    {
+      "indexed_bytes": 138,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 138,
+      "symbol": "IdUDPBase.TIdUDPBase.SendBuffer",
+      "va": 5973824
+    },
+    {
+      "indexed_bytes": 104,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 104,
+      "symbol": "IdUDPServer.TIdUDPServer.CloseBinding",
+      "va": 5974864
+    },
+    {
+      "indexed_bytes": 73,
+      "outside_index_bytes": 0,
+      "profile": "constructor",
+      "size": 73,
+      "symbol": "IdUDPServer.TIdUDPServer.Create",
+      "va": 5974968
+    },
+    {
+      "indexed_bytes": 14,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 14,
+      "symbol": "IdUDPClient.TIdUDPClient.SendBuffer",
+      "va": 5976520
+    }
+  ],
+  "sckt": [
+    {
+      "indexed_bytes": 127,
+      "outside_index_bytes": 12,
+      "profile": "ordinary",
+      "size": 139,
+      "symbol": "ScktComp.Cleanup",
+      "va": 5943028
+    },
+    {
+      "indexed_bytes": 115,
+      "outside_index_bytes": 0,
+      "profile": "constructor",
+      "size": 115,
+      "symbol": "ScktComp.TCustomWinSocket.Create",
+      "va": 5943188
+    },
+    {
+      "indexed_bytes": 105,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 105,
+      "symbol": "ScktComp.TCustomWinSocket.Destroy",
+      "va": 5943308
+    },
+    {
+      "indexed_bytes": 183,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 183,
+      "symbol": "ScktComp.CheckError",
+      "va": 5944156
+    },
+    {
+      "indexed_bytes": 138,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 138,
+      "symbol": "ScktComp.TCustomWinSocket.CMSocketMessage",
+      "va": 5944340
+    },
+    {
+      "indexed_bytes": 86,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 86,
+      "symbol": "ScktComp.TCustomWinSocket.DoSetAsyncStyles",
+      "va": 5944512
+    },
+    {
+      "indexed_bytes": 96,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 96,
+      "symbol": "ScktComp.TCustomWinSocket.DoListen",
+      "va": 5944604
+    },
+    {
+      "indexed_bytes": 89,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 89,
+      "symbol": "ScktComp.TCustomWinSocket.DoOpen",
+      "va": 5944732
+    },
+    {
+      "indexed_bytes": 28,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 28,
+      "symbol": "ScktComp.TCustomWinSocket.GetHandle",
+      "va": 5944840
+    },
+    {
+      "indexed_bytes": 132,
+      "outside_index_bytes": 7,
+      "profile": "ordinary",
+      "size": 139,
+      "symbol": "ScktComp.TCustomWinSocket.GetLocalAddress",
+      "va": 5944868
+    },
+    {
+      "indexed_bytes": 133,
+      "outside_index_bytes": 7,
+      "profile": "ordinary",
+      "size": 140,
+      "symbol": "ScktComp.TCustomWinSocket.GetRemoteAddr",
+      "va": 5945008
+    },
+    {
+      "indexed_bytes": 151,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 151,
+      "symbol": "ScktComp.TCustomWinSocket.InitSocket",
+      "va": 5945292
+    },
+    {
+      "indexed_bytes": 207,
+      "outside_index_bytes": 7,
+      "profile": "ordinary",
+      "size": 214,
+      "symbol": "ScktComp.TCustomWinSocket.Disconnect",
+      "va": 5945964
+    },
+    {
+      "indexed_bytes": 378,
+      "outside_index_bytes": 7,
+      "profile": "ordinary",
+      "size": 385,
+      "symbol": "ScktComp.TCustomWinSocket.SendStreamPiece",
+      "va": 5946408
+    },
+    {
+      "indexed_bytes": 283,
+      "outside_index_bytes": 23,
+      "profile": "nested2",
+      "size": 306,
+      "symbol": "ScktComp.TCustomWinSocket.SendBuf",
+      "va": 5946800
+    },
+    {
+      "indexed_bytes": 37,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 37,
+      "symbol": "ScktComp.TCustomWinSocket.SetAsyncStyles",
+      "va": 5947124
+    },
+    {
+      "indexed_bytes": 323,
+      "outside_index_bytes": 23,
+      "profile": "nested2",
+      "size": 346,
+      "symbol": "ScktComp.TCustomWinSocket.ReceiveBuf",
+      "va": 5947192
+    },
+    {
+      "indexed_bytes": 165,
+      "outside_index_bytes": 0,
+      "profile": "constructor",
+      "size": 165,
+      "symbol": "ScktComp.TServerClientWinSocket.Create",
+      "va": 5948132
+    },
+    {
+      "indexed_bytes": 112,
+      "outside_index_bytes": 0,
+      "profile": "constructor",
+      "size": 112,
+      "symbol": "ScktComp.TServerWinSocket.Create",
+      "va": 5948356
+    },
+    {
+      "indexed_bytes": 84,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 84,
+      "symbol": "ScktComp.TServerWinSocket.RemoveClient",
+      "va": 5948640
+    },
+    {
+      "indexed_bytes": 84,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 84,
+      "symbol": "ScktComp.TServerWinSocket.RemoveThread",
+      "va": 5948848
+    },
+    {
+      "indexed_bytes": 82,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 82,
+      "symbol": "ScktComp.TServerWinSocket.ClientEvent",
+      "va": 5948932
+    },
+    {
+      "indexed_bytes": 248,
+      "outside_index_bytes": 7,
+      "profile": "ordinary",
+      "size": 255,
+      "symbol": "ScktComp.TServerWinSocket.Accept",
+      "va": 5949072
+    },
+    {
+      "indexed_bytes": 16,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 16,
+      "symbol": "ScktComp.TServerWinSocket.DoCreateThread",
+      "va": 5949612
+    },
+    {
+      "indexed_bytes": 75,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 75,
+      "symbol": "ScktComp.TServerWinSocket.Listen",
+      "va": 5949628
+    },
+    {
+      "indexed_bytes": 60,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 60,
+      "symbol": "ScktComp.TServerClientThread.ReActivate",
+      "va": 5950740
+    },
+    {
+      "indexed_bytes": 33,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 33,
+      "symbol": "ScktComp.TServerClientThread.StartConnect",
+      "va": 5951464
+    },
+    {
+      "indexed_bytes": 126,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 126,
+      "symbol": "ScktComp.TAbstractSocket.SetHost",
+      "va": 5951788
+    },
+    {
+      "indexed_bytes": 8,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 8,
+      "symbol": "ScktComp.TAbstractSocket.Close",
+      "va": 5952096
+    },
+    {
+      "indexed_bytes": 94,
+      "outside_index_bytes": 0,
+      "profile": "constructor",
+      "size": 94,
+      "symbol": "ScktComp.TClientSocket.Create",
+      "va": 5952404
+    },
+    {
+      "indexed_bytes": 12,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "ScktComp.TClientSocket.SetClientType",
+      "va": 5952640
+    },
+    {
+      "indexed_bytes": 12,
+      "outside_index_bytes": 0,
+      "profile": "ordinary",
+      "size": 12,
+      "symbol": "ScktComp.TCustomServerSocket.SetServerType",
+      "va": 5952780
+    },
+    {
+      "indexed_bytes": 110,
+      "outside_index_bytes": 0,
+      "profile": "constructor",
+      "size": 110,
+      "symbol": "ScktComp.TServerSocket.Create",
+      "va": 5953324
+    }
+  ]
+}

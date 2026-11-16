@@ -1,0 +1,34 @@
+{
+  "indy": {
+    "IdComponent.TIdComponent.Create": "constructor_prologue",
+    "IdComponent.TIdComponent.Destroy": "regex62_handler_bound",
+    "IdException.EIdSocketError.CreateError": "constructor_prologue",
+    "IdGlobal.Fetch": "regex62_indirect_jump_or_call",
+    "IdGlobal.FetchCaseInsensitive": "regex62_indirect_jump_or_call",
+    "IdSocketHandle.TIdSocketHandle.Bind": "unresolved_address_identity: 0041bb88 -> 005b183c (image_memory)",
+    "IdSocketHandle.TIdSocketHandle.SendTo": "regex62_unregistered_segment",
+    "IdStack.TIdStack.CreateSocketHandle": "regex62_unregistered_segment",
+    "IdStack.sub_005AF184": "('MAP candidates', 0)",
+    "IdStackWindows.TIdStackWindows.WSGetSockOpt": "unresolved_address_identity: 0041ec88 -> 008fbe18 (image_memory)",
+    "IdStackWindows.TIdStackWindows.WSSetSockOpt": "unresolved_address_identity: 0041eaa0 -> 008fc7d8 (image_memory)",
+    "IdStackWindows.sub_005B0048": "('MAP candidates', 0)",
+    "IdStackWindows.sub_005B0748": "('MAP candidates', 0)",
+    "IdThread.TIdBaseThread.Synchronize": "unresolved_address_identity: 00416e08 -> 0042e240 (relative_branch)",
+    "IdThread.TIdThread.Create": "constructor_prologue",
+    "IdThread.TIdThread.GetStopped": "regex62_unique_unlink",
+    "IdUDPServer.TIdUDPListenerThread.Create": "constructor_prologue"
+  },
+  "sckt": {
+    "ScktComp.CheckSocketResult": "unresolved_address_identity: 0040600c -> 00407d4c (relative_branch)",
+    "ScktComp.Startup": "unresolved_address_identity: 0046bbe8 -> 00903fa8 (image_immediate)",
+    "ScktComp.TCustomWinSocket.Listen": "regex62_finally_thunk",
+    "ScktComp.TCustomWinSocket.LookupService": "unresolved_address_identity: 00465a78 -> 005ab7c8 (image_immediate)",
+    "ScktComp.TCustomWinSocket.Open": "regex62_finally_thunk",
+    "ScktComp.TServerAcceptThread.Create": "constructor_prologue",
+    "ScktComp.TServerClientThread.Create": "unresolved_address_identity: 0041d554 -> 0042e0d4 (relative_branch)",
+    "ScktComp.TServerClientThread.DoHandleException": "unresolved_address_identity: 0046a1a0 -> 008fc74c (image_memory)",
+    "ScktComp.TServerClientThread.HandleException": "unresolved_address_identity: 0040725c -> 0040afa0 (image_memory)",
+    "ScktComp.TServerWinSocket.GetConnections": "('MAP candidates', 0)",
+    "ScktComp.TServerWinSocket.GetServerThread": "regex62_handler_bound"
+  }
+}
