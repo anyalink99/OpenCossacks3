@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Треки и движение камеры — 16 ноября 2026
+
+Пять script callbacks текущего индекса трека, enable списка треков и флага
+движения камеры включены в основную сборку: **5 тел /168 unique indexed bytes**.
+Свежие Pascal/MAP/CFG/ABI/link replay proofs и `camera_contract.py` (105 layout
+checks) прошли. Native manager lookup и setters остаются границами. Локальный
+ledger: **10 355 тел /1 056 427 indexed bytes = 35,246448587%**. Поведение
+правки в игре пока не проверялось.
+[Доказательства и границы](../decomp/experiments/camera-track-controls-20261116/README.md).
+
 ## Управление камерой и колесо мыши — 16 ноября 2026
 
 Тринадцать script callbacks progress, wheel flags, mouse speed/factor,

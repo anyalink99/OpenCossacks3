@@ -1,8 +1,8 @@
 # Скриптовые API камеры, 16 ноября 2026
 
 Это дополнение к историческому [руководству камеры](../CAMERA.md). В основную
-сборку включены 48 новых Pascal callback-тел / 2 100 уникальных индексированных
-байт. Всего у камеры теперь 107 доказанных тел: 106 тел в слоях камеры и уже
+сборку включены 53 новых Pascal callback-тела / 2 268 уникальных индексированных
+байт. Всего у камеры теперь 112 доказанных тел: 111 тел в слоях камеры и уже
 учтённый `GetCameraInfoManager` из другого слоя. Принятие нового callback
 означает точное совпадение Pascal/MAP/CFG/ABI/link replay; поведение правки
 этих script API в игре отдельно не проверялось.
@@ -16,6 +16,7 @@
 | [CameraFocalScene.pas](../pascal-camera-focal-scene-20261116/CameraFocalScene.pas) | Focal length, scene scale, frustum quadrangle | 5 native callback-тел |
 | [CameraMark.pas](../pascal-camera-mark-20261116/CameraMark.pas) | Движение/поворот к метке и autoraycast | 10 native callback-тел |
 | [CameraControls.pas](../pascal-camera-controls-20261116/CameraControls.pas) | Progress, wheel flags, mouse speed/factor, handles, event distance | 13 native callback-тел |
+| [CameraTrackControls.pas](../pascal-camera-track-controls-20261116/CameraTrackControls.pas) | Индекс трека, enable списка треков, флаг движения камеры | 5 native callback-тел |
 
 Новые классы в этих единицах — заимствованные представления engine-owned
 объектов. Их compiler VMT не устанавливается. Нельзя создавать, удалять или
@@ -34,7 +35,7 @@ credit: у первого 16-байтный вектор и другой пор�
 
 `SetCameraEventWheelDelta` (`00601060`) также отложен: текущий Pascal probe
 разошёлся по ветвлению и стеку FPU. Его 139 байт остаются native и не входят
-в 2 100 байт нового покрытия камеры.
+в 2 268 байт нового покрытия камеры.
 
 Путь правки: измените Pascal-единицу, выполните её `verify.py` через
 `tools/recovery.py run` под claim, затем `camera_contract.py` и единый
