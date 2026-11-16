@@ -9,6 +9,25 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Controls и ComCtrls — 16 ноября 2026, только локально
+
+По поручению «pull origin, recover next 15k–20k bytes, do not push» origin повторно
+синхронизирован: новых commits после `1d70c40` нет. Предыдущая локальная партия
+`72cb509` сохранена. Remote accepted ledger, локальный ledger и shared claims
+исключены из выбора. Новая партия: **Controls 86 тел /9 017 indexed bytes** и
+**ComCtrls 78 /8 500**; всего **164 тела /17 517 indexed bytes**, плюс 48 байт
+вне индекса. Исходный carrier `pascal-vcl-142` переиспользован без изменения.
+
+Свежая компиляция настоящего Pascal, MAP ownership, полный CFG, ABI, relocation,
+exact replay и interval ownership прошли строгую проверку. Один кандидат
+`Controls.TControl.SendCancelMode` /46 байт отложен из-за незамкнутой ABI-границы
+с `Forms.TCustomForm.SendCancelMode`; checker не ослаблен, зачёта нет.
+
+Локальный итог: 10 402 тела /1 075 797 indexed bytes = 35,892705933%; в основной
+сборке 10 322 тела. Обе локальные партии **не отправлены в origin**. Общий EXE
+checkpoint, source-edit demonstration и window/game runtime остаются pending.
+См. [API, ownership и команды](../decomp/experiments/vcl-controls-20261116/README.md).
+
 ## Grids и masked-input — 16 ноября 2026, только локально
 
 По поручению «pull origin, recover next 10k–15k bytes, do not push» локальный main
