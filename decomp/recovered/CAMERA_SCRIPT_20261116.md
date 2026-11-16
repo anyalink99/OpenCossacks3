@@ -1,0 +1,39 @@
+# Скриптовые API камеры, 16 ноября 2026
+
+Это дополнение к историческому [руководству камеры](CAMERA.md). В основную
+сборку включены 35 новых Pascal callback-тел / 1 797 уникальных индексированных
+байт. Всего у камеры теперь 94 доказанных тела: 93 тела в слоях камеры и уже
+учтённый `GetCameraInfoManager` из другого слоя. Принятие нового callback
+означает точное совпадение Pascal/MAP/CFG/ABI/link replay; поведение правки
+этих script API в игре отдельно не проверялось.
+
+| Исходник | Поддерживаемые правки | Устранённая зависимость |
+| --- | --- | --- |
+| [CameraDirections.pas](pascal-camera-directions-20261116/CameraDirections.pas) | Чтение left/right/forward/backward | 4 native callback-тела |
+| [CameraScalarsA.pas](pascal-camera-scalars-a-20261116/CameraScalarsA.pas) | Дистанция, bounded, высота цели, free rotation, dynamic focal length | 8 native callback-тел |
+| [CameraDepthDof.pas](pascal-camera-depth-dof-20261116/CameraDepthDof.pas) | Depth of view и dynamic DOF | 4 native callback-тела |
+| [CameraInfoRecords.pas](pascal-camera-info-records-20261116/CameraInfoRecords.pas) | Ограничения и free rotation record | 4 native callback-тела |
+| [CameraFocalScene.pas](pascal-camera-focal-scene-20261116/CameraFocalScene.pas) | Focal length, scene scale, frustum quadrangle | 5 native callback-тел |
+| [CameraMark.pas](pascal-camera-mark-20261116/CameraMark.pas) | Движение/поворот к метке и autoraycast | 10 native callback-тел |
+
+Новые классы в этих единицах — заимствованные представления engine-owned
+объектов. Их compiler VMT не устанавливается. Нельзя создавать, удалять или
+копировать эти классы как owning-объекты. Подробные offsets, ABI и ограничения
+каждого слоя указаны в README рядом с исходником.
+
+Оставшиеся зависимости: `GetDMScriptRoot`, camera/info/frustum manager lookup,
+setter-методы, transform и данные камер всё ещё берутся из native. Отложенные
+позиционные callbacks `005FF540`, `005FF594`, `005FF5C8` не получили source
+credit: у первого 16-байтный вектор и другой порядок регистров output, у двух
+других — иной EBX/EDX allocation. После одного целевого исправления proof не
+замкнулся. Следующий шаг — установить ABI этих выходов из независимого
+исходника/типов, затем пробовать связывать уже принятые реализации через явные
+символы. Нельзя считать эти native границы устранёнными по наличию Pascal
+декларации или compiler-only заглушки.
+
+Путь правки: измените Pascal-единицу, выполните её `verify.py` через
+`tools/recovery.py run` под claim, затем `camera_contract.py` и единый
+`tools/recovery_fast_validate.py` на готовом HEAD. Последняя проверка собирает
+полный EXE и сверяет весь образ с pinned baseline. Для утверждения поведения
+правки потребуется отдельный owned runtime-сценарий; новые script callbacks
+в естественном игровом потоке ещё не испытывались.

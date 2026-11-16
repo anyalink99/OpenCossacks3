@@ -1,9 +1,8 @@
 # Модуль камеры
 
-Основная сборка использует 94 доказанных тела камеры: 18 CameraInfo API,
-внутренние операции пресетов, девять функций движения, 20 тел кадрового слоя,
-четыре скриптовых callback направления и 31 callback параметров/геометрии.
-93 тела добавлены этими слоями; `GetCameraInfoManager` уже включён другим слоем
+Основная сборка использует 59 доказанных тел камеры: 18 CameraInfo API,
+внутренние операции пресетов, девять функций движения и 20 тел кадрового слоя.
+58 тел добавлены этими слоями; `GetCameraInfoManager` уже включён другим слоем
 и не дублируется. Это обозначенная часть камеры, не вся подсистема треков и управления.
 
 - [CameraPresets.pas](pascal-camera-presets/CameraPresets.pas): именованные
@@ -12,25 +11,6 @@
   шаг интерполяции, подготовка параметров, нормализация и ограничение назначения.
 - [CameraFrame.pas](pascal-camera-frame/CameraFrame.pas): полный callback,
   свободная/упругая камера, слежение, высота и геометрия границ.
-- [CameraDirections.pas](pascal-camera-directions-20261116/CameraDirections.pas):
-  скриптовые направления камеры left/right/forward/backward через заимствованный
-  вид объекта; удалены четыре зависимости от оригинальных тел callback.
-- [CameraScalarsA.pas](pascal-camera-scalars-a-20261116/CameraScalarsA.pas):
-  восемь script API для дистанции до групп, bounded, высоты цели,
-  свободного вращения и динамического фокусного расстояния; восемь native тел
-  callback заменены Pascal, но manager lookup и bounded setter ещё native.
-- [CameraDepthDof.pas](pascal-camera-depth-dof-20261116/CameraDepthDof.pas):
-  четыре script API depth of view и dynamic DOF; native depth setter и manager
-  lookup остаются явными границами, четыре callback тела заменены Pascal.
-- [CameraInfoRecords.pas](pascal-camera-info-records-20261116/CameraInfoRecords.pas):
-  четыре script API для record ограничений и свободного вращения; native
-  restrict setter и manager lookup ещё нужны, сами callback тела уже Pascal.
-- [CameraFocalScene.pas](pascal-camera-focal-scene-20261116/CameraFocalScene.pas):
-  пять script API focal length, scene scale и frustum quadrangle; native
-  setter и manager lookup ещё нужны, пять callback тел заменены Pascal.
-- [CameraMark.pas](pascal-camera-mark-20261116/CameraMark.pas):
-  десять script API для скорости движения/поворота к метке, режимов маркера и
-  autoraycast; native setter и manager lookup ещё нужны, callback тела Pascal.
 - `project.json`: принятые тела, native VA, MAP-имена и доказательства линковки.
 - [Направление проекта](../../DEVELOPMENT_DIRECTION.md): критерии готовности
   и следующая связанная задача.
