@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Игровые сервисы state machine — 16 ноября 2026
+
+Двенадцать Pascal callback-тел для file/parser/stack сервисов, аргументов и
+checksum подключены к основной сборке: **12 тел /687 unique indexed bytes**.
+Свежий Pascal/MAP/CFG/ABI/link replay proof прошёл. `SetArgDataByInd` использует
+настоящий Pascal `Move` с точной native раскладкой; соседний getter имени state
+не принят из-за шести байт регистрового отличия. Общий локальный ledger:
+**10 189 тел /1 048 700 indexed bytes = 34,988646289%**. Полный EXE и
+изменённое поведение остаются на агрегатный checkpoint.
+[Доказательства и границы](../decomp/experiments/state-machine-services-20261116/README.md).
+
 ## Игровые обработчики state machine — 16 ноября 2026
 
 Восемь Pascal callback-тел для clear, доступа к аргументам и запуска state
