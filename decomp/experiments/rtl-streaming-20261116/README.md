@@ -7,6 +7,10 @@ This continuation installs 67 original Delphi 7 Pascal bodies from the retained
 Pascal/MAP/CFG/replay evidence are frozen in `proof.json`; `selection.json`
 records the 67 entry addresses. Source routines written in `asm`/`assembler`
 were excluded even when their compiled bytes matched.
+Ten Delphi MAP names are overloaded. For those entries, the installed layer
+uses the compiled address pinned by each complete `link_proof`; the verifier
+checks the full MAP against that set on a fresh compilation. Unique MAP names
+remain direct build-time lookups.
 
 The added APIs cover stream/collection reading and writing, list and string
 helpers, conversion and date/time helpers, and RTTI string/interface property

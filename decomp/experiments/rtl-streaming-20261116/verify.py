@@ -18,8 +18,17 @@ spec.loader.exec_module(old)
 from address_link import sha, decode, image_bytes, replay_link
 from graph_link import code_symbols
 from geometry_catalog import linked_body
+from library_batch import map_entries, unique_names
+from rtl_catalog import canonical
 
 MODULE = 'rtl-streaming-20261116'
+AMBIGUOUS = frozenset({
+    'SysUtils.FileSeek', 'SysUtils.TryStrToFloat', 'SysUtils.GetTime',
+    'TypInfo.GetStrProp', 'TypInfo.SetStrProp',
+    'TypInfo.GetInterfaceProp', 'TypInfo.SetInterfaceProp',
+    'Classes.TList.Error', 'Classes.TStream.Seek',
+    'Classes.TWriter.WriteInteger',
+})
 ENC = lambda x: (json.dumps(x, indent=2, sort_keys=True)+'\n').encode()
 read = lambda p: json.loads(Path(p).read_bytes())
 
@@ -110,6 +119,9 @@ def produce():
     text=(out/old.UNIT/'build/RTLProbe123.map').read_text()
     selection=read(EXP/'selection.json')
     assert len(selection)==67 and len({q['va']for q in selection})==67
+    unique=unique_names(map_entries(text,compiled))
+    ambiguous={q['symbol']for q in selection if unique.get(canonical(q['symbol']))!=q['compiled_va']}
+    assert ambiguous==AMBIGUOUS,sorted(ambiguous)
     symbol_tables={unit:code_symbols(text,compiled,unit,allow_methods=True)for unit in ('Classes','SysUtils','TypInfo')}
     old_bindings=dict(bindings)
     independent,owners=named_bindings(names,bindings,native)
@@ -175,10 +187,17 @@ def install(report,native,write):
     path=D/'recovered/project.json';manifest=read(path)
     prior=next(q for q in manifest['pascal_layers']if q.get('module')=='fast-rtl-123')
     layer=copy.deepcopy(prior)
+    functions=[]
+    for q in report['functions']:
+        row=dict(name=q['name'],unit=q['symbol'].split('.')[0],va=q['va'],size=q['size'],indexed_bytes=q['indexed_bytes'],
+                 file_offset=native.get_offset_from_rva(q['va']-manifest['image_base']),baseline_sha256=q['native_sha256'],
+                 instructions=len(q['instruction_sizes']),link_proof=old.proof(q))
+        # The full link proof pins the compiled VA of overloaded MAP names.
+        # A unique MAP name remains the preferred build-time lookup.
+        if q['symbol'] not in AMBIGUOUS:row['map_symbol']=q['symbol']
+        functions.append(row)
     layer.update(module=MODULE,origin='recovered_pascal',claim='67 unclaimed original Classes/SysUtils/TypInfo Pascal methods; 5035 indexed and 77 separately owned finally bytes; ASM excluded, runtime pending',
-                 functions=[dict(name=q['name'],map_symbol=q['symbol'],unit=q['symbol'].split('.')[0],va=q['va'],size=q['size'],indexed_bytes=q['indexed_bytes'],
-                                 file_offset=native.get_offset_from_rva(q['va']-manifest['image_base']),baseline_sha256=q['native_sha256'],
-                                 instructions=len(q['instruction_sizes']),link_proof=old.proof(q))for q in report['functions']])
+                 functions=functions)
     found=[q for q in manifest['pascal_layers']if q.get('module')==MODULE]
     if write:
         assert not found
