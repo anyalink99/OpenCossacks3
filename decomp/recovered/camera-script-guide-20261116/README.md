@@ -1,6 +1,6 @@
 # Скриптовые API камеры, 16 ноября 2026
 
-Это дополнение к историческому [руководству камеры](CAMERA.md). В основную
+Это дополнение к историческому [руководству камеры](../CAMERA.md). В основную
 сборку включены 35 новых Pascal callback-тел / 1 797 уникальных индексированных
 байт. Всего у камеры теперь 94 доказанных тела: 93 тела в слоях камеры и уже
 учтённый `GetCameraInfoManager` из другого слоя. Принятие нового callback
@@ -9,12 +9,12 @@
 
 | Исходник | Поддерживаемые правки | Устранённая зависимость |
 | --- | --- | --- |
-| [CameraDirections.pas](pascal-camera-directions-20261116/CameraDirections.pas) | Чтение left/right/forward/backward | 4 native callback-тела |
-| [CameraScalarsA.pas](pascal-camera-scalars-a-20261116/CameraScalarsA.pas) | Дистанция, bounded, высота цели, free rotation, dynamic focal length | 8 native callback-тел |
-| [CameraDepthDof.pas](pascal-camera-depth-dof-20261116/CameraDepthDof.pas) | Depth of view и dynamic DOF | 4 native callback-тела |
-| [CameraInfoRecords.pas](pascal-camera-info-records-20261116/CameraInfoRecords.pas) | Ограничения и free rotation record | 4 native callback-тела |
-| [CameraFocalScene.pas](pascal-camera-focal-scene-20261116/CameraFocalScene.pas) | Focal length, scene scale, frustum quadrangle | 5 native callback-тел |
-| [CameraMark.pas](pascal-camera-mark-20261116/CameraMark.pas) | Движение/поворот к метке и autoraycast | 10 native callback-тел |
+| [CameraDirections.pas](../pascal-camera-directions-20261116/CameraDirections.pas) | Чтение left/right/forward/backward | 4 native callback-тела |
+| [CameraScalarsA.pas](../pascal-camera-scalars-a-20261116/CameraScalarsA.pas) | Дистанция, bounded, высота цели, free rotation, dynamic focal length | 8 native callback-тел |
+| [CameraDepthDof.pas](../pascal-camera-depth-dof-20261116/CameraDepthDof.pas) | Depth of view и dynamic DOF | 4 native callback-тела |
+| [CameraInfoRecords.pas](../pascal-camera-info-records-20261116/CameraInfoRecords.pas) | Ограничения и free rotation record | 4 native callback-тела |
+| [CameraFocalScene.pas](../pascal-camera-focal-scene-20261116/CameraFocalScene.pas) | Focal length, scene scale, frustum quadrangle | 5 native callback-тел |
+| [CameraMark.pas](../pascal-camera-mark-20261116/CameraMark.pas) | Движение/поворот к метке и autoraycast | 10 native callback-тел |
 
 Новые классы в этих единицах — заимствованные представления engine-owned
 объектов. Их compiler VMT не устанавливается. Нельзя создавать, удалять или
