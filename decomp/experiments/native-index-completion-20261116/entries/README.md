@@ -1,0 +1,5 @@
+# Unexamined entry CFG survey
+
+Run from the repository root: `python decomp/experiments/native-index-completion-20261116/entries/analyze.py` (requires the pinned binary and Python dependencies). The immutable base index is read from Git commit 89952c6; its blob hash is recorded separately because the live index will evolve. The pool excludes every root in the previous boundary report. Each record retains the original audit observations, closed CFG candidate if any, code hash, calls, transfers and known extent conflicts. The next catalog entry is a search limit, not a proof of a boundary. Inputs and analysis script are hashed in the report.
+
+All 2,953 entries remain deferred: 2,758 graphs closed within their search limits, but decoding and audit labels do not independently establish ownership. Metadata observations are leads, not verified VMT slot references. Incoming edges from unindexed code and indirect flows are not scanned; call nonreturn semantics and shared tails remain unresolved. No candidate is an established range or source credit. No Pascal compilation, full indexed CFG rescan or runtime test was performed.
