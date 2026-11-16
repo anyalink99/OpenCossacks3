@@ -6,6 +6,9 @@
 
 - Прочитайте README, PROGRESS.md, DEVELOPMENT_DIRECTION.md и CONTRIBUTING.md. Активный проект:
   `decomp/recovered`; `decompiled` — справочный псевдокод.
+- Извлечённые исходники Delphi 7 доступны в [decomp/reference/delphi7](decomp/reference/delphi7/README.md).
+  Сначала ищите RTL/VCL и другие units там; снимок не редактируйте, нужные файлы
+  копируйте в эксперимент. Само наличие справочных исходников не даёт source credit.
 - Используйте [repo-owned recovery skill](.agents/skills/cossacks-recovery/SKILL.md).
   Для настройки/проверки: `python tools/recovery.py setup|doctor`.
 - Перед новой дорогой работой: `sync`, shared `claim` и guarded `run` из quickstart.
