@@ -1,0 +1,7 @@
+# Physical unresolved overlay
+
+This read-only experiment partitions the physical audit's `executable_unresolved` rows using half-open file intervals. It does not establish function boundaries, ownership, source credit, or change the whole-file denominator. `va_start` corresponds to `file_start`; status `unresolved` means unknown semantic nature even in an executable section.
+
+The bounded pass examined the pinned image for static Delphi AnsiString structures: a -1 reference count, bounded length, printable payload, NUL and an image occurrence of the character address. It found **zero** candidates in these intervals. A matching pointer value would itself remain a structural hypothesis, not proof of a live reference. The scan does not rule out other strings, code, data, metadata or encrypted content. The PE entrypoint is VA 0x96c310, already in an indexed physical range and therefore excluded. The largest unresolved interval is file [0x55f170,0x580370) in `.bind` (135,680 bytes); the largest CODE interval is [0x2fa5e5,0x302c30) (34,379 bytes). Section flags and neighbourhood hints do not establish their nature.
+
+Run from the repository root: `python decomp/experiments/native-index-completion-20261116/regions/analyze.py`. Inputs are hashed in the report. The focused guarded run reproduced the 1,391,542-byte partition with zero uncovered bytes; no full build or historical tests were run. This is an honest negative search result, not completion of semantic identification.

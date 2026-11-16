@@ -1,0 +1,36 @@
+import csv,hashlib,json,struct
+from pathlib import Path
+from collections import Counter
+R=Path(__file__).resolve().parents[4]
+physical='decomp/experiments/native-index-audit-20261116/physical/report/physical-ranges.csv'
+binary='decomp/game/cossacks.exe'
+blob=(R/binary).read_bytes()
+assert hashlib.sha256(blob).hexdigest()=='1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040'
+rows=[r for r in csv.DictReader((R/physical).open()) if r['physical_kind']=='executable_unresolved']
+# Scan 32-bit values once; a pointer to the first character independently supports use.
+refs=Counter(struct.unpack_from('<I',blob,i)[0] for i in range(len(blob)-3))
+regions=[]
+def add(a,b,va,kind,status,evidence):
+ if a<b: regions.append(dict(file_start=a,file_end=b,va_start=va,kind=kind,status=status,evidence=evidence))
+for row in rows:
+ a,b=int(row['file_start'],16),int(row['file_end'],16); v=int(row['va_start'],16); cursor=a; i=a
+ while i+13<=b:
+  # Delphi 7 static AnsiString: signed refcount -1, length, bytes, NUL.
+  if blob[i:i+4]==b'\xff\xff\xff\xff':
+   n=struct.unpack_from('<I',blob,i+4)[0]; end=i+9+n; charva=v+i-a+8
+   if 4<=n<=512 and end<=b and blob[end-1]==0 and all(32<=x<=126 or x in (9,10,13) for x in blob[i+8:end-1]) and refs[charva]>=1:
+    add(cursor,i,v+cursor-a,'unknown','unresolved',{'section':row['section'],'basis':'physical audit unresolved; no established semantic extent'})
+    add(i,end,v+i-a,'delphi_ansistring','structural_candidate',{'basis':'refcount -1, bounded length, printable payload, NUL, and at least one matching little-endian pointer value in image','length':n,'pointer_value_occurrences':refs[charva],'text':blob[i+8:end-1].decode('ascii')})
+    cursor=end;i=end;continue
+  i+=1
+ add(cursor,b,v+cursor-a,'unknown','unresolved',{'section':row['section'],'basis':'physical audit unresolved; no established semantic extent'})
+assert sum(r['file_end']-r['file_start'] for r in regions)==1391542
+assert all(x['file_end']<=y['file_start'] for x,y in zip(regions,regions[1:]))
+summary=dict(total_bytes=1391542,identified_structural_candidate_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']!='unknown'),unresolved_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']=='unknown'),candidate_count=sum(r['kind']!='unknown' for r in regions),evidenced_identified_bytes=0,hypothesis_bytes=sum(r['file_end']-r['file_start'] for r in regions if r['kind']!='unknown'),uncovered_bytes=0)
+out=Path(__file__).parent
+report=dict(input_sha256={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in [physical,binary]},regions=regions,summary=summary)
+(out/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+with (out/'regions.csv').open('w',newline='',encoding='utf-8') as f:
+ w=csv.DictWriter(f,fieldnames=['file_start','file_end','va_start','kind','status','evidence']);w.writeheader()
+ for r in regions:w.writerow({**r,'evidence':json.dumps(r['evidence'],ensure_ascii=True,sort_keys=True)})
+print(summary)
