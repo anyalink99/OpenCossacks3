@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Сглаживание треков камеры — 16 ноября 2026
+
+Пять script setters step, interval и acceleration named track включены в
+основную сборку: **5 тел /229 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs и `camera_contract.py` (105 layout
+checks) прошли. Native lookup и lifetime остались границами; четыре callback
+предполагают, что named track существует. Локальный ledger: **10 364 тела
+/1 056 811 indexed bytes = 35,259260297%**. Поведение правки не проверялось.
+[Доказательства и границы](../decomp/experiments/camera-track-smoothing-20261116/README.md).
+
 ## Список треков камеры — 16 ноября 2026
 
 Четыре script callbacks очистки, удаления, подсчёта и добавления треков

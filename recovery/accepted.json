@@ -35,6 +35,7 @@
     "decomp/experiments/camera-scalars-a-20261116/proof.json": "decomp/experiments/camera-scalars-a-20261116/verify.py",
     "decomp/experiments/camera-track-controls-20261116/proof.json": "decomp/experiments/camera-track-controls-20261116/verify.py",
     "decomp/experiments/camera-track-list-20261116/proof.json": "decomp/experiments/camera-track-list-20261116/verify.py",
+    "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
     "decomp/experiments/environment-colours-62/edit-demo.json": "decomp/experiments/environment-colours-62/edit_demo.py",
@@ -314,6 +315,7 @@
     "decomp/experiments/camera-scalars-a-20261116/proof.json",
     "decomp/experiments/camera-track-controls-20261116/proof.json",
     "decomp/experiments/camera-track-list-20261116/proof.json",
+    "decomp/experiments/camera-track-smoothing-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
     "decomp/experiments/environment-colours-62/edit-demo.json",
@@ -68599,6 +68601,101 @@
         ]
       ],
       "va": 6289488
+    },
+    {
+      "indexed_ranges": [
+        [
+          6289824,
+          6289869
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smoothing-20261116/proof.json",
+        "recovered/project.json:set262"
+      ],
+      "ranges": [
+        [
+          6289824,
+          6289869
+        ]
+      ],
+      "va": 6289824
+    },
+    {
+      "indexed_ranges": [
+        [
+          6289872,
+          6289917
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smoothing-20261116/proof.json",
+        "recovered/project.json:set262"
+      ],
+      "ranges": [
+        [
+          6289872,
+          6289917
+        ]
+      ],
+      "va": 6289872
+    },
+    {
+      "indexed_ranges": [
+        [
+          6289920,
+          6289965
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smoothing-20261116/proof.json",
+        "recovered/project.json:set262"
+      ],
+      "ranges": [
+        [
+          6289920,
+          6289965
+        ]
+      ],
+      "va": 6289920
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290072,
+          6290117
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smoothing-20261116/proof.json",
+        "recovered/project.json:set262"
+      ],
+      "ranges": [
+        [
+          6290072,
+          6290117
+        ]
+      ],
+      "va": 6290072
+    },
+    {
+      "indexed_ranges": [
+        [
+          6290120,
+          6290169
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-smoothing-20261116/proof.json",
+        "recovered/project.json:set262"
+      ],
+      "ranges": [
+        [
+          6290120,
+          6290169
+        ]
+      ],
+      "va": 6290120
     },
     {
       "indexed_ranges": [
@@ -196535,11 +196632,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.251619980662326,
-    "full_proved_bytes": 1074740,
-    "indexed_bytes": 1056582,
+    "byte_percentage": 35.259260297245014,
+    "full_proved_bytes": 1074969,
+    "indexed_bytes": 1056811,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10359,
-    "unique_indexed_bodies": 10288
+    "unique_bodies": 10364,
+    "unique_indexed_bodies": 10293
   }
 }
