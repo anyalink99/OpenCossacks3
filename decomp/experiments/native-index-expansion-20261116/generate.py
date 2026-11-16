@@ -6,6 +6,8 @@ ROOT = Path(__file__).resolve().parents[3]
 AUDIT = 'decomp/experiments/native-index-audit-20261116/'
 INPUTS = ['recovery/accepted.json', 'decomp/reference/native_ranges.json', AUDIT+'entries/entries.json', AUDIT+'boundaries/report.json', AUDIT+'boundaries/index-extension-proposal.json']
 OUTPUT = ROOT / 'decomp/reference/native_index_v2.json'
+COMPLETION = 'decomp/experiments/native-index-completion-20261116/'
+EXTRA_INPUTS = [COMPLETION+'entries/report.json', COMPLETION+'regions/report.json']
 def digest(p): return hashlib.sha256((ROOT/p).read_bytes()).hexdigest()
 def read(p): return json.loads((ROOT/p).read_text(encoding='utf-8'))
 def generate():
@@ -43,6 +45,21 @@ def generate():
         if candidate and c['status'] in ('proposed_vmt_cfg_owner','conditional_vmt_cfg_candidate'): r['candidate_ranges'].append(candidate)
         for name in c.get('idr_names',[]):
             if name not in r['names']: r['names'].append(name)
+    completion, regions = map(read, EXTRA_INPUTS)
+    inputs={p:digest(p) for p in INPUTS+EXTRA_INPUTS}
+    for report_part in (completion,regions):
+        for path, expected in report_part['input_sha256'].items():
+            if digest(path)!=expected: raise ValueError('Stale completion evidence: '+path)
+            inputs[path]=expected
+    for update in completion['entries']:
+        r=rows[update['va']]
+        if r['range_evidence'] or r['ownership_status']!='unbounded_entry':
+            raise ValueError('Completion would replace an existing owner or boundary audit')
+        r['ownership_status']=update['status']
+        r['candidate_ranges']=update['candidate_ranges']
+        r['evidence']['completion']={'report':EXTRA_INPUTS[0],'status':update['status'],'reason':update['reason']}
+        for a,b in r['candidate_ranges']:
+            if not a<=r['va']<b: raise ValueError('Candidate extent excludes its entry')
     for r in rows.values():
         r['names'].sort()
         merged=[]
@@ -60,7 +77,10 @@ def generate():
     assert len(report['accepted_outside']['entries'])==638 and report['accepted_outside']['outside_bytes']==18240
     assert len(report['candidates'])==1990 and len(proposal['new_native_candidates'])==1149
     assert len({o['address'] for o in observations['records'] if o['classification']=='mapped_executable_unindexed_candidate'})==4943
-    return {'schema':2, 'range_convention':'half-open [start,end)', 'input_sha256':{p:digest(p) for p in INPUTS}, 'rows':[rows[k] for k in sorted(rows)]}
+    return {'schema':2, 'range_convention':'half-open [start,end)', 'input_sha256':inputs,
+            'completion_summary':completion['summary'],
+            'region_inventory':{'report':EXTRA_INPUTS[1],'summary':regions['summary']},
+            'rows':[rows[k] for k in sorted(rows)]}
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--check',action='store_true'); args=p.parse_args()
     data=generate(); content=json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'

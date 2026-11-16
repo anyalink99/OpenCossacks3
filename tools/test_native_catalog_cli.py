@@ -17,10 +17,10 @@ class CatalogDispatchTest(unittest.TestCase):
         module = types.SimpleNamespace(main=lambda args, root: calls.append((args,root)) or 7)
         with patch.dict(sys.modules, {'native_index': module}):
             result = recovery.main(['--repo','catalog-target','catalog', '--va', '0x401000', '--name', 'Foo',
-                                    '--status', 'proposed', '--limit', '4', '--all'])
+                                    '--status', 'proposed', '--limit', '4', '--all','--regions'])
         self.assertEqual(result, 7)
         self.assertEqual(calls, [(['--name', 'Foo', '--va', '0x401000', '--status',
-                                  'proposed', '--limit', '4', '--all'],Path('catalog-target').resolve())])
+                                  'proposed', '--limit', '4', '--all','--regions'],Path('catalog-target').resolve())])
 
     def test_real_default_and_outside_owner(self):
         for args, expected in [(['--limit','1'],4943), (['--va','0x7A6430'],1)]:
@@ -46,6 +46,25 @@ class CatalogDispatchTest(unittest.TestCase):
             (root/'evidence').write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError,'Stale native index input'):
                 native_index.load_index(root)
+
+    def test_region_inventory_and_new_boundary_evidence(self):
+        import native_index
+        data=native_index.load_index()
+        updated=next(r for r in data['rows'] if 'completion' in r['evidence'])
+        self.assertFalse(updated['ranges'])
+        for args in (['--regions','--limit','1'],['--va',hex(updated['va'])]):
+            output=io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(recovery.main(['catalog',*args]),0)
+            result=json.loads(output.getvalue())
+            self.assertEqual(result['shown'],1)
+            if '--regions' in args:
+                self.assertEqual(result['summary']['total_bytes'],1391542)
+                self.assertEqual(result['summary']['uncovered_bytes'],0)
+                self.assertLess(result['rows'][0]['file_start'],result['rows'][0]['file_end'])
+            else:
+                self.assertIn('completion',result['rows'][0]['evidence'])
+                self.assertFalse(result['rows'][0]['ranges'])
 
 
 if __name__ == '__main__':
