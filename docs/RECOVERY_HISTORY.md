@@ -9,6 +9,122 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Синхронизация локального main с origin — 16 ноября 2026
+
+В локальный main слиты 15 входящих commits до `3fc463bd`; все четыре локальные
+партии /378 тел сохранены. Единственный текстовый конфликт в истории разрешён
+с сохранением обеих записей. Входящий discovery catalog был привязан к ledger
+до этих партий. Новый [адаптер каталога](../decomp/experiments/native-index-integration-20261116/README.md)
+воспроизводит исторический каталог побайтово и добавляет текущих принятых
+владельцев с проверкой сохранности старых интервалов, assignments и отсутствия
+пересечений. Frozen audit reports не переписываются; новых source bytes нет.
+
+Пройдены 8 тестов CLI/интеграции каталога, детерминированная регенерация,
+`preflight` и `ledger --check`. Каталог содержит 10 700 принятых владельцев и
+4 941 оставшийся discovery candidate. Исходники основного EXE, manifest,
+ledger, toolchain и fixed native index относительно полного checkpoint не
+менялись: повторная сборка и runtime не запускались. Это локальная интеграция;
+публикация main в origin не выполнялась.
+
+
+## Предпосылки диагностики скриптов — 16 ноября 2026, локально
+
+В основной проект интегрированы 26 точных Pascal-тел /1 581 indexed byte и88
+байт вне фиксированного индекса. Восстановлены сохранение source/token locations,
+регистрация IDSDebugger, filename markers объединённого исходника, запись
+symbol/code-offset, назначение адреса символа, форматирование ошибок и финализация
+линкера. Все тела получили свежие Pascal/MAP/полные CFG/finally/ABI/relocation/
+replay proofs; 42 compile-only layout checks и targeted rejection checks.
+
+Установлена прямая связь symbol → buffer+offset → assigned address. Debug hooks
+передают block/frame/line/column; общий обратный PC → функция → исходный файл/строка
+и stack walker не восстановлены. Пять emitter/bridge drafts отклонены строгим
+proof и не установлены. Native metadata/loader/encoder/relocator/unwinding остаются.
+Игра, generated DLL и runtime fixtures не запускались; новая диагностика не добавлена.
+
+Upstream 89952c67 интегрирован с сохранением трёх прежних локальных партий и
+всех исторических proofs. Ledger: 10 700 тел /1 103 506 indexed bytes;
+основной проект содержит 10 620 тел. В новой метрике всего EXE установленный Pascal
+и исходные данные дают 1 117 745 /5 768 048 байт =19,378219460%.
+
+Общий checkpoint исходников `b8c1e730dac4` завершён: все четыре новых
+verifier прошли в отдельных snapshots; прежние 10 322 ledger entries и их входы
+сохранены; полный EXE побайтово равен baseline, SHA-256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`. Новые diagnostics proofs включают
+26 тел /1 669 полных байт, 42 layout checks и 37 проверенных native boundaries.
+Повторный запуск исторических suites не заявляется; runtime/source-edit остаются pending.
+
+Проверка выявила ранее локальную неоднозначность CODE/DATA имени SysUtils.Format:
+версионированный [integration adapter](../decomp/experiments/script-diagnostics-integration-20261116/README.md)
+сохраняет все исходники и frozen proofs, проверяет явный compiled VA и два точных
+представления LF/CRLF текстовых identity maps. Стандартный full-image guard также
+обнаружил три generated JPEG sidecars; итоговый checkpoint использует существующий
+`network-sockets-20261115/checkpoint.py`, архивирующий только эти outputs при полном
+сохранении входов. Checkers не ослаблены. Итоговые evidence и команды сохранены в
+`.local/script-diagnostics/delivery-validation.json` и указанном там validation snapshot.
+Публикация main не выполнялась. Подробности: [API и механизм](../decomp/recovered/pascal-script-diagnostics/README.md).
+
+## RTL без VCL — 16 ноября 2026, только локально
+
+По поручению восстановить ещё 10 000–15 000 indexed bytes вне VCL добавлена
+партия **117 Pascal-тел /10 151 indexed bytes** и 472 байта cleanup вне индекса:
+Classes 91 /8 059, SysUtils 24 /1 678, TypInfo 2 /414. Это проверка и подключение
+существующих RTL-реализаций, а не заново написанная игровая логика. Новый DPR
+удерживает дополнительные API; исходные `.pas` в `pascal-fast-rtl-123` не изменены.
+Исходники и ранее установленные слои VCL также не изменены.
+
+Свежая компиляция, MAP ownership, полный CFG, ABI, relocation и exact replay
+прошли проверку. Полные интервалы сверены с native owners, Pascal/DCU-слоями и
+ledger. Из предварительной партии исключены 12 тел /350 байт, уже установленных
+через DCU. ASM, aliases, заглушки и retention scaffolding не засчитаны.
+Ненужные reservations освобождены; выбранные полные интервалы защищены claim.
+
+Локальный итог: 10 519 тел /1 085 948 indexed bytes = 36,231382150%; в основной
+сборке 10 439 тел. Preflight сохранил все прежние слои и ledger entries.
+Работа **не отправлена в origin**. Общий full-EXE checkpoint, source-edit
+и runtime остаются pending; старый checkpoint не подтверждает изменённое дерево.
+См. [API, ownership и команды](../decomp/experiments/rtl-core-20261116/README.md).
+
+## Controls и ComCtrls — 16 ноября 2026, только локально
+
+По поручению «pull origin, recover next 15k–20k bytes, do not push» origin повторно
+синхронизирован: новых commits после `1d70c40` нет. Предыдущая локальная партия
+`72cb509` сохранена. Remote accepted ledger, локальный ledger и shared claims
+исключены из выбора. Новая партия: **Controls 86 тел /9 017 indexed bytes** и
+**ComCtrls 78 /8 500**; всего **164 тела /17 517 indexed bytes**, плюс 48 байт
+вне индекса. Исходный carrier `pascal-vcl-142` переиспользован без изменения.
+
+Свежая компиляция настоящего Pascal, MAP ownership, полный CFG, ABI, relocation,
+exact replay и interval ownership прошли строгую проверку. Один кандидат
+`Controls.TControl.SendCancelMode` /46 байт отложен из-за незамкнутой ABI-границы
+с `Forms.TCustomForm.SendCancelMode`; checker не ослаблен, зачёта нет.
+
+Локальный итог: 10 402 тела /1 075 797 indexed bytes = 35,892705933%; в основной
+сборке 10 322 тела. Обе локальные партии **не отправлены в origin**. Общий EXE
+checkpoint, source-edit demonstration и window/game runtime остаются pending.
+См. [API, ownership и команды](../decomp/experiments/vcl-controls-20261116/README.md).
+
+## Grids и masked-input — 16 ноября 2026, только локально
+
+По поручению «pull origin, recover next 10k–15k bytes, do not push» локальный main
+обновлён fast-forward до `1d70c40`. Remote accepted ledger и shared claims
+исключены до новой работы. Из исходного VCL carrier выбрана связанная партия:
+**Grids 54 тела /7 267 indexed bytes**, **Mask 17 /3 434**; всего
+**71 тело /10 701 indexed bytes**, плюс 213 отдельно учтённых байт вне индекса.
+
+Настоящие исходные Pascal, MAP lines, полный CFG, ABI, relocation и exact replay
+прошли свежую проверку; выбранная группа замкнута без установки прочих кандидатов.
+Новая запись `project.json` дополняет существующий manifest; preflight подтвердил
+сохранность 10 167 прежних ledger entries и отсутствие interval overlaps.
+Исторические исходники, checkers и frozen reports не изменены. Оригинальный
+`pascal-vcl-142` переиспользован без новой копии исходников.
+
+Локальный итог: 10 238 тел /1 058 280 indexed bytes = 35,308271760%; в основной
+сборке 10 158 тел. Эта партия **не отправлена в origin**. Неиспользованные
+назначения освобождены, 71 готовый интервал оставлен под local-ready shared claim.
+Общий full EXE checkpoint отложен до разрешённого интеграционного окна;
+source-edit demonstration и window/game runtime остаются pending.
+См. [API, ownership и команды](../decomp/experiments/vcl-grid-mask-20261116/README.md).
 ## Уточнение неизвестных областей — 16 ноября 2026
 
 Два Terra выполнили [дополнительный проход](../decomp/experiments/native-index-completion-20261116/README.md).

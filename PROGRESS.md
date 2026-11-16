@@ -6,6 +6,10 @@
 [полный физический учёт EXE](decomp/experiments/native-index-audit-20261116/README.md).
 Основная метрика теперь охватывает весь файл. Восстановление к прежним 50%
 остановлено; следующий объём выбирается по инвентаризации, включая пропуски индекса.
+По текущему отдельному поручению локально добавлены 26 тел предпосылок диагностики скриптов.
+Общий статический checkpoint четырёх локальных партий прошёл: свежие proofs,
+сохранность исторических входов, ledger и полный побайтово точный EXE. Runtime не запускался.
+Исторические отчёты аудита сохранены; текущие счётчики ниже взяты из manifest/ledger.
 
 ## Конечная цель: сборка без фрагментов оригинального EXE
 
@@ -46,13 +50,17 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 ## Покрытие исходниками всего EXE
 
-**1 076 974 / 5 768 048 = 18,671377215%** — уникальные физические байты,
+**1 117 745 / 5 768 048 = 19,378219460%** на опубликованном checkpoint — уникальные физические байты,
 порождаемые установленным принятым Pascal и исходными описаниями данных через
-`tools/recovery_data.py`. Это 10 242 тела /1 076 970 байт кода и 4 байта `EPSILON2`.
+`tools/recovery_data.py`. Это 10 620 тел /1 117 741 байт кода и 4 байта `EPSILON2`.
 Покрытие учитывает код вне прежнего индекса на тех же основаниях, что и внутри.
 Оно не подтверждает самостоятельность модулей или готовность поведения игры.
 
-| Происхождение байтов в основном пути сборки | Байтов файла |
+Сумма на опубликованном checkpoint: 1 117 745 исходных байт и 4 650 303 прочих байт.
+Ниже сохранена подробная классификация аудита для upstream `b61c80fa`;
+она не выдаётся за новый аудит объединённого локального HEAD.
+
+| Происхождение байтов в аудите b61c80fa | Байтов файла |
 | --- | ---: |
 | Принятый установленный Pascal | 1 076 970 |
 | Данные из исходного описания Pascal | 4 |
@@ -63,10 +71,10 @@ Legacy mixed-команда остаётся доступной с прежни�
 | **Весь файл, без пропусков и пересечений** | **5 768 048** |
 
 Legacy mixed-команда сохраняет четыре байта `EPSILON2` из оригинала; её исходный
-объём — 1 076 970 байт. Ни ASM, ни DCU, ни перенос байтов в контейнер не увеличивают
+объём на опубликованном checkpoint — 1 117 741 байт. Ни ASM, ни DCU, ни перенос байтов в контейнер не увеличивают
 основную метрику. В ledger дополнительно есть **80 экспериментальных тел /4 826
 байт**, не установленных в основной сборке: они доступны, но не включены в числитель.
-Всего принято 10 322 тела /1 081 796 полных байт Pascal, включая 18 240 байт за
+В объединённом локальном ledger принято 10 943 тела /1 134 670 полных байт Pascal, включая 19 061 байт за
 пределами старого индекса. Это реестр доказательств, а не второй процент прогресса.
 
 [Физическая карта](decomp/experiments/native-index-audit-20261116/physical/README.md)
@@ -106,13 +114,13 @@ CFG: 27 предложений владельцев /1 221 байт, 1 122 ус�
 
 | Слой | Уникальных тел | Байт внутри индекса | Доля старого индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 10 485 | 1 070 833 | 35,727087891% |
+| Pascal в основной сборке | 10 863 | 1 110 783 | 37,059972815% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **10 565** | **1 075 659** | **35,888101725%** |
+| **Всего Pascal без повторов** | **10 943** | **1 115 609** | **37,220986648%** |
 | Фиксированный старый индекс | 22 368 | 2 997 258 | 100% |
 
-Дополнительно доказаны **18 240 байт вне индекса**; полный объём принятых
-Pascal-интервалов — **1 093 899 байт**. Это историческая ось для сравнения
+Дополнительно доказаны **19 061 байт вне индекса**; полный объём принятых
+Pascal-интервалов — **1 134 670 байт**. Это историческая ось для сравнения
 батчей; её знаменатель не описывает весь EXE. Полный физический аудит выше
 зафиксирован на upstream checkpoint и требует обновления для локального HEAD.
 
@@ -132,6 +140,9 @@ Pascal-интервалов — **1 093 899 байт**. Это историче�
 | [Игровые обработчики state machine](decomp/recovered/pascal-state-machine-handles-20261116/README.md) | 8 новых Pascal-тел /307 indexed bytes; clear, аргументы и execution подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native runtime, validator, методы machine/list; source-edit и поведение pending |
 | [Игровой флаг collision](decomp/recovered/pascal-game-object-handles-20261116/README.md) | 2 новых Pascal-тела /127 indexed bytes; исходники подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native runtime, handle validator, class VMT и дочерние методы; source-edit и поведение pending |
 | [Камера](decomp/recovered/camera-script-guide-20261116/README.md) | Pascal-слои, направления и 58 новых script callbacks параметров, геометрии, управления и треков в общей сборке, CLI правок, контракт типов; ограниченный baseline/cubic A/B на карте с естественным таймером | Активные границы, обычный ввод после остановки, оставшийся wheel delta, остальные режимы и rendering |
+| [RTL: потоки, строки и сериализация — без VCL](decomp/experiments/rtl-core-20261116/README.md) | 117 Pascal-тел /10 151 indexed bytes и 472 байта вне индекса; существующие исходники Classes/SysUtils/TypInfo, новый retention carrier, свежий MAP/CFG/ABI/relocation/replay и ownership | Только локально. Исходники и установленные слои VCL не менялись; общий EXE byte-exact checkpoint пройден; source-edit и runtime pending; native data/VMT/lifetime остаются |
+| [Controls/ComCtrls — локальное продолжение](decomp/experiments/vcl-controls-20261116/README.md) | 164 полных Pascal-тела /17 517 indexed bytes и 48 байт вне индекса; свежая компиляция, полный MAP/CFG/ABI/relocation/replay и ownership | Не опубликовано по указанию пользователя. Общий EXE byte-exact checkpoint пройден; source-edit demonstration и window/runtime pending; native данные/VMT/lifetime остаются |
+| [Grids/Mask — локальная партия](decomp/experiments/vcl-grid-mask-20261116/README.md) | 71 полное Pascal-тело /10 701 indexed bytes и 213 байт вне индекса; свежая компиляция, полный MAP/CFG/ABI/relocation/replay, ownership и local integration preflight | Не опубликовано по указанию пользователя. Общий EXE byte-exact checkpoint пройден; source-edit demonstration и window/runtime pending; native данные/VMT/lifetime остаются |
 | [Delphi RTL: streaming, strings, properties](decomp/experiments/rtl-streaming-20261116/README.md) | 66 новых Pascal-тел /5 061 indexed bytes и 77 отдельно принадлежащих байт `finally`; исходники Classes/SysUtils/TypInfo подключены к основной сборке; свежий Pascal/MAP/CFG/replay proof | Native VMT/RTTI/глобалы, stream buffers, OS-границы и lifetime; source-edit и runtime pending |
 | [Редактор и Unicode UI — новая партия](decomp/recovered/pascal-ui-synedit-20261116c/README.md) | Ещё 77 полных Pascal-тел /10 086 indexed bytes и 552 байта вне индекса; полный MAP/CFG/ABI/replay/ownership и 42 focused mutation checks; отдельная копия SynEdit с двумя native-точными выражениями GetSelText; общий checkpoint | Native данные, VMT/RTTI, lifetime и зависимости остаются; source-edit demonstration, clipboard/window/game runtime pending |
 | [Unicode UI — продолжение](decomp/experiments/unicode-ui-20261116b/README.md) | Ещё 48 полных Pascal-тел /5 435 indexed bytes и 927 байт вне индекса; MAP/CFG/ABI/replay/ownership, все пути retained WStrCat ABI и 10 mutation checks; общий checkpoint | Native globals, VMT/RTTI, runtime и OS boundaries сохранены; source-edit и window/game runtime pending |
@@ -180,3 +191,5 @@ CPU-фикстуры, исполнение отдельных функций и�
 - Отдельно фиксировать устранённые и оставшиеся зависимости от оригинального
   EXE; принятый прирост покрытия не означает самостоятельности модуля.
 | [Скриптовые, сеточные и пространственные сервисы, этап91](decomp/recovered/pascal-script-services-91/README.md) | 487 полных тел /50 081 indexed bytes; Pascal/MAP/CFG/replay,2 346 отрицательных контролей,1 581 D7 ABI checks; точный полный baseline, исходная правка и по436 915 CPU checks на два полных EXE | Остаточные native math/list/VM/GUI/GL/data/VMT boundaries, owning lifetime, callbacks и естественные кадры; выбранные CPU-фикстуры не закрывают подсистемы целиком |
+
+| [Диагностика скриптов](decomp/recovered/pascal-script-diagnostics/README.md) | 26 полных Pascal-тел /1 581 indexed byte и88 байт вне индекса; source/token locations, interface registration, filename markers, symbol/code offsets, error formatting и linker finalization; свежие строгие proofs,42 layout checks. Общий EXE byte-exact checkpoint пройден | Полный inverse PC → функция → файл/строка, стек исключения, hook emitters/bridges и loader/compiler остаются native. Source-edit/runtime pending; игра и fixtures не запускались по поручению |

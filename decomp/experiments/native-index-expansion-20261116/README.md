@@ -1,5 +1,11 @@
 # Native discovery index v2
 
+After integrating the four local recovery batches, use the
+[accepted-owner overlay](../native-index-integration-20261116/README.md) to regenerate
+the current catalog. The counts and direct generator below describe the original
+audited snapshot. The current catalog contains all 10,700 accepted owners and
+4,941 remaining discovery candidates; no historical audit report was rewritten.
+
 The active catalog also includes the [completion pass](../native-index-completion-20261116/README.md)
 for the remaining 2,953 entries and `catalog --regions` evidence. The original
 audit remains immutable; neither pass claims complete semantic identification.
