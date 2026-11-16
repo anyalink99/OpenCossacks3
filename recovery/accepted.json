@@ -127,6 +127,7 @@
     "decomp/experiments/gui-scroll-position/proof.json": "decomp/experiments/gui-scroll-position/verify.py",
     "decomp/experiments/heightfield-cache-93/edit-demo.json": "decomp/experiments/heightfield-cache-93/edit_demo.py",
     "decomp/experiments/heightfield-cache-93/proof.json": "decomp/experiments/heightfield-cache-93/verify.py",
+    "decomp/experiments/lan-select-20261116/proof.json": "decomp/experiments/lan-select-20261116/verify.py",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/md2-model-52/edit-demo.json": "decomp/experiments/md2-model-52/edit_demo.py",
     "decomp/experiments/md2-model-52/proof.json": "decomp/experiments/md2-model-52/verify.py",
@@ -396,6 +397,7 @@
     "decomp/experiments/gui-scroll-position/proof.json",
     "decomp/experiments/heightfield-cache-93/edit-demo.json",
     "decomp/experiments/heightfield-cache-93/proof.json",
+    "decomp/experiments/lan-select-20261116/proof.json",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
     "decomp/experiments/md2-model-52/edit-demo.json",
     "decomp/experiments/md2-model-52/proof.json",
@@ -110822,6 +110824,25 @@
     {
       "indexed_ranges": [
         [
+          6842368,
+          6842405
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/lan-select-20261116/proof.json",
+        "recovered/project.json:set252"
+      ],
+      "ranges": [
+        [
+          6842368,
+          6842405
+        ]
+      ],
+      "va": 6842368
+    },
+    {
+      "indexed_ranges": [
+        [
           6842492,
           6842521
         ]
@@ -110860,6 +110881,25 @@
     {
       "indexed_ranges": [
         [
+          6842552,
+          6842589
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/lan-select-20261116/proof.json",
+        "recovered/project.json:set252"
+      ],
+      "ranges": [
+        [
+          6842552,
+          6842589
+        ]
+      ],
+      "va": 6842552
+    },
+    {
+      "indexed_ranges": [
+        [
           6842756,
           6842782
         ]
@@ -110875,6 +110915,25 @@
         ]
       ],
       "va": 6842756
+    },
+    {
+      "indexed_ranges": [
+        [
+          6842784,
+          6842821
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/lan-select-20261116/proof.json",
+        "recovered/project.json:set252"
+      ],
+      "ranges": [
+        [
+          6842784,
+          6842821
+        ]
+      ],
+      "va": 6842784
     },
     {
       "indexed_ranges": [
@@ -111145,6 +111204,25 @@
     {
       "indexed_ranges": [
         [
+          6843312,
+          6843338
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/lan-select-20261116/proof.json",
+        "recovered/project.json:set252"
+      ],
+      "ranges": [
+        [
+          6843312,
+          6843338
+        ]
+      ],
+      "va": 6843312
+    },
+    {
+      "indexed_ranges": [
+        [
           6843340,
           6843366
         ]
@@ -111160,6 +111238,25 @@
         ]
       ],
       "va": 6843340
+    },
+    {
+      "indexed_ranges": [
+        [
+          6843368,
+          6843388
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/lan-select-20261116/proof.json",
+        "recovered/project.json:set252"
+      ],
+      "ranges": [
+        [
+          6843368,
+          6843388
+        ]
+      ],
+      "va": 6843368
     },
     {
       "indexed_ranges": [
@@ -195337,11 +195434,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.165541304752544,
-    "full_proved_bytes": 1072160,
-    "indexed_bytes": 1054002,
+    "byte_percentage": 35.17077942572845,
+    "full_proved_bytes": 1072317,
+    "indexed_bytes": 1054159,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10297,
-    "unique_indexed_bodies": 10226
+    "unique_bodies": 10302,
+    "unique_indexed_bodies": 10231
   }
 }

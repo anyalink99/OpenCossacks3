@@ -9,6 +9,15 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## LAN выборки и параметры socket — 16 ноября 2026
+
+Пять Pascal script callbacks для выборки чатов, кланов, участников и чтения
+socket host/port включены в основную сборку: **5 тел /157 unique indexed bytes**.
+Свежие Pascal/MAP/CFG/ABI/link replay proofs прошли. Native public server
+остаётся владельцем данных. Локальный ledger: **10 302 тела /1 054 159 indexed
+bytes = 35,170779426%**. Полный EXE и edited behavior ожидают агрегатной
+проверки. [Доказательства и границы](../decomp/experiments/lan-select-20261116/README.md).
+
 ## Raycast и отсечение игровых объектов — 16 ноября 2026
 
 Пять Pascal callback-тел управления native frame-changed callback, TLF и
