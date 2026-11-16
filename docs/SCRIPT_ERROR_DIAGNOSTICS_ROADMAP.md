@@ -2,7 +2,7 @@
 
 Дата: 16 ноября 2026. База планирования: локальный `main`,
 `892ef0d79b6e4aad2c7d9f282712d2004270ad67`.
-Ветка плана: `work/niotid/script-error-diagnostics-roadmap`.
+Ветка плана: `work/FG/script-error-diagnostics-roadmap`.
 
 Цель — диагностическая сборка Cossacks 3 для конечного пользователя, которая
 при ошибке сохраняет место исполнения в исходном скрипте: файл, строку,
@@ -247,7 +247,7 @@ PID и полный owned asset snapshot с отдельными mods/config/pro
 Рабочий порядок определяют [AGENTS.md](../AGENTS.md),
 [recovery skill](../.agents/skills/cossacks-recovery/SKILL.md) и
 [CONTRIBUTING.md](../CONTRIBUTING.md). Каждый агент работает в отдельном клоне,
-со своим setup и локальной веткой `work/niotid/diagnostics-<package>`.
+со своим setup и локальной веткой `work/FG/diagnostics-<package>`.
 Рабочие ветки на GitHub не публикуются, PR для них не создаются.
 
 1. Интегратор передаёт commit плана через локальный fetch или bundle. Он
@@ -291,7 +291,7 @@ python tools/recovery.py renew --claim CLAIM_UUID
 Пример передачи локального результата интегратору без публикации ветки:
 
 ```powershell
-git fetch C:/path/to/agent-clone work/niotid/diagnostics-source
+git fetch C:/path/to/agent-clone work/FG/diagnostics-source
 # Записать SHA из FETCH_HEAD; интегрировать только проверенный согласованный commit.
 ```
 
@@ -325,7 +325,7 @@ EXE. Изменение общих инструментов требует пр�
 ```text
 Пакет: A / B / C / D / E.
 Общий base commit: <SHA>. Contract commit/version: <SHA/version>.
-Собственный clone и локальная ветка: <path>, work/niotid/diagnostics-<package>.
+Собственный clone и локальная ветка: <path>, work/FG/diagnostics-<package>.
 Разрешённый этап: <статический анализ / реализация / отдельно разрешённый runtime>.
 Результат: <конкретные артефакты и критерий из соответствующего раздела>.
 Зона записи: <назначенные каталоги и согласованные существующие файлы>.
