@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Игровые обработчики state machine — 16 ноября 2026
+
+Восемь Pascal callback-тел для clear, доступа к аргументам и запуска state
+подключены к основной сборке: **8 тел /307 unique indexed bytes**. Свежий
+Pascal/MAP/CFG/ABI/link replay proof прошёл; два соседних getter для state handle
+не приняты после разницы в регистровой раскладке. Общий локальный ledger:
+**10 177 тел /1 048 013 indexed bytes = 34,965725340%**. Native runtime и
+списки остаются границами; общий полный EXE и edited behavior pending.
+[Доказательства и границы](../decomp/experiments/state-machine-handles-20261116/README.md).
+
 ## Игровые обработчики collision — 16 ноября 2026
 
 Два соседних обработчика game object script API восстановлены из Pascal и

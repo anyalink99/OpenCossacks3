@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 10 089 | 1 042 880 | 34,794468812% |
+| Pascal в основной сборке | 10 097 | 1 043 187 | 34,804711506% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **10 169** | **1 047 706** | **34,955482644%** |
+| **Всего Pascal без повторов** | **10 177** | **1 048 013** | **34,965725340%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
 Дополнительно доказаны **18 158 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **1 065 864 байта**. Внеиндексные байты исключены из процента.
-10 098 из 10 169 тел пересекают индекс; остальные имеют отдельное доказательство
+Pascal-интервалов — **1 066 171 байт**. Внеиндексные байты исключены из процента.
+10 106 из 10 177 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -77,6 +77,7 @@ Pascal-исходниками. Перенос уже доказанного те
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [Игровые обработчики state machine](decomp/recovered/pascal-state-machine-handles-20261116/README.md) | 8 новых Pascal-тел /307 indexed bytes; clear, аргументы и execution подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native runtime, validator, методы machine/list; source-edit и поведение pending |
 | [Игровой флаг collision](decomp/recovered/pascal-game-object-handles-20261116/README.md) | 2 новых Pascal-тела /127 indexed bytes; исходники подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native runtime, handle validator, class VMT и дочерние методы; source-edit и поведение pending |
 | [Delphi RTL: streaming, strings, properties](decomp/experiments/rtl-streaming-20261116/README.md) | 66 новых Pascal-тел /5 061 indexed bytes и 77 отдельно принадлежащих байт `finally`; исходники Classes/SysUtils/TypInfo подключены к основной сборке; свежий Pascal/MAP/CFG/replay proof | Native VMT/RTTI/глобалы, stream buffers, OS-границы и lifetime; source-edit и runtime pending |
 | [Редактор и Unicode UI — новая партия](decomp/recovered/pascal-ui-synedit-20261116c/README.md) | Ещё 77 полных Pascal-тел /10 086 indexed bytes и 552 байта вне индекса; полный MAP/CFG/ABI/replay/ownership и 42 focused mutation checks; отдельная копия SynEdit с двумя native-точными выражениями GetSelText; общий checkpoint | Native данные, VMT/RTTI, lifetime и зависимости остаются; source-edit demonstration, clipboard/window/game runtime pending |
