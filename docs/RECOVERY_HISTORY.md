@@ -25,10 +25,27 @@ replay proofs; 42 compile-only layout checks и targeted rejection checks.
 proof и не установлены. Native metadata/loader/encoder/relocator/unwinding остаются.
 Игра, generated DLL и runtime fixtures не запускались; новая диагностика не добавлена.
 
-Upstream b61c80fa интегрирован с сохранением трёх прежних локальных партий и
-всех исторических proofs. Ledger: 10 700 тел /1 103 506 indexed bytes =
-36,817184240%; основной проект содержит10 620 тел. Текущий общий EXE checkpoint
-pending; публикация main не выполнялась. Подробности: [API и механизм](../decomp/recovered/pascal-script-diagnostics/README.md).
+Upstream 89952c67 интегрирован с сохранением трёх прежних локальных партий и
+всех исторических proofs. Ledger: 10 700 тел /1 103 506 indexed bytes;
+основной проект содержит 10 620 тел. В новой метрике всего EXE установленный Pascal
+и исходные данные дают 1 117 745 /5 768 048 байт =19,378219460%.
+
+Общий checkpoint исходников `b8c1e730dac4` завершён: все четыре новых
+verifier прошли в отдельных snapshots; прежние 10 322 ledger entries и их входы
+сохранены; полный EXE побайтово равен baseline, SHA-256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`. Новые diagnostics proofs включают
+26 тел /1 669 полных байт, 42 layout checks и 37 проверенных native boundaries.
+Повторный запуск исторических suites не заявляется; runtime/source-edit остаются pending.
+
+Проверка выявила ранее локальную неоднозначность CODE/DATA имени SysUtils.Format:
+версионированный [integration adapter](../decomp/experiments/script-diagnostics-integration-20261116/README.md)
+сохраняет все исходники и frozen proofs, проверяет явный compiled VA и два точных
+представления LF/CRLF текстовых identity maps. Стандартный full-image guard также
+обнаружил три generated JPEG sidecars; итоговый checkpoint использует существующий
+`network-sockets-20261115/checkpoint.py`, архивирующий только эти outputs при полном
+сохранении входов. Checkers не ослаблены. Итоговые evidence и команды сохранены в
+`.local/script-diagnostics/delivery-validation.json` и указанном там validation snapshot.
+Публикация main не выполнялась. Подробности: [API и механизм](../decomp/recovered/pascal-script-diagnostics/README.md).
 
 ## RTL без VCL — 16 ноября 2026, только локально
 
