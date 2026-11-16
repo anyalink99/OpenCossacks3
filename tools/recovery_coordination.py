@@ -209,7 +209,8 @@ class Repository:
         try:receipt=json.loads(path.read_bytes())
         except FileNotFoundError:raise Refusal('validation_missing','No prior validation receipt')
         commands=receipt.get('commands',[])
-        fast119=any('validation-fast-119/runner.py' in str(argument).replace('\\','/')
+        fast119=any(any(route in str(argument).replace('\\','/') for route in
+                            ('validation-fast-119/runner.py','validation-fast-120/runner.py'))
                     for command in commands for argument in command.get('command',[]))
         if (receipt.get('claim')!=identity or not commands or not fast119
             or any(command.get('exit_code')!=0 for command in commands)):
@@ -232,7 +233,7 @@ class Repository:
         valid=[]
         for item in executions:
             evidence=json.loads(item.read_bytes())
-            if (evidence.get('route')=='fast119' and evidence.get('passed') is True
+            if (evidence.get('route') in ('fast119','fast120') and evidence.get('passed') is True
                 and evidence.get('complete') is True and evidence.get('head')==evidence_head
                 and evidence.get('remote_base')==evidence_base
                 and evidence.get('full_EXE_sha256')==accepted['binary_sha256']

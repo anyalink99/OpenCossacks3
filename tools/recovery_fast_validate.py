@@ -23,7 +23,15 @@ def main():
     repo = Repository(root)
     _, base, _ = repo.current(args.claim)
     print(json.dumps(preflight(repo, base), indent=2), flush=True)
-    command = [sys.executable, 'decomp/experiments/validation-fast-119/runner.py',
+    from importlib.util import spec_from_file_location, module_from_spec
+    route_path = root / 'decomp/experiments/validation-fast-120/runner.py'
+    spec = spec_from_file_location('_fast120_route', route_path)
+    route = module_from_spec(spec)
+    spec.loader.exec_module(route)
+    migration = any(repo.tree_object(base, path) != repo.tree_object('HEAD', path)
+                    for path in route.MIGRATION)
+    runner = 'validation-fast-120' if migration else 'validation-fast-119'
+    command = [sys.executable, f'decomp/experiments/{runner}/runner.py',
                'validate', '--claim', args.claim, '--cache', args.cache,
                '--workers', str(args.workers)]
     return subprocess.run(command, cwd=repo.root).returncode
