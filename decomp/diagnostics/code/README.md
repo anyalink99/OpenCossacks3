@@ -50,6 +50,36 @@ or crash-safe publication are implemented here. Their layout, ownership, ABI and
 build verification remain required; no guessed hook addresses should be installed.
 Runtime/source-edit validation is pending under the explicit static-only scope.
 
+## Additional parser/debugger witnesses
+
+`inspect_bridges.py` and immutable `bridge-evidence.json` record four bounded
+native windows and verify all 24 source-point callsites against the pinned image.
+They are inspection witnesses, not new function ownership or a complete CFG.
+The first two bridge entries are absent from the current ownership row list;
+that does not invalidate the inspected instructions or establish recovery credit.
+
+- `00535774` uses EDI as the token pointer at its 12 EmitLocation calls;
+  `00535B90` uses ESI at its 12 calls. All load raw column from token +15 and
+  raw line from +19. Thus token +04 can be captured at those exact sites before
+  reuse, preserving the absolute byte position established by A0. Reading it
+  later from a guessed compiler/tokenizer field is not justified.
+- `0051D010` calls debugger interface slot +10 (SourcePoint) and returns with
+  `ret 16`. `0051D0C4` calls slot +0C (EnterProgram), `0051D174` slot +14
+  (LeaveProgram); both return with `ret 8`. These are different ABI adapters.
+- The bridges obtain the existing debugger interface, create a temporary watcher
+  through `0051B6FC`, invoke it, and destroy the watcher through `00404574` in
+  cleanup. Constructor stores establish Block +08, Frame +04, Line +0C and
+  Column +10. Enter/leave construct zero line/column values.
+- The watcher pointer must never be retained after the callback. Diagnostics
+  should copy bounded fields and preserve delivery to the original debugger.
+  No callback multiplexing is installed here. Exception exits do not prove a
+  matching leave event, so a reconstructed enter/leave stack cannot silently be
+  treated as complete. Last-observed remains separate from the PC map.
+
+Verified on 2026-11-16: four windows fully decoded, ten pinned bridge/constructor
+instructions checked, and 24 dispatch argument patterns checked against image
+bytes. Native thread/reentrancy behavior remains pending.
+
 ## Verification
 
 ```powershell

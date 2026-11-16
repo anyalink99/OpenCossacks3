@@ -70,10 +70,11 @@ python tools/diagnostics_workflow.py run C -- python decomp/diagnostics/capture/
 python tools/diagnostics_workflow.py run C -- python decomp/diagnostics/capture/build_static.py
 ```
 
-On 2026-11-16, 9 host tests passed: archival resolution, duplicate correlation,
+On 2026-11-16, 10 host tests passed: archival resolution, duplicate correlation,
 distinct same-PC events, pending overflow, wrong-thread/identity refusal, I/O
 failure and retry, old snapshots after address reuse, corruption refusal,
-descriptor decoding and incomplete context flags.
+descriptor decoding, incomplete context flags and a full synthetic A -> B -> C -> D
+chain through on-disk persistence and rereading the report.
 
 The pinned Delphi compiler and library/support hashes were checked by the
 existing `compile_pascal` helper. Compilation succeeded after correcting the

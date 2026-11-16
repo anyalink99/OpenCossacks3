@@ -11,6 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from decomp.diagnostics.contracts import wire
 from decomp.diagnostics.contracts.verify import examples
 from decomp.diagnostics.code.map_builder import GenerationRegistry
+from decomp.diagnostics.code.map_builder import MapBuilder
+from decomp.diagnostics.source.provenance import SourceMapBuilder
 from decomp.diagnostics.capture.spool import Spool, Broker, load_report
 from decomp.diagnostics.capture.decode_core import fault_from_core, REGISTER_OFFSETS
 from decomp.diagnostics.resolve.resolver import resolve
@@ -121,6 +123,28 @@ class CapturePersistence(unittest.TestCase):
         event = self.decode(broken)
         self.assertEqual(0, event['registers']['eip'])
         self.assertNotEqual('exact', resolve(event, [self.s], [self.g])['frames'][0]['outcome'])
+
+    def test_observed_source_final_map_capture_spool_and_resolver(self):
+        raw = b'line1\nx := y;\n'
+        source = SourceMapBuilder('pipeline', encoding='utf-8')
+        source.add_file('f', path='scripts/pipeline.script', origin='synthetic-owned-stream', raw=raw, encoding='utf-8')
+        source.append('load', raw, file_id='f', source_start=0, source_end=len(raw), precision='exact')
+        source.location('statement', 6, 13, native_position1=7)
+        source_map = source.seal(raw)
+        builder = MapBuilder(source_map, **{k: self.g[k] for k in
+                             ('session_id', 'build_sha256', 'generation_id', 'program_name')})
+        builder.origin('statement', 'Example', 'statement', precision='exact')
+        builder.append_final('load', origin_id='statement')
+        builder.record_encoding('load', 0, 2)
+        generation = builder.seal(b'\x8b\x00', base_address=self.g['base_address'], allocation_size=4096, registered_seq=1)
+        registry = GenerationRegistry(self.g['session_id'], self.g['build_sha256'])
+        registry.register_source(source_map); registry.register(generation)
+        self.snapshot = registry.snapshot(2)
+        event, sources, generations, _ = load_report(self.emit(self.decode(self.core_bytes())))
+        result = resolve(event, sources, generations)['frames'][0]
+        self.assertEqual('exact', result['outcome'])
+        self.assertEqual(('scripts/pipeline.script', 2, 'x := y;'),
+                         tuple(result['source'][k] for k in ('path', 'line', 'excerpt')))
 
 
 if __name__ == '__main__':
