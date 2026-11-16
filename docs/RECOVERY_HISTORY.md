@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Игровая синхронизация записи — 16 ноября 2026
+
+Восемь Pascal callback-тел выбора переменной, состояния и контекста по handle
+включены в основную сборку: **8 тел /499 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs прошли. Native lookup, validators и
+record manager остаются границами borrowed views без source credit. Локальный
+ledger: **10 290 тел /1 053 435 indexed bytes = 35,146624014%**. Полный EXE и
+edited behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/game-record-sync-20261116/README.md).
+
 ## Клиенты публичного LAN-сервера — 16 ноября 2026
 
 Тринадцать Pascal callback-тел поиска клиента и ID-обёрток статистики включены в
