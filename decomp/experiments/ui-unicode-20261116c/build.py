@@ -201,7 +201,7 @@ def run(prepare_carrier=None):
   try:cv,nv=b.prior.class_identity(c,n,cls['name']);cp,np=properties(c,cv),properties(n,nv)
   except (ValueError,AssertionError):continue
   assert nv==cls['vmt']
-  for name in cp.keys()&np.keys():
+  for name in sorted(cp.keys()&np.keys()):
    cc,nn=cp[name],np[name]
    if (cc['kind'],cc['type'])!=(nn['kind'],nn['type']):continue
    for role,offset in [('get',4),('set',8),('stored',12)]:

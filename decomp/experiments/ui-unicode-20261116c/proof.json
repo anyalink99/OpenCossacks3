@@ -87810,28 +87810,6 @@
     },
     {
       "class_name": "TTntAction",
-      "compiled_property": 4676294,
-      "compiled_va": 4681116,
-      "kind": "named_published_property_method",
-      "native_property": 9273302,
-      "native_va": 9278124,
-      "property": "Hint",
-      "role": "get",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntAction",
-      "compiled_property": 4676294,
-      "compiled_va": 4681136,
-      "kind": "named_published_property_method",
-      "native_property": 9273302,
-      "native_va": 9278144,
-      "property": "Hint",
-      "role": "set",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntAction",
       "compiled_property": 4676260,
       "compiled_va": 4681088,
       "kind": "named_published_property_method",
@@ -87849,6 +87827,28 @@
       "native_property": 9273268,
       "native_va": 9278116,
       "property": "Caption",
+      "role": "set",
+      "type": "WideString"
+    },
+    {
+      "class_name": "TTntAction",
+      "compiled_property": 4676294,
+      "compiled_va": 4681116,
+      "kind": "named_published_property_method",
+      "native_property": 9273302,
+      "native_va": 9278124,
+      "property": "Hint",
+      "role": "get",
+      "type": "WideString"
+    },
+    {
+      "class_name": "TTntAction",
+      "compiled_property": 4676294,
+      "compiled_va": 4681136,
+      "kind": "named_published_property_method",
+      "native_property": 9273302,
+      "native_va": 9278144,
+      "property": "Hint",
       "role": "set",
       "type": "WideString"
     },
@@ -87876,69 +87876,58 @@
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4684433,
-      "compiled_va": 4523192,
+      "compiled_property": 4683314,
+      "compiled_va": 4520468,
       "kind": "named_published_property_method",
-      "native_property": 9281441,
-      "native_va": 4766444,
-      "property": "PopupMenu",
+      "native_property": 9280322,
+      "native_va": 4763680,
+      "property": "Align",
       "role": "set",
-      "type": "TPopupMenu"
+      "type": "TAlign"
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4684353,
-      "compiled_va": 4523636,
+      "compiled_property": 4683346,
+      "compiled_va": 4520020,
       "kind": "named_published_property_method",
-      "native_property": 9281361,
-      "native_va": 4766888,
-      "property": "ParentShowHint",
+      "native_property": 9280354,
+      "native_va": 4763232,
+      "property": "Anchors",
       "role": "set",
-      "type": "Boolean"
+      "type": "TAnchors"
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4683987,
-      "compiled_va": 4523508,
+      "compiled_property": 4683346,
+      "compiled_va": 4520176,
       "kind": "named_published_property_method",
-      "native_property": 9280995,
-      "native_va": 4766760,
-      "property": "Font",
-      "role": "set",
-      "type": "TFont"
+      "native_property": 9280354,
+      "native_va": 4763388,
+      "property": "Anchors",
+      "role": "stored",
+      "type": "TAnchors"
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4684240,
-      "compiled_va": 4523716,
+      "compiled_property": 4683671,
+      "compiled_va": 4477120,
       "kind": "named_published_property_method",
-      "native_property": 9281248,
-      "native_va": 4766968,
-      "property": "ParentColor",
+      "native_property": 9280679,
+      "native_va": 4622148,
+      "property": "BorderStyle",
       "role": "set",
-      "type": "Boolean"
+      "type": "TBorderStyle"
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4684608,
-      "compiled_va": 4696536,
+      "compiled_property": 4683744,
+      "compiled_va": 4523680,
       "kind": "named_published_property_method",
-      "native_property": 9281616,
-      "native_va": 9293544,
-      "property": "Text",
-      "role": "get",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntEdit",
-      "compiled_property": 4684608,
-      "compiled_va": 4696556,
-      "kind": "named_published_property_method",
-      "native_property": 9281616,
-      "native_va": 9293564,
-      "property": "Text",
+      "native_property": 9280752,
+      "native_va": 4766932,
+      "property": "Color",
       "role": "set",
-      "type": "WideString"
+      "type": "TColor"
     },
     {
       "class_name": "TTntEdit",
@@ -87950,17 +87939,6 @@
       "property": "Constraints",
       "role": "set",
       "type": "TSizeConstraints"
-    },
-    {
-      "class_name": "TTntEdit",
-      "compiled_property": 4684278,
-      "compiled_va": 4550232,
-      "kind": "named_published_property_method",
-      "native_property": 9281286,
-      "native_va": 4793492,
-      "property": "ParentCtl3D",
-      "role": "set",
-      "type": "Boolean"
     },
     {
       "class_name": "TTntEdit",
@@ -87986,14 +87964,25 @@
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4684574,
-      "compiled_va": 4550428,
+      "compiled_property": 4683987,
+      "compiled_va": 4523508,
       "kind": "named_published_property_method",
-      "native_property": 9281582,
-      "native_va": 4793688,
-      "property": "TabStop",
+      "native_property": 9280995,
+      "native_va": 4766760,
+      "property": "Font",
       "role": "set",
-      "type": "Boolean"
+      "type": "TFont"
+    },
+    {
+      "class_name": "TTntEdit",
+      "compiled_property": 4684126,
+      "compiled_va": 4477196,
+      "kind": "named_published_property_method",
+      "native_property": 9281134,
+      "native_va": 4622224,
+      "property": "MaxLength",
+      "role": "set",
+      "type": "Integer"
     },
     {
       "class_name": "TTntEdit",
@@ -88008,12 +87997,45 @@
     },
     {
       "class_name": "TTntEdit",
+      "compiled_property": 4684240,
+      "compiled_va": 4523716,
+      "kind": "named_published_property_method",
+      "native_property": 9281248,
+      "native_va": 4766968,
+      "property": "ParentColor",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntEdit",
+      "compiled_property": 4684278,
+      "compiled_va": 4550232,
+      "kind": "named_published_property_method",
+      "native_property": 9281286,
+      "native_va": 4793492,
+      "property": "ParentCtl3D",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntEdit",
       "compiled_property": 4684316,
       "compiled_va": 4523564,
       "kind": "named_published_property_method",
       "native_property": 9281324,
       "native_va": 4766816,
       "property": "ParentFont",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntEdit",
+      "compiled_property": 4684353,
+      "compiled_va": 4523636,
+      "kind": "named_published_property_method",
+      "native_property": 9281361,
+      "native_va": 4766888,
+      "property": "ParentShowHint",
       "role": "set",
       "type": "Boolean"
     },
@@ -88041,14 +88063,25 @@
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4683314,
-      "compiled_va": 4520468,
+      "compiled_property": 4684433,
+      "compiled_va": 4523192,
       "kind": "named_published_property_method",
-      "native_property": 9280322,
-      "native_va": 4763680,
-      "property": "Align",
+      "native_property": 9281441,
+      "native_va": 4766444,
+      "property": "PopupMenu",
       "role": "set",
-      "type": "TAlign"
+      "type": "TPopupMenu"
+    },
+    {
+      "class_name": "TTntEdit",
+      "compiled_property": 4684504,
+      "compiled_va": 4523600,
+      "kind": "named_published_property_method",
+      "native_property": 9281512,
+      "native_va": 4766852,
+      "property": "ShowHint",
+      "role": "set",
+      "type": "Boolean"
     },
     {
       "class_name": "TTntEdit",
@@ -88074,25 +88107,36 @@
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4684126,
-      "compiled_va": 4477196,
+      "compiled_property": 4684574,
+      "compiled_va": 4550428,
       "kind": "named_published_property_method",
-      "native_property": 9281134,
-      "native_va": 4622224,
-      "property": "MaxLength",
+      "native_property": 9281582,
+      "native_va": 4793688,
+      "property": "TabStop",
       "role": "set",
-      "type": "Integer"
+      "type": "Boolean"
     },
     {
       "class_name": "TTntEdit",
-      "compiled_property": 4684504,
-      "compiled_va": 4523600,
+      "compiled_property": 4684608,
+      "compiled_va": 4696536,
       "kind": "named_published_property_method",
-      "native_property": 9281512,
-      "native_va": 4766852,
-      "property": "ShowHint",
+      "native_property": 9281616,
+      "native_va": 9293544,
+      "property": "Text",
+      "role": "get",
+      "type": "WideString"
+    },
+    {
+      "class_name": "TTntEdit",
+      "compiled_property": 4684608,
+      "compiled_va": 4696556,
+      "kind": "named_published_property_method",
+      "native_property": 9281616,
+      "native_va": 9293564,
+      "property": "Text",
       "role": "set",
-      "type": "Boolean"
+      "type": "WideString"
     },
     {
       "class_name": "TTntEdit",
@@ -88115,50 +88159,6 @@
       "property": "Visible",
       "role": "stored",
       "type": "Boolean"
-    },
-    {
-      "class_name": "TTntEdit",
-      "compiled_property": 4683671,
-      "compiled_va": 4477120,
-      "kind": "named_published_property_method",
-      "native_property": 9280679,
-      "native_va": 4622148,
-      "property": "BorderStyle",
-      "role": "set",
-      "type": "TBorderStyle"
-    },
-    {
-      "class_name": "TTntEdit",
-      "compiled_property": 4683346,
-      "compiled_va": 4520020,
-      "kind": "named_published_property_method",
-      "native_property": 9280354,
-      "native_va": 4763232,
-      "property": "Anchors",
-      "role": "set",
-      "type": "TAnchors"
-    },
-    {
-      "class_name": "TTntEdit",
-      "compiled_property": 4683346,
-      "compiled_va": 4520176,
-      "kind": "named_published_property_method",
-      "native_property": 9280354,
-      "native_va": 4763388,
-      "property": "Anchors",
-      "role": "stored",
-      "type": "TAnchors"
-    },
-    {
-      "class_name": "TTntEdit",
-      "compiled_property": 4683744,
-      "compiled_va": 4523680,
-      "kind": "named_published_property_method",
-      "native_property": 9280752,
-      "native_va": 4766932,
-      "property": "Color",
-      "role": "set",
-      "type": "TColor"
     },
     {
       "class_name": "TTntCustomComboBox",
@@ -88184,160 +88184,6 @@
     },
     {
       "class_name": "TTntComboBox",
-      "compiled_property": 4688099,
-      "compiled_va": 4523192,
-      "kind": "named_published_property_method",
-      "native_property": 9285107,
-      "native_va": 4766444,
-      "property": "PopupMenu",
-      "role": "set",
-      "type": "TPopupMenu"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688058,
-      "compiled_va": 4523636,
-      "kind": "named_published_property_method",
-      "native_property": 9285066,
-      "native_va": 4766888,
-      "property": "ParentShowHint",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4687696,
-      "compiled_va": 4523508,
-      "kind": "named_published_property_method",
-      "native_property": 9284704,
-      "native_va": 4766760,
-      "property": "Font",
-      "role": "set",
-      "type": "TFont"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4687945,
-      "compiled_va": 4523716,
-      "kind": "named_published_property_method",
-      "native_property": 9284953,
-      "native_va": 4766968,
-      "property": "ParentColor",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688272,
-      "compiled_va": 4702748,
-      "kind": "named_published_property_method",
-      "native_property": 9285280,
-      "native_va": 9299756,
-      "property": "Text",
-      "role": "get",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688272,
-      "compiled_va": 4702768,
-      "kind": "named_published_property_method",
-      "native_property": 9285280,
-      "native_va": 9299776,
-      "property": "Text",
-      "role": "set",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4687445,
-      "compiled_va": 4532692,
-      "kind": "named_published_property_method",
-      "native_property": 9284453,
-      "native_va": 4775952,
-      "property": "Constraints",
-      "role": "set",
-      "type": "TSizeConstraints"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4687983,
-      "compiled_va": 4550232,
-      "kind": "named_published_property_method",
-      "native_property": 9284991,
-      "native_va": 4793492,
-      "property": "ParentCtl3D",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4687483,
-      "compiled_va": 4550184,
-      "kind": "named_published_property_method",
-      "native_property": 9284491,
-      "native_va": 4793444,
-      "property": "Ctl3D",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4687662,
-      "compiled_va": 4531484,
-      "kind": "named_published_property_method",
-      "native_property": 9284670,
-      "native_va": 4774744,
-      "property": "Enabled",
-      "role": "stored",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688238,
-      "compiled_va": 4550428,
-      "kind": "named_published_property_method",
-      "native_property": 9285246,
-      "native_va": 4793688,
-      "property": "TabStop",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688372,
-      "compiled_va": 4531612,
-      "kind": "named_published_property_method",
-      "native_property": 9285380,
-      "native_va": 4774872,
-      "property": "OnClick",
-      "role": "stored",
-      "type": "TNotifyEvent"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688021,
-      "compiled_va": 4523564,
-      "kind": "named_published_property_method",
-      "native_property": 9285029,
-      "native_va": 4766816,
-      "property": "ParentFont",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4689065,
-      "compiled_va": 4702724,
-      "kind": "named_published_property_method",
-      "native_property": 9286073,
-      "native_va": 9299732,
-      "property": "Items",
-      "role": "get",
-      "type": "TTntStrings"
-    },
-    {
-      "class_name": "TTntComboBox",
       "compiled_property": 4686982,
       "compiled_va": 4520468,
       "kind": "named_published_property_method",
@@ -88346,61 +88192,6 @@
       "property": "Align",
       "role": "set",
       "type": "TAlign"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688203,
-      "compiled_va": 4550276,
-      "kind": "named_published_property_method",
-      "native_property": 9285211,
-      "native_va": 4793536,
-      "property": "TabOrder",
-      "role": "get",
-      "type": "TTabOrder"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688203,
-      "compiled_va": 4550404,
-      "kind": "named_published_property_method",
-      "native_property": 9285211,
-      "native_va": 4793664,
-      "property": "TabOrder",
-      "role": "set",
-      "type": "TTabOrder"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688135,
-      "compiled_va": 4523600,
-      "kind": "named_published_property_method",
-      "native_property": 9285143,
-      "native_va": 4766852,
-      "property": "ShowHint",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688303,
-      "compiled_va": 4523040,
-      "kind": "named_published_property_method",
-      "native_property": 9285311,
-      "native_va": 4766292,
-      "property": "Visible",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntComboBox",
-      "compiled_property": 4688303,
-      "compiled_va": 4531580,
-      "kind": "named_published_property_method",
-      "native_property": 9285311,
-      "native_va": 4774840,
-      "property": "Visible",
-      "role": "stored",
-      "type": "Boolean"
     },
     {
       "class_name": "TTntComboBox",
@@ -88436,6 +88227,215 @@
       "type": "TColor"
     },
     {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4687445,
+      "compiled_va": 4532692,
+      "kind": "named_published_property_method",
+      "native_property": 9284453,
+      "native_va": 4775952,
+      "property": "Constraints",
+      "role": "set",
+      "type": "TSizeConstraints"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4687483,
+      "compiled_va": 4550184,
+      "kind": "named_published_property_method",
+      "native_property": 9284491,
+      "native_va": 4793444,
+      "property": "Ctl3D",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4687662,
+      "compiled_va": 4531484,
+      "kind": "named_published_property_method",
+      "native_property": 9284670,
+      "native_va": 4774744,
+      "property": "Enabled",
+      "role": "stored",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4687696,
+      "compiled_va": 4523508,
+      "kind": "named_published_property_method",
+      "native_property": 9284704,
+      "native_va": 4766760,
+      "property": "Font",
+      "role": "set",
+      "type": "TFont"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4689065,
+      "compiled_va": 4702724,
+      "kind": "named_published_property_method",
+      "native_property": 9286073,
+      "native_va": 9299732,
+      "property": "Items",
+      "role": "get",
+      "type": "TTntStrings"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688372,
+      "compiled_va": 4531612,
+      "kind": "named_published_property_method",
+      "native_property": 9285380,
+      "native_va": 4774872,
+      "property": "OnClick",
+      "role": "stored",
+      "type": "TNotifyEvent"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4687945,
+      "compiled_va": 4523716,
+      "kind": "named_published_property_method",
+      "native_property": 9284953,
+      "native_va": 4766968,
+      "property": "ParentColor",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4687983,
+      "compiled_va": 4550232,
+      "kind": "named_published_property_method",
+      "native_property": 9284991,
+      "native_va": 4793492,
+      "property": "ParentCtl3D",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688021,
+      "compiled_va": 4523564,
+      "kind": "named_published_property_method",
+      "native_property": 9285029,
+      "native_va": 4766816,
+      "property": "ParentFont",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688058,
+      "compiled_va": 4523636,
+      "kind": "named_published_property_method",
+      "native_property": 9285066,
+      "native_va": 4766888,
+      "property": "ParentShowHint",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688099,
+      "compiled_va": 4523192,
+      "kind": "named_published_property_method",
+      "native_property": 9285107,
+      "native_va": 4766444,
+      "property": "PopupMenu",
+      "role": "set",
+      "type": "TPopupMenu"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688135,
+      "compiled_va": 4523600,
+      "kind": "named_published_property_method",
+      "native_property": 9285143,
+      "native_va": 4766852,
+      "property": "ShowHint",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688203,
+      "compiled_va": 4550276,
+      "kind": "named_published_property_method",
+      "native_property": 9285211,
+      "native_va": 4793536,
+      "property": "TabOrder",
+      "role": "get",
+      "type": "TTabOrder"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688203,
+      "compiled_va": 4550404,
+      "kind": "named_published_property_method",
+      "native_property": 9285211,
+      "native_va": 4793664,
+      "property": "TabOrder",
+      "role": "set",
+      "type": "TTabOrder"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688238,
+      "compiled_va": 4550428,
+      "kind": "named_published_property_method",
+      "native_property": 9285246,
+      "native_va": 4793688,
+      "property": "TabStop",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688272,
+      "compiled_va": 4702748,
+      "kind": "named_published_property_method",
+      "native_property": 9285280,
+      "native_va": 9299756,
+      "property": "Text",
+      "role": "get",
+      "type": "WideString"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688272,
+      "compiled_va": 4702768,
+      "kind": "named_published_property_method",
+      "native_property": 9285280,
+      "native_va": 9299776,
+      "property": "Text",
+      "role": "set",
+      "type": "WideString"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688303,
+      "compiled_va": 4523040,
+      "kind": "named_published_property_method",
+      "native_property": 9285311,
+      "native_va": 4766292,
+      "property": "Visible",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntComboBox",
+      "compiled_property": 4688303,
+      "compiled_va": 4531580,
+      "kind": "named_published_property_method",
+      "native_property": 9285311,
+      "native_va": 4774840,
+      "property": "Visible",
+      "role": "stored",
+      "type": "Boolean"
+    },
+    {
       "class_name": "TTntCustomListBox",
       "compiled_property": 4690019,
       "compiled_va": 4706536,
@@ -88459,160 +88459,6 @@
     },
     {
       "class_name": "TTntListBox",
-      "compiled_property": 4691595,
-      "compiled_va": 4523192,
-      "kind": "named_published_property_method",
-      "native_property": 9288603,
-      "native_va": 4766444,
-      "property": "PopupMenu",
-      "role": "set",
-      "type": "TPopupMenu"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691554,
-      "compiled_va": 4523636,
-      "kind": "named_published_property_method",
-      "native_property": 9288562,
-      "native_va": 4766888,
-      "property": "ParentShowHint",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691153,
-      "compiled_va": 4523508,
-      "kind": "named_published_property_method",
-      "native_property": 9288161,
-      "native_va": 4766760,
-      "property": "Font",
-      "role": "set",
-      "type": "TFont"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691441,
-      "compiled_va": 4523716,
-      "kind": "named_published_property_method",
-      "native_property": 9288449,
-      "native_va": 4766968,
-      "property": "ParentColor",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4690901,
-      "compiled_va": 4532692,
-      "kind": "named_published_property_method",
-      "native_property": 9287909,
-      "native_va": 4775952,
-      "property": "Constraints",
-      "role": "set",
-      "type": "TSizeConstraints"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691479,
-      "compiled_va": 4550232,
-      "kind": "named_published_property_method",
-      "native_property": 9288487,
-      "native_va": 4793492,
-      "property": "ParentCtl3D",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4690867,
-      "compiled_va": 4491960,
-      "kind": "named_published_property_method",
-      "native_property": 9287875,
-      "native_va": 4639660,
-      "property": "Columns",
-      "role": "set",
-      "type": "Integer"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4690939,
-      "compiled_va": 4550184,
-      "kind": "named_published_property_method",
-      "native_property": 9287947,
-      "native_va": 4793444,
-      "property": "Ctl3D",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691078,
-      "compiled_va": 4531484,
-      "kind": "named_published_property_method",
-      "native_property": 9288086,
-      "native_va": 4774744,
-      "property": "Enabled",
-      "role": "stored",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691772,
-      "compiled_va": 4550428,
-      "kind": "named_published_property_method",
-      "native_property": 9288780,
-      "native_va": 4793688,
-      "property": "TabStop",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691252,
-      "compiled_va": 4492248,
-      "kind": "named_published_property_method",
-      "native_property": 9288260,
-      "native_va": 4639948,
-      "property": "IntegralHeight",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691875,
-      "compiled_va": 4531612,
-      "kind": "named_published_property_method",
-      "native_property": 9288883,
-      "native_va": 4774872,
-      "property": "OnClick",
-      "role": "stored",
-      "type": "TNotifyEvent"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691517,
-      "compiled_va": 4523564,
-      "kind": "named_published_property_method",
-      "native_property": 9288525,
-      "native_va": 4766816,
-      "property": "ParentFont",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691330,
-      "compiled_va": 4706428,
-      "kind": "named_published_property_method",
-      "native_property": 9288338,
-      "native_va": 9303436,
-      "property": "Items",
-      "role": "set",
-      "type": "TTntStrings"
-    },
-    {
-      "class_name": "TTntListBox",
       "compiled_property": 4690512,
       "compiled_va": 4520468,
       "kind": "named_published_property_method",
@@ -88621,72 +88467,6 @@
       "property": "Align",
       "role": "set",
       "type": "TAlign"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691737,
-      "compiled_va": 4550276,
-      "kind": "named_published_property_method",
-      "native_property": 9288745,
-      "native_va": 4793536,
-      "property": "TabOrder",
-      "role": "get",
-      "type": "TTabOrder"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691737,
-      "compiled_va": 4550404,
-      "kind": "named_published_property_method",
-      "native_property": 9288745,
-      "native_va": 4793664,
-      "property": "TabOrder",
-      "role": "set",
-      "type": "TTabOrder"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691631,
-      "compiled_va": 4496476,
-      "kind": "named_published_property_method",
-      "native_property": 9288639,
-      "native_va": 4644256,
-      "property": "ScrollWidth",
-      "role": "get",
-      "type": "Integer"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691669,
-      "compiled_va": 4523600,
-      "kind": "named_published_property_method",
-      "native_property": 9288677,
-      "native_va": 4766852,
-      "property": "ShowHint",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691841,
-      "compiled_va": 4523040,
-      "kind": "named_published_property_method",
-      "native_property": 9288849,
-      "native_va": 4766292,
-      "property": "Visible",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntListBox",
-      "compiled_property": 4691841,
-      "compiled_va": 4531580,
-      "kind": "named_published_property_method",
-      "native_property": 9288849,
-      "native_va": 4774840,
-      "property": "Visible",
-      "role": "stored",
-      "type": "Boolean"
     },
     {
       "class_name": "TTntListBox",
@@ -88722,6 +88502,226 @@
       "type": "TColor"
     },
     {
+      "class_name": "TTntListBox",
+      "compiled_property": 4690867,
+      "compiled_va": 4491960,
+      "kind": "named_published_property_method",
+      "native_property": 9287875,
+      "native_va": 4639660,
+      "property": "Columns",
+      "role": "set",
+      "type": "Integer"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4690901,
+      "compiled_va": 4532692,
+      "kind": "named_published_property_method",
+      "native_property": 9287909,
+      "native_va": 4775952,
+      "property": "Constraints",
+      "role": "set",
+      "type": "TSizeConstraints"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4690939,
+      "compiled_va": 4550184,
+      "kind": "named_published_property_method",
+      "native_property": 9287947,
+      "native_va": 4793444,
+      "property": "Ctl3D",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691078,
+      "compiled_va": 4531484,
+      "kind": "named_published_property_method",
+      "native_property": 9288086,
+      "native_va": 4774744,
+      "property": "Enabled",
+      "role": "stored",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691153,
+      "compiled_va": 4523508,
+      "kind": "named_published_property_method",
+      "native_property": 9288161,
+      "native_va": 4766760,
+      "property": "Font",
+      "role": "set",
+      "type": "TFont"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691252,
+      "compiled_va": 4492248,
+      "kind": "named_published_property_method",
+      "native_property": 9288260,
+      "native_va": 4639948,
+      "property": "IntegralHeight",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691330,
+      "compiled_va": 4706428,
+      "kind": "named_published_property_method",
+      "native_property": 9288338,
+      "native_va": 9303436,
+      "property": "Items",
+      "role": "set",
+      "type": "TTntStrings"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691875,
+      "compiled_va": 4531612,
+      "kind": "named_published_property_method",
+      "native_property": 9288883,
+      "native_va": 4774872,
+      "property": "OnClick",
+      "role": "stored",
+      "type": "TNotifyEvent"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691441,
+      "compiled_va": 4523716,
+      "kind": "named_published_property_method",
+      "native_property": 9288449,
+      "native_va": 4766968,
+      "property": "ParentColor",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691479,
+      "compiled_va": 4550232,
+      "kind": "named_published_property_method",
+      "native_property": 9288487,
+      "native_va": 4793492,
+      "property": "ParentCtl3D",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691517,
+      "compiled_va": 4523564,
+      "kind": "named_published_property_method",
+      "native_property": 9288525,
+      "native_va": 4766816,
+      "property": "ParentFont",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691554,
+      "compiled_va": 4523636,
+      "kind": "named_published_property_method",
+      "native_property": 9288562,
+      "native_va": 4766888,
+      "property": "ParentShowHint",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691595,
+      "compiled_va": 4523192,
+      "kind": "named_published_property_method",
+      "native_property": 9288603,
+      "native_va": 4766444,
+      "property": "PopupMenu",
+      "role": "set",
+      "type": "TPopupMenu"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691631,
+      "compiled_va": 4496476,
+      "kind": "named_published_property_method",
+      "native_property": 9288639,
+      "native_va": 4644256,
+      "property": "ScrollWidth",
+      "role": "get",
+      "type": "Integer"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691669,
+      "compiled_va": 4523600,
+      "kind": "named_published_property_method",
+      "native_property": 9288677,
+      "native_va": 4766852,
+      "property": "ShowHint",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691737,
+      "compiled_va": 4550276,
+      "kind": "named_published_property_method",
+      "native_property": 9288745,
+      "native_va": 4793536,
+      "property": "TabOrder",
+      "role": "get",
+      "type": "TTabOrder"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691737,
+      "compiled_va": 4550404,
+      "kind": "named_published_property_method",
+      "native_property": 9288745,
+      "native_va": 4793664,
+      "property": "TabOrder",
+      "role": "set",
+      "type": "TTabOrder"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691772,
+      "compiled_va": 4550428,
+      "kind": "named_published_property_method",
+      "native_property": 9288780,
+      "native_va": 4793688,
+      "property": "TabStop",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691841,
+      "compiled_va": 4523040,
+      "kind": "named_published_property_method",
+      "native_property": 9288849,
+      "native_va": 4766292,
+      "property": "Visible",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntListBox",
+      "compiled_property": 4691841,
+      "compiled_va": 4531580,
+      "kind": "named_published_property_method",
+      "native_property": 9288849,
+      "native_va": 4774840,
+      "property": "Visible",
+      "role": "stored",
+      "type": "Boolean"
+    },
+    {
       "class_name": "TTntCustomLabel",
       "compiled_property": 4693005,
       "compiled_va": 4707520,
@@ -88745,69 +88745,36 @@
     },
     {
       "class_name": "TTntLabel",
-      "compiled_property": 4693959,
-      "compiled_va": 4523192,
+      "compiled_property": 4693315,
+      "compiled_va": 4520468,
       "kind": "named_published_property_method",
-      "native_property": 9290967,
-      "native_va": 4766444,
-      "property": "PopupMenu",
+      "native_property": 9290323,
+      "native_va": 4763680,
+      "property": "Align",
       "role": "set",
-      "type": "TPopupMenu"
+      "type": "TAlign"
     },
     {
       "class_name": "TTntLabel",
-      "compiled_property": 4693918,
-      "compiled_va": 4523636,
+      "compiled_property": 4693383,
+      "compiled_va": 4520020,
       "kind": "named_published_property_method",
-      "native_property": 9290926,
-      "native_va": 4766888,
-      "property": "ParentShowHint",
+      "native_property": 9290391,
+      "native_va": 4763232,
+      "property": "Anchors",
       "role": "set",
-      "type": "Boolean"
+      "type": "TAnchors"
     },
     {
       "class_name": "TTntLabel",
-      "compiled_property": 4693771,
-      "compiled_va": 4523508,
+      "compiled_property": 4693383,
+      "compiled_va": 4520176,
       "kind": "named_published_property_method",
-      "native_property": 9290779,
-      "native_va": 4766760,
-      "property": "Font",
-      "role": "set",
-      "type": "TFont"
-    },
-    {
-      "class_name": "TTntLabel",
-      "compiled_property": 4693843,
-      "compiled_va": 4523716,
-      "kind": "named_published_property_method",
-      "native_property": 9290851,
-      "native_va": 4766968,
-      "property": "ParentColor",
-      "role": "set",
-      "type": "Boolean"
-    },
-    {
-      "class_name": "TTntLabel",
-      "compiled_property": 4693553,
-      "compiled_va": 4532692,
-      "kind": "named_published_property_method",
-      "native_property": 9290561,
-      "native_va": 4775952,
-      "property": "Constraints",
-      "role": "set",
-      "type": "TSizeConstraints"
-    },
-    {
-      "class_name": "TTntLabel",
-      "compiled_property": 4694070,
-      "compiled_va": 4476376,
-      "kind": "named_published_property_method",
-      "native_property": 9291078,
-      "native_va": 4621404,
-      "property": "Transparent",
-      "role": "get",
-      "type": "Boolean"
+      "native_property": 9290391,
+      "native_va": 4763388,
+      "property": "Anchors",
+      "role": "stored",
+      "type": "TAnchors"
     },
     {
       "class_name": "TTntLabel",
@@ -88833,6 +88800,28 @@
     },
     {
       "class_name": "TTntLabel",
+      "compiled_property": 4693521,
+      "compiled_va": 4523680,
+      "kind": "named_published_property_method",
+      "native_property": 9290529,
+      "native_va": 4766932,
+      "property": "Color",
+      "role": "set",
+      "type": "TColor"
+    },
+    {
+      "class_name": "TTntLabel",
+      "compiled_property": 4693553,
+      "compiled_va": 4532692,
+      "kind": "named_published_property_method",
+      "native_property": 9290561,
+      "native_va": 4775952,
+      "property": "Constraints",
+      "role": "set",
+      "type": "TSizeConstraints"
+    },
+    {
+      "class_name": "TTntLabel",
       "compiled_property": 4693698,
       "compiled_va": 4531484,
       "kind": "named_published_property_method",
@@ -88841,6 +88830,28 @@
       "property": "Enabled",
       "role": "stored",
       "type": "Boolean"
+    },
+    {
+      "class_name": "TTntLabel",
+      "compiled_property": 4693732,
+      "compiled_va": 4476388,
+      "kind": "named_published_property_method",
+      "native_property": 9290740,
+      "native_va": 4621416,
+      "property": "FocusControl",
+      "role": "set",
+      "type": "TWinControl"
+    },
+    {
+      "class_name": "TTntLabel",
+      "compiled_property": 4693771,
+      "compiled_va": 4523508,
+      "kind": "named_published_property_method",
+      "native_property": 9290779,
+      "native_va": 4766760,
+      "property": "Font",
+      "role": "set",
+      "type": "TFont"
     },
     {
       "class_name": "TTntLabel",
@@ -88855,6 +88866,17 @@
     },
     {
       "class_name": "TTntLabel",
+      "compiled_property": 4693843,
+      "compiled_va": 4523716,
+      "kind": "named_published_property_method",
+      "native_property": 9290851,
+      "native_va": 4766968,
+      "property": "ParentColor",
+      "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntLabel",
       "compiled_property": 4693881,
       "compiled_va": 4523564,
       "kind": "named_published_property_method",
@@ -88866,14 +88888,25 @@
     },
     {
       "class_name": "TTntLabel",
-      "compiled_property": 4693315,
-      "compiled_va": 4520468,
+      "compiled_property": 4693918,
+      "compiled_va": 4523636,
       "kind": "named_published_property_method",
-      "native_property": 9290323,
-      "native_va": 4763680,
-      "property": "Align",
+      "native_property": 9290926,
+      "native_va": 4766888,
+      "property": "ParentShowHint",
       "role": "set",
-      "type": "TAlign"
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntLabel",
+      "compiled_property": 4693959,
+      "compiled_va": 4523192,
+      "kind": "named_published_property_method",
+      "native_property": 9290967,
+      "native_va": 4766444,
+      "property": "PopupMenu",
+      "role": "set",
+      "type": "TPopupMenu"
     },
     {
       "class_name": "TTntLabel",
@@ -88884,6 +88917,17 @@
       "native_va": 4766852,
       "property": "ShowHint",
       "role": "set",
+      "type": "Boolean"
+    },
+    {
+      "class_name": "TTntLabel",
+      "compiled_property": 4694070,
+      "compiled_va": 4476376,
+      "kind": "named_published_property_method",
+      "native_property": 9291078,
+      "native_va": 4621404,
+      "property": "Transparent",
+      "role": "get",
       "type": "Boolean"
     },
     {
@@ -88910,28 +88954,6 @@
     },
     {
       "class_name": "TTntLabel",
-      "compiled_property": 4693383,
-      "compiled_va": 4520020,
-      "kind": "named_published_property_method",
-      "native_property": 9290391,
-      "native_va": 4763232,
-      "property": "Anchors",
-      "role": "set",
-      "type": "TAnchors"
-    },
-    {
-      "class_name": "TTntLabel",
-      "compiled_property": 4693383,
-      "compiled_va": 4520176,
-      "kind": "named_published_property_method",
-      "native_property": 9290391,
-      "native_va": 4763388,
-      "property": "Anchors",
-      "role": "stored",
-      "type": "TAnchors"
-    },
-    {
-      "class_name": "TTntLabel",
       "compiled_property": 4694175,
       "compiled_va": 4476532,
       "kind": "named_published_property_method",
@@ -88940,50 +88962,6 @@
       "property": "WordWrap",
       "role": "set",
       "type": "Boolean"
-    },
-    {
-      "class_name": "TTntLabel",
-      "compiled_property": 4693521,
-      "compiled_va": 4523680,
-      "kind": "named_published_property_method",
-      "native_property": 9290529,
-      "native_va": 4766932,
-      "property": "Color",
-      "role": "set",
-      "type": "TColor"
-    },
-    {
-      "class_name": "TTntLabel",
-      "compiled_property": 4693732,
-      "compiled_va": 4476388,
-      "kind": "named_published_property_method",
-      "native_property": 9290740,
-      "native_va": 4621416,
-      "property": "FocusControl",
-      "role": "set",
-      "type": "TWinControl"
-    },
-    {
-      "class_name": "TTntButton",
-      "compiled_property": 4695130,
-      "compiled_va": 4707884,
-      "kind": "named_published_property_method",
-      "native_property": 9292138,
-      "native_va": 9304892,
-      "property": "Hint",
-      "role": "get",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntButton",
-      "compiled_property": 4695130,
-      "compiled_va": 4707904,
-      "kind": "named_published_property_method",
-      "native_property": 9292138,
-      "native_va": 9304912,
-      "property": "Hint",
-      "role": "set",
-      "type": "WideString"
     },
     {
       "class_name": "TTntButton",
@@ -89008,6 +88986,28 @@
       "type": "TWideCaption"
     },
     {
+      "class_name": "TTntButton",
+      "compiled_property": 4695130,
+      "compiled_va": 4707884,
+      "kind": "named_published_property_method",
+      "native_property": 9292138,
+      "native_va": 9304892,
+      "property": "Hint",
+      "role": "get",
+      "type": "WideString"
+    },
+    {
+      "class_name": "TTntButton",
+      "compiled_property": 4695130,
+      "compiled_va": 4707904,
+      "kind": "named_published_property_method",
+      "native_property": 9292138,
+      "native_va": 9304912,
+      "property": "Hint",
+      "role": "set",
+      "type": "WideString"
+    },
+    {
       "class_name": "TTntHintAction",
       "compiled_property": 4708824,
       "compiled_va": 4709208,
@@ -89027,39 +89027,6 @@
       "native_va": 9306236,
       "property": "Hint",
       "role": "set",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntMenuItem",
-      "compiled_property": 4714333,
-      "compiled_va": 4716824,
-      "kind": "named_published_property_method",
-      "native_property": 9309345,
-      "native_va": 9311836,
-      "property": "Hint",
-      "role": "get",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntMenuItem",
-      "compiled_property": 4714333,
-      "compiled_va": 4716872,
-      "kind": "named_published_property_method",
-      "native_property": 9309345,
-      "native_va": 9311884,
-      "property": "Hint",
-      "role": "set",
-      "type": "WideString"
-    },
-    {
-      "class_name": "TTntMenuItem",
-      "compiled_property": 4714333,
-      "compiled_va": 4716896,
-      "kind": "named_published_property_method",
-      "native_property": 9309345,
-      "native_va": 9311908,
-      "property": "Hint",
-      "role": "stored",
       "type": "WideString"
     },
     {
@@ -89096,25 +89063,36 @@
       "type": "WideString"
     },
     {
-      "class_name": "TTntSpeedButton",
-      "compiled_property": 4739314,
-      "compiled_va": 4741728,
+      "class_name": "TTntMenuItem",
+      "compiled_property": 4714333,
+      "compiled_va": 4716824,
       "kind": "named_published_property_method",
-      "native_property": 9329022,
-      "native_va": 9331436,
+      "native_property": 9309345,
+      "native_va": 9311836,
       "property": "Hint",
       "role": "get",
       "type": "WideString"
     },
     {
-      "class_name": "TTntSpeedButton",
-      "compiled_property": 4739314,
-      "compiled_va": 4741748,
+      "class_name": "TTntMenuItem",
+      "compiled_property": 4714333,
+      "compiled_va": 4716872,
       "kind": "named_published_property_method",
-      "native_property": 9329022,
-      "native_va": 9331456,
+      "native_property": 9309345,
+      "native_va": 9311884,
       "property": "Hint",
       "role": "set",
+      "type": "WideString"
+    },
+    {
+      "class_name": "TTntMenuItem",
+      "compiled_property": 4714333,
+      "compiled_va": 4716896,
+      "kind": "named_published_property_method",
+      "native_property": 9309345,
+      "native_va": 9311908,
+      "property": "Hint",
+      "role": "stored",
       "type": "WideString"
     },
     {
@@ -89140,23 +89118,23 @@
       "type": "TWideCaption"
     },
     {
-      "class_name": "TTntTabSheet",
-      "compiled_property": 4736316,
-      "compiled_va": 4736908,
+      "class_name": "TTntSpeedButton",
+      "compiled_property": 4739314,
+      "compiled_va": 4741728,
       "kind": "named_published_property_method",
-      "native_property": 9335864,
-      "native_va": 9336456,
+      "native_property": 9329022,
+      "native_va": 9331436,
       "property": "Hint",
       "role": "get",
       "type": "WideString"
     },
     {
-      "class_name": "TTntTabSheet",
-      "compiled_property": 4736316,
-      "compiled_va": 4736928,
+      "class_name": "TTntSpeedButton",
+      "compiled_property": 4739314,
+      "compiled_va": 4741748,
       "kind": "named_published_property_method",
-      "native_property": 9335864,
-      "native_va": 9336476,
+      "native_property": 9329022,
+      "native_va": 9331456,
       "property": "Hint",
       "role": "set",
       "type": "WideString"
@@ -89182,6 +89160,28 @@
       "property": "Caption",
       "role": "set",
       "type": "TWideCaption"
+    },
+    {
+      "class_name": "TTntTabSheet",
+      "compiled_property": 4736316,
+      "compiled_va": 4736908,
+      "kind": "named_published_property_method",
+      "native_property": 9335864,
+      "native_va": 9336456,
+      "property": "Hint",
+      "role": "get",
+      "type": "WideString"
+    },
+    {
+      "class_name": "TTntTabSheet",
+      "compiled_property": 4736316,
+      "compiled_va": 4736928,
+      "kind": "named_published_property_method",
+      "native_property": 9335864,
+      "native_va": 9336476,
+      "property": "Hint",
+      "role": "set",
+      "type": "WideString"
     },
     {
       "class_name": "TTntPageControl",
