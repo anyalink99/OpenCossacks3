@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 10 322 | 1 070 971 | 35,731692100% |
+| Pascal в основной сборке | 10 439 | 1 081 122 | 36,070368317% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **10 402** | **1 075 797** | **35,892705933%** |
+| **Всего Pascal без повторов** | **10 519** | **1 085 948** | **36,231382150%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
-Дополнительно доказаны **18 419 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **1 094 216 байт**. Внеиндексные байты исключены из процента.
-10 331 из 10 402 тел пересекают индекс; остальные имеют отдельное доказательство
+Дополнительно доказаны **18 891 байт вне индекса**. Полный объём доказанных
+Pascal-интервалов — **1 104 839 байт**. Внеиндексные байты исключены из процента.
+10 448 из 10 519 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -77,6 +77,7 @@ Pascal-исходниками. Перенос уже доказанного те
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [RTL: потоки, строки и сериализация — без VCL](decomp/experiments/rtl-core-20261116/README.md) | 117 Pascal-тел /10 151 indexed bytes и 472 байта вне индекса; существующие исходники Classes/SysUtils/TypInfo, новый retention carrier, свежий MAP/CFG/ABI/relocation/replay и ownership | Только локально. Исходники и установленные слои VCL не менялись; общий EXE checkpoint, source-edit и runtime pending; native data/VMT/lifetime остаются |
 | [Controls/ComCtrls — локальное продолжение](decomp/experiments/vcl-controls-20261116/README.md) | 164 полных Pascal-тела /17 517 indexed bytes и 48 байт вне индекса; свежая компиляция, полный MAP/CFG/ABI/relocation/replay и ownership | Не опубликовано по указанию пользователя. Общий EXE checkpoint, source-edit demonstration и window/runtime pending; native данные/VMT/lifetime остаются |
 | [Grids/Mask — локальная партия](decomp/experiments/vcl-grid-mask-20261116/README.md) | 71 полное Pascal-тело /10 701 indexed bytes и 213 байт вне индекса; свежая компиляция, полный MAP/CFG/ABI/relocation/replay, ownership и local integration preflight | Не опубликовано по указанию пользователя. Общий EXE checkpoint, source-edit demonstration и window/runtime pending; native данные/VMT/lifetime остаются |
 | [Delphi RTL: streaming, strings, properties](decomp/experiments/rtl-streaming-20261116/README.md) | 66 новых Pascal-тел /5 061 indexed bytes и 77 отдельно принадлежащих байт `finally`; исходники Classes/SysUtils/TypInfo подключены к основной сборке; свежий Pascal/MAP/CFG/replay proof | Native VMT/RTTI/глобалы, stream buffers, OS-границы и lifetime; source-edit и runtime pending |

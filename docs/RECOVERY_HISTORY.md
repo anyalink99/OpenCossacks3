@@ -9,6 +9,27 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## RTL без VCL — 16 ноября 2026, только локально
+
+По поручению восстановить ещё 10 000–15 000 indexed bytes вне VCL добавлена
+партия **117 Pascal-тел /10 151 indexed bytes** и 472 байта cleanup вне индекса:
+Classes 91 /8 059, SysUtils 24 /1 678, TypInfo 2 /414. Это проверка и подключение
+существующих RTL-реализаций, а не заново написанная игровая логика. Новый DPR
+удерживает дополнительные API; исходные `.pas` в `pascal-fast-rtl-123` не изменены.
+Исходники и ранее установленные слои VCL также не изменены.
+
+Свежая компиляция, MAP ownership, полный CFG, ABI, relocation и exact replay
+прошли проверку. Полные интервалы сверены с native owners, Pascal/DCU-слоями и
+ledger. Из предварительной партии исключены 12 тел /350 байт, уже установленных
+через DCU. ASM, aliases, заглушки и retention scaffolding не засчитаны.
+Ненужные reservations освобождены; выбранные полные интервалы защищены claim.
+
+Локальный итог: 10 519 тел /1 085 948 indexed bytes = 36,231382150%; в основной
+сборке 10 439 тел. Preflight сохранил все прежние слои и ledger entries.
+Работа **не отправлена в origin**. Общий full-EXE checkpoint, source-edit
+и runtime остаются pending; старый checkpoint не подтверждает изменённое дерево.
+См. [API, ownership и команды](../decomp/experiments/rtl-core-20261116/README.md).
+
 ## Controls и ComCtrls — 16 ноября 2026, только локально
 
 По поручению «pull origin, recover next 15k–20k bytes, do not push» origin повторно
