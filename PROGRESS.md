@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 10 184 | 1 047 129 | 34,936231716% |
+| Pascal в основной сборке | 10 189 | 1 047 720 | 34,955949738% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **10 264** | **1 051 955** | **35,097245549%** |
+| **Всего Pascal без повторов** | **10 269** | **1 052 546** | **35,116963571%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
 Дополнительно доказаны **18 158 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **1 070 113 байт**. Внеиндексные байты исключены из процента.
-10 193 из 10 264 тел пересекают индекс; остальные имеют отдельное доказательство
+Pascal-интервалов — **1 070 704 байта**. Внеиндексные байты исключены из процента.
+10 198 из 10 269 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -77,6 +77,7 @@ Pascal-исходниками. Перенос уже доказанного те
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [Выгрузка и запросы игровых звуков](decomp/recovered/pascal-game-sound-unload-20261116/README.md) | 5 новых Pascal-тел /591 indexed bytes; предзагрузка источника, выгрузка источника и библиотеки, запрос и выгрузка ambient-потоков подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native sound engine, lookup и lifetime; source-edit, поведение и полный EXE pending |
 | [Игровые sound source свойства](decomp/recovered/pascal-game-sound-properties-20261116/README.md) | 33 новых Pascal-тела /913 indexed bytes; handle/source getters/setters подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native методы sound engine, manager/lifetime; source-edit и поведение pending |
 | [Игровой ambient sound script API](decomp/recovered/pascal-game-ambient-sound-20261116/README.md) | 23 новых Pascal-тела /531 indexed bytes; свойства live thread подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native sound manager/methods и lifetime; source-edit и поведение pending |
 | [Игровые сервисы state machine](decomp/recovered/pascal-state-machine-services-20261116/README.md) | 12 новых Pascal-тел /687 indexed bytes; файлы, parser/stack переменные, аргументы и checksums подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native runtime, parser, списки и managed lifetime; source-edit и поведение pending |

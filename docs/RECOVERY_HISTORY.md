@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Выгрузка и запросы игровых звуков — 16 ноября 2026
+
+Пять Pascal callback-тел для sound source, библиотеки и ambient-потоков включены в
+основную сборку: **5 тел /591 unique indexed bytes**. Свежие Pascal/MAP/CFG/ABI/link
+replay proofs прошли. Native методы остаются границами borrowed views без source
+credit. Предзагрузка целой библиотеки и ambient-потоков отложена из-за различий
+регистрового распределения; их claims освобождены. Локальный ledger:
+**10 269 тел /1 052 546 indexed bytes = 35,116963571%**. Полный EXE и edited
+behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/game-sound-unload-20261116/README.md).
+
 ## Векторы и сортировка script-массива — 16 ноября 2026
 
 Четыре Pascal callback-тела для чтения/pop affine-vector и разворота/сортировки
