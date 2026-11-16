@@ -100,6 +100,7 @@
     "decomp/experiments/game-ambient-handles-20261116/proof.json": "decomp/experiments/game-ambient-handles-20261116/verify.py",
     "decomp/experiments/game-ambient-sound-20261116/proof.json": "decomp/experiments/game-ambient-sound-20261116/verify.py",
     "decomp/experiments/game-object-handles-20261116/proof.json": "decomp/experiments/game-object-handles-20261116/verify.py",
+    "decomp/experiments/game-script-arrays-20261116/proof.json": "decomp/experiments/game-script-arrays-20261116/verify.py",
     "decomp/experiments/game-sound-factors-20261116/proof.json": "decomp/experiments/game-sound-factors-20261116/verify.py",
     "decomp/experiments/game-sound-modes-20261116/proof.json": "decomp/experiments/game-sound-modes-20261116/verify.py",
     "decomp/experiments/game-sound-properties-20261116/proof.json": "decomp/experiments/game-sound-properties-20261116/verify.py",
@@ -362,6 +363,7 @@
     "decomp/experiments/game-ambient-handles-20261116/proof.json",
     "decomp/experiments/game-ambient-sound-20261116/proof.json",
     "decomp/experiments/game-object-handles-20261116/proof.json",
+    "decomp/experiments/game-script-arrays-20261116/proof.json",
     "decomp/experiments/game-sound-factors-20261116/proof.json",
     "decomp/experiments/game-sound-modes-20261116/proof.json",
     "decomp/experiments/game-sound-properties-20261116/proof.json",
@@ -132003,6 +132005,25 @@
     {
       "indexed_ranges": [
         [
+          7091444,
+          7091512
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-script-arrays-20261116/proof.json",
+        "recovered/project.json:set245"
+      ],
+      "ranges": [
+        [
+          7091444,
+          7091512
+        ]
+      ],
+      "va": 7091444
+    },
+    {
+      "indexed_ranges": [
+        [
           7091512,
           7091535
         ]
@@ -132060,6 +132081,44 @@
     {
       "indexed_ranges": [
         [
+          7091564,
+          7091634
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-script-arrays-20261116/proof.json",
+        "recovered/project.json:set245"
+      ],
+      "ranges": [
+        [
+          7091564,
+          7091634
+        ]
+      ],
+      "va": 7091564
+    },
+    {
+      "indexed_ranges": [
+        [
+          7091636,
+          7091680
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-script-arrays-20261116/proof.json",
+        "recovered/project.json:set245"
+      ],
+      "ranges": [
+        [
+          7091636,
+          7091680
+        ]
+      ],
+      "va": 7091636
+    },
+    {
+      "indexed_ranges": [
+        [
           7091680,
           7091703
         ]
@@ -132094,6 +132153,44 @@
         ]
       ],
       "va": 7091704
+    },
+    {
+      "indexed_ranges": [
+        [
+          7091720,
+          7091767
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-script-arrays-20261116/proof.json",
+        "recovered/project.json:set245"
+      ],
+      "ranges": [
+        [
+          7091720,
+          7091767
+        ]
+      ],
+      "va": 7091720
+    },
+    {
+      "indexed_ranges": [
+        [
+          7091768,
+          7091816
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-script-arrays-20261116/proof.json",
+        "recovered/project.json:set245"
+      ],
+      "ranges": [
+        [
+          7091768,
+          7091816
+        ]
+      ],
+      "va": 7091768
     },
     {
       "indexed_ranges": [
@@ -132136,6 +132233,25 @@
     {
       "indexed_ranges": [
         [
+          7091932,
+          7092015
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-script-arrays-20261116/proof.json",
+        "recovered/project.json:set245"
+      ],
+      "ranges": [
+        [
+          7091932,
+          7092015
+        ]
+      ],
+      "va": 7091932
+    },
+    {
+      "indexed_ranges": [
+        [
           7092016,
           7092028
         ]
@@ -132170,6 +132286,25 @@
         ]
       ],
       "va": 7092028
+    },
+    {
+      "indexed_ranges": [
+        [
+          7092120,
+          7092164
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-script-arrays-20261116/proof.json",
+        "recovered/project.json:set245"
+      ],
+      "ranges": [
+        [
+          7092120,
+          7092164
+        ]
+      ],
+      "va": 7092120
     },
     {
       "indexed_ranges": [
@@ -194487,11 +194622,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.06294753404612,
-    "full_proved_bytes": 1069085,
-    "indexed_bytes": 1050927,
+    "byte_percentage": 35.07642652050641,
+    "full_proved_bytes": 1069489,
+    "indexed_bytes": 1051331,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10253,
-    "unique_indexed_bodies": 10182
+    "unique_bodies": 10260,
+    "unique_indexed_bodies": 10189
   }
 }
