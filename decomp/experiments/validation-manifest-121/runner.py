@@ -28,6 +28,7 @@ MIGRATION = frozenset({
 TESTS = ('tools/test_project_manifest.py', 'tools/test_recovery_coordination.py',
          'tools/test_recovery_preflight.py', 'tools/test_recovery_setup.py',
          'tools/test_recovery_transport.py',
+         'decomp/experiments/validation-manifest-121/test_baseline.py',
          'decomp/experiments/validation-manifest-121/test_runner.py')
 original_compare, original_load, original_audit = old.compare, p.load_json, old.audit
 
@@ -76,7 +77,8 @@ def execute(base, head, storage, cache, workers, nonce):
                    for script in TESTS]
         actual = old.run_new(before['new'],
                              lambda script: old.new_verifier(script, head, base, storage, nonce), workers)
-        p.command([sys.executable, old.BASELINE, '--cache', str(cache), '--workers', str(workers),
+        p.command([sys.executable, 'decomp/experiments/validation-manifest-121/baseline.py',
+                   '--cache', str(cache), '--workers', str(workers),
                    '--nonce', nonce], ROOT, logs / 'baseline.log')
         evidence = json.loads((ROOT / '.local/baseline95/current.json').read_bytes())
         require(evidence.get('route') == 'canonical-cache95' and evidence.get('request_nonce') == nonce

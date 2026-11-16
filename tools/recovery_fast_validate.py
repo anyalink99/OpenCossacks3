@@ -1,4 +1,4 @@
-"""Run cheap integration checks before the immutable fast119 checkpoint."""
+"""Run integration checks and select the versioned checkpoint for this format."""
 import argparse
 import json
 import subprocess

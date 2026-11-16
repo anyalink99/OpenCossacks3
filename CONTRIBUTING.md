@@ -110,6 +110,9 @@ python tools/project_manifest.py check
 
 `recovery_fast_validate.py` выбирает версионированный маршрут
 [manifest121](decomp/experiments/validation-manifest-121/README.md).
+Обычный `recovery.py validate --claim WINDOW_UUID` для этого формата также
+направляется туда; путь к кэшу берётся из локального `validation_cache`.
+Новые proof scripts сначала регистрируйте в ledger с их pinned inputs.
 Он сравнивает развёрнутые manifests обоих Git commits прежним строгим
 контрактом, защищает исторические входы, проверяет storage/coordination tests,
 ledger и один полный EXE через canonical cache. Старые frozen checkers не

@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import project_manifest as m
 
@@ -125,6 +126,18 @@ class Storage(unittest.TestCase):
         (project / m.LEGACY).write_bytes(b'{}')
         self.assertEqual(m.load_git(root, prior), self.value)
         self.assertEqual(m.load_git(root, 'HEAD'), self.value)
+
+    def test_validate_routes_bundle_to_guarded_checkpoint(self):
+        import recovery
+        project = self.root / 'decomp/recovered'
+        project.mkdir(parents=True)
+        (project / m.INDEX).write_bytes(b'{}')
+        with patch('recovery.Repository'), patch('recovery.subprocess.run') as run:
+            run.return_value.returncode = 0
+            self.assertEqual(recovery.main(['--repo', str(self.root), 'validate', '--claim', 'owned']), 0)
+            command = run.call_args.args[0]
+            self.assertEqual(command[1], str(self.root / 'tools/recovery_fast_validate.py'))
+            self.assertEqual(command[2:4], ['--claim', 'owned'])
 
 
 if __name__ == '__main__':

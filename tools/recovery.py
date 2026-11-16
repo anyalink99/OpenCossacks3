@@ -120,6 +120,13 @@ def main(argv=None):
             result=repo.run(args.claim,command)
             if result['exit_code']:print(json.dumps(result));return result['exit_code']
         elif args.action=='validate':
+            if (root/'decomp/recovered/project-manifest.json').exists():
+                if args.proof_script:
+                    raise Refusal('manifest_proof_assignment',
+                                  'Declare new proof scripts in ledger first; manifest121 verifies their pinned inputs')
+                cache=load_config(root).get('validation_cache',str(root/'.local/cache54'))
+                return subprocess.run([sys.executable,str(root/'tools/recovery_fast_validate.py'),
+                                       '--claim',args.claim,'--cache',cache],cwd=root).returncode
             # Exact build/ledger are mandatory; optional task scripts supplement them.
             validation=[[sys.executable,'tools/recovery.py','setup','--skip-venv'],[sys.executable,'decomp/decomp.py','mixed','build','--project','recovered'],[sys.executable,'tools/recovery.py','ledger','--check']]
             required=experiment_scripts(root,json.loads((root/'recovery/accepted.json').read_bytes()))

@@ -39,3 +39,21 @@ This is storage/tooling maintenance with zero source credit. The migration
 checks lossless reconstruction and full byte-exact building; it does not claim
 source-edit or game/runtime validation. Published Git history is retained.
 Fresh execution receipts remain under the local checkpoint directory.
+
+## JPEG side outputs encountered during verification
+
+The first full build produced the exact 5,768,048-byte baseline SHA256
+`1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`,
+but cache54 rejected its final input inventory. Its conservative include scanner
+rejects JPEG's inactive Linux `jdapimin.o` reference; the fresh-compilation
+fallback also cannot classify `JConsts.dcu`, `jpeg.dcu` and
+`ScriptProbe98aa.drc` emitted beside sources in `pascal-fast-script-98aa`.
+
+The local `baseline.py` adapter invokes unchanged baseline95 and removes only
+these three newly created auxiliary files after that layer's fresh compile.
+It requires pinned corresponding sources, absence of preexisting outputs,
+unchanged input hashes, no unexpected new files and exact inventory restoration.
+Existing files, changed inputs and unexpected outputs cause refusal. The full
+cache54 before/after inventory comparison remains mandatory; this layer remains
+uncacheable and always compiles fresh. Other layers use the original cache path.
+The original compiler/proof implementations and frozen cache code are unchanged.
