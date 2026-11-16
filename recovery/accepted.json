@@ -99,6 +99,7 @@
     "decomp/experiments/fast-vcl-129/proof.json": "decomp/experiments/fast-vcl-129/verify.py",
     "decomp/experiments/game-ambient-sound-20261116/proof.json": "decomp/experiments/game-ambient-sound-20261116/verify.py",
     "decomp/experiments/game-object-handles-20261116/proof.json": "decomp/experiments/game-object-handles-20261116/verify.py",
+    "decomp/experiments/game-sound-factors-20261116/proof.json": "decomp/experiments/game-sound-factors-20261116/verify.py",
     "decomp/experiments/game-sound-properties-20261116/proof.json": "decomp/experiments/game-sound-properties-20261116/verify.py",
     "decomp/experiments/geometry-math-56/edit-demo.json": "decomp/experiments/geometry-math-56/edit_demo.py",
     "decomp/experiments/geometry-math-56/proof.json": "decomp/experiments/geometry-math-56/verify.py",
@@ -358,6 +359,7 @@
     "decomp/experiments/fast-vcl-129/proof.json",
     "decomp/experiments/game-ambient-sound-20261116/proof.json",
     "decomp/experiments/game-object-handles-20261116/proof.json",
+    "decomp/experiments/game-sound-factors-20261116/proof.json",
     "decomp/experiments/game-sound-properties-20261116/proof.json",
     "decomp/experiments/geometry-math-56/edit-demo.json",
     "decomp/experiments/geometry-math-56/proof.json",
@@ -131409,6 +131411,82 @@
     {
       "indexed_ranges": [
         [
+          7062940,
+          7062969
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-sound-factors-20261116/proof.json",
+        "recovered/project.json:set242"
+      ],
+      "ranges": [
+        [
+          7062940,
+          7062969
+        ]
+      ],
+      "va": 7062940
+    },
+    {
+      "indexed_ranges": [
+        [
+          7062972,
+          7063001
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-sound-factors-20261116/proof.json",
+        "recovered/project.json:set242"
+      ],
+      "ranges": [
+        [
+          7062972,
+          7063001
+        ]
+      ],
+      "va": 7062972
+    },
+    {
+      "indexed_ranges": [
+        [
+          7063004,
+          7063033
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-sound-factors-20261116/proof.json",
+        "recovered/project.json:set242"
+      ],
+      "ranges": [
+        [
+          7063004,
+          7063033
+        ]
+      ],
+      "va": 7063004
+    },
+    {
+      "indexed_ranges": [
+        [
+          7063036,
+          7063065
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-sound-factors-20261116/proof.json",
+        "recovered/project.json:set242"
+      ],
+      "ranges": [
+        [
+          7063036,
+          7063065
+        ]
+      ],
+      "va": 7063036
+    },
+    {
+      "indexed_ranges": [
+        [
           7064512,
           7064573
         ]
@@ -194329,11 +194407,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.036823656822335,
-    "full_proved_bytes": 1068302,
-    "indexed_bytes": 1050144,
+    "byte_percentage": 35.04069386085549,
+    "full_proved_bytes": 1068418,
+    "indexed_bytes": 1050260,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10245,
-    "unique_indexed_bodies": 10174
+    "unique_bodies": 10249,
+    "unique_indexed_bodies": 10178
   }
 }

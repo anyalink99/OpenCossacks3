@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Коэффициенты звукового менеджера — 16 ноября 2026
+
+Четыре Pascal callback-тела для высоты и масштаба звукового менеджера включены
+в основную сборку: **4 тела /116 unique indexed bytes**. Свежий
+Pascal/MAP/CFG/ABI/link replay proof прошёл. Borrowed root/submanager/sound
+manager остаются native-owned, native методы не получают source credit.
+Локальный ledger: **10 249 тел /1 050 260 indexed bytes = 35,040693861%**.
+Полный EXE и изменённое поведение ещё не проверены.
+[Доказательства и границы](../decomp/experiments/game-sound-factors-20261116/README.md).
+
 ## Игровые свойства sound source — 16 ноября 2026
 
 Тридцать три Pascal callback-тела для свойств sound handle/source подключены к
