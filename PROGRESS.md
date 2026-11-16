@@ -45,9 +45,9 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 9 761 | 1 009 733 | 33,688558009% |
+| Pascal в основной сборке | 9 809 | 1 015 168 | 33,869890413% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **9 841** | **1 014 559** | **33,849571842%** |
+| **Всего Pascal без повторов** | **9 889** | **1 019 994** | **34,030904246%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
@@ -73,6 +73,7 @@ Pascal-исходниками. Перенос уже доказанного те
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [Unicode UI — продолжение](decomp/experiments/unicode-ui-20261116b/README.md) | Ещё 48 полных Pascal-тел /5 435 indexed bytes и 927 байт вне индекса; MAP/CFG/ABI/replay/ownership, все пути retained WStrCat ABI и 10 mutation checks; общий checkpoint | Native globals, VMT/RTTI, runtime и OS boundaries сохранены; source-edit и window/game runtime pending |
 | [Unicode UI — 16 ноября](decomp/experiments/unicode-ui-20261116/README.md) | 76 полных исходных тел /5 192 indexed bytes в основной сборке; Pascal/MAP/полный CFG/ABI/replay и 260 отдельно учтённых байт вне индекса; общий fast-checkpoint | Native owning-list initialization, VMT/RTTI и прочие GUI/RTL boundaries; source-edit, owned lifetime, реальные window messages и игровые сценарии pending |
 | [Сокеты Windows и Indy](decomp/experiments/network-sockets-20261115/README.md) | 50 новых полных тел /5 114 indexed bytes, 107 cleanup bytes вне индекса; исходные API и два слоя основной сборки; свежие Pascal/MAP/CFG/ABI/replay/ownership proofs | Полный образ проверяется общим checkpoint перед публикацией. Source-edit, loopback/UDP runtime и owning initialization остаются pending; native data/VMT/OS boundaries сохранены |
 | [Камера](decomp/recovered/CAMERA.md) | Pascal-слои в общей сборке, CLI правок, контракт типов; ограниченный baseline/cubic A/B на карте с естественным таймером | Активные границы, обычный ввод после остановки, остальные режимы и rendering |
