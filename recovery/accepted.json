@@ -35,6 +35,7 @@
     "decomp/experiments/camera-mark-20261116/proof.json": "decomp/experiments/camera-mark-20261116/verify.py",
     "decomp/experiments/camera-scalars-a-20261116/proof.json": "decomp/experiments/camera-scalars-a-20261116/verify.py",
     "decomp/experiments/camera-track-controls-20261116/proof.json": "decomp/experiments/camera-track-controls-20261116/verify.py",
+    "decomp/experiments/camera-track-fog-extras-20261116/proof.json": "decomp/experiments/camera-track-fog-extras-20261116/verify.py",
     "decomp/experiments/camera-track-list-20261116/proof.json": "decomp/experiments/camera-track-list-20261116/verify.py",
     "decomp/experiments/camera-track-smooth-api-20261116/proof.json": "decomp/experiments/camera-track-smooth-api-20261116/verify.py",
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
@@ -318,6 +319,7 @@
     "decomp/experiments/camera-mark-20261116/proof.json",
     "decomp/experiments/camera-scalars-a-20261116/proof.json",
     "decomp/experiments/camera-track-controls-20261116/proof.json",
+    "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
     "decomp/experiments/camera-track-list-20261116/proof.json",
     "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
@@ -68478,6 +68480,25 @@
     {
       "indexed_ranges": [
         [
+          6287824,
+          6287868
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
+        "recovered/project.json:set266"
+      ],
+      "ranges": [
+        [
+          6287824,
+          6287868
+        ]
+      ],
+      "va": 6287824
+    },
+    {
+      "indexed_ranges": [
+        [
           6287868,
           6287907
         ]
@@ -68493,6 +68514,63 @@
         ]
       ],
       "va": 6287868
+    },
+    {
+      "indexed_ranges": [
+        [
+          6287908,
+          6287955
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
+        "recovered/project.json:set266"
+      ],
+      "ranges": [
+        [
+          6287908,
+          6287955
+        ]
+      ],
+      "va": 6287908
+    },
+    {
+      "indexed_ranges": [
+        [
+          6287956,
+          6288019
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
+        "recovered/project.json:set266"
+      ],
+      "ranges": [
+        [
+          6287956,
+          6288019
+        ]
+      ],
+      "va": 6287956
+    },
+    {
+      "indexed_ranges": [
+        [
+          6288020,
+          6288081
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
+        "recovered/project.json:set266"
+      ],
+      "ranges": [
+        [
+          6288020,
+          6288081
+        ]
+      ],
+      "va": 6288020
     },
     {
       "indexed_ranges": [
@@ -69880,6 +69958,82 @@
         ]
       ],
       "va": 6294068
+    },
+    {
+      "indexed_ranges": [
+        [
+          6294180,
+          6294209
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
+        "recovered/project.json:set266"
+      ],
+      "ranges": [
+        [
+          6294180,
+          6294209
+        ]
+      ],
+      "va": 6294180
+    },
+    {
+      "indexed_ranges": [
+        [
+          6294240,
+          6294269
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
+        "recovered/project.json:set266"
+      ],
+      "ranges": [
+        [
+          6294240,
+          6294269
+        ]
+      ],
+      "va": 6294240
+    },
+    {
+      "indexed_ranges": [
+        [
+          6294360,
+          6294389
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
+        "recovered/project.json:set266"
+      ],
+      "ranges": [
+        [
+          6294360,
+          6294389
+        ]
+      ],
+      "va": 6294360
+    },
+    {
+      "indexed_ranges": [
+        [
+          6294420,
+          6294449
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/camera-track-fog-extras-20261116/proof.json",
+        "recovered/project.json:set266"
+      ],
+      "ranges": [
+        [
+          6294420,
+          6294449
+        ]
+      ],
+      "va": 6294420
     },
     {
       "indexed_ranges": [
@@ -197151,11 +197305,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 35.30486864994605,
-    "full_proved_bytes": 1076336,
-    "indexed_bytes": 1058178,
+    "byte_percentage": 35.315912076971685,
+    "full_proved_bytes": 1076667,
+    "indexed_bytes": 1058509,
     "outside_index_bytes": 18158,
-    "unique_bodies": 10391,
-    "unique_indexed_bodies": 10320
+    "unique_bodies": 10399,
+    "unique_indexed_bodies": 10328
   }
 }

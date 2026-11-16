@@ -1,8 +1,8 @@
 # Скриптовые API камеры, 16 ноября 2026
 
 Это дополнение к историческому [руководству камеры](../CAMERA.md). В основную
-сборку включены 83 новых Pascal callback-тела / 3 490 уникальных индексированных
-байт. Всего у камеры теперь 142 доказанных тела: 141 тело в слоях камеры и уже
+сборку включены 91 новое Pascal callback-тело / 3 821 уникальных индексированных
+байт. Всего у камеры теперь 150 доказанных тел: 149 тел в слоях камеры и уже
 учтённый `GetCameraInfoManager` из другого слоя. Принятие нового callback
 означает точное совпадение Pascal/MAP/CFG/ABI/link replay; поведение правки
 этих script API в игре отдельно не проверялось.
@@ -21,6 +21,7 @@
 | [CameraTrackSmoothing.pas](../pascal-camera-track-smoothing-20261116/CameraTrackSmoothing.pas) | Step, interval и acceleration свойства named track | 5 native callback-тел |
 | [CameraTrackSmoothApi.pas](../pascal-camera-track-smooth-api-20261116/CameraTrackSmoothApi.pas) | Флаг smooth и два времени движения named track | 6 native callback-тел |
 | [CameraElasticApi.pas](../pascal-camera-elastic-api-20261116/CameraElasticApi.pas) | Distance, raycast, move/rotate factors, target | 15 native callback-тел |
+| [CameraTrackFogExtras.pas](../pascal-camera-track-fog-extras-20261116/CameraTrackFogExtras.pas) | Track lookup and mutation, dynamic fog setters | 8 native callback-тел |
 
 Новые классы в этих единицах — заимствованные представления engine-owned
 объектов. Их compiler VMT не устанавливается. Нельзя создавать, удалять или
@@ -39,7 +40,7 @@ credit: у первого 16-байтный вектор и другой пор�
 
 `SetCameraEventWheelDelta` (`00601060`) также отложен: текущий Pascal probe
 разошёлся по ветвлению и стеку FPU. Его 139 байт остаются native и не входят
-в 3 490 байт нового покрытия камеры.
+в 3 821 байт нового покрытия камеры.
 
 Путь правки: измените Pascal-единицу, выполните её `verify.py` через
 `tools/recovery.py run` под claim, затем `camera_contract.py` и единый
