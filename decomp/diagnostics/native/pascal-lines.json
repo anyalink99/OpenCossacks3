@@ -1,0 +1,1628 @@
+{
+  "schema": 1,
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "proof_path": "decomp/experiments/script-diagnostics-20261116/proof.json",
+  "proof_sha256": "fc17f2842fba30cd7f12ca7a6395aa62deae793ac58e3b70af1bd7899ad75e03",
+  "map_sha256": "15e3bfe40c5018af79c96579d654235e9daad2bf85225901c21c631244365069",
+  "files": {
+    "DsCodegen.pas": {
+      "path": "decomp/recovered/pascal-script-diagnostics/DsCodegen.pas",
+      "sha256": "045fd9720465871fbc63702c1c137709c959661100b20d222f4f90d87be067ba",
+      "content_b64": "dW5pdCBEc0NvZGVnZW47DQppbnRlcmZhY2UNCnVzZXMgU3lzVXRpbHMsIERzTG9jYXRpb25zOw0KeyRBOH17JFItfXskUS19DQp0eXBlDQogVFJlZ2lzdGVyID0gcGFja2VkIHJlY29yZCBLaW5kLCBJbmRleDogQnl0ZTsgZW5kOw0KIFRJbW1lZGlhdGUgPSBwYWNrZWQgcmVjb3JkIFZhbHVlOiBJbnRlZ2VyOyBUYWlsOiBhcnJheVswLi4yXSBvZiBCeXRlOyBlbmQ7DQogVE1lbW9yeSA9IHBhY2tlZCByZWNvcmQgQmFzZSwgSW5kZXg6IFRSZWdpc3RlcjsgU2NhbGU6IEJ5dGU7IERpc3BsYWNlbWVudDogSW50ZWdlcjsgZW5kOw0KIFRBcmd1bWVudCA9IHBhY2tlZCBvYmplY3QNCiAgIEtpbmQsIFdpZHRoOiBCeXRlOyBSZWc6IFRSZWdpc3RlcjsgTWVtb3J5OiBUTWVtb3J5OyBJbW1lZGlhdGU6IFRJbW1lZGlhdGU7DQogICBTeW1ib2w6IFBvaW50ZXI7IEZpeHVwOiBCeXRlOw0KICAgcHJvY2VkdXJlIFJlc2V0TmF0aXZlKE5ld0tpbmQ6IEJ5dGUpOw0KIGVuZDsNCiBUQ29tbWFuZCA9IHBhY2tlZCBvYmplY3QNCiAgIExlZnQsIFJpZ2h0OiBUQXJndW1lbnQ7IE5hdGl2ZTMyOiBXb3JkOyBJbnN0cnVjdGlvbjogUG9pbnRlcjsgS2luZDogQnl0ZTsNCiBlbmQ7DQogUENvbW1hbmRzID0gXlRDb21tYW5kczsNCiBUQ29tbWFuZHMgPSBhcnJheVswLi4kRkZGRkZGXSBvZiBUQ29tbWFuZDsNCiBUQ29kZVN5bWJvbCA9IHBhY2tlZCByZWNvcmQNCiAgIE9mZnNldDogSW50ZWdlcjsNCiAgIFdpZHRoOiBCeXRlOw0KICAgTmF0aXZlMDU6IGFycmF5WzAuLjJdIG9mIEJ5dGU7DQogICBUYXJnZXQ6IFRTY3JpcHRTeW1ib2xWaWV3Ow0KIGVuZDsNCiBUQ29kZVN5bWJvbHMgPSBhcnJheSBvZiBUQ29kZVN5bWJvbDsNCiBUQ29tbWFuZFN0cmVhbVZpZXcgPSBjbGFzcw0KICAgQ29tbWFuZHM6IFBDb21tYW5kczsNCiAgIENvdW50LCBDYXBhY2l0eTogSW50ZWdlcjsNCiAgIGZ1bmN0aW9uIEVtaXREZWJ1Z1BvaW50TmF0aXZlKGNvbnN0IFByb2c6IFRQcm9ncmFtVmlldzsgY29uc3QgU2tpcDogQm9vbGVhbjsgTGluZSwgQ29sdW1uOiBJbnRlZ2VyKTogQm9vbGVhbjsNCiBlbmQ7DQogVExpbmtlclByb2dyYW1WaWV3ID0gY2xhc3MoVENvbW1hbmRTdHJlYW1WaWV3KQ0KICAgUHJvZ3JhbU9iamVjdDogVFByb2dyYW1WaWV3Ow0KIGVuZDsNCiBUQ29tcGlsZXJWaWV3ID0gY2xhc3MNCiAgIE5hdGl2ZTA0OiBhcnJheVswLi4kQl0gb2YgQnl0ZTsNCiAgIE9wdGlvbnM6IENhcmRpbmFsOw0KICAgTmF0aXZlMTQsIExpbmtlcjogUG9pbnRlcjsNCiAgIEN1cnJlbnRMaW5rOiBUTGlua2VyUHJvZ3JhbVZpZXc7DQogICBPdXRwdXQ6IFRDb21tYW5kU3RyZWFtVmlldzsNCiAgIGZ1bmN0aW9uIEN1cnJlbnRPYmplY3Q6IFRQcm9ncmFtVmlldzsNCiAgIGZ1bmN0aW9uIEN1cnJlbnRQcm9ncmFtTmF0aXZlOiBUUHJvZ3JhbVZpZXc7DQogICBmdW5jdGlvbiBIYXNQcm9ncmFtOiBCb29sZWFuOw0KICAgZnVuY3Rpb24gRW1pdExvY2F0aW9uKFNraXA6IEJvb2xlYW47IExpbmUsIENvbHVtbjogSW50ZWdlcik6IEJvb2xlYW47DQogZW5kOw0KIFRJbnN0cnVjdGlvblN0cmVhbVZpZXcgPSBjbGFzcyhUQ29tbWFuZFN0cmVhbVZpZXcpDQogICBCdWZmZXI6IFBCeXRlOw0KICAgQnVmZmVyU2l6ZSwgUG9zaXRpb246IEludGVnZXI7DQogICBGaXh1cHM6IFBvaW50ZXI7IEZpeHVwQ291bnQ6IEludGVnZXI7DQogICBTeW1ib2xzOiBUQ29kZVN5bWJvbHM7IFN5bWJvbENvdW50OiBJbnRlZ2VyOw0KICAgU3RhdGU6IGFycmF5WzAuLjM1XSBvZiBCeXRlOw0KICAgY29uc3RydWN0b3IgQ3JlYXRlTmF0aXZlOw0KICAgcHJvY2VkdXJlIEdyb3dOYXRpdmUoU2l6ZTogSW50ZWdlcik7DQogICBmdW5jdGlvbiBSZXNvbHZlTmF0aXZlOiBCb29sZWFuOw0KICAgZnVuY3Rpb24gRW5jb2RlTmF0aXZlKGNvbnN0IENvbW1hbmQ6IFRDb21tYW5kKTogQm9vbGVhbjsNCiAgIGZ1bmN0aW9uIFJlbG9jYXRlTmF0aXZlOiBCb29sZWFuOw0KICAgZnVuY3Rpb24gRW1pdEJ5dGUoVmFsdWU6IEJ5dGUpOiBCb29sZWFuOw0KICAgZnVuY3Rpb24gRmluaXNoKHZhciBDb2RlOiBQb2ludGVyOyB2YXIgU2l6ZTogSW50ZWdlcik6IEJvb2xlYW47DQogICBmdW5jdGlvbiBSZWNvcmRTeW1ib2woU3ltYm9sOiBUU2NyaXB0U3ltYm9sVmlldyk6IEJvb2xlYW47DQogZW5kOw0KIFRMaW5rZXJWaWV3ID0gY2xhc3MNCiAgIFByb2dyYW1zLCBOYXRpdmUwODogUG9pbnRlcjsNCiAgIFJvb3RQcm9ncmFtOiBUUHJvZ3JhbVZpZXc7DQogICBmdW5jdGlvbiBMaW5rOiBCb29sZWFuOw0KICAgZnVuY3Rpb24gUHJlcGFyZVN5bWJvbHNOYXRpdmUoU3RyZWFtOiBUSW5zdHJ1Y3Rpb25TdHJlYW1WaWV3KTogQm9vbGVhbjsNCiAgIGZ1bmN0aW9uIFByZXBhcmVDb2RlTmF0aXZlKFN0cmVhbTogVEluc3RydWN0aW9uU3RyZWFtVmlldyk6IEJvb2xlYW47DQogICBmdW5jdGlvbiBBc3NpZ25GcmFtZU9mZnNldHNOYXRpdmU6IEJvb2xlYW47DQogICBmdW5jdGlvbiBGaW5hbGl6ZVByb2dyYW1zTmF0aXZlKFN0cmVhbTogVEluc3RydWN0aW9uU3RyZWFtVmlldyk6IEJvb2xlYW47DQogICBwcm9jZWR1cmUgUmVzZXRQcm9ncmFtc05hdGl2ZTsNCiBlbmQ7DQogcHJvY2VkdXJlIFNldEltbWVkaWF0ZSh2YXIgVmFsdWU6IFRJbW1lZGlhdGU7IE51bWJlcjogSW50ZWdlcik7DQogcHJvY2VkdXJlIENsZWFyQXJndW1lbnQodmFyIEFyZzogVEFyZ3VtZW50OyBLaW5kOiBCeXRlKTsNCiBwcm9jZWR1cmUgQ2xlYXJDb21tYW5kKHZhciBDb21tYW5kOiBUQ29tbWFuZCk7DQogcHJvY2VkdXJlIENsZWFyUmVnaXN0ZXJOYXRpdmUodmFyIFZhbHVlOiBUUmVnaXN0ZXIpOw0KIHByb2NlZHVyZSBDbGVhck1lbW9yeU5hdGl2ZSh2YXIgVmFsdWU6IFRNZW1vcnkpOw0KIHByb2NlZHVyZSBDbGVhckltbWVkaWF0ZU5hdGl2ZSh2YXIgVmFsdWU6IFRJbW1lZGlhdGUpOw0KIHByb2NlZHVyZSBDbGVhclN0cmVhbVN0YXRlTmF0aXZlKHZhciBTdGF0ZSk7DQogZnVuY3Rpb24gSXNQcm9ncmFtU3ltYm9sTmF0aXZlKFN5bWJvbDogVFNjcmlwdFN5bWJvbFZpZXcpOiBCb29sZWFuOw0KIGZ1bmN0aW9uIElzTGFiZWxTeW1ib2xOYXRpdmUoU3ltYm9sOiBUU2NyaXB0U3ltYm9sVmlldyk6IEJvb2xlYW47DQppbXBsZW1lbnRhdGlvbg0KZnVuY3Rpb24gVEluc3RydWN0aW9uU3RyZWFtVmlldy5SZWNvcmRTeW1ib2woU3ltYm9sOiBUU2NyaXB0U3ltYm9sVmlldyk6IEJvb2xlYW47DQpiZWdpbg0KIFJlc3VsdCA6PSBGYWxzZTsNCiBpZiBub3QgKElzUHJvZ3JhbVN5bWJvbE5hdGl2ZShTeW1ib2wpIG9yIElzTGFiZWxTeW1ib2xOYXRpdmUoU3ltYm9sKSkgdGhlbiBFeGl0Ow0KIGlmIEhpZ2goU3ltYm9scykgPD0gU3ltYm9sQ291bnQgdGhlbiBTZXRMZW5ndGgoU3ltYm9scyxTeW1ib2xDb3VudCskNDAwKTsNCiB3aXRoIFN5bWJvbHNbU3ltYm9sQ291bnRdIGRvIGJlZ2luDQogICBPZmZzZXQgOj0gUG9zaXRpb247IFdpZHRoIDo9IDM7IFRhcmdldCA6PSBTeW1ib2w7DQogZW5kOw0KIEluYyhTeW1ib2xDb3VudCk7IFJlc3VsdCA6PSBUcnVlOw0KZW5kOw0KZnVuY3Rpb24gSXNQcm9ncmFtU3ltYm9sTmF0aXZlKFN5bWJvbDogVFNjcmlwdFN5bWJvbFZpZXcpOiBCb29sZWFuOw0KYmVnaW4gcmFpc2UgRXhjZXB0aW9uLkNyZWF0ZSgnbmF0aXZlIHByb2dyYW0gc3ltYm9sIHByZWRpY2F0ZScpOyBlbmQ7DQpmdW5jdGlvbiBJc0xhYmVsU3ltYm9sTmF0aXZlKFN5bWJvbDogVFNjcmlwdFN5bWJvbFZpZXcpOiBCb29sZWFuOw0KYmVnaW4gcmFpc2UgRXhjZXB0aW9uLkNyZWF0ZSgnbmF0aXZlIGxhYmVsIHN5bWJvbCBwcmVkaWNhdGUnKTsgZW5kOw0KZnVuY3Rpb24gVExpbmtlclZpZXcuTGluazogQm9vbGVhbjsNCnZhciBTdHJlYW06IFRJbnN0cnVjdGlvblN0cmVhbVZpZXc7IENvZGU6IFBvaW50ZXI7IFNpemU6IEludGVnZXI7DQpiZWdpbg0KIFJlc3VsdCA6PSBGYWxzZTsNCiBTdHJlYW0gOj0gVEluc3RydWN0aW9uU3RyZWFtVmlldy5DcmVhdGVOYXRpdmU7DQogdHJ5DQogICBpZiBSb290UHJvZ3JhbSA8PiBuaWwgdGhlbiBiZWdpbg0KICAgICBSZXN1bHQgOj0gUHJlcGFyZVN5bWJvbHNOYXRpdmUoU3RyZWFtKTsNCiAgICAgaWYgUmVzdWx0IHRoZW4gUmVzdWx0IDo9IFByZXBhcmVDb2RlTmF0aXZlKFN0cmVhbSk7DQogICAgIGlmIFJlc3VsdCB0aGVuIFJlc3VsdCA6PSBBc3NpZ25GcmFtZU9mZnNldHNOYXRpdmU7DQogICAgIGlmIFJlc3VsdCB0aGVuIFJlc3VsdCA6PSBGaW5hbGl6ZVByb2dyYW1zTmF0aXZlKFN0cmVhbSk7DQogICAgIGlmIFJlc3VsdCB0aGVuIGJlZ2luDQogICAgICAgQ29kZSA6PSBuaWw7DQogICAgICAgUmVzdWx0IDo9IFN0cmVhbS5GaW5pc2goQ29kZSxTaXplKTsNCiAgICAgICBpZiBub3QgUmVzdWx0IHRoZW4gUmVzZXRQcm9ncmFtc05hdGl2ZQ0KICAgICAgIGVsc2UgUm9vdFByb2dyYW0uSW5zdGFsbENvZGVOYXRpdmUoQ29kZSxTaXplKTsNCiAgICAgZW5kOw0KICAgZW5kOw0KIGZpbmFsbHkgU3RyZWFtLkZyZWU7IGVuZDsNCmVuZDsNCmNvbnN0cnVjdG9yIFRJbnN0cnVjdGlvblN0cmVhbVZpZXcuQ3JlYXRlTmF0aXZlOyBiZWdpbiByYWlzZSBFeGNlcHRpb24uQ3JlYXRlKCduYXRpdmUgc3RyZWFtIGNvbnN0cnVjdG9yJyk7IGVuZDsNCmZ1bmN0aW9uIFRMaW5rZXJWaWV3LlByZXBhcmVTeW1ib2xzTmF0aXZlKFN0cmVhbTogVEluc3RydWN0aW9uU3RyZWFtVmlldyk6IEJvb2xlYW47IGJlZ2luIHJhaXNlIEV4Y2VwdGlvbi5DcmVhdGUoJ25hdGl2ZSBzeW1ib2xzJyk7IGVuZDsNCmZ1bmN0aW9uIFRMaW5rZXJWaWV3LlByZXBhcmVDb2RlTmF0aXZlKFN0cmVhbTogVEluc3RydWN0aW9uU3RyZWFtVmlldyk6IEJvb2xlYW47IGJlZ2luIHJhaXNlIEV4Y2VwdGlvbi5DcmVhdGUoJ25hdGl2ZSBjb2RlJyk7IGVuZDsNCmZ1bmN0aW9uIFRMaW5rZXJWaWV3LkFzc2lnbkZyYW1lT2Zmc2V0c05hdGl2ZTogQm9vbGVhbjsgYmVnaW4gcmFpc2UgRXhjZXB0aW9uLkNyZWF0ZSgnbmF0aXZlIG9mZnNldHMnKTsgZW5kOw0KZnVuY3Rpb24gVExpbmtlclZpZXcuRmluYWxpemVQcm9ncmFtc05hdGl2ZShTdHJlYW06IFRJbnN0cnVjdGlvblN0cmVhbVZpZXcpOiBCb29sZWFuOyBiZWdpbiByYWlzZSBFeGNlcHRpb24uQ3JlYXRlKCduYXRpdmUgcHJvZ3JhbXMnKTsgZW5kOw0KcHJvY2VkdXJlIFRMaW5rZXJWaWV3LlJlc2V0UHJvZ3JhbXNOYXRpdmU7IGJlZ2luIHJhaXNlIEV4Y2VwdGlvbi5DcmVhdGUoJ25hdGl2ZSByZXNldCcpOyBlbmQ7DQp7JFcrfQ0KcHJvY2VkdXJlIFNldEltbWVkaWF0ZSh2YXIgVmFsdWU6IFRJbW1lZGlhdGU7IE51bWJlcjogSW50ZWdlcik7DQp2YXIgQml0czogSW50ZWdlciBhYnNvbHV0ZSBOdW1iZXI7DQpiZWdpbiBWYWx1ZS5WYWx1ZSA6PSBCaXRzOyBlbmQ7DQp7JFctfQ0KcHJvY2VkdXJlIENsZWFyQXJndW1lbnQodmFyIEFyZzogVEFyZ3VtZW50OyBLaW5kOiBCeXRlKTsNCmJlZ2luDQogQXJnLktpbmQgOj0gS2luZDsgQXJnLldpZHRoIDo9IDA7IEFyZy5TeW1ib2wgOj0gbmlsOyBBcmcuRml4dXAgOj0gMDsNCiBDbGVhclJlZ2lzdGVyTmF0aXZlKEFyZy5SZWcpOyBDbGVhck1lbW9yeU5hdGl2ZShBcmcuTWVtb3J5KTsgQ2xlYXJJbW1lZGlhdGVOYXRpdmUoQXJnLkltbWVkaWF0ZSk7DQplbmQ7DQpwcm9jZWR1cmUgQ2xlYXJDb21tYW5kKHZhciBDb21tYW5kOiBUQ29tbWFuZCk7DQpiZWdpbg0KIENvbW1hbmQuTGVmdC5SZXNldE5hdGl2ZSgwKTsgQ29tbWFuZC5SaWdodC5SZXNldE5hdGl2ZSgwKTsNCiBDb21tYW5kLkluc3RydWN0aW9uIDo9IG5pbDsgQ29tbWFuZC5LaW5kIDo9IDA7DQplbmQ7DQpmdW5jdGlvbiBUQ29tcGlsZXJWaWV3LkN1cnJlbnRPYmplY3Q6IFRQcm9ncmFtVmlldzsNCmJlZ2luDQogaWYgQ3VycmVudExpbmsgPSBuaWwgdGhlbiBSZXN1bHQgOj0gbmlsIGVsc2UgUmVzdWx0IDo9IEN1cnJlbnRMaW5rLlByb2dyYW1PYmplY3Q7DQplbmQ7DQpmdW5jdGlvbiBUQ29tcGlsZXJWaWV3Lkhhc1Byb2dyYW06IEJvb2xlYW47DQpiZWdpbiBSZXN1bHQgOj0gKEN1cnJlbnRQcm9ncmFtTmF0aXZlIDw+IG5pbCkgYW5kIChPdXRwdXQgPD4gbmlsKTsgZW5kOw0KZnVuY3Rpb24gVENvbXBpbGVyVmlldy5FbWl0TG9jYXRpb24oU2tpcDogQm9vbGVhbjsgTGluZSwgQ29sdW1uOiBJbnRlZ2VyKTogQm9vbGVhbjsNCmJlZ2luDQogaWYgT3B0aW9ucyBhbmQgJDQwIDw+IDAgdGhlbiBiZWdpbg0KICAgUmVzdWx0IDo9IEZhbHNlOw0KICAgaWYgSGFzUHJvZ3JhbSB0aGVuIFJlc3VsdCA6PSBPdXRwdXQuRW1pdERlYnVnUG9pbnROYXRpdmUoQ3VycmVudFByb2dyYW1OYXRpdmUsU2tpcCxMaW5lLENvbHVtbik7DQogZW5kIGVsc2UgYmVnaW4NCiAgIFJlc3VsdCA6PSBGYWxzZTsNCiAgIGlmIEhhc1Byb2dyYW0gdGhlbg0KICAgICBpZiBTa2lwIHRoZW4gUmVzdWx0IDo9IE91dHB1dC5FbWl0RGVidWdQb2ludE5hdGl2ZShDdXJyZW50UHJvZ3JhbU5hdGl2ZSxTa2lwLExpbmUsQ29sdW1uKQ0KICAgICBlbHNlIFJlc3VsdCA6PSBUcnVlOw0KIGVuZDsNCmVuZDsNCmZ1bmN0aW9uIFRDb21tYW5kU3RyZWFtVmlldy5FbWl0RGVidWdQb2ludE5hdGl2ZShjb25zdCBQcm9nOiBUUHJvZ3JhbVZpZXc7IGNvbnN0IFNraXA6IEJvb2xlYW47IExpbmUsIENvbHVtbjogSW50ZWdlcik6IEJvb2xlYW47DQpiZWdpbiByYWlzZSBFeGNlcHRpb24uQ3JlYXRlKCdVbmluc3RhbGxlZCBuYXRpdmUgbG9jYXRpb24gZW1pdHRlcicpOyBlbmQ7DQoNCmZ1bmN0aW9uIFRJbnN0cnVjdGlvblN0cmVhbVZpZXcuRW1pdEJ5dGUoVmFsdWU6IEJ5dGUpOiBCb29sZWFuOw0KYmVnaW4NCiBpZiBQb3NpdGlvbiA+PSBCdWZmZXJTaXplIHRoZW4gR3Jvd05hdGl2ZShQb3NpdGlvbiskNDAwKTsNCiBQQnl0ZShDYXJkaW5hbChCdWZmZXIpK0NhcmRpbmFsKFBvc2l0aW9uKSleIDo9IFZhbHVlOyBJbmMoUG9zaXRpb24pOyBSZXN1bHQgOj0gVHJ1ZTsNCmVuZDsNCmZ1bmN0aW9uIFRJbnN0cnVjdGlvblN0cmVhbVZpZXcuRmluaXNoKHZhciBDb2RlOiBQb2ludGVyOyB2YXIgU2l6ZTogSW50ZWdlcik6IEJvb2xlYW47DQp2YXIgSTogSW50ZWdlcjsNCmJlZ2luDQogUmVzdWx0IDo9IEZhbHNlOw0KIGlmIG5vdCBSZXNvbHZlTmF0aXZlIHRoZW4gRXhpdDsNCiBmb3IgSSA6PSAwIHRvIENvdW50LTEgZG8gaWYgbm90IEVuY29kZU5hdGl2ZShDb21tYW5kc15bSV0pIHRoZW4gRXhpdDsNCiBpZiBub3QgUmVsb2NhdGVOYXRpdmUgdGhlbiBFeGl0Ow0KIENsZWFyU3RyZWFtU3RhdGVOYXRpdmUoU3RhdGUpOw0KIENvZGUgOj0gQnVmZmVyOyBTaXplIDo9IEJ1ZmZlclNpemU7IEJ1ZmZlciA6PSBuaWw7DQogU3ltYm9sQ291bnQgOj0gMDsgRml4dXBDb3VudCA6PSAwOyBCdWZmZXJTaXplIDo9IDA7IFBvc2l0aW9uIDo9IDA7IFJlc3VsdCA6PSBUcnVlOw0KZW5kOw0KeyBDb21waWxlciBhbmNob3JzIGJlbG93IGFyZSBuZXZlciBpbnN0YWxsZWQgb3IgY3JlZGl0ZWQuIE5hdGl2ZSBBQkkgY29udHJhY3RzDQogIGFyZSBwaW5uZWQgaW5kZXBlbmRlbnRseSBieSB0aGUgdmVyaWZpZXIuIH0NCnByb2NlZHVyZSBUQXJndW1lbnQuUmVzZXROYXRpdmUoTmV3S2luZDogQnl0ZSk7IGJlZ2luIHJhaXNlIEV4Y2VwdGlvbi5DcmVhdGUoJ25hdGl2ZSBhcmd1bWVudCByZXNldCcpOyBlbmQ7DQpwcm9jZWR1cmUgQ2xlYXJSZWdpc3Rlck5hdGl2ZSh2YXIgVmFsdWU6IFRSZWdpc3Rlcik7IGJlZ2luIHJhaXNlIEV4Y2VwdGlvbi5DcmVhdGUoJ25hdGl2ZSByZWdpc3RlcicpOyBlbmQ7DQpwcm9jZWR1cmUgQ2xlYXJNZW1vcnlOYXRpdmUodmFyIFZhbHVlOiBUTWVtb3J5KTsgYmVnaW4gcmFpc2UgRXhjZXB0aW9uLkNyZWF0ZSgnbmF0aXZlIG1lbW9yeScpOyBlbmQ7DQpwcm9jZWR1cmUgQ2xlYXJJbW1lZGlhdGVOYXRpdmUodmFyIFZhbHVlOiBUSW1tZWRpYXRlKTsgYmVnaW4gcmFpc2UgRXhjZXB0aW9uLkNyZWF0ZSgnbmF0aXZlIGltbWVkaWF0ZScpOyBlbmQ7DQpwcm9jZWR1cmUgQ2xlYXJTdHJlYW1TdGF0ZU5hdGl2ZSh2YXIgU3RhdGUpOyBiZWdpbiByYWlzZSBFeGNlcHRpb24uQ3JlYXRlKCduYXRpdmUgc3RhdGUnKTsgZW5kOw0KZnVuY3Rpb24gVENvbXBpbGVyVmlldy5DdXJyZW50UHJvZ3JhbU5hdGl2ZTogVFByb2dyYW1WaWV3Ow0KYmVnaW4gcmFpc2UgRXhjZXB0aW9uLkNyZWF0ZSgnbmF0aXZlIHByb2dyYW0gdHlwZSBjaGVjaycpOyBlbmQ7DQpwcm9jZWR1cmUgVEluc3RydWN0aW9uU3RyZWFtVmlldy5Hcm93TmF0aXZlKFNpemU6IEludGVnZXIpOyBiZWdpbiByYWlzZSBFeGNlcHRpb24uQ3JlYXRlKCduYXRpdmUgZ3Jvd3RoJyk7IGVuZDsNCmZ1bmN0aW9uIFRJbnN0cnVjdGlvblN0cmVhbVZpZXcuUmVzb2x2ZU5hdGl2ZTogQm9vbGVhbjsgYmVnaW4gcmFpc2UgRXhjZXB0aW9uLkNyZWF0ZSgnbmF0aXZlIHJlc29sdXRpb24nKTsgZW5kOw0KZnVuY3Rpb24gVEluc3RydWN0aW9uU3RyZWFtVmlldy5FbmNvZGVOYXRpdmUoY29uc3QgQ29tbWFuZDogVENvbW1hbmQpOiBCb29sZWFuOyBiZWdpbiByYWlzZSBFeGNlcHRpb24uQ3JlYXRlKCduYXRpdmUgZW5jb2RlJyk7IGVuZDsNCmZ1bmN0aW9uIFRJbnN0cnVjdGlvblN0cmVhbVZpZXcuUmVsb2NhdGVOYXRpdmU6IEJvb2xlYW47IGJlZ2luIHJhaXNlIEV4Y2VwdGlvbi5DcmVhdGUoJ25hdGl2ZSByZWxvY2F0aW9uJyk7IGVuZDsNCmVuZC4NCg==",
+      "encoding": "utf-8"
+    },
+    "DsLocations.pas": {
+      "path": "decomp/recovered/pascal-script-diagnostics/DsLocations.pas",
+      "sha256": "51416b31a516c94ee748b19f0e3a60dfb140027d279c66b9891959fcb2d40a7d",
+      "content_b64": "dW5pdCBEc0xvY2F0aW9uczsNCnsgQm9ycm93ZWQgbmF0aXZlIHZpZXdzLiBObyBhbGxvY2F0aW9uLCBkZXN0cnVjdGlvbiBvciBWTVQgaW5zdGFsbGF0aW9uLiB9DQppbnRlcmZhY2UNCnVzZXMgQ2xhc3NlcywgU3lzVXRpbHMsIFR5cGVzOw0KeyRBMX17JFItfXskUS19DQp0eXBlDQogIFRDb21waWxlT3B0aW9ucyA9IHNldCBvZiAwLi4zMTsNCiAgVFN5bWJvbEZsYWdzID0gc2V0IG9mIDAuLjMxOw0KICBUU2NyaXB0U3ltYm9sVmlldyA9IGNsYXNzDQogICAgTmF0aXZlMDQ6IGFycmF5WzAuLjExXSBvZiBCeXRlOw0KICAgIEZsYWdzOiBUU3ltYm9sRmxhZ3M7ICAgICAgICAgICAgICAgICB7ICsxMCB9DQogICAgQWRkcmVzc1ZhbHVlOiBJbnRlZ2VyOyAgICAgICAgICAgICAgIHsgKzE0OiBjb2RlIFZBIG9yIHN0YWNrIG9mZnNldCwgYnkgc3ltYm9sIGtpbmQgfQ0KICAgIGZ1bmN0aW9uIEFzc2lnbkFkZHJlc3MoVmFsdWU6IEludGVnZXIpOiBCb29sZWFuOw0KICBlbmQ7DQogIFRUb2tlblZpZXcgPSBjbGFzcw0KICAgIE5hdGl2ZTA0OiBJbnRlZ2VyOw0KICAgIFRleHQ6IEFuc2lTdHJpbmc7DQogICAgTmF0aXZlMEMsIE5hdGl2ZTEwOiBJbnRlZ2VyOw0KICAgIEtpbmQ6IEJ5dGU7DQogICAgQ29sdW1uLCBMaW5lOiBJbnRlZ2VyOw0KICAgIE5hdGl2ZTFEOiBhcnJheVswLi4yXSBvZiBCeXRlOw0KICAgIHByb2NlZHVyZSBDbGVhcjsgdmlydHVhbDsNCiAgICBwcm9jZWR1cmUgQXNzaWduVG9rZW4oU291cmNlOiBUVG9rZW5WaWV3KTsgdmlydHVhbDsNCiAgZW5kOw0KICBUVG9rZW5pemVyVmlldyA9IGNsYXNzDQogICAgU291cmNlOiBBbnNpU3RyaW5nOw0KICAgIFBvc2l0aW9uLCBOYXRpdmUwQzogSW50ZWdlcjsNCiAgICBMb2NhdGlvbjogVFBvaW50Ow0KICAgIFByZXZpb3VzLCBDdXJyZW50LCBMb29rYWhlYWQ6IFRUb2tlblZpZXc7DQogICAgcHJvY2VkdXJlIE5hdGl2ZVNsb3QwOyB2aXJ0dWFsOyBhYnN0cmFjdDsNCiAgICBwcm9jZWR1cmUgU2Nhbk5hdGl2ZTsgdmlydHVhbDsgYWJzdHJhY3Q7DQogICAgcHJvY2VkdXJlIFNldFNvdXJjZShjb25zdCBWYWx1ZTogQW5zaVN0cmluZyk7DQogICAgZnVuY3Rpb24gQWR2YW5jZTogQnl0ZTsNCiAgZW5kOw0KICBUUHJvZ3JhbVZpZXcgPSBjbGFzcw0KICAgIE5hdGl2ZTA0OiBhcnJheVswLi4kM0ZdIG9mIEJ5dGU7DQogICAgU291cmNlOiBBbnNpU3RyaW5nOyAgICAgICAgICAgICAgICAgICB7ICs0NCB9DQogICAgQ29tcGlsZUluZm86IFBvaW50ZXI7ICAgICAgICAgICAgICAgIHsgKzQ4IH0NCiAgICBDb2RlQnVmZmVyOiBQb2ludGVyOyAgICAgICAgICAgICAgICAgeyArNEMgfQ0KICAgIE93bmVkVmFyaWFibGVzOiBQb2ludGVyOyAgICAgICAgICAgICB7ICs1MCB9DQogICAgTWVtb3J5UHJvdGVjdGlvbjogQ2FyZGluYWw7ICAgICAgICAgIHsgKzU0IH0NCiAgICBQcm90ZWN0aW9uQXBwbGllZDogQm9vbGVhbjsgICAgICAgICB7ICs1OCB9DQogICAgTmF0aXZlNTk6IGFycmF5WzAuLjJdIG9mIEJ5dGU7DQogICAgQ29kZVNpemU6IEludGVnZXI7ICAgICAgICAgICAgICAgICAgIHsgKzVDIH0NCiAgICBOYXRpdmU2MCwgUm9vdEJsb2NrOiBQb2ludGVyOw0KICAgIEN1cnJlbnRCbG9jazogUG9pbnRlcjsgICAgICAgICAgICAgIHsgKzY4IH0NCiAgICBQYXJlbnRQcm9ncmFtOiBUUHJvZ3JhbVZpZXc7ICAgICAgICAgeyArNkMgfQ0KICAgIHByb2NlZHVyZSBTbG90MDA7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MDQ7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MDg7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MEM7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MTA7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MTQ7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MTg7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MUM7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MjA7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MjQ7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90Mjg7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MkM7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MzA7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90MzQ7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90Mzg7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90M0M7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90NDA7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIHByb2NlZHVyZSBTbG90NDQ7IHZpcnR1YWw7IGFic3RyYWN0Ow0KICAgIGZ1bmN0aW9uIEF0dGFjaFNvdXJjZShJbmZvOiBQb2ludGVyOyBjb25zdCBUZXh0OiBBbnNpU3RyaW5nKTogQm9vbGVhbjsgdmlydHVhbDsNCiAgICBwcm9jZWR1cmUgRGV0YWNoQ29tcGlsZUluZm87IHZpcnR1YWw7DQogICAgcHJvY2VkdXJlIFNsb3Q1MDsgdmlydHVhbDsgYWJzdHJhY3Q7DQogICAgcHJvY2VkdXJlIEluc3RhbGxDb2RlTmF0aXZlKENvZGU6IFBvaW50ZXI7IFNpemU6IEludGVnZXIpOyB2aXJ0dWFsOyBhYnN0cmFjdDsNCiAgICBmdW5jdGlvbiBSb290UHJvZ3JhbTogVFByb2dyYW1WaWV3Ow0KICBlbmQ7DQogIFRCbG9ja1ZpZXcgPSBjbGFzcw0KICAgIE5hdGl2ZTA0OiBhcnJheVswLi4kNUZdIG9mIEJ5dGU7DQogICAgUHJvZ3JhbU9iamVjdDogVFByb2dyYW1WaWV3OyAgICAgICAgIHsgKzY0IH0NCiAgZW5kOw0KICBUV2F0Y2hlclZpZXcgPSBjbGFzcw0KICAgIEZyYW1lOiBQb2ludGVyOw0KICAgIEJsb2NrOiBUQmxvY2tWaWV3Ow0KICAgIExpbmUsIENvbHVtbjogSW50ZWdlcjsNCiAgICBmdW5jdGlvbiBQcm9ncmFtT2JqZWN0OiBUUHJvZ3JhbVZpZXc7DQogIGVuZDsNCiAgVE1hbmFnZXJWaWV3ID0gY2xhc3MNCiAgICBOYXRpdmUwNDogYXJyYXlbMC4uJDNGXSBvZiBCeXRlOw0KICAgIEVycm9yczogVFN0cmluZ3M7ICAgICAgICAgICAgICAgICAgIHsgKzQ0IH0NCiAgICBGYWlsZWQ6IEJvb2xlYW47DQogICAgcHJvY2VkdXJlIFJlcG9ydEVycm9yKGNvbnN0IE1lc3NhZ2VGb3JtYXQ6IEFuc2lTdHJpbmc7IGNvbnN0IEFyZ3M6IGFycmF5IG9mIGNvbnN0KTsNCiAgICBmdW5jdGlvbiBDb21waWxlT3B0aW9ucyhEZWJ1Z0VuYWJsZWQsIFJhbmdlQ2hlY2tpbmc6IEJvb2xlYW4pOiBUQ29tcGlsZU9wdGlvbnM7DQogICAgZnVuY3Rpb24gQ29tcGlsZVRleHQoY29uc3QgVGV4dDogQW5zaVN0cmluZzsgT3B0aW9uczogVENvbXBpbGVPcHRpb25zKTogVFByb2dyYW1WaWV3Ow0KICAgIGZ1bmN0aW9uIENvbXBpbGVOYXRpdmUoY29uc3QgVGV4dDogQW5zaVN0cmluZzsgT3B0aW9uczogVENvbXBpbGVPcHRpb25zOw0KICAgICAgY29uc3QgRGVjbGFyYXRpb246IEFuc2lTdHJpbmcpOiBUUHJvZ3JhbVZpZXc7DQogIGVuZDsNCmltcGxlbWVudGF0aW9uDQpmdW5jdGlvbiBUU2NyaXB0U3ltYm9sVmlldy5Bc3NpZ25BZGRyZXNzKFZhbHVlOiBJbnRlZ2VyKTogQm9vbGVhbjsNCmJlZ2luDQogUmVzdWx0IDo9IG5vdCAoMSBpbiBGbGFncyk7DQogaWYgUmVzdWx0IHRoZW4gYmVnaW4gQWRkcmVzc1ZhbHVlIDo9IFZhbHVlOyBGbGFncyA6PSBGbGFncyArIFsxXTsgZW5kOw0KZW5kOw0KcHJvY2VkdXJlIFRUb2tlblZpZXcuQ2xlYXI7DQpiZWdpbg0KIFRleHQgOj0gJyc7IE5hdGl2ZTBDIDo9IDA7IE5hdGl2ZTEwIDo9IDA7IEtpbmQgOj0gMDsNCiBDb2x1bW4gOj0gMDsgTGluZSA6PSAwOyBOYXRpdmUwNCA6PSAwOw0KZW5kOw0KcHJvY2VkdXJlIFRUb2tlblZpZXcuQXNzaWduVG9rZW4oU291cmNlOiBUVG9rZW5WaWV3KTsNCmJlZ2luDQogVGV4dCA6PSBTb3VyY2UuVGV4dDsgTmF0aXZlMEMgOj0gU291cmNlLk5hdGl2ZTBDOyBOYXRpdmUxMCA6PSBTb3VyY2UuTmF0aXZlMTA7DQogS2luZCA6PSBTb3VyY2UuS2luZDsgQ29sdW1uIDo9IFNvdXJjZS5Db2x1bW47IExpbmUgOj0gU291cmNlLkxpbmU7DQogTmF0aXZlMDQgOj0gU291cmNlLk5hdGl2ZTA0Ow0KZW5kOw0KcHJvY2VkdXJlIFRUb2tlbml6ZXJWaWV3LlNldFNvdXJjZShjb25zdCBWYWx1ZTogQW5zaVN0cmluZyk7DQpiZWdpbg0KIFByZXZpb3VzLkNsZWFyOyBDdXJyZW50LkNsZWFyOyBMb29rYWhlYWQuQ2xlYXI7DQogTG9jYXRpb24gOj0gUG9pbnQoMCwwKTsgUG9zaXRpb24gOj0gMTsgTmF0aXZlMEMgOj0gUG9zaXRpb247DQogU291cmNlIDo9IFZhbHVlOyBBZHZhbmNlOw0KZW5kOw0KZnVuY3Rpb24gVFRva2VuaXplclZpZXcuQWR2YW5jZTogQnl0ZTsNCmJlZ2luDQogUHJldmlvdXMuQXNzaWduVG9rZW4oQ3VycmVudCk7IEN1cnJlbnQuQXNzaWduVG9rZW4oTG9va2FoZWFkKTsNCiBSZXN1bHQgOj0gQ3VycmVudC5LaW5kOyBMb29rYWhlYWQuQ2xlYXI7IFNjYW5OYXRpdmU7DQplbmQ7DQpmdW5jdGlvbiBUUHJvZ3JhbVZpZXcuQXR0YWNoU291cmNlKEluZm86IFBvaW50ZXI7IGNvbnN0IFRleHQ6IEFuc2lTdHJpbmcpOiBCb29sZWFuOw0KYmVnaW4NCiBSZXN1bHQgOj0gRmFsc2U7DQogaWYgQ29tcGlsZUluZm8gPSBuaWwgdGhlbiBiZWdpbiBTb3VyY2UgOj0gVGV4dDsgQ29tcGlsZUluZm8gOj0gSW5mbzsgUmVzdWx0IDo9IFRydWU7IGVuZDsNCmVuZDsNCnByb2NlZHVyZSBUUHJvZ3JhbVZpZXcuRGV0YWNoQ29tcGlsZUluZm87DQpiZWdpbiBDb21waWxlSW5mbyA6PSBuaWw7IGVuZDsNCmZ1bmN0aW9uIFRQcm9ncmFtVmlldy5Sb290UHJvZ3JhbTogVFByb2dyYW1WaWV3Ow0KYmVnaW4NCiBpZiBQYXJlbnRQcm9ncmFtIDw+IG5pbCB0aGVuIFJlc3VsdCA6PSBQYXJlbnRQcm9ncmFtLlJvb3RQcm9ncmFtIGVsc2UgUmVzdWx0IDo9IFNlbGY7DQplbmQ7DQpmdW5jdGlvbiBUV2F0Y2hlclZpZXcuUHJvZ3JhbU9iamVjdDogVFByb2dyYW1WaWV3Ow0KYmVnaW4NCiBpZiBCbG9jayA9IG5pbCB0aGVuIFJlc3VsdCA6PSBuaWwgZWxzZSBSZXN1bHQgOj0gQmxvY2suUHJvZ3JhbU9iamVjdDsNCmVuZDsNCnByb2NlZHVyZSBUTWFuYWdlclZpZXcuUmVwb3J0RXJyb3IoY29uc3QgTWVzc2FnZUZvcm1hdDogQW5zaVN0cmluZzsgY29uc3QgQXJnczogYXJyYXkgb2YgY29uc3QpOw0KYmVnaW4gRXJyb3JzLkFkZChGb3JtYXQoTWVzc2FnZUZvcm1hdCwgQXJncykpOyBGYWlsZWQgOj0gVHJ1ZTsgZW5kOw0KZnVuY3Rpb24gVE1hbmFnZXJWaWV3LkNvbXBpbGVPcHRpb25zKERlYnVnRW5hYmxlZCwgUmFuZ2VDaGVja2luZzogQm9vbGVhbik6IFRDb21waWxlT3B0aW9uczsNCmJlZ2luDQogaWYgRGVidWdFbmFibGVkIHRoZW4gUmVzdWx0IDo9IFs2LDhdIGVsc2UgUmVzdWx0IDo9IFs3LDhdOw0KIGlmIFJhbmdlQ2hlY2tpbmcgdGhlbiBSZXN1bHQgOj0gUmVzdWx0ICsgWzE2XTsNCmVuZDsNCmZ1bmN0aW9uIFRNYW5hZ2VyVmlldy5Db21waWxlVGV4dChjb25zdCBUZXh0OiBBbnNpU3RyaW5nOyBPcHRpb25zOiBUQ29tcGlsZU9wdGlvbnMpOiBUUHJvZ3JhbVZpZXc7DQpiZWdpbiBSZXN1bHQgOj0gQ29tcGlsZU5hdGl2ZShUZXh0LCBPcHRpb25zLCAnJyk7IGVuZDsNCmZ1bmN0aW9uIFRNYW5hZ2VyVmlldy5Db21waWxlTmF0aXZlKGNvbnN0IFRleHQ6IEFuc2lTdHJpbmc7IE9wdGlvbnM6IFRDb21waWxlT3B0aW9uczsNCiBjb25zdCBEZWNsYXJhdGlvbjogQW5zaVN0cmluZyk6IFRQcm9ncmFtVmlldzsNCmJlZ2luIHJhaXNlIEV4Y2VwdGlvbi5DcmVhdGUoJ1VuaW5zdGFsbGVkIG5hdGl2ZSBjb21waWxlIGJvdW5kYXJ5Jyk7IGVuZDsNCmVuZC4NCg==",
+      "encoding": "utf-8"
+    },
+    "DsSourceFiles.pas": {
+      "path": "decomp/recovered/pascal-script-diagnostics/DsSourceFiles.pas",
+      "sha256": "5180556002cae649f5a30833db79776e5c16f9a7f77ce52fe1248fb7be9b6d55",
+      "content_b64": "dW5pdCBEc1NvdXJjZUZpbGVzOwppbnRlcmZhY2UKdXNlcyBDbGFzc2VzLCBTeXNVdGlscywgUmVnRXhwcjsKdHlwZQogVFNjcmlwdFNvdXJjZVZpZXcgPSBjbGFzcwogICBOYXRpdmUwNDogYXJyYXlbMC4uJDhCXSBvZiBCeXRlOwogICBTb3VyY2U6IEFuc2lTdHJpbmc7CiAgIENvbXBpbGVkUHJvZ3JhbTogUG9pbnRlcjsKICAgRmlsZXM6IFRTdHJpbmdzOwogICBwcm9jZWR1cmUgQXNzaWduTWVyZ2VkU291cmNlKGNvbnN0IFZhbHVlOiBBbnNpU3RyaW5nKTsKICAgcHJvY2VkdXJlIENoYW5nZWROYXRpdmUoU2VuZGVyOiBUT2JqZWN0KTsKIGVuZDsKZnVuY3Rpb24gSW5jbHVkZUZpbGVOYW1lKExpbmU6IEFuc2lTdHJpbmcpOiBBbnNpU3RyaW5nOwppbXBsZW1lbnRhdGlvbgpwcm9jZWR1cmUgVFNjcmlwdFNvdXJjZVZpZXcuQXNzaWduTWVyZ2VkU291cmNlKGNvbnN0IFZhbHVlOiBBbnNpU3RyaW5nKTsKdmFyIEV4cHJlc3Npb246IFRSZWdFeHByOwpiZWdpbgogU291cmNlIDo9IFZhbHVlOwogaWYgRmlsZXMgPD4gbmlsIHRoZW4gYmVnaW4KICAgRmlsZXMuQ2xlYXI7CiAgIEV4cHJlc3Npb24gOj0gVFJlZ0V4cHIuQ3JlYXRlOwogICBFeHByZXNzaW9uLkV4cHJlc3Npb24gOj0gIzEzIzEwJy8vI2luY2x1ZGU8KC4qPyk+JyMxMyMxMDsKICAgaWYgRXhwcmVzc2lvbi5FeGVjKFNvdXJjZSkgdGhlbiByZXBlYXQKICAgICBGaWxlcy5BZGQoRXhwcmVzc2lvbi5NYXRjaFsxXSk7CiAgIHVudGlsIG5vdCBFeHByZXNzaW9uLkV4ZWNOZXh0OwogICBFeHByZXNzaW9uLkZyZWU7CiBlbmQ7CiBDaGFuZ2VkTmF0aXZlKFNlbGYpOwplbmQ7CmZ1bmN0aW9uIEluY2x1ZGVGaWxlTmFtZShMaW5lOiBBbnNpU3RyaW5nKTogQW5zaVN0cmluZzsKdmFyIEV4cHJlc3Npb246IFRSZWdFeHByOwpiZWdpbgogRXhwcmVzc2lvbiA6PSBUUmVnRXhwci5DcmVhdGU7CiBFeHByZXNzaW9uLkV4cHJlc3Npb24gOj0gJy8vI2luY2x1ZGU8KC4qPyk+JzsKIGlmIEV4cHJlc3Npb24uRXhlYyhMaW5lKSB0aGVuIFJlc3VsdCA6PSBFeHByZXNzaW9uLk1hdGNoWzFdIGVsc2UgUmVzdWx0IDo9ICcnOwogRXhwcmVzc2lvbi5GcmVlOwplbmQ7CnByb2NlZHVyZSBUU2NyaXB0U291cmNlVmlldy5DaGFuZ2VkTmF0aXZlKFNlbmRlcjogVE9iamVjdCk7CmJlZ2luIHJhaXNlIEV4Y2VwdGlvbi5DcmVhdGUoJ1VuaW5zdGFsbGVkIG5hdGl2ZSBzb3VyY2UtY2hhbmdlIGJvdW5kYXJ5Jyk7IGVuZDsKZW5kLgo=",
+      "encoding": "utf-8"
+    },
+    "DsDebugger.pas": {
+      "path": "decomp/recovered/pascal-script-diagnostics/DsDebugger.pas",
+      "sha256": "771058c4dba19c61e40872a71e5c6964ded9c3ba09fd6ff47d4336e7f9b31642",
+      "content_b64": "dW5pdCBEc0RlYnVnZ2VyOw0KaW50ZXJmYWNlDQp1c2VzIERzTG9jYXRpb25zOw0KdHlwZQ0KIElEU0RlYnVnZ2VyID0gaW50ZXJmYWNlDQogICBwcm9jZWR1cmUgRW50ZXJQcm9ncmFtKFdhdGNoZXI6IFRXYXRjaGVyVmlldyk7DQogICBwcm9jZWR1cmUgU291cmNlUG9pbnQoV2F0Y2hlcjogVFdhdGNoZXJWaWV3KTsNCiAgIHByb2NlZHVyZSBMZWF2ZVByb2dyYW0oV2F0Y2hlcjogVFdhdGNoZXJWaWV3KTsNCiBlbmQ7DQp2YXIgRGVidWdnZXI6IElEU0RlYnVnZ2VyOyB7IHJldGFpbmVkIG5hdGl2ZSBnbG9iYWw7IGNhcnJpZXIgY2VsbCBuZXZlciBpbnN0YWxsZWQgfQ0KcHJvY2VkdXJlIFNldERlYnVnZ2VyKFZhbHVlOiBJRFNEZWJ1Z2dlcik7DQpmdW5jdGlvbiBHZXREZWJ1Z2dlcjogSURTRGVidWdnZXI7DQppbXBsZW1lbnRhdGlvbg0KcHJvY2VkdXJlIFNldERlYnVnZ2VyKFZhbHVlOiBJRFNEZWJ1Z2dlcik7DQpiZWdpbiBEZWJ1Z2dlciA6PSBWYWx1ZTsgZW5kOw0KZnVuY3Rpb24gR2V0RGVidWdnZXI6IElEU0RlYnVnZ2VyOw0KYmVnaW4gUmVzdWx0IDo9IERlYnVnZ2VyOyBlbmQ7DQplbmQuDQo=",
+      "encoding": "utf-8"
+    }
+  },
+  "functions": [
+    {
+      "symbol": "DsCodegen.TInstructionStreamView.RecordSymbol",
+      "file": "DsCodegen.pas",
+      "start": 5432292,
+      "end": 5432402,
+      "native_sha256": "ccae5a5f778e061a443855bf315b8830feb8c931ac107f2b3d1eb072308f6e10",
+      "native": "5356578bf28bf833db8bc6e8440effff84c0750b8bc6e8ad0fffff84c074498b4724e87187edff8b5f283bc37f1d81c300040000538d4724b9010000008b15e0d85200e82489edff83c4048b47288d04408b57248d04828b57188910c6400403897008ff4728b3018bc35f5e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        16,
+        18,
+        20,
+        22,
+        27,
+        29,
+        31,
+        34,
+        39,
+        42,
+        44,
+        46,
+        52,
+        53,
+        56,
+        61,
+        67,
+        72,
+        75,
+        78,
+        81,
+        84,
+        87,
+        90,
+        92,
+        96,
+        99,
+        102,
+        104,
+        106,
+        107,
+        108,
+        109
+      ],
+      "spans": [
+        {
+          "start": 5432292,
+          "end": 5432299,
+          "line": 81
+        },
+        {
+          "start": 5432299,
+          "end": 5432301,
+          "line": 82
+        },
+        {
+          "start": 5432301,
+          "end": 5432323,
+          "line": 83
+        },
+        {
+          "start": 5432323,
+          "end": 5432367,
+          "line": 84
+        },
+        {
+          "start": 5432367,
+          "end": 5432379,
+          "line": 85
+        },
+        {
+          "start": 5432379,
+          "end": 5432391,
+          "line": 86
+        },
+        {
+          "start": 5432391,
+          "end": 5432398,
+          "line": 88
+        },
+        {
+          "start": 5432398,
+          "end": 5432402,
+          "line": 89
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TScriptSymbolView.AssignAddress",
+      "file": "DsLocations.pas",
+      "start": 5372780,
+      "end": 5372817,
+      "native_sha256": "0f03fa2dc37a7d4ed8b6b7992d1e4db854c7ff200905d55ebecc9410bdfcf242",
+      "native": "53568bf0f64610020f95c380f30184db740e895614a194fb51000b46108946108bc35e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        11,
+        14,
+        16,
+        18,
+        21,
+        26,
+        29,
+        32,
+        34,
+        35,
+        36
+      ],
+      "spans": [
+        {
+          "start": 5372780,
+          "end": 5372784,
+          "line": 94
+        },
+        {
+          "start": 5372784,
+          "end": 5372794,
+          "line": 95
+        },
+        {
+          "start": 5372794,
+          "end": 5372814,
+          "line": 96
+        },
+        {
+          "start": 5372814,
+          "end": 5372817,
+          "line": 97
+        }
+      ]
+    },
+    {
+      "symbol": "DsSourceFiles.TScriptSourceView.AssignMergedSource",
+      "file": "DsSourceFiles.pas",
+      "start": 7378724,
+      "end": 7378912,
+      "native_sha256": "614a8ffe5bdc20c3691a61ef9a89e59561fd524236cd4ca8ca47bcca3a82b5d5",
+      "native": "558bec6a0053568bf28bd833c05568d497700064ff306489208d83900000008bd6e80abdcfff8bb39800000085f674618bc68b10ff5244b201a198ac4a00e80d21daff8bf0bae89770008bc6e87722daff8b93900000008bc6e87a54daff84c074288d4dfcba010000008bc6e88f23daff8b55fc8b83980000008b08ff51388bc6e8f655daff84c075d88bc6e8bfadcfff8bd38bc3e86a52000033c05a595964891068db9770008d45fce82dbccfffc3e943b5cfffebf05e5b595dc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        14,
+        19,
+        22,
+        25,
+        31,
+        33,
+        38,
+        44,
+        46,
+        48,
+        50,
+        52,
+        55,
+        57,
+        62,
+        67,
+        69,
+        74,
+        76,
+        81,
+        87,
+        89,
+        94,
+        96,
+        98,
+        101,
+        106,
+        108,
+        113,
+        116,
+        122,
+        124,
+        127,
+        129,
+        134,
+        136,
+        138,
+        140,
+        145,
+        147,
+        149,
+        154,
+        156,
+        157,
+        158,
+        159,
+        162,
+        167,
+        170,
+        175,
+        176,
+        181,
+        183,
+        184,
+        185,
+        186,
+        187
+      ],
+      "spans": [
+        {
+          "start": 7378724,
+          "end": 7378749,
+          "line": 17
+        },
+        {
+          "start": 7378749,
+          "end": 7378762,
+          "line": 18
+        },
+        {
+          "start": 7378762,
+          "end": 7378772,
+          "line": 19
+        },
+        {
+          "start": 7378772,
+          "end": 7378779,
+          "line": 20
+        },
+        {
+          "start": 7378779,
+          "end": 7378793,
+          "line": 21
+        },
+        {
+          "start": 7378793,
+          "end": 7378805,
+          "line": 22
+        },
+        {
+          "start": 7378805,
+          "end": 7378822,
+          "line": 23
+        },
+        {
+          "start": 7378822,
+          "end": 7378851,
+          "line": 24
+        },
+        {
+          "start": 7378851,
+          "end": 7378862,
+          "line": 25
+        },
+        {
+          "start": 7378862,
+          "end": 7378869,
+          "line": 26
+        },
+        {
+          "start": 7378869,
+          "end": 7378907,
+          "line": 28
+        },
+        {
+          "start": 7378907,
+          "end": 7378912,
+          "line": 29
+        }
+      ]
+    },
+    {
+      "symbol": "DsSourceFiles.IncludeFileName",
+      "file": "DsSourceFiles.pas",
+      "start": 7378944,
+      "end": 7379081,
+      "native_sha256": "a975615d45fb6e4bfee5bd1c1ffc88e3dea0ed34978fc1d4fe4d84094160fbe3",
+      "native": "558bec5153568bf28945fc8b45fce89dc0cfff33c055687d98700064ff30648920b201a198ac4a00e84720daff8bd8ba949870008bc3e8b121daff8b55fc8bc3e8b753daff84c074108bceba010000008bc3e8cd22daffeb078bc6e8a0bbcfff8bc3e80dadcfff33c05a595964891068849870008d45fce884bbcfffc3e99ab4cfffebf05e5b595dc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        11,
+        14,
+        19,
+        21,
+        22,
+        27,
+        30,
+        33,
+        35,
+        40,
+        45,
+        47,
+        52,
+        54,
+        59,
+        62,
+        64,
+        69,
+        71,
+        73,
+        75,
+        80,
+        82,
+        87,
+        89,
+        91,
+        96,
+        98,
+        103,
+        105,
+        106,
+        107,
+        108,
+        111,
+        116,
+        119,
+        124,
+        125,
+        130,
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "spans": [
+        {
+          "start": 7378944,
+          "end": 7378977,
+          "line": 32
+        },
+        {
+          "start": 7378977,
+          "end": 7378991,
+          "line": 33
+        },
+        {
+          "start": 7378991,
+          "end": 7379003,
+          "line": 34
+        },
+        {
+          "start": 7379003,
+          "end": 7379040,
+          "line": 35
+        },
+        {
+          "start": 7379040,
+          "end": 7379076,
+          "line": 36
+        },
+        {
+          "start": 7379076,
+          "end": 7379081,
+          "line": 37
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.TLinkerView.Link",
+      "file": "DsCodegen.pas",
+      "start": 5433276,
+      "end": 5433485,
+      "native_sha256": "ec0418d440559cd542b1864e332e2ac9d10dfefdc21ea2e9b9874e58ea723256",
+      "native": "558bec83c4f0538bd8c645ff00b201a108d95200e8aff1ffff8945f833c055687ee8520064ff30648920837b0c00747c8b55f88bc3e8d60000008845ff807dff00740d8b55f88bc3e8ff0000008845ff807dff00740a8bc3e82b0100008845ff807dff00740d8b55f88bc3e8640000008845ff807dff00743333c08945f48d4df08d55f48b45f8e8a8faffff8845ff807dff0075098bc3e824010000eb0e8b430c8b4df08b55f48b18ff535433c05a59596489106885e852008b45f8e8f75cedffc3e99964edffebf08a45ff5b8be55dc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        6,
+        7,
+        9,
+        13,
+        15,
+        20,
+        25,
+        28,
+        30,
+        31,
+        36,
+        39,
+        42,
+        46,
+        48,
+        51,
+        53,
+        58,
+        61,
+        65,
+        67,
+        70,
+        72,
+        77,
+        80,
+        84,
+        86,
+        88,
+        93,
+        96,
+        100,
+        102,
+        105,
+        107,
+        112,
+        115,
+        119,
+        121,
+        123,
+        126,
+        129,
+        132,
+        135,
+        140,
+        143,
+        147,
+        149,
+        151,
+        156,
+        158,
+        161,
+        164,
+        167,
+        169,
+        172,
+        174,
+        175,
+        176,
+        177,
+        180,
+        185,
+        188,
+        193,
+        194,
+        199,
+        201,
+        204,
+        205,
+        207,
+        208
+      ],
+      "spans": [
+        {
+          "start": 5433276,
+          "end": 5433285,
+          "line": 96
+        },
+        {
+          "start": 5433285,
+          "end": 5433289,
+          "line": 97
+        },
+        {
+          "start": 5433289,
+          "end": 5433304,
+          "line": 98
+        },
+        {
+          "start": 5433304,
+          "end": 5433318,
+          "line": 99
+        },
+        {
+          "start": 5433318,
+          "end": 5433324,
+          "line": 100
+        },
+        {
+          "start": 5433324,
+          "end": 5433337,
+          "line": 101
+        },
+        {
+          "start": 5433337,
+          "end": 5433356,
+          "line": 102
+        },
+        {
+          "start": 5433356,
+          "end": 5433372,
+          "line": 103
+        },
+        {
+          "start": 5433372,
+          "end": 5433391,
+          "line": 104
+        },
+        {
+          "start": 5433391,
+          "end": 5433397,
+          "line": 105
+        },
+        {
+          "start": 5433397,
+          "end": 5433402,
+          "line": 106
+        },
+        {
+          "start": 5433402,
+          "end": 5433419,
+          "line": 107
+        },
+        {
+          "start": 5433419,
+          "end": 5433434,
+          "line": 108
+        },
+        {
+          "start": 5433434,
+          "end": 5433461,
+          "line": 109
+        },
+        {
+          "start": 5433461,
+          "end": 5433480,
+          "line": 112
+        },
+        {
+          "start": 5433480,
+          "end": 5433485,
+          "line": 113
+        }
+      ]
+    },
+    {
+      "symbol": "DsDebugger.SetDebugger",
+      "file": "DsDebugger.pas",
+      "start": 5355164,
+      "end": 5355238,
+      "native_sha256": "94c547442f62cea6e55b4f370fdbfadb9df808ca43fe6a498585b940d7738fd1",
+      "native": "558bec518945fc8b45fce8e5bfeeff33c05568dcb6510064ff30648920b8642f90008b55fce86ebfeeff33c05a595964891068e3b651008d45fce841bfeeffc3e93b96eeffebf0595dc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        10,
+        15,
+        17,
+        18,
+        23,
+        26,
+        29,
+        34,
+        37,
+        42,
+        44,
+        45,
+        46,
+        47,
+        50,
+        55,
+        58,
+        63,
+        64,
+        69,
+        71,
+        72,
+        73
+      ],
+      "spans": [
+        {
+          "start": 5355164,
+          "end": 5355235,
+          "line": 15
+        },
+        {
+          "start": 5355235,
+          "end": 5355238,
+          "line": 15
+        }
+      ]
+    },
+    {
+      "symbol": "DsDebugger.GetDebugger",
+      "file": "DsDebugger.pas",
+      "start": 5355240,
+      "end": 5355258,
+      "native_sha256": "ff7a9e2f7b78d746fdfd85e9caa527901ae1ab4391bca4ecbfd84bcf9df4bf20",
+      "native": "538bd88bc38b15642f9000e83cbfeeff5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        5,
+        11,
+        16,
+        17
+      ],
+      "spans": [
+        {
+          "start": 5355240,
+          "end": 5355256,
+          "line": 17
+        },
+        {
+          "start": 5355256,
+          "end": 5355258,
+          "line": 17
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TTokenView.Clear",
+      "file": "DsLocations.pas",
+      "start": 5337856,
+      "end": 5337898,
+      "native_sha256": "445be15baa6b7b400d64d0246e5aae32d5aaec67d3e986225e70e36372e99d06",
+      "native": "538bd88d4308e8f5e0eeff33c089430c33c0894310c643140033c089431533c089431933c08943045bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        6,
+        11,
+        13,
+        16,
+        18,
+        21,
+        25,
+        27,
+        30,
+        32,
+        35,
+        37,
+        40,
+        41
+      ],
+      "spans": [
+        {
+          "start": 5337856,
+          "end": 5337859,
+          "line": 99
+        },
+        {
+          "start": 5337859,
+          "end": 5337881,
+          "line": 100
+        },
+        {
+          "start": 5337881,
+          "end": 5337896,
+          "line": 101
+        },
+        {
+          "start": 5337896,
+          "end": 5337898,
+          "line": 102
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TTokenView.AssignToken",
+      "file": "DsLocations.pas",
+      "start": 5337900,
+      "end": 5337956,
+      "native_sha256": "818df52cc633a28020b1ec60a778b96d8aeeb6bf029453d938dffa7c59df8c77",
+      "native": "53568bf28bd88d43088b5608e817e1eeff8b460c89430c8b46108943108a46148843148b46158943158b46198943198b46048943045e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        9,
+        12,
+        17,
+        20,
+        23,
+        26,
+        29,
+        32,
+        35,
+        38,
+        41,
+        44,
+        47,
+        50,
+        53,
+        54,
+        55
+      ],
+      "spans": [
+        {
+          "start": 5337900,
+          "end": 5337906,
+          "line": 104
+        },
+        {
+          "start": 5337906,
+          "end": 5337929,
+          "line": 105
+        },
+        {
+          "start": 5337929,
+          "end": 5337947,
+          "line": 106
+        },
+        {
+          "start": 5337947,
+          "end": 5337953,
+          "line": 107
+        },
+        {
+          "start": 5337953,
+          "end": 5337956,
+          "line": 108
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TTokenizerView.SetSource",
+      "file": "DsLocations.pas",
+      "start": 5338112,
+      "end": 5338199,
+      "native_sha256": "ffa6fdccbf1e8e5ea530dede3ed14a46eaf69e544605f3f82f8004d783c24ebb",
+      "native": "535683c4f88bf28bd88b43188b10ff128b431c8b10ff128b43208b10ff128bcc33d233c0e8330aefff8b04248943108b442404894314b80100000089430889430c8d43048bd6e809e0eeff8bc3e846080000595a5e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        9,
+        12,
+        14,
+        16,
+        19,
+        21,
+        23,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        41,
+        44,
+        47,
+        51,
+        54,
+        59,
+        62,
+        65,
+        68,
+        70,
+        75,
+        77,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "spans": [
+        {
+          "start": 5338112,
+          "end": 5338121,
+          "line": 110
+        },
+        {
+          "start": 5338121,
+          "end": 5338142,
+          "line": 111
+        },
+        {
+          "start": 5338142,
+          "end": 5338177,
+          "line": 112
+        },
+        {
+          "start": 5338177,
+          "end": 5338194,
+          "line": 113
+        },
+        {
+          "start": 5338194,
+          "end": 5338199,
+          "line": 114
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TTokenizerView.Advance",
+      "file": "DsLocations.pas",
+      "start": 5340312,
+      "end": 5340363,
+      "native_sha256": "9ff7fd3c4fb2b536221e08757bdb23535887eabfb0e848726734b7e9c55ad8d2",
+      "native": "53568bf08b561c8b46188b08ff51048b56208b461c8b08ff51048b461c8a58148b46208b10ff128bc68b10ff52048bc35e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        4,
+        7,
+        10,
+        12,
+        15,
+        18,
+        21,
+        23,
+        26,
+        29,
+        32,
+        35,
+        37,
+        39,
+        41,
+        43,
+        46,
+        48,
+        49,
+        50
+      ],
+      "spans": [
+        {
+          "start": 5340312,
+          "end": 5340316,
+          "line": 116
+        },
+        {
+          "start": 5340316,
+          "end": 5340338,
+          "line": 117
+        },
+        {
+          "start": 5340338,
+          "end": 5340360,
+          "line": 118
+        },
+        {
+          "start": 5340360,
+          "end": 5340363,
+          "line": 119
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TProgramView.AttachSource",
+      "file": "DsLocations.pas",
+      "start": 5371908,
+      "end": 5371944,
+      "native_sha256": "1ab9432ad940385ea703db484faffbb91dc9a49c6a29ed808953ca3136cea878",
+      "native": "5356578bf98bf28bd833c0837b4800750f8d43448bd7e8355ceeff897348b0015f5e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        15,
+        17,
+        20,
+        22,
+        27,
+        30,
+        32,
+        33,
+        34,
+        35
+      ],
+      "spans": [
+        {
+          "start": 5371908,
+          "end": 5371917,
+          "line": 121
+        },
+        {
+          "start": 5371917,
+          "end": 5371919,
+          "line": 122
+        },
+        {
+          "start": 5371919,
+          "end": 5371940,
+          "line": 123
+        },
+        {
+          "start": 5371940,
+          "end": 5371944,
+          "line": 124
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TProgramView.DetachCompileInfo",
+      "file": "DsLocations.pas",
+      "start": 5371944,
+      "end": 5371950,
+      "native_sha256": "96c2f0032580b0bca04ee473c891153aa0270c9267942832ea5378628e8ebbcc",
+      "native": "33d2895048c3",
+      "instruction_offsets": [
+        0,
+        2,
+        5
+      ],
+      "spans": [
+        {
+          "start": 5371944,
+          "end": 5371949,
+          "line": 126
+        },
+        {
+          "start": 5371949,
+          "end": 5371950,
+          "line": 126
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TProgramView.RootProgram",
+      "file": "DsLocations.pas",
+      "start": 5363472,
+      "end": 5363487,
+      "native_sha256": "8714bf34cebddc22a91c4937bf40e87c4d0a4a060defb894b409f4f27a2ae1d7",
+      "native": "8b506c85d274078bc2e8f2ffffffc3",
+      "instruction_offsets": [
+        0,
+        3,
+        5,
+        7,
+        9,
+        14
+      ],
+      "spans": [
+        {
+          "start": 5363472,
+          "end": 5363486,
+          "line": 129
+        },
+        {
+          "start": 5363486,
+          "end": 5363487,
+          "line": 130
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TWatcherView.ProgramObject",
+      "file": "DsLocations.pas",
+      "start": 5355360,
+      "end": 5355374,
+      "native_sha256": "68fb69e7e54f94d8e7871dea55fec0cd07210cef1cdf81edce7996013094c779",
+      "native": "8b500885d2750333c0c38b4264c3",
+      "instruction_offsets": [
+        0,
+        3,
+        5,
+        7,
+        9,
+        10,
+        13
+      ],
+      "spans": [
+        {
+          "start": 5355360,
+          "end": 5355373,
+          "line": 133
+        },
+        {
+          "start": 5355373,
+          "end": 5355374,
+          "line": 134
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TManagerView.ReportError",
+      "file": "DsLocations.pas",
+      "start": 5459664,
+      "end": 5459760,
+      "native_sha256": "5edc92e5e371098fd140f01481a9d605b6cffd8720e21eb57687eb9336e4c795",
+      "native": "558bec6a005356578bf98bf28bd833c05568214f530064ff306489208d45fc508bd78b4d088bc6e8fc8eedff8b55fc8b43448b08ff5138c643480133c05a595964891068284f53008d45fce8e004edffc3e9f6fdecffebf05f5e5b595dc20400",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        14,
+        16,
+        17,
+        22,
+        25,
+        28,
+        31,
+        32,
+        34,
+        37,
+        39,
+        44,
+        47,
+        50,
+        52,
+        55,
+        59,
+        61,
+        62,
+        63,
+        64,
+        67,
+        72,
+        75,
+        80,
+        81,
+        86,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "spans": [
+        {
+          "start": 5459664,
+          "end": 5459752,
+          "line": 136
+        },
+        {
+          "start": 5459752,
+          "end": 5459760,
+          "line": 136
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TManagerView.CompileOptions",
+      "file": "DsLocations.pas",
+      "start": 7365896,
+      "end": 7365936,
+      "native_sha256": "9e64ba0a3ac405157e54e07622486e3141cb945502ef04f4d96bb12313bddb3b",
+      "native": "53568bd984d274088b3530657000eb068b353465700084db7409a1386570000bc68bf08bc65e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        14,
+        16,
+        22,
+        24,
+        26,
+        31,
+        33,
+        35,
+        37,
+        38,
+        39
+      ],
+      "spans": [
+        {
+          "start": 7365896,
+          "end": 7365900,
+          "line": 138
+        },
+        {
+          "start": 7365900,
+          "end": 7365918,
+          "line": 139
+        },
+        {
+          "start": 7365918,
+          "end": 7365933,
+          "line": 140
+        },
+        {
+          "start": 7365933,
+          "end": 7365936,
+          "line": 141
+        }
+      ]
+    },
+    {
+      "symbol": "DsLocations.TManagerView.CompileText",
+      "file": "DsLocations.pas",
+      "start": 7365948,
+      "end": 7365965,
+      "native_sha256": "6c70c487f6d3d1bdfe96f26e5f48bfbce393d136da39932c4a1ce265704b822a",
+      "native": "51890c246a008b4c2404e8e5e9e2ff5ac3",
+      "instruction_offsets": [
+        0,
+        1,
+        4,
+        6,
+        10,
+        15,
+        16
+      ],
+      "spans": [
+        {
+          "start": 7365948,
+          "end": 7365963,
+          "line": 143
+        },
+        {
+          "start": 7365963,
+          "end": 7365965,
+          "line": 143
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.TCompilerView.CurrentObject",
+      "file": "DsCodegen.pas",
+      "start": 5436752,
+      "end": 5436766,
+      "native_sha256": "11334d2b28980d837b412657b7a15021cbc7b004169241fbb7539ddc3b993928",
+      "native": "8b501c85d2750333c0c38b4210c3",
+      "instruction_offsets": [
+        0,
+        3,
+        5,
+        7,
+        9,
+        10,
+        13
+      ],
+      "spans": [
+        {
+          "start": 5436752,
+          "end": 5436765,
+          "line": 137
+        },
+        {
+          "start": 5436765,
+          "end": 5436766,
+          "line": 138
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.TCompilerView.HasProgram",
+      "file": "DsCodegen.pas",
+      "start": 5436840,
+      "end": 5436868,
+      "native_sha256": "7c6b2518da791456ba4470315c8d2677dad364d11cfb989381074d277b82e7ae",
+      "native": "538bd88bc3e8aeffffff85c07406837b2000750433c05bc3b0015bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        12,
+        14,
+        18,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27
+      ],
+      "spans": [
+        {
+          "start": 5436840,
+          "end": 5436866,
+          "line": 140
+        },
+        {
+          "start": 5436866,
+          "end": 5436868,
+          "line": 140
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.TCompilerView.EmitLocation",
+      "file": "DsCodegen.pas",
+      "start": 5458312,
+      "end": 5458434,
+      "native_sha256": "becb02bdd79262635cdc7e5a0be3544db61c244aed7ac537e468e1c52f416a36",
+      "native": "558bec515356578bf98855ff8bf0f6461040742a33db8bc6e803acffff84c0744f578b4508508bc6e8ababffff8bd08a4dff8b4620e86a63ffff8bd8eb3233db8bc6e8d9abffff84c07425807dff00741d578b4508508bc6e87babffff8bd08a4dff8b4620e83a63ffff8bd8eb02b3018bc35f5e5b595dc20400",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        12,
+        14,
+        18,
+        20,
+        22,
+        24,
+        29,
+        31,
+        33,
+        34,
+        37,
+        38,
+        40,
+        45,
+        47,
+        50,
+        53,
+        58,
+        60,
+        62,
+        64,
+        66,
+        71,
+        73,
+        75,
+        79,
+        81,
+        82,
+        85,
+        86,
+        88,
+        93,
+        95,
+        98,
+        101,
+        106,
+        108,
+        110,
+        112,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "spans": [
+        {
+          "start": 5458312,
+          "end": 5458326,
+          "line": 142
+        },
+        {
+          "start": 5458326,
+          "end": 5458332,
+          "line": 143
+        },
+        {
+          "start": 5458332,
+          "end": 5458334,
+          "line": 144
+        },
+        {
+          "start": 5458334,
+          "end": 5458374,
+          "line": 145
+        },
+        {
+          "start": 5458374,
+          "end": 5458376,
+          "line": 147
+        },
+        {
+          "start": 5458376,
+          "end": 5458387,
+          "line": 148
+        },
+        {
+          "start": 5458387,
+          "end": 5458422,
+          "line": 149
+        },
+        {
+          "start": 5458422,
+          "end": 5458426,
+          "line": 150
+        },
+        {
+          "start": 5458426,
+          "end": 5458434,
+          "line": 152
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.TInstructionStreamView.EmitByte",
+      "file": "DsCodegen.pas",
+      "start": 5432000,
+      "end": 5432045,
+      "native_sha256": "4c3bfca0ff8f5221e3616d5791e040556e251b96dbbea1970817f624c006a105",
+      "native": "53568bda8bf08b46183b46147c0f8bd081c2000400008bc6e807fdffff8b46100346188818ff4618b0015e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        9,
+        12,
+        14,
+        16,
+        22,
+        24,
+        29,
+        32,
+        35,
+        37,
+        40,
+        42,
+        43,
+        44
+      ],
+      "spans": [
+        {
+          "start": 5432000,
+          "end": 5432006,
+          "line": 157
+        },
+        {
+          "start": 5432006,
+          "end": 5432029,
+          "line": 158
+        },
+        {
+          "start": 5432029,
+          "end": 5432042,
+          "line": 159
+        },
+        {
+          "start": 5432042,
+          "end": 5432045,
+          "line": 160
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.TInstructionStreamView.Finish",
+      "file": "DsCodegen.pas",
+      "start": 5432048,
+      "end": 5432183,
+      "native_sha256": "a2dbd48217583998655b5808d337077357b9251faefbd954fc384cdf75818ed7",
+      "native": "5356575583c4f8894c24048914248be833db8bc5e84b01000084c074618b75084e85f67c1a4633ff6bc7398b550403d08bc5e821f7ffff84c07443474e75e98bc5e8fefaffff84c074348d452ce8def4ffff8b04248b551089108b4424048b5514891033c089451033c089452833c089452033c089451433c0894518b3018bc3595a5d5f5e5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        11,
+        14,
+        16,
+        18,
+        20,
+        25,
+        27,
+        29,
+        32,
+        33,
+        35,
+        37,
+        38,
+        40,
+        43,
+        46,
+        48,
+        50,
+        55,
+        57,
+        59,
+        60,
+        61,
+        63,
+        65,
+        70,
+        72,
+        74,
+        77,
+        82,
+        85,
+        88,
+        90,
+        94,
+        97,
+        99,
+        101,
+        104,
+        106,
+        109,
+        111,
+        114,
+        116,
+        119,
+        121,
+        124,
+        126,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ],
+      "spans": [
+        {
+          "start": 5432048,
+          "end": 5432064,
+          "line": 163
+        },
+        {
+          "start": 5432064,
+          "end": 5432066,
+          "line": 164
+        },
+        {
+          "start": 5432066,
+          "end": 5432077,
+          "line": 165
+        },
+        {
+          "start": 5432077,
+          "end": 5432111,
+          "line": 166
+        },
+        {
+          "start": 5432111,
+          "end": 5432122,
+          "line": 167
+        },
+        {
+          "start": 5432122,
+          "end": 5432130,
+          "line": 168
+        },
+        {
+          "start": 5432130,
+          "end": 5432152,
+          "line": 169
+        },
+        {
+          "start": 5432152,
+          "end": 5432176,
+          "line": 170
+        },
+        {
+          "start": 5432176,
+          "end": 5432183,
+          "line": 171
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.SetImmediate",
+      "file": "DsCodegen.pas",
+      "start": 5354716,
+      "end": 5354731,
+      "native_sha256": "405321444dcf1ce5d55cbf4b9311109f94999dad535d739f80878d40568adc9c",
+      "native": "558bec518955fc8b55fc8910595dc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        10,
+        12,
+        13,
+        14
+      ],
+      "spans": [
+        {
+          "start": 5354716,
+          "end": 5354728,
+          "line": 123
+        },
+        {
+          "start": 5354728,
+          "end": 5354731,
+          "line": 123
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.ClearArgument",
+      "file": "DsCodegen.pas",
+      "start": 5354884,
+      "end": 5354928,
+      "native_sha256": "7e65c002ec766d1f00eaa1c2910af7fe34b963e56bd3cdb5f81904561560bae9",
+      "native": "538bd88813c643010033c0894314c64318008d4302e8fafcffff8d4304e886ffffff8d430de81effffff5bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        5,
+        9,
+        11,
+        14,
+        18,
+        21,
+        26,
+        29,
+        34,
+        37,
+        42,
+        43
+      ],
+      "spans": [
+        {
+          "start": 5354884,
+          "end": 5354887,
+          "line": 126
+        },
+        {
+          "start": 5354887,
+          "end": 5354902,
+          "line": 127
+        },
+        {
+          "start": 5354902,
+          "end": 5354926,
+          "line": 128
+        },
+        {
+          "start": 5354926,
+          "end": 5354928,
+          "line": 129
+        }
+      ]
+    },
+    {
+      "symbol": "DsCodegen.ClearCommand",
+      "file": "DsCodegen.pas",
+      "start": 5411004,
+      "end": 5411037,
+      "native_sha256": "b35e121645c7737f63c9ba16a78525ef519289e38ee4ca95d67e8321be65acad",
+      "native": "538bd88bc333d2e8bc24ffff8d431933d2e8b224ffff33c0894334c64338005bc3",
+      "instruction_offsets": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        12,
+        15,
+        17,
+        22,
+        24,
+        27,
+        31,
+        32
+      ],
+      "spans": [
+        {
+          "start": 5411004,
+          "end": 5411007,
+          "line": 131
+        },
+        {
+          "start": 5411007,
+          "end": 5411026,
+          "line": 132
+        },
+        {
+          "start": 5411026,
+          "end": 5411035,
+          "line": 133
+        },
+        {
+          "start": 5411035,
+          "end": 5411037,
+          "line": 134
+        }
+      ]
+    }
+  ],
+  "native_execution": false,
+  "claim": "Compiler line assignments for 26 already accepted full Pascal bodies; no new source credit; not original developer line numbers"
+}

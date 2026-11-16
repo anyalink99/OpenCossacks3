@@ -1,0 +1,39 @@
+{
+  "deferred": [
+    {
+      "reason": "instruction_boundaries_differ",
+      "symbol": "CommandCopies.TCommandStreamView.SetCommand"
+    },
+    {
+      "reason": "body_size_differs",
+      "symbol": "CommandCopies.TCommandStreamView.AppendCommand"
+    }
+  ],
+  "functions": [],
+  "installed": false,
+  "native_execution": false,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "manifest_sha256": "1458bf8305ebdd7717cee5622b62d52d282802ecba4231b05b607147e2d3bebf",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "source_hashes": {
+    "CommandCopies.pas": "06e8307ab3e7ff407e8eefba4103ff011398a8a0796c0dbf03ed0e51de13180d"
+  },
+  "attempts": "Initial packed-record probe and one packed-object correction; both strict failures, no installation",
+  "compiled_disassembly": {
+    "CommandCopies.TCommandStreamView.AppendCommand.asm": "00407DB0 push ebx\n00407DB1 push esi\n00407DB2 push edi\n00407DB3 push ebp\n00407DB4 mov esi, edx\n00407DB6 mov edi, eax\n00407DB8 xor ebx, ebx\n00407DBA mov eax, dword ptr [esi + 0x34]\n00407DBD test eax, eax\n00407DBF je 0x407dd2\n00407DC1 mov dl, byte ptr [eax + 0xd]\n00407DC4 cmp dl, byte ptr [esi]\n00407DC6 jne 0x407e07\n00407DC8 mov al, byte ptr [eax + 0x13]\n00407DCB cmp al, byte ptr [esi + 0x19]\n00407DCE jne 0x407e07\n00407DD0 jmp 0x407dd8\n00407DD2 cmp byte ptr [esi + 0x38], 0\n00407DD6 je 0x407e07\n00407DD8 mov eax, dword ptr [edi + 4]\n00407DDB call 0x403c20\n00407DE0 mov ebp, dword ptr [edi + 8]\n00407DE3 cmp eax, ebp\n00407DE5 jg 0x407df1\n00407DE7 mov edx, ebp\n00407DE9 inc edx\n00407DEA mov eax, edi\n00407DEC call 0x407e10\n00407DF1 inc dword ptr [edi + 8]\n00407DF4 mov ecx, dword ptr [edi + 8]\n00407DF7 dec ecx\n00407DF8 mov edx, esi\n00407DFA mov eax, edi\n00407DFC call 0x407d84\n00407E01 test al, al\n00407E03 je 0x407e07\n00407E05 mov bl, 1\n00407E07 mov eax, ebx\n00407E09 pop ebp\n00407E0A pop edi\n00407E0B pop esi\n00407E0C pop ebx\n00407E0D ret ",
+    "CommandCopies.TCommandStreamView.SetCommand.asm": "00407D84 push ebx\n00407D85 push esi\n00407D86 push edi\n00407D87 mov ebx, ecx\n00407D89 xor ecx, ecx\n00407D8B test ebx, ebx\n00407D8D jl 0x407da9\n00407D8F cmp ebx, dword ptr [eax + 8]\n00407D92 jge 0x407da9\n00407D94 imul ecx, ebx, 0x39\n00407D97 mov eax, dword ptr [eax + 4]\n00407D9A lea edi, [eax + ecx]\n00407D9D mov esi, edx\n00407D9F mov ecx, 0xe\n00407DA4 rep movsd dword ptr es:[edi], dword ptr [esi]\n00407DA6 movsb byte ptr es:[edi], byte ptr [esi]\n00407DA7 mov cl, 1\n00407DA9 mov eax, ecx\n00407DAB pop edi\n00407DAC pop esi\n00407DAD pop ebx\n00407DAE ret "
+  },
+  "map_sha256": "7e5a83261bbac203c29ee44341c797af8c6e967c0ff922cc9a6e9e9fda48faef",
+  "dll_sha256": "77514cf673bc0a2695202e99b548c9ccaf0fb3554623c39c9a5ed15520812c88",
+  "probe_sha256": "853eabf9453bc566c205f3dac87691ec4f6cdf7bd6e36c06cf2510f8aaa66e49"
+}
