@@ -246,13 +246,11 @@ def closed_cfg(instructions, start, fields, finally_handlers=()):
             if ins.mnemonic == 'jmp':
                 following = rows.get(at + ins.size)
                 # Delphi @HandleFinally consumes the immediately following
-                # backward JMP as its continuation. Small frames use EB rel8;
-                # large frames use E9 rel32. Require a relocated internal EH
-                # entry, an identified runtime, and this exact two-instruction
-                # shape; ordinary tail JMPs do not fall through.
+                # short backward JMP as its continuation. Require a relocated
+                # internal EH entry, an identified runtime, and this exact
+                # two-instruction shape; ordinary tail JMPs do not fall through.
                 if (target in finally_handlers and at in entries and following is not None
-                        and following.mnemonic == 'jmp' and following.size in (2, 5)
-                        and following.bytes[0] == (0xeb if following.size == 2 else 0xe9)
+                        and following.mnemonic == 'jmp' and following.size == 2
                         and len(following.operands) == 1 and following.operands[0].type == X86_OP_IMM
                         and start <= following.operands[0].imm < at):
                     pending.append(following.address)
