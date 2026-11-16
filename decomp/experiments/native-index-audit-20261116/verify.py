@@ -112,7 +112,9 @@ def main():
     require(source['installed_accepted_bodies'] == sum(o['kind'] == 'installed_pascal' for o in owners), 'Body counts differ')
     require(source['source_ledger'] == ledger['source'], 'Source ledger snapshot differs')
 
-    observed = load(HERE/'entries/entries.json')
+    entry_report = load(HERE/'entries/entries.json')
+    require(entry_report['summary'] == entries, 'Entry summaries differ')
+    observed = entry_report['records']
     require(len(observed) == entries['records'], 'Entry record count differs')
     require(Counter(r['classification'] for r in observed) == entries['classifications'], 'Entry class count differs')
     statuses = Counter(r['status'] for r in bounds['candidates'])
