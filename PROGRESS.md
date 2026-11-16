@@ -2,7 +2,7 @@
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
 
-Состояние исходников: **16 ноября 2026**, после продолжения Delphi RTL Classes/SysUtils/TypInfo.
+Состояние исходников: **16 ноября 2026**, редактор, Unicode UI и продолжение Delphi RTL.
 Счётчики сверены с [accepted ledger](recovery/accepted.json) 16 ноября.
 
 ## Конечная цель: сборка без фрагментов оригинального EXE
@@ -45,15 +45,15 @@ Legacy mixed-команда остаётся доступной с прежни�
 
 | Слой | Уникальных тел | Байтов внутри индекса | Доля индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 10 011 | 1 032 641 | 34,452856578% |
+| Pascal в основной сборке | 10 088 | 1 042 727 | 34,789364145% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **10 091** | **1 037 467** | **34,613870411%** |
+| **Всего Pascal без повторов** | **10 168** | **1 047 553** | **34,950377979%** |
 | Библиотечные DCU — отдельно от исходников | 94 | 4 115 | 0,137% |
 | Фиксированный индекс | 22 368 | 2 997 258 | 100% |
 
-Дополнительно доказаны **17 606 байт вне индекса**. Полный объём доказанных
-Pascal-интервалов — **1 055 073 байт**. Внеиндексные байты исключены из процента.
-10 025 из 10 091 тел пересекают индекс; остальные имеют отдельное доказательство
+Дополнительно доказаны **18 158 байт вне индекса**. Полный объём доказанных
+Pascal-интервалов — **1 065 711 байт**. Внеиндексные байты исключены из процента.
+10 097 из 10 168 тел пересекают индекс; остальные имеют отдельное доказательство
 владения. ASM, заглушки, runtime identities и DCU не считаются восстановленными
 Pascal-исходниками. Перенос уже доказанного тела не даёт повторного зачёта.
 
@@ -74,6 +74,7 @@ Pascal-исходниками. Перенос уже доказанного те
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
 | [Delphi RTL: streaming, strings, properties](decomp/experiments/rtl-streaming-20261116/README.md) | 67 новых Pascal-тел /5 035 indexed bytes и 77 отдельно принадлежащих байт `finally`; исходники Classes/SysUtils/TypInfo подключены к основной сборке; свежий Pascal/MAP/CFG/replay proof | Native VMT/RTTI/глобалы, stream buffers, OS-границы и lifetime; source-edit и runtime pending |
+| [Редактор и Unicode UI — новая партия](decomp/recovered/pascal-ui-synedit-20261116c/README.md) | Ещё 77 полных Pascal-тел /10 086 indexed bytes и 552 байта вне индекса; полный MAP/CFG/ABI/replay/ownership и 42 focused mutation checks; отдельная копия SynEdit с двумя native-точными выражениями GetSelText; общий checkpoint | Native данные, VMT/RTTI, lifetime и зависимости остаются; source-edit demonstration, clipboard/window/game runtime pending |
 | [Unicode UI — продолжение](decomp/experiments/unicode-ui-20261116b/README.md) | Ещё 48 полных Pascal-тел /5 435 indexed bytes и 927 байт вне индекса; MAP/CFG/ABI/replay/ownership, все пути retained WStrCat ABI и 10 mutation checks; общий checkpoint | Native globals, VMT/RTTI, runtime и OS boundaries сохранены; source-edit и window/game runtime pending |
 | [Unicode UI — 16 ноября](decomp/experiments/unicode-ui-20261116/README.md) | 76 полных исходных тел /5 192 indexed bytes в основной сборке; Pascal/MAP/полный CFG/ABI/replay и 260 отдельно учтённых байт вне индекса; общий fast-checkpoint | Native owning-list initialization, VMT/RTTI и прочие GUI/RTL boundaries; source-edit, owned lifetime, реальные window messages и игровые сценарии pending |
 | [Сокеты Windows и Indy](decomp/experiments/network-sockets-20261115/README.md) | 50 новых полных тел /5 114 indexed bytes, 107 cleanup bytes вне индекса; исходные API и два слоя основной сборки; свежие Pascal/MAP/CFG/ABI/replay/ownership proofs | Полный образ проверяется общим checkpoint перед публикацией. Source-edit, loopback/UDP runtime и owning initialization остаются pending; native data/VMT/OS boundaries сохранены |
