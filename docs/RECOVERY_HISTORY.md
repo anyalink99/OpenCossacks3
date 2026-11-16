@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## Фокус, масштаб и frustum камеры — 16 ноября 2026
+
+Пять script callbacks focal length, scene scale и frustum quadrangle включены
+в основную сборку: **5 тел /400 unique indexed bytes**. Свежие
+Pascal/MAP/CFG/ABI/link replay proofs и `camera_contract.py` прошли. Native
+scene setters и manager lookup остались явными границами. Локальный ledger:
+**10 327 тел /1 055 564 indexed bytes = 35,217655604%**. Полный EXE и edited
+behavior ожидают агрегатной проверки.
+[Доказательства и границы](../decomp/experiments/camera-focal-scene-20261116/README.md).
+
 ## Параметры ограничений и вращения камеры — 16 ноября 2026
 
 Четыре script callbacks копирования параметров ограничений и свободного
