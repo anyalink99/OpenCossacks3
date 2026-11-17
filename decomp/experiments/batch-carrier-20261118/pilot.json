@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "result": {
+    "passed": true,
+    "seconds": 3.9669482999997854,
+    "compiler_invocations": 1,
+    "compiler_seconds": 0.09711770000285469,
+    "inspection_available_before_proof": true,
+    "source_credit": 0,
+    "same_fresh_carrier": true,
+    "frozen_proof_sha256": "7d63071e6e2c500f12bc5a023ee311d4c01f3f198e6c305d74db119c9daa35cd"
+  },
+  "inspection": {
+    "schema": 1,
+    "compiled": [
+      {
+        "class_name": "TBasicAction",
+        "vmt": 4261804,
+        "instance_size": 84,
+        "properties": [],
+        "dynamic_methods": [
+          {
+            "index": -17,
+            "target": 4285332
+          }
+        ],
+        "virtual_slots": [
+          {
+            "offset": 68,
+            "target": 4285360
+          }
+        ]
+      },
+      {
+        "class_name": "TActionLayout",
+        "vmt": 4286080,
+        "instance_size": 88,
+        "properties": [
+          {
+            "name": "OnExecute",
+            "type_name": "TNotifyEvent",
+            "kind": 8,
+            "getter": 4278190144,
+            "field_offset": 64,
+            "method_pointer_width": 8
+          },
+          {
+            "name": "OnUpdate",
+            "type_name": "TNotifyEvent",
+            "kind": 8,
+            "getter": 4278190152,
+            "field_offset": 72,
+            "method_pointer_width": 8
+          }
+        ],
+        "dynamic_methods": [],
+        "virtual_slots": []
+      }
+    ],
+    "native": [
+      {
+        "class_name": "TBasicAction",
+        "vmt": 4339156,
+        "instance_size": 84,
+        "properties": [],
+        "dynamic_methods": [
+          {
+            "index": -17,
+            "target": 4386220
+          }
+        ],
+        "virtual_slots": [
+          {
+            "offset": 68,
+            "target": 4386248
+          }
+        ]
+      },
+      {
+        "class_name": "TAction",
+        "vmt": 4650872,
+        "instance_size": 160,
+        "properties": [
+          {
+            "name": "AutoCheck",
+            "type_name": "Boolean",
+            "kind": 3,
+            "getter": 4278190229,
+            "field_offset": 149,
+            "method_pointer_width": null
+          },
+          {
+            "name": "Caption",
+            "type_name": "String",
+            "kind": 10,
+            "getter": 4278190180,
+            "field_offset": 100,
+            "method_pointer_width": null
+          },
+          {
+            "name": "Checked",
+            "type_name": "Boolean",
+            "kind": 3,
+            "getter": 4278190185,
+            "field_offset": 105,
+            "method_pointer_width": null
+          },
+          {
+            "name": "Enabled",
+            "type_name": "Boolean",
+            "kind": 3,
+            "getter": 4278190186,
+            "field_offset": 106,
+            "method_pointer_width": null
+          },
+          {
+            "name": "GroupIndex",
+            "type_name": "Integer",
+            "kind": 1,
+            "getter": 4278190188,
+            "field_offset": 108,
+            "method_pointer_width": null
+          },
+          {
+            "name": "HelpContext",
+            "type_name": "THelpContext",
+            "kind": 1,
+            "getter": 4278190196,
+            "field_offset": 116,
+            "method_pointer_width": null
+          },
+          {
+            "name": "HelpKeyword",
+            "type_name": "String",
+            "kind": 10,
+            "getter": 4278190200,
+            "field_offset": 120,
+            "method_pointer_width": null
+          },
+          {
+            "name": "HelpType",
+            "type_name": "THelpType",
+            "kind": 3,
+            "getter": 4278190192,
+            "field_offset": 112,
+            "method_pointer_width": null
+          },
+          {
+            "name": "Hint",
+            "type_name": "String",
+            "kind": 10,
+            "getter": 4278190204,
+            "field_offset": 124,
+            "method_pointer_width": null
+          },
+          {
+            "name": "ImageIndex",
+            "type_name": "TImageIndex",
+            "kind": 1,
+            "getter": 4278190208,
+            "field_offset": 128,
+            "method_pointer_width": null
+          },
+          {
+            "name": "ShortCut",
+            "type_name": "TShortCut",
+            "kind": 1,
+            "getter": 4278190212,
+            "field_offset": 132,
+            "method_pointer_width": null
+          },
+          {
+            "name": "SecondaryShortCuts",
+            "type_name": "TShortCutList",
+            "kind": 7,
+            "getter": 4655444,
+            "field_offset": null,
+            "method_pointer_width": null
+          },
+          {
+            "name": "Visible",
+            "type_name": "Boolean",
+            "kind": 3,
+            "getter": 4278190214,
+            "field_offset": 134,
+            "method_pointer_width": null
+          },
+          {
+            "name": "OnExecute",
+            "type_name": "TNotifyEvent",
+            "kind": 8,
+            "getter": 4278190144,
+            "field_offset": 64,
+            "method_pointer_width": 8
+          },
+          {
+            "name": "OnHint",
+            "type_name": "THintEvent",
+            "kind": 8,
+            "getter": 4278190216,
+            "field_offset": 136,
+            "method_pointer_width": 8
+          },
+          {
+            "name": "OnUpdate",
+            "type_name": "TNotifyEvent",
+            "kind": 8,
+            "getter": 4278190152,
+            "field_offset": 72,
+            "method_pointer_width": 8
+          }
+        ],
+        "dynamic_methods": [],
+        "virtual_slots": []
+      }
+    ],
+    "source_credit": 0,
+    "establishes_native_identity": false,
+    "proof_passed": false,
+    "observation_seconds": 0.09921250000115833,
+    "carrier_sha256": "b73faa574947061583c999c14b5e5d0a62fc0028921db131040c7573057c8829",
+    "artifact_directory": ".local/action-dispatch-20261117/proof-dhrcg0gr",
+    "note": "Observed metadata before frozen assertions. Callback register ABI and ownership require the subsequent strict proof."
+  },
+  "input_inventory_sha256": "e9f786580b0fa0570e9388e67fab1096cf1c46268dc3e1fe6be274b53192f567",
+  "driver_hashes": {
+    "run.py": "d610ffff990a7855b64e56ea828ca120b1a0bf501baf46b2f6f030a22300398c",
+    "observe.py": "15342be9c0de138812472b400e9ed361a69a436d971f3e7b78f31253bc0bba72"
+  },
+  "tests_passed": 8,
+  "new_source_bytes": 0
+}
