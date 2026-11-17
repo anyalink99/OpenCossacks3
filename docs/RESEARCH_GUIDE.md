@@ -10,6 +10,8 @@
 План развития recovery tooling: [дорожная карта](RECOVERY_TOOLCHAIN_ROADMAP.md).
 Основания, сравнение со Space Rangers и измерения:
 [исследования toolchain](RECOVERY_TOOLCHAIN_RESEARCH.md).
+Дополнительно: [LEGIE](LEGIE_TOOLCHAIN_RESEARCH.md) и
+[IDR, objdiff и другие recovery-инструменты](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md).
 
 ## Начать здесь: сборка и роли каталогов
 

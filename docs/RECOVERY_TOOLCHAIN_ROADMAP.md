@@ -13,6 +13,8 @@ image dependencies. Compiler speed and accepted byte counts alone are insufficie
 findings, measured Cossacks bottlenecks and remaining uncertainties.
 [LEGIE research](LEGIE_TOOLCHAIN_RESEARCH.md) adds reference-library comparisons,
 state and string discovery, table recovery and verified matcher counterexamples.
+[External tools research](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md) assesses both IDR
+implementations, objdiff, decompify, awesome-rea and Byte Tactics at pinned revisions.
 [Contributor workflow](../CONTRIBUTING.md) remains the operational authority.
 
 ## Existing capabilities
@@ -137,6 +139,69 @@ new mandatory suite for every recovered function.
 | Unknown table entry or unproved handler | Keep it unresolved and refuse acceptance of the affected table. |
 | Empty assignment versus unchanged result, long text or escaped quotes | Preserve semantics and exact content through source generation and verification. |
 
+## Extensions informed by IDR and integration tooling
+
+The external review adds two packages and refines existing ones. All remain
+proposed work; external completion claims and matching scores do not change our
+acceptance rules or establish a measured speedup.
+
+| ID | Deliverable | Acceptance criteria and boundaries |
+| --- | --- | --- |
+| 23 | Shared-type consistency and controlled consolidation | Inventory field offsets/widths, managed lifetime, ownership, names and competing views across carriers. Separately measure declaration-only compiler effects and replacement of one selected local view. Compile real Pascal types and rerun affected proofs; retain legitimate borrowed views. Majority agreement does not establish a type or allocation size. |
+| 24 | Cross-module binding and storage audit | Join compiled MAP bindings, installed manifests and independently established native identities. Report unresolved/duplicate definitions, aliases, duplicate storage, accepted-but-uninstalled code and remaining original dependencies. Account for interior offsets, imports, constants, VMT/RTTI and initialization; unresolved indirect edges remain explicit. Per-body proofs and the exact aggregate EXE checkpoint remain required. |
+
+### Extend existing evidence and diagnostics
+
+For 9 and 19, extend `decomp/toolchain/c3/idr.py` rather than add another basic
+signature matcher. Surface KB argument/type/field evidence and, after validating
+one saved-session format, IDP cross-references and layout observations. Preserve
+record locations, source hashes, native identity and disagreements. The Pascal
+IDR port is not independent evidence for the original implementation's conclusions.
+Its text exporter also has a statically identified field-xref kind discrepancy;
+validate an adapter against raw records before consuming its output.
+
+For 1, evaluate objdiff with archived outputs and automatic builds disabled.
+Its x86 support does not make Delphi PE/MAP/DCU artifacts directly compatible
+with its relocatable-object workflow. Compare a small diagnostic adapter against
+our existing reports before investing in general conversion. Display synthesis
+must not create proof identities or omit reachable/exception chunks. Retain the
+changed-constant, wrong-global and post-return-tail regression cases above.
+
+For 9 and 11, attach previous failed source/artifact hashes, a compact mismatch,
+relevant callers/callees and the exact missing evidence to a resumable task packet.
+Extend the existing deferred-work records; do not introduce a competing claim or
+acceptance database. Keep the bounded probe policy.
+
+### Validate shared changes as one transaction
+
+The shared-context workflow in decompify suggests a refinement of 4 and 13:
+prepare a candidate declaration change, discover its full affected dependency
+set, validate the affected obligations, and commit only if the protected input
+generation is unchanged. Include accepted-member and dependency changes in that
+generation check. A passing test against an older header or membership snapshot
+cannot authorize a newer installation.
+
+Byte Tactics supplies the motivation for 23: matched local source views can fail
+when merged into a common header. Its measured C++ fallout is not a Delphi rate.
+Start with an inventory, then an isolated declaration-only probe, then one
+intentional replacement with layout and compiled-output checks. Generalizing the
+existing camera contract is preferable to assuming every partial record owns
+its full native object.
+
+### Track independence across module boundaries
+
+Item 24 extends 10 from a dependency list into a report of where compiled
+references actually resolve. Initially use existing saved artifacts for one
+connected module; do not require a new whole-program linker. A later relocatable
+build needs identity-based comparison of moved targets as well as behavior tests.
+Do not inherit upstream exclusions for local constants, strings or imports.
+
+For 8 and 17, extend the existing whole-image audit with semantic generator,
+storage owner and remaining original reads per region. Source-generated tables,
+headers, imports, resources and initialization must be distinguishable from
+opaque copied data, ASM and precompiled libraries. A build that stops opening
+the original EXE is insufficient if its bytes merely moved into another container.
+
 ## Implementation sequence
 
 ### Package A Explain failures and assemble evidence
@@ -150,6 +215,10 @@ Add the initial reference lookup from 19 and string/global views from 20 to the
 same candidate report. Begin with a bounded family and saved evidence. Include
 the diagnostic cases above before presenting normalized differences to users.
 Full state-transition recovery and source-table generation are later increments.
+
+Include the bounded IDR evidence extension and an objdiff feasibility comparison
+here. Add previous failed artifacts to the same report so a resumed task starts
+from inspected evidence rather than repeating an unchanged attempt.
 
 Exit criteria: representative failures can be classified from one report;
 existing acceptance results are unchanged; generated diagnostics contain enough
@@ -183,6 +252,10 @@ Feed item 20's decoded storage effects and item 21's established state facts int
 graph 10. Do not treat an incomplete call/state graph as a complete proof dependency
 set; unresolved effects must prevent unsupported narrowing of cache inputs.
 
+Add transactional shared-declaration validation only once this affected-input
+closure is reliable; otherwise validate conservatively instead of accepting a
+partial dependency list.
+
 Exit criteria: a genuinely unrelated change preserves reuse; each representative
 relevant mutation causes a miss or rejection; corrupted artifacts cannot pass;
 current installation checks and the exact aggregate EXE checkpoint still execute.
@@ -211,6 +284,10 @@ Use 22 for the first table increment: retain complete ownership and relocation
 evidence, show that the old table bytes are no longer required, and exercise its
 meaningful edit through the existing source-data validation pattern. Record any
 unclosed code, metadata, fixed-address or lifetime dependencies explicitly.
+
+Begin 23 and 24 with read-only inventories for the selected module. Consolidate
+only a proven shared type and close a concrete binding/storage dependency. Track
+semantic generator provenance through the existing whole-image accounting.
 
 Exit criteria: named dependencies actually removed, supported edits documented,
 and behavior claims limited to the level exercised. Whole-program linker

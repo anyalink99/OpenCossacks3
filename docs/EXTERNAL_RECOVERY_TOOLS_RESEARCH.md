@@ -1,0 +1,227 @@
+# External recovery tools assessment
+
+Assessment date: 17 November 2026. Cossacks reference: `ed887f1f`, with production
+tooling from `81f0c940`. This is source inspection of six repository snapshots,
+not a reproduction of their builds or a measured Cossacks speedup. No external
+tool was installed or executed for this assessment.
+
+See the [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md),
+[Space Rangers research](RECOVERY_TOOLCHAIN_RESEARCH.md) and
+[LEGIE research](LEGIE_TOOLCHAIN_RESEARCH.md).
+
+## Examined snapshots
+
+Paths in the findings refer to the corresponding snapshot in this table.
+
+| Project | Revision | Most useful material |
+| --- | --- | --- |
+| IDR, original C++ implementation | `03f38fc0b2e5b972c644e0c80a24872c447aa5b7` | `KnowledgeBase.h`, `KnowledgeBase.cpp`, `AnalyzeArguments.cpp` |
+| IDR, Pascal translation | `805f6011d44d1b4ab404768dea9b69c5b6b2b94b` | `README.md`, `idp2txt/Main.pas` |
+| objdiff | `9aeec9cbab1a056ade7dc1f1625aacc41b0f8511` | `README.md`, `objdiff-core/Cargo.toml`, `objdiff-core/src/arch/x86.rs`, `objdiff-core/src/obj/read.rs` |
+| decompify, described as decomp.wtf in its README | `575b4a30ed481ff5497dfb9ce4f599368a95a04a` | `src/decompnet/network.py`, `server.py`, `scoring.py`, `compiler.py` in that directory |
+| awesome-rea | `1712648131aa0744f528365b99c1453e7ca56d8a` | `README.md`, `categories/` |
+| Byte Tactics | `7538b9bbea2ebc581ab41e8a1c3c9e5991604c38` | `tools/linkcheck.py`, `globals.py`, `linkcmp.py`, `place.py`, `ctx.py`; `docs/unit-header-measurement.md` |
+
+## IDR: extend the evidence already available
+
+Cossacks already has a read-only knowledge-base reader in
+[`idr.py`](../decomp/toolchain/c3/idr.py), consumed by
+[`inventory.py`](../decomp/toolchain/c3/inventory.py). It extracts procedure
+names, unit, result, convention, bytes, masks and named fixups. Another basic
+signature scanner would duplicate this facility.
+
+The upstream knowledge-base format has additional useful structure: argument
+passing/location/size, method information, fields with offsets and types,
+properties, type declarations, variables and resource strings. The immediate
+opportunity is to expose these as versioned candidate evidence through roadmap
+items 9 and 19, alongside native observations and existing Delphi reference source.
+Keep KB identity, record offset, binary hash and evidence origin in every result.
+Unknown conventions and conflicting argument interpretations must stay explicit.
+
+`AnalyzeArguments.cpp` also contains Delphi-specific argument and exception
+analysis worth consulting when a concrete ABI ambiguity blocks recovery. Its
+inferences are hypotheses; the accepted ABI still needs independent native and
+compiled evidence. `KnowledgeBase.cpp::ScanCode` ignores bytes marked `0xFF` in
+the relocation mask. A signature hit does not establish the identities of those
+operands, complete function ownership or an accepted source implementation.
+
+The Pascal repository describes itself as a translation of the C++ implementation,
+built with Delphi 7. Agreement between the two is not independent corroboration.
+Its `idp2txt` tool demonstrates extraction of saved IDR session information:
+names/types, cross-references, VMT fields/methods, procedure stack facts,
+arguments and locals. This could eliminate manual copying from IDR sessions.
+It is a GUI utility and a format reference, not an already integrated headless
+export service for Cossacks.
+
+A concrete static defect reinforces the need to validate an adapter:
+`idp2txt/Main.pas`, lines 293-294, reads a field cross-reference kind into `_type`
+but prints `b`. That field in the text export can therefore describe a stale
+value. No execution was needed to identify this source-level discrepancy; its
+effect on an actual Cossacks session was not tested.
+
+Start with a read-only, bounded parser for one known session version. Check
+lengths/counts, version and native identity; preserve raw record locations and
+cross-reference kinds. Compare a small representative export with the source
+records and independent native evidence before using it in candidate selection.
+Do not automatically replace established names, layouts or bindings.
+
+## objdiff: a diagnostic frontend requiring an adapter
+
+The tool supports x86/x86-64, function and data comparisons, highlighting of
+registers/values, and automatic rebuild workflows. Its documented input is two
+relocatable object files. The examined core enables the `object` crate's ELF and
+COFF readers; its x86 backend handles relevant COFF/ELF relocations. This does not
+demonstrate direct support for our Delphi DCUs or PE/MAP proof artifacts.
+
+For roadmap item 1, compare two small integration options: an export of existing
+proof artifacts into diagnostic objects, or reuse of the core presentation logic.
+Start with archived outputs and both build toggles disabled. A viewer must not
+launch compilation outside the existing guarded workflow.
+
+The adapter must retain original VAs, independently established symbol identities,
+complete reachable chunks, exception paths and unresolved bindings. Any synthetic
+relocation created for display remains an annotation, not evidence. Include the
+LEGIE changed-immediate, wrong-global and post-return reachable-tail cases, plus
+noncontiguous bodies and unresolved relocation targets. Strict acceptance must
+be identical before and after adding the viewer. Similarity scores do not replace
+the whole-file denominator or subsystem readiness stages.
+
+Adopt only if representative failed proofs become faster to understand than with
+our existing reports. A large object-format conversion project is not justified
+solely by an attractive diff UI.
+
+## decompify: reuse workflow ideas, not another coordinator
+
+The examined README explicitly discontinues the project and identifies 0.10.6 as
+the last version. The inspected workflow is C/compiler/object oriented; it does
+not establish a native Delphi recovery backend. Cossacks already has claims,
+guarded execution, deferred-work records and proof resumption.
+
+Two mechanisms are useful refinements:
+
+- A task context combines target assembly, the best previous attempt and notes.
+  Extend item 9 with the exact failed source and artifact hashes, the first
+  unresolved mismatch, relevant neighbors and the missing evidence needed to
+  reopen work. Keep accepted source, unsuccessful drafts and hypotheses distinct.
+- `network.py::edit_context` tests an edited shared header against the already
+  matched functions using it, then checks the header version before committing.
+  Apply the pattern to shared Pascal declaration changes: prepare a candidate,
+  determine affected obligations, validate them, and commit only against the
+  same input generation. Concurrent changes to accepted members and dependency
+  resolution also need detection, not only changes to the declaration file.
+
+This refines items 4, 9, 11 and 13. It does not justify adding a second database
+of acceptance, a hosted service or an MCP layer before the CLI workflow is sound.
+Do not inherit long compile-retry loops; retain the repository's bounded probing
+and evidence-based deferral. Regex bans on assembly-like source are not a
+substitute for our source provenance and complete compiled proof requirements.
+
+## Byte Tactics: integration quality beyond matching bodies
+
+This project targets a different compiler, VC++ 5, but several tools address
+problems relevant to making recovered source usable across modules.
+
+### Shared declarations and linkability
+
+`tools/linkcheck.py` inventories undefined symbols, duplicate definitions and
+inconsistent declarations of globals. `tools/globals.py` records types, extents,
+size provenance, users, interior offsets and conflicts. Cossacks can build an
+equivalent report from Pascal declarations, compiled layout probes, MAP bindings
+and installation manifests rather than C++ mangled names and COFF symbols.
+
+Do not infer a type by majority vote or prove ownership from the next known
+address. The upstream global generator uses such heuristics and can emit byte
+arrays; these are useful discovery signals, not our source-data acceptance rule.
+Preserve the distinction between owning records and partial borrowed views,
+including the camera's different 117-byte and 120-byte preset views.
+
+`docs/unit-header-measurement.md` records a particularly useful caution. At its
+explicit historical revision `cbc464a70`, adding declarations produced about
+5.1% symbol fallout; replacing the local `Unit` views let only 3 of 83 files use
+the shared header unchanged. Two retained their views because matching regressed,
+and 78 failed compilation, mostly due to member names. These are upstream results,
+not reproduced Delphi measurements or the present status of that project.
+
+Adopt the experimental separation: first add declarations without replacing local
+views to measure compiler-context effects; then replace one selected view and
+measure layout, naming and output effects. Preserve legitimate distinct views.
+This motivates roadmap item 23 rather than a wholesale type consolidation.
+
+### Check what every reference actually reaches
+
+`tools/linkcmp.py` maps targets in an ordinarily linked image back through MAP
+symbols to original identities. It can expose a wrong alias, stub or duplicate
+global even when individual function comparisons look promising.
+
+Cossacks already proves named bindings per body. The extension is a cross-carrier
+audit, and eventually a corresponding audit for a relocated editable build:
+resolve each edge to an implementation/storage owner, identify duplicate storage,
+distinguish accepted-but-uninstalled bodies, and expose remaining original-image
+dependencies. This is roadmap item 24, extending the graph in item 10.
+
+The upstream checker explicitly skips function-local constants/string literals
+and import slots, with an additional library alias exception. Do not transfer
+those exclusions into our acceptance rules. Data, imports, indirect calls and
+initialization must remain proved or visibly unresolved. Byte equality still
+does not demonstrate editability or behavior after relocation.
+
+### Explain the provenance of the whole executable
+
+`tools/place.py` describes source/object placement, relocation resolution, a
+per-byte origin report and a `--no-orig` build driven by a recorded layout.
+It covers more than function bodies: data, imports, TLS, resources and PE headers.
+The original-free route still requires art separately. Comments describing older
+ordinary-link limitations coexist with newer completion claims; neither was
+validated by a build here.
+
+Use this as a refinement of items 8, 10 and 17: record which semantic generator
+owns each remaining region and what original reads it still needs. Distinguish
+meaningful source-generated data from copied bytes, opaque arrays, ASM and
+precompiled library members. A layout manifest or missing read of the original
+EXE alone does not prove that all code/data came from maintainable source.
+The Cossacks whole-image audit and existing ledger remain authoritative.
+
+`tools/ctx.py` also illustrates a useful compact report of callees, globals,
+strings and conflicting types. Fold that presentation into item 9 instead of
+adding another independent analysis database. Its FPO-based facts are specific
+to its input; their availability is not established for our Delphi executable.
+
+## awesome-rea: a research index
+
+The repository separates projects with stated acceptance tests from discussions
+and practice reports. Its own inclusion rules explicitly do not endorse listed
+tools. Use it to locate primary implementations and failure postmortems, not as
+evidence of measured performance or correctness.
+
+For future comparisons record target/compiler compatibility, exact acceptance
+boundary, original-image dependence, source provenance, reproducible artifacts,
+maintenance status and measured end-to-end cost. Reports about AI throughput on
+other targets require inspection of their original evidence before extrapolation.
+There is no direct Cossacks tool to install from this directory.
+
+## Adoption order and validation
+
+1. Extend the existing IDR evidence reader and candidate packet on one bounded
+   family. Measure manual lookups and time to an evidence-backed decision.
+2. Inventory shared-type conflicts and cross-module bindings from saved artifacts
+   before changing declarations. Select one concrete integration blocker.
+3. Pilot objdiff on archived failures; retain it only if it reduces diagnosis
+   effort without hiding operands, chunks or unresolved identities.
+4. Add transactional shared-declaration validation when the dependency and
+   compiler-context records can identify the affected obligations reliably.
+5. Extend semantic byte provenance and original-free generation as selected
+   module dependencies are removed, with the existing full-image checkpoints.
+
+No overall speedup factor follows from this review. Expected gains are fewer
+manual evidence lookups, fewer repeated failed probes and earlier integration
+failure detection. Measure them separately from build/proof execution time.
+
+## Reuse boundaries
+
+The original IDR has an MIT license; knowledge-base files and other dependencies
+need their own provenance review. No top-level license file was found in the
+Pascal translation snapshot. Objdiff declares MIT OR Apache-2.0; decompify declares
+MIT. Byte Tactics explicitly limits its MIT grant to `tools/` and does not offer
+its reconstructed `src/` under that license. Inspect component terms before
+copying implementation or reference material; adapting the workflow does not
+require importing another game's source.
