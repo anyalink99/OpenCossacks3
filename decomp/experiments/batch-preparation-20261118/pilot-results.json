@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "trials": [
+    {
+      "case": "accepted-action-preparation",
+      "expected": "ready",
+      "outcome": "ready",
+      "seconds": 0.5215371000012965,
+      "detail": null,
+      "result": {
+        "passed": true,
+        "sources": [
+          "decomp/recovered/pascal-action-dispatch/ActionDispatch.dpr",
+          "decomp/recovered/pascal-fast-classes-103/Classes.pas"
+        ],
+        "pinned_inputs": 57,
+        "loaded_helpers": 49,
+        "pin_manifest": {
+          "manifest": "decomp/experiments/action-dispatch-20261117/validation-inputs.json",
+          "sha256": "1161812565d9e034db38cf89c8484e560a5b1892ad179a979cc36aaa8c5c3d80",
+          "count": 57
+        },
+        "checkpoint": "tooling124",
+        "compiler_invocations": 0,
+        "source_credit": 0,
+        "scope": "Declared carrier paths, loaded helper pins and checkpoint pin contract only"
+      }
+    },
+    {
+      "case": "accepted-action-preparation",
+      "expected": "ready",
+      "outcome": "ready",
+      "seconds": 0.5725736000022152,
+      "detail": null,
+      "result": {
+        "passed": true,
+        "sources": [
+          "decomp/recovered/pascal-action-dispatch/ActionDispatch.dpr",
+          "decomp/recovered/pascal-fast-classes-103/Classes.pas"
+        ],
+        "pinned_inputs": 57,
+        "loaded_helpers": 49,
+        "pin_manifest": {
+          "manifest": "decomp/experiments/action-dispatch-20261117/validation-inputs.json",
+          "sha256": "1161812565d9e034db38cf89c8484e560a5b1892ad179a979cc36aaa8c5c3d80",
+          "count": 57
+        },
+        "checkpoint": "tooling124",
+        "compiler_invocations": 0,
+        "source_credit": 0,
+        "scope": "Declared carrier paths, loaded helper pins and checkpoint pin contract only"
+      }
+    },
+    {
+      "case": "accepted-action-preparation",
+      "expected": "ready",
+      "outcome": "ready",
+      "seconds": 0.5831070999993244,
+      "detail": null,
+      "result": {
+        "passed": true,
+        "sources": [
+          "decomp/recovered/pascal-action-dispatch/ActionDispatch.dpr",
+          "decomp/recovered/pascal-fast-classes-103/Classes.pas"
+        ],
+        "pinned_inputs": 57,
+        "loaded_helpers": 49,
+        "pin_manifest": {
+          "manifest": "decomp/experiments/action-dispatch-20261117/validation-inputs.json",
+          "sha256": "1161812565d9e034db38cf89c8484e560a5b1892ad179a979cc36aaa8c5c3d80",
+          "count": 57
+        },
+        "checkpoint": "tooling124",
+        "compiler_invocations": 0,
+        "source_credit": 0,
+        "scope": "Declared carrier paths, loaded helper pins and checkpoint pin contract only"
+      }
+    },
+    {
+      "case": "accepted-action-preparation",
+      "expected": "ready",
+      "outcome": "ready",
+      "seconds": 0.5398943000000145,
+      "detail": null,
+      "result": {
+        "passed": true,
+        "sources": [
+          "decomp/recovered/pascal-action-dispatch/ActionDispatch.dpr",
+          "decomp/recovered/pascal-fast-classes-103/Classes.pas"
+        ],
+        "pinned_inputs": 57,
+        "loaded_helpers": 49,
+        "pin_manifest": {
+          "manifest": "decomp/experiments/action-dispatch-20261117/validation-inputs.json",
+          "sha256": "1161812565d9e034db38cf89c8484e560a5b1892ad179a979cc36aaa8c5c3d80",
+          "count": 57
+        },
+        "checkpoint": "tooling124",
+        "compiler_invocations": 0,
+        "source_credit": 0,
+        "scope": "Declared carrier paths, loaded helper pins and checkpoint pin contract only"
+      }
+    },
+    {
+      "case": "accepted-action-preparation",
+      "expected": "ready",
+      "outcome": "ready",
+      "seconds": 0.5068032999988645,
+      "detail": null,
+      "result": {
+        "passed": true,
+        "sources": [
+          "decomp/recovered/pascal-action-dispatch/ActionDispatch.dpr",
+          "decomp/recovered/pascal-fast-classes-103/Classes.pas"
+        ],
+        "pinned_inputs": 57,
+        "loaded_helpers": 49,
+        "pin_manifest": {
+          "manifest": "decomp/experiments/action-dispatch-20261117/validation-inputs.json",
+          "sha256": "1161812565d9e034db38cf89c8484e560a5b1892ad179a979cc36aaa8c5c3d80",
+          "count": 57
+        },
+        "checkpoint": "tooling124",
+        "compiler_invocations": 0,
+        "source_credit": 0,
+        "scope": "Declared carrier paths, loaded helper pins and checkpoint pin contract only"
+      }
+    },
+    {
+      "case": "original-incomplete-helper-pins",
+      "expected": "missing_helper_pins",
+      "outcome": "missing_helper_pins",
+      "seconds": 0.2835097000024689,
+      "detail": "decomp/experiments/3ds-import-49/build.py, decomp/experiments/3ds-material-50/build.py, decomp/experiments/3ds-mesh-51/build.py, decomp/experiments/3ds-payload-48/build.py, decomp/experiments/3ds-support-47/build.py, decomp/experiments/3ds-support-47/contracts.py, decomp/experiments/fast-classes-103/build.py, decomp/experiments/md2-model-52/build.py, decomp/experiments/model-assets-55/build.py, decomp/experiments/model-formats-53/build.py, decomp/experiments/model-formats-53/rtti.py, decomp/experiments/regex-62/bitset_finally.py, decomp/experiments/render-settings-62/native_bounds.py, decomp/experiments/save-replay-18/metadata_contract.py, decomp/experiments/save-replay-19/case_finally.py, decomp/experiments/script-api-58/build.py, decomp/experiments/synedit-78/build.py",
+      "result": null
+    },
+    {
+      "case": "incompatible-checkpoint-pin-contract",
+      "expected": "checkpoint_pin_contract",
+      "outcome": "checkpoint_pin_contract",
+      "seconds": 0.4367975999994087,
+      "detail": "Verifier absent from its pinned inputs",
+      "result": null
+    },
+    {
+      "case": "original-forward-slash-path",
+      "expected": "dcc_path_separator",
+      "outcome": "dcc_path_separator",
+      "seconds": 0.0003460000007180497,
+      "detail": "Use backslashes in Delphi in paths",
+      "result": null
+    }
+  ],
+  "accepted_preparation_seconds": {
+    "median": 0.5398943000000145,
+    "minimum": 0.5068032999988645,
+    "maximum": 0.5831070999993244
+  },
+  "compiler_invocations": 0,
+  "producer_invocations": 0,
+  "source_credit": 0,
+  "pinned_inputs_unchanged": true,
+  "tool_sha256": "860629cd68cf7d2b869c1b0de525ccce39999a9bf3c3f2cf2cecfac8460a93fa",
+  "recipe_sha256": "368fe9274da49e6d717d74c44ddf71e965c89630e0a20e0d74e85c0968bef4fa",
+  "pilot_sha256": "c82b3aa8539064e8485184d549dc662fd65f1b6c9a79a4cc010bc4138d9b4c24",
+  "limitations": [
+    "Replay of known failures, no fresh recovery-throughput comparison.",
+    "Imported helper closure only; later runtime loads require explicit pins and full proof.",
+    "Pin compatibility does not certify whole-tree checkpoint readiness.",
+    "Source path replay uses an isolated copied fixture; frozen source and pins remain untouched."
+  ]
+}

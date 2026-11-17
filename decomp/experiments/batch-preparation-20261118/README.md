@@ -1,0 +1,109 @@
+# Small-batch preparation preflight
+
+The first increment of the [measured batch follow-up](../action-dispatch-results-20261118/README.md)
+is implemented in [prepare.py](prepare.py). It checks explicit-unit Delphi library
+carriers before a compiler attempt. The current action-dispatch recipe reuses the
+carrier layout and frozen inputs that passed the full checkpoint.
+
+## Run before a producer
+
+From the repository root, under the current maintenance or batch claim:
+
+```powershell
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/batch-preparation-20261118/prepare.py check --recipe decomp/experiments/batch-preparation-20261118/action-dispatch.json
+if ($LASTEXITCODE -ne 0) { throw 'Preparation refused; inspect the diagnostic before compiling' }
+```
+
+Only after a successful check, run the selected producer through the existing
+guarded workflow. Keep its inputs unchanged between the two commands. The
+producer still performs its own fresh checks; this preflight is not a reusable
+proof certificate. `check` returns exit code 2 on refusal and prints a compact
+summary by default. Add `--format json` for complete diagnostics and timings.
+
+The helper checks:
+
+- The DPR and explicitly declared unit sources match the recipe and pinned
+  hashes. Relative source paths resolve in the same preserved directory layout;
+  forward slashes in Delphi `in` paths are refused before compilation.
+- All pinned inputs exist, have the expected hashes and use safe, unlinked
+  repository-relative paths. Missing, escaped, drive-relative and alternate-data
+  stream paths are refused.
+- Loaded repository helper files appear in the pin inventory. An isolated
+  import follows module objects, function globals/defaults/closures and class
+  methods/properties, including helpers absent from `sys.modules`.
+- The selected checkpoint's **actual pin checker** accepts the chosen verifier
+  and the same manifest. Each checker runs in a separate process to prevent
+  versioned adapters from contaminating another route. The tooling124 contract
+  verifies the materialized reference EXE against committed baseline provenance.
+- Pinned files retain their hashes after inspection.
+
+Imports never call the verifier's main/producer. External process launches during
+imports are refused. The tool reads trusted repository verifier code; it does not
+provide a sandbox for arbitrary third-party Python. No compiler is invoked.
+
+## Recipes and supported scope
+
+Use [action-dispatch.json](action-dispatch.json) as the small recipe example:
+verifier, pin manifest/base, checkpoint route, compiler-profile label, DPR and
+declared sources. Repository-root and `decomp`-relative pin inventories are
+recognized, but the chosen checkpoint must independently support that exact
+verifier/inventory contract. The initial routes are Process123 and tooling124.
+An unsupported new root-relative verifier is refused; this tool does not grant
+it an exception to checkpoint policy.
+
+For a new batch, prepare its source and input inventory first. The checkpoint
+pin contract uses committed HEAD paths; untracked or merely staged new
+sources/verifiers/manifests receive a refusal. Dirty-content/full-tree readiness
+still belongs to the aggregate checkpoint. To inspect an imported helper inventory separately:
+
+```powershell
+& .local/recovery310/Scripts/python.exe decomp/experiments/batch-preparation-20261118/prepare.py inventory --verifier decomp/experiments/action-dispatch-20261117/validate.py
+```
+
+Its `files` map is a helper inventory for review, not a replacement for a complete
+proof manifest. Native images, metadata, compiler libraries, source files and
+inputs loaded only during production still need their existing explicit pins
+and verification. This increment inspects the **loaded helper closure**, not
+every possible later execution path. It never rewrites a frozen pin manifest.
+
+Supported carriers use the established `d7-save-closure-no-carrier-assert-literals-v1`
+profile and one explicit `uses Unit in 'relative\path.pas'` clause. Conditional
+DPR directives and implicit unit/DCU search are refused as unsupported instead
+of guessed. This is a bounded path check, not a Pascal syntax checker or compiler.
+The recipe's profile label does not replace the producer's compiler/profile checks.
+
+`READY` covers these preparation checks only. It does not prove native identity,
+ABI/layout, interval ownership, accepted status, whole-tree checkpoint policy,
+catalog freshness, installation or runtime behavior. Claims and full proofs
+remain necessary. Layout inspection and finalization preflight are the next
+separate increments.
+
+## Validation and measured pilot
+
+**17 targeted regression tests passed**, including source-path failures, missing
+or changed source pins, unregistered from-import dependencies, property accessors,
+process-launch refusal, original missing helper pins, checkpoint-route isolation
+and rejection of staged-but-uncommitted new inputs.
+An initial regression run caught the Windows rooted-path case; it was corrected
+before the final suite and pilot.
+
+[Eight saved pilot trials](pilot-results.json) used the already completed batch:
+
+| Case | Result |
+| --- | --- |
+| Current preparation, five repetitions | Passed; median **0.540 s**, range 0.507–0.583 s |
+| Original input manifest | Refused: 17 loaded helpers missing from pins |
+| Earlier checkpoint pin contract | Refused before producer execution |
+| Original forward-slash source path, isolated copy | Refused before compilation |
+
+Every trial used zero compiler/producer invocations and added zero source bytes.
+All 57 original inputs stayed unchanged. The replay demonstrates early detection
+of known failures; it does not measure a recovery-throughput speedup or predict
+time saved on an unseen batch. The successful full-EXE checkpoint of the prior
+source tree was not rerun: this increment adds an independent preparation tool
+and leaves installed source, shared checkers, frozen proofs and build inputs alone.
+
+Reproduce tests through guarded `run` using `test_prepare.py`. `pilot.py` writes
+an exclusive new `.local/preparation-pilot.json`; pass `--output-name trial-02.json`
+for another trial without overwriting evidence. Its output records input/tool
+hashes and observed times, including refused cases.

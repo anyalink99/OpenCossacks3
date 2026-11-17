@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "verifier": "decomp/experiments/action-dispatch-20261117/validate.py",
+  "pins": {
+    "path": "decomp/experiments/action-dispatch-20261117/validation-inputs.json",
+    "base": "repository"
+  },
+  "checkpoint": "tooling124",
+  "carrier": {
+    "profile": "d7-save-closure-no-carrier-assert-literals-v1",
+    "entry": "decomp/recovered/pascal-action-dispatch/ActionDispatch.dpr",
+    "sources": [
+      "decomp/recovered/pascal-action-dispatch/ActionDispatch.dpr",
+      "decomp/recovered/pascal-fast-classes-103/Classes.pas"
+    ]
+  }
+}

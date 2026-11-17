@@ -1,5 +1,11 @@
 # Прогресс восстановления
 
+18 ноября, tooling: реализован [preparation preflight небольших library batches](decomp/experiments/batch-preparation-20261118/README.md).
+17 tests и8 replay trials пройдены; известные ошибки путей, helper pins и checkpoint
+pin contract обнаруживаются до компиляции. Медиана успешной проверки0,540s;
+нового source credit и доказанного ускорения recovery нет. Следующие отдельные
+шаги — layout evidence из carrier и finalization preflight.
+
 18 ноября, локально: [TBasicAction event dispatch](decomp/recovered/pascal-action-dispatch/README.md)
 добавляет 2 тела /52 полных indexed bytes в основной mixed-проект.
 Текущий установленный объём: **1 137 836 /5 768 048 = 19,726534869%**.

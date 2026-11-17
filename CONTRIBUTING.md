@@ -22,6 +22,12 @@ Codex CLI работает с установленными локальными 
 
 ## Продуктивность восстановления
 
+Для небольших library batches доступен [preparation preflight](decomp/experiments/batch-preparation-20261118/README.md):
+до компиляции проверяет явные пути unit-файлов, loaded helper pins и совместимость
+pin manifest с выбранным checkpoint. Отказ не разрешает запуск producer; `READY`
+не заменяет native/ABI/ownership proofs и общий checkpoint. Начальный recipe —
+проверенная пара TBasicAction; другие схемы требуют явной поддержки.
+
 Версионированный маршрут [Process123](decomp/experiments/validation-process-123/README.md)
 добавляет ранний preflight, точное возобновление проверок, однократный producer,
 краткую диагностику и измеряемый пул owned workers. Обычный
