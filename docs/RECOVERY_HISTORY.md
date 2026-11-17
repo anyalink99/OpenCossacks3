@@ -9,6 +9,15 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 program preparation — исследование, без зачёта
+
+[705-байтовый проход](../decomp/experiments/tx64-program-prepare-20261117/README.md)
+разобран статически, две source-пробы705/706 байт не прошли строгий proof.
+Черновики вынесены из recovered; установленных исходников и прироста ledger нет.
+Сохранены native ownership/CFG/callee witnesses, обе причины отказа и полный
+финальный архив. Существующий A4/A5 copy checker переиспользован без изменения.
+Следующий связанный участок — массив команд, вставка, валидация и копирование.
+
 ## TX64 scalar widths и address reset — 17 ноября 2026, локально
 
 [Width/address support](../decomp/experiments/tx64-widths-20261117/README.md)
