@@ -1,0 +1,136 @@
+{
+  "claim": "Additional complete Pascal Geometry bodies with fresh MAP/CFG/ABI/relocation/replay proof; native dependencies retain ownership.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GeometryCatalogProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "7e1c3b37e122f4137a5bf75c643879a8cdb0eda73c1d96234e5deec92ea8507c",
+      "file_offset": 660764,
+      "indexed_bytes": 18,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7e1c3b37e122f4137a5bf75c643879a8cdb0eda73c1d96234e5deec92ea8507c",
+        "compiled_va": 4226776,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "7e1c3b37e122f4137a5bf75c643879a8cdb0eda73c1d96234e5deec92ea8507c",
+        "native_va": 4858140,
+        "patches": [],
+        "schema": 1,
+        "size": 18
+      },
+      "name": "TexPointMake_004A211C",
+      "size": 18,
+      "unit": "VectorGeometry",
+      "va": 4858140
+    },
+    {
+      "baseline_sha256": "50facaa3e0677c04013359208b44de450c56837622e909b735942bcd8ef1966b",
+      "file_offset": 675036,
+      "indexed_bytes": 36,
+      "instructions": 18,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "77b2b3275e56e0ca92a82c8ce31f98d821d8e6d93c2fe72760034c63bf3fded0",
+        "compiled_va": 4241916,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          6,
+          2,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "50facaa3e0677c04013359208b44de450c56837622e909b735942bcd8ef1966b",
+        "native_va": 4872412,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4241996,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3c000000",
+            "native_target": 4872492,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4241952,
+            "dependency": null,
+            "evidence": "typed_symbol_span_4",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "00594a00",
+            "native_target": 4872448,
+            "offset": 22,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "name": "PointIsInHalfSpace_004A58DC",
+      "size": 36,
+      "unit": "VectorGeometry",
+      "va": 4872412
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "geometry-more-2006-20261117",
+  "origin": "recovered_pascal",
+  "output_image": "GeometryCatalogProbe.dll",
+  "source_directory": "pascal-glscene-math/2006",
+  "sources": [
+    {
+      "path": "pascal-glscene-math/2006/VectorGeometry.pas",
+      "sha256": "641940e1b05b13b7afbcd176bd15d6e58a294194ccae2151ad7a79bf02eb1224"
+    },
+    {
+      "path": "pascal-glscene-math/2006/VectorTypes.pas",
+      "sha256": "a860daa09e8f6d399b665ecee7d86f30437d0b4b3032c6fb8751677edd39b2e4"
+    },
+    {
+      "path": "pascal-glscene-math/2006/GLScene.inc",
+      "sha256": "83053bda3fef24df728c7e2f90aeb8acc7f989b9cf01fae40bc15e09f748b43c"
+    },
+    {
+      "path": "pascal-glscene-math/2006/GeometryCatalogProbe.dpr",
+      "sha256": "4a336410e103419c0da0c51c9a9c40f799d08de46dac2a031f07071b6a072106"
+    }
+  ]
+}

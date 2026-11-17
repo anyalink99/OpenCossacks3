@@ -1,0 +1,608 @@
+[
+  {
+    "va": 4858140,
+    "size": 18,
+    "label": "2006",
+    "unit": "VectorGeometry",
+    "symbol": "VectorGeometry.TexPointMake",
+    "compiled_va": 4226776,
+    "map_key": [
+      1,
+      "VectorGeometry.TexPointMake",
+      0
+    ],
+    "source_lines": [
+      1459,
+      1467
+    ],
+    "prototype": "function TexPointMake(const s, t : Single) : TTexPoint;",
+    "boundaries": []
+  },
+  {
+    "va": 4858160,
+    "size": 18,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.TexPointMake",
+    "compiled_va": 4226776,
+    "map_key": [
+      1,
+      "Geometry.TexPointMake",
+      0
+    ],
+    "source_lines": [
+      1375,
+      1383
+    ],
+    "prototype": "function TexPointMake(const s, t : Single) : TTexPoint;",
+    "boundaries": []
+  },
+  {
+    "va": 4858224,
+    "size": 24,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.SetAffineVector",
+    "compiled_va": 4226840,
+    "map_key": [
+      1,
+      "Geometry.SetAffineVector",
+      0
+    ],
+    "source_lines": [
+      1401,
+      1410
+    ],
+    "prototype": "procedure SetAffineVector(var v : TAffineVector; const x, y, z : Single); overload;",
+    "boundaries": []
+  },
+  {
+    "va": 4858248,
+    "size": 24,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.AffineVectorMake",
+    "compiled_va": 4226796,
+    "map_key": [
+      1,
+      "Geometry.AffineVectorMake",
+      0
+    ],
+    "source_lines": [
+      1383,
+      1392
+    ],
+    "prototype": "function AffineVectorMake(const x, y, z : Single) : TAffineVector; overload;",
+    "boundaries": []
+  },
+  {
+    "va": 4858292,
+    "size": 17,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.SetVector",
+    "compiled_va": 4226888,
+    "map_key": [
+      1,
+      "Geometry.SetVector",
+      1
+    ],
+    "source_lines": [
+      1419,
+      1428
+    ],
+    "prototype": "procedure SetVector(var v : TAffineVector; const vSrc : TVector);",
+    "boundaries": []
+  },
+  {
+    "va": 4858584,
+    "size": 26,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.MakePoint",
+    "compiled_va": 4227212,
+    "map_key": [
+      1,
+      "Geometry.MakePoint",
+      1
+    ],
+    "source_lines": [
+      1536,
+      1546
+    ],
+    "prototype": "procedure MakePoint(var v : TVector; const av : TAffineVector);",
+    "boundaries": [
+      {
+        "kind": "typed_constant",
+        "symbol": "Geometry.cOne",
+        "type": "Single",
+        "size": 4,
+        "compiled_va": 4260824,
+        "native_va": 9391124,
+        "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      }
+    ]
+  },
+  {
+    "va": 4864584,
+    "size": 57,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.RotateVector",
+    "compiled_va": 4233812,
+    "map_key": [
+      1,
+      "Geometry.RotateVector",
+      0
+    ],
+    "source_lines": [
+      4455,
+      4465
+    ],
+    "prototype": "procedure RotateVector(var vector : TVector; const axis : TAffineVector; angle: Single);",
+    "boundaries": [
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.CreateRotationMatrix",
+        "compiled_va": 4235160,
+        "native_va": 4865844
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.VectorTransform",
+        "compiled_va": 4237156,
+        "native_va": 4868116
+      }
+    ]
+  },
+  {
+    "va": 4864708,
+    "size": 57,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.RotateVector",
+    "compiled_va": 4233872,
+    "map_key": [
+      1,
+      "Geometry.RotateVector",
+      1
+    ],
+    "source_lines": [
+      4465,
+      4475
+    ],
+    "prototype": "procedure RotateVector(var vector : TVector; const axis : TVector; angle : Single); overload;",
+    "boundaries": [
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.CreateRotationMatrix",
+        "compiled_va": 4235160,
+        "native_va": 4865844
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.VectorTransform",
+        "compiled_va": 4237156,
+        "native_va": 4868116
+      }
+    ]
+  },
+  {
+    "va": 4871764,
+    "size": 69,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.CalcPlaneNormal",
+    "compiled_va": 4241148,
+    "map_key": [
+      1,
+      "Geometry.CalcPlaneNormal",
+      0
+    ],
+    "source_lines": [
+      5541,
+      5553
+    ],
+    "prototype": "function CalcPlaneNormal(const p1, p2, p3 : TAffineVector) : TAffineVector;",
+    "boundaries": [
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.VectorSubtract",
+        "compiled_va": 4228248,
+        "native_va": 4859168
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.VectorSubtract",
+        "compiled_va": 4228248,
+        "native_va": 4859168
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.VectorCrossProduct",
+        "compiled_va": 4230200,
+        "native_va": 4860728
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.NormalizeVector",
+        "compiled_va": 4232032,
+        "native_va": 4862604
+      }
+    ]
+  },
+  {
+    "va": 4871980,
+    "size": 44,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.PlaneMake",
+    "compiled_va": 4241364,
+    "map_key": [
+      1,
+      "Geometry.PlaneMake",
+      0
+    ],
+    "source_lines": [
+      5577,
+      5585
+    ],
+    "prototype": "function PlaneMake(const point, normal : TAffineVector) : THmgPlane;",
+    "boundaries": [
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.VectorDotProduct",
+        "compiled_va": 4229784,
+        "native_va": 4860368
+      }
+    ]
+  },
+  {
+    "va": 4872024,
+    "size": 44,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.PlaneMake",
+    "compiled_va": 4241408,
+    "map_key": [
+      1,
+      "Geometry.PlaneMake",
+      1
+    ],
+    "source_lines": [
+      5585,
+      5593
+    ],
+    "prototype": "function PlaneMake(const point, normal : TVector) : THmgPlane;",
+    "boundaries": [
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.VectorDotProduct",
+        "compiled_va": 4229784,
+        "native_va": 4860368
+      }
+    ]
+  },
+  {
+    "va": 4872412,
+    "size": 36,
+    "label": "2006",
+    "unit": "VectorGeometry",
+    "symbol": "VectorGeometry.PointIsInHalfSpace",
+    "compiled_va": 4241916,
+    "map_key": [
+      1,
+      "VectorGeometry.PointIsInHalfSpace",
+      1
+    ],
+    "source_lines": [
+      5875,
+      5882
+    ],
+    "prototype": "function PointIsInHalfSpace(const point, planePoint, planeNormal : TAffineVector) : Boolean;",
+    "boundaries": [
+      {
+        "kind": "same_batch_callee",
+        "symbol": "VectorGeometry.PointPlaneDistance",
+        "compiled_va": 4241996,
+        "native_va": 4872492
+      },
+      {
+        "kind": "source_typed_adjacent_literal",
+        "type": "Single",
+        "value": 0,
+        "size": 4,
+        "compiled_va": 4241952,
+        "native_va": 4872448,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    ]
+  },
+  {
+    "va": 4872452,
+    "size": 36,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.PointIsInHalfSpace",
+    "compiled_va": 4241584,
+    "map_key": [
+      1,
+      "Geometry.PointIsInHalfSpace",
+      0
+    ],
+    "source_lines": [
+      5659,
+      5666
+    ],
+    "prototype": "function PointIsInHalfSpace(const point, planePoint, planeNormal : TVector) : Boolean;",
+    "boundaries": [
+      {
+        "kind": "same_batch_callee",
+        "symbol": "Geometry.PointPlaneDistance",
+        "compiled_va": 4241624,
+        "native_va": 4872532
+      },
+      {
+        "kind": "source_typed_adjacent_literal",
+        "type": "Single",
+        "value": 0,
+        "size": 4,
+        "compiled_va": 4241620,
+        "native_va": 4872488,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    ]
+  },
+  {
+    "va": 4872492,
+    "size": 38,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.PointPlaneDistance",
+    "compiled_va": 4241664,
+    "map_key": [
+      1,
+      "Geometry.PointPlaneDistance",
+      1
+    ],
+    "source_lines": [
+      5673,
+      5682
+    ],
+    "prototype": "function PointPlaneDistance(const point, planePoint, planeNormal : TAffineVector) : Single;",
+    "boundaries": []
+  },
+  {
+    "va": 4872532,
+    "size": 38,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.PointPlaneDistance",
+    "compiled_va": 4241624,
+    "map_key": [
+      1,
+      "Geometry.PointPlaneDistance",
+      0
+    ],
+    "source_lines": [
+      5666,
+      5673
+    ],
+    "prototype": "function PointPlaneDistance(const point, planePoint, planeNormal : TVector) : Single;",
+    "boundaries": []
+  },
+  {
+    "va": 4874508,
+    "size": 185,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.EulerToQuat",
+    "compiled_va": 4244820,
+    "map_key": [
+      1,
+      "Geometry.EulerToQuat",
+      0
+    ],
+    "source_lines": [
+      6099,
+      6113
+    ],
+    "prototype": "function EulerToQuat(const X, Y, Z: Single; eulerOrder: TEulerOrder) : TQuaternion;",
+    "boundaries": [
+      {
+        "kind": "typed_constant",
+        "symbol": "Geometry.XVector",
+        "type": "TAffineVector",
+        "size": 12,
+        "compiled_va": 4260528,
+        "native_va": 9390696,
+        "sha256": "480376c6bf738a0227f2bbf2b3506b7cde209152c0ba9a9077e5527169eb292e"
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.QuaternionFromAngleAxis",
+        "compiled_va": 4244596,
+        "native_va": 4874396
+      },
+      {
+        "kind": "typed_constant",
+        "symbol": "Geometry.cOrder",
+        "type": "array [0..5] of array [1..3] of Byte",
+        "size": 18,
+        "compiled_va": 4260832,
+        "native_va": 9391128,
+        "sha256": "72c2c866475c6c25bfeb6dbeb5775a11db3afeb7523319d78abadeace4cfc6c9"
+      },
+      {
+        "kind": "typed_constant",
+        "symbol": "Geometry.YVector",
+        "type": "TAffineVector",
+        "size": 12,
+        "compiled_va": 4260540,
+        "native_va": 9390708,
+        "sha256": "3695fc5961dab4c804313662c5662248a3536224fb1dd93f8fb23304c437ff0c"
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.QuaternionFromAngleAxis",
+        "compiled_va": 4244596,
+        "native_va": 4874396
+      },
+      {
+        "kind": "typed_constant",
+        "symbol": "Geometry.ZVector",
+        "type": "TAffineVector",
+        "size": 12,
+        "compiled_va": 4260552,
+        "native_va": 9390720,
+        "sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e"
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.QuaternionFromAngleAxis",
+        "compiled_va": 4244596,
+        "native_va": 4874396
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.QuaternionMultiply",
+        "compiled_va": 4243668,
+        "native_va": 4873836
+      },
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.QuaternionMultiply",
+        "compiled_va": 4243668,
+        "native_va": 4873836
+      }
+    ]
+  },
+  {
+    "va": 4877180,
+    "size": 37,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.MinFloat",
+    "compiled_va": 4248708,
+    "map_key": [
+      1,
+      "Geometry.MinFloat",
+      3
+    ],
+    "source_lines": [
+      7201,
+      7210
+    ],
+    "prototype": "function MinFloat(const v1, v2 : Single) : Single;",
+    "boundaries": []
+  },
+  {
+    "va": 4877220,
+    "size": 70,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.MinFloat",
+    "compiled_va": 4248856,
+    "map_key": [
+      1,
+      "Geometry.MinFloat",
+      6
+    ],
+    "source_lines": [
+      7232,
+      7241
+    ],
+    "prototype": "function MinFloat(const v1, v2 : Extended) : Extended;",
+    "boundaries": []
+  },
+  {
+    "va": 4877292,
+    "size": 37,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.MaxFloat",
+    "compiled_va": 4249728,
+    "map_key": [
+      1,
+      "Geometry.MaxFloat",
+      4
+    ],
+    "source_lines": [
+      7344,
+      7353
+    ],
+    "prototype": "function MaxFloat(const v1, v2 : Single) : Single;",
+    "boundaries": []
+  },
+  {
+    "va": 4877332,
+    "size": 70,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.MaxFloat",
+    "compiled_va": 4249820,
+    "map_key": [
+      1,
+      "Geometry.MaxFloat",
+      6
+    ],
+    "source_lines": [
+      7362,
+      7371
+    ],
+    "prototype": "function MaxFloat(const v1, v2 : Extended) : Extended;",
+    "boundaries": []
+  },
+  {
+    "va": 4877692,
+    "size": 23,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.MaxXYZComponent",
+    "compiled_va": 4251096,
+    "map_key": [
+      1,
+      "Geometry.MaxXYZComponent",
+      0
+    ],
+    "source_lines": [
+      7642,
+      7649
+    ],
+    "prototype": "function MaxXYZComponent(const v : TVector) : Single; overload;",
+    "boundaries": [
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.MaxFloat",
+        "compiled_va": 4249892,
+        "native_va": 4877404
+      }
+    ]
+  },
+  {
+    "va": 4877716,
+    "size": 23,
+    "label": "2003",
+    "unit": "Geometry",
+    "symbol": "Geometry.MaxXYZComponent",
+    "compiled_va": 4251120,
+    "map_key": [
+      1,
+      "Geometry.MaxXYZComponent",
+      1
+    ],
+    "source_lines": [
+      7649,
+      7656
+    ],
+    "prototype": "function MaxXYZComponent(const v : TAffineVector): Single; overload;",
+    "boundaries": [
+      {
+        "kind": "accepted_callee",
+        "symbol": "Geometry.MaxFloat",
+        "compiled_va": 4249892,
+        "native_va": 4877404
+      }
+    ]
+  }
+]

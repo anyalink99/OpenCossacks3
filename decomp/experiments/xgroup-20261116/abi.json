@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "unit": "XGroup",
+  "basis": "Pinned native disassembly at each listed VA, incoming calls, Delphi 7 register ABI and referenced native class layouts",
+  "native_layout": {
+    "TXGroup_bytes": 432,
+    "TXGroups_bytes": 28,
+    "group_offsets_hex": {
+      "Formation": "14", "StateMachine": "18", "Position": "48", "TargetPosition": "64",
+      "RandomOffset": "98", "CollectingIndex": "A8", "CancelCollecting": "BA",
+      "Rows": "E4", "LastCalcTime": "110", "RandomOffsetDirty": "15C"
+    },
+    "groups_context_offset_hex": "18"
+  },
+  "bindings": {
+    "StateMachineClass": "Global class-reference cell 0086245C contains the TXStateMachine VMT 008624A8; constructor 00862740 and SetValue 00863EB8 are native dependencies.",
+    "PlayerNative": "Accepted native TXGroup player/context accessor at 007B049C.",
+    "DateTimeManagerNative": "Native context accessor at 0078E3DC.",
+    "StopCollectingNative": "Native collecting method at 007BFEC4.",
+    "UpdateNative": "Native state machine method at 00863984.",
+    "GetRows": "Native formation helper at 007C2238.",
+    "HistoryCount": "Native history count at 007B5424.",
+    "HistoryPoint": "Native history point at 007B52EC; caller supplies output vector in ECX.",
+    "CentralPosition": "Native central-position method at 007B40C4; caller supplies output vector in EDX.",
+    "managed_string": "System.@LStrAsg at 00405454 and @LStrClr at 00405400 preserve Delphi AnsiString assignment semantics."
+  },
+  "ownership": "All object class declarations are partial borrowed views. Do not allocate, copy as owners or free them. Caller owns output vectors and AnsiString destination. Native constructor, VMT, formation, history and state machine behavior remain native dependencies.",
+  "deferred": [
+    {"va": "007BEAC4", "reason": "AbsoluteHeight register allocation differed after one correction."},
+    {"va": "007BEAEC", "reason": "AbsoluteWidth register allocation differed after one correction."},
+    {"va": "007B4F3C", "reason": "RotateSourceVector ABI/call shape differed after one correction."}
+  ]
+}

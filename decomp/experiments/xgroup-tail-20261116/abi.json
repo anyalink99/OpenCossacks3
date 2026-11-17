@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "unit": "XGroup",
+  "basis": "Native bodies 007BFD2C-007BFD35 and 007B5CB0-007B5CDA, complete RET-bounded CFG, caller and Delphi 7 stack Single ABI",
+  "layout": "Borrowed TXGroup member-list pointer at +10. SignedUnit takes Single at [EBP+8] and returns Single in ST(0).",
+  "bindings": "Member-list count accessor 0089DF38; original zero Single at 007B5CDC. The fresh compiler's zero literal must match all four original bytes and is relocated only as read-only data.",
+  "ownership": "Group and member list are native-owned borrowed objects; source forwards the count call and never allocates, copies as owner, or frees either object. The zero literal is data and receives no code-byte credit."
+}

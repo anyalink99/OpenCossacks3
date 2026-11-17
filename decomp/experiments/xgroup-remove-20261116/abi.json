@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "unit": "XGroup",
+  "basis": "Pinned native disassembly at 007B1DF0 and callers 007B1DD0, 007B1ED0, 007B1F20; Delphi 7 register ABI and independent object layout",
+  "native_va": "007B1DF0",
+  "native_bytes": 221,
+  "layout": "Borrowed TXGroup size 432 with Members+10, Formation+14, ActiveCount+148, LastTime+14C, Flagman+164, selected members+188/+18C, TotalWeight+19C. Member Owner+AC, Visual+CC and Weight+158; Visual flag+48. GameRoot class reference is held indirectly at 008FC414, current time Double at +E0.",
+  "bindings": "GameRoot context accessor 00710260, context unregister 0076935C, formation removal 007C1608, native member-list delete 0089DE54 and group reset-member 007BFE68. These remain native dependencies and receive no source credit.",
+  "ownership": "Group, member, visual, list, formation, context and game root are borrowed views. Native list deletion and unregister methods retain lifetime duties. Source clears borrowed references and updates counts and time without allocating or freeing objects."
+}

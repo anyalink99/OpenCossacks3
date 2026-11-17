@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "unit": "XGroup",
+  "basis": "Pinned native disassembly and Delphi 7 Classes.TCollection source in decomp/reference/delphi7/Source/Rtl/Common/Classes.pas; native class reference, class size and caller ABI",
+  "layout": "TXGroups is a 28-byte TCollection descendant with Context at +18. TXGroup item is 432 bytes; the source item extends TCollectionItem to that size as a borrowed view. No object allocation or destruction is installed by this batch.",
+  "bindings": {
+    "collection": "TCollection.GetItem 00425DE4, Add 00425C6C, GetCount 00425DDC and System.@AsClass 00404730 are unchanged Delphi RTL dependencies.",
+    "item_class": "Native class-reference cell 007AF5E8 contains TXGroup VMT 007AF634. The verifier binds the fresh carrier TGroupItem class cell to that native cell after checking the pointer. Source item size is 432 bytes.",
+    "tick": "Group item ExecuteTick at 007B0518 is a native dependency. ExecuteTick iterates Count and uses source GroupAt 007C00F0."
+  },
+  "ownership": "TGroups and TGroupItem source declarations are borrowed native views. The native collection owns items, their VMT and destruction; GroupAt returns a borrowed item. No item or collection constructor is installed here.",
+  "deferred": [
+    {"va": "007C0084", "reason": "Constructor has an exception-frame shape rejected by the current complete CFG binder; requires dedicated frame proof."},
+    {"va": "007B521C", "reason": "Track-point insertion remained one byte different after modeling a persistent world-root local."}
+  ]
+}

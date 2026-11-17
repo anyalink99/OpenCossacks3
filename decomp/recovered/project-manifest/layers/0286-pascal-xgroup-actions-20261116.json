@@ -1,0 +1,225 @@
+{
+  "claim": "Exact XGroup state and formation bodies; aggregate full image and behavior are separate obligations",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "XGroupActionsProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "ef8453b4ecc22c23901d517aaac36e03dc6ecbcafef99b103d5a520c383a91e2",
+      "file_offset": 3884396,
+      "indexed_bytes": 36,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c977278fd429061b7f3f61b2f9fe6a6305a33aa131650d45c115276c13c8382a",
+        "compiled_va": 4207904,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          5,
+          2,
+          2,
+          6,
+          5,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "ef8453b4ecc22c23901d517aaac36e03dc6ecbcafef99b103d5a520c383a91e2",
+        "native_va": 8081772,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4216416,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "14238600",
+            "native_target": 8790804,
+            "offset": 7,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207840,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "28010b00",
+            "native_target": 8802980,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207896,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cd930e00",
+            "native_target": 9037144,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_symbol": "XGroupActionsRecovered.TGroup.AddAction",
+      "name": "TGroup.AddAction",
+      "size": 36,
+      "unit": "XGroupActionsRecovered",
+      "va": 8081772
+    },
+    {
+      "baseline_sha256": "2444d27146a89061cd7c310b2a80df81ec9809a5cbcc4ad02ef97e07aed76af4",
+      "file_offset": 3884504,
+      "indexed_bytes": 53,
+      "instructions": 27,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5285c6767cc4abada7af00804fe16f796cdbf60c8ee0b204038bb7ead0706620",
+        "compiled_va": 4207940,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          6,
+          3,
+          1,
+          4,
+          2,
+          3,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "2444d27146a89061cd7c310b2a80df81ec9809a5cbcc4ad02ef97e07aed76af4",
+        "native_va": 8081880,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207977,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 8081917,
+            "offset": 27,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207990,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 8081930,
+            "offset": 34,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207981,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 8081921,
+            "offset": 36,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207990,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 8081930,
+            "offset": 40,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207900,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1e8f0e00",
+            "native_target": 9036072,
+            "offset": 46,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 53
+      },
+      "map_symbol": "XGroupActionsRecovered.TGroup.ActionRemove",
+      "name": "TGroup.ActionRemove",
+      "size": 53,
+      "unit": "XGroupActionsRecovered",
+      "va": 8081880
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "xgroup-actions-20261116",
+  "origin": "recovered_pascal",
+  "output_image": "XGroupActionsProbe.dll",
+  "source_directory": "pascal-xgroup-actions-20261116",
+  "sources": [
+    {
+      "path": "pascal-xgroup-actions-20261116/XGroupActionsProbe.dpr",
+      "sha256": "4bdc6c25859164d51a1d865aa1f5f30dd242b1106f216bb9068ec9aa7887a0e0"
+    },
+    {
+      "path": "pascal-xgroup-actions-20261116/XGroupActionsRecovered.pas",
+      "sha256": "4457627f67c97e9a8561b7ec16f43ecb6f85b833b60c3e35fb8bbb89d31aebfd"
+    }
+  ]
+}
