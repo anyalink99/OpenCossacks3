@@ -60,7 +60,7 @@ class Paths(unittest.TestCase):
             source.mkdir(parents=True)
             with aliases(['DCC32.EXE'], source, worker, common) as (_, cwd):
                 self.assertEqual(Path(cwd).resolve(), source)
-                self.assertEqual(Path(cwd).parent.parent, common / '.local')
+                self.assertTrue(Path(cwd).is_relative_to(common / '.local'))
 
     def test_canonical_cache_sibling_in_same_workspace(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -93,6 +93,22 @@ class Paths(unittest.TestCase):
             self.assertNotEqual(first[TRANSPORT], transport_inventory(before, root)[TRANSPORT])
             with self.assertRaisesRegex(ValueError, 'collision'):
                 transport_inventory(first, root)
+
+    def test_relative_uses_in_preserves_project_topology(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            project = root / 'canonical'
+            cwd = project / 'data' / 'variant'
+            cwd.mkdir(parents=True)
+            (project / 'project.json').write_bytes(b'{}')
+            dependency = project / 'scene' / 'variant'
+            dependency.mkdir(parents=True)
+            unit = dependency / 'GLObjects.pas'
+            unit.write_bytes(b'original-unit')
+            with aliases(['DCC32.EXE', '-U' + str(dependency)], cwd, root) as (_, short_cwd):
+                relative = Path(short_cwd) / '..' / '..' / 'scene' / 'variant' / 'GLObjects.pas'
+                self.assertEqual(relative.resolve(), unit)
+                self.assertEqual(relative.read_bytes(), b'original-unit')
 
 
 if __name__ == '__main__':

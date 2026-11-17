@@ -34,7 +34,7 @@ switches and the unchanged compiler/profile remain intact. Junctions live in a
 fresh owned .local directory of the shared Git workspace and only the junctions
 are removed after compilation. Both targets and alias locations are bounded to
 that workspace. Every invocation records the original/transported arguments and
-cwd in owned .local evidence. Eight focused path tests accompany the transport.
+cwd in owned .local evidence. Nine focused path tests accompany the transport.
 The original user roadmap path is restored verbatim from the initial snapshot
 and included in the fixed inherited-addition inventory.
 
@@ -46,3 +46,8 @@ The canonical builder independently authenticates the complete copied input set.
 The transport helper SHA256 is added to the canonical cache implementation
 inventory without replacing any historical entry. A helper change invalidates
 that cache context; the unchanged cache still authenticates all other inputs.
+
+Project-root junctions preserve the complete relative source hierarchy. Flat
+per-directory aliases were refused after reproducing a GLScene uses-in failure;
+the corrected topology compiled the unchanged historical probe successfully.
+A regression test checks the exact ../../scene/variant/GLObjects.pas pattern.

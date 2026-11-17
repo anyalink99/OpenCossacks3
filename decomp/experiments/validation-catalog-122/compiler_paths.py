@@ -65,14 +65,41 @@ def aliases(args, cwd, root, home_root=None):
         return str(links[target])
 
     try:
-        changed = list(args)
-        new_cwd = link(cwd)
-        for i, argument in enumerate(changed):
+        cwd = Path(cwd).resolve()
+        directories = []
+        for argument in args:
             if argument[:2] in ('-U', '-I', '-R'):
                 paths = argument[2:].split(';')
                 if any(not name for name in paths):
                     raise ValueError('Empty DCC search directory')
-                changed[i] = argument[:2] + ';'.join(link(Path(cwd) / name) for name in paths)
+                # The first -U directory is the authenticated stock DCU library.
+                selected = paths[1:] if argument.startswith('-U') else paths
+                directories.extend((cwd / name).resolve() for name in selected)
+        project = next((parent for parent in [cwd, *cwd.parents]
+                        if (parent / 'project.json').is_file()), None)
+        if project is None:
+            project = Path(os.path.commonpath([cwd, *directories]))
+            if project == cwd:
+                project = cwd.parent
+        project.relative_to(home_root)
+        anchor = Path(link(project))
+
+        def mapped(target):
+            target = Path(target).resolve()
+            if target.is_relative_to(project):
+                result = anchor / target.relative_to(project)
+            else:
+                result = Path(link(target))
+            if result.resolve() != target:
+                raise ValueError('DCC topology identity failed')
+            return str(result)
+
+        changed = list(args)
+        new_cwd = mapped(cwd)
+        for i, argument in enumerate(changed):
+            if argument[:2] in ('-U', '-I', '-R'):
+                changed[i] = argument[:2] + ';'.join(mapped(cwd / name)
+                    for name in argument[2:].split(';'))
         yield changed, new_cwd
     finally:
         for target, alias in links.items():
