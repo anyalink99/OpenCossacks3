@@ -41,6 +41,7 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
+    "decomp/experiments/ds-code-buffer-20261117/proof.json": "decomp/experiments/ds-code-buffer-20261117/verify.py",
     "decomp/experiments/ds-token-consumption-20261117/proof.json": "decomp/experiments/ds-token-consumption-20261117/verify.py",
     "decomp/experiments/environment-colours-62/edit-demo.json": "decomp/experiments/environment-colours-62/edit_demo.py",
     "decomp/experiments/environment-colours-62/proof.json": "decomp/experiments/environment-colours-62/verify.py",
@@ -352,6 +353,7 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
+    "decomp/experiments/ds-code-buffer-20261117/proof.json",
     "decomp/experiments/ds-token-consumption-20261117/proof.json",
     "decomp/experiments/environment-colours-62/edit-demo.json",
     "decomp/experiments/environment-colours-62/proof.json",
@@ -55786,6 +55788,63 @@
     {
       "indexed_ranges": [
         [
+          5370184,
+          5370270
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-code-buffer-20261117/proof.json",
+        "recovered/project.json:set296"
+      ],
+      "ranges": [
+        [
+          5370184,
+          5370270
+        ]
+      ],
+      "va": 5370184
+    },
+    {
+      "indexed_ranges": [
+        [
+          5370272,
+          5370301
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-code-buffer-20261117/proof.json",
+        "recovered/project.json:set296"
+      ],
+      "ranges": [
+        [
+          5370272,
+          5370301
+        ]
+      ],
+      "va": 5370272
+    },
+    {
+      "indexed_ranges": [
+        [
+          5370304,
+          5370341
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-code-buffer-20261117/proof.json",
+        "recovered/project.json:set296"
+      ],
+      "ranges": [
+        [
+          5370304,
+          5370341
+        ]
+      ],
+      "va": 5370304
+    },
+    {
+      "indexed_ranges": [
+        [
           5370396,
           5370422
         ]
@@ -56328,6 +56387,20 @@
         ]
       ],
       "va": 5371944
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/ds-code-buffer-20261117/proof.json",
+        "recovered/project.json:set296"
+      ],
+      "ranges": [
+        [
+          5372072,
+          5372163
+        ]
+      ],
+      "va": 5372072
     },
     {
       "indexed_ranges": [
@@ -209126,11 +209199,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.36351692113258,
-    "full_proved_bytes": 1138966,
-    "indexed_bytes": 1119881,
-    "outside_index_bytes": 19085,
-    "unique_bodies": 11018,
-    "unique_indexed_bodies": 10945
+    "byte_percentage": 37.36858822296913,
+    "full_proved_bytes": 1139209,
+    "indexed_bytes": 1120033,
+    "outside_index_bytes": 19176,
+    "unique_bodies": 11022,
+    "unique_indexed_bodies": 10948
   }
 }

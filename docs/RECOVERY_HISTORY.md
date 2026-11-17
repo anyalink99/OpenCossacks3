@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## ds executable buffers — 17 ноября 2026, локально
+
+[Партия владения буфером](../decomp/experiments/ds-code-buffer-20261117/README.md)
+добавила четыре тела /243 полных байта кода: 152 indexed и91 вне индекса.
+Восстановлены cache flush/protection, release, resize и shared VMT+54 setter.
+Внеиндексный setter установлен независимо по четырём VMT witnesses и полному
+CFG; переучёта уже принятого protection-policy helper нет. Свежие строгие
+proofs, Win32 import identities, четыре layout checks и пять targeted refusals
+пройдены. Native empty-install flow с неинициализированными locals сохранён;
+source-edit/runtime и общий EXE checkpoint нового дерева pending.
+
 ## ds token consumption — 17 ноября 2026, локально
 
 [Следующая связанная партия](../decomp/experiments/ds-token-consumption-20261117/README.md)

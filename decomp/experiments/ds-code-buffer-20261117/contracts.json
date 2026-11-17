@@ -1,0 +1,124 @@
+[
+  {
+    "ABI": "stdcall, no arguments, HANDLE result in EAX; named kernel32 import thunk.",
+    "import_name": "GetCurrentProcess",
+    "native_calls": [
+      {
+        "bytes": "e8ca90eeff",
+        "caller": 5370184,
+        "site": 5370213
+      },
+      {
+        "bytes": "e88790eeff",
+        "caller": 5370272,
+        "site": 5370280
+      },
+      {
+        "bytes": "e86290eeff",
+        "caller": 5370304,
+        "site": 5370317
+      }
+    ],
+    "prefix_sha256": "121de905efd718dccfd713165d8cfa60a129460af786c0d1d4cd30794a678f1c",
+    "prefix_size": 24,
+    "symbol": "Windows.GetCurrentProcess",
+    "va": 4227636
+  },
+  {
+    "ABI": "stdcall HANDLE, buffer pointer, byte count; BOOL result; named kernel32 import thunk.",
+    "import_name": "FlushInstructionCache",
+    "native_calls": [
+      {
+        "bytes": "e85c90eeff",
+        "caller": 5370184,
+        "site": 5370219
+      },
+      {
+        "bytes": "e81990eeff",
+        "caller": 5370272,
+        "site": 5370286
+      },
+      {
+        "bytes": "e8f48feeff",
+        "caller": 5370304,
+        "site": 5370323
+      }
+    ],
+    "prefix_sha256": "62a37da292608cf2e3525ea976180bee8bf75de9a14650e856f35892288fac79",
+    "prefix_size": 24,
+    "symbol": "Windows.FlushInstructionCache",
+    "va": 4227532
+  },
+  {
+    "ABI": "stdcall address, byte count, new protection, writable old-protection DWORD pointer; BOOL result; named kernel32 import thunk.",
+    "import_name": "VirtualProtect",
+    "native_calls": [
+      {
+        "bytes": "e8d792eeff",
+        "caller": 5370184,
+        "site": 5370232
+      }
+    ],
+    "prefix_sha256": "7cf8c603b96618b5474c4e968d9f7984608784311966d7cffd72bd61dab5194b",
+    "prefix_size": 24,
+    "symbol": "Windows.VirtualProtect",
+    "va": 4228180
+  },
+  {
+    "ABI": "stdcall DWORD milliseconds, here zero; SysUtils declares the kernel32 import, so its MAP identity differs from the other Windows imports.",
+    "import_name": "Sleep",
+    "native_calls": [
+      {
+        "bytes": "e8aa33efff",
+        "caller": 5370184,
+        "site": 5370249
+      }
+    ],
+    "prefix_sha256": "59067e006d6bb8183c8bf5e36204c842f812cb13ca2f83f05a84823928028496",
+    "prefix_size": 24,
+    "symbol": "SysUtils.Sleep",
+    "va": 4269368
+  },
+  {
+    "ABI": "EAX allocation pointer; Delphi runtime FreeMem entry from pinned System.pas and compiler ABI; no new memory-manager credit.",
+    "native_calls": [
+      {
+        "bytes": "e8f23ceeff",
+        "caller": 5370272,
+        "site": 5370293
+      }
+    ],
+    "prefix_sha256": "ab73a6911eea03d3193694eed3f1fa84c72c99d9d2723d3351945a74e7ee088e",
+    "prefix_size": 24,
+    "symbol": "System.@FreeMem",
+    "va": 4206252
+  },
+  {
+    "ABI": "EAX writable allocation-pointer cell, EDX requested size; Delphi runtime ReallocMem entry from pinned System.pas and compiler ABI.",
+    "native_calls": [
+      {
+        "bytes": "e8eb3ceeff",
+        "caller": 5370304,
+        "site": 5370332
+      }
+    ],
+    "prefix_sha256": "da3d45ec1aa836739a32ef5a9a00524ed1bf83ee66074053ca1d0068e4af9b70",
+    "prefix_size": 24,
+    "symbol": "System.@ReallocMem",
+    "va": 4206284
+  },
+  {
+    "ABI": "EAX result 0x40 PAGE_EXECUTE_READWRITE, already accepted 6-byte source body in set1; no duplicate credit.",
+    "native_calls": [
+      {
+        "bytes": "e871f8ffff",
+        "caller": 5372072,
+        "site": 5372106
+      }
+    ],
+    "prefix_sha256": "43fbd2f28443196979be9699c39d148374e2527ddd18601c533dbd5d902e16d5",
+    "prefix_size": 24,
+    "symbol": "DsCodeBuffer.CodeProtectionNative",
+    "va": 5370176
+  }
+]

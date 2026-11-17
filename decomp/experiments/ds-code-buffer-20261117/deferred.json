@@ -1,0 +1,7 @@
+[
+  {
+    "kind": "proof-binding-setup",
+    "reason": "Initial source matched body sizes and three bodies. Sleep mapped to SysUtils.Sleep while the other kernel32 wrappers map to Windows.*. Names were independently read from MAP and PE imports, then corrected. No source-code correction or checker relaxation.",
+    "source_changed": false
+  }
+]
