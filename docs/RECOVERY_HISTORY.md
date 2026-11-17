@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 scalar widths и address reset — 17 ноября 2026, локально
+
+[Width/address support](../decomp/experiments/tx64-widths-20261117/README.md)
+добавил четыре тела /220 полных байт с первой Pascal-пробы:192 байта
+индексированных инструкций и28 байт генерируемой inline jump-table data вне
+индекса. Таблица входит в размер одного тела и не зачтена повторно.
+Native-only ownership до пробы, unchanged strict dense-case profile,
+полный CFG/ABI/replay, семь layout queries и восемь corruption refusals пройдены.
+Исходная signed word-threshold проверка в unsigned режиме сохранена.
+Общий checkpoint и source-edit/runtime pending.
+
 ## TX64 operand normalization — 17 ноября 2026, локально
 
 [Packed operand increment](../decomp/experiments/tx64-operands-20261117/README.md)

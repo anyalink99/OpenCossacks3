@@ -1,20 +1,23 @@
 # Прогресс восстановления
 
 17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
-24 тела /1836 полных байт кода: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
+28 тел /2056 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
 [prepared x86 encoding state](decomp/recovered/pascal-tx64-encoding/README.md)
 [stream growth с полным catch tail](decomp/recovered/pascal-ds-stream-growth/README.md)
 [nested block frame allocation](decomp/recovered/pascal-tx64-frames/README.md)
-и [operand normalization](decomp/recovered/pascal-tx64-operands/README.md).
-Прирост: 1735 indexed bytes и 101 outside-index byte; новых данных нет.
-Ledger: 11 030 тел /1 140 276 полных байт, из них 1 121 090 indexed и 19 186 вне индекса.
-Установленный исходный объём вырос на 1836 байт до 1 135 454 /5 768 048;
+[operand normalization](decomp/recovered/pascal-tx64-operands/README.md)
+и [width/address support](decomp/recovered/pascal-tx64-widths/README.md).
+Прирост: 1927 indexed bytes и129 outside-index bytes. Это2028 байт инструкций
+и28 байт compiler-generated inline jump-table data, без двойного зачёта
+в полном размере тела; самостоятельных source-data установок нет.
+Ledger: 11 034 тела /1 140 496 полных байт, из них 1 121 282 indexed и19 214 вне индекса.
+Установленный исходный объём вырос на2056 байт до1 135 674 /5 768 048;
 общий checkpoint этого нового дерева ещё pending, прежний относится к прежним входам.
-В исследовательском окне компилятора теперь 189 тел /10043 полных байта,
-из них 9794 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
-владение и 44 layout checks пройдены. Source-edit/runtime pending.
+В исследовательском окне компилятора теперь 193 тела /10263 полных байта,
+из них9986 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
+владение и51 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
