@@ -31,7 +31,7 @@ Ledger: 11 061 тел /1 142 606 полных байт, из них1 122 589 ind
 владение и144 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
-[Карта компилятора и зависимостей](docs/SCRIPT_COMPILER_RECOVERY.md)
+[Карта компилятора и зависимостей](decomp/recovered/pascal-ds-class-program-construction/COMPILER_MAP.md)
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
 

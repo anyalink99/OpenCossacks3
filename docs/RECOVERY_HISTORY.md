@@ -3136,3 +3136,13 @@ walkability требует уточнения ABI захваченного ст�
 и [proofs](../decomp/experiments/xgroup-ops-20261116/README.md).
 Публикация исходников на origin не выполняется по указанию пользователя;
 remote использован только для coordination claims.
+
+## Согласование narrative inputs — 17 ноября 2026
+
+Первый общий checkpoint отказал до EXE по защищённому README старого модуля.
+Пользовательская roadmap и полный обновлённый текст модуля сохранены в
+[новом каталоге](../decomp/experiments/script-error-roadmap-20261117/README.md);
+[полные пояснения модуля](../decomp/experiments/script-error-roadmap-20261117/SCRIPT_DIAGNOSTICS_MODULE_NOTES.md)
+содержат исходные добавления без потери текста. Закреплённый historical README
+восстановлен побайтово; новые ссылки вынесены в разрешённые narrative документы.
+Валидатор, checkers и frozen proofs не менялись.

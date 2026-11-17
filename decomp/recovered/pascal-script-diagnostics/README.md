@@ -5,10 +5,6 @@ and **88 separately owned bytes outside the fixed index**, through the
 `script-diagnostics-20261116` layer in `../project.json`. It preserves original
 behavior and adds no diagnostics. It is not a complete stack-trace subsystem.
 
-The proposed next stages and parallel work packages are in the
-[script and engine error diagnostics roadmap](../../../docs/SCRIPT_ERROR_DIAGNOSTICS_ROADMAP.md).
-That roadmap is a plan; it does not change the verified scope of this increment.
-
 The exact source/MAP/CFG/ABI/relocation/replay report and native research are in
 [`../../experiments/script-diagnostics-20261116`](../../experiments/script-diagnostics-20261116/README.md).
 Names introduced here are descriptive recovery names, not claimed original API names.
@@ -44,10 +40,6 @@ another installed recovered body). They never enter the output EXE or source cou
    the native root-program slot `+54`. The native owner records `CodeBuffer +4C`
    and `CodeSize +5C`. This establishes the **forward function/symbol → address**
    relationship, not an enduring reverse PC-to-line index.
-   The transferred size is `BufferSize`, not the emitted-byte `Position`.
-   Program `CodeSize` therefore must not be treated as a proved exact function
-   extent. The [buffer-owner increment](../pascal-ds-code-buffer/README.md)
-   now installs that shared setter from source; this does not create a reverse index.
 4. The separate debug path emits calls carrying **current block, EBP frame,
    line and column**. Native bridges at `0051D010`, `0051D0C4`, `0051D174`
    construct a watcher and invoke interface slots `+10`, `+0C`, `+14`

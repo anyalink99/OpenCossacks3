@@ -15,20 +15,20 @@
 Для начала разработки реальные пользовательские дампы не требуются.
 
 Пакеты реализации ниже изначально имеют статус **planned**. По последующему
-поручению добавлена [общая координация диагностики](DIAGNOSTICS_COORDINATION.md):
+поручению добавлена [общая координация диагностики](../../../docs/DIAGNOSTICS_COORDINATION.md):
 актуальные владельцы, claims, зависимости и сдачи читаются через
 `tools/diagnostics_workflow.py status`, а не из статической таблицы плана.
 Сам план не запускает агентов, игру, DLL или runtime fixtures и не разрешает
 публикацию продукта. Последующим поручением 17 ноября пользователь разрешил
 runtime в owned snapshot ванильной игры и потребовал исключить Steam.
 
-Актуальное продолжение: [runtime без Steam](../decomp/diagnostics/native/RUNTIME.md)
-и [передача на другой ПК](../decomp/diagnostics/CONTINUE.md). В 300-секундном тесте
+Актуальное продолжение: [runtime без Steam](../../diagnostics/native/RUNTIME.md)
+и [передача на другой ПК](../../diagnostics/CONTINUE.md). В 300-секундном тесте
 окно появилось через 142 секунды, 42 компиляции завершились; Steam DLL не загружены.
 Настоящий fault → файл/строка ещё pending. Ghidra для ближайшего runtime-этапа
 не нужна; сокращение накладных расходов диагностики входит в дальнейшую работу.
 
-Предыдущий static checkpoint 17 ноября: [собран EXE/DLL-кандидат](../decomp/diagnostics/native/README.md)
+Предыдущий static checkpoint 17 ноября: [собран EXE/DLL-кандидат](../../diagnostics/native/README.md)
 с 41 native hook, VEH, двоичным журналом и его преобразованием в G0/D. На synthetic
 журнале получены script file/line/token с точностью anchor; для 26 принятых Pascal-тел
 добавлены 122 диапазона строк D7 MAP после свежего exact proof. 12 новых тестов и
@@ -38,26 +38,26 @@ runtime в owned snapshot ванильной игры и потребовал и
 
 ## Исходная основа
 
-- [Руководство диагностики](../decomp/recovered/pascal-script-diagnostics/README.md):
+- [Руководство диагностики](../../recovered/pascal-script-diagnostics/README.md):
   26 установленных Pascal-тел, 1 581 indexed byte и 88 байт вне старого индекса.
   Восстановлены части координат токенов, хранения исходников, регистрации
   debugger interface, обработки filename markers и связи символов с адресами.
   Это сохранение исходного поведения, а не готовая диагностика.
-- [Proof и исследование механизмов](../decomp/experiments/script-diagnostics-20261116/README.md):
+- [Proof и исследование механизмов](../script-diagnostics-20261116/README.md):
   нет завершённой обратной карты PC → файл/строка, stack walker или проверенного
   пользовательского обработчика падений. Отложенные emitters/bridges нельзя
   объявлять принятыми или переписывать их frozen proofs.
-- [Исследование компилятора](../decomp/experiments/script-engine-20261025/README.md):
+- [Исследование компилятора](../script-engine-20261025/README.md):
   семейство ds/TDS генерирует x86-код. Полные исходники и происхождение именно
   этого компилятора не установлены. Подмена современным DWScript не входит в план.
 - `C:\cos-united\rengame\cossacks.exe` при статической проверке совпал с baseline
   SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
   Каталог установки используется только как источник чтения; будущие запуски —
-  на полном owned snapshot по [CONTRIBUTING.md](../CONTRIBUTING.md).
+  на полном owned snapshot по [CONTRIBUTING.md](../../../CONTRIBUTING.md).
 
 Основной проект — `decomp/recovered`; `decompiled` используется как справочный
 псевдокод. Полное восстановление игры не является предварительным условием.
-Счётчики проекта и стадии модулей остаются в [PROGRESS.md](../PROGRESS.md).
+Счётчики проекта и стадии модулей остаются в [PROGRESS.md](../../../PROGRESS.md).
 
 ## Архитектура результата
 
@@ -233,7 +233,7 @@ carrier недостаточен. Если debug options меняют код, к
 | Этап | Результат и условие завершения | Статус |
 | --- | --- | --- |
 | G0 | Версионированные схемы, ABI/ownership, способ подключения, границы пакетов, образцы данных и протокол изменений согласованы интегратором | accepted: `28dff718`; см. `decomp/diagnostics/contracts/` |
-| G1 | A/B/C/D обмениваются синтетическими данными; есть схема native boundaries и targeted recovery proofs там, где восстановлен код | Host-цепочка A/B/C/D проверена; A/B/C native adapters и приёмка I ещё pending. [Checkpoint](../decomp/diagnostics/README.md) |
+| G1 | A/B/C/D обмениваются синтетическими данными; есть схема native boundaries и targeted recovery proofs там, где восстановлен код | Host-цепочка A/B/C/D проверена; A/B/C native adapters и приёмка I ещё pending. [Checkpoint](../../diagnostics/README.md) |
 | G2 | Получается отдельная диагностическая сборка; сохраняются карты файлов и окончательного кода, предусмотрен захват; статические проверки и сборка пройдены | planned |
 | G3 | В контролируемых owned runtime-сценариях реальные ошибки дают проверенный файл/строку и различают script fault от native fault с script callsite | pending runtime scope |
 | G4 | E подключает строки Pascal; старые отчёты повторно расшифровываются только при совпадении требуемых идентичностей | planned |
@@ -261,13 +261,13 @@ PID и полный owned asset snapshot с отдельными mods/config/pro
 ## Параллельная работа в Git и shared claims
 
 Для данного процесса используются команды `take`, `block`, `submit`, `accept`
-из [руководства общей доски](DIAGNOSTICS_COORDINATION.md). Координатор и второй
+из [руководства общей доски](../../../docs/DIAGNOSTICS_COORDINATION.md). Координатор и второй
 агент обмениваются состоянием через служебную remote-ветку; код получают через
 локальный fetch/bundle. Отдельные native claims остаются обязательными.
 
-Рабочий порядок определяют [AGENTS.md](../AGENTS.md),
-[recovery skill](../.agents/skills/cossacks-recovery/SKILL.md) и
-[CONTRIBUTING.md](../CONTRIBUTING.md). Каждый агент работает в отдельном клоне,
+Рабочий порядок определяют [AGENTS.md](../../../AGENTS.md),
+[recovery skill](../../../.agents/skills/cossacks-recovery/SKILL.md) и
+[CONTRIBUTING.md](../../../CONTRIBUTING.md). Каждый агент работает в отдельном клоне,
 со своим setup и локальной веткой `work/FG/diagnostics-<package>`.
 Рабочие ветки на GitHub не публикуются, PR для них не создаются.
 
@@ -369,5 +369,5 @@ A/B выделено в A0/B0, контракт — в G0, а общая ста�
 - [VEH и порядок относительно unwinding](https://learn.microsoft.com/en-us/windows/win32/debug/vectored-exception-handling).
 - [EXCEPTION_RECORD и вид нарушения доступа](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-exception_record).
 - [MiniDumpWriteDump и ограничения аварийной записи](https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump).
-- [Delphi 7 reference sources](../decomp/reference/delphi7/README.md): сначала
+- [Delphi 7 reference sources](../../reference/delphi7/README.md): сначала
   исследовать имеющиеся RTL/VCL units; справочный снимок не редактировать.

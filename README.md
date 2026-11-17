@@ -17,9 +17,10 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 Этап ds/TDS и TX64 добавил **55 уникальных тел /4166 байт** в основной сборке.
 Общий checkpoint нового дерева pending; source-edit/runtime pending.
-[Механизмы и оставшиеся зависимости](docs/SCRIPT_COMPILER_RECOVERY.md).
+[Механизмы и оставшиеся зависимости](decomp/recovered/pascal-ds-class-program-construction/COMPILER_MAP.md).
 
 Это покрытие исходниками, а не процент готовности игры.
+[Сохранённая roadmap диагностики](decomp/experiments/script-error-roadmap-20261117/README.md).
 
 Кандидаты для восстановления, включая пропуски старого индекса:
 `python tools/recovery.py catalog` — [рабочий индекс](decomp/experiments/native-index-expansion-20261116/README.md).
