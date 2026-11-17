@@ -113,6 +113,37 @@ class Contracts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'No fresh Pascal'):
                 artifacts(root, [])
 
+    def test_toolchain_cache_requires_tracked_owned_inputs(self):
+        from workers import tracked_toolchain
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            project = root / 'decomp/recovered'
+            compiler = project / 'bin/DCC32.EXE'
+            library = project / 'lib/System.dcu'
+            compiler.parent.mkdir(parents=True)
+            library.parent.mkdir()
+            compiler.write_bytes(b'compiler-fixture')
+            library.write_bytes(b'library-fixture')
+            config = dict(compiler='bin/DCC32.EXE', library_directory='lib',
+                          compiler_sha256=hashlib.sha256(compiler.read_bytes()).hexdigest(),
+                          libraries=[dict(path='lib/System.dcu', sha256=hashlib.sha256(library.read_bytes()).hexdigest())])
+            tracked = {path.relative_to(root).as_posix(): 'fixture' for path in (compiler, library)}
+            self.assertEqual(len(tracked_toolchain(root, tracked, config)['files']), 2)
+            (library.parent / 'unknown.cfg').write_bytes(b'extra')
+            with self.assertRaisesRegex(ValueError, 'Untracked compiler-directory'):
+                tracked_toolchain(root, tracked, config)
+
+    def test_structured_result_is_independent_of_console_progress(self):
+        import runner
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'console.log').write_text('Updating files: 100%\nnot-json\n')
+            path = root / 'result.json'
+            path.write_text(json.dumps(dict(passed=True, head='captured')))
+            self.assertEqual(runner.read_result(path, 'captured')['head'], 'captured')
+            with self.assertRaisesRegex(ValueError, 'Wrong structured'):
+                runner.read_result(path, 'other')
+
     def test_failure_summary_omits_large_code_dumps(self):
         result = triage.compact(dict(functions=[{'size': 12}], deferred=[
             dict(va=123, error='ABI refused', code='huge', native='huge')]))

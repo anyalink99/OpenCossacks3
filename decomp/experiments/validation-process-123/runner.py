@@ -14,6 +14,12 @@ SCRIPT = 'decomp/experiments/validation-process-123/runner.py'
 legacy.old.SCRIPT = SCRIPT
 
 
+def read_result(path, head):
+    value = json.loads(path.read_bytes())
+    require(value.get('passed') is True and value.get('head') == head, 'Wrong structured benchmark result')
+    return value
+
+
 def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True):
     timings = Timings()
     state = owned_state(storage / 'process-state', common_root(ROOT))
@@ -80,6 +86,7 @@ def main():
     parser.add_argument('--base')
     parser.add_argument('--head')
     parser.add_argument('--nonce')
+    parser.add_argument('--result-file', type=Path)
     args = parser.parse_args()
     base = p.git('rev-parse', args.base or 'origin/main').decode().strip()
     head = p.git('rev-parse', args.head or 'HEAD').decode().strip()
@@ -97,7 +104,8 @@ def main():
                 state / ('bootstrap-' + nonce + '.log'), bootstrap, 'benchmark_snapshot_setup')
         args_child = [sys.executable, SCRIPT, 'benchmark-execute', '--base', base, '--head', head,
                       '--storage', str(storage), '--workers', str(args.workers),
-                      '--worker-mode', args.worker_mode]
+                      '--worker-mode', args.worker_mode,
+                      '--result-file', str(state / ('child-result-' + nonce + '.json'))]
         if args.no_resume:
             args_child.append('--no-resume')
         if args.detail_profile:
@@ -106,9 +114,11 @@ def main():
             args_child.extend(['--script', script])
         try:
             command(args_child, work, state / ('benchmark-' + nonce + '.log'), bootstrap, 'benchmark_session')
-            result = json.loads((state / ('benchmark-' + nonce + '.log')).read_bytes())
+            result = read_result(state / ('child-result-' + nonce + '.json'), head)
             result['bootstrap_timings'] = str(state / ('bootstrap-' + nonce + '.json'))
             result['benchmark_snapshot'] = str(work)
+            result['trial_file'] = str(state / ('trial-' + nonce + '.json'))
+            Path(result['trial_file']).write_bytes(ENC(result))
             print(json.dumps(result, indent=2))
         finally:
             bootstrap.write(state / ('bootstrap-' + nonce + '.json'))
@@ -133,6 +143,10 @@ def main():
                               results=rows, timing_file=str(state / ('benchmark-'+nonce+'.json')),
                               environment_inventory=str(state / ('environment-'+nonce+'.json')))
                 (state / ('result-'+nonce+'.json')).write_bytes(ENC(result))
+                if args.result_file:
+                    args.result_file.resolve().relative_to(state)
+                    require(not args.result_file.exists(), 'Result nonce already exists')
+                    args.result_file.write_bytes(ENC(result))
             else:
                 result = checked
             print(json.dumps(result, indent=2))

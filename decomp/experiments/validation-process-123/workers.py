@@ -20,6 +20,49 @@ def ignored_inputs(root):
             if not name.startswith('.local/')}
 
 
+def tracked_toolchain(root, tracked, config=None):
+    """Cache only the fully inventoried, repository-owned compiler and libraries."""
+    project = root / 'decomp/recovered'
+    config = config or json.loads((project / 'project.json').read_bytes())['pascal']
+    resolve = lambda name: (project / name).resolve()
+    compiler, library = resolve(config['compiler']), resolve(config['library_directory'])
+    files = {}
+    declared = [dict(path=config['compiler'], sha256=config['compiler_sha256']),
+                *config.get('libraries', []), *config.get('compiler_support', [])]
+    for row in declared:
+        path = resolve(row['path'])
+        path.relative_to(root)
+        relative = path.relative_to(root).as_posix()
+        require(relative in tracked and sha(path.read_bytes()) == row['sha256'], 'Untracked/changed compiler dependency')
+    for directory in [compiler.parent, library]:
+        directory.relative_to(root)
+        for path in directory.rglob('*'):
+            require(not path.is_symlink(), 'Linked compiler input')
+            if path.is_file():
+                relative = path.relative_to(root).as_posix()
+                require(relative in tracked, 'Untracked compiler-directory input')
+                files[relative] = sha(path.read_bytes())
+    return dict(compiler=compiler.relative_to(root).as_posix(),
+                library=library.relative_to(root).as_posix(), files=files)
+
+
+def compile_trace(root, toolchain):
+    trace = root / '.local/compiler-paths.jsonl'
+    require(trace.is_file(), 'No authenticated fresh compiler invocation trace')
+    rows = [json.loads(line) for line in trace.read_text().splitlines()]
+    require(rows, 'Empty compiler invocation trace')
+    for row in rows:
+        require(Path(row['before'][0]).resolve() == (root / toolchain['compiler']).resolve(), 'Unsupported compiler path')
+        searches = [argument[2:].split(';') for argument in row['before'] if argument.startswith('-U')]
+        require(len(searches) == 1 and Path(searches[0][0]).resolve() ==
+                (root / toolchain['library']).resolve(), 'Unsupported compiler library path')
+        for argument in row['before']:
+            if argument[:2] in ('-U', '-I', '-R'):
+                for name in argument[2:].split(';'):
+                    Path(name).resolve().relative_to(root)
+    return rows
+
+
 def artifacts(root, reports):
     """Archive complete source/MAP/image/CFG evidence, not a success log alone."""
     import pefile
@@ -75,6 +118,11 @@ class Workers:
         with timings.span('runtime_environment_hash'):
             self.environment = environment_fingerprint()
         self.driver = driver_inventory()
+        try:
+            self.toolchain = tracked_toolchain(self.root, self.tracked)
+            self.toolchain_error = None
+        except (ValueError, KeyError) as error:
+            self.toolchain, self.toolchain_error = None, str(error)
         self.before = working_snapshot(self.root, head, self.tracked, timings, 'parent_snapshot_hash')
         self.store_lock = threading.Lock()
 
@@ -138,6 +186,7 @@ class Workers:
         key = dict(schema=123, head=self.head, remote_base=self.base, snapshot=self.before,
                    script=script, pins=pins, driver=self.driver, environment=self.environment,
                    worker_path=str(work), pipeline=self.pipeline, detail_profile=self.detail)
+        key['toolchain'] = self.toolchain
         reports = sorted(name for name, verifier in self.ledger['experiment_verifiers'].items()
                          if verifier == script)
         require(reports, 'Verifier not assigned by accepted ledger')
@@ -171,7 +220,11 @@ class Workers:
                           log=str(logdir / 'verifier.log'), source_credit=0)
             with self.timings.span('artifact_archive', script=script):
                 try:
+                    require(self.toolchain is not None, self.toolchain_error or 'Unsupported toolchain')
+                    require(tracked_toolchain(work, self.tracked) == self.toolchain, 'Worker toolchain differs')
+                    compile_trace(work, self.toolchain)
                     files = artifacts(work, reports)
+                    files['compiler-paths.jsonl'] = (work / '.local/compiler-paths.jsonl').read_bytes()
                 except (ValueError, KeyError) as error:
                     # Execution still passed the unchanged verifier. Incomplete
                     # evidence may not become a reusable proof certificate.
