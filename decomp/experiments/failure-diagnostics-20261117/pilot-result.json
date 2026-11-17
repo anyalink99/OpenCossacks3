@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source_credit": 0,
+  "cases": [
+    {
+      "case": "debug-point",
+      "original": {
+        "record": "/0",
+        "category": "deferred",
+        "va": 5361680,
+        "symbol": "DsDebugger.DebugPoint",
+        "error": "body_size_differs"
+      },
+      "status": "partial",
+      "gaps": [
+        "No auxiliary archive bundle supplied",
+        "Original report does not record the native image identity",
+        "native_image artifact missing or ambiguous",
+        "compiled_image artifact missing or ambiguous",
+        "map artifact missing or ambiguous",
+        "Effective compiler/source/DCU context unavailable; no configuration inferred",
+        "compiled bytes/extent unavailable",
+        "native bytes/extent unavailable"
+      ],
+      "differences": 0,
+      "binding_annotations": 0,
+      "inputs": [
+        {
+          "path": "decomp/experiments/script-diagnostics-20261116/deferred.json",
+          "sha256": "e1c2abed22f24f5990104850f23bd0d0c0a00afd91e02c6f65295743e3135851"
+        }
+      ]
+    },
+    {
+      "case": "debug-enter",
+      "original": {
+        "record": "/1",
+        "category": "deferred",
+        "va": 5361860,
+        "symbol": "DsDebugger.DebugEnter",
+        "error": "body_size_differs"
+      },
+      "status": "partial",
+      "gaps": [
+        "No auxiliary archive bundle supplied",
+        "Original report does not record the native image identity",
+        "native_image artifact missing or ambiguous",
+        "compiled_image artifact missing or ambiguous",
+        "map artifact missing or ambiguous",
+        "Effective compiler/source/DCU context unavailable; no configuration inferred",
+        "compiled bytes/extent unavailable",
+        "native bytes/extent unavailable"
+      ],
+      "differences": 0,
+      "binding_annotations": 0,
+      "inputs": [
+        {
+          "path": "decomp/experiments/script-diagnostics-20261116/deferred.json",
+          "sha256": "e1c2abed22f24f5990104850f23bd0d0c0a00afd91e02c6f65295743e3135851"
+        }
+      ]
+    },
+    {
+      "case": "accepted-relocation-control",
+      "original": {
+        "record": "/functions/0",
+        "category": "accepted_record",
+        "va": 5432292,
+        "symbol": "DsCodegen.TInstructionStreamView.RecordSymbol",
+        "status": "full_pascal_exact"
+      },
+      "status": "partial",
+      "gaps": [
+        "No auxiliary archive bundle supplied",
+        "native_image artifact missing or ambiguous",
+        "compiled_image artifact missing or ambiguous",
+        "map artifact missing or ambiguous",
+        "Effective compiler/source/DCU context unavailable; no configuration inferred",
+        "compiled module identity unavailable"
+      ],
+      "differences": 8,
+      "binding_annotations": 8,
+      "inputs": [
+        {
+          "path": "decomp/experiments/script-diagnostics-20261116/proof.json",
+          "sha256": "fc17f2842fba30cd7f12ca7a6395aa62deae793ac58e3b70af1bd7899ad75e03"
+        }
+      ]
+    }
+  ],
+  "trial_seconds": [
+    0.006886599999234022,
+    0.00491520000014134,
+    0.0036353000004964997
+  ],
+  "tool_sha256": {
+    "tools/proof_diagnostics.py": "95bbf1b17d3de0f43181373d308853ab492e5e876169bbb251969ab2214d23fb",
+    "tools/recovery.py": "301fc40e20958d0a21b6188cca660a1856d1a5f5353a13e5901a2539029cbbcd",
+    "decomp/experiments/failure-diagnostics-20261117/pilot.py": "b0d08dd3a0614416595d59b5d664a3d980c85d0d7369d721c5b1bc7ae70c3e47"
+  },
+  "scope": "Three sequential same-host render trials; file output excluded. No analyst-time or recovery-throughput measurement; no native execution."
+}

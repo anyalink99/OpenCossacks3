@@ -6,7 +6,9 @@ The broader recovery deliverables below remain proposed. The preliminary measure
 review is complete: [baseline and reporting corrections](../decomp/experiments/recovery-measurement-20261117/BASELINE_REVIEW.md).
 It adds no recovery credit or measured recovery speedup.
 The bounded [candidate evidence packet](../decomp/experiments/candidate-evidence-20261117/README.md)
-is now implemented; detailed failure diagnostics and module inventory remain pending.
+is implemented. The [saved-proof diagnostic consumer](../decomp/experiments/failure-diagnostics-20261117/README.md)
+is also implemented; module inventory remains pending. Missing historical failure
+artifacts remain explicit gaps, and no analyst-time improvement is yet measured.
 
 The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
 This plan defines implementation boundaries and decisions; the
@@ -88,6 +90,12 @@ unknowns. Defer IDP session import independently if the required session version
 or its binary identity is unavailable; KB and existing metadata remain useful.
 
 ## Second increment: explain rejected proofs
+
+Implemented scope: `python tools/recovery.py diagnose --report REPORT --va HEX`.
+The JSON/text consumer preserves saved verdicts and raw differences, retains full
+supplied chunks/graphs, and refuses contradictory artifact identities. Legacy
+failure summaries without bytes/MAP/context remain partial. Objdiff is deferred
+pending complete failure archives and a demonstrated benefit from an adapter.
 
 The current strict [body proof](../decomp/toolchain/c3/address_link.py), existing
 [Rust comparator](../decomp/toolchain/matching/compare.rs) and triage output provide

@@ -61,6 +61,8 @@ def main(argv=None):
     catalog=commands.add_parser('catalog',help='Search the read-only native discovery catalog')
     catalog.add_argument('--name');catalog.add_argument('--va');catalog.add_argument('--status');catalog.add_argument('--limit',type=int);catalog.add_argument('--all',action='store_true');catalog.add_argument('--regions',action='store_true')
     catalog.add_argument('--evidence',action='store_true');catalog.add_argument('--attempt-report',action='append',default=[]);catalog.add_argument('--journal',action='append',default=[])
+    diagnose=commands.add_parser('diagnose',help='Explain saved proof artifacts without compiling')
+    diagnose.add_argument('--report',required=True);diagnose.add_argument('--va',required=True);diagnose.add_argument('--bundle');diagnose.add_argument('--format',choices=('text','json'),default='text')
     setup=commands.add_parser('setup');setup.add_argument('--ghidra-install');setup.add_argument('--ghidra-project');setup.add_argument('--uv');setup.add_argument('--reference-exe');setup.add_argument('--install-rpc',action='store_true');setup.add_argument('--skip-venv',action='store_true')
     commands.add_parser('ghidra-init')
     claim=commands.add_parser('claim');claim.add_argument('--actor',required=True);claim.add_argument('--task',required=True);claim.add_argument('--va',action='append',default=[]);claim.add_argument('--range',action='append',default=[]);claim.add_argument('--ownership');claim.add_argument('--resource',action='append',default=[]);claim.add_argument('--upstream-input',action='append',default=[],help='Tracked source/checker dependency; enables unrelated-main run after a complete declaration')
@@ -91,6 +93,11 @@ def main(argv=None):
     if args.action!='setup'and core and Path(core).resolve()!=Path(sys.executable).resolve():
         if not Path(core).exists():raise Refusal('python_environment_missing','Configured core venv disappeared; rerun setup')
         return subprocess.run([core,str(Path(__file__).resolve()),*(sys.argv[1:]if argv is None else argv)]).returncode
+    if args.action=='diagnose':
+        import proof_diagnostics
+        options=['--report',args.report,'--va',args.va,'--format',args.format]
+        if args.bundle:options.extend(['--bundle',args.bundle])
+        return proof_diagnostics.main(options,root=root)
     if args.action in ['setup','doctor','ghidra-init']:
         from recovery_setup import setup as install,doctor,initialize_ghidra
         if args.action=='doctor':result=doctor(root)
