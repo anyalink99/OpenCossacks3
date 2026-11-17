@@ -1,5 +1,10 @@
 # Finalization preflight before the full checkpoint
 
+[Executed results, failures and timing limits](RESULTS.md): successful complete
+preflight 85.84s; eight focused tests passed. Use the full check selectively after
+integration/policy changes. The ordinary checkpoint already audits inputs, so
+running both automatically on every healthy batch adds redundant work.
+
 `finalize.py check` combines the existing strict metadata and checkpoint-policy
 checks before new proof workers, tooling suites or full-EXE construction. It does
 not accept source, add coverage, refresh a publication receipt or publish anything.

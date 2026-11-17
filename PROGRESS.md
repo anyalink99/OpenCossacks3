@@ -1,10 +1,17 @@
 # Прогресс восстановления
 
+18 ноября, tooling: реализованы [наблюдение fresh carrier и finalization preflight](decomp/experiments/batch-finalization-20261118/RESULTS.md).
+16 focused tests пройдены. Пара TBasicAction прошла свежий неизменённый proof
+после наблюдения layout с одной компиляцией; новый source credit не добавлен.
+Read-only finalization audit на `9887e392` пройден за85,84s без сборки EXE.
+Использовать полный preflight выборочно: обычный checkpoint уже проверяет inputs.
+Ускорение recovery на новых партиях пока не измерено.
+
 18 ноября, tooling: реализован [preparation preflight небольших library batches](decomp/experiments/batch-preparation-20261118/README.md).
 17 tests и8 replay trials пройдены; известные ошибки путей, helper pins и checkpoint
 pin contract обнаруживаются до компиляции. Медиана успешной проверки0,540s;
-нового source credit и доказанного ускорения recovery нет. Следующие отдельные
-шаги — layout evidence из carrier и finalization preflight.
+нового source credit и доказанного ускорения recovery нет. Layout evidence из
+carrier и finalization preflight реализованы следующим отдельным этапом выше.
 
 18 ноября, локально: [TBasicAction event dispatch](decomp/recovered/pascal-action-dispatch/README.md)
 добавляет 2 тела /52 полных indexed bytes в основной mixed-проект.

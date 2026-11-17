@@ -22,6 +22,13 @@ Codex CLI работает с установленными локальными 
 
 ## Продуктивность восстановления
 
+Для проверки layout перед assertions доступен [fresh carrier observer](decomp/experiments/batch-carrier-20261118/README.md):
+одна компиляция, наблюдение metadata и тот же carrier в неизменённом строгом proof.
+После интеграции или изменения policy используйте выборочно [finalization preflight](decomp/experiments/batch-finalization-20261118/README.md):
+layer/ledger/ownership/catalog и настоящий audit checkpoint в чистом snapshot.
+Это не publication receipt; автоматический повтор перед каждым обычным checkpoint
+дублирует уже имеющиеся проверки. [Результаты и ограничения](decomp/experiments/batch-finalization-20261118/RESULTS.md).
+
 Для небольших library batches доступен [preparation preflight](decomp/experiments/batch-preparation-20261118/README.md):
 до компиляции проверяет явные пути unit-файлов, loaded helper pins и совместимость
 pin manifest с выбранным checkpoint. Отказ не разрешает запуск producer; `READY`

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "trials": [
+    {
+      "result": {
+        "schema": 1,
+        "passed": false,
+        "head": "63bf9123dc414520b6f2f1163cd263f1dabeae53",
+        "base": "0156ba19f8e55f2a05dbb1aed288a2df50e561fb",
+        "checkpoint_route": "tooling124",
+        "source_credit": 0,
+        "compiler_invocations": 0,
+        "full_exe_built": false,
+        "new_proofs_executed": false,
+        "publication_receipt": false,
+        "stages": [
+          {
+            "stage": "metadata",
+            "seconds": 24.31018739999854,
+            "exit_code": 0
+          },
+          {
+            "stage": "snapshot",
+            "seconds": 16.788544099999854,
+            "exit_code": 0
+          },
+          {
+            "stage": "setup",
+            "seconds": 4.837914499999897,
+            "exit_code": 0
+          },
+          {
+            "stage": "checkpoint-audit",
+            "seconds": 0.2621646999978111,
+            "exit_code": 1
+          }
+        ],
+        "failure": "Finalization refused at checkpoint-audit; retained .local/finalization/1483606e8336446f9642534eeeeb0f67",
+        "seconds": 46.43397389999882
+      },
+      "logs": {
+        "checkpoint-audit.log": "50cdd115b3a83f067c50649edaf46b1bc0bff949536b79c0b102f7de925077e0",
+        "metadata.log": "530e91b185abdaa2b7e430707785ffb56ae48555a5b7bbf314937d69a134a234",
+        "setup.log": "1a4604f0b2c08ea1db5ed977a8173418b503c5ee440ed1e293b5f9c017731680",
+        "snapshot.log": "0bb66a479f7bc8f22bbe90462348aa881176ede3696a8626dbe41b631524bf47"
+      }
+    },
+    {
+      "result": {
+        "schema": 1,
+        "passed": true,
+        "head": "9887e3928e9665d77a5b75aacb5e1df6bd418f72",
+        "base": "0156ba19f8e55f2a05dbb1aed288a2df50e561fb",
+        "checkpoint_route": "tooling124",
+        "source_credit": 0,
+        "compiler_invocations": 0,
+        "full_exe_built": false,
+        "new_proofs_executed": false,
+        "publication_receipt": false,
+        "stages": [
+          {
+            "stage": "metadata",
+            "seconds": 25.66370939999979,
+            "exit_code": 0
+          },
+          {
+            "stage": "snapshot",
+            "seconds": 17.18668979999711,
+            "exit_code": 0
+          },
+          {
+            "stage": "setup",
+            "seconds": 5.201609499999904,
+            "exit_code": 0
+          },
+          {
+            "stage": "checkpoint-audit",
+            "seconds": 35.8618991000003,
+            "exit_code": 0
+          }
+        ],
+        "new_proof_obligations": [
+          "decomp/experiments/action-dispatch-20261117/validate.py"
+        ],
+        "protected_digest": "921ed23c332be15ff083661dae324b723e5e90a0a6a24cd2d57bf4341ab10092",
+        "audit_sha256": "1e7d139c85c50976372bd1b63000766e2f9fb1cc67dd92baa52c9ca01b5f5f82",
+        "seconds": 85.84282660000099
+      },
+      "logs": {
+        "checkpoint-audit.log": "1e7d139c85c50976372bd1b63000766e2f9fb1cc67dd92baa52c9ca01b5f5f82",
+        "metadata.log": "530e91b185abdaa2b7e430707785ffb56ae48555a5b7bbf314937d69a134a234",
+        "setup.log": "5b52d17c112e66cbf340e40ac6b4f3532c0c7ac449c1a2172ff6570c9957a3de",
+        "snapshot.log": "cfebe301853f5723dcce4f40f4c14d1e6aad7ce0c956d77198279b2930994bb2"
+      }
+    }
+  ],
+  "focused_tests": 8,
+  "driver_sha256": "5d3905486bec29766810ad50336f1a50165f05f5780d38ed5c37b9463031b45a",
+  "test_sha256": "2274ae23947f6c832fdc03eb33047488bbb48f28975926bda8081771f66d582c",
+  "source_credit": 0,
+  "speedup_claim": false
+}
