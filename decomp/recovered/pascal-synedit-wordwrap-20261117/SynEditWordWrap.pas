@@ -38,6 +38,7 @@ Known Issues:
 
 {$IFNDEF QSYNEDITWORDWRAP}
 unit SynEditWordWrap;
+{$C-}
 {$ENDIF}
 
 {$I SynEdit.inc}

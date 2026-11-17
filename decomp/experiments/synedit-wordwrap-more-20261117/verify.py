@@ -104,10 +104,15 @@ def prove(frozen):
     adapted = D / 'recovered/pascal-synedit-wordwrap-20261117/SynEditWordWrap.pas'
     before = original.read_bytes()
     assert before.count(b'Owner of TSynWordWrapPlugin must be a TCustomSynEdit') == 1
-    assert adapted.read_bytes() == before.replace(b'Owner of TSynWordWrapPlugin must be a TCustomSynEdit',
+    expected = before.replace(b'Owner of TSynWordWrapPlugin must be a TCustomSynEdit',
         b'TSynWordWrapPlugin must be owned by TCustomSynEdit')
+    assert expected.count(b'unit SynEditWordWrap;\r\n') == 1
+    expected = expected.replace(b'unit SynEditWordWrap;\r\n', b'unit SynEditWordWrap;\r\n{$C-}\r\n')
+    assert adapted.read_bytes() == expected
     rows = []
-    with tempfile.TemporaryDirectory(prefix='synedit-wordwrap-', dir=ROOT / '.local') as temp:
+    # DCC32 can exit silently when nested validator snapshot paths exceed its
+    # internal path buffer. The carrier inputs are copied from this snapshot.
+    with tempfile.TemporaryDirectory(prefix='synedit-wordwrap-', dir=tempfile.gettempdir()) as temp:
         scratch = Path(temp)
         c, text, entries = v.compiler(scratch, manifest)
         carriers = {'original': (c, text, entries)}

@@ -32,7 +32,7 @@
           "symbol": "System.@RaiseExcept"
         },
         {
-          "compiled_va": 4590500,
+          "compiled_va": 4588552,
           "kind": "named_retained_service",
           "native_va": 9081460,
           "source_credit": 0,
@@ -56,25 +56,25 @@
           "source_credit": 0
         }
       ],
-      "code": "53565784d2740883c4f0e8f533faff8bf18bda8bf833d28bc7e85230faff85f67516b934014600b201a14c794000e8b5bdfaffe83438faff8977208bc7e8960a00008bc784db740fe80f34faff648f050000000083c40c8bc75f5e5bc3",
+      "code": "53565784d2740883c4f0e84135faff8bf18bda8bf833d28bc7e89e31faff85f67516b9e8ff4500b201a14c794000e801bffaffe88039faff8977208bc7e8460400008bc784db740fe85b35faff648f050000000083c40c8bc75f5e5bc3",
       "compiled_graph": {
         "afterconstruction": 4207912,
-        "allocation_guard": 4587727,
+        "allocation_guard": 4587395,
         "classcreate": 4207824,
-        "end": 4587817,
-        "entry": 4587724,
-        "fs_unlink": 4587801,
+        "end": 4587485,
+        "entry": 4587392,
+        "fs_unlink": 4587469,
         "kind": "d7_conditional_constructor_cleanup",
         "prologue": "535657",
         "saved_flag": "84db"
       },
-      "compiled_sha256": "d4baf0010f4d1c75672ddd9a5edcc1214cd2fb53d15bcd0132de3deca13ca984",
-      "compiled_va": 4587724,
+      "compiled_sha256": "8ce67fe63a63f8fa7efd17c9143be428ec71a1a50bce8f7c58552afd97a534c1",
+      "compiled_va": 4587392,
       "indexed_bytes": 93,
       "link_proof": {
         "compiled_finally_handlers": [],
-        "compiled_sha256": "d4baf0010f4d1c75672ddd9a5edcc1214cd2fb53d15bcd0132de3deca13ca984",
-        "compiled_va": 4587724,
+        "compiled_sha256": "8ce67fe63a63f8fa7efd17c9143be428ec71a1a50bce8f7c58552afd97a534c1",
+        "compiled_va": 4587392,
         "instruction_sizes": [
           1,
           1,
@@ -116,7 +116,7 @@
         "patches": [
           {
             "access_width": 0,
-            "compiled_target": 4587739,
+            "compiled_target": 4587407,
             "dependency": null,
             "evidence": "same_internal_instruction",
             "kind": "relative_branch",
@@ -155,7 +155,7 @@
           },
           {
             "access_width": 0,
-            "compiled_target": 4587780,
+            "compiled_target": 4587448,
             "dependency": null,
             "evidence": "same_internal_instruction",
             "kind": "relative_branch",
@@ -168,11 +168,11 @@
           },
           {
             "access_width": 0,
-            "compiled_target": 4587828,
+            "compiled_target": 4587496,
             "dependency": {
               "sha256": "73f04d162421853dee84466af968c164d45f159e0f5d4dbd44442a2500bd6add",
               "size": 59,
-              "va": 4587820
+              "va": 4587488
             },
             "evidence": "immortal_ansi_string_73f04d162421853dee84466af968c164d45f159e0f5d4dbd44442a2500bd6add",
             "kind": "image_immediate",
@@ -224,7 +224,7 @@
           },
           {
             "access_width": 0,
-            "compiled_target": 4590500,
+            "compiled_target": 4588552,
             "dependency": null,
             "evidence": "pinned_symbol_binding",
             "kind": "relative_branch",
@@ -237,7 +237,7 @@
           },
           {
             "access_width": 0,
-            "compiled_target": 4587811,
+            "compiled_target": 4587479,
             "dependency": null,
             "evidence": "same_internal_instruction",
             "kind": "relative_branch",
@@ -284,18 +284,18 @@
       "source": "adapted",
       "source_owner": {
         "file": "pascal-synedit-wordwrap-20261117/SynEditWordWrap.pas",
-        "line_end": 387,
-        "line_start": 180,
+        "line_end": 388,
+        "line_start": 181,
         "map_lines": [
-          182,
           183,
           184,
           185,
           186,
           187,
-          188
+          188,
+          189
         ],
-        "source_sha256": "71f4f8335ff4c30a79f5044a7f88f61e58c72567061a4c5297bf70ca9b76aca0"
+        "source_sha256": "d0c0d521050f66aba082b775fce97911586cb414235fb646e8f930874f96323f"
       },
       "status": "full_pascal_exact",
       "symbol": "SynEditWordWrap.TSynWordWrapPlugin.Create",
@@ -2042,13 +2042,13 @@
     "experiments/synedit-editing-20261115/verify.py": "97e6d7ca0eb352b04cc5775470ad25249b583e7750d589447a18ad3178f140dc",
     "experiments/synedit-wordwrap-more-20261117/install.py": "9bf7582f4f412c8a5a63722ee022e3220386edadadd0954df4bfd2254bf2b4fe",
     "experiments/synedit-wordwrap-more-20261117/selection.json": "af398511583dd2c9f166abccd467983a99b6fb40562e3d04b927e4e983a88042",
-    "experiments/synedit-wordwrap-more-20261117/verify.py": "31638403424eb5af4652a5387f29a05a2b0d4055246a8b328f400acbdc311140",
+    "experiments/synedit-wordwrap-more-20261117/verify.py": "c4b3e7315cb5943c8cf57efb3b271e81aba7fb78b1b498a5983b09edbf6a7ce8",
     "recovered/pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
     "recovered/pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
     "recovered/pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
     "recovered/pascal-synedit-wordwrap-20261117/.gitattributes": "6751eb1302fbaf63158ad9f3fc7cf7d58a02a175156204ea3bd60b9bf648baef",
-    "recovered/pascal-synedit-wordwrap-20261117/README.md": "1d37e2991703d795792202494edf0fe503d7b04db57af0806a851615025c9202",
-    "recovered/pascal-synedit-wordwrap-20261117/SynEditWordWrap.pas": "71f4f8335ff4c30a79f5044a7f88f61e58c72567061a4c5297bf70ca9b76aca0",
+    "recovered/pascal-synedit-wordwrap-20261117/README.md": "001ba6627144b99784556a05c180d7ba79a6bfbdcc7971528dd6372a21401632",
+    "recovered/pascal-synedit-wordwrap-20261117/SynEditWordWrap.pas": "d0c0d521050f66aba082b775fce97911586cb414235fb646e8f930874f96323f",
     "recovered/pascal-synedit-wordwrap-20261117/SynProbe.dpr": "9d8edcbe8b940ad1b1793818b9a96c3064660347a4ae36620fd99fb13c972ba3",
     "recovered/pascal-synedit78/SynProbe.dpr": "9d8edcbe8b940ad1b1793818b9a96c3064660347a4ae36620fd99fb13c972ba3",
     "recovered/pascal-synedit78/upstream/SynEdit.inc": "234d2edf3e9be0708a5e256c93479fa01ae9d2b68ee89fb138bb8fd025c44982",
