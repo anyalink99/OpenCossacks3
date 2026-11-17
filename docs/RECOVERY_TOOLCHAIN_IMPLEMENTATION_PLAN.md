@@ -2,8 +2,9 @@
 
 Planning revision: 17 November 2026, based on Cossacks `141c13cf` and the pinned
 external snapshots in the [research reports](RECOVERY_TOOLCHAIN_RESEARCH.md).
-All deliverables below are proposed. This document does not record implemented
-features, executed experiments or new recovery credit.
+The recovery deliverables below remain proposed. The preliminary measurement
+review is complete: [baseline and reporting corrections](../decomp/experiments/recovery-measurement-20261117/BASELINE_REVIEW.md).
+It adds no recovery credit or measured recovery speedup.
 
 The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
 This plan defines implementation boundaries and decisions; the

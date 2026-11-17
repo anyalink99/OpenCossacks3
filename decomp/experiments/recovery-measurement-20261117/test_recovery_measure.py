@@ -1,5 +1,6 @@
 """Focused tests for optional recovery measurement; no native build or network."""
 import contextlib
+import copy
 import io
 import json
 from pathlib import Path
@@ -19,6 +20,18 @@ def ledger(rows):
 def body(va, start, end, installed=True):
     return dict(va=va, ranges=[[start, end]], indexed_ranges=[[start, end-2]],
                 proof_sources=['recovered/project.json:set1'] if installed else ['experiment/proof.json'])
+
+
+def comparison_report():
+    return dict(schema=2, name='batch1', started='2026-11-17T00:00:00+00:00',
+        finished=True, interrupted_runs=[], variant='baseline', frozen_final_ledger=True,
+        final_ledger_sha256='final', measurement_code_sha256='tool', binary_sha256='binary',
+        index_sha256='index', family='family', workload='cases1', workers=1,
+        execution_mode='fresh', observation='basic',
+        environment=dict(machine='test-machine', compiler_profile='pinned', platform='test', python='3.10'),
+        selected_installed_full_bytes_per_hour=100, batch_scope=dict(
+            selected_installed_full_bytes=20, unselected_accepted_full_bytes=0),
+        wall_seconds=720, unobserved_seconds=0)
 
 
 class MeasurementTests(unittest.TestCase):
@@ -85,6 +98,17 @@ class MeasurementTests(unittest.TestCase):
                 self.assertEqual(interim['usage']['input-tokens'], 12)
                 self.assertEqual(m.main(['--journal', str(path), 'finish', '--ledger', str(current),
                                          '--checkpoint', str(checkpoint)]), 0)
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    m.main(['--journal', str(path), 'report', '--ledger', str(current)])
+                frozen_report = json.loads(output.getvalue())
+                current.write_text(json.dumps(ledger([body(0x1000, 10, 20), body(0x2000, 20, 30),
+                                                     body(0x3000, 40, 60)])))
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    m.main(['--journal', str(path), 'report', '--ledger', str(current)])
+                self.assertEqual(json.loads(output.getvalue()), frozen_report)
+                path.with_suffix('.final.json').write_text(current.read_text())
+                with self.assertRaisesRegex(ValueError, 'Final ledger snapshot changed'):
+                    m.main(['--journal', str(path), 'report', '--ledger', str(current)])
                 with self.assertRaisesRegex(ValueError, 'finished'):
                     m.main(['--journal', str(path), 'mark', '--stage', 'proof'])
 
@@ -116,14 +140,68 @@ class MeasurementTests(unittest.TestCase):
     def test_compare_groups_finished_reports(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/'report.json'
-            path.write_text(json.dumps(dict(schema=1, finished=True, interrupted_runs=[],
-                variant='baseline', accepted_full_bytes_per_hour=100,
-                candidate_metrics=dict(selected_acceptance_rate=0.5, deferred=1),
-                ledger=dict(accepted_full_bytes=20), wall_seconds=720,
-                unobserved_seconds=0)))
+            path.write_text(json.dumps(comparison_report()))
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(m.main(['compare', '--report', str(path)]), 0)
             self.assertEqual(json.loads(output.getvalue())['variants']['baseline']['batches'], 1)
+
+    def test_batch_scope_excludes_other_ledger_growth_and_uninstalled_proofs(self):
+        rows = [dict(event='start', stage='select', utc='2026-11-17T00:00:00+00:00',
+                     name='test', variant='baseline'),
+                *[dict(event='candidate', va=va, family='f', source='known', boundary='proved', abi='known')
+                  for va in ['00002000', '00003000']],
+                dict(event='finish', utc='2026-11-17T00:01:00+00:00')]
+        after = ledger([body(0x2000, 20, 30), body(0x3000, 40, 45, False), body(0x4000, 50, 150)])
+        result = m.report(rows, ledger([]), after)
+        self.assertEqual(result['ledger']['accepted_full_bytes'], 115)
+        self.assertEqual(result['batch_scope']['selected_accepted_full_bytes'], 15)
+        self.assertEqual(result['batch_scope']['selected_installed_full_bytes'], 10)
+        self.assertEqual(result['batch_scope']['unselected_accepted_full_bytes'], 100)
+        self.assertEqual(result['selected_installed_full_bytes_per_hour'], 600)
+
+    def test_compare_refuses_incompatible_and_unknown_contexts(self):
+        base = comparison_report()
+        for field in ['family', 'workload', 'workers', 'execution_mode', 'observation',
+                      'binary_sha256', 'index_sha256']:
+            changed = copy.deepcopy(base)
+            changed[field] = 'different'
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'Incompatible'):
+                m.compare_reports([base, changed])
+        for field in ['machine', 'compiler_profile', 'platform', 'python']:
+            changed = copy.deepcopy(base)
+            changed['environment'][field] = 'different'
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'Incompatible'):
+                m.compare_reports([base, changed])
+        changed = copy.deepcopy(base)
+        changed['workload'] = 'unspecified'
+        with self.assertRaisesRegex(ValueError, 'incomplete'):
+            m.compare_reports([changed])
+
+    def test_compare_rejects_legacy_unfinished_interrupted_and_zero_time(self):
+        for edit in [dict(schema=1), dict(frozen_final_ledger=False), dict(finished=False),
+                     dict(interrupted_runs=['pending']), dict(wall_seconds=0)]:
+            item = dict(comparison_report(), **edit)
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                m.compare_reports([item])
+
+    def test_compare_preserves_spread_and_run_identity(self):
+        a = comparison_report()
+        b = dict(a, name='batch2', wall_seconds=360, selected_installed_full_bytes_per_hour=200)
+        result = m.compare_reports([a, b])['variants']['baseline']
+        self.assertEqual(result['median_wall_seconds'], 540)
+        self.assertEqual(result['median_selected_installed_full_bytes_per_hour'], 150)
+        self.assertEqual(result['min_selected_installed_full_bytes_per_hour'], 100)
+        self.assertEqual(result['max_selected_installed_full_bytes_per_hour'], 200)
+        self.assertEqual(len(result['reports']), 2)
+
+    def test_compare_rejects_duplicate_report_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            a, b = Path(folder)/'a.json', Path(folder)/'b.json'
+            for p in [a, b]:
+                p.write_text(json.dumps(comparison_report()))
+            for paths in [(a, a), (a, b)]:
+                with self.assertRaisesRegex(ValueError, 'Duplicate'):
+                    m.main(['compare', '--report', str(paths[0]), '--report', str(paths[1])])
 
 
 if __name__ == '__main__':

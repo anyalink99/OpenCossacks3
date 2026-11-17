@@ -48,6 +48,18 @@ def load_ledger(path):
     return data, sha(raw)
 
 
+def capture_ledger(source, destination):
+    """Validate and save the same bytes; never hash a different read."""
+    raw = Path(source).read_bytes()
+    data = json.loads(raw)
+    range_bytes(accepted(data))
+    if not data.get('binary_sha256') or not data.get('index_sha256'):
+        raise ValueError('Missing ledger identity')
+    with destination.open('xb') as out:
+        out.write(raw)
+    return data, sha(raw)
+
+
 def accepted(data):
     result = {}
     for item in data['functions']:
@@ -125,7 +137,7 @@ def exclusive(path):
 
 def read_rows(path):
     rows = [json.loads(line) for line in path.read_text(encoding='utf8').splitlines()]
-    if not rows or rows[0].get('event') != 'start' or rows[0].get('schema') != 1:
+    if not rows or rows[0].get('event') != 'start' or rows[0].get('schema') not in (1, 2):
         raise ValueError('Invalid measurement journal')
     for i, row in enumerate(rows):
         if row.get('seq') != i or (i and parse_time(row['utc']) < parse_time(rows[i-1]['utc'])):
@@ -217,19 +229,77 @@ def report(rows, before, after, current_time=None):
     candidate_metrics = dict(selected=len(selected), attempts=sum(map(len, attempts.values())),
                              reported_matches=len(matched), accepted_selected=len(selected & accepted_vas),
                              deferred=len(deferred), selected_acceptance_rate=(len(selected & accepted_vas)/len(selected) if selected else None))
-    return dict(schema=1, name=rows[0]['name'], variant=rows[0]['variant'],
+    selected_new = [r for r in after['functions'] if f"{r['va']:08X}" in selected & accepted_vas]
+    selected_bytes = sum(b-a for r in selected_new for a, b in r['ranges'])
+    selected_installed = [r for r in selected_new if any(
+        p.startswith('recovered/project.json:') for p in r.get('proof_sources', []))]
+    installed_bytes = sum(b-a for r in selected_installed for a, b in r['ranges'])
+    scope = dict(selected_accepted_bodies=len(selected_new), selected_accepted_full_bytes=selected_bytes,
+                 selected_installed_bodies=len(selected_installed), selected_installed_full_bytes=installed_bytes,
+                 unselected_accepted_bodies=delta['accepted_bodies']-len(selected_new),
+                 unselected_accepted_full_bytes=delta['accepted_full_bytes']-selected_bytes)
+    frozen = events[-1] == 'finish' and bool(rows[-1].get('final_ledger_sha256'))
+    return dict(schema=2, name=rows[0]['name'], variant=rows[0]['variant'],
                 family=rows[0].get('family'), change=rows[0].get('change'),
                 environment=rows[0].get('environment'),
+                workload=rows[0].get('workload'), execution_mode=rows[0].get('execution_mode'),
+                workers=rows[0].get('workers'), observation=rows[0].get('observation'),
+                binary_sha256=before['binary_sha256'], index_sha256=before['index_sha256'],
+                baseline_ledger_sha256=rows[0].get('ledger_sha256'),
+                final_ledger_sha256=rows[-1].get('final_ledger_sha256') if frozen else None,
+                frozen_final_ledger=frozen, measurement_code_sha256=sha(Path(__file__).read_bytes()),
                 started=rows[0]['utc'], ended=end, finished=events[-1] == 'finish',
                 wall_seconds=wall, stage_seconds=stages, va_seconds=va_seconds,
                 unobserved_seconds=unobserved,
                 operations=operations, interrupted_runs=list(pending),
                 candidates=candidates, attempts=attempts, candidate_metrics=candidate_metrics,
                 dependencies=dependencies,
-                readiness=readiness, usage=usage, ledger=delta,
+                readiness=readiness, usage=usage, ledger=delta, batch_scope=scope,
+                selected_installed_full_bytes_per_hour=(installed_bytes*3600/wall if wall else None),
                 accepted_full_bytes_per_hour=(delta['accepted_full_bytes']*3600/wall if wall else None),
                 checkpoint_evidence_sha256=rows[-1].get('checkpoint_evidence_sha256') if events[-1] == 'finish' else None,
-                note='Local wall-time observations; only accepted ledger delta grants source credit. Evidence hashes are references, not validation.')
+                note='Code-ledger observations, not acceptance or whole-image source accounting. Candidate membership is declared, not proof of exclusive authorship. Legacy reports may use a live final ledger. Evidence hashes are references, not validation.')
+
+
+def compare_reports(items):
+    """Refuse incompatible measurements rather than silently pooling them."""
+    cohorts = {}
+    context = None
+    for item in items:
+        if (item.get('schema') != 2 or not item.get('finished') or item.get('interrupted_runs')
+                or not item.get('frozen_final_ledger') or not item.get('final_ledger_sha256')):
+            raise ValueError('Compare requires finished schema-2 reports with frozen ledgers and no interrupted runs')
+        env = item.get('environment') or {}
+        fields = {k: item.get(k) for k in ('family', 'workload', 'workers', 'execution_mode',
+                                           'observation', 'binary_sha256', 'index_sha256')}
+        fields.update({k: env.get(k) for k in ('machine', 'compiler_profile', 'platform', 'python')})
+        if any(v is None or v == '' or v == 'unspecified' for v in fields.values()):
+            raise ValueError('Comparison context is incomplete; record workload, workers, mode, machine and profile')
+        if context is not None and fields != context:
+            changed = ', '.join(k for k in fields if fields[k] != context[k])
+            raise ValueError('Incompatible comparison context: '+changed)
+        context = fields
+        if not item['wall_seconds'] > 0 or item['selected_installed_full_bytes_per_hour'] is None:
+            raise ValueError('Comparison requires positive elapsed time')
+        cohorts.setdefault(item['variant'], []).append(item)
+    result = {}
+    for variant, group in cohorts.items():
+        rates = [i['selected_installed_full_bytes_per_hour'] for i in group]
+        wall = [i['wall_seconds'] for i in group]
+        result[variant] = dict(batches=len(group),
+            median_selected_installed_full_bytes_per_hour=statistics.median(rates),
+            min_selected_installed_full_bytes_per_hour=min(rates),
+            max_selected_installed_full_bytes_per_hour=max(rates),
+            median_wall_seconds=statistics.median(wall), min_wall_seconds=min(wall), max_wall_seconds=max(wall),
+            total_selected_installed_full_bytes=sum(i['batch_scope']['selected_installed_full_bytes'] for i in group),
+            total_unselected_accepted_full_bytes=sum(i['batch_scope']['unselected_accepted_full_bytes'] for i in group),
+            total_wall_seconds=sum(wall), total_unobserved_seconds=sum(i['unobserved_seconds'] for i in group),
+            reports=[dict(name=i['name'], started=i['started'], wall_seconds=i['wall_seconds'],
+                          final_ledger_sha256=i['final_ledger_sha256'],
+                          measurement_code_sha256=i['measurement_code_sha256'],
+                          start_head=(i.get('environment') or {}).get('start_head')) for i in group])
+    return dict(schema=2, context=context, variants=result,
+                caveat='Descriptive comparison, not a speedup claim. Context labels do not prove equal difficulty. Keep failures and unknown time; repeat paired trials. Rates cover newly accepted selected code installed at finish, not source-data or installation of previously accepted code.')
 
 
 def _main(argv=None):
@@ -243,6 +313,10 @@ def _main(argv=None):
     start.add_argument('--change', default='none', help='Single process change being evaluated')
     start.add_argument('--machine', default='unspecified')
     start.add_argument('--compiler-profile', default='unspecified')
+    start.add_argument('--workload', default='unspecified', help='Comparable workload/family cohort, not a unique run name')
+    start.add_argument('--workers', type=int, default=1)
+    start.add_argument('--execution-mode', choices=('fresh', 'reused', 'mixed', 'unspecified'), default='unspecified')
+    start.add_argument('--observation', choices=('basic', 'detailed'), default='basic')
     start.add_argument('--ledger', type=Path, default=ROOT/'recovery/accepted.json')
     mark = sub.add_parser('mark')
     mark.add_argument('--stage', choices=STAGES, required=True)
@@ -284,40 +358,28 @@ def _main(argv=None):
     compare.add_argument('--report', type=Path, action='append', required=True)
     args = parser.parse_args(argv)
     if args.action == 'compare':
-        cohorts = {}
-        for path in args.report:
-            item = json.loads(path.read_bytes())
-            if item.get('schema') != 1 or not item.get('finished') or item.get('interrupted_runs'):
-                raise ValueError('Compare requires finished reports without interrupted runs')
-            cohorts.setdefault(item['variant'], []).append(item)
-        result = {}
-        for variant, items in cohorts.items():
-            result[variant] = dict(batches=len(items),
-                families=sorted({i.get('family') for i in items if i.get('family')}),
-                compiler_profiles=sorted({i.get('environment', {}).get('compiler_profile') for i in items
-                    if isinstance(i.get('environment'), dict)}),
-                median_accepted_full_bytes_per_hour=statistics.median(i['accepted_full_bytes_per_hour'] for i in items),
-                median_selected_acceptance_rate=statistics.median(i['candidate_metrics']['selected_acceptance_rate'] for i in items
-                    if i['candidate_metrics']['selected_acceptance_rate'] is not None) if any(
-                    i['candidate_metrics']['selected_acceptance_rate'] is not None for i in items) else None,
-                total_accepted_full_bytes=sum(i['ledger']['accepted_full_bytes'] for i in items),
-                total_wall_seconds=sum(i['wall_seconds'] for i in items),
-                total_unobserved_seconds=sum(i['unobserved_seconds'] for i in items),
-                total_deferred=sum(i['candidate_metrics']['deferred'] for i in items))
-        print(json.dumps(dict(schema=1, variants=result,
-              caveat='Descriptive comparison only. Keep families, evidence quality, hardware and scope comparable; do not infer causality from a single batch.'), indent=2))
+        if len(set(path.resolve() for path in args.report)) != len(args.report):
+            raise ValueError('Duplicate report path')
+        items = [json.loads(path.read_bytes()) for path in args.report]
+        if len({(i.get('name'), i.get('started'), i.get('final_ledger_sha256')) for i in items}) != len(items):
+            raise ValueError('Duplicate measurement run')
+        print(json.dumps(compare_reports(items), indent=2))
         return 0
     if args.journal is None:
         parser.error('--journal is required for this action')
     journal = local_path(args.journal)
     snapshot = local_path(journal.with_suffix('.baseline.json'))
+    final_snapshot = local_path(journal.with_suffix('.final.json'))
     if args.action == 'start':
-        if journal.exists() or snapshot.exists():
+        if journal.exists() or snapshot.exists() or final_snapshot.exists():
             raise ValueError('Measurement journal or baseline already exists')
-        before, digest = load_ledger(args.ledger)
-        snapshot.write_bytes(Path(args.ledger).read_bytes())
-        append(journal, [], dict(event='start', schema=1, name=args.name, variant=args.variant,
+        if args.workers < 1:
+            raise ValueError('Workers must be positive')
+        before, digest = capture_ledger(args.ledger, snapshot)
+        append(journal, [], dict(event='start', schema=2, name=args.name, variant=args.variant,
                                  family=args.family, change=args.change,
+                                 workload=args.workload, workers=args.workers,
+                                 execution_mode=args.execution_mode, observation=args.observation,
                                  environment=dict(machine=args.machine,
                                                   compiler_profile=args.compiler_profile,
                                                   platform=platform.platform(), python=sys.version.split()[0],
@@ -330,7 +392,10 @@ def _main(argv=None):
         raise ValueError('Baseline ledger snapshot changed')
     if args.action == 'report':
         before, _ = load_ledger(snapshot)
-        after, _ = load_ledger(args.ledger)
+        frozen = rows[-1].get('final_ledger_sha256') if rows[-1]['event'] == 'finish' else None
+        after, digest = load_ledger(final_snapshot if frozen else args.ledger)
+        if frozen and digest != frozen:
+            raise ValueError('Final ledger snapshot changed')
         print(json.dumps(report(rows, before, after), indent=2))
         return 0
     if rows[-1]['event'] == 'finish':
@@ -389,12 +454,17 @@ def _main(argv=None):
         if not args.checkpoint.is_file():
             raise ValueError('Checkpoint evidence file required')
         before, _ = load_ledger(snapshot)
-        after, _ = load_ledger(args.ledger)
-        ledger_delta(before, after)
         if any(row['event'] == 'run-start' and not any(end['event'] == 'run-end' and end['id'] == row['id'] for end in rows)
                for row in rows):
             raise ValueError('Interrupted run remains unresolved')
-        append(journal, rows, dict(event='finish', checkpoint_evidence_sha256=sha(args.checkpoint.read_bytes())))
+        # Validate before writing so a refused finish does not leave a snapshot.
+        raw = args.ledger.read_bytes()
+        after = json.loads(raw)
+        ledger_delta(before, after)
+        with final_snapshot.open('xb') as out:
+            out.write(raw)
+        append(journal, rows, dict(event='finish', final_ledger_sha256=sha(raw),
+                                  checkpoint_evidence_sha256=sha(args.checkpoint.read_bytes())))
     return 0
 
 

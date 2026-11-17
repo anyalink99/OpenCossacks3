@@ -5,6 +5,10 @@ recovery guard, proof checkers, исходники игры, ledger и крит�
 snapshot исходного ledger и отчёты держите в игнорируемом `.local/` своего checkout.
 Он не требует исторических pilot-build/behavior фаз для побайтно точной партии.
 
+Review and current comparison contract: [measurement baseline review](BASELINE_REVIEW.md).
+The review changes only this optional measurement utility; source acceptance and
+validation remain owned by the recovery workflow.
+
 ## Что измеряется
 
 Единица сравнения — **одна связная партия** от начала отбора до общего checkpoint.
@@ -31,7 +35,7 @@ snapshot исходного ledger и отчёты держите в игнор�
 После штатных `sync` и shared claim, до отбора кандидатов:
 
 ```powershell
-python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl start --name batch01 --variant baseline --family camera --machine workstation-A --compiler-profile delphi7-pinned
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl start --name batch01 --variant baseline --family camera --machine workstation-A --compiler-profile delphi7-pinned --workload camera-connected-family --workers 1 --execution-mode fresh --observation basic
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage ownership
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl candidate --va 007A6430 --family camera --source inspected-pascal --boundary proved --abi inspected
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage probe
@@ -93,12 +97,48 @@ python decomp/experiments/recovery-measurement-20261117/recovery_measure.py comp
 тест на одинаковых закреплённых входах в отдельном owned snapshot. Для стратегии
 отбора кандидаты различаются, поэтому сравнение партий остаётся описательным.
 
-Основной показатель — новые уникальные полные байты ledger на час полного времени.
+Основной показатель сравнения — новые уникальные полные байты выбранных кандидатов,
+установленных к завершению партии, на час полного времени
+(`selected_installed_full_bytes_per_hour`). Общий прирост code ledger выводится
+отдельно: изменения вне выбранных VA не приписываются этой партии.
 Вместе с ним смотрите долю отобранных VA, дошедших до ledger, попытки и отсрочки,
 время по этапам и операциям, неучтённое время, установленные тела, закрытые
 зависимости и реально пройденные edit/runtime стадии. Нулевой прирост байтов при
 закрытии важной зависимости может быть полезным; рост байтов без готовности модуля
 не доказывает практическое улучшение. Одна партия не доказывает ускорение.
+
+## Stable reports and compatible comparisons
+
+New journals use schema 2. `start` captures the exact baseline ledger bytes;
+`finish` captures a sibling `.final.json` and records its hash. A finished report
+reads that snapshot even if the current ledger has advanced. Missing or changed
+snapshots fail explicitly. Keep journal, baseline and final snapshot together.
+The checkpoint hash is still only a reference: the tool does not authenticate a
+guarded receipt or grant acceptance.
+
+`batch_scope` separates newly accepted selected code, its installed subset and
+unselected ledger growth. Selection is declared by the operator, not an exclusive
+authorship proof. Register all intended candidates before attempts; unregistered
+additions remain visible but excluded from the selected throughput. This metric
+does not count source-data or the later installation of previously accepted code.
+Continue reporting dependency closures and readiness alongside code throughput.
+
+`compare` requires finished schema-2 reports, frozen final ledgers, positive elapsed
+time and no interrupted runs. It refuses duplicate runs and mismatches in family,
+workload label, binary/index, machine, compiler profile, platform/Python, worker
+count, execution mode and observation level. `unspecified` context is refused.
+Labels must describe the actual run; they do not prove equal candidate difficulty.
+Use stable machine labels so repeated measurements can be compared.
+
+Variants express the one process change being studied. Results retain individual
+wall times and identities plus median/min/max rates, unselected additions and
+unobserved time. Fresh and reused runs cannot silently share a comparison. For a
+deliberate worker-count/cache-mode experiment, use Process123's separate benchmark
+reporting route and explicitly describe that changed dimension.
+
+Schema-1 journals remain readable, but their live final-ledger reports are not
+eligible for the new comparison. Do not fabricate missing historical metadata or
+rewrite old observations. Existing archived reports remain historical evidence.
 
 Решение о внедрении принимайте после нескольких сопоставимых партий и проверки,
 что обязательные Pascal/MAP/CFG/ABI/relocation/replay, ownership, ledger и полный
