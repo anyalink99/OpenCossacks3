@@ -9,6 +9,16 @@ import sys
 import uuid
 from contextlib import contextmanager
 
+TRANSPORT = 'decomp/experiments/validation-catalog-122/compiler_paths.py'
+
+
+def transport_inventory(previous, root):
+    result = dict(previous)
+    if TRANSPORT in result:
+        raise ValueError('DCC transport inventory collision')
+    result[TRANSPORT] = hashlib.sha256((Path(root) / TRANSPORT).read_bytes()).hexdigest()
+    return result
+
 
 def shorten(args, cwd):
     result = list(args)
@@ -104,6 +114,15 @@ def main():
     subprocess.run = run
     target = Path(sys.argv[1]).resolve()
     target.relative_to(root)
+    if target == root / 'decomp/experiments/validation-manifest-121/baseline.py':
+        # Strengthen the unchanged cache context with this added build input.
+        # Existing implementation entries are preserved, never replaced.
+        sys.path.insert(0, str(root / 'decomp/toolchain/c3'))
+        import fixed_image_cached
+        services = sys.modules['_c3_validation54.backend']
+        prior_inventory = services.inputs.implementation
+        services.inputs.implementation = lambda directory: transport_inventory(
+            prior_inventory(directory), directory)
     sys.argv = sys.argv[1:]
     sys.path.insert(0, str(target.parent))
     runpy.run_path(str(target), run_name='__main__')

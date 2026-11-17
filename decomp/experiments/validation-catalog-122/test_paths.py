@@ -2,7 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from compiler_paths import shorten, aliases
+from compiler_paths import shorten, aliases, transport_inventory, TRANSPORT
 
 
 class Paths(unittest.TestCase):
@@ -78,6 +78,21 @@ class Paths(unittest.TestCase):
             with self.assertRaises(ValueError):
                 with aliases(['DCC32.EXE'], common.parent, common):
                     self.fail('External directory admitted')
+
+    def test_cache_context_adds_transport_without_replacing_old_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / TRANSPORT
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b'version-one')
+            before = {'old-checker.py': 'fixed'}
+            first = transport_inventory(before, root)
+            self.assertEqual(before, {'old-checker.py': 'fixed'})
+            self.assertEqual(first['old-checker.py'], 'fixed')
+            source.write_bytes(b'version-two')
+            self.assertNotEqual(first[TRANSPORT], transport_inventory(before, root)[TRANSPORT])
+            with self.assertRaisesRegex(ValueError, 'collision'):
+                transport_inventory(first, root)
 
 
 if __name__ == '__main__':
