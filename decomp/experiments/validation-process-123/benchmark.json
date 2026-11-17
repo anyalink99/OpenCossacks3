@@ -1,0 +1,244 @@
+{
+  "schema": 123,
+  "recorded_utc": "2026-11-17T15:54:41.856559+00:00",
+  "source_credit": 0,
+  "tested_head": "eda304eafb8c281c43a974854dc5649c404858fc",
+  "published_base": "6ab2d40acd1c33170a111c98ebbcc00eb28a3535",
+  "comparable_inputs": true,
+  "controlled_trials": [
+    {
+      "head": "eda304eafb8c281c43a974854dc5649c404858fc",
+      "scripts": [
+        "decomp/experiments/ds-array-construction-20261117/verify.py",
+        "decomp/experiments/ds-class-program-construction-20261117/verify.py",
+        "decomp/experiments/tx64-encoding-20261117/verify.py",
+        "decomp/experiments/tx64-widths-20261117/verify.py"
+      ],
+      "mode": "fresh",
+      "resume": false,
+      "benchmark_wall_seconds": 425.314463699935,
+      "snapshot_create_seconds": 16.839602099964395,
+      "fresh_executions": 4,
+      "reused_certificates": 0,
+      "actual_producer_calls": 4,
+      "phases": {
+        "metadata_and_pins_preflight": {
+          "count": 1,
+          "inclusive_worker_seconds": 52.48931400012225
+        },
+        "deep_relative_dcc_smoke": {
+          "count": 1,
+          "inclusive_worker_seconds": 0.1574226999655366
+        },
+        "runtime_environment_hash": {
+          "count": 1,
+          "inclusive_worker_seconds": 1.7113604000769556
+        },
+        "parent_snapshot_hash": {
+          "count": 1,
+          "inclusive_worker_seconds": 18.725974099943414
+        },
+        "worker_create": {
+          "count": 4,
+          "inclusive_worker_seconds": 87.10083899996243
+        },
+        "worker_setup": {
+          "count": 4,
+          "inclusive_worker_seconds": 52.495529300067574
+        },
+        "worker_inputs_before": {
+          "count": 4,
+          "inclusive_worker_seconds": 124.51425420003943
+        },
+        "proof_process": {
+          "count": 4,
+          "inclusive_worker_seconds": 187.81998509983532
+        },
+        "worker_inputs_after": {
+          "count": 4,
+          "inclusive_worker_seconds": 111.27208800031804
+        },
+        "artifact_archive": {
+          "count": 4,
+          "inclusive_worker_seconds": 10.225467799929902
+        },
+        "worker_remove": {
+          "count": 4,
+          "inclusive_worker_seconds": 23.846979500027373
+        },
+        "parent_snapshot_after": {
+          "count": 1,
+          "inclusive_worker_seconds": 26.062646999955177
+        }
+      },
+      "source_credit": 0,
+      "name": "fresh",
+      "environment_inventory_sha256": "e0fb6d7a012c506cc8de1f8952d88a121070db4b9ed9c5d8e7c64b20fc4eced4",
+      "serial_measured_bootstrap_seconds": 450.73326570005156,
+      "bootstrap_setup_seconds": 8.579199900152162,
+      "workers": 2,
+      "detail_profile": true,
+      "fresh_profile_totals": {
+        "json_parse": {
+          "calls": 72,
+          "inclusive_seconds": 14.403441799804568
+        },
+        "sha256_constructor_only": {
+          "calls": 90762,
+          "inclusive_seconds": 28.431828902335837
+        },
+        "pe_parse": {
+          "calls": 17,
+          "inclusive_seconds": 0.030443700030446053
+        },
+        "dcc_transport_and_process": {
+          "calls": 4,
+          "inclusive_seconds": 1.351505900034681
+        }
+      },
+      "all_cache_eligible": true
+    },
+    {
+      "head": "eda304eafb8c281c43a974854dc5649c404858fc",
+      "scripts": [
+        "decomp/experiments/ds-array-construction-20261117/verify.py",
+        "decomp/experiments/ds-class-program-construction-20261117/verify.py",
+        "decomp/experiments/tx64-encoding-20261117/verify.py",
+        "decomp/experiments/tx64-widths-20261117/verify.py"
+      ],
+      "mode": "pool",
+      "resume": true,
+      "benchmark_wall_seconds": 381.1402463999111,
+      "snapshot_create_seconds": 20.431115499930456,
+      "fresh_executions": 4,
+      "reused_certificates": 0,
+      "actual_producer_calls": 4,
+      "phases": {
+        "metadata_and_pins_preflight": {
+          "count": 1,
+          "inclusive_worker_seconds": 56.22959930007346
+        },
+        "deep_relative_dcc_smoke": {
+          "count": 1,
+          "inclusive_worker_seconds": 0.28184249997138977
+        },
+        "runtime_environment_hash": {
+          "count": 1,
+          "inclusive_worker_seconds": 1.9585522999987006
+        },
+        "parent_snapshot_hash": {
+          "count": 1,
+          "inclusive_worker_seconds": 20.176359999924898
+        },
+        "worker_create": {
+          "count": 2,
+          "inclusive_worker_seconds": 42.39337459998205
+        },
+        "worker_setup": {
+          "count": 4,
+          "inclusive_worker_seconds": 55.27164509985596
+        },
+        "worker_inputs_before": {
+          "count": 4,
+          "inclusive_worker_seconds": 118.11868029972538
+        },
+        "proof_process": {
+          "count": 4,
+          "inclusive_worker_seconds": 173.35739859985188
+        },
+        "worker_inputs_after": {
+          "count": 4,
+          "inclusive_worker_seconds": 101.12863099970855
+        },
+        "artifact_archive": {
+          "count": 4,
+          "inclusive_worker_seconds": 9.221426000352949
+        },
+        "parent_snapshot_after": {
+          "count": 1,
+          "inclusive_worker_seconds": 24.227796100080013
+        }
+      },
+      "source_credit": 0,
+      "name": "pool",
+      "environment_inventory_sha256": "e0fb6d7a012c506cc8de1f8952d88a121070db4b9ed9c5d8e7c64b20fc4eced4",
+      "serial_measured_bootstrap_seconds": 416.69205309986137,
+      "bootstrap_setup_seconds": 15.120691200019792,
+      "workers": 2,
+      "detail_profile": true,
+      "fresh_profile_totals": {
+        "json_parse": {
+          "calls": 72,
+          "inclusive_seconds": 13.609065999742597
+        },
+        "sha256_constructor_only": {
+          "calls": 90762,
+          "inclusive_seconds": 25.70927478885278
+        },
+        "pe_parse": {
+          "calls": 17,
+          "inclusive_seconds": 0.021076100645586848
+        },
+        "dcc_transport_and_process": {
+          "calls": 4,
+          "inclusive_seconds": 1.0515035998541862
+        }
+      },
+      "all_cache_eligible": true
+    },
+    {
+      "head": "eda304eafb8c281c43a974854dc5649c404858fc",
+      "scripts": [
+        "decomp/experiments/ds-array-construction-20261117/verify.py",
+        "decomp/experiments/ds-class-program-construction-20261117/verify.py",
+        "decomp/experiments/tx64-encoding-20261117/verify.py",
+        "decomp/experiments/tx64-widths-20261117/verify.py"
+      ],
+      "mode": "pool",
+      "resume": true,
+      "benchmark_wall_seconds": 107.81672460003756,
+      "snapshot_create_seconds": 17.062588599976152,
+      "fresh_executions": 0,
+      "reused_certificates": 4,
+      "actual_producer_calls": 0,
+      "phases": {
+        "metadata_and_pins_preflight": {
+          "count": 1,
+          "inclusive_worker_seconds": 61.555696700001135
+        },
+        "deep_relative_dcc_smoke": {
+          "count": 1,
+          "inclusive_worker_seconds": 0.30612679990008473
+        },
+        "runtime_environment_hash": {
+          "count": 1,
+          "inclusive_worker_seconds": 1.8512015999294817
+        },
+        "parent_snapshot_hash": {
+          "count": 1,
+          "inclusive_worker_seconds": 20.284609700087458
+        },
+        "parent_snapshot_after": {
+          "count": 1,
+          "inclusive_worker_seconds": 19.92760940012522
+        }
+      },
+      "source_credit": 0,
+      "name": "warm",
+      "environment_inventory_sha256": "e0fb6d7a012c506cc8de1f8952d88a121070db4b9ed9c5d8e7c64b20fc4eced4",
+      "serial_measured_bootstrap_seconds": 134.04471709998325,
+      "bootstrap_setup_seconds": 9.165403899969533,
+      "workers": 2,
+      "detail_profile": true,
+      "fresh_profile_totals": {},
+      "all_cache_eligible": true
+    }
+  ],
+  "scope": "Four unchanged accepted Pascal verifier scripts; one trial per mode; no new native bodies.",
+  "caveats": [
+    "Inclusive worker/profile spans overlap; do not sum them as wall time.",
+    "Benchmark wall excludes initial snapshot creation/setup; serial measured bootstrap sum is supplied separately.",
+    "Warm mode still executes preflight and whole-input audits; smoke compile is separate from verifier producer counts.",
+    "No CPU/RAM/API-cost measurement; no universal multiplier inferred."
+  ]
+}

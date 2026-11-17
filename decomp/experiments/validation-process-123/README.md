@@ -80,3 +80,35 @@ compares captured JSON trial reports and refuses to imply a universal multiplier
 The previous Catalog122 inherited-addition exemption now expires when its files
 appear in the accepted base: they become ordinary protected historical inputs.
 The original Catalog122, Manifest121, Fast119 and all body checkers stay unchanged.
+
+## Controlled result on17 November2026
+
+[Frozen measurements](benchmark.json) use HEAD `eda304ea`, the same environment,
+two workers, detailed observation and four unchanged accepted verifiers: widths,
+class/program constructors, array constructor and prepared-state encoding.
+Their complete strict checks pass; they add zero ledger bodies/bytes.
+
+| Mode | Benchmark session | Serial measured bootstrap + session | Fresh / reused proofs |
+| --- | ---: | ---: | ---: |
+| Four fresh checkouts |425.3s|450.7s|4 /0|
+| Two pooled checkouts, cold certificates |381.1s|416.7s|4 /0|
+| Same pool, exact-input certificates |107.8s|134.0s|0 /4|
+
+The cold pool reduced session wall by10.4% in this one sample. Resume avoided
+all four verifier/producer executions; preflight including its small smoke compile
+and complete parent-input audits still ran. This is not a claimed multiplier for
+an entire recovery session or for different candidate families.
+
+The initial trial found no cold-pool gain:432.2s fresh versus433.0s pooled.
+Two duplicate same-HEAD scans consumed61.1 inclusive worker-seconds. The corrected
+implementation executes setup from the already audited parent, then performs
+the full worker input hash before the verifier and again after it. Old-HEAD
+workers still get a full check before checkout. No dirty worker is reset, and
+no source checker or input comparison is weakened.
+
+Detailed evidence separates PE/JSON/read/hash and compiler spans. For example,
+the initial width fixture's DCC transport/process was0.30s; PE parsing0.008s,
+JSON parsing4.0s and one-shot SHA construction7.3s. These overlapping observations
+show why replacing the compiler was not the first optimization. CPU/RAM/API-cost
+were not measured. Full logs, binary/MAP/Pascal archives and authenticated entries
+remain in owned ignored `.local/` state; benchmark.json preserves the summaries.
