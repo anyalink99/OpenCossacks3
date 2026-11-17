@@ -1,5 +1,5 @@
 library SynProbe;
-uses SynEdit,SynEditKeyCmds,SynEditTextBuffer,SynEditMiscClasses,SynEditHighlighter,SynEditKbdHandler,SynHighlighterPas,SynEditSearch;
+uses SynEditWordWrap,SynEdit,SynEditKeyCmds,SynEditTextBuffer,SynEditMiscClasses,SynEditHighlighter,SynEditKbdHandler,SynHighlighterPas,SynEditSearch;
 function Keep0:TClass;begin Result:=TSynEdit;end;
 function Keep1:TClass;begin Result:=TCustomSynEdit;end;
 function Keep2:TClass;begin Result:=TSynEditKeyStroke;end;

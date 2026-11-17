@@ -10,7 +10,8 @@ The first three `SynEditWordWrap` source methods retain a native-owned editor
 and plugin. `SetWordWrap` controls the plugin and cursor visibility. The constructor
 source in this carrier changes one historical error string to the exact native
 string and disables carrier assertions so the compiler emits path-independent
-code placement. The other three methods compile from the unchanged original carrier.
+code placement. Its probe imports the local unit explicitly. The other three
+methods compile from the unchanged original carrier.
 The 32-byte all-character set in `Reset` is typed source data and is verified
 as an operand; it earns no separate code credit.
 

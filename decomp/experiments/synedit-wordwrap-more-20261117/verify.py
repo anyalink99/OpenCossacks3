@@ -109,6 +109,10 @@ def prove(frozen):
     assert expected.count(b'unit SynEditWordWrap;\r\n') == 1
     expected = expected.replace(b'unit SynEditWordWrap;\r\n', b'unit SynEditWordWrap;\r\n{$C-}\r\n')
     assert adapted.read_bytes() == expected
+    old_probe = (D/'recovered/pascal-synedit78/SynProbe.dpr').read_bytes()
+    new_probe = (D/'recovered/pascal-synedit-wordwrap-20261117/SynProbe.dpr').read_bytes()
+    assert old_probe.count(b'uses SynEdit,') == 1
+    assert new_probe == old_probe.replace(b'uses SynEdit,', b'uses SynEditWordWrap,SynEdit,')
     rows = []
     # DCC32 can exit silently when nested validator snapshot paths exceed its
     # internal path buffer. The carrier inputs are copied from this snapshot.
