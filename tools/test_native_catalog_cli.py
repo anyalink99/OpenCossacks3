@@ -23,19 +23,49 @@ class CatalogDispatchTest(unittest.TestCase):
                                   'proposed', '--limit', '4', '--all','--regions'],Path('catalog-target').resolve())])
 
     def test_real_default_and_outside_owner(self):
-        # The accepted overlay has advanced; unchanged dc97e6f6 catalog also returns 4933.
-        for args, expected in [(['--limit','1'],4933), (['--va','0x7A6430'],1)]:
+        # Acceptance removes candidates from the default view; the count is not frozen.
+        output=io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(recovery.main(['catalog','--limit','0']),0)
+        full=json.loads(output.getvalue())
+        self.assertEqual(full['matched'],len(full['rows']))
+        self.assertGreater(full['matched'],0)
+        for row in full['rows']:
+            self.assertNotIn(row['ownership_status'],('frozen_owner','accepted_owner'))
+            self.assertIn('mapped_executable_unindexed_candidate',
+                          row['evidence']['observations']['classifications'])
+        for args, expected in [(['--limit','1'],full['matched']), (['--va','0x7A6430'],1)]:
             output=io.StringIO()
             with contextlib.redirect_stdout(output):
                 self.assertEqual(recovery.main(['catalog',*args]),0)
             result=json.loads(output.getvalue())
             self.assertEqual(result['matched'],expected)
             self.assertEqual(result['shown'],1)
-            if expected==1:
+            if '--va' in args:
                 self.assertEqual(result['rows'][0]['ownership_status'],'accepted_owner')
                 self.assertTrue(result['rows'][0]['ranges'])
             else:
                 self.assertFalse(result['rows'][0]['ranges'])
+
+    def test_default_tracks_new_acceptance(self):
+        import native_index
+        candidate=lambda va,status,classes:dict(va=va,names=[],ownership_status=status,
+            ranges=[],evidence={'observations':{'classifications':classes}})
+        classification=['mapped_executable_unindexed_candidate']
+        rows=[candidate(0x401000,'accepted_owner',classification),
+              candidate(0x401010,'frozen_owner',classification),
+              candidate(0x401020,'conditional',classification),
+              candidate(0x401030,'conditional',[])]
+        def query(args):
+            output=io.StringIO()
+            with patch.object(native_index,'load_index',return_value={'rows':rows}),contextlib.redirect_stdout(output):
+                self.assertEqual(recovery.main(['catalog',*args]),0)
+            return json.loads(output.getvalue())
+        self.assertEqual([r['va'] for r in query([])['rows']],[0x401020])
+        rows[2]['ownership_status']='accepted_owner'
+        self.assertEqual(query([])['matched'],0)
+        self.assertEqual(query(['--all'])['matched'],4)
+        self.assertEqual(query(['--va','0x401020'])['rows'][0]['ownership_status'],'accepted_owner')
 
     def test_stale_input_is_refused(self):
         import native_index
