@@ -1,0 +1,15 @@
+[
+  {
+    "va": 5434864,
+    "symbol": "AssignFrameOffsets",
+    "source_recovered": false,
+    "source_credit": 0,
+    "attempts": 2,
+    "initial_compiled_size": 308,
+    "corrected_compiled_size": 314,
+    "native_size": 316,
+    "reason": "One targeted correction changed slot-to-byte multiplication and tried explicit global parameter form. Native still retains an extra input-object register home. No more source probes without new concrete evidence; no register-order search.",
+    "archive": ".local/tx64-frames-20261117/deferred",
+    "remaining": "Outer program locals/argument setup stays native. The nested helper is independently exact and has the original static-link ABI."
+  }
+]

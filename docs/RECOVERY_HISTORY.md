@@ -9,6 +9,15 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 nested block frames — 17 ноября 2026, локально
+
+[Вложенный обход](../decomp/experiments/tx64-frames-20261117/README.md)
+добавил одно тело /138 indexed code bytes. Первая Pascal-формулировка совпала.
+Подтверждены реальные hidden-static-link ABI, forward recursion, virtual size
+и address assignment slots, полный CFG/replay и пять corruption refusals.
+Внешний проход после одной коррекции остался 314 против316 байт: deferred,
+не установлен и не засчитан. Общий checkpoint и source-edit/runtime pending.
+
 ## TX64 Grow и catch tail — 17 ноября 2026, локально
 
 [Stream-growth increment](../decomp/experiments/ds-stream-growth-20261117/README.md)

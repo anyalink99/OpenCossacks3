@@ -1,17 +1,18 @@
 # Прогресс восстановления
 
 17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
-22 тела /1624 полных байта кода: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
+23 тела /1762 полных байта кода: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
 [prepared x86 encoding state](decomp/recovered/pascal-tx64-encoding/README.md)
-и [stream growth с полным catch tail](decomp/recovered/pascal-ds-stream-growth/README.md).
-Прирост: 1523 indexed bytes и 101 outside-index byte; новых данных нет.
-Ledger: 11 028 тел /1 140 064 полных байта, из них 1 120 878 indexed и 19 186 вне индекса.
-Установленный исходный объём вырос на 1624 байта до 1 135 242 /5 768 048;
+[stream growth с полным catch tail](decomp/recovered/pascal-ds-stream-growth/README.md)
+и [nested block frame allocation](decomp/recovered/pascal-tx64-frames/README.md).
+Прирост: 1661 indexed bytes и 101 outside-index byte; новых данных нет.
+Ledger: 11 029 тел /1 140 202 полных байта, из них 1 121 016 indexed и 19 186 вне индекса.
+Установленный исходный объём вырос на 1762 байта до 1 135 380 /5 768 048;
 общий checkpoint этого нового дерева ещё pending, прежний относится к прежним входам.
-В исследовательском окне компилятора теперь 187 тел /9831 полный байт,
-из них 9582 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
+В исследовательском окне компилятора теперь 188 тел /9969 полных байт,
+из них 9720 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
 владение и 35 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
