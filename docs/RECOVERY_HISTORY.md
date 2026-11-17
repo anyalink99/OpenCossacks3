@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 mnemonic-name groups — 17 ноября 2026, локально
+
+[Name-group APIs](../decomp/experiments/tx64-mnemonics-20261117/README.md)
+добавили два тела /117 indexed bytes с первой source-пробы: обратный поиск
+SameText и создание/регистрацию отсутствующей группы. Fresh class/managed-name
+ABI, full CFG/replay, двенадцать layout queries и шесть refusals пройдены.
+Resolve132→128 против125 байт deferred без зачёта и дальнейшего перебора.
+Нативный Resolve теперь достигает source GroupFor; lifetime и overload data
+ещё native. Общий checkpoint и source-edit/runtime pending.
+
 ## TX64 command buffer — 17 ноября 2026, локально
 
 [Связанная группа операций](../decomp/experiments/tx64-command-buffer-20261117/README.md)

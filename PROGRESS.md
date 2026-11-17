@@ -1,7 +1,7 @@
 # Прогресс восстановления
 
 17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
-34 тела /2374 полных исходных байта: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
+36 тел /2491 полный исходный байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
 [prepared x86 encoding state](decomp/recovered/pascal-tx64-encoding/README.md)
@@ -9,16 +9,17 @@
 [nested block frame allocation](decomp/recovered/pascal-tx64-frames/README.md)
 [operand normalization](decomp/recovered/pascal-tx64-operands/README.md)
 [width/address support](decomp/recovered/pascal-tx64-widths/README.md)
-и [command-buffer ownership/copy](decomp/recovered/pascal-tx64-command-buffer/README.md).
-Прирост:2245 indexed bytes и129 outside-index bytes. Это2346 байт инструкций
+[command-buffer ownership/copy](decomp/recovered/pascal-tx64-command-buffer/README.md)
+и [mnemonic-name groups](decomp/recovered/pascal-tx64-mnemonics/README.md).
+Прирост:2362 indexed bytes и129 outside-index bytes. Это2463 байта инструкций
 и28 байт compiler-generated inline jump-table data, без двойного зачёта
 в полном размере тела; самостоятельных source-data установок нет.
-Ledger: 11 040 тел /1 140 814 полных байт, из них1 121 600 indexed и19 214 вне индекса.
-Установленный исходный объём вырос на2374 байта до1 135 992 /5 768 048;
+Ledger: 11 042 тела /1 140 931 полный байт, из них1 121 717 indexed и19 214 вне индекса.
+Установленный исходный объём вырос на2491 байт до1 136 109 /5 768 048;
 общий checkpoint этого нового дерева ещё pending, прежний относится к прежним входам.
-В исследовательском окне компилятора теперь 199 тел /10581 полный байт,
-из них10304 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
-владение и61 layout checks пройдены. Source-edit/runtime pending.
+В исследовательском окне компилятора теперь 201 тело /10698 полных байт,
+из них10421 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
+владение и73 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
@@ -168,6 +169,7 @@ Pascal-интервалов — **1 138 440 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [TX64 mnemonic-name groups](decomp/recovered/pascal-tx64-mnemonics/README.md) | 2 полных Pascal-тела /117 indexed bytes: reverse SameText name lookup и get/create group; class/managed-name/constructor bindings, двенадцать layout queries и шесть refusals | Overload resolver125 bytes deferred; native constructor/destructor, collections, definition parser/tables; общий checkpoint и source-edit/runtime pending |
 | [TX64 command buffer](decomp/recovered/pascal-tx64-command-buffer/README.md) | 6 полных Pascal-тел /318 indexed bytes: grow/clear/append-range/insert/validated append/Put; unmanaged57-byte command, десять layout queries, полный copy CFG/RTTI/ABI/replay и семь targeted refusals | Native construction/destruction, RTL allocator/Move, retained array RTTI и mnemonic library; общий checkpoint и source-edit/runtime pending |
 | [TX64 width/address support](decomp/recovered/pascal-tx64-widths/README.md) | 4 тела /220 полных байт:192 indexed instructions и28 compiler-generated inline table bytes вне индекса; unchanged strict dense-case ownership/replay; семь layout queries | Encoder/relocator consumers ещё частично native, retained runtime/metadata; общий checkpoint и source-edit/runtime pending |
 | [TX64 nested frames](decomp/recovered/pascal-tx64-frames/README.md) | 1 nested Pascal body /138 indexed bytes; four-byte aligned negative offsets, полный static-link ABI/CFG/replay и пять refusals | Внешний316-byte проход не доказан, block lookup/virtual services и lifetime native; общий checkpoint и source-edit/runtime pending |
