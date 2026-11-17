@@ -54,6 +54,32 @@ class MigrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.root_pins(root, r.ACTION, tracked)
 
+    def test_materialized_reference_requires_committed_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            content = {r.ACTION: b'proof',
+                       'decomp/game/cossacks.exe': b'baseline',
+                       'decomp/recovered/build/cossacks.exe': b'baseline',
+                       'recovery/accepted.json': json.dumps(dict(binary_sha256=
+                           hashlib.sha256(b'baseline').hexdigest())).encode()}
+            for name, raw in content.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            initial = str(Path(r.ACTION).parent / 'inputs-sha256.json').replace('\\', '/')
+            entries = {name: hashlib.sha256(content[name]).hexdigest()
+                       for name in (r.ACTION, 'decomp/game/cossacks.exe')}
+            (root / initial).write_text(json.dumps(entries))
+            entries[initial] = hashlib.sha256((root / initial).read_bytes()).hexdigest()
+            (root / r.ACTION_PINS).write_text(json.dumps(entries))
+            tracked = (set(content) | {initial, r.ACTION_PINS}) - {'decomp/game/cossacks.exe'}
+            r.root_pins(root, r.ACTION, tracked)
+            with self.assertRaises(ValueError):
+                r.root_pins(root, r.ACTION, tracked - {'decomp/recovered/build/cossacks.exe'})
+            (root / 'decomp/game/cossacks.exe').write_bytes(b'wrong')
+            with self.assertRaises(ValueError):
+                r.root_pins(root, r.ACTION, tracked)
+
 
 if __name__ == '__main__':
     unittest.main()

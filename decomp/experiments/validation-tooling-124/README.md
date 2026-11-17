@@ -11,6 +11,9 @@ The one named action-dispatch verifier uses a repository-root-relative pin
 manifest, including tools outside `decomp`. The adapter verifies its complete
 inventory, original pins, tracked paths, hashes and absence of linked paths.
 All other verifiers retain the original input-manifest contract.
+The sole generated input is `decomp/game/cossacks.exe`: its bytes must match both
+the committed baseline EXE and the accepted ledger's binary hash. Other untracked
+inputs remain forbidden.
 
 Local checkpoint command, with an active resource claim and committed inputs:
 

@@ -49,7 +49,17 @@ def root_pins(root, script, tracked, checked=None):
     require(isinstance(entries, dict) and entries and script in entries,
             'Incomplete root pin inventory')
     for name, digest in entries.items():
-        require(name in tracked, 'Uncommitted pinned input: ' + name)
+        if name == 'decomp/game/cossacks.exe':
+            # setup materializes this one copy from the committed baseline.
+            source = 'decomp/recovered/build/cossacks.exe'
+            require(source in tracked and 'recovery/accepted.json' in tracked,
+                    'Missing committed reference provenance')
+            ledger = json.loads(legacy.old.safe_file(root, 'recovery/accepted.json', checked).read_bytes())
+            require(digest == ledger['binary_sha256'] ==
+                    sha(legacy.old.safe_file(root, source, checked).read_bytes()),
+                    'Materialized reference differs from committed baseline')
+        else:
+            require(name in tracked, 'Uncommitted pinned input: ' + name)
         require(sha(legacy.old.safe_file(root, name, checked).read_bytes()) == digest,
                 'Proof pin mismatch: ' + name)
     initial = json.loads(legacy.old.safe_file(root,
