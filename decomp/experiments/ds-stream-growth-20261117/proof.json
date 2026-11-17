@@ -1,0 +1,302 @@
+{
+  "data_bytes": 0,
+  "deferred": [],
+  "full_native_bytes": 70,
+  "functions": [
+    {
+      "cfg_profile": "d7-single-empty-except-save-tail-v1",
+      "code": "558bec5356578bf28bd83b73187e3233c055687b7e400064ff306489208b4b148d43108bd6e816ffffff89731433c05a5959648910eb0ae970b0ffffe84bb2ffff5f5e5b5dc3",
+      "compiled_finally_handlers": [],
+      "compiled_runtimes": {
+        "any_except": 4206320,
+        "done_except": 4206800
+      },
+      "compiled_sha256": "00224a7c5070bd4b5a79bce5138e150357d039c29fb38260d660c8534471ece4",
+      "compiled_va": 4226628,
+      "graph": {
+        "continuation": 4226693,
+        "done_except": 4226688,
+        "end": 4226698,
+        "exception_result_cleanup": "",
+        "fs_instructions": [
+          4226651,
+          4226654,
+          4226678
+        ],
+        "handler": 4226683,
+        "implicit_resume": 4226688,
+        "normal_skip": 4226681,
+        "normal_unlink": 4226673,
+        "profile": "d7-single-empty-except-save-tail-v1",
+        "registration": 4226643,
+        "size": 70
+      },
+      "indexed_bytes": 60,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        5,
+        3,
+        3,
+        3,
+        3,
+        2,
+        5,
+        3,
+        2,
+        1,
+        1,
+        1,
+        3,
+        2,
+        5,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "DsStreamGrowth.TStreamGrowthView.Grow",
+      "name": "TStreamGrowthView.Grow",
+      "native": "558bec5356578bf28bd83b73187e3233c055681be0520064ff306489208b4b148d43108bd6e8b211ffff89731433c05a5959648910eb0ae9486aedffe8ab6dedff5f5e5b5dc3",
+      "native_chunks": [
+        {
+          "end": 5431323,
+          "start": 5431268
+        },
+        {
+          "end": 5431338,
+          "start": 5431333
+        }
+      ],
+      "native_graph": {
+        "continuation": 5431333,
+        "done_except": 5431328,
+        "end": 5431338,
+        "exception_result_cleanup": "",
+        "fs_instructions": [
+          5431291,
+          5431294,
+          5431318
+        ],
+        "handler": 5431323,
+        "implicit_resume": 5431328,
+        "normal_skip": 5431321,
+        "normal_unlink": 5431313,
+        "profile": "d7-single-empty-except-save-tail-v1",
+        "registration": 5431283,
+        "size": 70
+      },
+      "native_runtimes": {
+        "any_except": 4213352,
+        "done_except": 4214224
+      },
+      "native_sha256": "39dd1dff0d00f2fc9d0e7db6ec6115644c8094fa3fe131792afb7244bcf8da8c",
+      "outside_index_bytes": 10,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4226693,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "32",
+          "native_target": 5431333,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226683,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "1be05200",
+          "native_target": 5431323,
+          "offset": 19,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226436,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b211ffff",
+          "native_target": 5370304,
+          "offset": 38,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226693,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "native_target": 5431333,
+          "offset": 54,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206320,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "486aedff",
+          "native_target": 4213352,
+          "offset": 56,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206800,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ab6dedff",
+          "native_target": 4214224,
+          "offset": 61,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "runtime_native_spans": [
+        {
+          "role": "any_except",
+          "sha256": "a3fae6dc811a1f903d0b1b15ac1f683db695077b522b8f8c144ba90fc1167eaf",
+          "size": 300,
+          "va": 4213352
+        },
+        {
+          "role": "done_except",
+          "sha256": "614a827bf6426a5fa0ce76688dff9a3b37b41ffc5f007772df602d9f341f7bc9",
+          "size": 48,
+          "va": 4214224
+        }
+      ],
+      "size": 70,
+      "status": "full_pascal_exact",
+      "symbol": "DsStreamGrowth.TStreamGrowthView.Grow",
+      "va": 5431268
+    }
+  ],
+  "indexed_bytes": 60,
+  "layouts": [
+    {
+      "code": "33c083c010c3",
+      "executed": false,
+      "symbol": "OffsetBuffer",
+      "value": 16
+    },
+    {
+      "code": "33c083c014c3",
+      "executed": false,
+      "symbol": "OffsetBufferSize",
+      "value": 20
+    },
+    {
+      "code": "33c083c018c3",
+      "executed": false,
+      "symbol": "OffsetPosition",
+      "value": 24
+    }
+  ],
+  "matched_count": 1,
+  "module": "ds-stream-growth-20261117",
+  "negative_checks": [
+    "full_except_body_truncated",
+    "position_guard_changed",
+    "handler_resume_target_changed",
+    "wrong_resize_identity",
+    "runtime_resume_proof_changed",
+    "foreign_owner_in_except_gap"
+  ],
+  "outside_index_bytes": 10,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resize_boundary": {
+    "already_installed": true,
+    "call_bytes": "e8b211ffff",
+    "call_site": 5431305,
+    "native_va": 5370304,
+    "prefix_sha256": "23712d728dc5dd0ef076d7b564ebfbefe39b30e3ed956d7e710ecb64cd2afa63",
+    "source_credit": 0,
+    "symbol": "DsCodeBuffer.ResizeCode"
+  },
+  "runtime": "pending: no execution performed",
+  "runtime_identity": [
+    {
+      "compiled_span_sha256": "fa0fc08211911f1a33c41227ee21b84f1cb6dc6f7c93334b825ccb926d4da174",
+      "named_compiled_map_span": 300,
+      "native_entry": 4213352,
+      "native_span_sha256": "a3fae6dc811a1f903d0b1b15ac1f683db695077b522b8f8c144ba90fc1167eaf",
+      "normalized_span_sha256": "01cbd5d0e09a976748273ac94e965089ddde314b42bc7e1e1fa39cb894d2e7c1",
+      "resume_delta": 5,
+      "role": "any_except",
+      "scope": "stock runtime ABI span identity; no helper implementation installed or counted",
+      "source_credit": false,
+      "symbol": "System.@HandleAnyException",
+      "unique_native_correspondence": true
+    },
+    {
+      "compiled_span_sha256": "fa1559a938f01b66ae04a2861d7d59e66b102bb3166608509c82fda48009d346",
+      "named_compiled_map_span": 48,
+      "native_entry": 4214224,
+      "native_span_sha256": "614a827bf6426a5fa0ce76688dff9a3b37b41ffc5f007772df602d9f341f7bc9",
+      "normalized_span_sha256": "3ef4ca04100c4b6ae04d53dca5d48660aaddc74762b77d54fbcdce3e3bb0ff1e",
+      "resume_delta": null,
+      "role": "done_except",
+      "scope": "stock runtime ABI span identity; no helper implementation installed or counted",
+      "source_credit": false,
+      "symbol": "System.@DoneExcept",
+      "unique_native_correspondence": true
+    }
+  ],
+  "schema": 1,
+  "source_edit": "pending",
+  "sources": {
+    "DsGrowthLayout.pas": "4021fecd5792cd3a11c7fd05e3cba8d36d89c5d67290e028c8e6d194e499ecea",
+    "DsStreamGrowth.pas": "96799a9e29530cbbf928ac3230155de413c7a17d0fc60f2aeae21c9fe6776832",
+    "DsStreamGrowthProbe.dpr": "51ce02fde65519876157b92da3e5cf23728f92c76060a1c04d12bb6f47ae1464"
+  },
+  "stream_class": {
+    "compiled_vmt": 4226608,
+    "native_extent": 80,
+    "native_vmt": 5429588,
+    "source_prefix": 28,
+    "source_vmt_installed": false
+  }
+}

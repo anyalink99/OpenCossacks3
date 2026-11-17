@@ -1,0 +1,70 @@
+{
+  "basis": "Frozen entry plus independent FS registration and verified stock runtime handler+5 resume own the 10-byte catch tail; unchanged empty-except full CFG; no other indexed or accepted overlap; zero source credit at this stage",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "end": 5431338,
+  "entry_witnesses": [
+    {
+      "bytes": "e807fdffff",
+      "caller": 5432000,
+      "site": 5432024,
+      "target": 5431268
+    }
+  ],
+  "extra_owned_ranges": [
+    [
+      5431323,
+      5431333
+    ]
+  ],
+  "frozen_chunks": [
+    {
+      "end": 5431323,
+      "start": 5431268
+    },
+    {
+      "end": 5431338,
+      "start": 5431333
+    }
+  ],
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "indexed_bytes": 60,
+  "native": "558bec5356578bf28bd83b73187e3233c055681be0520064ff306489208b4b148d43108bd6e8b211ffff89731433c05a5959648910eb0ae9486aedffe8ab6dedff5f5e5b5dc3",
+  "native_graph": {
+    "continuation": 5431333,
+    "done_except": 5431328,
+    "end": 5431338,
+    "exception_result_cleanup": "",
+    "fs_instructions": [
+      5431291,
+      5431294,
+      5431318
+    ],
+    "handler": 5431323,
+    "implicit_resume": 5431328,
+    "normal_skip": 5431321,
+    "normal_unlink": 5431313,
+    "profile": "d7-single-empty-except-save-tail-v1",
+    "registration": 5431283,
+    "size": 70
+  },
+  "native_sha256": "39dd1dff0d00f2fc9d0e7db6ec6115644c8094fa3fe131792afb7244bcf8da8c",
+  "outside_index_bytes": 10,
+  "runtime_native_spans": [
+    {
+      "role": "any_except",
+      "sha256": "a3fae6dc811a1f903d0b1b15ac1f683db695077b522b8f8c144ba90fc1167eaf",
+      "size": 300,
+      "va": 4213352
+    },
+    {
+      "role": "done_except",
+      "sha256": "614a827bf6426a5fa0ce76688dff9a3b37b41ffc5f007772df602d9f341f7bc9",
+      "size": 48,
+      "va": 4214224
+    }
+  ],
+  "runtime_prior_report": "decomp/experiments/save-replay-38/proof.json",
+  "runtime_prior_sha256": "0bac741ad952d0ab9bbe91f03b39acb3577bbc22a1f7bc193fb3022dd35c991e",
+  "size": 70,
+  "va": 5431268
+}

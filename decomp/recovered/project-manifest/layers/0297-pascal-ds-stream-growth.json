@@ -1,0 +1,200 @@
+{
+  "claim": "Exact 70-byte stream Grow including independently owned 10-byte catch tail; unchanged strict empty-except/runtime-resume ABI profile; existing source ResizeCode; original Position guard and swallowed exceptions preserved; source-edit/runtime pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "DsStreamGrowthProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "39dd1dff0d00f2fc9d0e7db6ec6115644c8094fa3fe131792afb7244bcf8da8c",
+      "file_offset": 1233892,
+      "indexed_bytes": 60,
+      "instructions": 32,
+      "link_proof": {
+        "cfg_profile": "d7-single-empty-except-save-tail-v1",
+        "compiled_finally_handlers": [],
+        "compiled_runtimes": {
+          "any_except": 4206320,
+          "done_except": 4206800
+        },
+        "compiled_sha256": "00224a7c5070bd4b5a79bce5138e150357d039c29fb38260d660c8534471ece4",
+        "compiled_va": 4226628,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          3,
+          3,
+          2,
+          5,
+          3,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          5,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_runtimes": {
+          "any_except": 4213352,
+          "done_except": 4214224
+        },
+        "native_sha256": "39dd1dff0d00f2fc9d0e7db6ec6115644c8094fa3fe131792afb7244bcf8da8c",
+        "native_va": 5431268,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226693,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "32",
+            "native_target": 5431333,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226683,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "1be05200",
+            "native_target": 5431323,
+            "offset": 19,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226436,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b211ffff",
+            "native_target": 5370304,
+            "offset": 38,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226693,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 5431333,
+            "offset": 54,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206320,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "486aedff",
+            "native_target": 4213352,
+            "offset": 56,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206800,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ab6dedff",
+            "native_target": 4214224,
+            "offset": 61,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "runtime_native_spans": [
+          {
+            "role": "any_except",
+            "sha256": "a3fae6dc811a1f903d0b1b15ac1f683db695077b522b8f8c144ba90fc1167eaf",
+            "size": 300,
+            "va": 4213352
+          },
+          {
+            "role": "done_except",
+            "sha256": "614a827bf6426a5fa0ce76688dff9a3b37b41ffc5f007772df602d9f341f7bc9",
+            "size": 48,
+            "va": 4214224
+          }
+        ],
+        "schema": 1,
+        "size": 70
+      },
+      "map_symbol": "DsStreamGrowth.TStreamGrowthView.Grow",
+      "name": "TStreamGrowthView.Grow",
+      "size": 70,
+      "unit": "DsStreamGrowth",
+      "va": 5431268
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "ds-stream-growth-20261117",
+  "origin": "recovered_pascal",
+  "output_image": "DsStreamGrowthProbe.dll",
+  "source_directory": "pascal-ds-stream-growth",
+  "sources": [
+    {
+      "path": "pascal-ds-stream-growth/DsGrowthLayout.pas",
+      "sha256": "4021fecd5792cd3a11c7fd05e3cba8d36d89c5d67290e028c8e6d194e499ecea"
+    },
+    {
+      "path": "pascal-ds-stream-growth/DsStreamGrowth.pas",
+      "sha256": "96799a9e29530cbbf928ac3230155de413c7a17d0fc60f2aeae21c9fe6776832"
+    },
+    {
+      "path": "pascal-ds-stream-growth/DsStreamGrowthProbe.dpr",
+      "sha256": "51ce02fde65519876157b92da3e5cf23728f92c76060a1c04d12bb6f47ae1464"
+    },
+    {
+      "path": "pascal-ds-code-buffer/DsCodeBuffer.pas",
+      "sha256": "77d540d76c27492bf94cd8a3def7ca26b9920777907c5099bd4dded26a15b074"
+    }
+  ],
+  "unit_directories": [
+    "pascal-ds-code-buffer"
+  ]
+}

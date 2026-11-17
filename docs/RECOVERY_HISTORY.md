@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 Grow и catch tail — 17 ноября 2026, локально
+
+[Stream-growth increment](../decomp/experiments/ds-stream-growth-20261117/README.md)
+добавил одно полное тело /70 байт: 60 indexed и10 независимо доказанных байт
+SEH tail. Первая Pascal-проба совпала без коррекции. Unchanged empty-except
+profile, fresh runtime ABI identities, full CFG/replay, три layout checks и
+шесть corruption refusals пройдены. Byte writer теперь достигает source Grow,
+а тот — source ResizeCode. Исходный guard Position и swallowed exceptions
+сохранены. Общий checkpoint и source-edit/runtime pending.
+
 ## TX64 prepared-state output — 17 ноября 2026, локально
 
 [Партия x86 emission](../decomp/experiments/tx64-encoding-20261117/README.md)

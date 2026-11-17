@@ -31,10 +31,14 @@ byte proof is not evidence that every native edge case is desirable.
 Removed original-code dependencies: protection/cache orchestration, release,
 resize, and the shared program buffer setter. The `0051F140` protection-policy
 helper was already accepted and receives zero duplicate credit. Remaining:
-stream growth's exception handling, program destruction/reset, Delphi allocation
+program construction/destruction, Delphi allocation
 runtime, native class metadata and the shared error cell. Kernel32 imports are
 explicit external system dependencies. Source data/metadata independence is not
 claimed. [Full proof and native ownership](../../experiments/ds-code-buffer-20261117/README.md).
+The later [stream-growth increment](../pascal-ds-stream-growth/README.md) now
+supplies the complete Grow exception path from source, without duplicate credit here.
+The existing `C3DescriptorCore.TCompileType.ResetCompilation` (`save-replay-19`)
+was already source; its virtual setter call now reaches this source InstallCode.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/ds-code-buffer-20261117/verify.py

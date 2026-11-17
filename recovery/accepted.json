@@ -42,6 +42,7 @@
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
     "decomp/experiments/ds-code-buffer-20261117/proof.json": "decomp/experiments/ds-code-buffer-20261117/verify.py",
+    "decomp/experiments/ds-stream-growth-20261117/proof.json": "decomp/experiments/ds-stream-growth-20261117/verify.py",
     "decomp/experiments/ds-token-consumption-20261117/proof.json": "decomp/experiments/ds-token-consumption-20261117/verify.py",
     "decomp/experiments/environment-colours-62/edit-demo.json": "decomp/experiments/environment-colours-62/edit_demo.py",
     "decomp/experiments/environment-colours-62/proof.json": "decomp/experiments/environment-colours-62/verify.py",
@@ -355,6 +356,7 @@
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
     "decomp/experiments/ds-code-buffer-20261117/proof.json",
+    "decomp/experiments/ds-stream-growth-20261117/proof.json",
     "decomp/experiments/ds-token-consumption-20261117/proof.json",
     "decomp/experiments/environment-colours-62/edit-demo.json",
     "decomp/experiments/environment-colours-62/proof.json",
@@ -58091,6 +58093,29 @@
         ]
       ],
       "va": 5429280
+    },
+    {
+      "indexed_ranges": [
+        [
+          5431268,
+          5431323
+        ],
+        [
+          5431333,
+          5431338
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-stream-growth-20261117/proof.json",
+        "recovered/project.json:set298"
+      ],
+      "ranges": [
+        [
+          5431268,
+          5431338
+        ]
+      ],
+      "va": 5431268
     },
     {
       "indexed_ranges": [
@@ -209296,11 +209321,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.394778827848654,
-    "full_proved_bytes": 1139994,
-    "indexed_bytes": 1120818,
-    "outside_index_bytes": 19176,
-    "unique_bodies": 11027,
-    "unique_indexed_bodies": 10953
+    "byte_percentage": 37.39678065752097,
+    "full_proved_bytes": 1140064,
+    "indexed_bytes": 1120878,
+    "outside_index_bytes": 19186,
+    "unique_bodies": 11028,
+    "unique_indexed_bodies": 10954
   }
 }

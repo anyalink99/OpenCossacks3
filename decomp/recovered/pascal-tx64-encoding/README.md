@@ -38,7 +38,9 @@ Removed code dependencies: prepared-state byte output, reset and three clearers.
 Existing `Finish` now reaches source reset; native instruction selection reaches
 source `EmitState`, which reaches source byte/fixup writers. Remaining: command
 selection, opcode/register tables, native packing, argument resolver/relocator,
-stream construction/growth, metadata and the two readonly cells.
+stream construction/destruction, metadata and the two readonly cells.
+The [stream-growth increment](../pascal-ds-stream-growth/README.md) now connects
+the source byte writer to source ResizeCode, including its full exception tail.
 [Full evidence](../../experiments/tx64-encoding-20261117/README.md).
 
 ```powershell
