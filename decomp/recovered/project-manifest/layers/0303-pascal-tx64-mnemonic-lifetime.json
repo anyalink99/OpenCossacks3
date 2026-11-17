@@ -1,0 +1,180 @@
+{
+  "claim": "Exact managed mnemonic-name group constructor; original12/28-byte native class factories, reference-counted Name4/list8, unchanged strict conditional-constructor envelope and unique complete77/14/300-byte stock-runtime ABI spans; no source VMT/runtime/data credit; source-edit/runtime pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "Tx64MnemonicLifetimeProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "e6a4bce0ee03b9504bc19b767eef5b5c2e094721ed27bbf84ef840b5b85c1115",
+      "file_offset": 1185032,
+      "indexed_bytes": 73,
+      "instructions": 28,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "195632b6d9717b94793ed29112b3a731ceddaac08c21dcf5782649043e0737a5",
+        "compiled_va": 4226632,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          2,
+          5,
+          2,
+          5,
+          5,
+          3,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "e6a4bce0ee03b9504bc19b767eef5b5c2e094721ed27bbf84ef840b5b85c1115",
+        "native_va": 5382408,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226647,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 5382423,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205960,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d527eeff",
+            "native_target": 4212972,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208336,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2d33eeff",
+            "native_target": 4215892,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4226420,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "14715100",
+            "native_target": 5337364,
+            "offset": 34,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9151ffff",
+            "native_target": 5337796,
+            "offset": 39,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226699,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 5382475,
+            "offset": 51,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206048,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0328eeff",
+            "native_target": 4213060,
+            "offset": 53,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 73
+      },
+      "map_symbol": "Tx64MnemonicLifetime.TNameGroupFactory.CreateGroup",
+      "name": "TNameGroupFactory.CreateGroup",
+      "size": 73,
+      "unit": "Tx64MnemonicLifetime",
+      "va": 5382408
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "tx64-mnemonic-lifetime-20261117",
+  "origin": "recovered_pascal",
+  "output_image": "Tx64MnemonicLifetimeProbe.dll",
+  "source_directory": "pascal-tx64-mnemonic-lifetime",
+  "sources": [
+    {
+      "path": "pascal-tx64-mnemonic-lifetime/MnemonicLifetimeLayout.pas",
+      "sha256": "5a171e07e8c39545c34c2acf724440c733d6119f6d3595c808aec5a7a9fc5460"
+    },
+    {
+      "path": "pascal-tx64-mnemonic-lifetime/Tx64MnemonicLifetime.pas",
+      "sha256": "af5d71175362ed84112450b32263284f945403c29bbcfdbac27c3c605635c5be"
+    },
+    {
+      "path": "pascal-tx64-mnemonic-lifetime/Tx64MnemonicLifetimeProbe.dpr",
+      "sha256": "46804875f35bd554211da86a4b670b172607792171502c7ded71afdd791989a5"
+    }
+  ],
+  "unit_directories": []
+}

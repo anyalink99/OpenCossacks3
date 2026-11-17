@@ -28,10 +28,11 @@ and validation. Unmodeled fields retain neutral names; no opcode table,
 descriptor initialization or parser is credited. The attempted Resolve body
 remains native after132/128-byte probes versus125 and is outside this API.
 
-Remaining boundaries are the group constructor/destructor, collection add/item
+The group constructor code is now [recovered separately](../pascal-tx64-mnemonic-lifetime/README.md).
+Remaining boundaries are native allocation/metadata, group destruction, collection add/item
 operations, native overload resolver and definition parser, library lifetime,
-opcode/name data and RTL. The next useful lifecycle step is the managed group
-constructor; source-edit/runtime remain pending. [Proof and deferred evidence](../../experiments/tx64-mnemonics-20261117/README.md).
+opcode/name data and RTL. The child TDSList constructor and collection lifetime are the next lifecycle
+boundaries; source-edit/runtime remain pending. [Proof and deferred evidence](../../experiments/tx64-mnemonics-20261117/README.md).
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/tx64-mnemonics-20261117/verify.py

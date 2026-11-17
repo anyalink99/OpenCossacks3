@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 managed group constructor — 17 ноября 2026, локально
+
+[Constructor increment](../decomp/experiments/tx64-mnemonic-lifetime-20261117/README.md)
+добавил одно тело /73 indexed bytes с первой пробы. Source GroupFor теперь
+достигает source constructor. Неизменённый strict constructor envelope,
+полный CFG/replay, четыре typed-layout queries и семь refusals пройдены.
+Полные runtime spans77/14/300 проверены независимо от masked catalog entries;
+391 byte даёт ABI identity,0 source credit. Original class factories и metadata
+сохранены; общий checkpoint и source-edit/runtime pending.
+
 ## TX64 mnemonic-name groups — 17 ноября 2026, локально
 
 [Name-group APIs](../decomp/experiments/tx64-mnemonics-20261117/README.md)

@@ -1,0 +1,86 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "class_cells": [
+    {
+      "cell": 5337364,
+      "class_name": "TDSList",
+      "extent": 28,
+      "managed_fields": null,
+      "vmt": 5337440
+    },
+    {
+      "cell": 5382188,
+      "class_name": "TX64_LibMnemonics",
+      "extent": 12,
+      "managed_fields": [
+        {
+          "offset": 4,
+          "type": "String",
+          "type_ref": 4198680
+        }
+      ],
+      "vmt": 5382264
+    }
+  ],
+  "entry_witness": {
+    "bytes": "e810fbffff",
+    "caller": 5383636,
+    "site": 5383667
+  },
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "indexed_chunks": [
+    {
+      "end": 5382481,
+      "start": 5382408
+    }
+  ],
+  "native": "53565784d2740883c4f0e8d527eeff8bf18bda8bf88d47048bd6e82d33eeffb201a114715100e89151ffff8947088bc784db740fe80328eeff648f050000000083c40c8bc75f5e5bc3",
+  "native_calls": [
+    {
+      "bytes": "e89151ffff",
+      "native_va": 5337796,
+      "prefix_sha256": "b0531cf9c4011d34aeb57dabddd72d8f1aecbb179aad173bc3aa1e5b10235a8d",
+      "prefix_size": 8,
+      "site": 5382446,
+      "symbol": "Tx64MnemonicLifetime.TNativeListFactory.CreateNative"
+    },
+    {
+      "bytes": "e82d33eeff",
+      "native_va": 4215892,
+      "prefix_sha256": "38b0a0eeab63d8ae474ed05d655024fb3d04994688fac68400e7535219c81802",
+      "prefix_size": 8,
+      "site": 5382434,
+      "symbol": "System.@LStrAsg"
+    },
+    {
+      "bytes": "e8d527eeff",
+      "native_va": 4212972,
+      "prefix_sha256": "d9d5eef12cba4b1fa186dfdb447fb1c6d4a647a5b3b57501661c396b1ce48415",
+      "prefix_size": 8,
+      "site": 5382418,
+      "symbol": "System.@ClassCreate"
+    },
+    {
+      "bytes": "e80328eeff",
+      "native_va": 4213060,
+      "prefix_sha256": "627a06ad0dc3b12efb23dbdbb7da46cb16c0d1780db584bf15536092cfc50498",
+      "prefix_size": 8,
+      "site": 5382460,
+      "symbol": "System.@AfterConstruction"
+    }
+  ],
+  "native_graph": {
+    "afterconstruction": 4213060,
+    "allocation_guard": 5382411,
+    "classcreate": 4212972,
+    "end": 5382481,
+    "entry": 5382408,
+    "fs_unlink": 5382465,
+    "kind": "d7_conditional_constructor_cleanup",
+    "prologue": "535657",
+    "saved_flag": "84db"
+  },
+  "reason": "Independent73-byte owner plus accepted GroupFor call, exact existing conditional allocation/unlink grammar, managed Name4/list8 and original28-byte TDSList class allocation. Runtime catalog names/masks alone are not acceptance evidence.",
+  "size": 73,
+  "va": 5382408
+}
