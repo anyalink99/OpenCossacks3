@@ -42,6 +42,7 @@
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
+    "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
     "decomp/experiments/ds-block-scope-20261117/proof.json": "decomp/experiments/ds-block-scope-20261117/verify.py",
     "decomp/experiments/ds-code-buffer-20261117/proof.json": "decomp/experiments/ds-code-buffer-20261117/verify.py",
@@ -367,6 +368,7 @@
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
+    "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
     "decomp/experiments/ds-block-scope-20261117/proof.json",
     "decomp/experiments/ds-code-buffer-20261117/proof.json",
@@ -55301,6 +55303,20 @@
       "va": 5342016
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/ds-array-support-20261117/proof.json",
+        "recovered/project.json:set310"
+      ],
+      "ranges": [
+        [
+          5342380,
+          5342447
+        ]
+      ],
+      "va": 5342380
+    },
+    {
       "indexed_ranges": [
         [
           5342448,
@@ -55337,6 +55353,34 @@
         ]
       ],
       "va": 5342652
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/ds-array-support-20261117/proof.json",
+        "recovered/project.json:set310"
+      ],
+      "ranges": [
+        [
+          5342684,
+          5342886
+        ]
+      ],
+      "va": 5342684
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/ds-array-support-20261117/proof.json",
+        "recovered/project.json:set310"
+      ],
+      "ranges": [
+        [
+          5342952,
+          5342978
+        ]
+      ],
+      "va": 5342952
     },
     {
       "indexed_ranges": [
@@ -209841,10 +209885,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.444924661140284,
-    "full_proved_bytes": 1142043,
+    "full_proved_bytes": 1142338,
     "indexed_bytes": 1122321,
-    "outside_index_bytes": 19722,
-    "unique_bodies": 11055,
+    "outside_index_bytes": 20017,
+    "unique_bodies": 11058,
     "unique_indexed_bodies": 10977
   }
 }

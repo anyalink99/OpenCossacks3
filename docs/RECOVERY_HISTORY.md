@@ -9,6 +9,18 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## DS array virtual lifecycle and text — 17 ноября 2026, локально
+
+[Array virtual increment](../decomp/experiments/ds-array-support-20261117/README.md)
+добавил3 полных тела /295 outside-index instruction bytes под original VMT
+roots+10/+1C/+20. Pascal source совпал без правок после разрешения дублированного
+MAP имени IntToStr: Integer выбран полным29-byte CFG/unique native span.
+CreateArray теперь вызывает source Prepare; база completion/constructor уже
+source. Девять layouts,659 runtime identity bytes без credit, full CFG/replay
+и девять refusals прошли.59 bytes display literals retained0 data credit;
+original metadata/RTL/element virtuals остаются. Общий checkpoint и
+source-edit/runtime pending.
+
 ## DS block declarations — 17 ноября 2026, локально
 
 [Declaration increment](../decomp/experiments/ds-block-declarations-20261117/README.md)
