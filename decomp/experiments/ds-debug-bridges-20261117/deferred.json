@@ -1,0 +1,43 @@
+{
+  "deferred": [
+    {
+      "compiled_size": 175,
+      "error": "body_size_differs",
+      "native_size": 179,
+      "symbol": "DsDebugBridges.DebugPoint",
+      "va": 5361680
+    },
+    {
+      "compiled_size": 171,
+      "error": "body_size_differs",
+      "native_size": 175,
+      "symbol": "DsDebugBridges.DebugEnter",
+      "va": 5361860
+    },
+    {
+      "compiled_size": 171,
+      "error": "body_size_differs",
+      "native_size": 175,
+      "symbol": "DsDebugBridges.DebugLeave",
+      "va": 5362036
+    }
+  ],
+  "functions": [],
+  "module": "ds-debug-bridges-20261117",
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "sources": {
+    "DsDebugBridges.pas": "f39224bf069d4f64c0140fc47315c9a1402f3874f4de13fa8d112f3129ecf11e",
+    "DsDebugBridgesProbe.dpr": "0dd57cc45297bc5e6fa6590d520c10ee7f6e87f8cd7c6c72e1cbe8715df81c6f"
+  }
+}
