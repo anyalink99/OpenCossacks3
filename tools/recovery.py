@@ -61,15 +61,21 @@ def main(argv=None):
     catalog=commands.add_parser('catalog',help='Search the read-only native discovery catalog')
     catalog.add_argument('--name');catalog.add_argument('--va');catalog.add_argument('--status');catalog.add_argument('--limit',type=int);catalog.add_argument('--all',action='store_true');catalog.add_argument('--regions',action='store_true')
     catalog.add_argument('--evidence',action='store_true');catalog.add_argument('--attempt-report',action='append',default=[]);catalog.add_argument('--journal',action='append',default=[])
+    catalog.add_argument('--attempt-archive',action='append',default=[]);catalog.add_argument('--format',choices=('summary','json'));catalog.add_argument('--save-evidence')
     diagnose=commands.add_parser('diagnose',help='Explain saved proof artifacts without compiling')
-    diagnose.add_argument('--report',required=True);diagnose.add_argument('--va',required=True);diagnose.add_argument('--bundle');diagnose.add_argument('--format',choices=('text','json'),default='text')
+    diagnostic_input=diagnose.add_mutually_exclusive_group(required=True)
+    diagnostic_input.add_argument('--report');diagnostic_input.add_argument('--attempt')
+    diagnose.add_argument('--va',required=True);diagnose.add_argument('--bundle');diagnose.add_argument('--format',choices=('text','json'),default='text')
+    for action in ('measure','investigate'):
+        observe=commands.add_parser(action,help='Optional batch or investigation measurement')
+        observe.add_argument('--journal');observe.add_argument('options',nargs=argparse.REMAINDER)
     setup=commands.add_parser('setup');setup.add_argument('--ghidra-install');setup.add_argument('--ghidra-project');setup.add_argument('--uv');setup.add_argument('--reference-exe');setup.add_argument('--install-rpc',action='store_true');setup.add_argument('--skip-venv',action='store_true')
     commands.add_parser('ghidra-init')
     claim=commands.add_parser('claim');claim.add_argument('--actor',required=True);claim.add_argument('--task',required=True);claim.add_argument('--va',action='append',default=[]);claim.add_argument('--range',action='append',default=[]);claim.add_argument('--ownership');claim.add_argument('--resource',action='append',default=[]);claim.add_argument('--upstream-input',action='append',default=[],help='Tracked source/checker dependency; enables unrelated-main run after a complete declaration')
     for action in ['renew','finish','release','recover','publish','rebind']:
         parser=commands.add_parser(action);parser.add_argument('--claim',required=True)
         if action in ['finish','release']:parser.add_argument('--reason',required=True)
-    run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('command',nargs=argparse.REMAINDER)
+    run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('--capture-spec');run.add_argument('command',nargs=argparse.REMAINDER)
     validate=commands.add_parser('validate');validate.add_argument('--claim',required=True);validate.add_argument('--proof-script',action='append',default=[])
     early=commands.add_parser('preflight');early.add_argument('--base',default='origin/main')
     reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--experiment-verifier',action='append',default=[],metavar='REPORT=SCRIPT');reg.add_argument('--check',action='store_true')
@@ -78,13 +84,13 @@ def main(argv=None):
     if args.action=='catalog':
         import native_index
         options=[]
-        for key in ('name','va','status','limit'):
+        for key in ('name','va','status','limit','format','save_evidence'):
             value=getattr(args,key)
-            if value is not None:options.extend(['--'+key,str(value)])
+            if value is not None:options.extend(['--'+key.replace('_','-'),str(value)])
         if args.all:options.append('--all')
         if args.regions:options.append('--regions')
         if args.evidence:options.append('--evidence')
-        for key in ('attempt_report','journal'):
+        for key in ('attempt_report','journal','attempt_archive'):
             for value in getattr(args,key):options.extend(['--'+key.replace('_','-'),value])
         if args.evidence:return native_index.main(options,root=root,remote=args.remote,main=args.main)
         return native_index.main(options,root=root)
@@ -95,9 +101,20 @@ def main(argv=None):
         return subprocess.run([core,str(Path(__file__).resolve()),*(sys.argv[1:]if argv is None else argv)]).returncode
     if args.action=='diagnose':
         import proof_diagnostics
-        options=['--report',args.report,'--va',args.va,'--format',args.format]
+        options=['--attempt' if args.attempt else '--report',args.attempt or args.report,'--va',args.va,'--format',args.format]
         if args.bundle:options.extend(['--bundle',args.bundle])
         return proof_diagnostics.main(options,root=root)
+    if args.action in ('measure','investigate'):
+        options=(['--journal',args.journal] if args.journal else [])+args.options
+        if args.action=='investigate':
+            from recovery_investigation import main as observe
+            return observe(options,root=root)
+        if root!=Path(__file__).resolve().parents[1]:raise ValueError('Batch measurement must use its own checkout')
+        import importlib.util
+        path=root/'decomp/experiments/recovery-measurement-20261117/recovery_measure.py'
+        spec=importlib.util.spec_from_file_location('recovery_batch_measure',path)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        return module.main(options)
     if args.action in ['setup','doctor','ghidra-init']:
         from recovery_setup import setup as install,doctor,initialize_ghidra
         if args.action=='doctor':result=doctor(root)
@@ -129,6 +146,9 @@ def main(argv=None):
             ensure(root/'decomp/recovered')
             command=args.command[1:]if args.command[:1]==['--']else args.command
             if command and command[0].lower()in ('python','python.exe'):command[0]=sys.executable
+            if args.capture_spec:
+                if not command:raise ValueError('Capture requires a producer command')
+                command=[sys.executable,str(root/'tools/recovery_attempt.py'),'--repo',str(root),'--spec',args.capture_spec,'--',*command]
             result=repo.run(args.claim,command)
             if result['exit_code']:print(json.dumps(result));return result['exit_code']
         elif args.action=='validate':

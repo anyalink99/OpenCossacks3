@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "workload": "held-out-candidate-decisions-v1",
+  "context": {
+    "machine": "workstation-A",
+    "reviewer_kind": "record actual human or agent/model context",
+    "observation": "wrapped top-level commands; other tool calls unmeasured"
+  },
+  "cases": [
+    {
+      "id": "held-out-01",
+      "inputs": [".local/study/case-01-evidence.json"],
+      "questions": [
+        {"id": "action", "prompt": "Is reuse, integration, further inspection or a bounded probe justified?"},
+        {"id": "ownership", "prompt": "What establishes ownership, or what remains unknown?"},
+        {"id": "missing", "prompt": "Which specific missing fact controls the next action?"}
+      ]
+    }
+  ]
+}

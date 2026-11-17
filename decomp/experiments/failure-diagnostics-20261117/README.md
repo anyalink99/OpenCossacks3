@@ -119,6 +119,9 @@ these old failures first need complete archived inputs, and no measured benefit
 from a Delphi adapter has been established. No head-to-head objdiff benchmark was
 performed and no claim of frontend superiority is made.
 
-The module-wide type and binding inventory is step 4 and remains pending. Automatic
-producer-side archive capture belongs to the later common-harness work; this step
-does not rewrite historical producers or silently rerun them to fill evidence gaps.
+The module-wide type and binding inventory is step 4 and remains pending.
+The [follow-up capture wrapper](../attempt-workflow-20261117/README.md) now preserves
+declared producer inputs/outputs even after rejection. `diagnose --attempt MANIFEST`
+consumes a fresh captured report when available. New producers can save available
+body/CFG evidence through the failure hook. Historical producers and missing old
+attempt artifacts remain unchanged; no silent rerun fills those gaps.

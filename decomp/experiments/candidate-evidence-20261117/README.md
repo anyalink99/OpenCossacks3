@@ -17,6 +17,12 @@ match silently. `matched`, `shown` and `ambiguous` describe the selection.
 Ordinary catalog queries retain their previous behavior. `--remote` and `--main`
 on the recovery entry point select the locally cached remote refs for this mode.
 
+The [follow-up workflow](../attempt-workflow-20261117/README.md) makes compact text
+the default evidence view. Use `--format json` for the full packet, or
+`--save-evidence .local/NAME.json` to save this exact snapshot without overwriting
+an existing file. `--attempt-archive MANIFEST` joins freshly captured failure
+records after hash/native-identity checks. The underlying packet API is unchanged.
+
 ## What is joined
 
 | Evidence | Interpretation and boundaries |

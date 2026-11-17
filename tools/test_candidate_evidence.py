@@ -164,10 +164,60 @@ class CandidateEvidenceTests(unittest.TestCase):
 
     def test_cli_routes_to_packet_without_setup(self):
         with mock.patch.object(c,'Packet',return_value=self.packet()), contextlib.redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(recovery.main(['--repo',str(self.root),'catalog','--evidence','--va','0x2000']),0)
+            self.assertEqual(recovery.main(['--repo',str(self.root),'catalog','--evidence','--va','0x2000','--format','json']),0)
         self.assertEqual(json.loads(out.getvalue())['records'][0]['identity']['va'],0x2000)
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             native_index.main(['--attempt-report','attempt.json'],root=self.root)
+
+    def test_summary_retains_unknowns_ambiguity_and_exact_vs_overlap(self):
+        packet=self.packet()
+        report=packet.query(va=0x2000)
+        text=c.summary_text(report,'.local/full.json')
+        self.assertIn('units=2, ambiguous=True',text)
+        self.assertIn('established intervals=0',text)
+        self.assertIn('overlaps=1',text)
+        self.assertIn('.local/full.json#/records/0',text)
+        self.assertIn('source credit: 0',text)
+        packet.upstream=None;packet.claims=None
+        self.assertIn('remote: unavailable',c.summary_text(packet.query(va=0x2000)))
+
+    def test_cli_defaults_to_summary_and_saves_complete_packet_without_overwrite(self):
+        with mock.patch.object(c,'Packet',return_value=self.packet()),contextlib.redirect_stdout(io.StringIO()) as out:
+            native_index.main(['--evidence','--va','0x2000','--save-evidence','.local/full.json'],root=self.root)
+        self.assertIn('Candidates:',out.getvalue())
+        saved=json.loads((self.root/'.local/full.json').read_bytes())
+        self.assertEqual(saved['records'][0]['metadata']['candidate_units'],['UnitA','UnitB'])
+        with mock.patch.object(c,'Packet',return_value=self.packet()),self.assertRaises(FileExistsError):
+            native_index.main(['--evidence','--va','0x2000','--save-evidence','.local/full.json'],root=self.root)
+
+    def test_summary_bounds_large_alias_and_attempt_lists_without_claiming_completeness(self):
+        report=self.packet().query(va=0x2000);row=report['records'][0]
+        row['names']=['alias'+str(i) for i in range(500)]
+        row['previous_attempts']=[dict(source='report.json',error='x'*1000) for _ in range(50)]
+        report['gaps']=[dict(source='fixture',reason='unknown') for _ in range(10)]
+        text=c.summary_text(report)
+        self.assertLess(len(text),2200)
+        self.assertIn('names=500',text)
+        self.assertIn('Previous attempts: 50',text)
+        self.assertIn('Evidence gaps: 10',text)
+        self.assertIn('summary is incomplete',text)
+
+    def test_captured_failure_join_checks_identity_freshness_and_hashes(self):
+        import recovery_attempt as a
+        self.write('capture.json',dict(schema=1,inputs=[dict(role='native_image',path='decomp/game/cossacks.exe')],
+            outputs=[dict(role='report',path='.local/failed.json')]))
+        def producer(*args):
+            self.write('.local/failed.json',dict(pins=dict(binary_sha256=self.binary),
+                deferred=[dict(va=0x2000,error='body_size_differs')]))
+            return 7,'exited'
+        _,path=a.capture(self.root,'capture.json',['fixture'],runner=producer)
+        packet=self.packet();packet.add_archives([path])
+        row=packet.query(va=0x2000)['records'][0]
+        self.assertEqual(row['previous_attempts'][0]['error'],'body_size_differs')
+        self.assertFalse(row['previous_attempts'][0]['producer_inputs_revalidated'])
+        _,stale=a.capture(self.root,'capture.json',['fixture'],runner=lambda *args:(7,'exited'))
+        packet=self.packet();packet.add_archives([stale])
+        self.assertFalse(packet.query(va=0x2000)['records'][0]['previous_attempts'])
 
 
 if __name__ == '__main__':

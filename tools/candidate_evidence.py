@@ -175,6 +175,40 @@ class Packet:
                         evidence=checks, target_identity='not recorded by legacy journal',
                         note='Changed evidence is not automatic permission to retry.'))
 
+    def add_archives(self, names=()):
+        if not names:return
+        from recovery_attempt import read_attempt
+        for name in names:
+            archive=read_attempt(self.root,name)
+            self.inputs.append(dict(path=name,sha256=digest(relative_file(self.root,name).read_bytes()),status='available'))
+            native=[i for i in archive['inputs'] if i['role']=='native_image' and i.get('sha256')==self.target]
+            if len(native)!=1:
+                self.gaps.append(dict(source=name,reason='captured native identity missing or different; attempt excluded'))
+                continue
+            found=False
+            for item in archive['outputs']:
+                if item['role']!='report' or item.get('freshness')!='created_or_changed_during_invocation':continue
+                data=json.loads(relative_file(self.root,item['archive_path']).read_bytes())
+                declared=data.get('pins',{}).get('binary_sha256') if isinstance(data,dict) else None
+                if declared and declared!=self.target:
+                    self.gaps.append(dict(source=name,reason='captured report native identity contradicts capture; report excluded'))
+                    continue
+                rows,prefix=(data,'') if isinstance(data,list) else (data.get('deferred',[]),'/deferred')
+                if isinstance(rows,dict):rows,prefix=rows.get('deferred',[]),prefix+'/deferred'
+                if not isinstance(rows,list):raise ValueError('Unsupported captured failure records')
+                for i,row in enumerate(rows):
+                    if not isinstance(row,dict) or 'va' not in row:continue
+                    pointer=f'{prefix}/{i}'
+                    found=True
+                    self.attempts.setdefault(address(row['va']),[]).append(dict(
+                        source=name,report=item['archive_path'],report_sha256=item['sha256'],record=pointer,
+                        status='captured_failure_record',process_exit=archive['exit_code'],
+                        capture_status=archive['capture_status'],capture_gaps=archive['gaps'],
+                        producer_inputs_revalidated=False,
+                        **{k:row[k] for k in ('symbol','error','reason','needed','compiled_size','native_size') if k in row}))
+            if not found:self.gaps.append(dict(source=name,reason='no fresh per-body failure records; process exit is not a body verdict'))
+            for gap in archive['gaps']:self.gaps.append(dict(source=name,reason=gap))
+
     def source_candidates(self, units):
         if self.pascal_paths is None:
             r = subprocess.run(['git', 'ls-files', '-z', '--', 'decomp/reference/delphi7', 'decomp/recovered'],
@@ -319,3 +353,40 @@ class Packet:
                     query=dict(va=va, name=name, matched=len(selected), shown=len(records), ambiguous=len(selected)>1),
                     records=records, inputs=self.inputs, gaps=self.gaps,
                     scope='Saved evidence only. No fetch, compiler, disassembler, claim, proof or annotation mutation. Remote refs are last-fetched observations, not live reservations.')
+
+
+def summary_text(packet, evidence_path=None):
+    """Bound routine reading while retaining counts, uncertainty and full-detail routes."""
+    def short(value,limit=160):
+        text=' '.join(str(value).split())
+        return text if len(text)<=limit else text[:limit-3]+'...'
+    query=packet['query']
+    lines=[f"Candidates: {query['shown']}/{query['matched']}; ambiguous query: {query['ambiguous']}; source credit: 0",
+           'Saved observations only; refresh coordination before selection. Installation is ledger-derived.',
+           'Full ABI/compiler context remains unresolved; metadata and form bindings are candidate evidence.']
+    for i,row in enumerate(packet['records']):
+        va=row['identity']['va'];native=row['native'] or {}
+        names=row['names'];units=row['metadata']['candidate_units']
+        def accepted(label):
+            value=row[label+'_acceptance'];entries=value['entries']
+            if value['status']=='unavailable':return 'unavailable'
+            exact=[e for e in entries if e['exact_entry']]
+            return f"exact={len(exact)}, installed={sum(e['installed'] for e in exact)}, overlapping-other={len(entries)-len(exact)}"
+        claims=row['claims']
+        lines.extend([f"\n0x{va:08X} {short(', '.join(names[:2]))} (names={len(names)})",
+            f"  Ownership: {native.get('ownership_status','unknown')}; established intervals={len(native.get('ranges',[]))}; candidate intervals={len(native.get('candidate_ranges',[]))}",
+            '  Accepted local: '+accepted('local')+'; remote: '+accepted('remote'),
+            f"  Claims: {claims['status']}, overlaps={len(claims['entries'])}; units={len(units)}, ambiguous={row['metadata']['shared_or_ambiguous']}; form hints={len(row['forms'])}",
+            f"  Previous attempts: {len(row['previous_attempts'])}; source candidates={row['source_candidates']['matched']}"])
+        for old in row['previous_attempts'][:2]:
+            lines.append('    '+short(old.get('error',old.get('reason','saved observation')))+'; '+short(old['source']))
+        if len(row['previous_attempts'])>2:lines.append('    More attempts in full evidence.')
+        for fact in row['next_facts'][:2]:lines.append('  Next fact: '+short(fact))
+        if len(row['next_facts'])>2:lines.append(f"  Additional next facts: {len(row['next_facts'])-2}; see full evidence.")
+        lines.append('  Detail: '+(f'{evidence_path}#/records/{i}' if evidence_path else f'catalog --evidence --va 0x{va:08X} --format json (retain supplied attempt options)'))
+    lines.append(f"\nEvidence gaps: {len(packet['gaps'])}")
+    for gap in packet['gaps'][:3]:lines.append('  '+short(gap['reason'])+'; '+short(gap['source']))
+    if len(packet['gaps'])>3:lines.append('  Additional gaps retained in full evidence; summary is incomplete.')
+    if evidence_path:lines.append('Full snapshot: '+evidence_path)
+    else:lines.append('Use --save-evidence .local/NAME.json to retain this exact full snapshot; --format json displays it.')
+    return '\n'.join(lines)

@@ -9,6 +9,12 @@ Review and current comparison contract: [measurement baseline review](BASELINE_R
 The review changes only this optional measurement utility; source acceptance and
 validation remain owned by the recovery workflow.
 
+The [follow-up workflow](../attempt-workflow-20261117/README.md) exposes these
+commands as `python tools/recovery.py measure ...`. Its `run --capture-spec SPEC`
+measures and archives the same guarded producer invocation without repeating it.
+`recovery.py investigate` separately records bounded evidence-inspection cases,
+their decisions and later review; it does not substitute for actual batch timing.
+
 ## Что измеряется
 
 Единица сравнения — **одна связная партия** от начала отбора до общего checkpoint.

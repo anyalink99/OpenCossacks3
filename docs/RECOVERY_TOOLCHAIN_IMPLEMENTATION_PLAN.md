@@ -18,6 +18,14 @@ reports cost more to generate and read. Keep them optional, prioritize compact
 presentation and complete failed-attempt archives, and measure investigation and
 batch throughput before claiming recovery acceleration.
 
+Follow-up implementation: [attempt capture, compact summaries and measurement entry points](../decomp/experiments/attempt-workflow-20261117/README.md).
+New producer commands can capture declared artifacts through guarded `run`;
+new producers can preserve available failure bytes/graphs before re-raising.
+Evidence queries default to a compact summary, with explicit full JSON and
+optional saved snapshots. Investigation journals support reviewed paired cases;
+the existing batch journal can measure and capture one invocation together.
+Actual investigation-study and recovery-throughput results remain pending.
+
 The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
 This plan defines implementation boundaries and decisions; the
 [contributor workflow](../CONTRIBUTING.md) owns execution and acceptance rules.

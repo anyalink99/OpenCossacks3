@@ -334,6 +334,7 @@ def _main(argv=None):
     run = sub.add_parser('run')
     run.add_argument('--kind', choices=KINDS, required=True)
     run.add_argument('--claim', required=True)
+    run.add_argument('--capture-spec', help='Preserve this producer attempt through the guarded capture wrapper')
     run.add_argument('--cache', choices=('hit', 'miss', 'none'), default='none')
     run.add_argument('command', nargs=argparse.REMAINDER)
     dependency = sub.add_parser('dependency')
@@ -425,8 +426,9 @@ def _main(argv=None):
                                    command_sha256=sha(json.dumps(command).encode())))
         began = time.perf_counter()
         try:
+            capture_args = ['--capture-spec', args.capture_spec] if args.capture_spec else []
             code = subprocess.call([sys.executable, str(ROOT/'tools/recovery.py'), 'run',
-                                    '--claim', args.claim, '--', *command])
+                                    '--claim', args.claim, *capture_args, '--', *command])
         except KeyboardInterrupt:
             code = 130
         append(journal, rows, dict(event='run-end', id=run_id, exit_code=code,

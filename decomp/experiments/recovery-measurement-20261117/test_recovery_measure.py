@@ -124,6 +124,18 @@ class MeasurementTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'snapshot changed'):
                     m.main(['--journal', str(path), 'report', '--ledger', str(current)])
 
+    def test_guarded_measurement_forwards_capture_spec(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'measure.jsonl';current=Path(folder)/'ledger.json'
+            current.write_text(json.dumps(ledger([])))
+            with mock.patch.object(m,'local_path',side_effect=lambda p:Path(p)):
+                m.main(['--journal',str(path),'start','--name','batch','--variant','current','--family','fixture','--ledger',str(current)])
+                with mock.patch.object(m.subprocess,'call',return_value=7) as called:
+                    result=m.main(['--journal',str(path),'run','--kind','probe','--claim','owned',
+                                  '--capture-spec','capture.json','--','python','producer.py'])
+                self.assertEqual(result,7)
+                self.assertEqual(called.call_args.args[0][2:7],['run','--claim','owned','--capture-spec','capture.json'])
+
     def test_long_guarded_command_is_observed(self):
         rows = [dict(event='start', schema=1, seq=0, utc='2026-11-17T00:00:00+00:00',
                      name='batch', variant='baseline', stage='select'),

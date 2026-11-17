@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "source_credit": 0,
+  "tests": {
+    "tools/test_recovery_attempt.py": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/test_candidate_evidence.py": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/test_proof_diagnostics.py": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/test_native_catalog_cli.py": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/test_recovery_investigation.py": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "decomp/experiments/recovery-measurement-20261117/test_recovery_measure.py": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "summary_cases": [
+    {
+      "va": 5566424,
+      "full_utf8_bytes": 7021,
+      "summary_utf8_bytes": 950
+    },
+    {
+      "va": 5566436,
+      "full_utf8_bytes": 10081,
+      "summary_utf8_bytes": 1086
+    },
+    {
+      "va": 4293772,
+      "full_utf8_bytes": 5927,
+      "summary_utf8_bytes": 836
+    },
+    {
+      "va": 4198953,
+      "full_utf8_bytes": 5294,
+      "summary_utf8_bytes": 896
+    },
+    {
+      "va": 4207760,
+      "full_utf8_bytes": 117250,
+      "summary_utf8_bytes": 892
+    },
+    {
+      "va": 9179620,
+      "full_utf8_bytes": 5653,
+      "summary_utf8_bytes": 926
+    }
+  ],
+  "full_utf8_bytes": 151226,
+  "summary_utf8_bytes": 5586,
+  "synthetic_capture": {
+    "exit_code": 7,
+    "status": "declared_files_captured",
+    "diagnostic_status": "partial",
+    "differences": 2,
+    "preserved_after_overwrite": true,
+    "producer_seconds": 0.08957620000001043,
+    "total_seconds": 0.09593780000068364,
+    "captured_object_bytes": 1662
+  },
+  "tool_sha256": {
+    "tools/recovery_attempt.py": "1739c692d9be08cac3874923cdf01dbc7d36e57fde3f0d5fe5b66abcce654b4b",
+    "tools/attempt_process.py": "d9585c4332d4669024a1fca32a4c1489677ccc30cddbb7cfb5e42566da192e56",
+    "tools/recovery_investigation.py": "133c2f98bb1dac88ef453f028fe625690c6449d9be63632f7e00e33c13bb1b65",
+    "tools/candidate_evidence.py": "a7ec6ee91855c5dc4e36b0f8d1ba790737b8bf88eff909060611e593e546f289",
+    "tools/native_index.py": "7ce1edd04503fb56e1208facdf333f945710094a1543142a9b18834f69f89e61",
+    "tools/proof_diagnostics.py": "58f149b7b7b87a1a278ab9bd47616ba161a5d15c0366da402d6dfb7069ecfacf",
+    "tools/recovery.py": "9cd5d93c593a8456bf9d78efa07397912d1d51ec22dd543bd6f3bb13ecc40fab",
+    "decomp/experiments/recovery-measurement-20261117/recovery_measure.py": "215483a30f35c9c51ae84e5985fcefe2f2f50a3878555e2be9b398d1d9dbc5c6",
+    "decomp/experiments/attempt-workflow-20261117/pilot.py": "6ae2244993947bf401e6c182ff0e5b34a68ddd24d33697a5937d5ef6abbbc195",
+    "tools/test_recovery_attempt.py": "93d4bb7394434b64414dc9b98ae12457f6928e53633f9645089e2c245f358474",
+    "tools/test_candidate_evidence.py": "4f41f537633b7212035349ff9848657ddf40f695b0066b4ccb005283798a7957",
+    "tools/test_proof_diagnostics.py": "c95bd725894615a95046cab2105ec5cc1e44e32c74f96dac213c3ef6621a625f",
+    "tools/test_native_catalog_cli.py": "95a61cb4825eb208370be0fdf4087648a247e56746a53015a13139c55c8b4bb3",
+    "tools/test_recovery_investigation.py": "f2e6766f9b8a4734fa26e45b0c2d91a47fa2b780ab43f5b2f86c4d23121e3474",
+    "decomp/experiments/recovery-measurement-20261117/test_recovery_measure.py": "6dae0bd2d541b1a59bcc2c413663e7a3c669a6d9242eaded840c8c54a7905a4f"
+  },
+  "packet_inputs": [
+    {
+      "path": "decomp/reference/native_index_v2.json",
+      "status": "available",
+      "sha256": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c"
+    },
+    {
+      "path": "recovery/accepted.json",
+      "status": "available",
+      "sha256": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+    },
+    {
+      "path": "decomp/reference/delphi_metadata.json",
+      "status": "available",
+      "sha256": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874"
+    },
+    {
+      "path": "decomp/reference/compiler_fingerprints.json",
+      "status": "available",
+      "sha256": "116b43ca1acd2cd471882ac29ab2ce202998ab92673c04e5af9b8e4b2ae3cb73"
+    },
+    {
+      "path": "decomp/reference/library_matches.json",
+      "status": "available",
+      "sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826"
+    },
+    {
+      "source": "refs/remotes/origin/main:recovery/accepted.json",
+      "status": "available",
+      "freshness": "last-fetched; fetch time unknown",
+      "revision": "0156ba19f8e55f2a05dbb1aed288a2df50e561fb",
+      "sha256": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+    },
+    {
+      "source": "refs/remotes/origin/recovery-coordination:claims.json",
+      "status": "available",
+      "freshness": "last-fetched; fetch time unknown",
+      "revision": "33a389faa1d2ad74887d47df3280cc53429f92ff",
+      "sha256": "1f57bfeab3c445549b7e72c4e9c2a96fd883149ac27f1afcc957eb45e713453b"
+    },
+    {
+      "path": "decomp/experiments/3ds-import-49/proof.json",
+      "status": "available",
+      "sha256": "8e6c418de37207b58eb5335d52f9f0f15d317f832578a3fd425576a2a37ace74"
+    }
+  ],
+  "scope": "Synthetic producer capture plus six previously selected saved candidate cases. Output bytes, not reading time or tokens. No native compilation, full proof, actual investigation study or recovery throughput measured."
+}

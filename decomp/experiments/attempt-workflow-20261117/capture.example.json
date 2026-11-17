@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "inputs": [
+    {"role": "source", "path": ".local/new-batch/Probe.pas"},
+    {"role": "source", "path": ".local/new-batch/Probe.dpr"},
+    {"role": "compiler_context", "path": ".local/new-batch/compiler-context.json"},
+    {"role": "native_image", "path": "decomp/game/cossacks.exe"},
+    {"role": "native_index", "path": "decomp/reference/native_ranges.json"},
+    {"role": "checker", "path": "decomp/toolchain/c3/address_link.py"}
+  ],
+  "outputs": [
+    {"role": "compiled_image", "path": ".local/new-batch/build/Probe.dll"},
+    {"role": "map", "path": ".local/new-batch/build/Probe.map"},
+    {"role": "compiler_log", "path": ".local/new-batch/build/compiler.log"},
+    {"role": "report", "path": ".local/new-batch/failures.json"}
+  ],
+  "compiler_context": {
+    "origins": [".local/new-batch/compiler-context.json"],
+    "unresolved": ["Template: declare actual compiler/profile, source/include/DCU resolution and producer dependencies before use."]
+  }
+}

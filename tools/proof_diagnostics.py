@@ -182,7 +182,7 @@ def compare_sides(compiled, native, cshape, nshape, bindings):
     return differences
 
 
-def explain(root, report_path, target, bundle_path=None):
+def explain(root, report_path, target, bundle_path=None, bundle_data=None):
     root=Path(root).resolve();gaps=[];inputs=[]
     def read(name,expected=None):
         raw=relative_file(root,name).read_bytes();actual=sha(raw)
@@ -208,8 +208,9 @@ def explain(root, report_path, target, bundle_path=None):
     result['recorded_reason_guidance']=REASONS.get(reason,'Inspect the saved reason and its evidence; no root cause is inferred from an unfamiliar label.')
     try:
         sides={k:archive_side(row,k=='native',pins) for k in ('native','compiled')}
-        if bundle_path:
-            bundle=json.loads(read(bundle_path))
+        if bundle_path or bundle_data is not None:
+            if bundle_path and bundle_data is not None:raise ValueError('Select one archive bundle')
+            bundle=json.loads(read(bundle_path)) if bundle_path else bundle_data
             if not isinstance(bundle,dict) or bundle.get('schema')!=1 or bundle.get('report_sha256')!=sha(raw) or bundle.get('record')!=pointer:
                 raise ValueError('Bundle does not identify the selected report bytes and record')
             if bundle.get('association')!='recorded':
@@ -273,6 +274,14 @@ def explain(root, report_path, target, bundle_path=None):
 
 
 def text_report(report):
+    if 'attempt' in report:
+        attempt=report['attempt']
+        prefix=[f"Attempt: {attempt['id']}; process: {attempt['process_status']}; exit: {attempt['exit_code']}",
+                'Archive: '+attempt['manifest'], 'Log: '+attempt['log']['path']]
+        if 'original' not in report:
+            return '\n'.join(prefix+['Diagnostics: partial; no per-body verdict inferred.']+
+                             ['Missing: '+g for g in attempt['gaps']+report['gaps']]+['Next: '+report['next_fact']])
+        return '\n'.join(prefix)+'\n'+text_report({k:v for k,v in report.items() if k!='attempt'})
     o=report['original']
     lines=[f"Original: {o['category']} {o.get('symbol','')} {o.get('error',o.get('status',o.get('reason','')))}",
            f"Diagnostics: {report['diagnostic_status']}; source credit: 0",report['verdict_policy']]
@@ -301,12 +310,17 @@ def text_report(report):
 
 def main(argv=None,root=ROOT):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--report',required=True)
+    selected=parser.add_mutually_exclusive_group(required=True)
+    selected.add_argument('--report');selected.add_argument('--attempt')
     parser.add_argument('--va',required=True,help='Native VA in hex')
     parser.add_argument('--bundle')
     parser.add_argument('--format',choices=('text','json'),default='text')
     args=parser.parse_args(argv)
-    result=explain(root,args.report,va(args.va),args.bundle)
+    if args.attempt:
+        if args.bundle:parser.error('--bundle is only for --report')
+        from recovery_attempt import diagnose_attempt
+        result=diagnose_attempt(root,args.attempt,va(args.va))
+    else:result=explain(root,args.report,va(args.va),args.bundle)
     print(json.dumps(result,indent=2) if args.format=='json' else text_report(result))
     return 2 if result['diagnostic_status']=='blocked' else 0
 

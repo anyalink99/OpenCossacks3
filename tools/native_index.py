@@ -19,17 +19,28 @@ def main(argv=None, root=None, remote='origin', main='main'):
     p.add_argument('--evidence',action='store_true',help='Join saved candidate evidence without compiling or changing annotations')
     p.add_argument('--attempt-report',action='append',default=[],help='Repository-relative saved proof report with deferred records')
     p.add_argument('--journal',action='append',default=[],help='Repository-relative Process123 deferred-work journal')
+    p.add_argument('--attempt-archive',action='append',default=[],help='Captured attempt manifest')
+    p.add_argument('--format',choices=('summary','json'),help='Evidence view; defaults to compact summary')
+    p.add_argument('--save-evidence',help='Save full evidence once under .local; refuses overwrite')
     a=p.parse_args(argv)
     if a.limit<0: p.error('--limit must be nonnegative; 0 means unlimited')
     va=int(a.va,0) if a.va else None
     if a.evidence:
         if a.regions or a.status or a.all: p.error('--evidence requires a VA or name, without region/status/all filters')
-        from candidate_evidence import Packet
+        from candidate_evidence import Packet, summary_text, relative_file
         packet=Packet(root or ROOT,remote=remote,main=main)
         packet.add_attempts(a.attempt_report,a.journal)
-        print(json.dumps(packet.query(va=va,name=a.name,limit=a.limit),ensure_ascii=False,indent=2))
+        packet.add_archives(a.attempt_archive)
+        result=packet.query(va=va,name=a.name,limit=a.limit)
+        raw=json.dumps(result,ensure_ascii=False,indent=2)+'\n'
+        if a.save_evidence:
+            target=relative_file(Path(root or ROOT).resolve(),a.save_evidence)
+            target.relative_to((Path(root or ROOT)/'.local').resolve())
+            target.parent.mkdir(parents=True,exist_ok=True)
+            with target.open('xb') as stream:stream.write(raw.encode('utf-8'))
+        print(raw,end='') if a.format=='json' else print(summary_text(result,a.save_evidence))
         return 0
-    if a.attempt_report or a.journal: p.error('--attempt-report and --journal require --evidence')
+    if a.attempt_report or a.journal or a.attempt_archive or a.format or a.save_evidence: p.error('Evidence options require --evidence')
     data=load_index(root)
     if a.regions:
         if a.name: p.error('--name applies to entry names; use --status for regions')
