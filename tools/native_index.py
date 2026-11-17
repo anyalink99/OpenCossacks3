@@ -11,14 +11,25 @@ def load_index(root=None):
         actual=hashlib.sha256((root/path).read_bytes()).hexdigest()
         if actual != expected: raise ValueError('Stale native index input: '+path)
     return data
-def main(argv=None, root=None):
+def main(argv=None, root=None, remote='origin', main='main'):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--va',help='exact VA (hex with 0x, or decimal)')
     p.add_argument('--name'); p.add_argument('--status'); p.add_argument('--all',action='store_true',help='include established owners and all other entries in unfiltered output'); p.add_argument('--limit',type=int,default=50)
     p.add_argument('--regions',action='store_true',help='Search the evidence inventory of previously unresolved executable bytes')
+    p.add_argument('--evidence',action='store_true',help='Join saved candidate evidence without compiling or changing annotations')
+    p.add_argument('--attempt-report',action='append',default=[],help='Repository-relative saved proof report with deferred records')
+    p.add_argument('--journal',action='append',default=[],help='Repository-relative Process123 deferred-work journal')
     a=p.parse_args(argv)
     if a.limit<0: p.error('--limit must be nonnegative; 0 means unlimited')
     va=int(a.va,0) if a.va else None
+    if a.evidence:
+        if a.regions or a.status or a.all: p.error('--evidence requires a VA or name, without region/status/all filters')
+        from candidate_evidence import Packet
+        packet=Packet(root or ROOT,remote=remote,main=main)
+        packet.add_attempts(a.attempt_report,a.journal)
+        print(json.dumps(packet.query(va=va,name=a.name,limit=a.limit),ensure_ascii=False,indent=2))
+        return 0
+    if a.attempt_report or a.journal: p.error('--attempt-report and --journal require --evidence')
     data=load_index(root)
     if a.regions:
         if a.name: p.error('--name applies to entry names; use --status for regions')

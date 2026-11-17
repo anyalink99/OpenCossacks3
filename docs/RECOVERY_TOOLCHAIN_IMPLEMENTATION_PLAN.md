@@ -2,9 +2,11 @@
 
 Planning revision: 17 November 2026, based on Cossacks `141c13cf` and the pinned
 external snapshots in the [research reports](RECOVERY_TOOLCHAIN_RESEARCH.md).
-The recovery deliverables below remain proposed. The preliminary measurement
+The broader recovery deliverables below remain proposed. The preliminary measurement
 review is complete: [baseline and reporting corrections](../decomp/experiments/recovery-measurement-20261117/BASELINE_REVIEW.md).
 It adds no recovery credit or measured recovery speedup.
+The bounded [candidate evidence packet](../decomp/experiments/candidate-evidence-20261117/README.md)
+is now implemented; detailed failure diagnostics and module inventory remain pending.
 
 The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
 This plan defines implementation boundaries and decisions; the
@@ -32,6 +34,12 @@ to shared types and bindings still belong to roadmap package E. A dependency gra
 for navigation is not automatically a complete dependency set for proof reuse.
 
 ## First increment: evidence packet
+
+Implemented scope: `python tools/recovery.py catalog --evidence --va 0x54EFE4`.
+The packet joins existing records and explicit attempts, with read-only name
+preview and a bounded form-handler lookup. New IDR/IDP extraction, complete typed
+properties, compiler-context resolution and string/global-xref queries remain
+extensions. Its report-generation pilot does not establish analyst-time savings.
 
 Extend the existing catalog and Process123 triage presentation. Keep consumers
 read-only initially; do not regenerate native indexes or overwrite annotations

@@ -60,6 +60,7 @@ def main(argv=None):
     commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
     catalog=commands.add_parser('catalog',help='Search the read-only native discovery catalog')
     catalog.add_argument('--name');catalog.add_argument('--va');catalog.add_argument('--status');catalog.add_argument('--limit',type=int);catalog.add_argument('--all',action='store_true');catalog.add_argument('--regions',action='store_true')
+    catalog.add_argument('--evidence',action='store_true');catalog.add_argument('--attempt-report',action='append',default=[]);catalog.add_argument('--journal',action='append',default=[])
     setup=commands.add_parser('setup');setup.add_argument('--ghidra-install');setup.add_argument('--ghidra-project');setup.add_argument('--uv');setup.add_argument('--reference-exe');setup.add_argument('--install-rpc',action='store_true');setup.add_argument('--skip-venv',action='store_true')
     commands.add_parser('ghidra-init')
     claim=commands.add_parser('claim');claim.add_argument('--actor',required=True);claim.add_argument('--task',required=True);claim.add_argument('--va',action='append',default=[]);claim.add_argument('--range',action='append',default=[]);claim.add_argument('--ownership');claim.add_argument('--resource',action='append',default=[]);claim.add_argument('--upstream-input',action='append',default=[],help='Tracked source/checker dependency; enables unrelated-main run after a complete declaration')
@@ -80,6 +81,10 @@ def main(argv=None):
             if value is not None:options.extend(['--'+key,str(value)])
         if args.all:options.append('--all')
         if args.regions:options.append('--regions')
+        if args.evidence:options.append('--evidence')
+        for key in ('attempt_report','journal'):
+            for value in getattr(args,key):options.extend(['--'+key.replace('_','-'),value])
+        if args.evidence:return native_index.main(options,root=root,remote=args.remote,main=args.main)
         return native_index.main(options,root=root)
     from recovery_setup import load_config
     core=load_config(root).get('core_python')

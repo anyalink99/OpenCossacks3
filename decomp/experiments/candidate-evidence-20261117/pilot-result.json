@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "source_credit": 0,
+  "trials": [
+    {
+      "load_seconds": 0.9863290999996934,
+      "query_seconds": 0.13241930000003777,
+      "total_seconds": 1.1187483999997312
+    },
+    {
+      "load_seconds": 1.1259694000000309,
+      "query_seconds": 0.13882109999985914,
+      "total_seconds": 1.26479049999989
+    },
+    {
+      "load_seconds": 0.9690354000003936,
+      "query_seconds": 0.15655289999995148,
+      "total_seconds": 1.125588300000345
+    }
+  ],
+  "cases": [
+    {
+      "case": "accepted-related",
+      "va": 5566424,
+      "ownership": "accepted_owner",
+      "local_accepted": 1,
+      "installed": [
+        true
+      ],
+      "metadata_facts": 1,
+      "units": 1,
+      "prior_attempts": 0,
+      "forms": 0,
+      "source_candidates": 0,
+      "gaps": 0
+    },
+    {
+      "case": "archived-deferral",
+      "va": 5566436,
+      "ownership": "accepted_owner",
+      "local_accepted": 1,
+      "installed": [
+        true
+      ],
+      "metadata_facts": 0,
+      "units": 0,
+      "prior_attempts": 1,
+      "forms": 0,
+      "source_candidates": 0,
+      "gaps": 0
+    },
+    {
+      "case": "accepted-uninstalled",
+      "va": 4293772,
+      "ownership": "accepted_owner",
+      "local_accepted": 1,
+      "installed": [
+        false
+      ],
+      "metadata_facts": 0,
+      "units": 0,
+      "prior_attempts": 0,
+      "forms": 0,
+      "source_candidates": 0,
+      "gaps": 0
+    },
+    {
+      "case": "candidate-outside-old-index",
+      "va": 4198953,
+      "ownership": "deferred",
+      "local_accepted": 0,
+      "installed": [],
+      "metadata_facts": 1,
+      "units": 0,
+      "prior_attempts": 0,
+      "forms": 0,
+      "source_candidates": 0,
+      "gaps": 0
+    },
+    {
+      "case": "shared-metadata",
+      "va": 4207760,
+      "ownership": "frozen_owner",
+      "local_accepted": 0,
+      "installed": [],
+      "metadata_facts": 274,
+      "units": 33,
+      "prior_attempts": 0,
+      "forms": 0,
+      "source_candidates": 70,
+      "gaps": 0
+    },
+    {
+      "case": "form-handler",
+      "va": 9179620,
+      "ownership": "frozen_owner",
+      "local_accepted": 0,
+      "installed": [],
+      "metadata_facts": 1,
+      "units": 1,
+      "prior_attempts": 0,
+      "forms": 1,
+      "source_candidates": 0,
+      "gaps": 0
+    }
+  ],
+  "tool_sha256": {
+    "tools/candidate_evidence.py": "3ed948d25cb4a09070f992ece4f1727b29e6105dc44fafa8e8d3ad106c20630b",
+    "tools/native_index.py": "1449980e1b3baaa7b0ed50b26ac4f12800546c46e4ed8bd72a553426abc73c11",
+    "tools/recovery.py": "5738362901e436f34f8905dffaec76aa27ae37423090b3c9845b5e371540d5e9",
+    "decomp/experiments/candidate-evidence-20261117/pilot.py": "5904eab2ef3016ea9d11329bf4100a7fa1fa2d6493f3e5f2d47d154a3ac458dd"
+  },
+  "inputs": [
+    {
+      "path": "decomp/reference/native_index_v2.json",
+      "status": "available",
+      "sha256": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c"
+    },
+    {
+      "path": "recovery/accepted.json",
+      "status": "available",
+      "sha256": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+    },
+    {
+      "path": "decomp/reference/delphi_metadata.json",
+      "status": "available",
+      "sha256": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874"
+    },
+    {
+      "path": "decomp/reference/compiler_fingerprints.json",
+      "status": "available",
+      "sha256": "116b43ca1acd2cd471882ac29ab2ce202998ab92673c04e5af9b8e4b2ae3cb73"
+    },
+    {
+      "path": "decomp/reference/library_matches.json",
+      "status": "available",
+      "sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826"
+    },
+    {
+      "source": "refs/remotes/origin/main:recovery/accepted.json",
+      "status": "available",
+      "freshness": "last-fetched; fetch time unknown",
+      "revision": "0156ba19f8e55f2a05dbb1aed288a2df50e561fb",
+      "sha256": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+    },
+    {
+      "source": "refs/remotes/origin/recovery-coordination:claims.json",
+      "status": "available",
+      "freshness": "last-fetched; fetch time unknown",
+      "revision": "b45c5db146d95d5f5d78b09e1c74ba6a4723987b",
+      "sha256": "ff0ac8814877e07fb7f6b7991a9ac70895bfe142a12205b9867bf95f40e36450"
+    },
+    {
+      "path": "decomp/experiments/3ds-import-49/proof.json",
+      "status": "available",
+      "sha256": "8e6c418de37207b58eb5335d52f9f0f15d317f832578a3fd425576a2a37ace74"
+    }
+  ],
+  "scope": "Saved-case loading and querying, excluding output serialization. Three sequential same-host trials, no cold-cache guarantee, no analyst-time or recovery-speedup claim."
+}

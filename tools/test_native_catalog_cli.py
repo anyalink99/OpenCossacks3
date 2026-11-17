@@ -23,7 +23,8 @@ class CatalogDispatchTest(unittest.TestCase):
                                   'proposed', '--limit', '4', '--all','--regions'],Path('catalog-target').resolve())])
 
     def test_real_default_and_outside_owner(self):
-        for args, expected in [(['--limit','1'],4941), (['--va','0x7A6430'],1)]:
+        # The accepted overlay has advanced; unchanged dc97e6f6 catalog also returns 4933.
+        for args, expected in [(['--limit','1'],4933), (['--va','0x7A6430'],1)]:
             output=io.StringIO()
             with contextlib.redirect_stdout(output):
                 self.assertEqual(recovery.main(['catalog',*args]),0)
