@@ -1,7 +1,7 @@
 # Прогресс восстановления
 
 17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
-46 тел /3069 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
+49 тел /3603 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
 [prepared x86 encoding state](decomp/recovered/pascal-tx64-encoding/README.md)
@@ -14,16 +14,18 @@
 [managed group construction](decomp/recovered/pascal-tx64-mnemonic-lifetime/README.md)
 [once-only program markers](decomp/recovered/pascal-tx64-command-markers/README.md)
 [watcher construction](decomp/recovered/pascal-ds-watcher-construction/README.md)
-и [nested block lifetime](decomp/recovered/pascal-ds-block-scope/README.md).
-Прирост:2803 indexed bytes и266 outside-index bytes. Это3041 байт инструкций
+[nested block lifetime](decomp/recovered/pascal-ds-block-scope/README.md)
+[array construction](decomp/recovered/pascal-ds-array-construction/README.md)
+и [block declarations](decomp/recovered/pascal-ds-block-declarations/README.md).
+Прирост:2966 indexed bytes и637 outside-index bytes. Это3575 байт инструкций
 и28 байт compiler-generated inline jump-table data, без двойного зачёта
 в полном размере тела; самостоятельных source-data установок нет.
-Ledger: 11 052 тел /1 141 509 полных байт, из них1 122 158 indexed и19 351 вне индекса.
-Установленный исходный объём вырос на3069 байт до1 136 687 /5 768 048;
+Ledger: 11 055 тел /1 142 043 полных байт, из них1 122 321 indexed и19 722 вне индекса.
+Установленный исходный объём вырос на3603 байт до1 137 221 /5 768 048;
 общий checkpoint этого нового дерева ещё pending, прежний относится к прежним входам.
-В исследовательском окне компилятора теперь 211 тел /11276 полных байт,
-из них10862 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
-владение и96 layout checks пройдены. Source-edit/runtime pending.
+В исследовательском окне компилятора теперь 214 тел /11810 полных байт,
+из них11025 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
+владение и117 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
@@ -173,6 +175,8 @@ Pascal-интервалов — **1 138 440 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [DS block array/variable declarations](decomp/recovered/pascal-ds-block-declarations/README.md) | 2 полных тела /330 outside-index instruction bytes; independent VMT roots and full managed/copy CFG, source name/type/constructor APIs, twelve typed layouts, exact readonly mask bindings и девять refusals | Original metadata/RTL/masks, other declaration kinds and parser remain; общий checkpoint и source-edit/runtime pending |
+| [DS array construction](decomp/recovered/pascal-ds-array-construction/README.md) | 1 полное Pascal-тело /204 instruction bytes:163 indexed и41 внеиндексных managed-finally/constructor-tail bytes; original class64, source naming/base ctor, strict scoped grammar with unchanged shared CFG/FS checks, девять layouts и восемь refusals | Original metadata/RTL и virtual Prepare5186E8 remain; declaration consumer binding now source; общий checkpoint и source-edit/runtime pending |
 | [DS nested block lifetime](decomp/recovered/pascal-ds-block-scope/README.md) | 6 полных тел /341 instruction bytes:204 indexed,137 вне индекса; original104/36-byte class factories, inherited base/list APIs, full CFG/runtime ABI/replay, восемь layouts и семь refusals | Original VMT/metadata/RTL, readonly flags cell and declaration builders remain; frame allocator ChildAt now source; общий checkpoint и source-edit/runtime pending |
 | [DS watcher construction](decomp/recovered/pascal-ds-watcher-construction/README.md) | 1 constructor /59 indexed bytes с первой пробы; original20-byte class, Frame4/Block8/Line12/Column16, RET12, plain-EBP constructor/full CFG/runtime ABI/replay, шесть typed layouts и семь refusals | Original VMT/runtime/destructor, debug bridge and callback lifetime remain; общий checkpoint и source-edit/runtime pending |
 | [TX64 entry-state/program marker](decomp/recovered/pascal-tx64-command-markers/README.md) | 2 тела /105 indexed bytes с первой пробы: byte34 claim-once и kind2 command; full CFG/ABI/replay, пять layout queries, kind-owner extents и шесть refusals | Debug emitter405 deferred; initial/reset state, native selector/relocation and full mapping remain; bridge179 is ABI evidence only; общий checkpoint и source-edit/runtime pending |

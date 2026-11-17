@@ -9,6 +9,29 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## DS block declarations — 17 ноября 2026, локально
+
+[Declaration increment](../decomp/experiments/ds-block-declarations-20261117/README.md)
+добавил2 полных тела /330 outside-index instruction bytes под independent VMT
+roots+3C/+2C. Array reuse/create204 совпал с первой byte probe; variable126
+после одной flags-argument correction. Все не-RTL direct callees — accepted
+source, включая separately recovered array ctor. Twelve layouts,89 runtime
+identity bytes без credit, full CFG/copy/managed cleanup/replay и девять refusals
+пройдены. Original metadata/RTL/masks, other declarations/parser остаются;
+общий checkpoint и source-edit/runtime pending.
+
+## DS complete array constructor — 17 ноября 2026, локально
+
+[Array construction](../decomp/experiments/ds-array-construction-20261117/README.md)
+добавил204 instruction bytes,163 indexed и41 вне индекса. Исторический диапазон
+пропускал finally-handler и constructor epilogue; полное владение доведено до
+RET20 перед independent ArraySize owner. Одна field-read correction после
+начальных204 source bytes прошла полный proof. Name generation и typed base
+ctor уже source; original class64/metadata/RTL и virtual Prepare остаются.
+Девять layouts,524 runtime ABI identity bytes без credit, неизменная общая
+CFG/relocation/FS секция scoped checker и восемь refusals пройдены. Общий
+checkpoint и source-edit/runtime pending.
+
 ## DS nested block lifetime — 17 ноября 2026, локально
 
 [Scope increment](../decomp/experiments/ds-block-scope-20261117/README.md)

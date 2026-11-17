@@ -41,6 +41,8 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
+    "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
+    "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
     "decomp/experiments/ds-block-scope-20261117/proof.json": "decomp/experiments/ds-block-scope-20261117/verify.py",
     "decomp/experiments/ds-code-buffer-20261117/proof.json": "decomp/experiments/ds-code-buffer-20261117/verify.py",
     "decomp/experiments/ds-stream-growth-20261117/proof.json": "decomp/experiments/ds-stream-growth-20261117/verify.py",
@@ -364,6 +366,8 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
+    "decomp/experiments/ds-array-construction-20261117/proof.json",
+    "decomp/experiments/ds-block-declarations-20261117/proof.json",
     "decomp/experiments/ds-block-scope-20261117/proof.json",
     "decomp/experiments/ds-code-buffer-20261117/proof.json",
     "decomp/experiments/ds-stream-growth-20261117/proof.json",
@@ -55299,6 +55303,25 @@
     {
       "indexed_ranges": [
         [
+          5342448,
+          5342611
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-array-construction-20261117/proof.json",
+        "recovered/project.json:set308"
+      ],
+      "ranges": [
+        [
+          5342448,
+          5342652
+        ]
+      ],
+      "va": 5342448
+    },
+    {
+      "indexed_ranges": [
+        [
           5342652,
           5342674
         ]
@@ -55900,6 +55923,34 @@
         ]
       ],
       "va": 5360916
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/ds-block-declarations-20261117/proof.json",
+        "recovered/project.json:set309"
+      ],
+      "ranges": [
+        [
+          5360960,
+          5361164
+        ]
+      ],
+      "va": 5360960
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/ds-block-declarations-20261117/proof.json",
+        "recovered/project.json:set309"
+      ],
+      "ranges": [
+        [
+          5361544,
+          5361670
+        ]
+      ],
+      "va": 5361544
     },
     {
       "indexed_ranges": [
@@ -209789,11 +209840,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.43948635719715,
-    "full_proved_bytes": 1141509,
-    "indexed_bytes": 1122158,
-    "outside_index_bytes": 19351,
-    "unique_bodies": 11052,
-    "unique_indexed_bodies": 10976
+    "byte_percentage": 37.444924661140284,
+    "full_proved_bytes": 1142043,
+    "indexed_bytes": 1122321,
+    "outside_index_bytes": 19722,
+    "unique_bodies": 11055,
+    "unique_indexed_bodies": 10977
   }
 }

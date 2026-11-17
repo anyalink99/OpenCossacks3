@@ -1,0 +1,101 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "class_cells": [
+    {
+      "cell": 5341004,
+      "class_name": "TDSTypeArray",
+      "extent": 64,
+      "vmt": 5341080
+    }
+  ],
+  "entry_witness": {
+    "bytes": "e81bb7ffff",
+    "caller": 5360960,
+    "site": 5361104
+  },
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "indexed_chunks": [
+    {
+      "end": 5342611,
+      "start": 5342448
+    }
+  ],
+  "native": "558bec83c4f853565733db895df884d2740883c4f0e8e2c3eeff8bf18855ff8bd88b7d1033c055689385510064ff3064892085f675156a008d45f8508b4d088b550c8bc7e8b7faffffeb0a8d45f88bd6e853cfeeff8b4518508b4514506a006a006a066a008b4df833d28bc3e8db790000897b348b450c8943388b450889433cf640100474078bc38b10ff522033c05a5959648910689a8551008d45f8e86eceeeffc3e984c7eeffebf08bc3807dff00740fe89dc3eeff648f050000000083c40c8bc35f5e5b59595dc21400",
+  "native_calls": [
+    {
+      "bytes": "e8e2c3eeff",
+      "native_va": 4212972,
+      "prefix_sha256": "d9d5eef12cba4b1fa186dfdb447fb1c6d4a647a5b3b57501661c396b1ce48415",
+      "prefix_size": 8,
+      "site": 5342469,
+      "symbol": "System.@ClassCreate"
+    },
+    {
+      "bytes": "e8b7faffff",
+      "native_va": 5341168,
+      "prefix_sha256": "b34194109ad27697dd86ed8c9aa2e28327b5451cdefa286ac1064bdd5f398697",
+      "prefix_size": 8,
+      "site": 5342516,
+      "symbol": "C3SchemaState.ArraySymbolName"
+    },
+    {
+      "bytes": "e853cfeeff",
+      "native_va": 4215960,
+      "prefix_sha256": "b5d3c6543532c1f48095703a66e7208d2c1e531fbf58a45ce6b6692d0efcdc97",
+      "prefix_size": 8,
+      "site": 5342528,
+      "symbol": "System.@LStrLAsg"
+    },
+    {
+      "bytes": "e8db790000",
+      "native_va": 5373756,
+      "prefix_sha256": "94266022b0611efdefd20656420d113da701203634a4958e64473af3f24e1a50",
+      "prefix_size": 8,
+      "site": 5342556,
+      "symbol": "C3DescriptorCore.TType.CreateTyped"
+    },
+    {
+      "bytes": "e86eceeeff",
+      "native_va": 4215808,
+      "prefix_sha256": "f50bee6cc98226b72aade2a8ed44de718ea368c2c3d42e11b0017d7949ebe370",
+      "prefix_size": 8,
+      "site": 5342605,
+      "symbol": "System.@LStrClr"
+    },
+    {
+      "bytes": "e89dc3eeff",
+      "native_va": 4213060,
+      "prefix_sha256": "627a06ad0dc3b12efb23dbdbb7da46cb16c0d1780db584bf15536092cfc50498",
+      "prefix_size": 8,
+      "site": 5342626,
+      "symbol": "System.@AfterConstruction"
+    }
+  ],
+  "native_graph": {
+    "constructor_helpers": [
+      4212972,
+      4213060
+    ],
+    "end": 5342652,
+    "frames": [
+      {
+        "cleanup": 5342602,
+        "continuation": 5342618,
+        "handler": 5342611,
+        "registration": 5342484,
+        "unlink": 5342589
+      }
+    ],
+    "fs_instructions": [
+      5342492,
+      5342495,
+      5342594,
+      5342631
+    ],
+    "profile": "d7-array-managed-constructor-finally-bounds-v1",
+    "upper_bound": 5342652
+  },
+  "reason": "Independent163-byte fixed owner, own managed-finally handler518593/resume51859A and exact constructor suffix RET20 bound41 additional bytes; next distinct indexed owner5185BC. Direct call from original VMT-owned block array declaration and original64-byte class factory. No data/runtime identity credit.",
+  "size": 204,
+  "va": 5342448
+}
