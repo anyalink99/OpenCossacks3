@@ -9,6 +9,15 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## ds token consumption — 17 ноября 2026, локально
+
+[Следующая связанная партия](../decomp/experiments/ds-token-consumption-20261117/README.md)
+добавила четыре установленных Pascal-тела /122 indexed code bytes: matching,
+consume и token factory с original TDSToken metadata. Свежие строгие proofs,
+ownership и пять targeted refusals пройдены. Отдельная полная 35-байтовая
+identity SameText не даёт source credit её ASM-реализации. Scanner SkipTrivia
+после двух проб не совпал и исключён. Общий EXE checkpoint и source-edit/runtime pending.
+
 ## TX64 fixups и linker passes — 17 ноября 2026, локально
 
 [Первая связанная партия](../decomp/experiments/tx64-linker-20261117/README.md)

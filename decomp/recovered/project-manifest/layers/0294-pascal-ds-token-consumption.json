@@ -1,0 +1,339 @@
+{
+  "claim": "Exact token kind/text matching and consumption plus native-class token creation; borrowed tokenizer; scanner and lifetime boundaries remain; source-edit/runtime pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "DsTokenConsumptionProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "d6e1149b56a0b4d5131f7b85a311f4a5cbedd2c006136d80eec69dfe790dca2d",
+      "file_offset": 1143220,
+      "indexed_bytes": 23,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0954bcd427b332928a24ebea407a9e9bc2c087eb08793f4f1d57c206c2b74a21",
+        "compiled_va": 4268152,
+        "instruction_sizes": [
+          1,
+          3,
+          3,
+          3,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "d6e1149b56a0b4d5131f7b85a311f4a5cbedd2c006136d80eec69dfe790dca2d",
+        "native_va": 5340596,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268171,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 5340615,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268044,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d1feffff",
+            "native_target": 5340312,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "DsTokenConsumption.TTokenizerView.MatchKind",
+      "name": "TTokenizerView.MatchKind",
+      "size": 23,
+      "unit": "DsTokenConsumption",
+      "va": 5340596
+    },
+    {
+      "baseline_sha256": "3bacac53896e274acdd226dcbb02e09c058e6b5a1e9ed1a51b3f72c747303a75",
+      "file_offset": 1143244,
+      "indexed_bytes": 33,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b4a0e7f64ecddb9d9a3b74fc72f968835f8b7f9d4a78dc74e65bbd668ac65633",
+        "compiled_va": 4268176,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          3,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "3bacac53896e274acdd226dcbb02e09c058e6b5a1e9ed1a51b3f72c747303a75",
+        "native_va": 5340620,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4220936,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5540efff",
+            "native_target": 4242992,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268204,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 5340648,
+            "offset": 20,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268044,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b0feffff",
+            "native_target": 5340312,
+            "offset": 24,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 33
+      },
+      "map_symbol": "DsTokenConsumption.TTokenizerView.MatchText",
+      "name": "TTokenizerView.MatchText",
+      "size": 33,
+      "unit": "DsTokenConsumption",
+      "va": 5340620
+    },
+    {
+      "baseline_sha256": "8e9877d39877a08f257bec44cd1c1177d4421f767e0407476c44ad03ca43e226",
+      "file_offset": 1143280,
+      "indexed_bytes": 16,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b7888997ea1817fb5ad05067a67157cafe046a8db47c298235b8f01258c333ef",
+        "compiled_va": 4268212,
+        "instruction_sizes": [
+          1,
+          3,
+          3,
+          5,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "8e9877d39877a08f257bec44cd1c1177d4421f767e0407476c44ad03ca43e226",
+        "native_va": 5340656,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268044,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9cfeffff",
+            "native_target": 5340312,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 16
+      },
+      "map_symbol": "DsTokenConsumption.TTokenizerView.ConsumeKind",
+      "name": "TTokenizerView.ConsumeKind",
+      "size": 16,
+      "unit": "DsTokenConsumption",
+      "va": 5340656
+    },
+    {
+      "baseline_sha256": "084b5e5610ba058dff8eef794812a29bb82aa081b00dd9ce70a04302e06d6065",
+      "file_offset": 1143296,
+      "indexed_bytes": 50,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e87ddc7fe291875b87bf172026ba666091c8fe6944f56a8aeb7b12e9b1b2adb2",
+        "compiled_va": 4268228,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          5,
+          3,
+          2,
+          5,
+          5,
+          3,
+          2,
+          5,
+          5,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "084b5e5610ba058dff8eef794812a29bb82aa081b00dd9ce70a04302e06d6065",
+        "native_va": 5340672,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4267828,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "dc715100",
+            "native_target": 5337564,
+            "offset": 6,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206100,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "35c7eeff",
+            "native_target": 4212036,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4267828,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "dc715100",
+            "native_target": 5337564,
+            "offset": 21,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206100,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "26c7eeff",
+            "native_target": 4212036,
+            "offset": 26,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4267828,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "dc715100",
+            "native_target": 5337564,
+            "offset": 36,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206100,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "17c7eeff",
+            "native_target": 4212036,
+            "offset": 41,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 50
+      },
+      "map_symbol": "DsTokenConsumption.TTokenizerView.CreateTokens",
+      "name": "TTokenizerView.CreateTokens",
+      "size": 50,
+      "unit": "DsTokenConsumption",
+      "va": 5340672
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "ds-token-consumption-20261117",
+  "origin": "recovered_pascal",
+  "output_image": "DsTokenConsumptionProbe.dll",
+  "source_directory": "pascal-ds-token-consumption",
+  "sources": [
+    {
+      "path": "pascal-ds-token-consumption/DsTokenConsumption.pas",
+      "sha256": "e6affe355779eb23645d64ac7da67a3d98cf0da08a12189d995b2706b903b347"
+    },
+    {
+      "path": "pascal-ds-token-consumption/DsTokenConsumptionProbe.dpr",
+      "sha256": "232071421e4610d10f47f8bf6c02825af07437fd6055139f36a9db0b0e24ae05"
+    },
+    {
+      "path": "pascal-script-diagnostics/DsLocations.pas",
+      "sha256": "51416b31a516c94ee748b19f0e3a60dfb140027d279c66b9891959fcb2d40a7d"
+    }
+  ],
+  "unit_directories": [
+    "pascal-script-diagnostics"
+  ]
+}

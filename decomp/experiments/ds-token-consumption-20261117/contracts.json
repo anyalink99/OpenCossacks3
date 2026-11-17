@@ -1,0 +1,64 @@
+[
+  {
+    "ABI": "EAX borrowed TDSTokenizer; rotates previous/current/lookahead, invokes virtual scanner, returns current kind. Existing installed source in script-diagnostics-20261116, no new credit.",
+    "native_calls": [
+      {
+        "bytes": "e8d1feffff",
+        "caller": 5340596,
+        "site": 5340610
+      },
+      {
+        "bytes": "e8b0feffff",
+        "caller": 5340620,
+        "site": 5340643
+      },
+      {
+        "bytes": "e89cfeffff",
+        "caller": 5340656,
+        "site": 5340663
+      }
+    ],
+    "prefix_sha256": "03415b4fd5dcf3387b70db2b9e316685bbb38c3e0e2954310ce72747caa344f1",
+    "prefix_size": 24,
+    "symbol": "DsLocations.TTokenizerView.Advance",
+    "va": 5340312
+  },
+  {
+    "ABI": "Delphi constructor ABI: EAX native TDSToken VMT, DL=1 allocation flag; returns allocated original TDSToken. Identity from pinned System.pas constructor and native VMT metadata.",
+    "native_calls": [
+      {
+        "bytes": "e835c7eeff",
+        "caller": 5340672,
+        "site": 5340682
+      },
+      {
+        "bytes": "e826c7eeff",
+        "caller": 5340672,
+        "site": 5340697
+      },
+      {
+        "bytes": "e817c7eeff",
+        "caller": 5340672,
+        "site": 5340712
+      }
+    ],
+    "prefix_sha256": "2ce1385e598f5f34132fba6a25cf13f92904b60014726d4b4aa79b08d2063068",
+    "prefix_size": 24,
+    "symbol": "System.TObject.Create",
+    "va": 4212036
+  },
+  {
+    "ABI": "EAX and EDX const AnsiString values; Boolean case-insensitive equality. Complete 35-byte compiled/native identity independently checked against the official RTL; assembler dependency earns no source credit.",
+    "native_calls": [
+      {
+        "bytes": "e85540efff",
+        "caller": 5340620,
+        "site": 5340630
+      }
+    ],
+    "prefix_sha256": "42868a6260ed2ca58606745f34660007e3d691caacd46aca54fed33dfcb7bb27",
+    "prefix_size": 24,
+    "symbol": "SysUtils.SameText",
+    "va": 4242992
+  }
+]

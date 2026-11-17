@@ -41,6 +41,7 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
+    "decomp/experiments/ds-token-consumption-20261117/proof.json": "decomp/experiments/ds-token-consumption-20261117/verify.py",
     "decomp/experiments/environment-colours-62/edit-demo.json": "decomp/experiments/environment-colours-62/edit_demo.py",
     "decomp/experiments/environment-colours-62/proof.json": "decomp/experiments/environment-colours-62/verify.py",
     "decomp/experiments/fast-behaviours-156/proof.json": "decomp/experiments/fast-behaviours-156/verify.py",
@@ -351,6 +352,7 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
+    "decomp/experiments/ds-token-consumption-20261117/proof.json",
     "decomp/experiments/environment-colours-62/edit-demo.json",
     "decomp/experiments/environment-colours-62/proof.json",
     "decomp/experiments/fast-behaviours-156/proof.json",
@@ -55113,6 +55115,82 @@
         ]
       ],
       "va": 5340312
+    },
+    {
+      "indexed_ranges": [
+        [
+          5340596,
+          5340619
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-token-consumption-20261117/proof.json",
+        "recovered/project.json:set295"
+      ],
+      "ranges": [
+        [
+          5340596,
+          5340619
+        ]
+      ],
+      "va": 5340596
+    },
+    {
+      "indexed_ranges": [
+        [
+          5340620,
+          5340653
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-token-consumption-20261117/proof.json",
+        "recovered/project.json:set295"
+      ],
+      "ranges": [
+        [
+          5340620,
+          5340653
+        ]
+      ],
+      "va": 5340620
+    },
+    {
+      "indexed_ranges": [
+        [
+          5340656,
+          5340672
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-token-consumption-20261117/proof.json",
+        "recovered/project.json:set295"
+      ],
+      "ranges": [
+        [
+          5340656,
+          5340672
+        ]
+      ],
+      "va": 5340656
+    },
+    {
+      "indexed_ranges": [
+        [
+          5340672,
+          5340722
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-token-consumption-20261117/proof.json",
+        "recovered/project.json:set295"
+      ],
+      "ranges": [
+        [
+          5340672,
+          5340722
+        ]
+      ],
+      "va": 5340672
     },
     {
       "indexed_ranges": [
@@ -209048,11 +209126,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.359446534132196,
-    "full_proved_bytes": 1138844,
-    "indexed_bytes": 1119759,
+    "byte_percentage": 37.36351692113258,
+    "full_proved_bytes": 1138966,
+    "indexed_bytes": 1119881,
     "outside_index_bytes": 19085,
-    "unique_bodies": 11014,
-    "unique_indexed_bodies": 10941
+    "unique_bodies": 11018,
+    "unique_indexed_bodies": 10945
   }
 }

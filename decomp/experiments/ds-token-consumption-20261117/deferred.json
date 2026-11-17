@@ -1,0 +1,12 @@
+[
+  {
+    "va": 5340364,
+    "attempts": 2,
+    "symbol": "SkipTrivia",
+    "source_recovered": false,
+    "source_credit": 0,
+    "reason": "First 239-byte source became 232 bytes after the one inspected CFG correction; native is also 232, but non-address bytes differ. No further source correction without new facts.",
+    "archive": ".local/ds-token-consumption-20261117/deferred",
+    "required_evidence": "Native allocation and source-level lifetime of loop indices and string length. No register-order search."
+  }
+]
