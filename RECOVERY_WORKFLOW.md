@@ -39,7 +39,7 @@ then `python tools/recovery.py publish --claim CLAIM`.
 ## Historical phase instrumentation
 
 For optional throughput measurement without selecting the historical pilot gates,
-use [the separate measurement journal](docs/RECOVERY_MEASUREMENT.md). It records
+use [the separate measurement journal](decomp/experiments/recovery-measurement-20261117/README.md). It records
 candidate attempts, guarded command durations and accepted-ledger deltas, and
 does not change the current fast acceptance route.
 

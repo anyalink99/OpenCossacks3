@@ -31,20 +31,20 @@ snapshot исходного ledger и отчёты держите в игнор�
 После штатных `sync` и shared claim, до отбора кандидатов:
 
 ```powershell
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl start --name batch01 --variant baseline --family camera --machine workstation-A --compiler-profile delphi7-pinned
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage ownership
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl candidate --va 007A6430 --family camera --source inspected-pascal --boundary proved --abi inspected
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage probe
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl start --name batch01 --variant baseline --family camera --machine workstation-A --compiler-profile delphi7-pinned
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage ownership
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl candidate --va 007A6430 --family camera --source inspected-pascal --boundary proved --abi inspected
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage probe
 ```
 
 Для дорогой команды используйте `run`; он передаёт её штатному claim guard.
 Названия `--kind` описывают измерение и не заменяют проверку результата.
 
 ```powershell
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl run --kind compile --claim CLAIM_UUID -- python PATH/build.py
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl attempt --va 007A6430 --outcome refused --reason "Observed ABI mismatch; caller evidence needed"
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage proof
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl report > .local/measure-batch01-report.json
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl run --kind compile --claim CLAIM_UUID -- python PATH/build.py
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl attempt --va 007A6430 --outcome refused --reason "Observed ABI mismatch; caller evidence needed"
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage proof
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl report > .local/measure-batch01-report.json
 ```
 
 При работе дольше пяти минут без команды повторите `mark` для текущего этапа.
@@ -60,17 +60,17 @@ python tools/recovery_measure.py --journal .local/measure-batch01.jsonl report >
 доказательства:
 
 ```powershell
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl dependency --name camera-EPSILON2 --status closed --evidence decomp/recovered/SOURCE_DATA.md
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl readiness --stage source-edit --status passed --evidence PATH/edit-report.json
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl readiness --stage engine-runtime --status pending
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl usage --metric input-tokens --value 12000 --evidence .local/actual-agent-usage.json
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl dependency --name camera-EPSILON2 --status closed --evidence decomp/recovered/SOURCE_DATA.md
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl readiness --stage source-edit --status passed --evidence PATH/edit-report.json
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl readiness --stage engine-runtime --status pending
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl usage --metric input-tokens --value 12000 --evidence .local/actual-agent-usage.json
 ```
 
 После фактической guarded validation итогового HEAD и проверки её receipt:
 
 ```powershell
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl finish --checkpoint PATH/guarded-receipt.json
-python tools/recovery_measure.py --journal .local/measure-batch01.jsonl report > .local/measure-batch01-report.json
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl finish --checkpoint PATH/guarded-receipt.json
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl report > .local/measure-batch01-report.json
 ```
 
 Путь `PATH/guarded-receipt.json` здесь пример: возьмите действительный файл из
@@ -84,7 +84,7 @@ python tools/recovery_measure.py --journal .local/measure-batch01.jsonl report >
 ## Сравнение и решение
 
 ```powershell
-python tools/recovery_measure.py compare --report .local/measure-batch01-report.json --report .local/measure-batch02-report.json
+python decomp/experiments/recovery-measurement-20261117/recovery_measure.py compare --report .local/measure-batch01-report.json --report .local/measure-batch02-report.json
 ```
 
 Сравнивайте партии одной категории: семейство, размер кандидатов, доступность
@@ -103,10 +103,10 @@ python tools/recovery_measure.py compare --report .local/measure-batch01-report.
 Решение о внедрении принимайте после нескольких сопоставимых партий и проверки,
 что обязательные Pascal/MAP/CFG/ABI/relocation/replay, ownership, ledger и полный
 EXE прошли без изменения строгости. Отчёт измерения сам ничего не принимает и
-не заменяет [CONTRIBUTING.md](../CONTRIBUTING.md) или [VALIDATION.md](VALIDATION.md).
+не заменяет [CONTRIBUTING.md](../../../CONTRIBUTING.md) или [VALIDATION.md](../../../docs/VALIDATION.md).
 
 Фокусные тесты без native compiler и сети:
 
 ```powershell
-python -m unittest tools/test_recovery_measure.py -v
+python -m unittest decomp/experiments/recovery-measurement-20261117/test_recovery_measure.py -v
 ```
