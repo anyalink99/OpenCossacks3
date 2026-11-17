@@ -25,7 +25,8 @@ The checks run in order:
    require exact equality. A stale catalog is refused with the regeneration
    command; the preflight never silently rewrites it.
 4. Create an owned detached snapshot of that HEAD, materialize its existing inputs
-   through setup, and run the selected checkpoint's actual `audit` entry point.
+   through setup, and run the selected checkpoint's actual `audit` entry point
+   with short owned policy storage at `.local/f124`.
    It checks historical preservation, committed bytes, metadata, catalog and
    fresh-verifier pins using the same policy as the full checkpoint.
 5. Require the initiating HEAD/base/tree to remain unchanged. Retain stage timings,

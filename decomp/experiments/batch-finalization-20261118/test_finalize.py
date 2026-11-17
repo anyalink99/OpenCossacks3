@@ -68,6 +68,8 @@ class FinalizationTests(unittest.TestCase):
                  patch.object(f.subprocess,'run',side_effect=results) as run:
                 with self.assertRaisesRegex(ValueError,'checkpoint-audit'):f.check(root,'origin/main','tooling124')
                 self.assertEqual(run.call_count,4)
+                args=run.call_args.args[0]
+                self.assertEqual(Path(args[args.index('--storage')+1]),root/'.local/f124')
             result=json.loads(next((root/'.local/finalization').glob('*/result.json')).read_bytes())
             self.assertFalse(result['passed']);self.assertFalse(result['full_exe_built'])
 

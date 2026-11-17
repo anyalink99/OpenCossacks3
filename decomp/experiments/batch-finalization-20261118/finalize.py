@@ -97,7 +97,10 @@ def check(root,base_ref,route):
         (archive/'owner.json').write_text(json.dumps(dict(head=head,purpose='finalization-preflight',snapshot='snapshot')))
         command('snapshot',['git','-c','core.autocrlf=false','worktree','add','--detach',str(work),head],root)
         command('setup',[sys.executable,'tools/recovery.py','setup','--skip-venv'],work)
-        command('checkpoint-audit',[sys.executable,ROUTES[route],'audit','--base',base,'--head',head],work)
+        # Even audit-only Process123 validates its compiler storage-path budget.
+        # Use a short repository-owned policy directory, not the nested snapshot.
+        command('checkpoint-audit',[sys.executable,ROUTES[route],'audit','--base',base,'--head',head,
+                                    '--storage',str(root/'.local/f124')],work)
         unchanged(root,base_ref,head,base)
         audit=json.loads((archive/'checkpoint-audit.log').read_bytes())
         require(audit['head']==head and audit['remote_base']==base,'Audit checked another revision')
