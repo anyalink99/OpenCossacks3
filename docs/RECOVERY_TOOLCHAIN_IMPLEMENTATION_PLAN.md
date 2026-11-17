@@ -10,6 +10,14 @@ is implemented. The [saved-proof diagnostic consumer](../decomp/experiments/fail
 is also implemented; module inventory remains pending. Missing historical failure
 artifacts remain explicit gaps, and no analyst-time improvement is yet measured.
 
+The [old/current comparison](../decomp/experiments/toolchain-comparison-20261117/README.md)
+now records eight paired trials and 48 passing focused tests. Ordinary catalog
+output is unchanged on six cases; measurement correctness defects are reproduced
+against the old code and closed by the current version. Rich packets and diagnostic
+reports cost more to generate and read. Keep them optional, prioritize compact
+presentation and complete failed-attempt archives, and measure investigation and
+batch throughput before claiming recovery acceleration.
+
 The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
 This plan defines implementation boundaries and decisions; the
 [contributor workflow](../CONTRIBUTING.md) owns execution and acceptance rules.

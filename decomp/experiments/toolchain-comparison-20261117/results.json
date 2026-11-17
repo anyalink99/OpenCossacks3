@@ -1,0 +1,749 @@
+{
+  "schema": 1,
+  "source_credit": 0,
+  "baseline": "0156ba19f8e55f2a05dbb1aed288a2df50e561fb",
+  "candidate": "2a2678ed0da91742ccf68ec38b81b5a3e6fd206c",
+  "environment": {
+    "host": "same-host",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "python": "3.10.22"
+  },
+  "scope": "In-process warm-cache reporting, including formatting into memory; excludes imports, interpreter startup, console/disk writes, compilation, strict proof execution, analyst and recovery time.",
+  "pair_count": 8,
+  "order": "Alternating AB/BA after one warm-up each; fixed family order.",
+  "limitations": [
+    "Expanded candidate and diagnostics comparisons perform different amounts of work.",
+    "Old diagnostics use an explicit target-selection/bare-array adapter.",
+    "No cold-cache, memory-peak, model-token or end-to-end productivity measurement.",
+    "Synthetic measurement fixtures establish reporting behavior, not real source throughput.",
+    "Small selected saved-case set; no population-wide accuracy claim."
+  ],
+  "input_sha256": {
+    "decomp/experiments/3ds-import-49/proof.json": "8e6c418de37207b58eb5335d52f9f0f15d317f832578a3fd425576a2a37ace74",
+    "decomp/experiments/native-index-audit-20261116/boundaries/index-extension-proposal.json": "5bb14a62ff80cecd8862b2ea45dc8593a70d875b4e80fb0f26c897ec5ab417cd",
+    "decomp/experiments/native-index-audit-20261116/boundaries/report.json": "6c40d3908bc93bffb2096ee9858f6995dd6f726a84e34716985c12bedf04a475",
+    "decomp/experiments/native-index-audit-20261116/entries/entries.json": "6b1c03138c825798f943c53499bd24f850606f1ecbd27bdf5c8d15de6e248b23",
+    "decomp/experiments/native-index-audit-20261116/physical/report/physical-ranges.csv": "3f3a2cb0f7f458ca5ee1665180721f3b875817892331f0cc04720eed76af25ad",
+    "decomp/experiments/native-index-completion-20261116/entries/analyze.py": "9500af282176beb8d455a2e90366dbe66bffe75d6239900c002e68a4ffd58eab",
+    "decomp/experiments/native-index-completion-20261116/entries/report.json": "3101427703d6c11186d265c2522840447ef08458fe7af08d5f597ade2926e81d",
+    "decomp/experiments/native-index-completion-20261116/regions/analyze.py": "d7c1cc72b0be2784cd18ac8befe8a191aff2745950da598165ddd8de3c7ce7ee",
+    "decomp/experiments/native-index-completion-20261116/regions/report.json": "a36ea04ca34bcb40116ef7ad36cad780e43e75a999b9f513722c64401af3835d",
+    "decomp/experiments/native-index-expansion-20261116/generate.py": "9c18b1cfcedbda8b22eac49b33753fe98ca54e19229aab4eb7e66496d449e5e8",
+    "decomp/experiments/native-index-integration-20261116/audited-ledger.json": "741850b96c859371d38370287500615dd120d8ffe31bd79fc2cde379af3f4392",
+    "decomp/experiments/native-index-integration-20261116/generate.py": "00b88cd8f5540e2b2436b4d39348a94e7769af436c4e78330db0657834269668",
+    "decomp/experiments/native-index-integration-20261116/provenance.json": "be8cea385ccbb5a6e1f3e33a0ca649f3f647bf1815bb6ae0b37ffb123f306387",
+    "decomp/experiments/recovery-measurement-20261117/recovery_measure.py": "081af9e3e3fe7b295b28f3092089ee2112fa34aee1d55cc4c33864e6a5e234c0",
+    "decomp/experiments/script-diagnostics-20261116/deferred.json": "e1c2abed22f24f5990104850f23bd0d0c0a00afd91e02c6f65295743e3135851",
+    "decomp/experiments/script-diagnostics-20261116/proof.json": "fc17f2842fba30cd7f12ca7a6395aa62deae793ac58e3b70af1bd7899ad75e03",
+    "decomp/experiments/validation-process-123/triage.py": "8b34ccb747f655cdf9f83558ffe624630630ff1164aa16cebdb3aa2ab9fba8a8",
+    "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "decomp/reference/compiler_fingerprints.json": "116b43ca1acd2cd471882ac29ab2ce202998ab92673c04e5af9b8e4b2ae3cb73",
+    "decomp/reference/delphi_metadata.json": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874",
+    "decomp/reference/library_matches.json": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+    "decomp/reference/native_ranges.json": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "decomp/toolchain/c3/graph_link.py": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "decomp/toolchain/c3/recovery_seh.py": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d",
+    "tools/candidate_evidence.py": "3ed948d25cb4a09070f992ece4f1727b29e6105dc44fafa8e8d3ad106c20630b",
+    "tools/native_index.py": "1449980e1b3baaa7b0ed50b26ac4f12800546c46e4ed8bd72a553426abc73c11",
+    "tools/proof_diagnostics.py": "95bbf1b17d3de0f43181373d308853ab492e5e876169bbb251969ab2214d23fb",
+    "tools/recovery.py": "301fc40e20958d0a21b6188cca660a1856d1a5f5353a13e5901a2539029cbbcd"
+  },
+  "loaded_code_sha256": {
+    "old_catalog": "1f8b42677a1e382768de1fb1178c5130f55f91e8fd46682687c79eacc7b8bde7",
+    "new_catalog": "1449980e1b3baaa7b0ed50b26ac4f12800546c46e4ed8bd72a553426abc73c11",
+    "old_measure": "dc7cca7e0e89d60b9fee22e6583a7b387344ccd97570bc4bf1d2062b7167d199",
+    "new_measure": "081af9e3e3fe7b295b28f3092089ee2112fa34aee1d55cc4c33864e6a5e234c0",
+    "old_triage": "8b34ccb747f655cdf9f83558ffe624630630ff1164aa16cebdb3aa2ab9fba8a8"
+  },
+  "remote_snapshots": {
+    "origin/main": "0156ba19f8e55f2a05dbb1aed288a2df50e561fb",
+    "origin/recovery-coordination": "195dcdbcf83485f9b8928c0e7006d7f803d368ff"
+  },
+  "harness_sha256": "6b4c313bb2863144673d7435875f261070979f963ab204f3bc296e7b55d6a972",
+  "packet_inputs": [
+    {
+      "path": "decomp/reference/native_index_v2.json",
+      "status": "available",
+      "sha256": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c"
+    },
+    {
+      "path": "recovery/accepted.json",
+      "status": "available",
+      "sha256": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+    },
+    {
+      "path": "decomp/reference/delphi_metadata.json",
+      "status": "available",
+      "sha256": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874"
+    },
+    {
+      "path": "decomp/reference/compiler_fingerprints.json",
+      "status": "available",
+      "sha256": "116b43ca1acd2cd471882ac29ab2ce202998ab92673c04e5af9b8e4b2ae3cb73"
+    },
+    {
+      "path": "decomp/reference/library_matches.json",
+      "status": "available",
+      "sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826"
+    },
+    {
+      "source": "refs/remotes/origin/main:recovery/accepted.json",
+      "status": "available",
+      "freshness": "last-fetched; fetch time unknown",
+      "revision": "0156ba19f8e55f2a05dbb1aed288a2df50e561fb",
+      "sha256": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+    },
+    {
+      "source": "refs/remotes/origin/recovery-coordination:claims.json",
+      "status": "available",
+      "freshness": "last-fetched; fetch time unknown",
+      "revision": "195dcdbcf83485f9b8928c0e7006d7f803d368ff",
+      "sha256": "f2f843f511745b8a9ba62a80fe1819762642250d9312a5bec4b37562e4ad11d5"
+    },
+    {
+      "path": "decomp/experiments/3ds-import-49/proof.json",
+      "status": "available",
+      "sha256": "8e6c418de37207b58eb5335d52f9f0f15d317f832578a3fd425576a2a37ace74"
+    }
+  ],
+  "protected_recovery_paths_unchanged": true,
+  "inputs_unchanged_during_run": true,
+  "correctness": {
+    "measurement": {
+      "old": {
+        "finished_report_stable": false,
+        "accepted_bytes_before": 115,
+        "accepted_bytes_after_later_growth": 165,
+        "global_bytes_per_hour": 6900.0,
+        "selected_installed_bytes_per_hour": null,
+        "compare": {
+          "duplicate": {
+            "rejected": false,
+            "batches": 2
+          },
+          "incompatible_context": {
+            "rejected": false,
+            "batches": 2
+          }
+        }
+      },
+      "new": {
+        "finished_report_stable": true,
+        "accepted_bytes_before": 115,
+        "accepted_bytes_after_later_growth": 115,
+        "global_bytes_per_hour": 6900.0,
+        "selected_installed_bytes_per_hour": 600.0,
+        "compare": {
+          "duplicate": {
+            "rejected": true,
+            "reason": "Duplicate report path"
+          },
+          "incompatible_context": {
+            "rejected": true,
+            "reason": "Incompatible comparison context: compiler_profile"
+          }
+        }
+      }
+    },
+    "ordinary_catalog_identical_cases": 6,
+    "candidate_cases": [
+      {
+        "case": "accepted-related",
+        "local_accepted": 1,
+        "installed": [
+          true
+        ],
+        "attempts": 0,
+        "candidate_units": 1,
+        "forms": 0,
+        "output_utf8_bytes": 7021
+      },
+      {
+        "case": "archived-deferral",
+        "local_accepted": 1,
+        "installed": [
+          true
+        ],
+        "attempts": 1,
+        "candidate_units": 0,
+        "forms": 0,
+        "output_utf8_bytes": 10081
+      },
+      {
+        "case": "accepted-uninstalled",
+        "local_accepted": 1,
+        "installed": [
+          false
+        ],
+        "attempts": 0,
+        "candidate_units": 0,
+        "forms": 0,
+        "output_utf8_bytes": 5927
+      },
+      {
+        "case": "candidate-outside-old-index",
+        "local_accepted": 0,
+        "installed": [],
+        "attempts": 0,
+        "candidate_units": 0,
+        "forms": 0,
+        "output_utf8_bytes": 5294
+      },
+      {
+        "case": "shared-metadata",
+        "local_accepted": 0,
+        "installed": [],
+        "attempts": 0,
+        "candidate_units": 33,
+        "forms": 0,
+        "output_utf8_bytes": 117250
+      },
+      {
+        "case": "form-handler",
+        "local_accepted": 0,
+        "installed": [],
+        "attempts": 0,
+        "candidate_units": 1,
+        "forms": 1,
+        "output_utf8_bytes": 5653
+      }
+    ],
+    "diagnostic_cases": [
+      {
+        "case": "debug-point",
+        "original": {
+          "record": "/0",
+          "category": "deferred",
+          "va": 5361680,
+          "symbol": "DsDebugger.DebugPoint",
+          "error": "body_size_differs"
+        },
+        "status": "partial",
+        "differences": 0,
+        "gaps": [
+          "No auxiliary archive bundle supplied",
+          "Original report does not record the native image identity",
+          "native_image artifact missing or ambiguous",
+          "compiled_image artifact missing or ambiguous",
+          "map artifact missing or ambiguous",
+          "Effective compiler/source/DCU context unavailable; no configuration inferred",
+          "compiled bytes/extent unavailable",
+          "native bytes/extent unavailable"
+        ],
+        "full_json_utf8_bytes": 1865
+      },
+      {
+        "case": "debug-enter",
+        "original": {
+          "record": "/1",
+          "category": "deferred",
+          "va": 5361860,
+          "symbol": "DsDebugger.DebugEnter",
+          "error": "body_size_differs"
+        },
+        "status": "partial",
+        "differences": 0,
+        "gaps": [
+          "No auxiliary archive bundle supplied",
+          "Original report does not record the native image identity",
+          "native_image artifact missing or ambiguous",
+          "compiled_image artifact missing or ambiguous",
+          "map artifact missing or ambiguous",
+          "Effective compiler/source/DCU context unavailable; no configuration inferred",
+          "compiled bytes/extent unavailable",
+          "native bytes/extent unavailable"
+        ],
+        "full_json_utf8_bytes": 1865
+      },
+      {
+        "case": "accepted-relocation-control",
+        "original": {
+          "record": "/functions/0",
+          "category": "accepted_record",
+          "va": 5432292,
+          "symbol": "DsCodegen.TInstructionStreamView.RecordSymbol",
+          "status": "full_pascal_exact"
+        },
+        "status": "partial",
+        "differences": 8,
+        "gaps": [
+          "No auxiliary archive bundle supplied",
+          "native_image artifact missing or ambiguous",
+          "compiled_image artifact missing or ambiguous",
+          "map artifact missing or ambiguous",
+          "Effective compiler/source/DCU context unavailable; no configuration inferred",
+          "compiled module identity unavailable"
+        ],
+        "full_json_utf8_bytes": 143196
+      }
+    ]
+  },
+  "benchmarks": {
+    "ordinary_catalog_six": {
+      "trials": [
+        {
+          "pair": 1,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 2.1773738000001686,
+            "new": 2.0072087999997166
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 1.978331100000105,
+            "old": 2.102765599999657
+          }
+        },
+        {
+          "pair": 3,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 2.0746351999996477,
+            "new": 1.9229180000002088
+          }
+        },
+        {
+          "pair": 4,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 2.370978300000388,
+            "old": 2.055282199999965
+          }
+        },
+        {
+          "pair": 5,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 1.861499499999809,
+            "new": 2.2576011999999537
+          }
+        },
+        {
+          "pair": 6,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 1.9990435999998226,
+            "old": 1.8999092000003657
+          }
+        },
+        {
+          "pair": 7,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 2.090790399999605,
+            "new": 2.040717400000176
+          }
+        },
+        {
+          "pair": 8,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 1.9108437000004415,
+            "old": 2.038485399999445
+          }
+        }
+      ],
+      "summary": {
+        "old": {
+          "median_seconds": 2.0649586999998064,
+          "min_seconds": 1.861499499999809,
+          "max_seconds": 2.1773738000001686,
+          "output_utf8_bytes": 23564
+        },
+        "new": {
+          "median_seconds": 2.0031261999997696,
+          "min_seconds": 1.9108437000004415,
+          "max_seconds": 2.370978300000388,
+          "output_utf8_bytes": 23564
+        }
+      },
+      "repeat_per_trial": 1,
+      "median_paired_new_over_old": 0.9584370464667843
+    },
+    "expanded_candidate_six": {
+      "trials": [
+        {
+          "pair": 1,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 2.0612145000004602,
+            "new": 6.842379400000027
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 6.982416799999555,
+            "old": 2.0238900000003923
+          }
+        },
+        {
+          "pair": 3,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 2.1665806000000885,
+            "new": 6.756018799999765
+          }
+        },
+        {
+          "pair": 4,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 7.062699500000235,
+            "old": 2.067949399999634
+          }
+        },
+        {
+          "pair": 5,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 2.1955103999998755,
+            "new": 7.070281600000271
+          }
+        },
+        {
+          "pair": 6,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 7.101291899999524,
+            "old": 2.050412100000358
+          }
+        },
+        {
+          "pair": 7,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 1.9851427000003241,
+            "new": 6.692240399999719
+          }
+        },
+        {
+          "pair": 8,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 6.964688000000024,
+            "old": 2.059602199999972
+          }
+        }
+      ],
+      "summary": {
+        "old": {
+          "median_seconds": 2.060408350000216,
+          "min_seconds": 1.9851427000003241,
+          "max_seconds": 2.1955103999998755,
+          "output_utf8_bytes": 23564
+        },
+        "new": {
+          "median_seconds": 6.9735523999997895,
+          "min_seconds": 6.692240399999719,
+          "max_seconds": 7.101291899999524,
+          "output_utf8_bytes": 151226
+        }
+      },
+      "repeat_per_trial": 1,
+      "median_paired_new_over_old": 3.3763664509232
+    },
+    "diagnostics_three": {
+      "trials": [
+        {
+          "pair": 1,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 0.0010990900000251713,
+            "new": 0.004458419999991747
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 0.0039857800000390855,
+            "old": 0.0011940800000047602
+          }
+        },
+        {
+          "pair": 3,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 0.0010953900000458816,
+            "new": 0.00464153000002625
+          }
+        },
+        {
+          "pair": 4,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 0.00443782000002102,
+            "old": 0.0009671400000115682
+          }
+        },
+        {
+          "pair": 5,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 0.0011911599999621103,
+            "new": 0.004317160000027798
+          }
+        },
+        {
+          "pair": 6,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 0.00460518999998385,
+            "old": 0.0010532499999499124
+          }
+        },
+        {
+          "pair": 7,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 0.0008484400000270398,
+            "new": 0.0034235000000080616
+          }
+        },
+        {
+          "pair": 8,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 0.003501890000006824,
+            "old": 0.001012079999964044
+          }
+        }
+      ],
+      "summary": {
+        "old": {
+          "median_seconds": 0.001074319999997897,
+          "min_seconds": 0.0008484400000270398,
+          "max_seconds": 0.0011940800000047602,
+          "output_utf8_bytes": 484
+        },
+        "new": {
+          "median_seconds": 0.004377490000024409,
+          "min_seconds": 0.0034235000000080616,
+          "max_seconds": 0.00464153000002625,
+          "output_utf8_bytes": 3999
+        }
+      },
+      "repeat_per_trial": 10,
+      "median_paired_new_over_old": 4.045758730264765
+    },
+    "measurement_report_synthetic": {
+      "trials": [
+        {
+          "pair": 1,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 8.662199999889708e-05,
+            "new": 0.00017848999999841908
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 0.00014523199999530334,
+            "old": 6.498300000203017e-05
+          }
+        },
+        {
+          "pair": 3,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 9.070000000065193e-05,
+            "new": 0.0001708650000000489
+          }
+        },
+        {
+          "pair": 4,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 0.0001780400000006921,
+            "old": 4.4354999999995925e-05
+          }
+        },
+        {
+          "pair": 5,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 5.142199999681907e-05,
+            "new": 0.00013255900000331167
+          }
+        },
+        {
+          "pair": 6,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 0.0001372240000000602,
+            "old": 3.933000000870379e-05
+          }
+        },
+        {
+          "pair": 7,
+          "order": [
+            "old",
+            "new"
+          ],
+          "seconds": {
+            "old": 3.9630000001125156e-05,
+            "new": 0.00017081299999517795
+          }
+        },
+        {
+          "pair": 8,
+          "order": [
+            "new",
+            "old"
+          ],
+          "seconds": {
+            "new": 0.00013788500000373461,
+            "old": 4.208899999866844e-05
+          }
+        }
+      ],
+      "summary": {
+        "old": {
+          "median_seconds": 4.78884999984075e-05,
+          "min_seconds": 3.933000000870379e-05,
+          "max_seconds": 9.070000000065193e-05,
+          "output_utf8_bytes": 1252
+        },
+        "new": {
+          "median_seconds": 0.00015802249999524064,
+          "min_seconds": 0.00013255900000331167,
+          "max_seconds": 0.00017848999999841908,
+          "output_utf8_bytes": 2025
+        }
+      },
+      "repeat_per_trial": 100,
+      "median_paired_new_over_old": 2.926949811815571
+    }
+  },
+  "tests": {
+    "decomp/experiments/recovery-measurement-20261117/test_recovery_measure.py": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "8e7a438739da7214fc41bbf80726028f6bce8d84029366829a6b0cec21c6bb2e"
+    },
+    "tools/test_candidate_evidence.py": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "9c1e46c2f960d260246fc2a0edbe4c3821d711793dd137f4392370150d314d6f"
+    },
+    "tools/test_proof_diagnostics.py": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "c95bd725894615a95046cab2105ec5cc1e44e32c74f96dac213c3ef6621a625f"
+    },
+    "tools/test_native_catalog_cli.py": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "95a61cb4825eb208370be0fdf4087648a247e56746a53015a13139c55c8b4bb3"
+    }
+  }
+}
