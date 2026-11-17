@@ -1,0 +1,111 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "bodies": {
+    "5362512": {
+      "indexed_chunks": [
+        {
+          "end": 5362618,
+          "start": 5362512
+        }
+      ],
+      "native": "558bec5153565784d2740883c4f0e88975eeff8bf98855ff8bd88b7518f7c640000000740681e67fffffff8b450889436c568b4514508b4510508a450c508bcf33d28bc3e8df2300008bc3807dff00740fe89e75eeff648f050000000083c40c8bc35f5e5b595dc21400",
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 5362519,
+        "classcreate": 4212972,
+        "end": 5362618,
+        "entry": 5362512,
+        "fs_unlink": 5362598,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "558bec51535657",
+        "saved_flag": "807dff00"
+      }
+    },
+    "5363848": {
+      "indexed_chunks": [
+        {
+          "end": 5363925,
+          "start": 5363848
+        }
+      ],
+      "native": "558bec535684d2740883c4f0e85370eeff8bda8bf08b4514508b4510506a006a0033d28bc6e8c61e00008a450c8846608bc684db740fe88170eeff648f050000000083c40c8bc65e5b5dc21000",
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 5363853,
+        "classcreate": 4212972,
+        "end": 5363925,
+        "entry": 5363848,
+        "fs_unlink": 5363907,
+        "kind": "d7_plain_ebp_constructor_cleanup",
+        "prologue": "558bec5356",
+        "saved_flag": "84db"
+      }
+    }
+  },
+  "calls": [
+    {
+      "bytes": "e88975eeff",
+      "caller": 5362512,
+      "site": 5362526,
+      "symbol": "System.@ClassCreate",
+      "target": 4212972,
+      "target_prefix_sha256": "d9d5eef12cba4b1fa186dfdb447fb1c6d4a647a5b3b57501661c396b1ce48415"
+    },
+    {
+      "bytes": "e8df230000",
+      "caller": 5362512,
+      "site": 5362580,
+      "symbol": "C3DescriptorCore.TCompileType.CreateFunction",
+      "target": 5371768,
+      "target_prefix_sha256": "94266022b0611efdefd20656420d113da701203634a4958e64473af3f24e1a50"
+    },
+    {
+      "bytes": "e89e75eeff",
+      "caller": 5362512,
+      "site": 5362593,
+      "symbol": "System.@AfterConstruction",
+      "target": 4213060,
+      "target_prefix_sha256": "627a06ad0dc3b12efb23dbdbb7da46cb16c0d1780db584bf15536092cfc50498"
+    },
+    {
+      "bytes": "e85370eeff",
+      "caller": 5363848,
+      "site": 5363860,
+      "symbol": "System.@ClassCreate",
+      "target": 4212972,
+      "target_prefix_sha256": "d9d5eef12cba4b1fa186dfdb447fb1c6d4a647a5b3b57501661c396b1ce48415"
+    },
+    {
+      "bytes": "e8c61e0000",
+      "caller": 5363848,
+      "site": 5363885,
+      "symbol": "C3DescriptorCore.TCompileType.CreateFunction",
+      "target": 5371768,
+      "target_prefix_sha256": "94266022b0611efdefd20656420d113da701203634a4958e64473af3f24e1a50"
+    },
+    {
+      "bytes": "e88170eeff",
+      "caller": 5363848,
+      "site": 5363902,
+      "symbol": "System.@AfterConstruction",
+      "target": 4213060,
+      "target_prefix_sha256": "627a06ad0dc3b12efb23dbdbb7da46cb16c0d1780db584bf15536092cfc50498"
+    }
+  ],
+  "entry_witnesses": [
+    {
+      "bytes": "e8400a0000",
+      "caller": 5361164,
+      "site": 5361219,
+      "target": 5363848
+    },
+    {
+      "bytes": "e8ec030000",
+      "caller": 5361416,
+      "site": 5361503,
+      "target": 5362512
+    }
+  ],
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "reason": "Independent full indexed constructors106/77 bounded by exact ClassCreate/AfterConstruction envelopes and RET20/RET16. Original program128/class108 cells/VMTs and direct original scope-factory calls independently establish factory role; shared base CreateFunction already source. No metadata/runtime/stub credit."
+}

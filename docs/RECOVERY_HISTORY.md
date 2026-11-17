@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## DS class/program construction — 17 ноября 2026, локально
+
+[Constructors](../decomp/experiments/ds-class-program-construction-20261117/README.md)
+добавили2 полных тела /183 indexed instruction bytes с первой компиляции.
+Actual class108/program128, ClassKind byte96, unused4-byte class context,
+ParentProgram108 и flag6=>clear7 подтверждены. Десять layouts,391 runtime
+identity bytes без credit, full constructor CFG/replay и восемь refusals прошли.
+Scope class caller now source-through-source; original metadata/RTL и virtual
+default initialization остаются. Общий checkpoint и source-edit/runtime pending.
+
 ## DS scope class factory — 17 ноября 2026, локально
 
 [Class declaration](../decomp/experiments/ds-scope-factories-20261117/README.md)

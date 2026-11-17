@@ -45,6 +45,7 @@
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
     "decomp/experiments/ds-block-scope-20261117/proof.json": "decomp/experiments/ds-block-scope-20261117/verify.py",
+    "decomp/experiments/ds-class-program-construction-20261117/proof.json": "decomp/experiments/ds-class-program-construction-20261117/verify.py",
     "decomp/experiments/ds-code-buffer-20261117/proof.json": "decomp/experiments/ds-code-buffer-20261117/verify.py",
     "decomp/experiments/ds-scope-factories-20261117/proof.json": "decomp/experiments/ds-scope-factories-20261117/verify.py",
     "decomp/experiments/ds-stream-growth-20261117/proof.json": "decomp/experiments/ds-stream-growth-20261117/verify.py",
@@ -372,6 +373,7 @@
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
     "decomp/experiments/ds-block-scope-20261117/proof.json",
+    "decomp/experiments/ds-class-program-construction-20261117/proof.json",
     "decomp/experiments/ds-code-buffer-20261117/proof.json",
     "decomp/experiments/ds-scope-factories-20261117/proof.json",
     "decomp/experiments/ds-stream-growth-20261117/proof.json",
@@ -56020,6 +56022,25 @@
     {
       "indexed_ranges": [
         [
+          5362512,
+          5362618
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-class-program-construction-20261117/proof.json",
+        "recovered/project.json:set312"
+      ],
+      "ranges": [
+        [
+          5362512,
+          5362618
+        ]
+      ],
+      "va": 5362512
+    },
+    {
+      "indexed_ranges": [
+        [
           5362680,
           5362684
         ]
@@ -56089,6 +56110,25 @@
         ]
       ],
       "va": 5363472
+    },
+    {
+      "indexed_ranges": [
+        [
+          5363848,
+          5363925
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-class-program-construction-20261117/proof.json",
+        "recovered/project.json:set312"
+      ],
+      "ranges": [
+        [
+          5363848,
+          5363925
+        ]
+      ],
+      "va": 5363848
     },
     {
       "indexed_ranges": [
@@ -209905,11 +209945,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.4477605865094,
-    "full_proved_bytes": 1142423,
-    "indexed_bytes": 1122406,
+    "byte_percentage": 37.45386616700998,
+    "full_proved_bytes": 1142606,
+    "indexed_bytes": 1122589,
     "outside_index_bytes": 20017,
-    "unique_bodies": 11059,
-    "unique_indexed_bodies": 10978
+    "unique_bodies": 11061,
+    "unique_indexed_bodies": 10980
   }
 }

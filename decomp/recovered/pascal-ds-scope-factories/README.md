@@ -10,15 +10,16 @@ scope-flag2 gate; other declaration methods have different policies.
 Flags, Byte kind and the final32-bit constructor-context slot retain their
 native ABI. The legacy source view calls that last slot AParent, but the native
 77-byte constructor does not read it: **no inheritance link is established by
-that name**. The actual owner passed here is the scope itself. Factory/native
-constructor behavior is a separate dependency; the carrier exception boundary
+that name**. The actual owner passed here is the scope itself. The separately recovered
+[class constructor](../pascal-ds-class-program-construction/README.md) now supplies
+this main VA from source; the carrier exception boundary
 is never installed or credited. Source factory metadata/VMT is not installed.
 
 The104-byte scope is borrowed. Native class allocation and all unknown108-byte
 class-tail ownership stay with the original class/VMT. Do not allocate carrier
 views, copy/zero their opaque tails or free objects as owning records. The new
 main binding supplies this caller from source; FindAny and AddType are already
-accepted source. Original constructor/default initialization, metadata/RTL and
+accepted source. Original virtual default initialization, metadata/RTL and
 other declaration policies remain boundaries.
 
 [Proof, typed layouts and rejected adjacent candidates](../../experiments/ds-scope-factories-20261117/README.md).
