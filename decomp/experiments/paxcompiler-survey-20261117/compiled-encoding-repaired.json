@@ -1,0 +1,36 @@
+{
+  "scope": "Fresh original-source D7 candidate probe; no runtime or source identity is asserted",
+  "mode": "encoding-repaired",
+  "source_commit": "46cc55d2ad4abf2443b53c3d277fe47bba83813a",
+  "source_archive_sha256": "064a8fe7d14c22f751d8c442a3263111fee2bb604b257d01e073c8e46b24720f",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "command": [
+    "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+    "-B",
+    "-Q",
+    "-GD",
+    "-$O+",
+    "-$R-",
+    "-$Q-",
+    "-$B-",
+    "-UC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-encoding-repaired\\Sources;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+    "-IC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-encoding-repaired\\Sources",
+    "-NC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-encoding-repaired",
+    "-EC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-encoding-repaired",
+    "C:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-encoding-repaired\\PaxProbe.dpr"
+  ],
+  "dpr": "library PaxProbe;\nuses PaxCompiler, PaxProgram;\nfunction CreateCompiler: Pointer;\nbegin Result := TPaxCompiler.Create(nil); end;\nfunction CreatePascalLanguage: Pointer;\nbegin Result := TPaxPascalLanguage.Create(nil); end;\nfunction CreateProgram: Pointer;\nbegin Result := TPaxProgram.Create(nil); end;\nfunction CompileScript(Compiler: TPaxCompiler): Boolean;\nbegin Result := Compiler.Compile; end;\nexports CreateCompiler, CreatePascalLanguage, CreateProgram, CompileScript;\nbegin end.\n",
+  "patches": [
+    {
+      "path": "RegExpr2.pas",
+      "before_sha256": "793a551f1cda0425ab902fbb1e8ddbf978493eab127dde4fc5830e42647abed1",
+      "after_sha256": "2096a4010ceeecba14afe47dccf06710908ef01ad284e13c29c976819e314cb0",
+      "change": "Restore syntactically corrupt ANSI Russian character constants from inspected existing TRegExpr source",
+      "reference_path": "decomp/recovered/pascal-regex/RegExpr.pas",
+      "reference_sha256": "22d09975ac1fdfa3693e3480ff1a1f52ef81516507ea486fa871486d07c7c810",
+      "replacement_block_hex": "52757352616e67654c6f203d2027e0e1e2e3e4e5b8e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff273b0a2052757352616e67654869203d2027c0c1c2c3c4c5a8c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf273b0a2052757352616e67654c6f4c6f77203d2027e0273b0a2052757352616e67654c6f48696768203d2027ff273b0a2052757352616e676548694c6f77203d2027c0273b0a2052757352616e6765486948696768203d2027df273b"
+    }
+  ],
+  "compiler_exit_code": 1,
+  "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n\rSources\\PAXCOMP_BASERUNNER.pas(639) Hint: Value assigned to 'Index' never used\r\n\rSources\\PAXCOMP_STDLIB.pas(7982) Hint: Value assigned to 'T5' never used\r\n\rSources\\PAXCOMP_STDLIB.pas(7978) Hint: Value assigned to 'T4' never used\r\n\rSources\\PAXCOMP_OLE.pas(73) Fatal: File not found: 'AnsiStrings.dcu'\r\n"
+}

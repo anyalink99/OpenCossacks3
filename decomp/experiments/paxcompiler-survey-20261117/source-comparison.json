@@ -1,0 +1,1047 @@
+{
+  "repository": "https://github.com/cmx8818/PaxCompiler_4.2_D29",
+  "provenance": "Third-party registered 4.2 source mirror with later D29 modifications; not an authenticated original vendor distribution",
+  "refs": [
+    "46cc55d2ad4abf2443b53c3d277fe47bba83813a refs/heads/master"
+  ],
+  "history": [
+    "46cc55d2ad4abf2443b53c3d277fe47bba83813a 2026-07-19T15:11:43+08:00 2026-07-19T15:11:43+08:00 * \u8fc1\u79fb\u4e00\u4efd\u4f9b\u5927\u5bb6\u4f7f\u7528"
+  ],
+  "candidates": [
+    {
+      "commit": "46cc55d2ad4abf2443b53c3d277fe47bba83813a",
+      "metadata": "2026-07-19T15:11:43+08:00 2026-07-19T15:11:43+08:00 * \u8fc1\u79fb\u4e00\u4efd\u4f9b\u5927\u5bb6\u4f7f\u7528",
+      "archive_sha256": "064a8fe7d14c22f751d8c442a3263111fee2bb604b257d01e073c8e46b24720f",
+      "readme": "paxCompiler sources\n------------------------------------------------------------------------------\nVersion: 4.2\nStatus: Registered.\nBuild: 14 October, 2014.\nCopyright (c) 2006-2014 Alexander Baranovsky\nAuthor: Alexander Baranovsky\nWeb site: www.paxcompiler.com\n\n=================\nwww.downloadly.ir",
+      "files": [
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_ActiveX.pas",
+          "sha256": "00b70ea56eb497c7dc73966bc8b836a5ee93e61eddce8f982117b2e5e4c8c6ed"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_COMMON.pas",
+          "sha256": "3938e42ecbe1270934b7cd7ddd540c08994b116da230f010de86cbc913e08f04"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_Classes.pas",
+          "sha256": "0635570fa2adf8f189f114fd4fb6ef79f3ff1f58b8cde5a88c030c12371a6de8"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_Controls.pas",
+          "sha256": "48fd388471cd620c2f48c96e4e5a9b9b8aad623490bc4d62b46ca0c1ec096d46"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_Dialogs.pas",
+          "sha256": "7578928f401e7bea9a946d647f30cfdd4709e1c894a58ac63f52e81ac8cea8d5"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_Forms.pas",
+          "sha256": "032e07a657952c78156c782c3bf5a8dc7eede1c0a06f1dd33ea8e443f7b994e0"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_Menus.pas",
+          "sha256": "67ed80887905b247a7933e73cb174c57a5eb5fa95695e61c67d8ed7d0c0742dc"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_StdCtrls.pas",
+          "sha256": "c1fe38d63692ce31c278328e2ab36282c60597030a7c3c12a68b37de05464d3c"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_SysUtils.pas",
+          "sha256": "54054040140d65840e87819cc9b6d5794322d35e2371427a4cc52bc89b4f88d4"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMPORT_Variants.pas",
+          "sha256": "7d5a21af8997248720f849338b51399f452fe41c503cb37a595976bb45a82d33"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/IMPORT/IMP_StrUtils_D6.pas",
+          "sha256": "b5bcea6e39940760baa8cd62293647b5d81103309ea0e5f9220b487b3332399f"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/AccessToScriptVariables/Unit1.pas",
+          "sha256": "87c8fd87fbb518d176d99d8f9c9cb4c6712a35bc199e09cf88ae8b827fa2567c"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/BindDFM/Unit1.pas",
+          "sha256": "7404c680cb5c9afc3ffaea844382fa7688eeff0a8a4b427410de8770014bc299"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/Breakpoints/Unit1.pas",
+          "sha256": "8bfe79a2a2c68317298e410ba13924fafdb521889028512f894c8f911137d8cf"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/CallRoutine/Unit1.pas",
+          "sha256": "f82f7403d9f324ab14244e6afe3c2f0d0ab5c55707647f8129eabdd8fd0fc860"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/CodeComplet/Unit1.pas",
+          "sha256": "cf6dae298c4ff2ea3e7871072904356fb33728692fb914033da49f18757eefba"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/CodeExplorer/Unit1.pas",
+          "sha256": "0c26b34b7e9f8ebd1b1de7415758f6daa33b80d24be91edabd4728f784fe7936"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/DebugDemo/Unit1.pas",
+          "sha256": "62de8b04757ce735bfd96def7492543080088bf4882527b18f3928658dd3aab8"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/DebugDemo/Unit2.pas",
+          "sha256": "4488164ef2634dd21c8546e7f642bd5c7e50f29785be027d336d177698935049"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/EvalExpression/Unit1.pas",
+          "sha256": "4a3ebc9f8f92487d4468e478d2ca5608d4fd3e804a15f9bbbb1a541a1ac4a46e"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/EventHandler/Unit1.pas",
+          "sha256": "30f54196fdcd02a1ce2f96e68accca2318a828da3dc598c5acb09d9b54210929"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/EventHandler2/Unit1.pas",
+          "sha256": "f1f7f198cd6c0aed35f45a2572fca886f56ae2927c10979ee14fd4aada04a2ad"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/HandledException/Unit1.pas",
+          "sha256": "aa7e29f6365644c78c9c1d9e3b4005a43df64029b7de12491e744db25d599b23"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/Hello/Unit1.pas",
+          "sha256": "abb770595719d7fb7946669984428056941cf1ce8dfb634c49b02d9aa42ad800"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/Inheritance/Unit1.pas",
+          "sha256": "96b8fe0b0b00c49e15b5afd756c076cea6f6445d01e493e2a677b0fc12fb64e7"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/LoadCompiledScript/Unit1.pas",
+          "sha256": "31b5b4539b3a8e109b64a0b7ba8f80dbce082b6bb9f7da1fbf1b1fcfeb2ab595"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/OnUsedUnitEvent/Unit1.pas",
+          "sha256": "899cae043e3f2843f807df2b011597337e8cbe4f0fff734a4bf061a84d980cd4"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/RTTI/1/IMPORT_TypInfo.pas",
+          "sha256": "d6e0f59b07769c5c02db11fa092ebe0b8e9c624980bc93f88aa03eca8a23c892"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Basic/RegisterVariable/Unit1.pas",
+          "sha256": "ee74b7c6f67984a279ce9e41f59d54169ef9539d8ed85d72efae706ace43ea46"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/AccessToScriptVariables/Unit1.pas",
+          "sha256": "b97b8542beb2078d1ab08d0a32b0311e02c5700645343249b93c380732d16033"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/Breakpoints/Unit1.pas",
+          "sha256": "262b8e55a4a9e5d73357199533e29baa969845fac368fed5d6cc91e44fd34e06"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/CallRoutine/Unit1.pas",
+          "sha256": "a3f86ecc12bfc44fd3593c4fa8609edffcf932cf06f1c130a8d4f7adc0c11cc4"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/CodeComplet/MyUnit.pas",
+          "sha256": "db1e67bd35030b93b919150d7e5398bf5286ea46e4d8383afb8dd39d70337b07"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/CodeComplet/Unit1.pas",
+          "sha256": "56f0a2360c96ecf1ff1f9b131e40aa4b84bc8278e402ea65731824c991f15ee5"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/DebugDemo/Unit1.pas",
+          "sha256": "ec08d22757712c6632a40aff6e4e156cbe1c5147013e71733802bc6df056855a"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/DebugDemo/Unit2.pas",
+          "sha256": "4488164ef2634dd21c8546e7f642bd5c7e50f29785be027d336d177698935049"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/EvalExpression/Unit1.pas",
+          "sha256": "fdf5e31bfd2a0b79c1d08cacdebeb02684480ca64f3be65164c79f86059f98eb"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/Hello/Unit1.pas",
+          "sha256": "603c70c65f4ca6544c2cda74335e31e7a45a84e27b2984dfd435fc9e246328a0"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/LoadCompiledScript/Unit1.pas",
+          "sha256": "820ba0f5e27290626189cf4dc15b23dd0166daffbf3ca1507fee67dec1a81ecf"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/JavaScript/RegisterVariable/Unit1.pas",
+          "sha256": "6a988a345428b7b1a67bf76a9a2c6b4b36287069ad17d0ed20ca3a4a043f8da5"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/AccessToScriptVariables/Unit1.pas",
+          "sha256": "9d81d5009da446f6d3327612c4eb9af258a82f440e7191fcb178b605458a0f15"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/BindDFM/Unit1.pas",
+          "sha256": "a691889bfc275cc42371f08e18dd103eb745fa3d616f08826fa05972706275b1"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/BindDFM/Unit2.pas",
+          "sha256": "bcc2473352a820aec2a48368ab4783438b50a0d2295c5ea1b8b79dc2ee6cbf2f"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Breakpoints/Unit1.pas",
+          "sha256": "ac5cc0c228f19d1dff13cd9f3c3c521b9364c2489241beb26717fb9f10c0b526"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/CallRoutine/Unit1.pas",
+          "sha256": "633f299de33fda6736739ce7cf8c6dfa5c738252701145ee92218e13f64d98df"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/DebugDemo/Unit1.pas",
+          "sha256": "891f7c9eecd889bf92fdef1f1efe10cea4ea67c96da8e39b455f841fda2a3b7e"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/DebugDemo/Unit2.pas",
+          "sha256": "4488164ef2634dd21c8546e7f642bd5c7e50f29785be027d336d177698935049"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script1.pas",
+          "sha256": "2332b5a517d173b29b6977e1a0ef1ef7970914ebf8fab015b725b70dce2d7e68"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script10.pas",
+          "sha256": "d68de32c03073f5095502c48d42c20c0464d46ddc719b2b5a79cfbc2812e8478"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script11.pas",
+          "sha256": "ed558e2d2bcbeb3ef6cda79d6ee2e6b5a07b75b1c63db114f088540ef0d880de"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script2.pas",
+          "sha256": "b19500a2167cd47a9e6defef0308bce86d9652ffd5a16c81a86f81e16e3014ac"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script3.pas",
+          "sha256": "2b9a8a4e31a9d6cf0b11f69edfd24fe52ba7befa440a649bd278ee1a5c9a85af"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script4.pas",
+          "sha256": "439bc58c4b5eadcc547276f6a84869275d5eb7a1d391049242cd5ad29a469994"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script5.pas",
+          "sha256": "ffc2f0fe6387964b0a008f9275dd7b58899a0cf6c539042c2c5e9297a2030703"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script6.pas",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script7.pas",
+          "sha256": "0cf134b84bf24abbe211240ca547b516bec02663c9aa848724f9ed8ed2d1e357"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script8.pas",
+          "sha256": "95ba63ed0bd8259cb7fb13d5136e35f931734043fdd242bcb289fc4bdace26c8"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/script9.pas",
+          "sha256": "bca67adfda10fa46b2fc23c2279532443cca3e610a446ca00f445eb5632719fe"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Demo_Find_Declaration/u1.pas",
+          "sha256": "b3bde3a07dbd489eaa3ecb3295b216e34ecba8d5b674146eb5ed5840fb4de3cb"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/EvalExpression/Unit1.pas",
+          "sha256": "a9197ba00b55f9913fd040334eeb2781132059478b80a28a983d2ebc9b757cad"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/HandledException/Unit1.pas",
+          "sha256": "b572bc0401ce6fd7533428d6c30229c7cdbbbed0f9f5fa7a10fe8fe36915f940"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/Hello/Unit1.pas",
+          "sha256": "c7592cb0c6c7a3c2c597368075d33220ecedae63ac3164556f3995e93691c460"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/LoadCompiledScript/Unit1.pas",
+          "sha256": "3e9c8b7effbb963fdd59dd9a831e134162bb64a593c1ab7ed03142df04d94e75"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/OnUsedUnitEvent/Unit1.pas",
+          "sha256": "7ba33ef6c601a35c6d1995c66a853c1365e0048a77042c5260b6f69663d99b82"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/MyPascalUnit.pas",
+          "sha256": "b14593c2922d63a36c1003bda4379b9d4bf14d0c887cecdc640026b40ad5d127"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/Unit2.pas",
+          "sha256": "d52f48f04466661cb9179a0b716fa851233a3318bb796ac573c39f576673fb14"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/UnitB.pas",
+          "sha256": "6a5d486fd8433d7026ed4eac96158c1d664b2a919051356629cef0ac25fcd590"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/UnitC.pas",
+          "sha256": "4d96c02a10aa6e50ad8e4afee6dcc039aaff63d6e948b6dae9951d82a0167b15"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/UnitD.pas",
+          "sha256": "04ef1bc673ca8e9ccd87700d22415c761515ed66436703449038fc6135902465"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/UnitE.pas",
+          "sha256": "89bfc4138b517f2c99cc81d1a26e60b57cbaeb0dc46462c7b6ce003a66077469"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/unitA.pas",
+          "sha256": "0d5e70159eb31d78a6b02d5f96106952f97e542d9147d3fdd3273d8e552092f6"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/unitX.pas",
+          "sha256": "7183ceab33b02b7f166780dd4471edde54e1c74b6bb0e0776f67070cc4451daa"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/PCU/unitY.pas",
+          "sha256": "01fa991c50d8fcc0079aee7d58bfa0fbcb884d8556a12cffbd80267cf5e3f936"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/RTTI/1/IMPORT_TypInfo.pas",
+          "sha256": "d6e0f59b07769c5c02db11fa092ebe0b8e9c624980bc93f88aa03eca8a23c892"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/RegisterVariable/Unit1.pas",
+          "sha256": "22c55516231f46e8e26f4a417742257506a7fae72a807db218796b0626431963"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/UnhandledException/Unit1.pas",
+          "sha256": "4504f1453c553a8ec04e8d0e909d48b4cd2b7df733c1eec732cbef713f47b098"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxInterpreter/Pascal/code_explorer_ex/Unit1.pas",
+          "sha256": "802be0bcc3b323cf40e7af9d3e78a15506fbc6816bd8083a6fe11d7edba41d10"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/AccessToScriptVariables/Unit1.pas",
+          "sha256": "b77d9318351c99a32996020c77e1fd6eded3247569dfa0ac704948126613da1b"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/Benchmark1/Unit1.pas",
+          "sha256": "e5a10b1ad59813098140132048ea5f09918ed6107bee9ef17a890eaa1826bb0a"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/Benchmark2/Unit1.pas",
+          "sha256": "14638d1e995b6cd5772f30f6b6e6c3c0f16b0c9519bfee0788cf19eb786c3b6e"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/Benchmark3/Unit1.pas",
+          "sha256": "68c446d6ecab86a58a293a9516a1afebbd6c94d58a2723df591b1115f8db8770"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/Benchmark4/Unit1.pas",
+          "sha256": "67a09785f702cfdd070f13710b8e6ad6f1b2abbee26f845463232682ae36c140"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/BindDFM/Unit1.pas",
+          "sha256": "02fb85bfd40d16a7e11ac01706b8be37bc0d6cb8db711ac7b1926be5aa976bad"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/Breakpoints/Unit1.pas",
+          "sha256": "71bfb0a18e7af5ed4eb05150b9c7f350d00eb80b6ba30a7de5edd726f23e602a"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/CallRoutine/Unit1.pas",
+          "sha256": "4bc9d6f85b82713f43a437d12f7f0a8b241d0507bf6f997cf2c46709980ed0d9"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/CodeComplet/Unit1.pas",
+          "sha256": "147f9b0853f42aef6d80351cfb9b9f759ec0f08ff367d8299f9fc2b60d07c1ad"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/CodeExplorer/Unit1.pas",
+          "sha256": "0c26b34b7e9f8ebd1b1de7415758f6daa33b80d24be91edabd4728f784fe7936"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/DebugDemo/Unit1.pas",
+          "sha256": "4c8363710fc35c13fe8ff4629f375ded11e8f5f8101d45ed893fe94081223eca"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/DebugDemo/Unit2.pas",
+          "sha256": "4488164ef2634dd21c8546e7f642bd5c7e50f29785be027d336d177698935049"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/EvalExpression/Unit1.pas",
+          "sha256": "abca07ce7e842db359f361e36f8658f32400c78119c4d74710aa424163caaec7"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/EventHandler/Unit1.pas",
+          "sha256": "28d38c516cdf80966a418089cb447816a1067a588fd7986f6090a698141915b2"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/EventHandler2/Unit1.pas",
+          "sha256": "2e08c143ea3e8fed7528c56949de7b71c4a67bd2ba92bffbd665adb9855baab5"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/HandledException/Unit1.pas",
+          "sha256": "516278826bf3c148cb6c96c156a27cc43c4e8451adace55d20e606738d6543b6"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/Hello/Unit1.pas",
+          "sha256": "9b32c48be7600b369981e5a0d9ca8f575c586fa989baed3b87168c1bcdcf53be"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/LoadCompiledScript/Unit1.pas",
+          "sha256": "e5429680cf2cc84a4c148430b4a45bdae5754df3f81bc5f1b0346edbaa9d2e9e"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/OnUsedUnitEvent/Unit1.pas",
+          "sha256": "022313cc58876e48d2566723d0a2e764b901076d4f6ce47f8f1496dcb7af1e6b"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/PaxInvoke/CppDll/CppDll/cppdll.def",
+          "sha256": "8572e56ae2a765147321e09dad47dc527a589416c365537bbde8ccde459fab4a"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/PaxInvoke/Unit1.pas",
+          "sha256": "6de03b16b053953cac5eff4deea63a89ea7a1ba2b53f283113e7ce5ccc768427"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/RTTI/1/IMPORT_TypInfo.pas",
+          "sha256": "d6e0f59b07769c5c02db11fa092ebe0b8e9c624980bc93f88aa03eca8a23c892"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Basic/RegisterVariable/Unit1.pas",
+          "sha256": "bf6d09707fbcbff2143bae43a44ece0968bb5c1eb12fde5c5579491bbaad0295"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/AccessToScriptVariables/Unit1.pas",
+          "sha256": "7709f89a0c1774d23d40fdfcbc150edab9a4b1aa29879d24da6a5fb8b2090697"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/Benchmark1/Unit1.pas",
+          "sha256": "f4a35b34c9af4004457f82c106bc6e828d51040136f1b860af427fc7ee2ee2da"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/Benchmark2/Unit1.pas",
+          "sha256": "8518a7f5a441799dc52150df318878820ebc169469dbaab1c47ac3281ccf45c0"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/Benchmark3/Unit1.pas",
+          "sha256": "4132e3243dbedb3c200c406662958ad4118b99c72237ec418773219827cd1c0b"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/Benchmark4/Unit1.pas",
+          "sha256": "2706502e86bf636b6c9d2d7663bf867294d77a7ad21233c03960dd007e2fb805"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/Breakpoints/Unit1.pas",
+          "sha256": "265b84a5e4bc3e8d52455377e31bd6a34679e072a826aa3acb0f85af8e9f00d4"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/CallRoutine/Unit1.pas",
+          "sha256": "221c190481f3dbeaeabc03f16e3c7a3f693f556b19e4e8596a712d8c5913655e"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/CodeComplet/MyUnit.pas",
+          "sha256": "db1e67bd35030b93b919150d7e5398bf5286ea46e4d8383afb8dd39d70337b07"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/CodeComplet/Unit1.pas",
+          "sha256": "43ab68ad3a56605dde87ad360a44d67b891d7251efcff39a8a9058c47ade4c5d"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/DebugDemo/Unit1.pas",
+          "sha256": "a4c9ce4e887e21b9c251198bda9fe20d990f2da841f103205bb2f71bc586bfa0"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/DebugDemo/Unit2.pas",
+          "sha256": "4488164ef2634dd21c8546e7f642bd5c7e50f29785be027d336d177698935049"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/EvalExpression/Unit1.pas",
+          "sha256": "1375db45a0eb85e54f851084cc172b369db171e4202c56f02a1cc8b72341f4f2"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/Hello/Unit1.pas",
+          "sha256": "100e710fe9bd53be2f3b9ef96a5611d64194c177b28a4d0b0d27f686dc35f4d5"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/LoadCompiledScript/Unit1.pas",
+          "sha256": "2ce12173f96d7ecc17f59ed9be91fd9d28e4448484a9642bfb0671d157b05bef"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/JavaScript/RegisterVariable/Unit1.pas",
+          "sha256": "464d0967b109b7227b0badaccffcf7e73786be37a02bbb44c4743968bbe1eb81"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/AccessToScriptVariables/Unit1.pas",
+          "sha256": "cd441a75585859c229c9f303a3ac8d4a3f879531ee3708c26552058058ec6233"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/Benchmark1/Unit1.pas",
+          "sha256": "360df726adad131507267062971c4d0d1f97154cd03193d795173008703740c7"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/Benchmark2/Unit1.pas",
+          "sha256": "21aa18d50e601975b3c6d77aa77b9acff4f33c7b2fc8d8cab531e4ba98dba0b4"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/Benchmark3/Unit1.pas",
+          "sha256": "33c1c739ce6ae15313d6d8943b1f9dc16b14be60a4e0b33a8838b05b92a67c9b"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/Benchmark4/Unit1.pas",
+          "sha256": "bef1d32c2623e5f2c781b59a5e202c5e4315cacdd1f2ede7de0a87309d5bea1d"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/BindDFM/Unit1.pas",
+          "sha256": "a2ca6564a2f19fa10fc80351e83c2da0128de41dd436515ce519a9ca54934912"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/BindDFM/Unit2.pas",
+          "sha256": "d52f48f04466661cb9179a0b716fa851233a3318bb796ac573c39f576673fb14"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/Breakpoints/Unit1.pas",
+          "sha256": "2d3aaefe6bcfef1f9d60e4d9bd6aaa8a5d3dde1b3ab3f3872fd4bc3181fe785b"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/CallRoutine/Unit1.pas",
+          "sha256": "cc12a23f17ee65a06ad0e2c6547cce93630d8f33cc2c3e1e9359b541501d984f"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/CodeComplet/Unit1.pas",
+          "sha256": "f1269299235eb473babdad3fab8f1d38b096fc92b598377f662d9c149a5f4880"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/CodeExplorer/Unit1.pas",
+          "sha256": "77487291aa927245712e572d2d98fa02931d0a4a2433a674b64d8a05e5762760"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/DebugDemo/Unit1.pas",
+          "sha256": "d03570ce3084e94aefeacef74321406b29b5916f835392ec07560efdb3189b29"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/DebugDemo/Unit2.pas",
+          "sha256": "4488164ef2634dd21c8546e7f642bd5c7e50f29785be027d336d177698935049"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/EvalExpression/Unit1.pas",
+          "sha256": "7cee31eb33ef1779d4bb10df07175433d868b0190a1a8fdc208a62b4810260c3"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/EventHandler/Unit1.pas",
+          "sha256": "0c82a36fb7454ec47a00abe207c309551d76783715585f8a8da969f94428e6f3"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/EventHandler2/Unit1.pas",
+          "sha256": "e04f311172b83c2ff0d34dfcca2b2f5ed57abe6efca0ee6d9f140cdb04b57281"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/HandledException/Unit1.pas",
+          "sha256": "46bc69b018a65ac1e33617ca25220d6d1962f87a4393a9cf3c424b9a61122929"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/Hello/Unit1.pas",
+          "sha256": "5d6e0379e115d08062da7dd950c9b9761b7ef5a1b45c28f01f804bee1e9c8e2c"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/LoadCompiledScript/Unit1.pas",
+          "sha256": "b5ca59b0af9403ef6eaa3b4cc1354662ad05cb2028c60a42aff16d45096f2c25"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/OnUsedUnitEvent/Unit1.pas",
+          "sha256": "5ce9afe3c71ee3ff69dca83ac2278af610f77c0c369d964109d6c1fa081afe8f"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/MyPascalUnit.pas",
+          "sha256": "b14593c2922d63a36c1003bda4379b9d4bf14d0c887cecdc640026b40ad5d127"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/Unit2.pas",
+          "sha256": "d52f48f04466661cb9179a0b716fa851233a3318bb796ac573c39f576673fb14"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/UnitB.pas",
+          "sha256": "6a5d486fd8433d7026ed4eac96158c1d664b2a919051356629cef0ac25fcd590"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/UnitC.pas",
+          "sha256": "4d96c02a10aa6e50ad8e4afee6dcc039aaff63d6e948b6dae9951d82a0167b15"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/UnitD.pas",
+          "sha256": "04ef1bc673ca8e9ccd87700d22415c761515ed66436703449038fc6135902465"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/UnitE.pas",
+          "sha256": "89bfc4138b517f2c99cc81d1a26e60b57cbaeb0dc46462c7b6ce003a66077469"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/unitA.pas",
+          "sha256": "0d5e70159eb31d78a6b02d5f96106952f97e542d9147d3fdd3273d8e552092f6"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/unitX.pas",
+          "sha256": "7183ceab33b02b7f166780dd4471edde54e1c74b6bb0e0776f67070cc4451daa"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PCU/unitY.pas",
+          "sha256": "01fa991c50d8fcc0079aee7d58bfa0fbcb884d8556a12cffbd80267cf5e3f936"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PaxInvoke/CppDll/CppDll/cppdll.def",
+          "sha256": "8572e56ae2a765147321e09dad47dc527a589416c365537bbde8ccde459fab4a"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/PaxInvoke/Unit1.pas",
+          "sha256": "609b126e09d62c3803c2e23439d654e62043be354edabea1935727022c4d7a41"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/RTTI/1/IMPORT_TypInfo.pas",
+          "sha256": "d6e0f59b07769c5c02db11fa092ebe0b8e9c624980bc93f88aa03eca8a23c892"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/RegisterVariable/Unit1.pas",
+          "sha256": "8b9723dfd96349b5807c9fcb2c27dc2f1a7850fb43b692e4a31192e54dd07a9d"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/UnhandledException/Unit1.pas",
+          "sha256": "967b51b840886cf8c003f2e7f8da21dff730f653dfa2527a6ea48da28f058bc0"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/code_explorer_ex/Unit1.pas",
+          "sha256": "802be0bcc3b323cf40e7af9d3e78a15506fbc6816bd8083a6fe11d7edba41d10"
+        },
+        {
+          "path": "Demos/ANOTHER_DEMOS/PaxProgram/Pascal/pcu2/Unit2.pas",
+          "sha256": "d52f48f04466661cb9179a0b716fa851233a3318bb796ac573c39f576673fb14"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxInterpreter/Hello/Unit1.pas",
+          "sha256": "57a8faa899450c4827fb44c826fc5f6f875a94507850a6fdafdb134cd31d013e"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxInterpreter/ImportAbstractClass/Unit1.pas",
+          "sha256": "94fe6d238f1ad45111b9540e6de3730a0972e1e1dbbd687da4e0367d5cab0d2e"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxInterpreter/LoadCompiledScript/u1.pas",
+          "sha256": "5c3d2c8df6d66b609a7373704aee475d49db358a66e73d0f6f30e23806e78e5f"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxInterpreter/LoadCompiledScript/u2.pas",
+          "sha256": "b48cf939d2033965ff6c56ae137ba9db009645f4a85e71a44b3fd3dd3345a230"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxInterpreter/OperatorOverloading/Unit1.pas",
+          "sha256": "670225cfe29603825f26bf0a1bee11021f1a6276c4352d18785f296fbc16a38e"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxProgram/Hello/Unit1.pas",
+          "sha256": "71d13824bc8f40ea1c6bb0b5fc9bd2e5047375a3caf5014980d54b498a494fca"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxProgram/ImportAbstractClass/Unit1.pas",
+          "sha256": "a7c96a84b094fff5a20af08bac8a3e30d19cfa0ad0ed395e210f2e632b126590"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxProgram/LoadCompiledScript/u1.pas",
+          "sha256": "5c3d2c8df6d66b609a7373704aee475d49db358a66e73d0f6f30e23806e78e5f"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxProgram/LoadCompiledScript/u2.pas",
+          "sha256": "b48cf939d2033965ff6c56ae137ba9db009645f4a85e71a44b3fd3dd3345a230"
+        },
+        {
+          "path": "Demos/AUTO_IMPORT_DEMOS/PaxProgram/OperatorOverloading/Unit1.pas",
+          "sha256": "3ac4468cb355e5ee8fe971dc25581523bea1f720a13d6942502f415f8e93f94a"
+        },
+        {
+          "path": "Sources/PAXCOMP_2010.pas",
+          "sha256": "16fc545dd5b077760d6f7dfbe54f0bb06174537e69de4cfb39466d3053fc89de"
+        },
+        {
+          "path": "Sources/PAXCOMP_2010REG.pas",
+          "sha256": "7446edd64395a622cea5d79494a631e2258a73a69e2115e3a4b565476ed30364"
+        },
+        {
+          "path": "Sources/PAXCOMP_ARM.pas",
+          "sha256": "0475c7d2386aebe19d17cc83dfe2b30bb3ecb01b75376233ca8ed47061c92543"
+        },
+        {
+          "path": "Sources/PAXCOMP_BASERUNNER.pas",
+          "sha256": "fb3f78a0e7b1bae5b5c94040922cb19ea3068dc499becbf47987cfb0712db9df"
+        },
+        {
+          "path": "Sources/PAXCOMP_BASESYMBOL_TABLE.pas",
+          "sha256": "3fe8be5d103f8e74d40a37d903c377309f5bac6d5f98d868e5413b071c6a04e9"
+        },
+        {
+          "path": "Sources/PAXCOMP_BASIC_PARSER.pas",
+          "sha256": "a1d98d994df7c760c5a2f939f43854f1db598190996111d946b43e2e577ec61d"
+        },
+        {
+          "path": "Sources/PAXCOMP_BASIC_SCANNER.pas",
+          "sha256": "fc8fe84211a0b2ec70e036b90fc2c50cd3267ddba272d128818a28a768d25aeb"
+        },
+        {
+          "path": "Sources/PAXCOMP_BRIDGE.pas",
+          "sha256": "6a452ae8f2c7e358fbb3e0fdcec5d53f05b0b80d718cbf547f6d7cd7bfc7c549"
+        },
+        {
+          "path": "Sources/PAXCOMP_BYTECODE.pas",
+          "sha256": "b386f13cbaa4a9b73ae52720925057d262e533b0c8fdaa05190373dad3e13d54"
+        },
+        {
+          "path": "Sources/PAXCOMP_Basic.pas",
+          "sha256": "25f382d91a82cfcf4bfc527750231cedcb2427803482bd1d0f2b6c74facb92b9"
+        },
+        {
+          "path": "Sources/PAXCOMP_CLASSFACT.pas",
+          "sha256": "6020ac49899966618f0686c5cb1789eb41d4bb26fee51431f7f35a66a095da47"
+        },
+        {
+          "path": "Sources/PAXCOMP_CLASSLST.pas",
+          "sha256": "403343fce976a9e18ee2b05fa086087fb0d52f3e36cbd55201b42b04cfedb75f"
+        },
+        {
+          "path": "Sources/PAXCOMP_CONSTANTS.pas",
+          "sha256": "c5b00ae32948759acc523d438320ce532de9bc99e3d4c6972b3a38b159e45953"
+        },
+        {
+          "path": "Sources/PAXCOMP_DISASM.pas",
+          "sha256": "78bc104b13d85eb4aad1c92cb3944ed9d61cfe3b1d26441f8062602f7f6734d8"
+        },
+        {
+          "path": "Sources/PAXCOMP_EMIT.pas",
+          "sha256": "96f863ba777cc0428cd5374161487062043cd5d5dfd88834afe9613a20e2e07b"
+        },
+        {
+          "path": "Sources/PAXCOMP_ERROR.pas",
+          "sha256": "e5526167bfb5f25527a1cf1330821e4339cdd8a804643bc17cd07b819018f8d8"
+        },
+        {
+          "path": "Sources/PAXCOMP_EVAL.pas",
+          "sha256": "16b24c340926f5a002ddbd261266d12eb24afbbb088d8f9c22052690a5ece583"
+        },
+        {
+          "path": "Sources/PAXCOMP_EVENT.pas",
+          "sha256": "b59e11d4372d5facbc8fb451fa653069fae1be8f8b978222bacb18a5f45a8238"
+        },
+        {
+          "path": "Sources/PAXCOMP_EXTRASYMBOL_TABLE.pas",
+          "sha256": "7ada23ed8e38686b5e03e49f99ad557661e70db325a1bb8ea15a46407875ac15"
+        },
+        {
+          "path": "Sources/PAXCOMP_FORBID.pas",
+          "sha256": "a9170107c62bb5f23e4ec96caa27131df9b96da5435d9cc32a824b7390b7943a"
+        },
+        {
+          "path": "Sources/PAXCOMP_FRAMEWORK.pas",
+          "sha256": "b76b67f93db7d6e19467a50cead58bcd0e5b57d724aa4259b2e86512db70fac1"
+        },
+        {
+          "path": "Sources/PAXCOMP_GC.pas",
+          "sha256": "ed1fb5392fe3900c54ab0f99a4c5f31b3afc7aa38b69b21230d701508e6281e3"
+        },
+        {
+          "path": "Sources/PAXCOMP_GENERIC.pas",
+          "sha256": "a5a9ac744fc06c47a660384dae7553490b8192849f3217727d4f328f36b04295"
+        },
+        {
+          "path": "Sources/PAXCOMP_HEADER_PARSER.pas",
+          "sha256": "e7d5fb334ca0ee74d52b8ef5e7e45e23d2afa6e953f14825ff08d53abb96d839"
+        },
+        {
+          "path": "Sources/PAXCOMP_HOSTCLS.pas",
+          "sha256": "c05583441b2dfcae77a8d7b969f2535074871623225d1177d7e4cda49c4ad3ad"
+        },
+        {
+          "path": "Sources/PAXCOMP_IMPORT.pas",
+          "sha256": "be498f42ea842fdc8757abddfd35fc1b830d130ad0bfc61e4380cf2cb76a41da"
+        },
+        {
+          "path": "Sources/PAXCOMP_INVOKE.pas",
+          "sha256": "2b5232972845954e8ec63fd83f2cfae3d37b67bb752dec9f5a0ce08858cb439a"
+        },
+        {
+          "path": "Sources/PAXCOMP_JS_CONV.pas",
+          "sha256": "2328f32d8ef397129429e7c505715a7527aef4058574b81d901a02010a07b436"
+        },
+        {
+          "path": "Sources/PAXCOMP_JS_PARSER.pas",
+          "sha256": "e05e81685dc787c42f1ee522b6d5a41c19dc0164f69edd9149754d4ba2cfa093"
+        },
+        {
+          "path": "Sources/PAXCOMP_JS_SCANNER.pas",
+          "sha256": "8efba74bb5f4eb867176eadce1e9532839d62cbf9742e5d1cb0d4d143ff3581d"
+        },
+        {
+          "path": "Sources/PAXCOMP_JavaScript.pas",
+          "sha256": "2d74b9180238100f9a8ccf4671891449aae69b1d603e92a3c5c006215b089276"
+        },
+        {
+          "path": "Sources/PAXCOMP_KERNEL.pas",
+          "sha256": "980034e4f22955a17d4fa1ef06eb091297ffa248904bc7bee0f99f0b076a55d8"
+        },
+        {
+          "path": "Sources/PAXCOMP_LABEL_STACK.pas",
+          "sha256": "7d0676adbb6e516d0e3ca7125f572d59bd33d7d413edf312bf06e00cbadf5273"
+        },
+        {
+          "path": "Sources/PAXCOMP_LOCALSYMBOL_TABLE.pas",
+          "sha256": "acfb39089310c92d726933e689ffe93940993991e2438bb8e44e4368ceb55a43"
+        },
+        {
+          "path": "Sources/PAXCOMP_MAP.pas",
+          "sha256": "414292ee155a1841c1068c765074591984cf3243173cc892525bfc003b70c83a"
+        },
+        {
+          "path": "Sources/PAXCOMP_MASKS.pas",
+          "sha256": "ac1c5313dce1f7edf62af72e21c9cadd81fcc9e29bb0efd8874b47dec6092cdb"
+        },
+        {
+          "path": "Sources/PAXCOMP_MODULE.pas",
+          "sha256": "73c50fcfff5a03ad8e12f5bb11cf5d271241325560dfe89b461b20aa4c519ea9"
+        },
+        {
+          "path": "Sources/PAXCOMP_OFFSET.pas",
+          "sha256": "90faa31812f0a6851fa42c43d15a96f3156b076c2d4399b0e9b930fbd7d13b2a"
+        },
+        {
+          "path": "Sources/PAXCOMP_OLE.pas",
+          "sha256": "90f91bcb6f5a9e8e291b5961b9dcdd92b2183c53245bee86666df2c9c1ef9e60"
+        },
+        {
+          "path": "Sources/PAXCOMP_PARSER.pas",
+          "sha256": "0dab8bedea582cf7f9850cc74738f83f45d5dce350eafbb03641df46d23d4734"
+        },
+        {
+          "path": "Sources/PAXCOMP_PASCAL_PARSER.pas",
+          "sha256": "b05348d8917ef23a91e0b89d45f1462fd3231a58dcce4833b3214f0469fcfeba"
+        },
+        {
+          "path": "Sources/PAXCOMP_PASCAL_SCANNER.pas",
+          "sha256": "687fe51c240d96435e1faf99a1e4647e98998065f34770a53d55446968343b4c"
+        },
+        {
+          "path": "Sources/PAXCOMP_PAUSE.pas",
+          "sha256": "8147371a4396888af38a34c07290153080a2c8ba87e0ced1d501615a6d0238bc"
+        },
+        {
+          "path": "Sources/PAXCOMP_PCU.pas",
+          "sha256": "5fb78c74251d734786b0df5cc989519094dda537afbfc33ff8fb2ae7dcc14b9f"
+        },
+        {
+          "path": "Sources/PAXCOMP_PE.pas",
+          "sha256": "eeb56c653df8a0a6af2eecfb7cab86fd95db128eb60d29815838c5da36e36ed9"
+        },
+        {
+          "path": "Sources/PAXCOMP_PROG.pas",
+          "sha256": "9395a0f84bb0b5ba0736778af5c10567188d808fb43c74acb2836d5e19fe3aaa"
+        },
+        {
+          "path": "Sources/PAXCOMP_PROGLIB.pas",
+          "sha256": "c5926734976656ef37236f43cbb4a8dcc95712312e5b4f63efb57b2fec186691"
+        },
+        {
+          "path": "Sources/PAXCOMP_PROGLIST.pas",
+          "sha256": "0fc2f2871523b9c2bb36816acacc056b064c01f2db2c66e7502794775b14a173"
+        },
+        {
+          "path": "Sources/PAXCOMP_RTI.pas",
+          "sha256": "9c7645868dfe96531476bc791fb6e54bcb1816aef0b342e31ca597bd38509e1c"
+        },
+        {
+          "path": "Sources/PAXCOMP_SCANNER.pas",
+          "sha256": "f105bd7c8cc1752d2eb21bb4a8b0460b9608bee2d2873ac6beeae187fc9972e7"
+        },
+        {
+          "path": "Sources/PAXCOMP_SEH.pas",
+          "sha256": "8095845690a60479341963c9771b82a07733c4f79ffbb4b2ffd0bf572612f05d"
+        },
+        {
+          "path": "Sources/PAXCOMP_STDLIB.pas",
+          "sha256": "ec2239e8dd30c3fb4fee73299a0ab0fa9381dcdb7102694160bbe4425facb821"
+        },
+        {
+          "path": "Sources/PAXCOMP_SYMBOL_PROGRAM.pas",
+          "sha256": "41a2b1bac4f4692b30dab7f8559cf3718c9d3fdbe17e445d6df08ce9635f1817"
+        },
+        {
+          "path": "Sources/PAXCOMP_SYMBOL_REC.pas",
+          "sha256": "e616d98ba4872e5c1beb853d84e0615c8cd6432d3de17c2108a7d6883e66d8ab"
+        },
+        {
+          "path": "Sources/PAXCOMP_SYMBOL_TABLE.pas",
+          "sha256": "c67bcf40e43b3af0927e53b14d189c756c06151bf0095a5a7a5fac5c1d4621e2"
+        },
+        {
+          "path": "Sources/PAXCOMP_SYS.pas",
+          "sha256": "aab94275c358da5dee7a30fca0338fada8e9bad293b37a2fe9dbb5611e07c6ca"
+        },
+        {
+          "path": "Sources/PAXCOMP_TRYLST.pas",
+          "sha256": "9a4de20f33b87dba3417646a5be88d94a538369a9f4d3d314315b7aeb62a8878"
+        },
+        {
+          "path": "Sources/PAXCOMP_TYPEINFO.pas",
+          "sha256": "cbb0f21841ecb9569961a4f298b198f7981e4effce3ae7b96739f242d70df18d"
+        },
+        {
+          "path": "Sources/PAXCOMP_TYPES.pas",
+          "sha256": "26c8dc89872441dfd95620ffd5b09ec90ecf9daf3518e329849841eba81a640d"
+        },
+        {
+          "path": "Sources/PAXCOMP_VAROBJECT.pas",
+          "sha256": "40e6c7068de6d1cc4ceea5659a5b092321f0074f07d2e4b4246e0e4cee6f3d17"
+        },
+        {
+          "path": "Sources/PAXINT_CALL.pas",
+          "sha256": "88f0b21b35a03682d73b00ede597e090f3b19627b2de497f6778f9a4dfd4904a"
+        },
+        {
+          "path": "Sources/PAXINT_CRT.pas",
+          "sha256": "13c7c44cff1db12e45d82c61fd8241dfbc191963ed69861f8d84533fcbc312ae"
+        },
+        {
+          "path": "Sources/PAXINT_PROCS.pas",
+          "sha256": "8e059c0a73134e7b35aef377079552f9dcb67f1fdbf47ba129ff0ab505cfa26b"
+        },
+        {
+          "path": "Sources/PAXINT_RUNNER.pas",
+          "sha256": "65518ecafa15c25140d98eaa5f75cb3d88b1deff697fccc6ae5cb946f69646c0"
+        },
+        {
+          "path": "Sources/PAXINT_SEH.pas",
+          "sha256": "e21f6d9951e51b2c2f1dc2d216a1ed010cddfe25399da70910040b53bec9add0"
+        },
+        {
+          "path": "Sources/PAXINT_SYS.pas",
+          "sha256": "c3f3a0cbdd91ea27d8fd937af477485272516f727f64d325e83231a6cc974540"
+        },
+        {
+          "path": "Sources/PaxBasicLanguage.pas",
+          "sha256": "dac6546f2c385302805f7a25cb4502040a3c5a999d6fcaf910a70f66813f90f9"
+        },
+        {
+          "path": "Sources/PaxCompiler.def",
+          "sha256": "215b415cabcafde62b839bb0da9a45090d79bafe90d432a7c66f1c478c5f2270"
+        },
+        {
+          "path": "Sources/PaxCompiler.pas",
+          "sha256": "ab74d7debdd84078dce2ca352f11a58a49ae0f12b5a0b4d70932fbde7fb76b80"
+        },
+        {
+          "path": "Sources/PaxCompilerDLL.pas",
+          "sha256": "7fceb1d657530dcd8af96801f989f4c4dc3b6d6c243442c07e41acf3def5b2d2"
+        },
+        {
+          "path": "Sources/PaxCompilerDebugger.pas",
+          "sha256": "6faea712038f21559255e88f4f95ca11984f3b7d8e0bb065025a7a25c1dd3fa2"
+        },
+        {
+          "path": "Sources/PaxCompilerExplorer.pas",
+          "sha256": "2ddd5fd9d078f780d2f8bd1f27ac8ba1ef7df04f7c479ddca416048253ca5b73"
+        },
+        {
+          "path": "Sources/PaxCompilerRegister.pas",
+          "sha256": "b46175e0e2380092175fe404f861c77c963843417f0fc8fa7a5452355f2f7edd"
+        },
+        {
+          "path": "Sources/PaxDllImport.pas",
+          "sha256": "02ce48d3b0808e5ac6d0f4ff470fcba02b6a3ae0dd56a5f5606d142c7a0c3d12"
+        },
+        {
+          "path": "Sources/PaxEval.pas",
+          "sha256": "b8d74084f87de3c4aa26351856128789aff328620bcea40fdff75cfca7575940"
+        },
+        {
+          "path": "Sources/PaxInfos.pas",
+          "sha256": "24f2a35351a3dbc032bb2e662ab7f7b0dbbf6344de0e244825bf831aeede25c9"
+        },
+        {
+          "path": "Sources/PaxInterpreter.pas",
+          "sha256": "7552dc4a7ac1826f892f02e026140097e772c04831dc8bcaebc6b8b4729be85f"
+        },
+        {
+          "path": "Sources/PaxInvoke.pas",
+          "sha256": "9f781a43fba788aaf034915f260e3cde8d1bcdff3e77eb10ed7b3f881aa068e8"
+        },
+        {
+          "path": "Sources/PaxInvokeRegister.pas",
+          "sha256": "798b7d3066c621fec944e0b2dd0f290a5502fee5e10bfd98abf9686a32779f5f"
+        },
+        {
+          "path": "Sources/PaxJavaScriptLanguage.pas",
+          "sha256": "15e21f11e1c80b000a33f02ec694d991a986dd7870d85ee0ff1485e91c6e7a15"
+        },
+        {
+          "path": "Sources/PaxPE.pas",
+          "sha256": "6424a0197aebedb49be625a680b266dee82c621ae93bc606b9d07385e1f2567a"
+        },
+        {
+          "path": "Sources/PaxProgram.pas",
+          "sha256": "73f35569ad03abfac491e16ca81aea08d770e37a49369a55fdfd12d887fc712d"
+        },
+        {
+          "path": "Sources/PaxRegister.pas",
+          "sha256": "317cff93210f8eead1dbd7c9e05bcdf7b9aa297de42c23826b5256d2f9d79d36"
+        },
+        {
+          "path": "Sources/PaxRunner.pas",
+          "sha256": "008a3df4315abce8871dda31ced9c0bcdcfe9de700c934bfd266f274f6318012"
+        },
+        {
+          "path": "Sources/RegExpr2.pas",
+          "sha256": "793a551f1cda0425ab902fbb1e8ddbf978493eab127dde4fc5830e42647abed1"
+        },
+        {
+          "path": "Sources/paxcomp_centos32.pas",
+          "sha256": "a6ee07688080e8815b6603e2ced64cfe8f1b8adad49b9992aa7f80606613712c"
+        },
+        {
+          "path": "Sources/paxcomp_lazaruz.pas",
+          "sha256": "b45ed23d0235801ca9623729369bdba3d06e8f82d2f008c83616d24272c7eeeb"
+        },
+        {
+          "path": "Sources/uses.def",
+          "sha256": "b99d3c5225fbb0a1652c806f2fb3e40a8f53ade20bb6ea5d6824e0ae97459810"
+        },
+        {
+          "path": "paxImporter/Demos/GlobalMembersOnly/IMPORT_Common.pas",
+          "sha256": "7fafcff3ceb70201bba0703a67979000d101e5f847bda8b4954f28de13243583"
+        },
+        {
+          "path": "paxImporter/Demos/GlobalMembersOnly/IMP_System.Math.pas",
+          "sha256": "71ef82456851c40f9788972abb0d9012b37659043517b926d8a4c6157b7cf80c"
+        },
+        {
+          "path": "paxImporter/Demos/GlobalMembersOnly/IMP_System.SysUtils.pas",
+          "sha256": "f1d6fb1cb57d47de2e87c0933e52efaf7bed389c753483ec271b054b1955810e"
+        },
+        {
+          "path": "paxImporter/Demos/GlobalMembersOnly/IMP_Vcl.Dialogs.pas",
+          "sha256": "39f6e039182b082d0cab06bfa3d59b8ce8eae9c588c8deda5aefae4912656441"
+        }
+      ],
+      "class_count": 303,
+      "unit_count": 111,
+      "class_matches": [],
+      "unit_matches": [],
+      "rare_markers": [],
+      "exact_literals_15plus": [],
+      "whole_game_class_name_overlap": [
+        "eregexpr",
+        "tintegerlist",
+        "tlistboxstrings",
+        "tmemostrings",
+        "tptrlist",
+        "tregexpr"
+      ],
+      "signature_in_game": false
+    }
+  ]
+}

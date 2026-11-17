@@ -1,0 +1,2507 @@
+{
+  "scope": "All distinct ZIP bodies returned by recorded vendor CDX query plus one third-party 4.2 source mirror; not all released versions",
+  "inputs": [
+    {
+      "path": "decomp/game/cossacks.exe",
+      "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+    },
+    {
+      "path": "decomp/reference/native_ranges.json",
+      "sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+    },
+    {
+      "path": "decomp/reference/delphi_metadata.json",
+      "sha256": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874"
+    },
+    {
+      "path": "recovery/accepted.json",
+      "sha256": "c4e8fbb4b1d843876f4e2bac4042386993d24dcbcdf4ced94188acb82a2ad3de"
+    },
+    {
+      "path": "decomp/recovered/project-manifest.json",
+      "sha256": "9c184c3419f1d34926706c3d37c03a653aa39dccf24be4819f341cac8a0a339f"
+    },
+    {
+      "path": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+      "sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562"
+    },
+    {
+      "path": "decomp/experiments/script-engine-20261025/fingerprint.json",
+      "sha256": "8afa570180dca57718166ee425e9ef24f8a114dfcaced6fc691291ac17cb7ad6"
+    },
+    {
+      "path": "decomp/experiments/script-engine-20261025/inspect_dream.py",
+      "sha256": "d16e4a5e99b897926f5cb009096a03acc340088be6b8acdf3dec4a9a956be3d9"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/survey.py",
+      "sha256": "03474da915ff47e90c3936a65ba12a8e74f10b29b9aedc80c179640140efcdeb"
+    },
+    {
+      "path": "decomp/toolchain/c3/geometry_catalog.py",
+      "sha256": "b7d92a6ae32e610ee0e093c6f82850dd8e09fcf3da3609e20c93c569f692fb0e"
+    },
+    {
+      "path": "decomp/toolchain/c3/rtl_catalog.py",
+      "sha256": "72349b81713ab736ed0d1372dd25e79dab64d9f36aa752366b22d6a6cc3c92d2"
+    },
+    {
+      "path": "decomp/toolchain/c3/inventory.py",
+      "sha256": "ae8ed1b5af23e586a69a8bc4db40e069a7764d89ba45141924c72e83493b0167"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/all-vendor-url-request.json",
+      "sha256": "d8a4ee44c37e21961d7ce026b438cd00fbdf4e3e84814d385a1e390cba40e677"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/archive-retry.json",
+      "sha256": "f5d6a3cf7f50cfa480626772ff71792f48403b12b9298db6c775b9a71f554ce1"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/compiled-d7-compatible-failed-import.json",
+      "sha256": "ac999b70d6857d5303840194be150537c4b98113798ab9732815335daef51e0f"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/compiled-d7-compatible.json",
+      "sha256": "4b1458b8f5af89b92dd385aa4bf6dd52b2e98960987cabd7914cb46fc41025a4"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/compiled-encoding-repaired.json",
+      "sha256": "a716e60a580cfc6925182f1649165d86f849c2b9e1d5e95222ee9ef8b15e9636"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/compiled-optimized-resources.json",
+      "sha256": "0f2df43798453d4761e026f3b9ad84efab193feada3c2fd4d194f5b968a49cda"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/compiled-original.json",
+      "sha256": "ef078ef2ac6600781d25c8dfd555e3145ab188c21bde71d3539a3d411a541dde"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/discovery-archives.json",
+      "sha256": "6e8b3a7a315e0e9d9f130e4ea295ca2e83bc6f7f2caa34007e233dd690f3c6d5"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/discovery-extra.json",
+      "sha256": "ad178a02a0601c9772332284e5ac0ab29f65ca29254118565231ed1608903fd4"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/discovery.json",
+      "sha256": "1b04bd5aea4967f723a8fad0d1bd7c8028071d26f082f86ac4f6339f3831706a"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/historical-index.json",
+      "sha256": "439ec30b3082b5970490c82ad8cdaa1be6e3376831536e369109b2f46b48b00a"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/package-cdx-request.json",
+      "sha256": "32c2b283eb2829939806b7d2b0f19f563c248fabd8696b9aa5921bd94f02488c"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/package-cdx.json",
+      "sha256": "7ef0a6f1f1378e627cff503a9afa3f5288cc4160621ed8c0e2644519e76ea0a8"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/package-markers.json",
+      "sha256": "b7ff24c85eefdb91c652293a21cf43cf1a459642b5afef97b0242eb5bb95a896"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/snapshot-downloads.json",
+      "sha256": "7985453e8420c101ac3997a2915b68ec3104aafd962bcd3f64fe92453891357e"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/source-comparison.json",
+      "sha256": "cdec83c526b5e186a3c9c9e66c3a3e0f1def3858c97bc02abfe65f047c819dfa"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/trial-probes.json",
+      "sha256": "78f590f90321d123b6d3aaee73e3474d62ef833b6c5534f49ac93bf576de56d3"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/vendor-comparison.json",
+      "sha256": "5057efc87f7141ac22502311ab547740e2432b92a57fbaa94ae146727b4330e7"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/vendor-downloads.json",
+      "sha256": "719b7e3620505ea93e66be63fc98350d4f6ffc1cd61507baf97fb2acec6d490f"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/acquire_archives.py",
+      "sha256": "bfddcce7a4bba6d6f68fc90c8f979a429f998d746b1269493607acc861fbe06c"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/analyze_vendor.py",
+      "sha256": "7ef6b638c52dbdd1ab3a65a5e99abf54180d06d312e96796d913478229e49cb2"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/compile_probe.py",
+      "sha256": "1094bae5efb653c1fea6f439d8b0523d0f884243d0cfc6073cbf7b0908012f69"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/discover.py",
+      "sha256": "19e18116a6f185e2a4bef9fb33cff99e980a79637a7b0be06939ac1b17233227"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/discover_all_packages.py",
+      "sha256": "6dfb920490178c47985f17f2c6728a044475089ce76e67c1c62b930ed7c8e024"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/fetch_historical.py",
+      "sha256": "e32704fe7ef7922bee8db0a88a28b1240819473d8286eba965aecfba4014730a"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/fetch_more.py",
+      "sha256": "4a48ae6be60f03e5d1a25c3bf4fc329d3f8cbce16e5c5150efd4a6c59d9b4573"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/fetch_snapshots.py",
+      "sha256": "177aa38ef09e8130a6cf8171b3d767a06443a4312bd62c44a6a52c6ca1cd9314"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/inspect_sources.py",
+      "sha256": "8a5af36d8b54e73e49a16e37a34cefb691e3cfb2de15251ff9b730952794ab34"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/link_trials.py",
+      "sha256": "bd9c5b984d99d4b81a9f0a2f0b1d0042ffeacd8bbaa795a1f3f363c47cbafedc"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/package_markers.py",
+      "sha256": "b7388813a309ec3511bdd20c7542c377f30c59a35a9bd76748a89438c48f9295"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/retry_archive.py",
+      "sha256": "6435e3f9b07d790839b3367a4e2746d032a9bd789a7dc79f787dce3eb09ad9a8"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/summarize.py",
+      "sha256": "710a4c29371abc572a79deff42a7ef498d3460e209448feb2a927d56b444c4e7"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/vendor_packages.py",
+      "sha256": "b31f6552649b8c66226a934ae805901bbe2383f66165ad3b1f7e0be8cb341e1e"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/verify.py",
+      "sha256": "810c394af49fb284731d71ae43eda32d6a96422aac8cb1eb13f07d113c9e347b"
+    },
+    {
+      "path": "decomp/experiments/paxcompiler-survey-20261117/vmt_inventory.py",
+      "sha256": "4ab78518b04473d322b5c82f4d27695f0f3cf1dbe3e7c76be82c245ab6465e5c"
+    }
+  ],
+  "vendor_zip_count": 17,
+  "raw_marker_matching_packages": 0,
+  "version_evidence": [
+    {
+      "archive": "package-20070729043622-pascal_tester.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "634cb93e2b28418b9fa9af7be17a32c3ff5c6f5040e619d96450e2c3e3e61101",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Freeware.",
+            "Build: 24 July, 2007."
+          ],
+          "text": "paxCompiler test program\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Freeware.\r\nBuild: 24 July, 2007.\r\nCopyright (c) 2006-2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20150603234502-pax_tester.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "50952b4096224757b94f75c677263cefb5c6547e6a7da5c1cf9456746c603609",
+          "version_lines": [
+            "Version: 4.2",
+            "Build: 12 October, 2014.  The executable file has been created with Delphi XE2."
+          ],
+          "text": "paxCompiler test program\r\n------------------------------------------------------------------------------\r\nVersion: 4.2\r\nBuild: 12 October, 2014.  The executable file has been created with Delphi XE2.\r\nCopyright (c) 2006-2014 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n..\\Scripts is output folder for executable files.\r\nAfter recompilation PaxCompilerRun.dpr relocate it into the ..\\Scripts folder.\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043307-paxcomp_bcb10.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "87e8e242aeb1d7441dcb15815fc57405f98782a476cccf51a47a8ac870dd6499",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 7 JUne, 2007."
+          ],
+          "text": "paxCompiler for Borland C++ Builder 2006\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 7 JUne, 2007.\r\nCopyright (c) 2006 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043640-paxcomp_bcb6.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "7ced2a80df8445608de2131f7af506d7add5d619c3c19bf26dec4e31c6645a06",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 7 June, 2007."
+          ],
+          "text": "paxCompiler for Borland C++ Builder 6\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 7 June, 2007.\r\nCopyright (c) 2006-2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043557-paxcomp_d10.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "4cf52fabd97c35b2b87bfb81f30f065c5e521d730fa817577418e701b5c8c5c2",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 24 July, 2007"
+          ],
+          "text": "paxCompiler for Delphi 2006\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 24 July, 2007\r\nCopyright (c) 2006-2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043357-paxcomp_d11.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "3bcadb7a279ec2eec7e090fd0e71d5474ab5f531c07ff17852053834f8fe1235",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 24 July, 2007."
+          ],
+          "text": "paxCompiler for Delphi 2007\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 24 July, 2007.\r\nCopyright (c) 2006-2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043703-paxcomp_d5.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "eea02701dcd3c712c12f913c6cf1db0a7d2a541371539226fd70e6985db630dd",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 24 July, 2007."
+          ],
+          "text": "paxCompiler for Delphi 5\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 24 July, 2007.\r\nCopyright (c) 2006-2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043421-paxcomp_d6.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "88884e83e67852f4388b0639a2568939023d45f1078cfea0d25cad5af9ff9840",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 24 July, 2007."
+          ],
+          "text": "paxCompiler for Delphi 6\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 24 July, 2007.\r\nCopyright (c) 2006-2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043531-paxcomp_d7.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "c56fab9e5223f67837295bcf99465bd38a05f59931ad9e7a855fdbca4d1a9690",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 24 July, 2007."
+          ],
+          "text": "paxCompiler for Delphi 7\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 24 July, 2007.\r\nCopyright (c) 2006-2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20111108163858-paxcomp_d7.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "f514ab4622f13ea643cec4b2f9e3a0b7d809322717f5573e695bd743d31b9c26",
+          "version_lines": [
+            "Version: 3.0.",
+            "Status: Trial.",
+            "Build: 14 October, 2011."
+          ],
+          "text": "paxCompiler for Delphi 7\r\n------------------------------------------------------------------------------\r\nVersion: 3.0.\r\nStatus: Trial.\r\nBuild: 14 October, 2011.\r\nCopyright (c) 2006-2011 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20140808004352-paxcomp_d7.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "7c45b3379ac8a32bd4010455b4319ee4d7ab6e2c5eeb4fa51ab67ec5cd668250",
+          "version_lines": [
+            "Version: 4.1",
+            "Status: Trial.",
+            "Build: 31 July, 2014."
+          ],
+          "text": "paxCompiler for Delphi 7\r\n------------------------------------------------------------------------------\r\nVersion: 4.1\r\nStatus: Trial.\r\nBuild: 31 July, 2014.\r\nCopyright (c) 2006-2014 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20150422223836-paxcomp_d7.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "67b8b203efb53a9bf2987e9d6d2e83029e937f6ee726bcd86c75bd5c9ba6d1c6",
+          "version_lines": [
+            "Version: 4.2",
+            "Status: Trial.",
+            "Build: 25 February, 2015."
+          ],
+          "text": "paxCompiler for Delphi 7\r\n------------------------------------------------------------------------------\r\nVersion: 4.2\r\nStatus: Trial.\r\nBuild: 25 February, 2015.\r\nCopyright (c) 2006-2015 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043334-paxcomp_d9.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "3cc8a234a6b97a5f53f0e967dc1c4298ee46e9ef0fbae8342acfb34239d6cd79",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 24 July, 2007."
+          ],
+          "text": "paxCompiler for Delphi 2005\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 24 July, 2007.\r\nCopyright (c) 2006-2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043445-paxcomp_fpc.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "78b0672e874adadb29b780ed7a9b58275af784188ead488cc5ed4bbb9a444512",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 7 June, 2007."
+          ],
+          "text": "paxCompiler for Free Pascal 2.0/Lazarus (Win32)\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 7 June, 2007.\r\nCopyright (c) 2006 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\nE-Mail: ab@cable.netlux.org\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20110923132810-paxcomp_fpc.zip.response",
+      "version_statements": [
+        {
+          "file": "paxcomp_fpc/Readme.txt",
+          "sha256": "1e34c6902f7621293354ba0d545a3724cfeee3d20cf8a6e59d1861f575d6d572",
+          "version_lines": [
+            "Version: 2.9",
+            "Status: Trial.",
+            "Build: 14 April, 2011."
+          ],
+          "text": "paxCompiler for Lazarus\r\n------------------------------------------------------------------------------\r\nVersion: 2.9\r\nStatus: Trial.\r\nBuild: 14 April, 2011.\r\nCopyright (c) 2006-2011 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "archive": "package-20070729043245-paxcomp_imp.zip.response",
+      "version_statements": []
+    },
+    {
+      "archive": "package-20070729043509-paxcomp_vc.zip.response",
+      "version_statements": [
+        {
+          "file": "Readme.txt",
+          "sha256": "21755cbbe2b3c7cfe0c08d47e818207f99a1ca7924e0dc2e10eaa84447cf654e",
+          "version_lines": [
+            "Version: 1.5.",
+            "Status: Trial.",
+            "Build: 24 July, 2007."
+          ],
+          "text": "paxCompiler for MS VC++ 6.0, MS VC++ 2003, MS VC++ 2005\r\n------------------------------------------------------------------------------\r\nVersion: 1.5.\r\nStatus: Trial.\r\nBuild: 24 July, 2007.\r\nCopyright (c) 2007 Alexander Baranovsky\r\nAuthor: Alexander Baranovsky\r\nWeb site: www.paxcompiler.com\r\n\r\nTHIS SOFTWARE IS PROVIDED \"AS IS\" AND ANY EXPRESSED OR IMPLIED\r\nWARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES\r\nOF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\r\nDISCLAIMED.\r\n\r\n"
+        }
+      ]
+    }
+  ],
+  "trial_probes": [
+    {
+      "capture_timestamp": "20070729043531",
+      "compiler_exit_code": 0,
+      "retained_pax_symbols": 1520,
+      "max_literal_bytes": 7,
+      "script_window_structural_symbols": 6,
+      "script_window_max_structural_bytes": 45,
+      "native_script_class_matches": 0
+    },
+    {
+      "capture_timestamp": "20111108163858",
+      "compiler_exit_code": 0,
+      "retained_pax_symbols": 3513,
+      "max_literal_bytes": 7,
+      "script_window_structural_symbols": 13,
+      "script_window_max_structural_bytes": 19,
+      "native_script_class_matches": 0
+    },
+    {
+      "capture_timestamp": "20140808004352",
+      "compiler_exit_code": 0,
+      "retained_pax_symbols": 4540,
+      "max_literal_bytes": 7,
+      "script_window_structural_symbols": 12,
+      "script_window_max_structural_bytes": 19,
+      "native_script_class_matches": 0
+    },
+    {
+      "capture_timestamp": "20150422223836",
+      "compiler_exit_code": 0,
+      "retained_pax_symbols": 4762,
+      "max_literal_bytes": 1,
+      "script_window_structural_symbols": 21,
+      "script_window_max_structural_bytes": 19,
+      "native_script_class_matches": 0
+    }
+  ],
+  "source_probe": {
+    "retained_pax_symbols": 4557,
+    "literal_symbols": 61,
+    "max_literal_bytes": 28,
+    "script_window_literal_11plus": [
+      {
+        "symbol": "PAXCOMP_RTI.TBreakpoint.Clear",
+        "probe_address": 4982136,
+        "matches": [
+          {
+            "size": 11,
+            "native_addresses": [
+              5436076
+            ],
+            "code_sha256": "9c25a2e60a9ab77aef19d776a8ebe302398ae5f91f75b2d4be8f99e5e45d594a"
+          }
+        ],
+        "ambiguous": false
+      }
+    ],
+    "script_window_structural_30plus": [
+      {
+        "symbol": "PAXCOMP_TYPES.TIntegerList.Destroy",
+        "probe_address": 4616936,
+        "size": 45,
+        "probe_references": [
+          {
+            "kind": "direct_call",
+            "offset": 3,
+            "operand_width": 4,
+            "target": 4210988
+          },
+          {
+            "kind": "direct_call",
+            "offset": 15,
+            "operand_width": 4,
+            "target": 4210040
+          },
+          {
+            "kind": "direct_call",
+            "offset": 27,
+            "operand_width": 4,
+            "target": 4210024
+          },
+          {
+            "kind": "direct_call",
+            "offset": 38,
+            "operand_width": 4,
+            "target": 4210964
+          }
+        ],
+        "matches": [
+          {
+            "address": 5337132,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 15,
+                "operand_width": 4,
+                "target": 4212084
+              },
+              {
+                "kind": "direct_call",
+                "offset": 27,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 38,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          }
+        ],
+        "ambiguous": false,
+        "status": "structural_candidate_not_proof"
+      },
+      {
+        "symbol": "PAXCOMP_CLASSLST.TPropRec.Destroy",
+        "probe_address": 4634936,
+        "size": 37,
+        "probe_references": [
+          {
+            "kind": "direct_call",
+            "offset": 3,
+            "operand_width": 4,
+            "target": 4210988
+          },
+          {
+            "kind": "direct_call",
+            "offset": 19,
+            "operand_width": 4,
+            "target": 4210024
+          },
+          {
+            "kind": "direct_call",
+            "offset": 30,
+            "operand_width": 4,
+            "target": 4210964
+          }
+        ],
+        "matches": [
+          {
+            "address": 4996456,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5031248,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4998044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5152976,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5328604,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5372692,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5411108,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5935236,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8831104
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 6423700,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 5031248
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8006008,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8417440,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8414000
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8623148,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8800296,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8839480,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8981892,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 9033588,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          }
+        ],
+        "ambiguous": true,
+        "status": "structural_candidate_not_proof"
+      },
+      {
+        "symbol": "PAXCOMP_RTI.TBreakpoint.Destroy",
+        "probe_address": 4982148,
+        "size": 37,
+        "probe_references": [
+          {
+            "kind": "direct_call",
+            "offset": 3,
+            "operand_width": 4,
+            "target": 4210988
+          },
+          {
+            "kind": "direct_call",
+            "offset": 19,
+            "operand_width": 4,
+            "target": 4210024
+          },
+          {
+            "kind": "direct_call",
+            "offset": 30,
+            "operand_width": 4,
+            "target": 4210964
+          }
+        ],
+        "matches": [
+          {
+            "address": 4996456,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5031248,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4998044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5152976,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5328604,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5372692,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5411108,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5935236,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8831104
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 6423700,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 5031248
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8006008,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8417440,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8414000
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8623148,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8800296,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8839480,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8981892,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 9033588,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          }
+        ],
+        "ambiguous": true,
+        "status": "structural_candidate_not_proof"
+      },
+      {
+        "symbol": "PAXCOMP_TYPEINFO.TParamListContainer.Destroy",
+        "probe_address": 5058696,
+        "size": 37,
+        "probe_references": [
+          {
+            "kind": "direct_call",
+            "offset": 3,
+            "operand_width": 4,
+            "target": 4210988
+          },
+          {
+            "kind": "direct_call",
+            "offset": 19,
+            "operand_width": 4,
+            "target": 4210024
+          },
+          {
+            "kind": "direct_call",
+            "offset": 30,
+            "operand_width": 4,
+            "target": 4210964
+          }
+        ],
+        "matches": [
+          {
+            "address": 4996456,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5031248,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4998044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5152976,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5328604,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5372692,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5411108,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5935236,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8831104
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 6423700,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 5031248
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8006008,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8417440,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8414000
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8623148,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8800296,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8839480,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8981892,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 9033588,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          }
+        ],
+        "ambiguous": true,
+        "status": "structural_candidate_not_proof"
+      },
+      {
+        "symbol": "PAXCOMP_TYPEINFO.TTypeDataContainer.Create",
+        "probe_address": 5060000,
+        "size": 56,
+        "probe_references": [
+          {
+            "kind": "direct_call",
+            "offset": 10,
+            "operand_width": 4,
+            "target": 4210884
+          },
+          {
+            "kind": "direct_call",
+            "offset": 26,
+            "operand_width": 4,
+            "target": 4209992
+          },
+          {
+            "kind": "direct_call",
+            "offset": 37,
+            "operand_width": 4,
+            "target": 4210972
+          }
+        ],
+        "matches": [
+          {
+            "address": 5382640,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 10,
+                "operand_width": 4,
+                "target": 4212972
+              },
+              {
+                "kind": "direct_call",
+                "offset": 26,
+                "operand_width": 4,
+                "target": 4212036
+              },
+              {
+                "kind": "direct_call",
+                "offset": 37,
+                "operand_width": 4,
+                "target": 4213060
+              }
+            ]
+          }
+        ],
+        "ambiguous": false,
+        "status": "structural_candidate_not_proof"
+      },
+      {
+        "symbol": "PAXCOMP_TYPEINFO.TTypeDataContainer.Destroy",
+        "probe_address": 5060056,
+        "size": 37,
+        "probe_references": [
+          {
+            "kind": "direct_call",
+            "offset": 3,
+            "operand_width": 4,
+            "target": 4210988
+          },
+          {
+            "kind": "direct_call",
+            "offset": 19,
+            "operand_width": 4,
+            "target": 4210024
+          },
+          {
+            "kind": "direct_call",
+            "offset": 30,
+            "operand_width": 4,
+            "target": 4210964
+          }
+        ],
+        "matches": [
+          {
+            "address": 4996456,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5031248,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4998044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5152976,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5328604,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5372692,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5411108,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5935236,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8831104
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 6423700,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 5031248
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8006008,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8417440,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8414000
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8623148,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8800296,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8839480,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8981892,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 9033588,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          }
+        ],
+        "ambiguous": true,
+        "status": "structural_candidate_not_proof"
+      },
+      {
+        "symbol": "PAXCOMP_TYPEINFO.TPaxTypeInfoList.Destroy",
+        "probe_address": 5066572,
+        "size": 37,
+        "probe_references": [
+          {
+            "kind": "direct_call",
+            "offset": 3,
+            "operand_width": 4,
+            "target": 4210988
+          },
+          {
+            "kind": "direct_call",
+            "offset": 19,
+            "operand_width": 4,
+            "target": 4616656
+          },
+          {
+            "kind": "direct_call",
+            "offset": 30,
+            "operand_width": 4,
+            "target": 4210964
+          }
+        ],
+        "matches": [
+          {
+            "address": 4996456,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5031248,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4998044
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5152976,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5328604,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5372692,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5411108,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 5935236,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8831104
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 6423700,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 5031248
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8006008,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8417440,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 8414000
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8623148,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8800296,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8839480,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4212068
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 8981892,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4348456
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          },
+          {
+            "address": 9033588,
+            "references": [
+              {
+                "kind": "direct_call",
+                "offset": 3,
+                "operand_width": 4,
+                "target": 4213076
+              },
+              {
+                "kind": "direct_call",
+                "offset": 19,
+                "operand_width": 4,
+                "target": 4347500
+              },
+              {
+                "kind": "direct_call",
+                "offset": 30,
+                "operand_width": 4,
+                "target": 4213052
+              }
+            ]
+          }
+        ],
+        "ambiguous": true,
+        "status": "structural_candidate_not_proof"
+      }
+    ]
+  },
+  "native_types": [
+    {
+      "name": "TDSProgram",
+      "size": 128,
+      "parent_name": "TDSTypeCompileBase"
+    },
+    {
+      "name": "TDSCompiler",
+      "size": 44,
+      "parent_name": "TDSBaseObject"
+    },
+    {
+      "name": "TDSManager",
+      "size": 76,
+      "parent_name": "TDSUnit"
+    }
+  ],
+  "new_accepted_bytes": 0,
+  "closest_identified_version": null,
+  "missing_releases": "No comparison input for intermediate 1.x/2.x releases absent from the recorded vendor archive query; FPC 2.9 has no D7 body comparison"
+}

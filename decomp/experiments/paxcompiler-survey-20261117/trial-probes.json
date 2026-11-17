@@ -1,0 +1,4668 @@
+{
+  "scope": "Binary-only vendor DCU identification; source recovery and runtime are not claimed",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "structural_window": [
+    "00517000",
+    "00536300"
+  ],
+  "probes": [
+    {
+      "timestamp": "20070729043531",
+      "archive_sha256": "af93ca1583e1e24cd2a6bb3b115d6edd6a4f40af43938bde3d58125b7ab06e8c",
+      "vendor_inputs": [
+        {
+          "path": "d7/PaxCompiler.dcu",
+          "sha256": "ef6d1f9d4629d0699b7264bea6e28696941b31398f116516b940f47e4dea7b54"
+        },
+        {
+          "path": "d7/PaxCompiler.def",
+          "sha256": "9f619d198cfb333e0047eadbf6f7315008bd7a42914bba3f58eaa1d7d554396b"
+        },
+        {
+          "path": "d7/PaxCompilerDebugger.dcu",
+          "sha256": "4da377f36be7b0f1e13dba0bf8d688d02259a04d642fed33258d38e2720073af"
+        },
+        {
+          "path": "d7/PaxCompilerExplorer.dcu",
+          "sha256": "a4565d0cb13948959c2f8a8ac87c5b7e50384c15685a23e250b7cf606ecf7f05"
+        },
+        {
+          "path": "d7/PaxCompilerRegister.dcu",
+          "sha256": "9e600b9e9ee55ce4767ecf15da0b7db6b1d838c037bf53fdf1e4394cce509f8c"
+        },
+        {
+          "path": "d7/PaxCompiler_D7.dcu",
+          "sha256": "00b7b8a3b76e30db7c9bb91fce9347e794bf349bf6c4f2ecc0967d0a51f30b26"
+        },
+        {
+          "path": "d7/PaxCompiler_D7.res",
+          "sha256": "c4d10239f7091f675e67acfa1460debb47c0bd71dbf5f1f46fcdfbdfc8ee9ff3"
+        },
+        {
+          "path": "d7/PAXCOMP_BASESYMBOL_TABLE.dcu",
+          "sha256": "d5cd4e42171dc54024c58258babb4ab7aec6b2aac3294b49f4dbdca830036926"
+        },
+        {
+          "path": "d7/PAXCOMP_BYTECODE.dcu",
+          "sha256": "fa6e66c5ed0172f072493c8626f23c388e03f8f1d75b58033624c70c59bfa9db"
+        },
+        {
+          "path": "d7/PAXCOMP_CLASSLST.dcu",
+          "sha256": "c428238392921022ca021066a873eeb1894e2a97a1b446a75387ec91b61e0c39"
+        },
+        {
+          "path": "d7/PAXCOMP_CONSTANTS.dcu",
+          "sha256": "ac6729d2551af071c44a66e7586a0b4b72d01b3c9ddc0d12ce43503e89c20ff0"
+        },
+        {
+          "path": "d7/PAXCOMP_DISASM.dcu",
+          "sha256": "361992241c5f58690e9471d6a3d3c41b5c82d0206e507e39985c0d830c875a4a"
+        },
+        {
+          "path": "d7/PAXCOMP_EMIT.dcu",
+          "sha256": "449455c5693af19242152a54601a8ad2d29c9b9b93c84b0a2874ba3ebacbcdca"
+        },
+        {
+          "path": "d7/PAXCOMP_ERROR.dcu",
+          "sha256": "e74fb73e792bbe246f6a47248c2256adb156a56f280a1bd4d608bcdc664cee03"
+        },
+        {
+          "path": "d7/PAXCOMP_EVENT.dcu",
+          "sha256": "06f8deb2372e1f86acba187373fd0e2f0e3c6bdb0539d70ea7341f3e78861338"
+        },
+        {
+          "path": "d7/PAXCOMP_HEADER_PARSER.dcu",
+          "sha256": "5d61543993eae9575be5268fb18dca91400d16cdb45780167605cf651b0a871c"
+        },
+        {
+          "path": "d7/PAXCOMP_KERNEL.dcu",
+          "sha256": "60d87f251ea8553c8a65667eb2119296506d1d7e3dc81d08cc1f556711eb106a"
+        },
+        {
+          "path": "d7/PAXCOMP_LABEL_STACK.dcu",
+          "sha256": "556c5a4b153cf1933ee6e2fa06de2371d0a1be0e87c02e6834b7f6c1511e60a4"
+        },
+        {
+          "path": "d7/PAXCOMP_MODULE.dcu",
+          "sha256": "b5fb71f89e37b585d4f41225d9b050555dbf38964fa0b1eaa1608a4be610b797"
+        },
+        {
+          "path": "d7/PAXCOMP_OLE.dcu",
+          "sha256": "302d6df03eaeafa4bdd1cfb78d7b30355d93ddc598cc505ea422fd53bc08388b"
+        },
+        {
+          "path": "d7/PAXCOMP_PARSER.dcu",
+          "sha256": "44e10e6de4352c4cfee550969ea056929823ee4396993651114fe8ace7829c2a"
+        },
+        {
+          "path": "d7/PAXCOMP_PASCAL_PARSER.dcu",
+          "sha256": "8aa7eb573876ee01ec867e1fd317054c92d8eb9bf7ab3686a83cc2556fe67dd7"
+        },
+        {
+          "path": "d7/PAXCOMP_PASCAL_SCANNER.dcu",
+          "sha256": "b38244add7b9b3abb3dc3fba5b4469e438613ef5914142c228768f5c9599c632"
+        },
+        {
+          "path": "d7/PAXCOMP_PAUSE.dcu",
+          "sha256": "6b7e775f34b83fee150b8ca9db6889ead2b22ee5d50f071a839f29560a228848"
+        },
+        {
+          "path": "d7/PAXCOMP_PROG.dcu",
+          "sha256": "5cc549b403bfb461b99b92e3e5cad92cc2ccf1117b12fede7ded00c02defc1a1"
+        },
+        {
+          "path": "d7/PAXCOMP_RTI.dcu",
+          "sha256": "cd3d8ecf89386c104acdbd2d3781cdc5f0a5f04af3801059597da909a9993c6f"
+        },
+        {
+          "path": "d7/PAXCOMP_SCANNER.dcu",
+          "sha256": "0b2db8ead39ad51d357555792ed75ba832fada376fb8628bead5479a6928dbaa"
+        },
+        {
+          "path": "d7/PAXCOMP_STDLIB.dcu",
+          "sha256": "5fcb71a6258fc43de18d6b3b9f132c266b234a86e4bde299c4c0b4ec93955e66"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_PROGRAM.dcu",
+          "sha256": "1b208f5fae97ca56d4027be42a28720a1047802ca1a73032f4ba9f7acd053b84"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_REC.dcu",
+          "sha256": "fe36d4115f477b9d6b4c0003af5c5d69347d3de551fbd2858851a29d362d643c"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_TABLE.dcu",
+          "sha256": "1132126f0dfbda8a07eeabd6e433680da0e7c493a91bb3e39b99e6d449f3e56a"
+        },
+        {
+          "path": "d7/PAXCOMP_SYS.dcu",
+          "sha256": "ec2c0f3653a36bb3e4897098d85632cf66cb346c7941bcd92e11b58de58877a2"
+        },
+        {
+          "path": "d7/PAXCOMP_TRYLST.dcu",
+          "sha256": "b4febbdcfabbdc56526e7d64445338894a37ec2772cbd9ced099f39346e3aa13"
+        },
+        {
+          "path": "d7/PAXCOMP_VAROBJECT.dcu",
+          "sha256": "5e41877d3ef97119b500caa1855ec2fe1fa8b3d17c225904f23dcec660029d3e"
+        },
+        {
+          "path": "d7/PAXCOMP_VMT.dcu",
+          "sha256": "e76ce07fecc829b2c9b3a91987beeb677ed5e3a28e0a9ac43e198cda162813f2"
+        },
+        {
+          "path": "d7/PaxProgram.dcu",
+          "sha256": "bbc9eafffe2ba0548b9d709523334d7c2fa9929566142c7fe8009a94c8aa7427"
+        }
+      ],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20070729043531\\vendor-d7;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20070729043531\\vendor-d7",
+        "-NC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20070729043531",
+        "-EC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20070729043531",
+        "C:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20070729043531\\TrialProbe.dpr"
+      ],
+      "dpr": "library TrialProbe;\nuses PaxCompiler, PaxProgram;\nfunction CreateCompiler: Pointer;\nbegin Result := TPaxCompiler.Create(nil); end;\nfunction CreatePascalLanguage: Pointer;\nbegin Result := TPaxPascalLanguage.Create(nil); end;\nfunction CreateProgram: Pointer;\nbegin Result := TPaxProgram.Create(nil); end;\nfunction CompileScript(Compiler: TPaxCompiler; ProgramObject: TPaxProgram): Boolean;\nbegin Result := Compiler.Compile(ProgramObject); end;\nexports CreateCompiler, CreatePascalLanguage, CreateProgram, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n14 lines, 0.11 seconds, 612156 bytes code, 10957 bytes data.\r\n",
+      "probe_only_resources": {
+        "names": [
+          "Buttons.res",
+          "ExtDlgs.res",
+          "Controls.res"
+        ],
+        "sha256": "5e743f477333066c29c3742cc8f9f64a8cb9c54b71dbc8c69af5025d31f8c121",
+        "scope": "Empty standard UI .res carriers for non-executed code comparison only"
+      },
+      "probe_sha256": "b17a27b25a434d59359c7066f27d2941e8b84ac17c9021edcfbdb9a2f79cc6a1",
+      "map_sha256": "ad2e78d353aa2b9f5096cd9adc247f77e95c9b53bc0bd0aa6cf91bdb0da0c030",
+      "linked_symbols": 1520,
+      "class_count": 133,
+      "script_class_overlap": [],
+      "pax_classes": [
+        {
+          "name": "TPaxCompilerObject",
+          "vmt": "0042BDE4",
+          "size": 24,
+          "parent_vmt": "00401150",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TEmitter",
+          "vmt": "0043D1A4",
+          "size": 40,
+          "parent_vmt": "00401150",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TKernel",
+          "vmt": "0048A1B0",
+          "size": 56,
+          "parent_vmt": "00401150",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxProgram",
+          "vmt": "00495A58",
+          "size": 52,
+          "parent_vmt": "00417C88",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxCompiler",
+          "vmt": "00495F08",
+          "size": 64,
+          "parent_vmt": "00417C88",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxCompilerLanguage",
+          "vmt": "00496034",
+          "size": 52,
+          "parent_vmt": "00417C88",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxPascalLanguage",
+          "vmt": "00496108",
+          "size": 56,
+          "parent_vmt": "00496034",
+          "header_size": 76,
+          "parent_name": "TPaxCompilerLanguage"
+        }
+      ],
+      "literal": [
+        {
+          "symbol": "PAXCOMP_SYS.TIntegerList.GetCount",
+          "probe_address": 4317592,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5498192
+              ],
+              "code_sha256": "d18814a54c69a19f9dabcfc77548c47ea050c73aafc5f3b4cbce7cc692234e4d"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "PAXCOMP_SYS.TStdTypeList.Count",
+          "probe_address": 4318300,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5498192
+              ],
+              "code_sha256": "d18814a54c69a19f9dabcfc77548c47ea050c73aafc5f3b4cbce7cc692234e4d"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._Write",
+          "probe_address": 4374360,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        }
+      ],
+      "script_window_structural": [
+        {
+          "symbol": "PAXCOMP_SYS.TIntegerList.Destroy",
+          "probe_address": 4317532,
+          "size": 45,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 3,
+              "operand_width": 4,
+              "target": 4210488
+            },
+            {
+              "kind": "direct_call",
+              "offset": 15,
+              "operand_width": 4,
+              "target": 4209604
+            },
+            {
+              "kind": "direct_call",
+              "offset": 27,
+              "operand_width": 4,
+              "target": 4209588
+            },
+            {
+              "kind": "direct_call",
+              "offset": 38,
+              "operand_width": 4,
+              "target": 4210464
+            }
+          ],
+          "matches": [
+            {
+              "address": 5337132,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 3,
+                  "operand_width": 4,
+                  "target": 4213076
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 15,
+                  "operand_width": 4,
+                  "target": 4212084
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 27,
+                  "operand_width": 4,
+                  "target": 4212068
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 38,
+                  "operand_width": 4,
+                  "target": 4213052
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_SYS.TIntegerList.GetItem",
+          "probe_address": 4317600,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4293984
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_SYS.TIntegerStack.Push",
+          "probe_address": 4317732,
+          "size": 6,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 1,
+              "operand_width": 4,
+              "target": 4317632
+            }
+          ],
+          "matches": [
+            {
+              "address": 5337188,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 1,
+                  "operand_width": 4,
+                  "target": 9035152
+                }
+              ]
+            },
+            {
+              "address": 5372240,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 1,
+                  "operand_width": 4,
+                  "target": 5377320
+                }
+              ]
+            },
+            {
+              "address": 5376944,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 1,
+                  "operand_width": 4,
+                  "target": 5374380
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._Write",
+          "probe_address": 4374360,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5360760,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._WideStringClr",
+          "probe_address": 4378092,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215124
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._VariantClr",
+          "probe_address": 4379540,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4255148
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    },
+    {
+      "timestamp": "20111108163858",
+      "archive_sha256": "ef8827c3ab660bc0eee440ca57775cb78b1c946ae1106105745a6a3cb08d9622",
+      "vendor_inputs": [
+        {
+          "path": "d7/PaxBasicLanguage.dcu",
+          "sha256": "b092289369090b8c7568c322ab1dcb4b50e90bfe7b1110059bbd4783c173f183"
+        },
+        {
+          "path": "d7/PaxCompiler.dcu",
+          "sha256": "95cdd4574cd42706b7683c213b9da07b3122ba13b75eef1dbb4cca33239736a0"
+        },
+        {
+          "path": "d7/PaxCompiler.def",
+          "sha256": "cf8446fa6623be99f409ddc801e30ad18c9f3460cb899cdc5aaa9aebddf6f7d1"
+        },
+        {
+          "path": "d7/PaxCompilerDebugger.dcu",
+          "sha256": "8d218c9710c824afac0216215de573369b09be15ea74ab78172745067717f512"
+        },
+        {
+          "path": "d7/PaxCompilerExplorer.dcu",
+          "sha256": "58566fda3e3c5ede7243acc62b7fa5393e86a7ec3e01d0aca05d80412530ec44"
+        },
+        {
+          "path": "d7/PaxCompilerRegister.dcu",
+          "sha256": "2bdb5703b1aa20c79ae4f806cefb74c947fb8db2d5daf7624c253e6cba4c130f"
+        },
+        {
+          "path": "d7/PaxCompiler_D7.dcu",
+          "sha256": "fb2217ce3c832f77dab98f61f1babc8a642b64121c5e25a67953f8c4be967ec6"
+        },
+        {
+          "path": "d7/PAXCOMP_BASESYMBOL_TABLE.dcu",
+          "sha256": "f8d277b121b4f24d2d87d39cbe14f0b74590048f2bcf8100039117787e75fde8"
+        },
+        {
+          "path": "d7/PAXCOMP_Basic.dcu",
+          "sha256": "69b5109e262705d7a5da6e8df22706f370b2cd25cda643df94feab35cd959b3b"
+        },
+        {
+          "path": "d7/PAXCOMP_BASIC_PARSER.dcu",
+          "sha256": "24678a03496372849e27b31b81ba648034198a4e81249e849b46bae87e03e3c2"
+        },
+        {
+          "path": "d7/PAXCOMP_BASIC_SCANNER.dcu",
+          "sha256": "1707ff9f714924283dfd12e6f134757b8e7307d8a782b30bf1b1d4bcc939c744"
+        },
+        {
+          "path": "d7/PAXCOMP_BYTECODE.dcu",
+          "sha256": "7f37c56e86c44fdbb265fb355ce6c58b4690cfc65c43705e0175327973b0b45f"
+        },
+        {
+          "path": "d7/PAXCOMP_CLASSLST.dcu",
+          "sha256": "5c8cda2fc5ed62f59ac70dbfb03c03c9428596bf0e5eadff09a6291f8e7f3257"
+        },
+        {
+          "path": "d7/PAXCOMP_CONSTANTS.dcu",
+          "sha256": "22db1ce3a1838d5ef9368ad975881283716faae8b4f5838bcc8f1239b38f210d"
+        },
+        {
+          "path": "d7/PAXCOMP_DISASM.dcu",
+          "sha256": "50676746fb3e15b5505c877ba1e36973867052bf6c374a4c98ee6fd6697809ab"
+        },
+        {
+          "path": "d7/PAXCOMP_EMIT.dcu",
+          "sha256": "eec9f4f570b17fb0fd2841cfb306cdc3d91ef998d764308b393ae84782a62d93"
+        },
+        {
+          "path": "d7/PAXCOMP_ERROR.dcu",
+          "sha256": "fc0fa75a15b7c616b200b2af9cd5d96a17ac2c6809a145f8379a193059a007a4"
+        },
+        {
+          "path": "d7/PAXCOMP_EVAL.dcu",
+          "sha256": "6ef1ca37867666e27e00b50e7dc1bf2a2202bd36e5aed068cb91f53a46818d16"
+        },
+        {
+          "path": "d7/PAXCOMP_EVENT.dcu",
+          "sha256": "d2033df153efd82cb5bd00bdb0f6a6f6c5fbc02524e19c370c95dafd0b843d76"
+        },
+        {
+          "path": "d7/PAXCOMP_EXTRASYMBOL_TABLE.dcu",
+          "sha256": "f869d56890d09d4573ada31fad8776d2616fe00e9dad8b086d6f927cd20cb351"
+        },
+        {
+          "path": "d7/PAXCOMP_FORBID.dcu",
+          "sha256": "32f415f5d0c72d90a8cc52a5fcbefbd891cbb683ab7ce9a3a40861199ee4531a"
+        },
+        {
+          "path": "d7/PAXCOMP_Framework.dcu",
+          "sha256": "8d2b4601dc21d87e1c44d15d3157e837c23273b66b84bb9cbbd5666d51a59ec7"
+        },
+        {
+          "path": "d7/PAXCOMP_GC.dcu",
+          "sha256": "7ba3ae68e585d9b78866c3fd8bdcbb7ed01111ed9b23d27f8faab797a15f15d1"
+        },
+        {
+          "path": "d7/PAXCOMP_GENERIC.dcu",
+          "sha256": "3cf3a1a38b33e6084e6cd6fbd80fe3d155b4fad35fd018a6daf7151bd20d4a76"
+        },
+        {
+          "path": "d7/PAXCOMP_HEADER_PARSER.dcu",
+          "sha256": "3cb046040bd2d08029d7a26f0a2e8be52a55458cddd6b74859f016709e81e7f8"
+        },
+        {
+          "path": "d7/PAXCOMP_INVOKE.dcu",
+          "sha256": "f77a3f484caf302dad780110ceff3765e394cca467f668458132bf72f99de9d5"
+        },
+        {
+          "path": "d7/PAXCOMP_JavaScript.dcu",
+          "sha256": "a03ac6034937a0fa6ed3432f5a01c9eb5e08a890275f1ed661d16ca08b85f7d6"
+        },
+        {
+          "path": "d7/PAXCOMP_JS_PARSER.dcu",
+          "sha256": "e60d7c22775d21dd45a0c2e801323fb0100e1ba4c74f3e6a0876b918a41825ee"
+        },
+        {
+          "path": "d7/PAXCOMP_JS_SCANNER.dcu",
+          "sha256": "a385e9c04a8da307ca68747c56f9f002855b5a7a2767ee73617fa6c73414489f"
+        },
+        {
+          "path": "d7/PAXCOMP_KERNEL.dcu",
+          "sha256": "cbdc87f81c6d62788d54544d7d71be07fbac1cf89d06d51b6f2d74bfd053c4eb"
+        },
+        {
+          "path": "d7/PAXCOMP_LABEL_STACK.dcu",
+          "sha256": "ab1d35d36b45b15296dd44124454076fd5f8837578b5e7b72e922c5b3eb5d239"
+        },
+        {
+          "path": "d7/PAXCOMP_LOCALSYMBOL_TABLE.dcu",
+          "sha256": "e27e80f6c090d60a748a736dcf14f6a9d2d703d2014e1f79af176d8f0adc6a1d"
+        },
+        {
+          "path": "d7/PAXCOMP_MAP.dcu",
+          "sha256": "9543d28fcd4ca50a0c412284315802ad7c9d4dabc688ba063ba422c782e7d938"
+        },
+        {
+          "path": "d7/PAXCOMP_MODULE.dcu",
+          "sha256": "e17bf2b881a4592196656a384ecfb3e0aa9548e1a346fc0a108e7b3405e25b4b"
+        },
+        {
+          "path": "d7/PAXCOMP_OFFSET.dcu",
+          "sha256": "97b4d77303ea80671400069bb02bbcbe86604cbe1cc7fbc6dea1c3ea76e0aef2"
+        },
+        {
+          "path": "d7/PAXCOMP_OLE.dcu",
+          "sha256": "efbe176f0680b7d7b9bfed9a110f5dd890bc394e36c026f3892d5d09a7467500"
+        },
+        {
+          "path": "d7/PAXCOMP_PARSER.dcu",
+          "sha256": "0d4b19b13fd3cd7104c3286641f6f94dcdb4ff5732c04ffa14906d65e2804865"
+        },
+        {
+          "path": "d7/PAXCOMP_PASCAL_PARSER.dcu",
+          "sha256": "8e3aaf957c75fc21b4c17dd6c7abe43a2317ae56820a981636f63e916a691fa6"
+        },
+        {
+          "path": "d7/PAXCOMP_PASCAL_SCANNER.dcu",
+          "sha256": "c393bf87b205566c88d82ca3c7b34a1a5055eeb81a1b57d3d1f7e1f2d595684c"
+        },
+        {
+          "path": "d7/PAXCOMP_PAUSE.dcu",
+          "sha256": "3938889d7ef365cda7883aaccc6a896368564c380a76d691392c12b00c011eba"
+        },
+        {
+          "path": "d7/PAXCOMP_PCU.dcu",
+          "sha256": "94257c7a52932ba1171da486fa161586a90859b9477d2c7c9bd9a8eebe599c7e"
+        },
+        {
+          "path": "d7/PAXCOMP_PE.dcu",
+          "sha256": "d126d35da37ed565bb0577ac08649d1ae47c4f9f46d76b5daf459b97e92d395f"
+        },
+        {
+          "path": "d7/PAXCOMP_PROG.dcu",
+          "sha256": "00556123fd5deeeac9fb61b8d25a0f2f97519549b2b9b34083404968d211c0f9"
+        },
+        {
+          "path": "d7/PAXCOMP_PROGLIST.dcu",
+          "sha256": "36a9a03d8887742702b80fe7f83f6ae9e0bcf35060804a506aaa39673c52b8bb"
+        },
+        {
+          "path": "d7/PAXCOMP_RTI.dcu",
+          "sha256": "c89d52cf7c6209d00457e93f93c487337b5525c74294565f07fa75a5107aaf41"
+        },
+        {
+          "path": "d7/PAXCOMP_SCANNER.dcu",
+          "sha256": "baaabe67e806a39b447832735be7a648020861648d3201de07afc2ab053f7db5"
+        },
+        {
+          "path": "d7/PAXCOMP_SEH.dcu",
+          "sha256": "4a75b3d1796928c50bdc9c8d8d24e1bf09ac64492cf200b09126f9342c245768"
+        },
+        {
+          "path": "d7/PAXCOMP_STDLIB.dcu",
+          "sha256": "5b6ffa94b85313310860fd82fed873359b2bc24bea4ca9ece2cdd1fbc1f324ef"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_PROGRAM.dcu",
+          "sha256": "7ff702ab4bd75507eef9ea9c2b912ba2fd44169ec496b780d3ba7163bc793143"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_REC.dcu",
+          "sha256": "67b9fd212ee0a174534d6f7cae0b48ecfd5205aa3a1a0226b95aa04e45e81e59"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_TABLE.dcu",
+          "sha256": "bedf91e0db7e103a6bc3fbede4a7c24b1ff0267a6e4672f2bfd90103eca98bad"
+        },
+        {
+          "path": "d7/PAXCOMP_SYS.dcu",
+          "sha256": "768ffcf2583895cfa85a25159961fee14adb1b0c514216316ffae4fa0e8a9f8c"
+        },
+        {
+          "path": "d7/PAXCOMP_TRYLST.dcu",
+          "sha256": "f9ef7f399c0039ab91a44e4ff06057be1c86e60c29920c5702a6d4431ad6cabc"
+        },
+        {
+          "path": "d7/PAXCOMP_TYPEINFO.dcu",
+          "sha256": "8855a76a60a580795ee1eef9b15b15733388d78c7d386c980b58ba768041f30c"
+        },
+        {
+          "path": "d7/PAXCOMP_VAROBJECT.dcu",
+          "sha256": "c11de8e989f6e9018f4c838fd6a3b7e9d54795f797c56848d0e1408407f8c8c0"
+        },
+        {
+          "path": "d7/PaxDllImport.dcu",
+          "sha256": "3b18db0febd966e732c4d905cfdfb9041919a26d7056f2e351229367d7e054eb"
+        },
+        {
+          "path": "d7/PaxEval.dcu",
+          "sha256": "1995cf6401836270d0a8dde0c6d24532c0b90eaa8134a17760332f91671a236a"
+        },
+        {
+          "path": "d7/PaxInfos.dcu",
+          "sha256": "67210fbded7c9afb2433b5c0555d31ffacf54479f23489b7a223693e127cbacd"
+        },
+        {
+          "path": "d7/PaxInvoke.dcu",
+          "sha256": "e49fc068bd304ebc0d465ed515bee1ad7896f562d2287e07549b3423a0535533"
+        },
+        {
+          "path": "d7/PaxJavaScriptLanguage.dcu",
+          "sha256": "a4516047224134d45de8380cadc6df673d0d8a1027ceb6251ec51f3f84e42982"
+        },
+        {
+          "path": "d7/PaxProgram.dcu",
+          "sha256": "4d8d9c4fed1924ee3c52ddd1a81b939686cd20d17f5093b48d3b06b605b3724d"
+        },
+        {
+          "path": "d7/PaxRegister.dcu",
+          "sha256": "f8679a22ec32aff38e101832051d6bfd9a7b2b118d3349effc24dfdbaea09504"
+        },
+        {
+          "path": "d7/RegExpr2.dcu",
+          "sha256": "6db54b68ef847b4f42a42e271698a8f0394748ac5435281fdc9cbfcd22d9bd12"
+        }
+      ],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20111108163858\\vendor-d7;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20111108163858\\vendor-d7",
+        "-NC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20111108163858",
+        "-EC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20111108163858",
+        "C:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20111108163858\\TrialProbe.dpr"
+      ],
+      "dpr": "library TrialProbe;\nuses PaxCompiler, PaxProgram;\nfunction CreateCompiler: Pointer;\nbegin Result := TPaxCompiler.Create(nil); end;\nfunction CreatePascalLanguage: Pointer;\nbegin Result := TPaxPascalLanguage.Create(nil); end;\nfunction CreateProgram: Pointer;\nbegin Result := TPaxProgram.Create(nil); end;\nfunction CompileScript(Compiler: TPaxCompiler; ProgramObject: TPaxProgram): Boolean;\nbegin Result := Compiler.Compile(ProgramObject); end;\nexports CreateCompiler, CreatePascalLanguage, CreateProgram, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n14 lines, 0.25 seconds, 1524240 bytes code, 19241 bytes data.\r\n",
+      "probe_only_resources": {
+        "names": [
+          "Buttons.res",
+          "ExtDlgs.res",
+          "Controls.res"
+        ],
+        "sha256": "5e743f477333066c29c3742cc8f9f64a8cb9c54b71dbc8c69af5025d31f8c121",
+        "scope": "Empty standard UI .res carriers for non-executed code comparison only"
+      },
+      "probe_sha256": "a3506a17755fda9c5356adeee34341d0094a9a8e4f7cf95764bd3838988f8d30",
+      "map_sha256": "c36a45a44ae68770d6914d3cc6bdfc078938ff9fef0df236d7cfca5f18a3575e",
+      "linked_symbols": 3513,
+      "class_count": 368,
+      "script_class_overlap": [],
+      "pax_classes": [
+        {
+          "name": "TEmitter",
+          "vmt": "004AFF20",
+          "size": 44,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxProgram",
+          "vmt": "004D5114",
+          "size": 56,
+          "parent_vmt": "0041A644",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxTypeInfoList",
+          "vmt": "004F0FA4",
+          "size": 8,
+          "parent_vmt": "00425434",
+          "header_size": 76,
+          "parent_name": "TTypedList"
+        },
+        {
+          "name": "TPaxClassFactoryRec",
+          "vmt": "004F6904",
+          "size": 4404,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxClassFactory",
+          "vmt": "004F6978",
+          "size": 12,
+          "parent_vmt": "00425434",
+          "header_size": 76,
+          "parent_name": "TTypedList"
+        },
+        {
+          "name": "TKernel",
+          "vmt": "005713F4",
+          "size": 272,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxCompiler",
+          "vmt": "005738D8",
+          "size": 52,
+          "parent_vmt": "0041A644",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxCompilerLanguage",
+          "vmt": "00573BF0",
+          "size": 52,
+          "parent_vmt": "0041A644",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxPascalLanguage",
+          "vmt": "00573CC4",
+          "size": 52,
+          "parent_vmt": "00573BF0",
+          "header_size": 76,
+          "parent_name": "TPaxCompilerLanguage"
+        }
+      ],
+      "literal": [
+        {
+          "symbol": "PAXCOMP_STDLIB._Write",
+          "probe_address": 5205080,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "PAXCOMP_OFFSET.TOffsetList.GetCount",
+          "probe_address": 5291052,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5498192
+              ],
+              "code_sha256": "d18814a54c69a19f9dabcfc77548c47ea050c73aafc5f3b4cbce7cc692234e4d"
+            }
+          ],
+          "ambiguous": false
+        }
+      ],
+      "script_window_structural": [
+        {
+          "symbol": "PAXCOMP_JavaScript._VariantClr",
+          "probe_address": 4715368,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4262120
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._Write",
+          "probe_address": 5205080,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5360760,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._AnsiStringClr",
+          "probe_address": 5216924,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4213764
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._WideStringClr",
+          "probe_address": 5216940,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215804
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UnicStringClr",
+          "probe_address": 5216956,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215804
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._InterfaceClr",
+          "probe_address": 5216972,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4221356
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UniqueAnsiString",
+          "probe_address": 5216988,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215076
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UniqueUnicString",
+          "probe_address": 5217004,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215092
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._VariantClr",
+          "probe_address": 5218452,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4262120
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UnlockVArray",
+          "probe_address": 5233000,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4290920
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._WideStringAddRef",
+          "probe_address": 5235848,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 5235824
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._DynarrayAddRef",
+          "probe_address": 5235864,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 5233096
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_OFFSET.TOffsetList.GetRecord",
+          "probe_address": 5291020,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4308788
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    },
+    {
+      "timestamp": "20140808004352",
+      "archive_sha256": "75cc2f722743a120869d540cefefdb10f746e2d1069ee90f8b36592afa6f4407",
+      "vendor_inputs": [
+        {
+          "path": "d7/PaxBasicLanguage.dcu",
+          "sha256": "1af1ecd9ae316ff76713b075f03be7ebb61cf3dd5e2527664e3efdda36a0074d"
+        },
+        {
+          "path": "d7/PaxCompiler.dcu",
+          "sha256": "59d5b74984a56332d539547c59a4ec4fe9a8bb516488ebe2f97d63170c491a67"
+        },
+        {
+          "path": "d7/PaxCompiler.def",
+          "sha256": "6170a75a02682c8721e1e5720ceb02e96da1287fb6ebb4a8e61ff024a4e62a6b"
+        },
+        {
+          "path": "d7/PaxCompilerDebugger.dcu",
+          "sha256": "40fd635d88bc67fc8e90198ccaf455e6e6a89df421e4ffc36191e8b39fe0da95"
+        },
+        {
+          "path": "d7/PaxCompilerExplorer.dcu",
+          "sha256": "06ef09b86f68b8d4511a2e558ff3913cea0e973a4efa9cec05a917ca4f5cd525"
+        },
+        {
+          "path": "d7/PaxCompilerRegister.dcu",
+          "sha256": "cf25f60da19315d2064c40df90882eb813b95c24856d8f13706887bcbe0fe7af"
+        },
+        {
+          "path": "d7/PaxCompiler_D7.dcu",
+          "sha256": "7b707dda3527097bf61f59393446b257a70e7203aa08fbad5263573d23c15383"
+        },
+        {
+          "path": "d7/PaxCompiler_D7.res",
+          "sha256": "572cbb16311c0c1bb3d3397d3e3ebf13e958e9e5820e9dba982b3eb9ea0778eb"
+        },
+        {
+          "path": "d7/PAXCOMP_BASERUNNER.dcu",
+          "sha256": "1513ad52467e54e44771c355a0979a5fbe58bafa80d0afb99b777771e2f259cf"
+        },
+        {
+          "path": "d7/PAXCOMP_BASESYMBOL_TABLE.dcu",
+          "sha256": "f44823c100ef2a68ba3c1dd0cf23b9a7fa7b84ef09c739ef2abc41a7e705a74d"
+        },
+        {
+          "path": "d7/PAXCOMP_Basic.dcu",
+          "sha256": "846e355ad32c9cad1089eb8c8acbc3ffc1f7e1fe9ef11374b19e63d97667fca7"
+        },
+        {
+          "path": "d7/PAXCOMP_BASIC_PARSER.dcu",
+          "sha256": "b0a2d61ca3d5e6338b761718bf46b38d4784bdee7e115e8c2447a9104509cf9a"
+        },
+        {
+          "path": "d7/PAXCOMP_BASIC_SCANNER.dcu",
+          "sha256": "7a6fdfd6d617a699a1d3f07593d6ed44eb56e1c3913ec316a96bc4e7753b03f2"
+        },
+        {
+          "path": "d7/PAXCOMP_BRIDGE.dcu",
+          "sha256": "d7cbeee9e992baf374177af05a9a4c857d13e7b1b07791008c20fb904585b8ae"
+        },
+        {
+          "path": "d7/PAXCOMP_BYTECODE.dcu",
+          "sha256": "c41fcb528d06360c3e7537ea7dd5e5186ebccb2d45ab36d04de041d82ee1ce3f"
+        },
+        {
+          "path": "d7/PAXCOMP_CLASSFACT.dcu",
+          "sha256": "94028ed09561abd07f307e9a9c348cf6f1838af0ea78046513fe13cb06c98b45"
+        },
+        {
+          "path": "d7/PAXCOMP_CLASSLST.dcu",
+          "sha256": "995badd2be1defb092e38765feee817a9c436b1995dda5d21a05b651d50122c4"
+        },
+        {
+          "path": "d7/PAXCOMP_CONSTANTS.dcu",
+          "sha256": "aa67bd78e2031fb75758257cd70cdd37fb18c63004465adb3111d90d5017892e"
+        },
+        {
+          "path": "d7/PAXCOMP_DISASM.dcu",
+          "sha256": "8a95783662b476aad929f3e33ec5fc058c553d99adadc1b3d39ba8b6d1037ba6"
+        },
+        {
+          "path": "d7/PAXCOMP_EMIT.dcu",
+          "sha256": "64f7eb7aedd0dc746d6abf583fd32a8d8d3209acf13f46788e62c1f19d275778"
+        },
+        {
+          "path": "d7/PAXCOMP_ERROR.dcu",
+          "sha256": "5843f6d12e9fc8caab7f967d92c4b56b2a956a11b39ca27c773ddc3d863e4b4b"
+        },
+        {
+          "path": "d7/PAXCOMP_EVAL.dcu",
+          "sha256": "a3ab60f4a5d98579c6a1707f7fa231e6cd360651883336fa19d2449b306ede6e"
+        },
+        {
+          "path": "d7/PAXCOMP_EVENT.dcu",
+          "sha256": "3d847e2481d65d9ace1b8ac5131e1b898289aa4073fe91dfa10f33bf83f62e7d"
+        },
+        {
+          "path": "d7/PAXCOMP_EXTRASYMBOL_TABLE.dcu",
+          "sha256": "abf41afe307b0091255bd457d17be9be27f317120a7155f7ce803b6b94d1a40b"
+        },
+        {
+          "path": "d7/PAXCOMP_FORBID.dcu",
+          "sha256": "0e52665b914335785db092de90d030a46356269db53e6c8d07191c0dcbde4508"
+        },
+        {
+          "path": "d7/PAXCOMP_Framework.dcu",
+          "sha256": "a8f30d8fff2ee2cec3cc80960cb7cdf4d2ce09fd8ecefa5e44267ca54a784248"
+        },
+        {
+          "path": "d7/PAXCOMP_GC.dcu",
+          "sha256": "ccbcea6140daa905dad4c2d5793e14df2032387c4a478974bc59bf6fe476a11c"
+        },
+        {
+          "path": "d7/PAXCOMP_GENERIC.dcu",
+          "sha256": "83ddc6b8e79fabd7a3d17176cb3f54164d658d231351e8379dc552c078a6b274"
+        },
+        {
+          "path": "d7/PAXCOMP_HEADER_PARSER.dcu",
+          "sha256": "dd0c2647291d37cbb13304fcea07a6f14bda007c73d3a4ebf1e3b8e96ecbee8a"
+        },
+        {
+          "path": "d7/PAXCOMP_INVOKE.dcu",
+          "sha256": "2e85db405234142fb45b13d56fbcdcf2a48f8ea9d7041846cd67dd6709628d3e"
+        },
+        {
+          "path": "d7/PAXCOMP_JavaScript.dcu",
+          "sha256": "10ff14f50a8a2dd7052c3b5eb3e67bec28f5d78b87b8c3ed770879cacc02f20b"
+        },
+        {
+          "path": "d7/PAXCOMP_JS_PARSER.dcu",
+          "sha256": "0425a0012b30c83a8c407e485efc4f790b19fe02dee874a08f2f53fa07cd9cfa"
+        },
+        {
+          "path": "d7/PAXCOMP_JS_SCANNER.dcu",
+          "sha256": "4085031ee0b34efe73c6868603d718c35a5098f7c95bcf166c3895474313b5d1"
+        },
+        {
+          "path": "d7/PAXCOMP_KERNEL.dcu",
+          "sha256": "67699052e469c6971f4fecd5c03b2a0d4edb6599ebfd9c6d188551c38531bf95"
+        },
+        {
+          "path": "d7/PAXCOMP_LABEL_STACK.dcu",
+          "sha256": "efb11747ff63149a386281860251615b06303970dca497b698404040223fd5e7"
+        },
+        {
+          "path": "d7/PAXCOMP_LOCALSYMBOL_TABLE.dcu",
+          "sha256": "5b4ccb03ae69547d331c01612aeb7857dc51b827b7a7e93756fd36309e398dcc"
+        },
+        {
+          "path": "d7/PAXCOMP_MAP.dcu",
+          "sha256": "b3c9390f9c1dfffdcfb6fc5716a9d6bac4194e5bc7ec70544e2e2bf39f51554e"
+        },
+        {
+          "path": "d7/PAXCOMP_MASKS.dcu",
+          "sha256": "cbb9440f1e8b5d538ab4fe53dbe6f26a46c0953dffd754716b39fac1826ecbbc"
+        },
+        {
+          "path": "d7/PAXCOMP_MODULE.dcu",
+          "sha256": "e8d597b53f3ec37bee6fa301a5d3d1d4063873c17f0f769472f67aee9429ee2b"
+        },
+        {
+          "path": "d7/PAXCOMP_OFFSET.dcu",
+          "sha256": "f6ce256086c542a20ae0b64e2c0e18167a6effc67a80d789f5a9a403e97903fe"
+        },
+        {
+          "path": "d7/PAXCOMP_OLE.dcu",
+          "sha256": "11c257d725335b895601d9d4c9e1f57b4253d02038e6889d761bda6d8a5ba19f"
+        },
+        {
+          "path": "d7/PAXCOMP_PARSER.dcu",
+          "sha256": "5f7f949a913f2b1295c846607fd2105ad290e0ac2e7cc9caa69cde6dacd44265"
+        },
+        {
+          "path": "d7/PAXCOMP_PASCAL_PARSER.dcu",
+          "sha256": "123d0aef80328bca85172dd6e3bce52e0814ff5b4c67f16c665d61e6b61da4e5"
+        },
+        {
+          "path": "d7/PAXCOMP_PASCAL_SCANNER.dcu",
+          "sha256": "3fd850fce0225bb153c639353190984749334e3122daab1ac56fb62d5c7dac63"
+        },
+        {
+          "path": "d7/PAXCOMP_PAUSE.dcu",
+          "sha256": "1a4d7607f7924461b91fce7cfee70c66e246a2e3131869891b0494ca313caa42"
+        },
+        {
+          "path": "d7/PAXCOMP_PCU.dcu",
+          "sha256": "3b420814dfd5a03e9c7c5c4641d4be4b62b0bbd24f2b8376f9e318861addfecd"
+        },
+        {
+          "path": "d7/PAXCOMP_PROG.dcu",
+          "sha256": "aab85df6ead8ec2410e892b734564db67cf9dcc0f8bbf0ab079d980c7450f506"
+        },
+        {
+          "path": "d7/PAXCOMP_PROGLIB.dcu",
+          "sha256": "55cbe83fef216ac42abb7a6058f43ed60801ada84bd352d33634b9dc00660121"
+        },
+        {
+          "path": "d7/PAXCOMP_PROGLIST.dcu",
+          "sha256": "12491dcbca7944c1517836e78ec7625d4a94374bb83e117994cab408bf0cef1e"
+        },
+        {
+          "path": "d7/PAXCOMP_RTI.dcu",
+          "sha256": "5bec3bbccf1cedf9e38d8e31db458051ce1e9e71735fa3509f36c96bcfdc0ac5"
+        },
+        {
+          "path": "d7/PAXCOMP_SCANNER.dcu",
+          "sha256": "7e4d5a073f16a06d1049a27a1209bc90608455fbe0face3474d1ad2e7e80ea1f"
+        },
+        {
+          "path": "d7/PAXCOMP_SEH.dcu",
+          "sha256": "aa95d0af4e1e137048647579f2287b1ea5ce597d6fcfdd0e4304d713decf2ead"
+        },
+        {
+          "path": "d7/PAXCOMP_STDLIB.dcu",
+          "sha256": "6336bc5b0fd88a298f983e01f341a31cd90be5c21f95dd19add353a46dbb1771"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_PROGRAM.dcu",
+          "sha256": "29539fada3a7902b97557f9d6884a999b791cef0ddba1d16a868f33d21f67ef8"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_REC.dcu",
+          "sha256": "61fffedabff5d7a57d90199529a8dd1dc185bd06e357a43d4528e6c1a9260b17"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_TABLE.dcu",
+          "sha256": "866595c906c4d4d1ba7b7214ccb889108e330b43058f2d8ecb17558a6e942574"
+        },
+        {
+          "path": "d7/PAXCOMP_SYS.dcu",
+          "sha256": "d770c55ff68f5c0c186dfb524fe0e4928ce06df2bb908fc03d2f558f2c91678c"
+        },
+        {
+          "path": "d7/PAXCOMP_TRYLST.dcu",
+          "sha256": "285eaa8930ded546ddc134cb9628509b8c59fd9bf7bdaf84ef8ac26c785934a7"
+        },
+        {
+          "path": "d7/PAXCOMP_TYPEINFO.dcu",
+          "sha256": "1beffdd82c55b4a8841963416515d5c152d6732f29d4fe0d63f4c274b541a5d5"
+        },
+        {
+          "path": "d7/PAXCOMP_TYPES.dcu",
+          "sha256": "07eb83fb907f6f26983060e049158cf17119591c9a220839a0116947e986836b"
+        },
+        {
+          "path": "d7/PAXCOMP_VAROBJECT.dcu",
+          "sha256": "7444e28e2ad9cfa9d043008cd7b3699eef533a71aed5ff3a96327c802cee59d6"
+        },
+        {
+          "path": "d7/PaxDllImport.dcu",
+          "sha256": "1ac3355f07eab17ce4ad08b3c56ddaf4921419eacf7c68c2706ac4857b2cec4c"
+        },
+        {
+          "path": "d7/PaxEval.dcu",
+          "sha256": "20ea65cc385a1a3d0978d4057daf08ce18d1fc14d880d1425a954aeed3e58256"
+        },
+        {
+          "path": "d7/PaxInfos.dcu",
+          "sha256": "92f6b57a12442d0a056fba5e89d7e87e65439b85e2f964bae94f175cb99a6842"
+        },
+        {
+          "path": "d7/PaxInterpreter.dcu",
+          "sha256": "af93775e7773a23be631d053a9d5a16e11f65400b3ee68bb8c96e41fb07de1a4"
+        },
+        {
+          "path": "d7/PAXINT_CALL.dcu",
+          "sha256": "e865c82f5f20c41cf6e11a89e504a9eb8aa95e4cc5208348b84401446def63c9"
+        },
+        {
+          "path": "d7/PAXINT_CRT.dcu",
+          "sha256": "e72d34158628ecc8fa492c464f091b9093673204f711e9b58fd9d3935c6af6bf"
+        },
+        {
+          "path": "d7/PAXINT_PROCS.dcu",
+          "sha256": "cf827030ff0ec81fe85023ee1bcd307953e1aee317c8704adaac14fba715aa0e"
+        },
+        {
+          "path": "d7/PAXINT_RUNNER.dcu",
+          "sha256": "e7826178557d11f809d134e02628daf0b23c59d746edd3eba8f7785633949a10"
+        },
+        {
+          "path": "d7/PAXINT_SEH.dcu",
+          "sha256": "b4816fb20955f282229da5bc8f053cc01d5c0f5ac529aed6669229fdb491c2fa"
+        },
+        {
+          "path": "d7/PAXINT_SYS.dcu",
+          "sha256": "0dcfd134e03d4b60579ab7c91e7a95a80c35484da027e664a7fa5b40395c5383"
+        },
+        {
+          "path": "d7/PaxInvoke.dcu",
+          "sha256": "02c6e3a3022ee9e89bf9120a7775b4eea1be512d42271bcce7f8149a9cb5f4c6"
+        },
+        {
+          "path": "d7/PaxJavaScriptLanguage.dcu",
+          "sha256": "e0210760b65581025f5afbdbbb899bd9e5a78164afb1e652977639b7c53aae47"
+        },
+        {
+          "path": "d7/PaxProgram.dcu",
+          "sha256": "066b7ae78a32e7b2bda6e95109d2655f1a241a8e86a4857c29c0f106b2d6bfe4"
+        },
+        {
+          "path": "d7/PaxRegister.dcu",
+          "sha256": "d6ff3acdf3c15e2e7662472682311ccde5a4cecfe7a1901864d23c6a0fc9073c"
+        },
+        {
+          "path": "d7/PaxRunner.dcu",
+          "sha256": "49a929a4002bb24ed229bb57c0f1fef44f8affa69e52ef48b364118926c8c994"
+        },
+        {
+          "path": "d7/RegExpr2.dcu",
+          "sha256": "201565819a50dd6eaff8153e1ec2cb98608eefd90caf9d279e17b639ebf2c2d9"
+        },
+        {
+          "path": "d7/uses.def",
+          "sha256": "df16c644cd2efa238fdfca2ee793bc3549b450c3150bea518fc8cfe9a00e7ea3"
+        }
+      ],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20140808004352\\vendor-d7;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20140808004352\\vendor-d7",
+        "-NC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20140808004352",
+        "-EC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20140808004352",
+        "C:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20140808004352\\TrialProbe.dpr"
+      ],
+      "dpr": "library TrialProbe;\nuses PaxCompiler, PaxProgram;\nfunction CreateCompiler: Pointer;\nbegin Result := TPaxCompiler.Create(nil); end;\nfunction CreatePascalLanguage: Pointer;\nbegin Result := TPaxPascalLanguage.Create(nil); end;\nfunction CreateProgram: Pointer;\nbegin Result := TPaxProgram.Create(nil); end;\nfunction CompileScript(Compiler: TPaxCompiler; ProgramObject: TPaxProgram): Boolean;\nbegin Result := Compiler.Compile(ProgramObject); end;\nexports CreateCompiler, CreatePascalLanguage, CreateProgram, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n14 lines, 0.25 seconds, 1805036 bytes code, 34709 bytes data.\r\n",
+      "probe_only_resources": {
+        "names": [
+          "Buttons.res",
+          "ExtDlgs.res",
+          "Controls.res"
+        ],
+        "sha256": "5e743f477333066c29c3742cc8f9f64a8cb9c54b71dbc8c69af5025d31f8c121",
+        "scope": "Empty standard UI .res carriers for non-executed code comparison only"
+      },
+      "probe_sha256": "93c385500e6935938fefe12fc5c5585f53413acb2e2b2aa745bf8920a26de865",
+      "map_sha256": "edb7fab5ee74fc51fc771635e11fe062b6f1499d5a46c16a15254126f2c0b5bc",
+      "linked_symbols": 4540,
+      "class_count": 378,
+      "script_class_overlap": [],
+      "pax_classes": [
+        {
+          "name": "TPaxTypeInfoList",
+          "vmt": "004C5664",
+          "size": 8,
+          "parent_vmt": "00465B40",
+          "header_size": 76,
+          "parent_name": "TTypedList"
+        },
+        {
+          "name": "TPaxClassFactoryRec",
+          "vmt": "004CBEF4",
+          "size": 4636,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxClassFactory",
+          "vmt": "004CBFA0",
+          "size": 12,
+          "parent_vmt": "00465B40",
+          "header_size": 76,
+          "parent_name": "TTypedList"
+        },
+        {
+          "name": "TPaxRunner",
+          "vmt": "004D1130",
+          "size": 56,
+          "parent_vmt": "0041A7F8",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TKernel",
+          "vmt": "00573EAC",
+          "size": 328,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxCompiler",
+          "vmt": "00577CD8",
+          "size": 52,
+          "parent_vmt": "0041A7F8",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxCompilerLanguage",
+          "vmt": "0057806C",
+          "size": 52,
+          "parent_vmt": "0041A7F8",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxPascalLanguage",
+          "vmt": "00578140",
+          "size": 52,
+          "parent_vmt": "0057806C",
+          "header_size": 76,
+          "parent_name": "TPaxCompilerLanguage"
+        },
+        {
+          "name": "TEmitter",
+          "vmt": "00586D58",
+          "size": 44,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxProgram",
+          "vmt": "005B95A4",
+          "size": 56,
+          "parent_vmt": "004D1130",
+          "header_size": 76,
+          "parent_name": "TPaxRunner"
+        }
+      ],
+      "literal": [
+        {
+          "symbol": "PAXCOMP_JavaScript._JS_Delete",
+          "probe_address": 4744756,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                4384708,
+                4385992,
+                4755248,
+                4974600,
+                6251680,
+                6305292,
+                9247888,
+                9030784
+              ],
+              "code_sha256": "a3f42c7c1cf34805a06c2d564bca0ffc9f0d3eeacd55f65ab1c8024692ea64b5"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._Write",
+          "probe_address": 4910012,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        }
+      ],
+      "script_window_structural": [
+        {
+          "symbol": "PAXCOMP_OFFSET.TOffsetList.GetRecord",
+          "probe_address": 4627300,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4309224
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_JavaScript._VariantClr",
+          "probe_address": 4747156,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4262612
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._Write",
+          "probe_address": 4910012,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5360760,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._AnsiStringClr",
+          "probe_address": 4922460,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4213756
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._WideStringClr",
+          "probe_address": 4922476,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215796
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UniqueAnsiString",
+          "probe_address": 4922492,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215068
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UnicStringClr",
+          "probe_address": 4924040,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215796
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._InterfaceClr",
+          "probe_address": 4924056,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4221664
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UniqueUnicString",
+          "probe_address": 4924072,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215084
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UnlockVArray",
+          "probe_address": 4937244,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4291412
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._WideStringAddRef",
+          "probe_address": 4937516,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4937492
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._DynarrayAddRef",
+          "probe_address": 4937532,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4935028
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    },
+    {
+      "timestamp": "20150422223836",
+      "archive_sha256": "d89c181c5fa5455fd21262ad8e722b677b53cc35f34917cd0475439806a34f0f",
+      "vendor_inputs": [
+        {
+          "path": "d7/PaxBasicLanguage.dcu",
+          "sha256": "d69ee5e13782ada8c91afd620b7f9b333a9ae18295c0f44ecc2a622ddb875d62"
+        },
+        {
+          "path": "d7/PaxCompiler.dcu",
+          "sha256": "307aacc089f61d102132b1c9fab3bf029674ae71bc198d0f9fd20371d7c01430"
+        },
+        {
+          "path": "d7/PaxCompiler.def",
+          "sha256": "ac267707e72b39d08368b911828bdc37e0ad7c353e838f74e5de56e7b9ef44b6"
+        },
+        {
+          "path": "d7/PaxCompilerDebugger.dcu",
+          "sha256": "954efa8fc828b5675d49fe2c30bea43a030ab617ecd771dba81c10f672566d57"
+        },
+        {
+          "path": "d7/PaxCompilerExplorer.dcu",
+          "sha256": "86c7bb2b25dc235ba1735e77f99fc8d21d1058823c9404ba0fc77ab2e9688269"
+        },
+        {
+          "path": "d7/PaxCompilerRegister.dcu",
+          "sha256": "91c4ccf26196b3d798b8b343a549a5d32563afbdefd9580191aef24c78e425cc"
+        },
+        {
+          "path": "d7/PaxCompiler_D7.dcu",
+          "sha256": "9e5a2dba17680cf6279517df8f3bb4f35649a3a91631d6827b56c627078b9549"
+        },
+        {
+          "path": "d7/PaxCompiler_D7.res",
+          "sha256": "572cbb16311c0c1bb3d3397d3e3ebf13e958e9e5820e9dba982b3eb9ea0778eb"
+        },
+        {
+          "path": "d7/PAXCOMP_BASERUNNER.dcu",
+          "sha256": "9832a6ee7c0ab9da4093a240f2adb4a6bd3b0cbd6f7947838d7e31ab1958eabb"
+        },
+        {
+          "path": "d7/PAXCOMP_BASESYMBOL_TABLE.dcu",
+          "sha256": "443dfbd382aeeabbc9cce1ee350421579065a8e30ff8ee52aa88ef71df41ca31"
+        },
+        {
+          "path": "d7/PAXCOMP_Basic.dcu",
+          "sha256": "f3b35f1839b4ed4092e6f8bf324cf88c45bb8d498f3b8ab038b62ca927137a9e"
+        },
+        {
+          "path": "d7/PAXCOMP_BASIC_PARSER.dcu",
+          "sha256": "18dbd134b9b6b7250fd35a2d40d99d7cc7213f4cafb862634c40aca6a2bfbc4c"
+        },
+        {
+          "path": "d7/PAXCOMP_BASIC_SCANNER.dcu",
+          "sha256": "f1106a15e6523049f02c3ffba8c0a186ff69cb9644c43390557171315446edd1"
+        },
+        {
+          "path": "d7/PAXCOMP_BRIDGE.dcu",
+          "sha256": "506948f43b903288d6625c41723c813e240b445aed0a806d58f932a39b7a01e4"
+        },
+        {
+          "path": "d7/PAXCOMP_BYTECODE.dcu",
+          "sha256": "72e158ffd7a3aa2bb0cd9fb7ff9e7de17fc575fd15a82640df9b54d1a022a632"
+        },
+        {
+          "path": "d7/PAXCOMP_CLASSFACT.dcu",
+          "sha256": "85bd465459c0160192629cefa5db798078bbd3fbd6d24c81e8e6cbe09c0d5342"
+        },
+        {
+          "path": "d7/PAXCOMP_CLASSLST.dcu",
+          "sha256": "f6694b07c8de37279b855f9c943a438c4aff97257972b235dcffe55ee73e04e3"
+        },
+        {
+          "path": "d7/PAXCOMP_CONSTANTS.dcu",
+          "sha256": "603872243ede3bddd301c1c0635e47727b24e433a3f78f31a78d356c23a62f3c"
+        },
+        {
+          "path": "d7/PAXCOMP_DISASM.dcu",
+          "sha256": "9529a684dd1f99e86190b9736c41d15ede8ab8e5de9387125a7ccfb54c92c4e0"
+        },
+        {
+          "path": "d7/PAXCOMP_EMIT.dcu",
+          "sha256": "eb98b7a217999ccbe7ea5c1dffb55f27d0ee5e35733687e779dd9b49d8d7a727"
+        },
+        {
+          "path": "d7/PAXCOMP_ERROR.dcu",
+          "sha256": "ee1c32df429446e1925f8dbed58839e8dea72c47cb45327d943d505f7314ed0f"
+        },
+        {
+          "path": "d7/PAXCOMP_EVAL.dcu",
+          "sha256": "c46eb29de48280f757dc8a37d9137652e0fed3b71b38ab6c2a486e5540714c2c"
+        },
+        {
+          "path": "d7/PAXCOMP_EVENT.dcu",
+          "sha256": "70e3b74213c5103d175c6134808242547265f8bb4bd37a319ff7120118203df4"
+        },
+        {
+          "path": "d7/PAXCOMP_EXTRASYMBOL_TABLE.dcu",
+          "sha256": "d5ffb61104d607b47b75221f0f1f748f9df1001467e660a781a99dd7115deced"
+        },
+        {
+          "path": "d7/PAXCOMP_FORBID.dcu",
+          "sha256": "6ad5b48f831cc3087e00db7a58caa928d8a6f5ed2bdc542944632f0dff9143bd"
+        },
+        {
+          "path": "d7/PAXCOMP_FRAMEWORK.dcu",
+          "sha256": "31dbda5aa3b5ca7fb49efe04a6de358db8d06c959938db41ac7970c293ee4bae"
+        },
+        {
+          "path": "d7/PAXCOMP_GC.dcu",
+          "sha256": "0cd990e9e141a0e9a88362735ee7936bc5548ee1f251b683e71c11a300f00b0f"
+        },
+        {
+          "path": "d7/PAXCOMP_GENERIC.dcu",
+          "sha256": "08c32676809a0a916497453c41cd69c6ff405108df21a36f877bc885088f9a8c"
+        },
+        {
+          "path": "d7/PAXCOMP_HEADER_PARSER.dcu",
+          "sha256": "837621abadf906d1bded7f10f16b05f4f07f039103a24b8b6a8b404244137d64"
+        },
+        {
+          "path": "d7/PAXCOMP_INVOKE.dcu",
+          "sha256": "9bf16556ecbb284586aaa22e8ebd73cc46208bd51d5d3f12039cb271266df6f9"
+        },
+        {
+          "path": "d7/PAXCOMP_JavaScript.dcu",
+          "sha256": "85b39a6ad7e5811a4207a696354357a64062362c14efe309c55a05bd637e31ae"
+        },
+        {
+          "path": "d7/PAXCOMP_JS_PARSER.dcu",
+          "sha256": "155c49602fc06ecd7aaeabcade8fbd2105741816c48c957559e411a123ef6e45"
+        },
+        {
+          "path": "d7/PAXCOMP_JS_SCANNER.dcu",
+          "sha256": "43481c4ecd1035c8ebbe5fcbccfa4be72cddf9dcb63efc61181390deca1e9051"
+        },
+        {
+          "path": "d7/PAXCOMP_KERNEL.dcu",
+          "sha256": "280ac7a83d55e04ef52a43efbb50e133087e6c1f3fd30785085f0397f19c977c"
+        },
+        {
+          "path": "d7/PAXCOMP_LABEL_STACK.dcu",
+          "sha256": "ea010194ae133d3b55b939b88cf1cb052673f38073306b06a0315d1af87c5f66"
+        },
+        {
+          "path": "d7/PAXCOMP_LOCALSYMBOL_TABLE.dcu",
+          "sha256": "d3ed691d615d1efd27ccdf63716c4aa9970372e257011039818735d51808665f"
+        },
+        {
+          "path": "d7/PAXCOMP_MAP.dcu",
+          "sha256": "9f9b23a98c3418f3db5d401114a4329673da323f6ff57f4bce86d9f658b31293"
+        },
+        {
+          "path": "d7/PAXCOMP_MASKS.dcu",
+          "sha256": "b1272821bec11210adabe15ecd56fa769efba72f467b9f4f424462120adfc54e"
+        },
+        {
+          "path": "d7/PAXCOMP_MODULE.dcu",
+          "sha256": "a1c0e0ab570d879f51b975b3698579947b4c137394e09b3f40be7d382ae17912"
+        },
+        {
+          "path": "d7/PAXCOMP_OFFSET.dcu",
+          "sha256": "6034d4418aab2a61e758645624985999fb41dec3c7613590664175570488871e"
+        },
+        {
+          "path": "d7/PAXCOMP_OLE.dcu",
+          "sha256": "941d9c218e09f26ac36bc059428d3291ebf54a90a3bc367f3244896b8354f8ab"
+        },
+        {
+          "path": "d7/PAXCOMP_PARSER.dcu",
+          "sha256": "ceff5b5890ad59babb6b2ff46755de9b34b918ab99adbddb90db9964e652a93e"
+        },
+        {
+          "path": "d7/PAXCOMP_PASCAL_PARSER.dcu",
+          "sha256": "cf9f5ef367f9c75ba18fd909955317a77be521ce058626ef0538ad375d80868a"
+        },
+        {
+          "path": "d7/PAXCOMP_PASCAL_SCANNER.dcu",
+          "sha256": "246a08f894ee0ad0e2cfa16d5086a82f011c6fc8b76bc9f6749cba4bf212617d"
+        },
+        {
+          "path": "d7/PAXCOMP_PAUSE.dcu",
+          "sha256": "a29a34dcfae85a53f14cbf575e2aaf80a143ee1069cecc46397aad6f68f8f2f7"
+        },
+        {
+          "path": "d7/PAXCOMP_PCU.dcu",
+          "sha256": "23052d4f602e30c5d621b8a2e5bbe03d19cf42796745fae021d5522851e92f48"
+        },
+        {
+          "path": "d7/PAXCOMP_PROG.dcu",
+          "sha256": "b03e8b4dc127414a1d40fcc4fd17d661a89d9d2cc6b7240d0acc96f4ffca1403"
+        },
+        {
+          "path": "d7/PAXCOMP_PROGLIB.dcu",
+          "sha256": "eaf9763c0c54e65ec6cde15c82216add7e01ae10b3049c2f23bfe2971d693758"
+        },
+        {
+          "path": "d7/PAXCOMP_PROGLIST.dcu",
+          "sha256": "a1ab7c361722b3578a7d00bc9ac4a68345b7537ffc53ee5a42e9793949ec5c37"
+        },
+        {
+          "path": "d7/PAXCOMP_RTI.dcu",
+          "sha256": "dbd2f2c22e43d2cd4f5c93d3fec7e34e05448e00ca249ffebf3cb43e8eab9287"
+        },
+        {
+          "path": "d7/PAXCOMP_SCANNER.dcu",
+          "sha256": "0bc23a70d5f9e3862346044684a2a46d343b53822ee23f481a74170c6ef70fe2"
+        },
+        {
+          "path": "d7/PAXCOMP_SEH.dcu",
+          "sha256": "d61fc9cb2c9e1237c0108c57e51896fbbc3f5329418a33bee79731c58f5b548e"
+        },
+        {
+          "path": "d7/PAXCOMP_STDLIB.dcu",
+          "sha256": "1750b89d4a665832df042deadfb6f696b561160a9570e99dbb6499e5fe4b083d"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_PROGRAM.dcu",
+          "sha256": "7e4859d1c396e9a84827e4d0a6dc7b60fa4d10022e51d914f4195ae0d29b531e"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_REC.dcu",
+          "sha256": "97f287520f8dad7d583c584db6560933d4ca1238f0d44c13d9a3d4767c4a307c"
+        },
+        {
+          "path": "d7/PAXCOMP_SYMBOL_TABLE.dcu",
+          "sha256": "58c6cae2864c34f194eec10ff9ce28f11c1eb0997e8adbb0c8dbda74b4e9e8b1"
+        },
+        {
+          "path": "d7/PAXCOMP_SYS.dcu",
+          "sha256": "51f33b0893bb636b6e374a6a4cd25abab4dbbfb4c81a5e284d2a306d0108bcf6"
+        },
+        {
+          "path": "d7/PAXCOMP_TRYLST.dcu",
+          "sha256": "7f1d82889e55e0021338bec23c1dd6d413268c0996a9d6b19c6049893506c1b3"
+        },
+        {
+          "path": "d7/PAXCOMP_TYPEINFO.dcu",
+          "sha256": "68dbad5bd7c6b15a7f013fd1ce05e910744592e1308b11095b43f8bec22021d1"
+        },
+        {
+          "path": "d7/PAXCOMP_TYPES.dcu",
+          "sha256": "9b63c75e70fd60135012359321a8194170f1eaa9ace7fe581884a9ffff0375e3"
+        },
+        {
+          "path": "d7/PAXCOMP_VAROBJECT.dcu",
+          "sha256": "3043c5801ae1c062ac1cf7e2357740b62ad9da936efa6fdb038e8578206b4eda"
+        },
+        {
+          "path": "d7/PaxDllImport.dcu",
+          "sha256": "ebca097d034dd9b3e457df0bbd8a08d2355e497c46826135750ee064013ae98d"
+        },
+        {
+          "path": "d7/PaxEval.dcu",
+          "sha256": "f975b54f954a8e0ff1e650f22e1da819ceddc0884d03d97e960bd0a506e9f39f"
+        },
+        {
+          "path": "d7/PaxInfos.dcu",
+          "sha256": "a9f4cdb0745e026b13ab5a70e7c51701ce193caa80fc786c25f3fd665c3d7f35"
+        },
+        {
+          "path": "d7/PaxInterpreter.dcu",
+          "sha256": "dd9eec434022de596096dc94d7a6fd60d9b944971ae366ca1f40523a1f7d2596"
+        },
+        {
+          "path": "d7/PAXINT_CALL.dcu",
+          "sha256": "e9619ece86f48b2b696fa532f8fd5abe75e369755c16f21a2af13245a9083172"
+        },
+        {
+          "path": "d7/PAXINT_CRT.dcu",
+          "sha256": "11efaf86de7cc60cf81e9baa8f2a6c4728a6bbe26d81c2f79b3bf76f18eb204c"
+        },
+        {
+          "path": "d7/PAXINT_PROCS.dcu",
+          "sha256": "db1e80fb1d6232ce377529853cd385cc6832e113e4540edb2eaeeac64f0babf1"
+        },
+        {
+          "path": "d7/PAXINT_RUNNER.dcu",
+          "sha256": "64af1ca15c28dcb3780442b55c06b81dc4d3acc96c9cf01af881880f8f703ae8"
+        },
+        {
+          "path": "d7/PAXINT_SEH.dcu",
+          "sha256": "a084ebd0f58388908bd714a315b8c0dd60e71035f50377c8f5fe54a1a5cd6091"
+        },
+        {
+          "path": "d7/PAXINT_SYS.dcu",
+          "sha256": "72dfa3888c103de81c3885ba45ec6e9be2ce00123e0e21163641f8dfdf1df6ca"
+        },
+        {
+          "path": "d7/PaxInvoke.dcu",
+          "sha256": "daeeb2ba47481c299e5ef09248386a83e05649a6923799e5d53dc10de165404c"
+        },
+        {
+          "path": "d7/PaxJavaScriptLanguage.dcu",
+          "sha256": "d72fd02be1e8157435a7a01ebcd4afb80d41dc28366e99b22f25bd45f1d367cd"
+        },
+        {
+          "path": "d7/PaxProgram.dcu",
+          "sha256": "fb56fe279291d72be934430157451f01e096e1d0537012da518afbb5a4adcb55"
+        },
+        {
+          "path": "d7/PaxRegister.dcu",
+          "sha256": "0dbfdaf8cd6104b03b893c5c63cc8174917eac2d230be49aa97585273f8c842b"
+        },
+        {
+          "path": "d7/PaxRunner.dcu",
+          "sha256": "966d940e1ea74459056a1139865ab2549f8d0791650293790292d312857c3f33"
+        },
+        {
+          "path": "d7/RegExpr2.dcu",
+          "sha256": "b56b693a6931e29b5362e2533a9b055d5ccdc2657aeb79aeaf01699ad97272aa"
+        },
+        {
+          "path": "d7/uses.def",
+          "sha256": "df16c644cd2efa238fdfca2ee793bc3549b450c3150bea518fc8cfe9a00e7ea3"
+        }
+      ],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20150422223836\\vendor-d7;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20150422223836\\vendor-d7",
+        "-NC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20150422223836",
+        "-EC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20150422223836",
+        "C:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\trial-20150422223836\\TrialProbe.dpr"
+      ],
+      "dpr": "library TrialProbe;\nuses PaxCompiler, PaxProgram;\nfunction CreateCompiler: Pointer;\nbegin Result := TPaxCompiler.Create(nil); end;\nfunction CreatePascalLanguage: Pointer;\nbegin Result := TPaxPascalLanguage.Create(nil); end;\nfunction CreateProgram: Pointer;\nbegin Result := TPaxProgram.Create(nil); end;\nfunction CompileScript(Compiler: TPaxCompiler; ProgramObject: TPaxProgram): Boolean;\nbegin Result := Compiler.Compile(ProgramObject); end;\nexports CreateCompiler, CreatePascalLanguage, CreateProgram, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n14 lines, 0.33 seconds, 1813188 bytes code, 36553 bytes data.\r\n",
+      "probe_only_resources": {
+        "names": [
+          "Buttons.res",
+          "ExtDlgs.res",
+          "Controls.res"
+        ],
+        "sha256": "5e743f477333066c29c3742cc8f9f64a8cb9c54b71dbc8c69af5025d31f8c121",
+        "scope": "Empty standard UI .res carriers for non-executed code comparison only"
+      },
+      "probe_sha256": "b3e1dc49152b172640eef39191ff50a0b081f38120223d989f8b13c5f52c1fda",
+      "map_sha256": "04c2a9a705d55b8dc253401cecd8c225d089f4cf5ac9f0ddaec3b7ef8dd45975",
+      "linked_symbols": 4762,
+      "class_count": 383,
+      "script_class_overlap": [],
+      "pax_classes": [
+        {
+          "name": "TPaxTypeInfoList",
+          "vmt": "004C95F4",
+          "size": 8,
+          "parent_vmt": "00466474",
+          "header_size": 76,
+          "parent_name": "TTypedList"
+        },
+        {
+          "name": "TPaxClassFactoryRec",
+          "vmt": "004D001C",
+          "size": 4640,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxClassFactory",
+          "vmt": "004D00C8",
+          "size": 12,
+          "parent_vmt": "00466474",
+          "header_size": 76,
+          "parent_name": "TTypedList"
+        },
+        {
+          "name": "TPaxRunner",
+          "vmt": "004D576C",
+          "size": 56,
+          "parent_vmt": "0041A9BC",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TKernel",
+          "vmt": "00573E9C",
+          "size": 356,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxCompiler",
+          "vmt": "005781CC",
+          "size": 52,
+          "parent_vmt": "0041A9BC",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxCompilerLanguage",
+          "vmt": "00578560",
+          "size": 52,
+          "parent_vmt": "0041A9BC",
+          "header_size": 76,
+          "parent_name": "TComponent"
+        },
+        {
+          "name": "TPaxPascalLanguage",
+          "vmt": "00578634",
+          "size": 52,
+          "parent_vmt": "00578560",
+          "header_size": 76,
+          "parent_name": "TPaxCompilerLanguage"
+        },
+        {
+          "name": "TEmitter",
+          "vmt": "005876A8",
+          "size": 44,
+          "parent_vmt": "004011D4",
+          "header_size": 76,
+          "parent_name": "TObject"
+        },
+        {
+          "name": "TPaxProgram",
+          "vmt": "005BB57C",
+          "size": 56,
+          "parent_vmt": "004D576C",
+          "header_size": 76,
+          "parent_name": "TPaxRunner"
+        }
+      ],
+      "literal": [
+        {
+          "symbol": "PAXCOMP_STDLIB._Write",
+          "probe_address": 4924520,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.OperNop",
+          "probe_address": 5409132,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.OperPush",
+          "probe_address": 5440100,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.OperEndInitConst",
+          "probe_address": 5496220,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.OperSetExclude",
+          "probe_address": 5532636,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        }
+      ],
+      "script_window_structural": [
+        {
+          "symbol": "PAXCOMP_OFFSET.TOffsetList.GetRecord",
+          "probe_address": 4631684,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4309676
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_MAP.TSubLocalVarList.GetRecord",
+          "probe_address": 4633940,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4309676
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_MAP.TSubParamList.GetRecord",
+          "probe_address": 4634404,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4309676
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_MAP.TSubDescList.GetRecord",
+          "probe_address": 4635736,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4309676
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_MAP.TMapFieldList.GetRecord",
+          "probe_address": 4636104,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4309676
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_MAP.TMapTable.GetRecord",
+          "probe_address": 4637056,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4309676
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_JavaScript._VariantClr",
+          "probe_address": 4758280,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4263088
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._Write",
+          "probe_address": 4924520,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5360760,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._AnsiStringClr",
+          "probe_address": 4937264,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4213984
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._WideStringClr",
+          "probe_address": 4937280,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4216024
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UniqueAnsiString",
+          "probe_address": 4937296,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215296
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UnicStringClr",
+          "probe_address": 4938844,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4216024
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._InterfaceClr",
+          "probe_address": 4938860,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4221892
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UniqueUnicString",
+          "probe_address": 4938876,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4215312
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._UnlockVArray",
+          "probe_address": 4952828,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4291888
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_STDLIB._DynarrayAddRef",
+          "probe_address": 4953048,
+          "size": 15,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 7,
+              "operand_width": 4,
+              "target": 4950612
+            }
+          ],
+          "matches": [
+            {
+              "address": 5365748,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 7,
+                  "operand_width": 4,
+                  "target": 4216512
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.OperNop",
+          "probe_address": 5409132,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5360760,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.Remove",
+          "probe_address": 5409904,
+          "size": 9,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 4,
+              "operand_width": 4,
+              "target": 4310000
+            }
+          ],
+          "matches": [
+            {
+              "address": 5374200,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 5374260,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 5373248
+                }
+              ]
+            },
+            {
+              "address": 5374940,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035152
+                }
+              ]
+            },
+            {
+              "address": 5375000,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035832
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.OperPush",
+          "probe_address": 5440100,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5360760,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.OperEndInitConst",
+          "probe_address": 5496220,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5360760,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "PAXCOMP_BYTECODE.TCode.OperSetExclude",
+          "probe_address": 5532636,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5360760,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    }
+  ]
+}

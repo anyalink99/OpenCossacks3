@@ -1,0 +1,65 @@
+{
+  "requested_by_user": true,
+  "requests": [
+    {
+      "label": "retry-wayback-home",
+      "url": "https://web.archive.org/",
+      "exit_code": 0,
+      "http": "200\r\nhttps://web.archive.org/",
+      "error": "",
+      "bytes": 145565,
+      "sha256": "64182e3d4ccb50c7d923881e115a05356748109dce43e8e3993208fb5982465c",
+      "local": ".local\\paxcompiler-survey-20261117\\retry-wayback-home.response"
+    },
+    {
+      "label": "retry-cdx-download",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.paxcompiler.com/downloads/paxcomp_d7.zip&output=json&filter=statuscode:200&collapse=digest&fl=timestamp,original,digest,length",
+      "exit_code": 0,
+      "http": "200\r\nhttps://web.archive.org/cdx/search/cdx?url=www.paxcompiler.com/downloads/paxcomp_d7.zip&output=json&filter=statuscode:200&collapse=digest&fl=timestamp,original,digest,length",
+      "error": "",
+      "bytes": 520,
+      "sha256": "03fc25da7f7f66f8dbeacea53d8b8e9360583439e7199d4b7764ebb3f1f1649a",
+      "local": ".local\\paxcompiler-survey-20261117\\retry-cdx-download.response"
+    },
+    {
+      "label": "retry-vendor-20070729043531",
+      "url": "https://web.archive.org/web/20070729043531id_/http://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "exit_code": 0,
+      "http": "200\r\nhttps://web.archive.org/web/20070729043531id_/http://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "error": "",
+      "bytes": 466360,
+      "sha256": "af93ca1583e1e24cd2a6bb3b115d6edd6a4f40af43938bde3d58125b7ab06e8c",
+      "local": ".local\\paxcompiler-survey-20261117\\retry-vendor-20070729043531.response"
+    },
+    {
+      "label": "retry-vendor-20111108163858",
+      "url": "https://web.archive.org/web/20111108163858id_/http://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "exit_code": 0,
+      "http": "200\r\nhttps://web.archive.org/web/20111108163858id_/http://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "error": "",
+      "bytes": 1506303,
+      "sha256": "ef8827c3ab660bc0eee440ca57775cb78b1c946ae1106105745a6a3cb08d9622",
+      "local": ".local\\paxcompiler-survey-20261117\\retry-vendor-20111108163858.response"
+    },
+    {
+      "label": "retry-vendor-20140808004352",
+      "url": "https://web.archive.org/web/20140808004352id_/http://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "exit_code": 0,
+      "http": "200\r\nhttps://web.archive.org/web/20140808004352id_/http://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "error": "",
+      "bytes": 1757434,
+      "sha256": "75cc2f722743a120869d540cefefdb10f746e2d1069ee90f8b36592afa6f4407",
+      "local": ".local\\paxcompiler-survey-20261117\\retry-vendor-20140808004352.response"
+    },
+    {
+      "label": "retry-vendor-20150422223836",
+      "url": "https://web.archive.org/web/20150422223836id_/http://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "exit_code": 0,
+      "http": "200\r\nhttps://web.archive.org/web/20150422223836id_/http://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "error": "",
+      "bytes": 1789049,
+      "sha256": "d89c181c5fa5455fd21262ad8e722b677b53cc35f34917cd0475439806a34f0f",
+      "local": ".local\\paxcompiler-survey-20261117\\retry-vendor-20150422223836.response"
+    }
+  ]
+}

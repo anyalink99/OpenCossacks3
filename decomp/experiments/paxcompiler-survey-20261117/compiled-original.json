@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh original-source D7 candidate probe; no runtime or source identity is asserted",
+  "mode": "original",
+  "source_commit": "46cc55d2ad4abf2443b53c3d277fe47bba83813a",
+  "source_archive_sha256": "064a8fe7d14c22f751d8c442a3263111fee2bb604b257d01e073c8e46b24720f",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "command": [
+    "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+    "-B",
+    "-Q",
+    "-GD",
+    "-$O+",
+    "-$R-",
+    "-$Q-",
+    "-$B-",
+    "-UC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-original\\Sources;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+    "-IC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-original\\Sources",
+    "-NC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-original",
+    "-EC:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-original",
+    "C:\\cossacks-deep\\.local\\paxcompiler-survey-20261117\\probe-original\\PaxProbe.dpr"
+  ],
+  "dpr": "library PaxProbe;\nuses PaxCompiler, PaxProgram;\nfunction CreateCompiler: Pointer;\nbegin Result := TPaxCompiler.Create(nil); end;\nfunction CreatePascalLanguage: Pointer;\nbegin Result := TPaxPascalLanguage.Create(nil); end;\nfunction CreateProgram: Pointer;\nbegin Result := TPaxProgram.Create(nil); end;\nfunction CompileScript(Compiler: TPaxCompiler): Boolean;\nbegin Result := Compiler.Compile; end;\nexports CreateCompiler, CreatePascalLanguage, CreateProgram, CompileScript;\nbegin end.\n",
+  "patches": [],
+  "compiler_exit_code": 1,
+  "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n\rSources\\PAXCOMP_BASERUNNER.pas(639) Hint: Value assigned to 'Index' never used\r\n\rSources\\RegExpr2.pas(2034) Error: Illegal character in input file: '?' ($3F)\r\n\rSources\\RegExpr2.pas(2035) Error: Illegal character in input file: '?' ($3F)\r\n\rSources\\RegExpr2.pas(2888) Error: Undeclared identifier: 'RusRangeLoLow'\r\n\rSources\\RegExpr2.pas(2888) Error: Operator not applicable to this operand type\r\n\rSources\\RegExpr2.pas(2888) Error: Operator not applicable to this operand type\r\n\rSources\\RegExpr2.pas(2893) Error: Undeclared identifier: 'RusRangeHiHigh'\r\n\rSources\\RegExpr2.pas(2893) Error: Operator not applicable to this operand type\r\n\rSources\\RegExpr2.pas(2898) Error: Operator not applicable to this operand type\r\n\rSources\\RegExpr2.pas(2898) Error: Type of expression must be BOOLEAN\r\n\rSources\\PAXCOMP_JavaScript.pas(188) Fatal: Could not compile used unit 'RegExpr2.pas'\r\n"
+}

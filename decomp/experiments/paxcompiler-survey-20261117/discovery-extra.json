@@ -1,0 +1,84 @@
+{
+  "requests": [
+    {
+      "label": "official-http",
+      "url": "http://www.paxcompiler.com/",
+      "exit_code": 0,
+      "http": "200\r\nhttps://apexdatasolutions.com/",
+      "error": "",
+      "bytes": 130429,
+      "sha256": "7c3da18bb229fb4fb05a635811d7693753fc62002a14147ba314a8c6dbae5133",
+      "local": ".local\\paxcompiler-survey-20261117\\official-http.response"
+    },
+    {
+      "label": "official-d7-http",
+      "url": "http://www.paxcompiler.com/paxcomp_d7.zip",
+      "exit_code": 0,
+      "http": "404\r\nhttp://www.paxcompiler.com/paxcomp_d7.zip",
+      "error": "",
+      "bytes": 1001,
+      "sha256": "1b7894590c412122752157b492aaf5a987ff6cb10c519dcf60ea97b2412dfd32",
+      "local": ".local\\paxcompiler-survey-20261117\\official-d7-http.response"
+    },
+    {
+      "label": "github-pax",
+      "url": "https://api.github.com/repos/cmx8818/PaxCompiler_4.2_D29",
+      "exit_code": 0,
+      "http": "200\r\nhttps://api.github.com/repos/cmx8818/PaxCompiler_4.2_D29",
+      "error": "",
+      "bytes": 5425,
+      "sha256": "ce4013eb4534c424ddcd5fe4ef8eca3867c7670fc673d3646d0b676d53b0e140",
+      "local": ".local\\paxcompiler-survey-20261117\\github-pax.response"
+    },
+    {
+      "label": "github-pax-tree",
+      "url": "https://api.github.com/repos/cmx8818/PaxCompiler_4.2_D29/git/trees/master?recursive=1",
+      "exit_code": 0,
+      "http": "200\r\nhttps://api.github.com/repos/cmx8818/PaxCompiler_4.2_D29/git/trees/master?recursive=1",
+      "error": "",
+      "bytes": 228628,
+      "sha256": "540d4ee5d3e1cff7f1f4d517274fd32ffd05a6e6758675e35d8e792ce79ca8d9",
+      "local": ".local\\paxcompiler-survey-20261117\\github-pax-tree.response"
+    },
+    {
+      "label": "available-2010",
+      "url": "https://archive.org/wayback/available?url=www.paxcompiler.com/paxcomp_d7.zip&timestamp=20100101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=www.paxcompiler.com/paxcomp_d7.zip&timestamp=20100101",
+      "error": "",
+      "bytes": 96,
+      "sha256": "cadfe8e85d2e48d9e212299eed501f0cb8b0deb523d7bb60c3693366e1a47e46",
+      "local": ".local\\paxcompiler-survey-20261117\\available-2010.response"
+    },
+    {
+      "label": "available-2012",
+      "url": "https://archive.org/wayback/available?url=www.paxcompiler.com/paxcomp_d7.zip&timestamp=20120101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=www.paxcompiler.com/paxcomp_d7.zip&timestamp=20120101",
+      "error": "",
+      "bytes": 96,
+      "sha256": "415d4fb610db3f5aa13e804048d5c2e49ac29b57eb86638d8792451ac340fa34",
+      "local": ".local\\paxcompiler-survey-20261117\\available-2012.response"
+    },
+    {
+      "label": "available-2014",
+      "url": "https://archive.org/wayback/available?url=www.paxcompiler.com/paxcomp_d7.zip&timestamp=20140101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=www.paxcompiler.com/paxcomp_d7.zip&timestamp=20140101",
+      "error": "",
+      "bytes": 96,
+      "sha256": "92c3d83f1b3b17fbc455671a5320486a15e085fe672f0127ed615e90ebe7fa04",
+      "local": ".local\\paxcompiler-survey-20261117\\available-2014.response"
+    },
+    {
+      "label": "available-home",
+      "url": "https://archive.org/wayback/available?url=www.paxcompiler.com/&timestamp=20140101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=www.paxcompiler.com/&timestamp=20140101",
+      "error": "",
+      "bytes": 236,
+      "sha256": "ebe3410286274306bab60db58e3ea99607a81b80614bf805112a41b428193cd2",
+      "local": ".local\\paxcompiler-survey-20261117\\available-home.response"
+    }
+  ]
+}

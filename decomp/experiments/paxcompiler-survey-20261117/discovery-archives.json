@@ -1,0 +1,64 @@
+{
+  "requests": [
+    {
+      "label": "handyarchive-download",
+      "url": "https://www.handyarchive.com/download/33909/paxcomp_d7.zip",
+      "exit_code": 0,
+      "http": "404\r\nhttp://www.paxcompiler.com/downloads/paxcomp_d7.zip",
+      "error": "",
+      "bytes": 1001,
+      "sha256": "1b7894590c412122752157b492aaf5a987ff6cb10c519dcf60ea97b2412dfd32",
+      "local": ".local\\paxcompiler-survey-20261117\\handyarchive-download.response"
+    },
+    {
+      "label": "wayback-home-2014",
+      "url": "https://web.archive.org/web/20140101131609id_/http://paxcompiler.com/",
+      "exit_code": 0,
+      "http": "429\r\nhttps://web.archive.org/web/20140101131609id_/http://paxcompiler.com/",
+      "error": "",
+      "bytes": 162,
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae",
+      "local": ".local\\paxcompiler-survey-20261117\\wayback-home-2014.response"
+    },
+    {
+      "label": "wayback-no-www-d7",
+      "url": "https://archive.org/wayback/available?url=paxcompiler.com/paxcomp_d7.zip&timestamp=20140101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=paxcompiler.com/paxcomp_d7.zip&timestamp=20140101",
+      "error": "",
+      "bytes": 92,
+      "sha256": "d4a60ba920821a0046f433ad35805effe739eae960d946d7c29363425f2651ac",
+      "local": ".local\\paxcompiler-survey-20261117\\wayback-no-www-d7.response"
+    },
+    {
+      "label": "wayback-alt-d7",
+      "url": "https://archive.org/wayback/available?url=www.paxcompiler.com/paxcompd7.zip&timestamp=20140101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=www.paxcompiler.com/paxcompd7.zip&timestamp=20140101",
+      "error": "",
+      "bytes": 95,
+      "sha256": "15d067fa55744ce1c7468cea4d5c8b0010aa69c78776b21eae995aaa3d863858",
+      "local": ".local\\paxcompiler-survey-20261117\\wayback-alt-d7.response"
+    },
+    {
+      "label": "wayback-demo",
+      "url": "https://archive.org/wayback/available?url=www.paxcompiler.com/paxtester.zip&timestamp=20140101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=www.paxcompiler.com/paxtester.zip&timestamp=20140101",
+      "error": "",
+      "bytes": 95,
+      "sha256": "c09e73ca92f9aba01524e847391e71d6f2f10bd35e60065c4102151bd8020007",
+      "local": ".local\\paxcompiler-survey-20261117\\wayback-demo.response"
+    },
+    {
+      "label": "soft112-download",
+      "url": "https://paxcompiler.soft112.com/download.html",
+      "exit_code": 0,
+      "http": "200\r\nhttps://paxcompiler.soft112.com/download.html",
+      "error": "",
+      "bytes": 132689,
+      "sha256": "b45d4c21d757e3e7231a897e9371db6a03f2a5bfa98f9b9b52704934a4a095f2",
+      "local": ".local\\paxcompiler-survey-20261117\\soft112-download.response"
+    }
+  ]
+}

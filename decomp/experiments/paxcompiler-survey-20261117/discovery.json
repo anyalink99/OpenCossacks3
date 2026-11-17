@@ -1,0 +1,74 @@
+{
+  "requests": [
+    {
+      "label": "official",
+      "url": "https://www.paxcompiler.com/",
+      "exit_code": 35,
+      "http": "000\r\nhttps://www.paxcompiler.com/",
+      "error": "curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed\r\n",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local": ".local\\paxcompiler-survey-20261117\\official.response"
+    },
+    {
+      "label": "torry-d7",
+      "url": "https://torry.net/download/vcl/vcltools/scripts/paxcompd7.zip",
+      "exit_code": 0,
+      "http": "200\r\nhttps://torry.net/login",
+      "error": "",
+      "bytes": 32840,
+      "sha256": "044d03a04bf9295f9f1abb637f54882bab53b7daedfc8e811c2e830fc78b856e",
+      "local": ".local\\paxcompiler-survey-20261117\\torry-d7.response"
+    },
+    {
+      "label": "torry-demo",
+      "url": "https://torry.net/download/vcl/vcltools/scripts/paxtester.zip",
+      "exit_code": 0,
+      "http": "200\r\nhttps://torry.net/login",
+      "error": "",
+      "bytes": 32849,
+      "sha256": "853f84274f26d91bcc827fda03f554bbbe265780c3f2f269685975c90389dfaf",
+      "local": ".local\\paxcompiler-survey-20261117\\torry-demo.response"
+    },
+    {
+      "label": "github-repositories",
+      "url": "https://api.github.com/search/repositories?q=paxcompiler&per_page=100",
+      "exit_code": 0,
+      "http": "200\r\nhttps://api.github.com/search/repositories?q=paxcompiler&per_page=100",
+      "error": "",
+      "bytes": 5428,
+      "sha256": "17f5ee7ac601f644ee9c8af19ee9730a82398fb7adcd8e02e34817212d66601f",
+      "local": ".local\\paxcompiler-survey-20261117\\github-repositories.response"
+    },
+    {
+      "label": "wayback-urls",
+      "url": "https://web.archive.org/cdx/search/cdx?url=paxcompiler.com%2F&matchType=domain&output=json&filter=statuscode%3A200&collapse=urlkey&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength",
+      "exit_code": 0,
+      "http": "429\r\nhttps://web.archive.org/cdx/search/cdx?url=paxcompiler.com%2F&matchType=domain&output=json&filter=statuscode%3A200&collapse=urlkey&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength",
+      "error": "",
+      "bytes": 162,
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae",
+      "local": ".local\\paxcompiler-survey-20261117\\wayback-urls.response"
+    },
+    {
+      "label": "wayback-d7",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.paxcompiler.com%2Fpaxcomp_d7.zip&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength",
+      "exit_code": 0,
+      "http": "429\r\nhttps://web.archive.org/cdx/search/cdx?url=www.paxcompiler.com%2Fpaxcomp_d7.zip&output=json&filter=statuscode%3A200&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength",
+      "error": "",
+      "bytes": 162,
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae",
+      "local": ".local\\paxcompiler-survey-20261117\\wayback-d7.response"
+    },
+    {
+      "label": "handyarchive",
+      "url": "https://www.handyarchive.com/Development/Components-Libraries/33909-paxCompiler.html",
+      "exit_code": 0,
+      "http": "200\r\nhttps://www.handyarchive.com/Development/Components-Libraries/33909-paxCompiler.html",
+      "error": "",
+      "bytes": 12430,
+      "sha256": "db8c7d8c3eb36170f3f1c6a0ac7a490d071834405f9c0132ef57512a70e2bcc6",
+      "local": ".local\\paxcompiler-survey-20261117\\handyarchive.response"
+    }
+  ]
+}
