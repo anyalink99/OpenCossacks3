@@ -18,6 +18,8 @@ state and string discovery, table recovery and verified matcher counterexamples.
 implementations, objdiff, decompify, awesome-rea and Byte Tactics at pinned revisions.
 It also assesses SA-MP-dashr's conflicting Delphi settings, resource forms and
 explicit native boundaries.
+The separate SA-MP 0.3.DL-R1 assessment adds consumer layout contracts, explicit
+unknown native entries, per-file compiler settings and shared tool backends.
 [Contributor workflow](../CONTRIBUTING.md) remains the operational authority.
 
 [Implementation plan](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md) maps all 24 IDs
@@ -140,6 +142,9 @@ Each result carries binary identity, evidence input hashes, instruction/storage
 addresses, established owner or candidate status, and analysis scope. Dynamic
 claim/acceptance observations retain their snapshot time. Indexes must reject stale
 inputs and key functions by stable identities rather than colliding short names.
+Qualify addresses by binary/module and kind (VA, RVA or file offset), retaining
+the conversion basis. Source adapters and inline helpers may have no established
+native entry; do not invent addresses or credit for them.
 Search should reuse saved analysis; it must not silently reanalyze the whole image.
 
 ### Table semantics and diagnostic regression cases
@@ -182,6 +187,17 @@ on optimization and overflow checking, while Pascal and DCU copies coexist.
 Report configuration origins, effective ordered options, unit-local directives
 and actual source/DCU resolution. Do not infer the active settings from one file
 or copy another project's profile.
+
+The SA-MP 0.3.DL-R1 project further demonstrates per-file overrides and inheritance
+resets. Items 4 and 19 must retain effective per-file/unit settings, resolved library
+inputs, pinned dependency revisions and local adaptations. A revision pin establishes
+an input identity, not its correspondence to the native executable.
+
+For item 23, extend the existing camera contract to a selected shared type and
+its actual library consumers. Compare compiled sizes, alignment and field offsets
+against independent native evidence; retain ownership and managed-lifetime rules.
+Run relevant contracts within the existing fresh batch. Assertion counts do not
+measure recovery completeness or justify extra compilation for every routine.
 
 For 9 and 19, extend `decomp/toolchain/c3/idr.py` rather than add another basic
 signature matcher. Surface KB argument/type/field evidence and, after validating

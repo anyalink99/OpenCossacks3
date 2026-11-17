@@ -48,10 +48,10 @@ The proposed record contract includes:
 
 | Record group | Required information |
 | --- | --- |
-| Identity | Schema version, native image hash, entry VA, known chunks, ownership evidence and index revision |
+| Identity | Schema version, native image/module hash, address kind and conversion basis, established entry and chunks or explicit unknown entry, ownership evidence and index revision |
 | Evidence | Provider, provider revision, input hash, relative artifact path, record offset or instruction site, observation scope |
 | Interpretation | Candidate/inferred/established status, conflicting alternatives, unresolved facts; no numeric confidence invented without calibration |
-| Source context | Candidate unit/revision, adaptations, compiler profile, resolved dependencies and known declaration-order requirements |
+| Source context | Candidate unit/revision, adaptations, effective per-file/unit compiler settings with origin/inheritance, resolved dependency revisions and known declaration-order requirements |
 | Previous attempt | Exact draft and output hashes, strict failure, first relevant divergence, attempted correction and missing fact |
 | Live observations | Accepted/installed/claim state, observation time and available snapshot identity; unavailable is distinct from unclaimed |
 | Next decision | Inspect a specific fact, use an already accepted dependency, perform a bounded probe, or defer with a reason |
@@ -91,6 +91,7 @@ archive lacks enough evidence to classify a difference, say what is missing.
 | Reachable code after an early return | Retain the branch target and tail |
 | Noncontiguous body or exception handler | Retain all independently established chunks and exceptional flow |
 | Ambiguous symbol or unresolved relocation | Retain alternatives; do not synthesize an accepted binding |
+| Equal numeric RVA in different modules, or an inline helper without an established entry | Preserve module-qualified identity or unknown entry; do not merge implementations or invent native addresses |
 | Missing/stale native, MAP or compiler output | Refuse a complete comparison and identify the missing/stale input |
 | Conflicting `.cfg`/IDE settings or source/DCU candidates | Show each origin and the actual resolution if recorded; otherwise retain uncertainty instead of guessing effective compiler settings |
 
@@ -115,6 +116,12 @@ permissions and the supporting compiled-layout evidence. Different names may be
 compatible views; equal sizes may conceal incompatible ownership or lifetime.
 Use the existing [camera contract](../decomp/toolchain/c3/camera_contract.py) as
 a design reference, without assuming every record follows its layout.
+
+For the first selected shared type, include its actual consumer declarations and
+independent expected native facts. Verify sizes, alignment and field offsets in
+the fresh batch that changes the type. The SA-MP 0.3.DL-R1 source illustrates
+consumer-side assertions for third-party structures; those assertions do not
+replace native evidence or Pascal ownership/lifetime contracts.
 
 A binding record should identify the source reference site, compiled binding,
 native target plus interior offset, target owner, installed implementation or
@@ -168,6 +175,15 @@ region using the established poisoned-input pattern where applicable. This does
 not establish independence of neighboring regions or the whole image. For an
 intentional edit, exercise the relevant source-to-EXE and behavior path and state
 the level actually tested. Opaque byte containers cannot satisfy this increment.
+
+### Shared backend behavior fixtures
+
+For a selected source-edit fixture under item 18, consider a headless entry point
+that compiles the production parser/data backend, as the SA-MP DFF tools do.
+Inventory conditional compilation differences between executable and DLL builds.
+Where Delphi crosses a C ABI, verify widths, convention, strings, ownership and
+error behavior separately. Shared source files do not prove equivalent variants;
+this fixture remains conditional on a concrete module edit or unresolved doubt.
 
 ### Orchestration and scheduling
 

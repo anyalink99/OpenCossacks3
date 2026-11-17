@@ -2,7 +2,8 @@
 
 Assessment date: 17 November 2026. Cossacks reference: `ed887f1f`, with production
 tooling from `81f0c940`. The subsequent SA-MP assessment compares with Cossacks
-`2b6e839d`. This is source inspection of seven repository snapshots,
+`2b6e839d`; the additional SA-MP 0.3.DL-R1 review compares with `aa942fec`.
+This is source inspection of eight repository snapshots,
 not a reproduction of their builds or a measured Cossacks speedup. No external
 tool was installed or executed for this assessment.
 
@@ -25,6 +26,7 @@ Paths in the findings refer to the corresponding snapshot in this table.
 | awesome-rea | `1712648131aa0744f528365b99c1453e7ca56d8a` | `README.md`, `categories/` |
 | Byte Tactics | `7538b9bbea2ebc581ab41e8a1c3c9e5991604c38` | `tools/linkcheck.py`, `globals.py`, `linkcmp.py`, `place.py`, `ctx.py`; `docs/unit-header-measurement.md` |
 | SA-MP-dashr | `e627e41ac2acd739e72e6bbea6cebb0b7e236f44` | `exgui/samp.cfg`, `samp.dof`, `samp.dpr`, Pascal/DFM files; `saco/game/address.h`, `camera.cpp`, `scripting.h` |
+| SA-MP 0.3.DL-R1 reconstruction | `a9551b1f1ff2585001f4d5c834b5410589a12e16` | `source/static_assert.h`, `menu.h`, `netstats.cpp`, `httpclient.h`, `saco.vcproj`; `.gitmodules`; `tools/dff/` |
 
 ## IDR: extend the evidence already available
 
@@ -296,6 +298,109 @@ adopting the mixed C++/Delphi build, changing Cossacks' pinned compiler, or impo
 SA-MP game code. Prioritize IDR evidence and the Byte Tactics integration audits
 ahead of further SA-MP-specific investigation unless a matching Delphi/VCL problem
 appears in an active Cossacks module. No speedup was measured.
+
+## SA-MP 0.3.DL-R1: integration contracts and explicit uncertainty
+
+This is a different target from the earlier SA-MP-dashr 0.3.7 snapshot. The
+[pinned README](https://github.com/1therealcloud/samp/blob/a9551b1f1ff2585001f4d5c834b5410589a12e16/README.md)
+claims functional/playable reconstruction while explicitly leaving substantial
+binary matching work. Neither claim was reproduced here. Its main client is C++;
+Delphi 7 is used for auxiliary GUI tooling. Legacy 0.2x source informs naming,
+organization and some reused code, so the tree is not independent recovery of
+every implementation.
+
+The tracked tree has 301 entries, including five dependency gitlinks. Inspection
+covered all 178 client `.h`/`.cpp` files and selected project/tool sources. No
+automated matching/proof harness, machine-readable native inventory generator or
+CI configuration was found among the tracked paths. The README inventory is a
+useful description, not an independently checked acceptance ledger. No dedicated
+repository license file was found; component terms require separate review before
+any proposed source copying.
+
+### Compile actual layouts at their consumers
+
+The source scan found **467 layout-assertion invocation sites across 66 files**,
+including **323 direct `offsetof` assertions**. These are lexical source counts,
+excluding the assertion macro definition, not executed tests or unique native
+facts. The typedef-based macro in `source/static_assert.h` supports an old compiler.
+
+[`source/menu.h`](https://github.com/1therealcloud/samp/blob/a9551b1f1ff2585001f4d5c834b5410589a12e16/source/menu.h)
+checks packed record sizes and individual fields while retaining unknown storage.
+[`source/netstats.cpp`](https://github.com/1therealcloud/samp/blob/a9551b1f1ff2585001f4d5c834b5410589a12e16/source/netstats.cpp)
+checks offsets in the actual consumed `RakNetStatisticsStruct`, plus the size of
+`PROCESS_MEMORY_COUNTERS`. This makes dependency layout drift visible at a use site.
+Assertions alone do not establish where their expected native values came from.
+
+For item 23, extend the existing Cossacks
+[camera contract](../decomp/toolchain/c3/camera_contract.py) to the next selected
+shared type or library boundary. Compile the real Pascal declaration and compare
+sizes, alignment and field offsets/widths with independently established native
+facts. Preserve allocation, copy/free and managed-lifetime distinctions between
+borrowed views. Attach relevant contracts to an existing fresh batch instead of
+adding another compiler cycle for every routine. This is an extension of a working
+local practice, not a reason to introduce a separate assertion framework.
+
+### Keep unknown native entries and address namespaces explicit
+
+[`source/httpclient.h`](https://github.com/1therealcloud/samp/blob/a9551b1f1ff2585001f4d5c834b5410589a12e16/source/httpclient.h)
+labels inline reference accessors as having no established standalone native
+entry. `source/dllmain.cpp` distinguishes its CRT adapter from an identified
+client entry. Archive headers similarly distinguish tool-only and legacy helpers;
+`source/textdrawselection.cpp` identifies a GTA address outside the client DLL.
+
+For items 9, 10 and 24, retain binary/module identity and address kind (VA, RVA or
+file offset), including the conversion basis. Allow source adapters and inline
+helpers without invented native entries. A callable wrapper, thunk or additional
+source name does not establish another recovered implementation or source credit.
+The pinned README also separates import thunks and uncertain shared ownership in
+its inventory; use that distinction without importing its counts into our ledger.
+
+### Resolve dependency revisions and per-file compiler settings
+
+Five gitlinks pin RakNet, curl, LZMA, ttmath and zlib. Vendored libraries, SDK inputs
+and compiler runtime remain separate provenance categories. A pinned dependency
+helps reproduce an input but does not prove it matches the original executable.
+
+[`source/saco.vcproj`](https://github.com/1therealcloud/samp/blob/a9551b1f1ff2585001f4d5c834b5410589a12e16/source/saco.vcproj)
+contains file-level inlining overrides, forced includes, security-check settings
+and inheritance resets. Therefore a project-wide compiler profile cannot describe
+every translation unit. For items 4 and 19, capture effective per-file/unit
+settings, origin and inheritance, actual resolved libraries, dependency revisions
+and local adaptations. Apply this lesson to Delphi configuration and unit-local
+directives; do not transplant the C++ flags or assume documented tool versions
+provide exact compiler identity.
+
+### Share a tested backend across command-line and GUI entry points
+
+[`tools/dff/dfftool/dfftool.vcproj`](https://github.com/1therealcloud/samp/blob/a9551b1f1ff2585001f4d5c834b5410589a12e16/tools/dff/dfftool/dfftool.vcproj)
+compiles source from the DFF DLL backend directly. The Delphi GUI declares four
+external `cdecl` functions from that DLL. The DLL build defines `KDFF_DLL`, and
+the shared sources contain conditional branches: shared files alone do not prove
+equivalent behavior between the executable and DLL variants.
+
+For items 18 and 24, a selected parser or data module could expose an owned
+headless fixture through its production backend. Verify relevant conditional
+variants and the cross-language ABI separately: widths, calling convention,
+strings, buffer ownership and errors. Use these fixtures for a concrete edit or
+boundary doubt, not as a mandatory runtime test for every byte-identical body.
+
+### Reference overlap does not supply independent corroboration
+
+Of eleven same-named Pascal GUI files shared with the earlier SA-MP snapshot,
+four are equal after CRLF-to-LF normalization and seven differ. Equality confirms
+shared content, not independent evidence or behavioral equivalence across targets.
+
+The DFF GUI also bundles `GLScene.inc`, `OpenGL12.pas`, `VectorGeometry.pas` and
+`VectorTypes.pas`. None equals a same-named candidate under Cossacks
+`decomp/recovered` or `decomp/reference/delphi7` after the same newline normalization.
+Keep these as possible version references for item 19; the scan establishes neither
+native linkage nor useful missing Cossacks source. Existing accepted GLScene
+provenance remains the stronger starting point.
+
+**Decision:** adopt the integration practices through existing packages 4, 9, 10,
+18, 19, 23 and 24. Prioritize consumer layout contracts and explicit unresolved
+bindings. Do not replace the recovery pipeline or infer a measured throughput
+gain from source completeness, assertion counts or upstream playability claims.
 
 ## Adoption order and validation
 
