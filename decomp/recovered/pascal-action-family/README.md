@@ -73,3 +73,12 @@ the documented edit-to-EXE-to-behavior path; **source-edit, CPU fixture and engi
 runtime remain pending**. The current result establishes the exact baseline only.
 
 [Proof and milestone evidence](../../experiments/action-family-20261118/README.md).
+
+The [aggregate checkpoint passed](../../experiments/action-family-20261118/RESULTS.md)
+with both fresh affected proofs,169 tooling tests and a byte-exact full EXE. Its
+explicit local route, after committing inputs and obtaining the publication-window
+resource claim, is:
+
+```powershell
+python decomp/experiments/validation-catalog-growth-125/runner.py validate --claim WINDOW_UUID --cache .local/cache310 --workers 2
+```

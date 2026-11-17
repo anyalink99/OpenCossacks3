@@ -1,0 +1,302 @@
+{
+  "schema": 2,
+  "name": "action-family-milestone",
+  "variant": "prepared-observed-v1",
+  "family": "Classes.Actions",
+  "change": "connected-family-workflow",
+  "environment": {
+    "compiler_profile": "delphi7-pinned",
+    "machine": "study-host",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "python": "3.10.22",
+    "start_head": "41b091c7b4f0d1b556c38a738213cad5a5a3a798"
+  },
+  "workload": "action-clients-routing-lifetime",
+  "execution_mode": "fresh",
+  "workers": 1,
+  "observation": "detailed",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "baseline_ledger_sha256": "8c0049acb9ee6b333b0ff2fa46c56b2278ca5d10b6d4dca7005fa4ead13bf2b8",
+  "final_ledger_sha256": "d724a397a6638c649ec6d5a15513aad45151cd8a9ddbcb59632c37c610341ef8",
+  "frozen_final_ledger": true,
+  "measurement_code_sha256": "215483a30f35c9c51ae84e5985fcefe2f2f50a3878555e2be9b398d1d9dbc5c6",
+  "started": "2026-11-17T23:06:37.227773+00:00",
+  "ended": "2026-11-17T23:44:34.069296+00:00",
+  "finished": true,
+  "wall_seconds": 2276.841523,
+  "stage_seconds": {
+    "select": 75.316189,
+    "proof": 728.564237,
+    "integrate": 120.168132,
+    "checkpoint": 1352.073073,
+    "review": 0.719892
+  },
+  "va_seconds": {},
+  "unobserved_seconds": 0.0,
+  "operations": {
+    "proof": {
+      "count": 7,
+      "seconds": 203.1571463000073,
+      "failed": 3,
+      "cache_hits": 0,
+      "cache_misses": 0
+    },
+    "checkpoint": {
+      "count": 3,
+      "seconds": 859.4280190999998,
+      "failed": 2,
+      "cache_hits": 0,
+      "cache_misses": 0
+    }
+  },
+  "interrupted_runs": [],
+  "candidates": {
+    "0042E490": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EE54": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EE60": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EEA0": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EC98": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EC64": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EC7C": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042ECD0": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EE40": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EDE4": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042ED80": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EBE8": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042EC30": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042ECDC": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    },
+    "0042ED20": {
+      "family": "Classes.Actions",
+      "source": "official-delphi7-Classes",
+      "boundary": "fixed-index-and-independent-class-slots",
+      "abi": "fresh-typed-layout-and-native-full-body"
+    }
+  },
+  "attempts": {
+    "0042E490": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EE54": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EE60": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EEA0": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EC98": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EC64": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EC7C": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042ECD0": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EE40": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EDE4": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042ED80": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EBE8": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042EC30": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042ECDC": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ],
+    "0042ED20": [
+      {
+        "outcome": "match",
+        "reason": "Acceptance-02 complete; candidate registration is retrospective at current time, not original selection timing"
+      }
+    ]
+  },
+  "candidate_metrics": {
+    "selected": 15,
+    "attempts": 15,
+    "reported_matches": 15,
+    "accepted_selected": 15,
+    "deferred": 0,
+    "selected_acceptance_rate": 1.0
+  },
+  "dependencies": {},
+  "readiness": {
+    "source-edit": {
+      "status": "pending",
+      "evidence_sha256": null
+    },
+    "cpu-fixture": {
+      "status": "pending",
+      "evidence_sha256": null
+    },
+    "engine-runtime": {
+      "status": "pending",
+      "evidence_sha256": null
+    },
+    "natural-game": {
+      "status": "pending",
+      "evidence_sha256": null
+    }
+  },
+  "usage": {},
+  "ledger": {
+    "accepted_bodies": 15,
+    "accepted_full_bytes": 718,
+    "accepted_indexed_bytes": 433,
+    "installed_bodies": 15,
+    "installed_full_bytes": 718,
+    "added_vas": [
+      "0042E490",
+      "0042EBE8",
+      "0042EC30",
+      "0042EC64",
+      "0042EC7C",
+      "0042EC98",
+      "0042ECD0",
+      "0042ECDC",
+      "0042ED20",
+      "0042ED80",
+      "0042EDE4",
+      "0042EE40",
+      "0042EE54",
+      "0042EE60",
+      "0042EEA0"
+    ]
+  },
+  "batch_scope": {
+    "selected_accepted_bodies": 15,
+    "selected_accepted_full_bytes": 718,
+    "selected_installed_bodies": 15,
+    "selected_installed_full_bytes": 718,
+    "unselected_accepted_bodies": 0,
+    "unselected_accepted_full_bytes": 0
+  },
+  "selected_installed_full_bytes_per_hour": 1135.2568783945178,
+  "accepted_full_bytes_per_hour": 1135.2568783945178,
+  "checkpoint_evidence_sha256": "d23cf395e03eff5f88217755e6deab625a06044d6c9731bd374f8a06acbbdb15",
+  "note": "Code-ledger observations, not acceptance or whole-image source accounting. Candidate membership is declared, not proof of exclusive authorship. Legacy reports may use a live final ledger. Evidence hashes are references, not validation."
+}

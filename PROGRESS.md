@@ -6,7 +6,10 @@
 Ledger: **11 078 тел /1 143 376 полных байт**, из них1 123 074 indexed и20 302 вне индекса.
 Свежие Pascal/MAP/полные CFG, ABI/layout, строгий replay и ownership пройдены.
 Source-edit/CPU fixture/engine-runtime pending; original metadata и callback consumers остаются.
-Общий checkpoint этого входного дерева pending; итог будет сохранён в отчёте milestone.
+Общий checkpoint на `fbff0421` пройден:169 tooling tests, два свежих affected proofs,
+сохранность historical inputs и полный EXE побайтно равен baseline.
+[Итоги и измерения](decomp/experiments/action-family-20261118/RESULTS.md):37m57s,
+включая ошибки и исправления; причинное ускорение не установлено.
 
 18 ноября, tooling: реализованы [наблюдение fresh carrier и finalization preflight](decomp/experiments/batch-finalization-20261118/RESULTS.md).
 16 focused tests пройдены. Пара TBasicAction прошла свежий неизменённый proof
@@ -220,7 +223,7 @@ Pascal-интервалов — **1 143 376 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
-| Action family: clients/routing/lifetime | 15 новых тел /718 байт; вместе с dispatch17 /770. Fresh source/CFG/ABI/ownership, три слоя main build | Общий checkpoint pending; source-edit/runtime pending, metadata и callback consumers остаются |
+| Action family: clients/routing/lifetime | 15 новых тел /718 байт; вместе с dispatch17 /770. Fresh source/CFG/ABI/ownership, три слоя main build | Общий checkpoint пройден; source-edit/runtime pending, metadata и callback consumers остаются |
 | [DS class/program constructors](decomp/recovered/pascal-ds-class-program-construction/README.md) | 2 полных тела /183 indexed instruction bytes с первой пробы; class108/program128, ClassKind byte96, ParentProgram108, flag6=>clear7, unchanged constructor/full CFG/ABI/replay, десять layouts и восемь refusals | Original VMT/metadata/RTL и virtual default constructors remain; scope class caller now reaches source ctor; общий checkpoint и source-edit/runtime pending |
 | [DS scope class factory](decomp/recovered/pascal-ds-scope-factories/README.md) | 1 полное тело /85 indexed instruction bytes с первой пробы; native class108/scope104, actual Byte/Flags ABI, full CFG/replay, восемь layouts и шесть refusals | Constructor51D888 separately source; default initialization/metadata remain; context argument unused, inheritance not inferred; constant161/program122 deferred, общий checkpoint и source-edit/runtime pending |
 | [DS array virtual support](decomp/recovered/pascal-ds-array-support/README.md) | 3 полных тела /295 outside-index instruction bytes; original VMT roots, full constructor/managed/ordinary CFG, strict Integer overload identity, девять layouts и девять refusals | Original metadata/RTL/element virtuals and59 display-literal bytes retained0 data credit; CreateArray Prepare call now source; общий checkpoint и source-edit/runtime pending |

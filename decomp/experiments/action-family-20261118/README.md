@@ -41,8 +41,8 @@ DLL and MAP under a unique local archive; layout evidence is saved before proof
 assertions. Failed setup attempts remain in the measurement journal. Candidate
 records were added after acceptance at their actual registration time, not
 backdated to pretend selection was instrumented. Selection before journal start
-is excluded. Final checkpoint timing, source totals and limitations will be
-recorded in RESULTS.md after the aggregate checkpoint.
+is excluded. [Completed checkpoint, timings, source totals and limitations](RESULTS.md)
+include the two later checkpoint refusals and their bounded repairs.
 
 ## Workflow boundary
 

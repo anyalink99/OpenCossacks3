@@ -1,5 +1,10 @@
 # TBasicAction event dispatch
 
+This original increment is now extended by the connected
+[client/routing/lifetime milestone](../pascal-action-family/README.md). That guide
+records the current recovered boundaries; the two dispatch bodies below remain
+unchanged and receive no additional credit.
+
 The main mixed project installs two complete official Delphi 7 Pascal methods:
 `Classes.TBasicAction.Execute` and `Update`, 26 bytes each. They use the unchanged
 shared [Classes unit](../pascal-fast-classes-103/Classes.pas); the carrier here only

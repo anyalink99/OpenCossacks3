@@ -4,7 +4,9 @@
 добавили15 тел /718 байт (433 indexed,285 outside-index). Общий carrier, реальные
 layout/ABI и независимые entry/ownership proofs прошли. FreeNotification добавлен
 как необходимая зависимость; FreeAndNil и dispatch переиспользованы без credit.
-[Milestone и измерения](../decomp/experiments/action-family-20261118/README.md).
+Общий checkpoint на `fbff0421`:169 tests, свежие affected proofs, сохранность
+исторических inputs и один побайтно точный полный EXE. Source-edit/runtime pending.
+[Milestone и измерения](../decomp/experiments/action-family-20261118/RESULTS.md).
 
 18 ноября 2026, локально: приняты и подключены 2 dispatch-метода TBasicAction,
 52 новых исходных байта. Проверены native/compiled RTTI, event offsets, callback
