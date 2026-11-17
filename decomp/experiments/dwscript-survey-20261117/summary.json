@@ -1,0 +1,985 @@
+{
+  "scope": "Source provenance research and D7 candidate probes; no installation, execution or new accepted source",
+  "inputs": [
+    {
+      "path": "decomp/game/cossacks.exe",
+      "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+    },
+    {
+      "path": "decomp/reference/native_ranges.json",
+      "sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+    },
+    {
+      "path": "decomp/experiments/script-engine-20261025/fingerprint.json",
+      "sha256": "8afa570180dca57718166ee425e9ef24f8a114dfcaced6fc691291ac17cb7ad6"
+    },
+    {
+      "path": "recovery/accepted.json",
+      "sha256": "c4e8fbb4b1d843876f4e2bac4042386993d24dcbcdf4ced94188acb82a2ad3de"
+    },
+    {
+      "path": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+      "sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562"
+    },
+    {
+      "path": "decomp/recovered/project-manifest.json",
+      "sha256": "9c184c3419f1d34926706c3d37c03a653aa39dccf24be4819f341cac8a0a339f"
+    },
+    {
+      "path": "decomp/reference/delphi_metadata.json",
+      "sha256": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874"
+    },
+    {
+      "path": "decomp/toolchain/c3/geometry_catalog.py",
+      "sha256": "b7d92a6ae32e610ee0e093c6f82850dd8e09fcf3da3609e20c93c569f692fb0e"
+    },
+    {
+      "path": "decomp/toolchain/c3/rtl_catalog.py",
+      "sha256": "72349b81713ab736ed0d1372dd25e79dab64d9f36aa752366b22d6a6cc3c92d2"
+    },
+    {
+      "path": "decomp/toolchain/c3/inventory.py",
+      "sha256": "ae8ed1b5af23e586a69a8bc4db40e069a7764d89ba45141924c72e83493b0167"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/compiled-github.json",
+      "sha256": "59ef04829da2d584d4ab7b4bf1522f044fd7547595f517072805875cae67d65d"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/compiled-sourceforge-compat-all.json",
+      "sha256": "5e503a709f23412dbbc62ae97d25b0805e1bb85d7f1b5f3dbc46f9e4b23ebca5"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/compiled-sourceforge-compat-d7.json",
+      "sha256": "ff81f82ffbb225047aecfcc8e5782b18dba52a87e20c0c0e24ceedbc6c2636ce"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/compiled-sourceforge-compat-novcl.json",
+      "sha256": "8444de019c8835d85180d1942d3b33802b48fecc7f42ece07dad0169d1833bc3"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/compiled-sourceforge-compat-v2.json",
+      "sha256": "44d7fbd59a471bd87f4967c3b261c17aa6b43dfb4a0ff2758e9faafef06e162e"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/compiled-sourceforge-compat.json",
+      "sha256": "f8f6eaf4e29cad8eb0548793df71446a0de453763b062a15348371d2b531efc2"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/compiled-sourceforge.json",
+      "sha256": "ac4939052dd3b65caf798dc0e5b3ef6a954676a44c9b3fff82e1f73e1e75aa50"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/sourceforge.json",
+      "sha256": "d86c84a684eca084c51db58fde24e94c61fb21ab6d9cd5e571b0232522d3ee09"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/github-snapshots.json",
+      "sha256": "363077b89ded2902ec0ebea929ee91be8314a8b6fc43309c97d70f24c5718206"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/all-history.json",
+      "sha256": "5de2b9cf499139373d9e5377f4eb06b675332cdbff21fa9a745ffa78db63c5a8"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/compile_probes.py",
+      "sha256": "bb7860cad6fea6857a90597adf6f57e6fbb58e2783f3cd3cc105ce6f8744b6fb"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/history_scan.py",
+      "sha256": "cc6cb8bba947018706454e4777218a0ca758f0c29d376b842e023dc3059d4065"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/summarize.py",
+      "sha256": "e2902939759576d3d1d8885b25cca70bbb6e0f944e1442c44bd2228893a53986"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/survey.py",
+      "sha256": "03474da915ff47e90c3936a65ba12a8e74f10b29b9aedc80c179640140efcdeb"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/verify.py",
+      "sha256": "3aadffd89bfb2a09d8000160d69bff28ddab300d462311cd7c8cccd7903c43b6"
+    }
+  ],
+  "sourceforge_archives": 13,
+  "github_snapshots": 34,
+  "all_history_commits": 4438,
+  "all_history_source_blobs": 13269,
+  "all_history_source_bytes": 1114358728,
+  "all_history_matches": 0,
+  "source_name_or_rare_marker_matches": 0,
+  "compile_probes": [
+    {
+      "report": "compiled-github.json",
+      "archive": "github-16125b0fba1f292b9e3ed5acd14dd149bc3a77c5.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsUtils.pas(25) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-17f4bfff7b18510a89220fbdb4f90d21ff5a39db.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-1dbf8a90329cc3f2638516e89c0668f916c1ddb9.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(53) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(56) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(59) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(62) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(65) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(68) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dwsComp.pas(27) Fatal: File not found: 'System.Classes.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-1f46f9cbd7e32ceb36b5485e7b72a35566a393c0.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-20c78e4d2f326247cb1c44b3d40ea02f2d40fd6d.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(53) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(56) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(59) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(62) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(65) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(68) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dwsComp.pas(27) Fatal: File not found: 'System.Classes.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-35619c228f60255800254bbc58c8ef2a10a6651b.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsXPlatform.pas(48) Fatal: File not found: 'IOUtils.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-40381b37f5ccad2b3fadf41b8e463e387b3dd3b1.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsComp.pas(27) Fatal: File not found: 'System.Classes.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-4789aee9303553c4f95a3e436570f80cd941c3cf.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-4b03258af306676472c8c2444d13eb29a6575791.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsXPlatform.pas(39) Fatal: File not found: 'IOUtils.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-4cc0627c4ca0051cbeab9f6f59fa94e3bc2af7cf.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsUtils.pas(25) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-525e666915262ab77fd93217fc2eeaccd0f4358f.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-5fbc25a93da0165ea5a41d22dcbdf4e2befe66a9.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsXPlatform.pas(39) Fatal: File not found: 'IOUtils.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-620b3f303b818def158912d725a050f2961a2f1a.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsUtils.pas(25) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-62e39630fa724b4953f386f36c03f33622777bea.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-6693569415bff57e5ec9a46b98738618add5a866.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsComp.pas(27) Fatal: File not found: 'System.Classes.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-66e3bb7b3ba1309b1a05da3c81e55f7550a3a40e.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(41) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsSymbols.pas(26) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-69b5c13187f92ad3233a6179a775bb4f28367a0c.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-71a40e6e266c534a702516f251aef339eebe03f4.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsXPlatform.pas(48) Fatal: File not found: 'IOUtils.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-840640fbba532fef047afc32d27da2e3282a61f7.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsComp.pas(27) Fatal: File not found: 'System.Classes.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-9660ff65a62489db4a6ef0851df84a49955dc507.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-9c1da91c8dc8996dc64597c79eb3ee52c3f8356e.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-a6c892d6d3eae27be8a4fc239e89aeb994c5dcf1.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsUtils.pas(26) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-a8ee970e38994c6eb1cc93b15cf74cce91f7c1de.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsXPlatform.pas(48) Fatal: File not found: 'IOUtils.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-b8151830237929125855a65d443e8f5bcc95d56a.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsUtils.pas(25) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-bf42a3250ac25174a52be4f18a079125a1a30ca9.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsUtils.pas(25) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-bfe5cbb44966f95e6784eab289b972f97261c705.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-d280ca06ba4ad8ca1f3340962f424082764673e3.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsSymbols.pas(26) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-d33d717cde075bfb472455b81928fe59aa1fa248.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dwsUtils.pas(60) Error: ',' or ':' expected but identifier 'FList' found",
+        "source\\Source\\dwsUtils.pas(62) Error: 'END' expected but 'PROCEDURE' found",
+        "source\\Source\\dwsUtils.pas(65) Error: Unknown directive: 'public'",
+        "source\\Source\\dwsUtils.pas(66) Error: Unknown directive: 'FCount'",
+        "source\\Source\\dwsUtils.pas(82) Error: 'IMPLEMENTATION' expected but ';' found",
+        "source\\Source\\dwsUtils.pas(92) Error: Undeclared identifier: 'T'",
+        "source\\Source\\dwsUtils.pas(94) Error: Unknown directive: 'virtual'",
+        "source\\Source\\dwsUtils.pas(96) Error: Unknown directive: 'public'",
+        "source\\Source\\dwsUtils.pas(101) Error: Declaration expected but 'PROPERTY' found",
+        "source\\Source\\dwsUtils.pas(108) Error: Declaration expected but identifier 'TSimpleStack' found",
+        "source\\Source\\dwsUtils.pas(117) Error: Unknown directive: 'public'",
+        "source\\Source\\dwsUtils.pas(121) Error: Declaration expected but 'PROPERTY' found",
+        "source\\Source\\dwsUtils.pas(122) Error: '=' expected but ']' found",
+        "source\\Source\\dwsUtils.pas(122) Error: '=' expected but identifier 'GetItems' found",
+        "source\\Source\\dwsUtils.pas(122) Error: '=' expected but identifier 'SetItems' found",
+        "source\\Source\\dwsUtils.pas(123) Error: Declaration expected but 'PROPERTY' found",
+        "source\\Source\\dwsUtils.pas(134) Error: Local class, interface or object types not allowed",
+        "source\\Source\\dwsUtils.pas(157) Error: Method 'ToString' not found in base class",
+        "source\\Source\\dwsUtils.pas(176) Error: ';' expected but 'IMPLEMENTATION' found",
+        "source\\Source\\dwsUtils.pas(142) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.GetSize'",
+        "source\\Source\\dwsUtils.pas(144) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.AllocateCurrentBlock'",
+        "source\\Source\\dwsUtils.pas(145) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.FreeBlocks'",
+        "source\\Source\\dwsUtils.pas(148) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.Create'",
+        "source\\Source\\dwsUtils.pas(149) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.Destroy'",
+        "source\\Source\\dwsUtils.pas(151) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.Seek'",
+        "source\\Source\\dwsUtils.pas(152) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.Read'",
+        "source\\Source\\dwsUtils.pas(153) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.Write'",
+        "source\\Source\\dwsUtils.pas(155) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.WriteString'",
+        "source\\Source\\dwsUtils.pas(157) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.ToString'",
+        "source\\Source\\dwsUtils.pas(159) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.Clear'",
+        "source\\Source\\dwsUtils.pas(161) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.StoreData'",
+        "source\\Source\\dwsUtils.pas(162) Error: Unsatisfied forward or external declaration: 'TWriteOnlyBlockStream.StoreData'",
+        "source\\Source\\dwsUtils.pas(176) Error: ';' expected but 'IMPLEMENTATION' found",
+        "source\\Source\\dwsUtils.pas(42) Error: Unsatisfied forward or external declaration: 'TVarRecArrayContainer.Create'",
+        "source\\Source\\dwsUtils.pas(43) Error: Unsatisfied forward or external declaration: 'TVarRecArrayContainer.Create'",
+        "source\\Source\\dwsUtils.pas(45) Error: Unsatisfied forward or external declaration: 'TVarRecArrayContainer.Add'",
+        "source\\Source\\dwsUtils.pas(46) Error: Unsatisfied forward or external declaration: 'TVarRecArrayContainer.AddBoolean'",
+        "source\\Source\\dwsUtils.pas(47) Error: Unsatisfied forward or external declaration: 'TVarRecArrayContainer.AddInteger'",
+        "source\\Source\\dwsUtils.pas(48) Error: Unsatisfied forward or external declaration: 'TVarRecArrayContainer.AddFloat'",
+        "source\\Source\\dwsUtils.pas(49) Error: Unsatisfied forward or external declaration: 'TVarRecArrayContainer.AddString'",
+        "source\\Source\\dwsUtils.pas(62) Error: Unsatisfied forward or external declaration: 'RaiseIndexOutOfBounds'",
+        "source\\Source\\dwsUtils.pas(63) Error: Unsatisfied forward or external declaration: 'GetList'",
+        "source\\Source\\dwsUtils.pas(71) Error: Unsatisfied forward or external declaration: 'Free'",
+        "source\\Source\\dwsUtils.pas(72) Error: Unsatisfied forward or external declaration: 'Clean'",
+        "source\\Source\\dwsUtils.pas(73) Error: Unsatisfied forward or external declaration: 'Clear'",
+        "source\\Source\\dwsUtils.pas(74) Error: Unsatisfied forward or external declaration: 'Add'",
+        "source\\Source\\dwsUtils.pas(75) Error: Unsatisfied forward or external declaration: 'Assign'",
+        "source\\Source\\dwsUtils.pas(76) Error: Unsatisfied forward or external declaration: 'IndexOf'",
+        "source\\Source\\dwsUtils.pas(77) Error: Unsatisfied forward or external declaration: 'Remove'",
+        "source\\Source\\dwsUtils.pas(78) Error: Unsatisfied forward or external declaration: 'Delete'",
+        "source\\Source\\dwsUtils.pas(79) Error: Unsatisfied forward or external declaration: 'Insert'",
+        "source\\Source\\dwsUtils.pas(80) Error: Unsatisfied forward or external declaration: 'Move'",
+        "source\\Source\\dwsUtils.pas(81) Error: Unsatisfied forward or external declaration: 'Exchange'",
+        "source\\Source\\dwsStack.pas(25) Fatal: Could not compile used unit 'dwsUtils.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-e9a5561373bab667c00695925cb161c3f9ace3ee.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-e9b25926951e7f39d302270fd940136b01742735.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsUtils.pas(26) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-ea65c264681ba90b9d1fca1a515af6715baa665a.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(45) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsCompiler.pas(27) Fatal: File not found: 'System.Math.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-f66c04b2b6c34e4c753f62169cfd56dd47207257.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(53) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(56) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(59) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(62) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(65) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dws.inc(68) Error: $IFEND expected but $ENDIF found",
+        "source\\Source\\dwsComp.pas(27) Fatal: File not found: 'System.Classes.dcu'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-f8825923e0a43099bbd6135fd1bf1427fbd0b795.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsUtils.pas(25) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-github.json",
+      "archive": "github-fb99ed8c002a96ab00bf303cf530624b77ae0d2c.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws.inc(43) Error: Invalid compiler directive: 'RTTI'",
+        "source\\Source\\dwsSymbols.pas(26) Fatal: Could not compile used unit 'dwsStrings.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat-all.json",
+      "archive": "dws161src.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\CompLib.pas(931) Error: Undeclared identifier: 'TMethod'",
+        "source\\CompLib.pas(932) Error: ';' expected but 'BEGIN' found",
+        "source\\CompLib.pas(933) Error: Missing operator or semicolon",
+        "source\\CompLib.pas(933) Error: Incompatible types: 'String' and 'Pointer'",
+        "source\\CompLib.pas(935) Error: Missing operator or semicolon",
+        "source\\CompLib.pas(937) Error: Missing operator or semicolon",
+        "source\\CompLib.pas(938) Error: There is no overloaded version of 'SetMethodProp' that can be called with these arguments",
+        "source\\dwsComp.pas(572) Fatal: Could not compile used unit 'CompLib.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat-all.json",
+      "archive": "dws2l10.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws2Symbols.pas(1195) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Exprs.pas(34) Fatal: Could not compile used unit 'dws2Symbols.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat-all.json",
+      "archive": "dws2s10.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws2Symbols.pas(1195) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Exprs.pas(34) Fatal: Could not compile used unit 'dws2Symbols.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat-d7.json",
+      "archive": "dws161src.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "Error: File not found: 'Buttons.res'",
+        "Error: File not found: 'ExtDlgs.res'",
+        "Error: File not found: 'Controls.res'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat-d7.json",
+      "archive": "dws2l10.zip",
+      "compiler_exit_code": 0,
+      "symbols": 511,
+      "literal_symbols": 25,
+      "max_literal_bytes": 10,
+      "structural_symbols": 55,
+      "max_structural_bytes": 74,
+      "script_window_max_structural_bytes": 59
+    },
+    {
+      "report": "compiled-sourceforge-compat-d7.json",
+      "archive": "dws2s10.zip",
+      "compiler_exit_code": 0,
+      "symbols": 511,
+      "literal_symbols": 25,
+      "max_literal_bytes": 10,
+      "structural_symbols": 55,
+      "max_structural_bytes": 74,
+      "script_window_max_structural_bytes": 59
+    },
+    {
+      "report": "compiled-sourceforge-compat-novcl.json",
+      "archive": "dws161src.zip",
+      "compiler_exit_code": 0,
+      "symbols": 137,
+      "literal_symbols": 4,
+      "max_literal_bytes": 4,
+      "structural_symbols": 10,
+      "max_structural_bytes": 74,
+      "script_window_max_structural_bytes": 59
+    },
+    {
+      "report": "compiled-sourceforge-compat-v2.json",
+      "archive": "dws161src.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\CompLib.pas(931) Error: Undeclared identifier: 'TMethod'",
+        "source\\CompLib.pas(932) Error: ';' expected but 'BEGIN' found",
+        "source\\CompLib.pas(933) Error: Missing operator or semicolon",
+        "source\\CompLib.pas(933) Error: Incompatible types: 'String' and 'Pointer'",
+        "source\\CompLib.pas(935) Error: Missing operator or semicolon",
+        "source\\CompLib.pas(937) Error: Missing operator or semicolon",
+        "source\\CompLib.pas(938) Error: There is no overloaded version of 'SetMethodProp' that can be called with these arguments",
+        "source\\CompLib.pas(1003) Error: Undeclared identifier: 'varToStr'",
+        "source\\CompLib.pas(1100) Error: Undeclared identifier: 'VarType'",
+        "source\\CompLib.pas(1119) Error: Undeclared identifier: 'VarToStr'",
+        "source\\CompLib.pas(1120) Error: There is no overloaded version of 'SetSetProp' that can be called with these arguments",
+        "source\\CompLib.pas(1132) Error: There is no overloaded version of 'SetStrProp' that can be called with these arguments",
+        "source\\CompLib.pas(1736) Error: Undeclared identifier: 'VarType'",
+        "source\\CompLib.pas(1818) Error: Undeclared identifier: 'varType'",
+        "source\\CompLib.pas(1936) Error: Undeclared identifier: 'VarToStr'",
+        "source\\dwsComp.pas(572) Fatal: Could not compile used unit 'CompLib.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat-v2.json",
+      "archive": "dws2l10.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws2Comp.pas(642) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Comp.pas(649) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Comp.pas(870) Error: Undeclared identifier: 'VarToStr'",
+        "DwsProbe.dpr(2) Fatal: Could not compile used unit 'dws2Comp.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat-v2.json",
+      "archive": "dws2s10.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws2Comp.pas(642) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Comp.pas(649) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Comp.pas(870) Error: Undeclared identifier: 'VarToStr'",
+        "DwsProbe.dpr(2) Fatal: Could not compile used unit 'dws2Comp.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat.json",
+      "archive": "dws161src.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\dwsUtilsLib.pas(425) Error: Undeclared identifier: 'VarType'",
+        "source\\CompLib.pas(37) Fatal: Could not compile used unit 'DwsUtilsLib.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat.json",
+      "archive": "dws2l10.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws2Compiler.pas(2692) Error: Undeclared identifier: 'VarAsType'",
+        "source\\Source\\dws2Compiler.pas(2696) Error: Undeclared identifier: 'Unassigned'",
+        "source\\Source\\dws2Compiler.pas(2791) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Comp.pas(37) Fatal: Could not compile used unit 'dws2Compiler.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge-compat.json",
+      "archive": "dws2s10.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws2Compiler.pas(2692) Error: Undeclared identifier: 'VarAsType'",
+        "source\\Source\\dws2Compiler.pas(2696) Error: Undeclared identifier: 'Unassigned'",
+        "source\\Source\\dws2Compiler.pas(2791) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Comp.pas(37) Fatal: Could not compile used unit 'dws2Compiler.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge.json",
+      "archive": "dws161src.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\dwsFunctions.pas(239) Error: Undeclared identifier: 'VarArrayCreate'",
+        "source\\dwsFunctions.pas(275) Error: Undeclared identifier: 'VarArrayHighBound'",
+        "source\\dwsFunctions.pas(296) Error: Undeclared identifier: 'VarToStr'",
+        "source\\dwsFunctions.pas(524) Error: Undeclared identifier: 'VarType'",
+        "source\\dwsFunctions.pas(543) Error: Undeclared identifier: 'VarType'",
+        "source\\dwsFunctions.pas(562) Error: Undeclared identifier: 'VarType'",
+        "source\\dwsComp.pas(570) Fatal: Could not compile used unit 'dwsFunctions.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge.json",
+      "archive": "dws2l10.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws2Symbols.pas(1195) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Exprs.pas(34) Fatal: Could not compile used unit 'dws2Symbols.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge.json",
+      "archive": "dws2s10.zip",
+      "compiler_exit_code": 1,
+      "errors": [
+        "source\\Source\\dws2Symbols.pas(1195) Error: Undeclared identifier: 'VarToStr'",
+        "source\\Source\\dws2Exprs.pas(34) Fatal: Could not compile used unit 'dws2Symbols.pas'"
+      ]
+    },
+    {
+      "report": "compiled-sourceforge.json",
+      "archive": "dws2src11.zip",
+      "compiler_exit_code": 0,
+      "symbols": 594,
+      "literal_symbols": 28,
+      "max_literal_bytes": 10,
+      "structural_symbols": 61,
+      "max_structural_bytes": 74,
+      "script_window_max_structural_bytes": 59
+    },
+    {
+      "report": "compiled-sourceforge.json",
+      "archive": "dws2src12-20030116.zip",
+      "compiler_exit_code": 0,
+      "symbols": 586,
+      "literal_symbols": 29,
+      "max_literal_bytes": 10,
+      "structural_symbols": 69,
+      "max_structural_bytes": 74,
+      "script_window_max_structural_bytes": 59
+    },
+    {
+      "report": "compiled-sourceforge.json",
+      "archive": "dws2src20-20030501.zip",
+      "compiler_exit_code": 0,
+      "symbols": 984,
+      "literal_symbols": 40,
+      "max_literal_bytes": 10,
+      "structural_symbols": 95,
+      "max_structural_bytes": 64,
+      "script_window_max_structural_bytes": 59
+    },
+    {
+      "report": "compiled-sourceforge.json",
+      "archive": "dws2src20-20030503.zip",
+      "compiler_exit_code": 0,
+      "symbols": 984,
+      "literal_symbols": 40,
+      "max_literal_bytes": 10,
+      "structural_symbols": 95,
+      "max_structural_bytes": 64,
+      "script_window_max_structural_bytes": 59
+    },
+    {
+      "report": "compiled-sourceforge.json",
+      "archive": "dws2src20-20030907.zip",
+      "compiler_exit_code": 0,
+      "symbols": 1040,
+      "literal_symbols": 46,
+      "max_literal_bytes": 10,
+      "structural_symbols": 102,
+      "max_structural_bytes": 64,
+      "script_window_max_structural_bytes": 59
+    }
+  ],
+  "structural_examples": [
+    {
+      "source_symbol": "dws2Comp.TDelphiWebScriptII.GetVersion",
+      "native_address": "0052F5C8",
+      "size": 17,
+      "possible_native_addresses": 126,
+      "probe_references": [
+        {
+          "kind": "image_immediate",
+          "offset": 6,
+          "operand_width": 4,
+          "target": 4541856
+        },
+        {
+          "kind": "direct_call",
+          "offset": 11,
+          "operand_width": 4,
+          "target": 4210500
+        }
+      ],
+      "native_references": [
+        {
+          "kind": "image_immediate",
+          "offset": 6,
+          "operand_width": 4,
+          "target": 5436900
+        },
+        {
+          "kind": "direct_call",
+          "offset": 11,
+          "operand_width": 4,
+          "target": 4215892
+        }
+      ],
+      "already_accepted": false,
+      "probe_literal": "2.0.beta.1",
+      "native_literal": "x64 Compiler"
+    },
+    {
+      "source_symbol": "dws2Symbols.TSymbol.GetCaption",
+      "native_address": "0051FFFC",
+      "size": 19,
+      "possible_native_addresses": 1,
+      "probe_references": [
+        {
+          "kind": "direct_call",
+          "offset": 12,
+          "operand_width": 4,
+          "target": 4210500
+        }
+      ],
+      "native_references": [
+        {
+          "kind": "direct_call",
+          "offset": 12,
+          "operand_width": 4,
+          "target": 4215892
+        }
+      ],
+      "already_accepted": true
+    },
+    {
+      "source_symbol": "dws2Tokenizer.TState.Create",
+      "native_address": "0052250C",
+      "size": 59,
+      "possible_native_addresses": 7,
+      "probe_references": [
+        {
+          "kind": "direct_call",
+          "offset": 10,
+          "operand_width": 4,
+          "target": 4207580
+        },
+        {
+          "kind": "image_memory",
+          "offset": 21,
+          "operand_width": 4,
+          "target": 4285212
+        },
+        {
+          "kind": "direct_call",
+          "offset": 26,
+          "operand_width": 4,
+          "target": 4206752
+        },
+        {
+          "kind": "direct_call",
+          "offset": 40,
+          "operand_width": 4,
+          "target": 4207668
+        }
+      ],
+      "native_references": [
+        {
+          "kind": "direct_call",
+          "offset": 10,
+          "operand_width": 4,
+          "target": 4212972
+        },
+        {
+          "kind": "image_memory",
+          "offset": 21,
+          "operand_width": 4,
+          "target": 5337364
+        },
+        {
+          "kind": "direct_call",
+          "offset": 26,
+          "operand_width": 4,
+          "target": 5337796
+        },
+        {
+          "kind": "direct_call",
+          "offset": 40,
+          "operand_width": 4,
+          "target": 4213060
+        }
+      ],
+      "already_accepted": false,
+      "source_constructed_class": "TList",
+      "native_constructed_class": "TDSList",
+      "native_constructed_class_parent": "TPersistentObjectList",
+      "reason": "Masked constructor target denotes a different independently named class; no callee/type identity"
+    },
+    {
+      "source_symbol": "dws2Comp.Tdws2EmptyUnit.Destroy",
+      "native_address": "0051934C",
+      "size": 45,
+      "possible_native_addresses": 1,
+      "probe_references": [
+        {
+          "kind": "direct_call",
+          "offset": 3,
+          "operand_width": 4,
+          "target": 4207684
+        },
+        {
+          "kind": "direct_call",
+          "offset": 19,
+          "operand_width": 4,
+          "target": 4313076
+        },
+        {
+          "kind": "direct_call",
+          "offset": 27,
+          "operand_width": 4,
+          "target": 4206800
+        },
+        {
+          "kind": "direct_call",
+          "offset": 38,
+          "operand_width": 4,
+          "target": 4207660
+        }
+      ],
+      "native_references": [
+        {
+          "kind": "direct_call",
+          "offset": 3,
+          "operand_width": 4,
+          "target": 4213076
+        },
+        {
+          "kind": "direct_call",
+          "offset": 19,
+          "operand_width": 4,
+          "target": 5373848
+        },
+        {
+          "kind": "direct_call",
+          "offset": 27,
+          "operand_width": 4,
+          "target": 9036212
+        },
+        {
+          "kind": "direct_call",
+          "offset": 38,
+          "operand_width": 4,
+          "target": 4213052
+        }
+      ],
+      "already_accepted": true
+    }
+  ],
+  "architecture_examples": [
+    {
+      "archive": "github-a8ee970e38994c6eb1cc93b15cf74cce91f7c1de.zip",
+      "source": "Source/dwsTokenizer.pas",
+      "sha256": "7b249d73a8739b092dc76be80a1c8f84e7d57f5b00a7290ce590d6e8e39735ad",
+      "line": 77,
+      "excerpt": "function ToStr : UnicodeString; overload; inline;"
+    },
+    {
+      "archive": "github-a8ee970e38994c6eb1cc93b15cf74cce91f7c1de.zip",
+      "source": "Source/jitter/dwsJITx86.pas",
+      "sha256": "119473df3a3ff7f45905729b68762623d0e135079c58617d2402a2c9776fd989",
+      "line": 114,
+      "excerpt": "TdwsJITx86 = class (TdwsJIT)"
+    },
+    {
+      "archive": "github-16125b0fba1f292b9e3ed5acd14dd149bc3a77c5.zip",
+      "source": "Source/dwsTokenizer.pas",
+      "sha256": "5613113727e42131d12dd4b6f7f48af834c03250aa9b855fb3d51b9714b49636",
+      "line": 77,
+      "excerpt": "function ToStr : UnicodeString; overload; inline;"
+    },
+    {
+      "archive": "github-16125b0fba1f292b9e3ed5acd14dd149bc3a77c5.zip",
+      "source": "Source/jitter/dwsJITx86.pas",
+      "sha256": "e60adb6b295343487560e0dbd9fafa74cc812b24b54e52de9963a2a782fa6ce5",
+      "line": 114,
+      "excerpt": "TdwsJITx86 = class (TdwsJIT)"
+    },
+    {
+      "archive": "github-4cc0627c4ca0051cbeab9f6f59fa94e3bc2af7cf.zip",
+      "source": "Source/dwsTokenizer.pas",
+      "sha256": "5462748e4137c55382c372fcf8d72b72f3f90180eb9cd57ef02922b2d74c8888",
+      "line": 79,
+      "excerpt": "function ToStr : UnicodeString; overload; inline;"
+    },
+    {
+      "archive": "github-4cc0627c4ca0051cbeab9f6f59fa94e3bc2af7cf.zip",
+      "source": "Source/jitter/dwsJITx86.pas",
+      "sha256": "19feb9fd8b35fe872e8f027f6db33c55ed9fba5666627dc3be47fdf9a130f601",
+      "line": 114,
+      "excerpt": "TdwsJITx86 = class (TdwsJIT)"
+    }
+  ],
+  "new_accepted_bytes": 0,
+  "closest_identified_version": null
+}

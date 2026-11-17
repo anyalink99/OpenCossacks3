@@ -1,0 +1,3185 @@
+{
+  "scope": "D7 constructor-retention probes, no execution; matches are candidates only; original source unmodified",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "candidates": [
+    {
+      "archive": "dws161src.zip",
+      "archive_sha256": "44437dabf566f30c39240d1cc0c501e2effbb4a71a85615497975997b3f5117c",
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "dpr": "library DwsProbe;\nuses dwsComp;\nfunction CreateScript: Pointer;\nbegin\nResult := TDelphiWebScript.Create(nil);\nend;\nexports CreateScript;\nbegin end.\n",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-DDWS_NO_VCL",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\ClassWrapper;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\files;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\IBO;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\ISAPI;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\ISAPI\\DLL;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\ClassWrapper;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\files;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\IBO;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\ISAPI;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\source\\ISAPI\\DLL;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-NC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl",
+        "-EC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl",
+        "C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-novcl\\DwsProbe.dpr"
+      ],
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n\rsource\\dwsComp.pas(855) Warning: Variable 'I' might not have been initialized\r\n\rsource\\dwsComp.pas(855) Warning: Variable 'C' might not have been initialized\r\n\rsource\\dwsComp.pas(934) Warning: Variable 'I' might not have been initialized\r\n\rsource\\dwsComp.pas(934) Warning: Variable 'C' might not have been initialized\r\n5639 lines, 0.06 seconds, 148544 bytes code, 4573 bytes data.\r\n",
+      "compatibility_patches": [
+        {
+          "path": "CompLib.pas",
+          "before_sha256": "b6f8140dbc198d8d31382a4986ad88a4c93da4735718529b8bc39fad3a8d4f12",
+          "after_sha256": "e6d9b7831f667f14ac0a53c439b7f7659c77ad252e31894d737e64126a9a4d29",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "dwsComp.pas",
+          "before_sha256": "4818a063a74187ca635112c73a0e9a641feee6629b390b288b5db46214b9f9da",
+          "after_sha256": "d886c09bb35c0c39ec6aa02ff9acfee35fd93141a7f2f40ca5bf838fbf53cfc6",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "dwsFunctions.pas",
+          "before_sha256": "0803eab247583b3b3e8d86624da09cd570de176ed1a83d3178f19176e2e79979",
+          "after_sha256": "bf44667d1a2c5784667ae5ae2080762fef53a7ccfb4ef8bdbacc35f3584ce578",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "dwsPComp.pas",
+          "before_sha256": "12badea65015320540efd7e45bc42e807d1dc6f0b294cab4ee8480bb9d2c462f",
+          "after_sha256": "3ecfaec6f16230d603fc95ffcec7e36e4cc21ee18c3cabd77c7aca0daddbc9c6",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "dwsUtilsLib.pas",
+          "before_sha256": "096773131f763c58c736edee232ac88d665e8d8fc4a8bb525e1390ea94397dc3",
+          "after_sha256": "b445016d209dd421ae6786feda84b7ddbf70a59b094b057ea3a446f21bcfd880",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "ClassWrapper\\dwsWrapperManager.pas",
+          "before_sha256": "ac4fe8159ad5e09d7fa9cdc0c8fa225b8ff4aee5e0ed6f829e3c12af3abd327e",
+          "after_sha256": "b731c113f937b82c0fb8ecc6da2e82e1ea040a4ed4ce0b59fc53b42a7c2d175a",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "ClassWrapper\\FormLoader.pas",
+          "before_sha256": "84f824dbdc81dd08c32427ec7d2fe8312fa8558626cf1c3b22e69bb0af754266",
+          "after_sha256": "1095733aa9bdc71e41112b65b91fdf6fcf746c974b43b29138b240cdcfb2a71d",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "ClassWrapper\\TCollectionWrapper.pas",
+          "before_sha256": "20269e0d21743a8da3c49021826d5634a707e1524e03527860b6893728e7e14e",
+          "after_sha256": "c3970a59c7ea59bf7cefa960acaea99b8be855d259165977c9183051b02aeb72",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "ClassWrapper\\TDBWrapper.pas",
+          "before_sha256": "951711456c0ffc4590b37ff627ee9a8e6a0db010d6ad326a8ecdd51c087e4f4e",
+          "after_sha256": "5d638e81f15da79a0ee59fb68e2eb048cfbe5a76f7d24401e6fda55e0c388aa9",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "ClassWrapper\\TStringsWrapper.pas",
+          "before_sha256": "eb1d36cbd155364ac1f076b0b1bfeb14cd78bde4e11154d1ebc0a03c348d36a4",
+          "after_sha256": "1ccc08e4004c9cfc0d31385e8a8dabca37330ae92a7aa27fb0ead3cb4f8c6f7e",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "demos\\IDE\\ScriptDemoDebug.pas",
+          "before_sha256": "bcfa77afc4162e9728e1c6e851d9a8f3826177a385b55a6aa05a5a33ed63f7f9",
+          "after_sha256": "c2ed73ad131d560df7c9949b8ec68d448ab1bd54b33549270db6aff7b3b832f3",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "demos\\IDE\\ScriptDemoTree.pas",
+          "before_sha256": "bdf337201ad546361a597088063ca9498b1983e41162f8195e3c9b7fce4e2c5a",
+          "after_sha256": "1c3eb434613aa3853bddec23d1b266d365fd5061ec43f11febe2f7de64d3b294",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "demos\\IDE\\ScriptDemoVar.pas",
+          "before_sha256": "414ef9d59177793adf05af8d2c6bede142cfeadd8482eb456a0f4bca0173e2b2",
+          "after_sha256": "01ab62b66e7466df9955b270cc4cfa1fcc52ad76a8bfdee364587f942946c1b5",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "demos\\IDE\\ScriptDemoWin.pas",
+          "before_sha256": "54c965ec7664ac7dcc7430d232780c0c6a1652edf842ef74b9769765962c4a0d",
+          "after_sha256": "0893bc5d5a173eadf8254e8be32742ab97c18be3890c3a4b1c2d7ad74abd79da",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "CompLib.pas",
+          "before_sha256": "e6d9b7831f667f14ac0a53c439b7f7659c77ad252e31894d737e64126a9a4d29",
+          "after_sha256": "a862da0d36f396ca656500d92fd16534e589d383c9e1849dfdd07597bd1b62f5",
+          "change": "Delphi 7 System.TMethod qualification"
+        }
+      ],
+      "probe_sha256": "e2c08b51b1a7a37eb8ebfc3daec7dee9bc8f2b50e87387f2061933ef5ed5a354",
+      "map_sha256": "bf8c84189b858e474d0f1ea48e76e957bd3f1888b16053a0cd354f896f09c95f",
+      "linked_symbols": 137,
+      "literal": [
+        {
+          "symbol": "dwsTokenizer.TState.SetElse",
+          "probe_address": 4314076,
+          "matches": [
+            {
+              "size": 4,
+              "native_addresses": [
+                9162668
+              ],
+              "code_sha256": "bf253b97f296f935beaebdf9a40bcbbdcaabdcdb22cadec97da85fdf7bb6e358"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "dwsComp.TDelphiWebScript.GetActiveOutput",
+          "probe_address": 4343844,
+          "matches": [
+            {
+              "size": 4,
+              "native_addresses": [
+                4763052,
+                5153820,
+                5186096,
+                5848388
+              ],
+              "code_sha256": "b1f78350364b7ae92562dc63780855a9489afb11af33f4f82a0cfec8d5e39459"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "dwsComp.TDelphiWebScript.SetVersion",
+          "probe_address": 4344392,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "dwsComp.TDataItem.Clear",
+          "probe_address": 4345360,
+          "matches": [
+            {
+              "size": 1,
+              "native_addresses": [
+                4212696,
+                4212700,
+                4212704,
+                4231108,
+                4345888,
+                4347780,
+                4350168,
+                4402384,
+                4407232,
+                4768424,
+                4776848,
+                4787260,
+                4986296,
+                4998376,
+                5020172,
+                5031416,
+                5032784,
+                5032788,
+                5032796,
+                5068132,
+                5115732,
+                5522540,
+                5609168,
+                5729796,
+                5843892,
+                6006544,
+                6006548,
+                6008176,
+                6117096,
+                6270232,
+                6271868,
+                6271872,
+                6271876,
+                7475760,
+                7520448,
+                7565540,
+                7565544,
+                7565548,
+                7610476,
+                7611084,
+                7621368,
+                7737612,
+                7737616,
+                7983648,
+                8169248,
+                8312516,
+                8717928,
+                8822428,
+                8980560,
+                8983332,
+                9033832,
+                9033836,
+                9247852,
+                4350164,
+                4350232,
+                4350236,
+                4353880,
+                4354240,
+                4354604,
+                4357348,
+                4384720,
+                4384748,
+                4384756,
+                4384796,
+                4384964,
+                4385836,
+                4386172,
+                4386216,
+                4408560,
+                4412776,
+                4414824,
+                4428004,
+                4441420,
+                4441424,
+                4504488,
+                4506076,
+                4506420,
+                4573312,
+                4579676,
+                4634604,
+                4635000,
+                4653520,
+                4653524,
+                4653528,
+                4653532,
+                4653536,
+                4653540,
+                4653544,
+                4653548,
+                4653552,
+                4653556,
+                4653560,
+                4653564,
+                4672228,
+                4675696,
+                4684256,
+                4755596,
+                4755608,
+                4771256,
+                4787856,
+                4798128,
+                4800836,
+                4999036,
+                5031712,
+                5031716,
+                5031812,
+                5031824,
+                5032780,
+                5032792,
+                5032800,
+                5032804,
+                5057456,
+                5057460,
+                5058800,
+                5153060,
+                5153360,
+                5153520,
+                5153544,
+                5158540,
+                5158544,
+                5158888,
+                5268244,
+                5268248,
+                5322084,
+                5322476,
+                5333040,
+                5333044,
+                5333048,
+                5333448,
+                5334416,
+                5334436,
+                5335676,
+                5360760,
+                5513580,
+                5579896,
+                5598420,
+                5633172,
+                5667436,
+                5667440,
+                5708260,
+                5709620,
+                5746932,
+                5848356,
+                5848384,
+                5943416,
+                5944128,
+                5972164,
+                5972168,
+                5972172,
+                5972176,
+                6198016,
+                6202652,
+                6202788,
+                6202796,
+                6254008,
+                6314324,
+                6418432,
+                7614108,
+                7774388,
+                7778244,
+                7999568,
+                8323288,
+                8359972,
+                8388280,
+                8401872,
+                8721216,
+                8819284,
+                8819288,
+                8819292,
+                8819296,
+                8830856,
+                8931472,
+                8931556,
+                9030780,
+                9037140,
+                9054968,
+                9055040,
+                9066228,
+                9119960,
+                9208144,
+                9271668,
+                9272208,
+                9272580,
+                9334872
+              ],
+              "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+            }
+          ],
+          "ambiguous": true
+        }
+      ],
+      "structural": [
+        {
+          "symbol": "dwsErrors.TMsgs.Create",
+          "probe_address": 4311556,
+          "size": 74,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 10,
+              "operand_width": 4,
+              "target": 4207232
+            },
+            {
+              "kind": "image_memory",
+              "offset": 21,
+              "operand_width": 4,
+              "target": 4283772
+            },
+            {
+              "kind": "direct_call",
+              "offset": 26,
+              "operand_width": 4,
+              "target": 4206432
+            },
+            {
+              "kind": "image_memory",
+              "offset": 36,
+              "operand_width": 4,
+              "target": 4283068
+            },
+            {
+              "kind": "direct_call",
+              "offset": 41,
+              "operand_width": 4,
+              "target": 4206432
+            },
+            {
+              "kind": "direct_call",
+              "offset": 55,
+              "operand_width": 4,
+              "target": 4207320
+            }
+          ],
+          "matches": [
+            {
+              "address": 5976964,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 10,
+                  "operand_width": 4,
+                  "target": 4212972
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 21,
+                  "operand_width": 4,
+                  "target": 9032156
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 26,
+                  "operand_width": 4,
+                  "target": 9035020
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 36,
+                  "operand_width": 4,
+                  "target": 9032156
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 41,
+                  "operand_width": 4,
+                  "target": 9035020
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 55,
+                  "operand_width": 4,
+                  "target": 4213060
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsErrors.TMsg.AsInfo",
+          "probe_address": 4312228,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4210020
+            }
+          ],
+          "matches": [
+            {
+              "address": 4384724,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 4215892
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsErrors.TMsg.AsString",
+          "probe_address": 4312248,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4210020
+            }
+          ],
+          "matches": [
+            {
+              "address": 4384724,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 4215892
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsTokenizer.TState.Create",
+          "probe_address": 4313912,
+          "size": 59,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 10,
+              "operand_width": 4,
+              "target": 4207232
+            },
+            {
+              "kind": "image_memory",
+              "offset": 21,
+              "operand_width": 4,
+              "target": 4283068
+            },
+            {
+              "kind": "direct_call",
+              "offset": 26,
+              "operand_width": 4,
+              "target": 4206432
+            },
+            {
+              "kind": "direct_call",
+              "offset": 40,
+              "operand_width": 4,
+              "target": 4207320
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383436,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 10,
+                  "operand_width": 4,
+                  "target": 4212972
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 21,
+                  "operand_width": 4,
+                  "target": 5337364
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 26,
+                  "operand_width": 4,
+                  "target": 5337796
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 40,
+                  "operand_width": 4,
+                  "target": 4213060
+                }
+              ]
+            },
+            {
+              "address": 5497876,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 10,
+                  "operand_width": 4,
+                  "target": 4212972
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 21,
+                  "operand_width": 4,
+                  "target": 4334420
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 26,
+                  "operand_width": 4,
+                  "target": 4212036
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 40,
+                  "operand_width": 4,
+                  "target": 4213060
+                }
+              ]
+            },
+            {
+              "address": 8292696,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 10,
+                  "operand_width": 4,
+                  "target": 4212972
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 21,
+                  "operand_width": 4,
+                  "target": 9032156
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 26,
+                  "operand_width": 4,
+                  "target": 9035020
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 40,
+                  "operand_width": 4,
+                  "target": 4213060
+                }
+              ]
+            },
+            {
+              "address": 8759192,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 10,
+                  "operand_width": 4,
+                  "target": 4212972
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 21,
+                  "operand_width": 4,
+                  "target": 9032156
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 26,
+                  "operand_width": 4,
+                  "target": 9035020
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 40,
+                  "operand_width": 4,
+                  "target": 4213060
+                }
+              ]
+            },
+            {
+              "address": 8857132,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 10,
+                  "operand_width": 4,
+                  "target": 4212972
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 21,
+                  "operand_width": 4,
+                  "target": 9032156
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 26,
+                  "operand_width": 4,
+                  "target": 9035020
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 40,
+                  "operand_width": 4,
+                  "target": 4213060
+                }
+              ]
+            },
+            {
+              "address": 9079624,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 10,
+                  "operand_width": 4,
+                  "target": 4212972
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 21,
+                  "operand_width": 4,
+                  "target": 4334420
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 26,
+                  "operand_width": 4,
+                  "target": 4212036
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 40,
+                  "operand_width": 4,
+                  "target": 4213060
+                }
+              ]
+            },
+            {
+              "address": 9338484,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 10,
+                  "operand_width": 4,
+                  "target": 4212972
+                },
+                {
+                  "kind": "image_memory",
+                  "offset": 21,
+                  "operand_width": 4,
+                  "target": 8998504
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 26,
+                  "operand_width": 4,
+                  "target": 9012928
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 40,
+                  "operand_width": 4,
+                  "target": 4213060
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsTokenizer.TState.AddTransition",
+          "probe_address": 4314064,
+          "size": 9,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 4,
+              "operand_width": 4,
+              "target": 4287240
+            }
+          ],
+          "matches": [
+            {
+              "address": 4543868,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4793124
+                }
+              ]
+            },
+            {
+              "address": 4987980,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4346952
+                }
+              ]
+            },
+            {
+              "address": 4987992,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4347052
+                }
+              ]
+            },
+            {
+              "address": 5716952,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 5717464
+                }
+              ]
+            },
+            {
+              "address": 6130080,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035832
+                }
+              ]
+            },
+            {
+              "address": 6130092,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 6150736,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 8803092
+                }
+              ]
+            },
+            {
+              "address": 6152368,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9036072
+                }
+              ]
+            },
+            {
+              "address": 6155536,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 6154624
+                }
+              ]
+            },
+            {
+              "address": 6166948,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9036112
+                }
+              ]
+            },
+            {
+              "address": 6166980,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 6170332,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9036112
+                }
+              ]
+            },
+            {
+              "address": 6170364,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 7596616,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7406064
+                }
+              ]
+            },
+            {
+              "address": 7603920,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7406152
+                }
+              ]
+            },
+            {
+              "address": 7604040,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7406064
+                }
+              ]
+            },
+            {
+              "address": 7726348,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7406136
+                }
+              ]
+            },
+            {
+              "address": 7731276,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7734520
+                }
+              ]
+            },
+            {
+              "address": 7733856,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7736804
+                }
+              ]
+            },
+            {
+              "address": 7921408,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7922652
+                }
+              ]
+            },
+            {
+              "address": 7922388,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7928008
+                }
+              ]
+            },
+            {
+              "address": 7922400,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7927996
+                }
+              ]
+            },
+            {
+              "address": 7922640,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7927960
+                }
+              ]
+            },
+            {
+              "address": 7922652,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7927984
+                }
+              ]
+            },
+            {
+              "address": 8440268,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 8729816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 8841936,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4221812
+                }
+              ]
+            },
+            {
+              "address": 8855908,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 9031220,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035832
+                }
+              ]
+            },
+            {
+              "address": 9339140,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9015500
+                }
+              ]
+            },
+            {
+              "address": 4434300,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4344740
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsTokenizer.TState.SetElse",
+          "probe_address": 4314076,
+          "size": 4,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 9162668,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsComp.TDelphiWebScript.GetActiveOutput",
+          "probe_address": 4343844,
+          "size": 4,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 4763052,
+              "references": []
+            },
+            {
+              "address": 5153820,
+              "references": []
+            },
+            {
+              "address": 5186096,
+              "references": []
+            },
+            {
+              "address": 5848388,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsComp.TDelphiWebScript.SetVersion",
+          "probe_address": 4344392,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 4212696,
+              "references": []
+            },
+            {
+              "address": 4212700,
+              "references": []
+            },
+            {
+              "address": 4212704,
+              "references": []
+            },
+            {
+              "address": 4231108,
+              "references": []
+            },
+            {
+              "address": 4345888,
+              "references": []
+            },
+            {
+              "address": 4347780,
+              "references": []
+            },
+            {
+              "address": 4350168,
+              "references": []
+            },
+            {
+              "address": 4402384,
+              "references": []
+            },
+            {
+              "address": 4407232,
+              "references": []
+            },
+            {
+              "address": 4768424,
+              "references": []
+            },
+            {
+              "address": 4776848,
+              "references": []
+            },
+            {
+              "address": 4787260,
+              "references": []
+            },
+            {
+              "address": 4986296,
+              "references": []
+            },
+            {
+              "address": 4998376,
+              "references": []
+            },
+            {
+              "address": 5020172,
+              "references": []
+            },
+            {
+              "address": 5031416,
+              "references": []
+            },
+            {
+              "address": 5032784,
+              "references": []
+            },
+            {
+              "address": 5032788,
+              "references": []
+            },
+            {
+              "address": 5032796,
+              "references": []
+            },
+            {
+              "address": 5068132,
+              "references": []
+            },
+            {
+              "address": 5115732,
+              "references": []
+            },
+            {
+              "address": 5522540,
+              "references": []
+            },
+            {
+              "address": 5609168,
+              "references": []
+            },
+            {
+              "address": 5729796,
+              "references": []
+            },
+            {
+              "address": 5843892,
+              "references": []
+            },
+            {
+              "address": 6006544,
+              "references": []
+            },
+            {
+              "address": 6006548,
+              "references": []
+            },
+            {
+              "address": 6008176,
+              "references": []
+            },
+            {
+              "address": 6117096,
+              "references": []
+            },
+            {
+              "address": 6270232,
+              "references": []
+            },
+            {
+              "address": 6271868,
+              "references": []
+            },
+            {
+              "address": 6271872,
+              "references": []
+            },
+            {
+              "address": 6271876,
+              "references": []
+            },
+            {
+              "address": 7475760,
+              "references": []
+            },
+            {
+              "address": 7520448,
+              "references": []
+            },
+            {
+              "address": 7565540,
+              "references": []
+            },
+            {
+              "address": 7565544,
+              "references": []
+            },
+            {
+              "address": 7565548,
+              "references": []
+            },
+            {
+              "address": 7610476,
+              "references": []
+            },
+            {
+              "address": 7611084,
+              "references": []
+            },
+            {
+              "address": 7621368,
+              "references": []
+            },
+            {
+              "address": 7737612,
+              "references": []
+            },
+            {
+              "address": 7737616,
+              "references": []
+            },
+            {
+              "address": 7983648,
+              "references": []
+            },
+            {
+              "address": 8169248,
+              "references": []
+            },
+            {
+              "address": 8312516,
+              "references": []
+            },
+            {
+              "address": 8717928,
+              "references": []
+            },
+            {
+              "address": 8822428,
+              "references": []
+            },
+            {
+              "address": 8980560,
+              "references": []
+            },
+            {
+              "address": 8983332,
+              "references": []
+            },
+            {
+              "address": 9033832,
+              "references": []
+            },
+            {
+              "address": 9033836,
+              "references": []
+            },
+            {
+              "address": 9247852,
+              "references": []
+            },
+            {
+              "address": 4350164,
+              "references": []
+            },
+            {
+              "address": 4350232,
+              "references": []
+            },
+            {
+              "address": 4350236,
+              "references": []
+            },
+            {
+              "address": 4353880,
+              "references": []
+            },
+            {
+              "address": 4354240,
+              "references": []
+            },
+            {
+              "address": 4354604,
+              "references": []
+            },
+            {
+              "address": 4357348,
+              "references": []
+            },
+            {
+              "address": 4384720,
+              "references": []
+            },
+            {
+              "address": 4384748,
+              "references": []
+            },
+            {
+              "address": 4384756,
+              "references": []
+            },
+            {
+              "address": 4384796,
+              "references": []
+            },
+            {
+              "address": 4384964,
+              "references": []
+            },
+            {
+              "address": 4385836,
+              "references": []
+            },
+            {
+              "address": 4386172,
+              "references": []
+            },
+            {
+              "address": 4386216,
+              "references": []
+            },
+            {
+              "address": 4408560,
+              "references": []
+            },
+            {
+              "address": 4412776,
+              "references": []
+            },
+            {
+              "address": 4414824,
+              "references": []
+            },
+            {
+              "address": 4428004,
+              "references": []
+            },
+            {
+              "address": 4441420,
+              "references": []
+            },
+            {
+              "address": 4441424,
+              "references": []
+            },
+            {
+              "address": 4504488,
+              "references": []
+            },
+            {
+              "address": 4506076,
+              "references": []
+            },
+            {
+              "address": 4506420,
+              "references": []
+            },
+            {
+              "address": 4573312,
+              "references": []
+            },
+            {
+              "address": 4579676,
+              "references": []
+            },
+            {
+              "address": 4634604,
+              "references": []
+            },
+            {
+              "address": 4635000,
+              "references": []
+            },
+            {
+              "address": 4653520,
+              "references": []
+            },
+            {
+              "address": 4653524,
+              "references": []
+            },
+            {
+              "address": 4653528,
+              "references": []
+            },
+            {
+              "address": 4653532,
+              "references": []
+            },
+            {
+              "address": 4653536,
+              "references": []
+            },
+            {
+              "address": 4653540,
+              "references": []
+            },
+            {
+              "address": 4653544,
+              "references": []
+            },
+            {
+              "address": 4653548,
+              "references": []
+            },
+            {
+              "address": 4653552,
+              "references": []
+            },
+            {
+              "address": 4653556,
+              "references": []
+            },
+            {
+              "address": 4653560,
+              "references": []
+            },
+            {
+              "address": 4653564,
+              "references": []
+            },
+            {
+              "address": 4672228,
+              "references": []
+            },
+            {
+              "address": 4675696,
+              "references": []
+            },
+            {
+              "address": 4684256,
+              "references": []
+            },
+            {
+              "address": 4755596,
+              "references": []
+            },
+            {
+              "address": 4755608,
+              "references": []
+            },
+            {
+              "address": 4771256,
+              "references": []
+            },
+            {
+              "address": 4787856,
+              "references": []
+            },
+            {
+              "address": 4798128,
+              "references": []
+            },
+            {
+              "address": 4800836,
+              "references": []
+            },
+            {
+              "address": 4999036,
+              "references": []
+            },
+            {
+              "address": 5031712,
+              "references": []
+            },
+            {
+              "address": 5031716,
+              "references": []
+            },
+            {
+              "address": 5031812,
+              "references": []
+            },
+            {
+              "address": 5031824,
+              "references": []
+            },
+            {
+              "address": 5032780,
+              "references": []
+            },
+            {
+              "address": 5032792,
+              "references": []
+            },
+            {
+              "address": 5032800,
+              "references": []
+            },
+            {
+              "address": 5032804,
+              "references": []
+            },
+            {
+              "address": 5057456,
+              "references": []
+            },
+            {
+              "address": 5057460,
+              "references": []
+            },
+            {
+              "address": 5058800,
+              "references": []
+            },
+            {
+              "address": 5153060,
+              "references": []
+            },
+            {
+              "address": 5153360,
+              "references": []
+            },
+            {
+              "address": 5153520,
+              "references": []
+            },
+            {
+              "address": 5153544,
+              "references": []
+            },
+            {
+              "address": 5158540,
+              "references": []
+            },
+            {
+              "address": 5158544,
+              "references": []
+            },
+            {
+              "address": 5158888,
+              "references": []
+            },
+            {
+              "address": 5268244,
+              "references": []
+            },
+            {
+              "address": 5268248,
+              "references": []
+            },
+            {
+              "address": 5322084,
+              "references": []
+            },
+            {
+              "address": 5322476,
+              "references": []
+            },
+            {
+              "address": 5333040,
+              "references": []
+            },
+            {
+              "address": 5333044,
+              "references": []
+            },
+            {
+              "address": 5333048,
+              "references": []
+            },
+            {
+              "address": 5333448,
+              "references": []
+            },
+            {
+              "address": 5334416,
+              "references": []
+            },
+            {
+              "address": 5334436,
+              "references": []
+            },
+            {
+              "address": 5335676,
+              "references": []
+            },
+            {
+              "address": 5360760,
+              "references": []
+            },
+            {
+              "address": 5513580,
+              "references": []
+            },
+            {
+              "address": 5579896,
+              "references": []
+            },
+            {
+              "address": 5598420,
+              "references": []
+            },
+            {
+              "address": 5633172,
+              "references": []
+            },
+            {
+              "address": 5667436,
+              "references": []
+            },
+            {
+              "address": 5667440,
+              "references": []
+            },
+            {
+              "address": 5708260,
+              "references": []
+            },
+            {
+              "address": 5709620,
+              "references": []
+            },
+            {
+              "address": 5746932,
+              "references": []
+            },
+            {
+              "address": 5848356,
+              "references": []
+            },
+            {
+              "address": 5848384,
+              "references": []
+            },
+            {
+              "address": 5943416,
+              "references": []
+            },
+            {
+              "address": 5944128,
+              "references": []
+            },
+            {
+              "address": 5972164,
+              "references": []
+            },
+            {
+              "address": 5972168,
+              "references": []
+            },
+            {
+              "address": 5972172,
+              "references": []
+            },
+            {
+              "address": 5972176,
+              "references": []
+            },
+            {
+              "address": 6198016,
+              "references": []
+            },
+            {
+              "address": 6202652,
+              "references": []
+            },
+            {
+              "address": 6202788,
+              "references": []
+            },
+            {
+              "address": 6202796,
+              "references": []
+            },
+            {
+              "address": 6254008,
+              "references": []
+            },
+            {
+              "address": 6314324,
+              "references": []
+            },
+            {
+              "address": 6418432,
+              "references": []
+            },
+            {
+              "address": 7614108,
+              "references": []
+            },
+            {
+              "address": 7774388,
+              "references": []
+            },
+            {
+              "address": 7778244,
+              "references": []
+            },
+            {
+              "address": 7999568,
+              "references": []
+            },
+            {
+              "address": 8323288,
+              "references": []
+            },
+            {
+              "address": 8359972,
+              "references": []
+            },
+            {
+              "address": 8388280,
+              "references": []
+            },
+            {
+              "address": 8401872,
+              "references": []
+            },
+            {
+              "address": 8721216,
+              "references": []
+            },
+            {
+              "address": 8819284,
+              "references": []
+            },
+            {
+              "address": 8819288,
+              "references": []
+            },
+            {
+              "address": 8819292,
+              "references": []
+            },
+            {
+              "address": 8819296,
+              "references": []
+            },
+            {
+              "address": 8830856,
+              "references": []
+            },
+            {
+              "address": 8931472,
+              "references": []
+            },
+            {
+              "address": 8931556,
+              "references": []
+            },
+            {
+              "address": 9030780,
+              "references": []
+            },
+            {
+              "address": 9037140,
+              "references": []
+            },
+            {
+              "address": 9054968,
+              "references": []
+            },
+            {
+              "address": 9055040,
+              "references": []
+            },
+            {
+              "address": 9066228,
+              "references": []
+            },
+            {
+              "address": 9119960,
+              "references": []
+            },
+            {
+              "address": 9208144,
+              "references": []
+            },
+            {
+              "address": 9271668,
+              "references": []
+            },
+            {
+              "address": 9272208,
+              "references": []
+            },
+            {
+              "address": 9272580,
+              "references": []
+            },
+            {
+              "address": 9334872,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsComp.TFunction.AddTypes",
+          "probe_address": 4345272,
+          "size": 9,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 4,
+              "operand_width": 4,
+              "target": 4287240
+            }
+          ],
+          "matches": [
+            {
+              "address": 4543868,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4793124
+                }
+              ]
+            },
+            {
+              "address": 4987980,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4346952
+                }
+              ]
+            },
+            {
+              "address": 4987992,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4347052
+                }
+              ]
+            },
+            {
+              "address": 5716952,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 5717464
+                }
+              ]
+            },
+            {
+              "address": 6130080,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035832
+                }
+              ]
+            },
+            {
+              "address": 6130092,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 6150736,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 8803092
+                }
+              ]
+            },
+            {
+              "address": 6152368,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9036072
+                }
+              ]
+            },
+            {
+              "address": 6155536,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 6154624
+                }
+              ]
+            },
+            {
+              "address": 6166948,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9036112
+                }
+              ]
+            },
+            {
+              "address": 6166980,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 6170332,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9036112
+                }
+              ]
+            },
+            {
+              "address": 6170364,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 7596616,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7406064
+                }
+              ]
+            },
+            {
+              "address": 7603920,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7406152
+                }
+              ]
+            },
+            {
+              "address": 7604040,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7406064
+                }
+              ]
+            },
+            {
+              "address": 7726348,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7406136
+                }
+              ]
+            },
+            {
+              "address": 7731276,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7734520
+                }
+              ]
+            },
+            {
+              "address": 7733856,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7736804
+                }
+              ]
+            },
+            {
+              "address": 7921408,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7922652
+                }
+              ]
+            },
+            {
+              "address": 7922388,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7928008
+                }
+              ]
+            },
+            {
+              "address": 7922400,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7927996
+                }
+              ]
+            },
+            {
+              "address": 7922640,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7927960
+                }
+              ]
+            },
+            {
+              "address": 7922652,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 7927984
+                }
+              ]
+            },
+            {
+              "address": 8440268,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 8729816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 8841936,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4221812
+                }
+              ]
+            },
+            {
+              "address": 8855908,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 9031220,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035832
+                }
+              ]
+            },
+            {
+              "address": 9339140,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9015500
+                }
+              ]
+            },
+            {
+              "address": 4434300,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 4344740
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "dwsComp.TDataItem.Clear",
+          "probe_address": 4345360,
+          "size": 1,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 4212696,
+              "references": []
+            },
+            {
+              "address": 4212700,
+              "references": []
+            },
+            {
+              "address": 4212704,
+              "references": []
+            },
+            {
+              "address": 4231108,
+              "references": []
+            },
+            {
+              "address": 4345888,
+              "references": []
+            },
+            {
+              "address": 4347780,
+              "references": []
+            },
+            {
+              "address": 4350168,
+              "references": []
+            },
+            {
+              "address": 4402384,
+              "references": []
+            },
+            {
+              "address": 4407232,
+              "references": []
+            },
+            {
+              "address": 4768424,
+              "references": []
+            },
+            {
+              "address": 4776848,
+              "references": []
+            },
+            {
+              "address": 4787260,
+              "references": []
+            },
+            {
+              "address": 4986296,
+              "references": []
+            },
+            {
+              "address": 4998376,
+              "references": []
+            },
+            {
+              "address": 5020172,
+              "references": []
+            },
+            {
+              "address": 5031416,
+              "references": []
+            },
+            {
+              "address": 5032784,
+              "references": []
+            },
+            {
+              "address": 5032788,
+              "references": []
+            },
+            {
+              "address": 5032796,
+              "references": []
+            },
+            {
+              "address": 5068132,
+              "references": []
+            },
+            {
+              "address": 5115732,
+              "references": []
+            },
+            {
+              "address": 5522540,
+              "references": []
+            },
+            {
+              "address": 5609168,
+              "references": []
+            },
+            {
+              "address": 5729796,
+              "references": []
+            },
+            {
+              "address": 5843892,
+              "references": []
+            },
+            {
+              "address": 6006544,
+              "references": []
+            },
+            {
+              "address": 6006548,
+              "references": []
+            },
+            {
+              "address": 6008176,
+              "references": []
+            },
+            {
+              "address": 6117096,
+              "references": []
+            },
+            {
+              "address": 6270232,
+              "references": []
+            },
+            {
+              "address": 6271868,
+              "references": []
+            },
+            {
+              "address": 6271872,
+              "references": []
+            },
+            {
+              "address": 6271876,
+              "references": []
+            },
+            {
+              "address": 7475760,
+              "references": []
+            },
+            {
+              "address": 7520448,
+              "references": []
+            },
+            {
+              "address": 7565540,
+              "references": []
+            },
+            {
+              "address": 7565544,
+              "references": []
+            },
+            {
+              "address": 7565548,
+              "references": []
+            },
+            {
+              "address": 7610476,
+              "references": []
+            },
+            {
+              "address": 7611084,
+              "references": []
+            },
+            {
+              "address": 7621368,
+              "references": []
+            },
+            {
+              "address": 7737612,
+              "references": []
+            },
+            {
+              "address": 7737616,
+              "references": []
+            },
+            {
+              "address": 7983648,
+              "references": []
+            },
+            {
+              "address": 8169248,
+              "references": []
+            },
+            {
+              "address": 8312516,
+              "references": []
+            },
+            {
+              "address": 8717928,
+              "references": []
+            },
+            {
+              "address": 8822428,
+              "references": []
+            },
+            {
+              "address": 8980560,
+              "references": []
+            },
+            {
+              "address": 8983332,
+              "references": []
+            },
+            {
+              "address": 9033832,
+              "references": []
+            },
+            {
+              "address": 9033836,
+              "references": []
+            },
+            {
+              "address": 9247852,
+              "references": []
+            },
+            {
+              "address": 4350164,
+              "references": []
+            },
+            {
+              "address": 4350232,
+              "references": []
+            },
+            {
+              "address": 4350236,
+              "references": []
+            },
+            {
+              "address": 4353880,
+              "references": []
+            },
+            {
+              "address": 4354240,
+              "references": []
+            },
+            {
+              "address": 4354604,
+              "references": []
+            },
+            {
+              "address": 4357348,
+              "references": []
+            },
+            {
+              "address": 4384720,
+              "references": []
+            },
+            {
+              "address": 4384748,
+              "references": []
+            },
+            {
+              "address": 4384756,
+              "references": []
+            },
+            {
+              "address": 4384796,
+              "references": []
+            },
+            {
+              "address": 4384964,
+              "references": []
+            },
+            {
+              "address": 4385836,
+              "references": []
+            },
+            {
+              "address": 4386172,
+              "references": []
+            },
+            {
+              "address": 4386216,
+              "references": []
+            },
+            {
+              "address": 4408560,
+              "references": []
+            },
+            {
+              "address": 4412776,
+              "references": []
+            },
+            {
+              "address": 4414824,
+              "references": []
+            },
+            {
+              "address": 4428004,
+              "references": []
+            },
+            {
+              "address": 4441420,
+              "references": []
+            },
+            {
+              "address": 4441424,
+              "references": []
+            },
+            {
+              "address": 4504488,
+              "references": []
+            },
+            {
+              "address": 4506076,
+              "references": []
+            },
+            {
+              "address": 4506420,
+              "references": []
+            },
+            {
+              "address": 4573312,
+              "references": []
+            },
+            {
+              "address": 4579676,
+              "references": []
+            },
+            {
+              "address": 4634604,
+              "references": []
+            },
+            {
+              "address": 4635000,
+              "references": []
+            },
+            {
+              "address": 4653520,
+              "references": []
+            },
+            {
+              "address": 4653524,
+              "references": []
+            },
+            {
+              "address": 4653528,
+              "references": []
+            },
+            {
+              "address": 4653532,
+              "references": []
+            },
+            {
+              "address": 4653536,
+              "references": []
+            },
+            {
+              "address": 4653540,
+              "references": []
+            },
+            {
+              "address": 4653544,
+              "references": []
+            },
+            {
+              "address": 4653548,
+              "references": []
+            },
+            {
+              "address": 4653552,
+              "references": []
+            },
+            {
+              "address": 4653556,
+              "references": []
+            },
+            {
+              "address": 4653560,
+              "references": []
+            },
+            {
+              "address": 4653564,
+              "references": []
+            },
+            {
+              "address": 4672228,
+              "references": []
+            },
+            {
+              "address": 4675696,
+              "references": []
+            },
+            {
+              "address": 4684256,
+              "references": []
+            },
+            {
+              "address": 4755596,
+              "references": []
+            },
+            {
+              "address": 4755608,
+              "references": []
+            },
+            {
+              "address": 4771256,
+              "references": []
+            },
+            {
+              "address": 4787856,
+              "references": []
+            },
+            {
+              "address": 4798128,
+              "references": []
+            },
+            {
+              "address": 4800836,
+              "references": []
+            },
+            {
+              "address": 4999036,
+              "references": []
+            },
+            {
+              "address": 5031712,
+              "references": []
+            },
+            {
+              "address": 5031716,
+              "references": []
+            },
+            {
+              "address": 5031812,
+              "references": []
+            },
+            {
+              "address": 5031824,
+              "references": []
+            },
+            {
+              "address": 5032780,
+              "references": []
+            },
+            {
+              "address": 5032792,
+              "references": []
+            },
+            {
+              "address": 5032800,
+              "references": []
+            },
+            {
+              "address": 5032804,
+              "references": []
+            },
+            {
+              "address": 5057456,
+              "references": []
+            },
+            {
+              "address": 5057460,
+              "references": []
+            },
+            {
+              "address": 5058800,
+              "references": []
+            },
+            {
+              "address": 5153060,
+              "references": []
+            },
+            {
+              "address": 5153360,
+              "references": []
+            },
+            {
+              "address": 5153520,
+              "references": []
+            },
+            {
+              "address": 5153544,
+              "references": []
+            },
+            {
+              "address": 5158540,
+              "references": []
+            },
+            {
+              "address": 5158544,
+              "references": []
+            },
+            {
+              "address": 5158888,
+              "references": []
+            },
+            {
+              "address": 5268244,
+              "references": []
+            },
+            {
+              "address": 5268248,
+              "references": []
+            },
+            {
+              "address": 5322084,
+              "references": []
+            },
+            {
+              "address": 5322476,
+              "references": []
+            },
+            {
+              "address": 5333040,
+              "references": []
+            },
+            {
+              "address": 5333044,
+              "references": []
+            },
+            {
+              "address": 5333048,
+              "references": []
+            },
+            {
+              "address": 5333448,
+              "references": []
+            },
+            {
+              "address": 5334416,
+              "references": []
+            },
+            {
+              "address": 5334436,
+              "references": []
+            },
+            {
+              "address": 5335676,
+              "references": []
+            },
+            {
+              "address": 5360760,
+              "references": []
+            },
+            {
+              "address": 5513580,
+              "references": []
+            },
+            {
+              "address": 5579896,
+              "references": []
+            },
+            {
+              "address": 5598420,
+              "references": []
+            },
+            {
+              "address": 5633172,
+              "references": []
+            },
+            {
+              "address": 5667436,
+              "references": []
+            },
+            {
+              "address": 5667440,
+              "references": []
+            },
+            {
+              "address": 5708260,
+              "references": []
+            },
+            {
+              "address": 5709620,
+              "references": []
+            },
+            {
+              "address": 5746932,
+              "references": []
+            },
+            {
+              "address": 5848356,
+              "references": []
+            },
+            {
+              "address": 5848384,
+              "references": []
+            },
+            {
+              "address": 5943416,
+              "references": []
+            },
+            {
+              "address": 5944128,
+              "references": []
+            },
+            {
+              "address": 5972164,
+              "references": []
+            },
+            {
+              "address": 5972168,
+              "references": []
+            },
+            {
+              "address": 5972172,
+              "references": []
+            },
+            {
+              "address": 5972176,
+              "references": []
+            },
+            {
+              "address": 6198016,
+              "references": []
+            },
+            {
+              "address": 6202652,
+              "references": []
+            },
+            {
+              "address": 6202788,
+              "references": []
+            },
+            {
+              "address": 6202796,
+              "references": []
+            },
+            {
+              "address": 6254008,
+              "references": []
+            },
+            {
+              "address": 6314324,
+              "references": []
+            },
+            {
+              "address": 6418432,
+              "references": []
+            },
+            {
+              "address": 7614108,
+              "references": []
+            },
+            {
+              "address": 7774388,
+              "references": []
+            },
+            {
+              "address": 7778244,
+              "references": []
+            },
+            {
+              "address": 7999568,
+              "references": []
+            },
+            {
+              "address": 8323288,
+              "references": []
+            },
+            {
+              "address": 8359972,
+              "references": []
+            },
+            {
+              "address": 8388280,
+              "references": []
+            },
+            {
+              "address": 8401872,
+              "references": []
+            },
+            {
+              "address": 8721216,
+              "references": []
+            },
+            {
+              "address": 8819284,
+              "references": []
+            },
+            {
+              "address": 8819288,
+              "references": []
+            },
+            {
+              "address": 8819292,
+              "references": []
+            },
+            {
+              "address": 8819296,
+              "references": []
+            },
+            {
+              "address": 8830856,
+              "references": []
+            },
+            {
+              "address": 8931472,
+              "references": []
+            },
+            {
+              "address": 8931556,
+              "references": []
+            },
+            {
+              "address": 9030780,
+              "references": []
+            },
+            {
+              "address": 9037140,
+              "references": []
+            },
+            {
+              "address": 9054968,
+              "references": []
+            },
+            {
+              "address": 9055040,
+              "references": []
+            },
+            {
+              "address": 9066228,
+              "references": []
+            },
+            {
+              "address": 9119960,
+              "references": []
+            },
+            {
+              "address": 9208144,
+              "references": []
+            },
+            {
+              "address": 9271668,
+              "references": []
+            },
+            {
+              "address": 9272208,
+              "references": []
+            },
+            {
+              "address": 9272580,
+              "references": []
+            },
+            {
+              "address": 9334872,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    }
+  ]
+}

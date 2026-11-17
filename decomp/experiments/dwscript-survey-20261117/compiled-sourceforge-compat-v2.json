@@ -1,0 +1,118 @@
+{
+  "scope": "D7 constructor-retention probes, no execution; matches are candidates only; original source unmodified",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "candidates": [
+    {
+      "archive": "dws161src.zip",
+      "archive_sha256": "44437dabf566f30c39240d1cc0c501e2effbb4a71a85615497975997b3f5117c",
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "dpr": "library DwsProbe;\nuses dwsComp;\nfunction CreateScript: Pointer;\nbegin\nResult := TDelphiWebScript.Create(nil);\nend;\nexports CreateScript;\nbegin end.\n",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\ClassWrapper;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\files;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\IBO;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\ISAPI;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\ISAPI\\DLL;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\ClassWrapper;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\files;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\IBO;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\ISAPI;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\source\\ISAPI\\DLL;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-NC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2",
+        "-EC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2",
+        "C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws161src-sourceforge-compat-v2\\DwsProbe.dpr"
+      ],
+      "compiler_exit_code": 1,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n\rsource\\CompLib.pas(43) Hint: Overriding virtual method 'TMethodFunc.Evaluate' has lower visibility (private) than base class 'TFunction' (protected)\r\n\rsource\\CompLib.pas(378) Warning: Variable 'I' might not have been initialized\r\n\rsource\\CompLib.pas(377) Warning: Variable 'C' might not have been initialized\r\n\rsource\\CompLib.pas(931) Error: Undeclared identifier: 'TMethod'\r\n\rsource\\CompLib.pas(932) Error: ';' expected but 'BEGIN' found\r\n\rsource\\CompLib.pas(933) Error: Missing operator or semicolon\r\n\rsource\\CompLib.pas(933) Error: Incompatible types: 'String' and 'Pointer'\r\n\rsource\\CompLib.pas(935) Error: Missing operator or semicolon\r\n\rsource\\CompLib.pas(937) Error: Missing operator or semicolon\r\n\rsource\\CompLib.pas(938) Error: There is no overloaded version of 'SetMethodProp' that can be called with these arguments\r\n\rsource\\CompLib.pas(1003) Error: Undeclared identifier: 'varToStr'\r\n\rsource\\CompLib.pas(1100) Error: Undeclared identifier: 'VarType'\r\n\rsource\\CompLib.pas(1100) Warning: Comparing signed and unsigned types - widened both operands\r\n\rsource\\CompLib.pas(1119) Error: Undeclared identifier: 'VarToStr'\r\n\rsource\\CompLib.pas(1120) Error: There is no overloaded version of 'SetSetProp' that can be called with these arguments\r\n\rsource\\CompLib.pas(1132) Error: There is no overloaded version of 'SetStrProp' that can be called with these arguments\r\n\rsource\\CompLib.pas(1673) Warning: Constructing instance of 'TMethodFunc' containing abstract method 'TMethodFunc.MethodEval'\r\n\rsource\\CompLib.pas(1736) Error: Undeclared identifier: 'VarType'\r\n\rsource\\CompLib.pas(1736) Warning: Comparing signed and unsigned types - widened both operands\r\n\rsource\\CompLib.pas(1818) Error: Undeclared identifier: 'varType'\r\n\rsource\\CompLib.pas(1818) Warning: Comparing signed and unsigned types - widened both operands\r\n\rsource\\CompLib.pas(1936) Error: Undeclared identifier: 'VarToStr'\r\n\rsource\\dwsComp.pas(572) Fatal: Could not compile used unit 'CompLib.pas'\r\n",
+      "compatibility_patches": [
+        {
+          "path": "dwsFunctions.pas",
+          "before_sha256": "0803eab247583b3b3e8d86624da09cd570de176ed1a83d3178f19176e2e79979",
+          "after_sha256": "bf44667d1a2c5784667ae5ae2080762fef53a7ccfb4ef8bdbacc35f3584ce578",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "dwsUtilsLib.pas",
+          "before_sha256": "096773131f763c58c736edee232ac88d665e8d8fc4a8bb525e1390ea94397dc3",
+          "after_sha256": "b445016d209dd421ae6786feda84b7ddbf70a59b094b057ea3a446f21bcfd880",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        }
+      ]
+    },
+    {
+      "archive": "dws2l10.zip",
+      "archive_sha256": "c98e5b1be23f49e04abcca54a2d9522c859e6d78a2603a4322bbbc583d3bda8b",
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "dpr": "library DwsProbe;\nuses dws2Comp;\nfunction CreateScript: Pointer;\nbegin\nResult := TDelphiWebScriptII.Create(nil);\nend;\nexports CreateScript;\nbegin end.\n",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Source;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Delphi5;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Delphi6;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Kylix1;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\ClassesLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\DbLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\dws2Lib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\IboLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\IniLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\MFLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\MFLib\\Demo;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\SymbolsLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\WebLib;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Source;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Delphi5;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Delphi6;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Kylix1;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\ClassesLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\DbLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\dws2Lib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\IboLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\IniLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\MFLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\MFLib\\Demo;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\SymbolsLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\source\\Libraries\\WebLib;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-NC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2",
+        "-EC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2",
+        "C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2l10-sourceforge-compat-v2\\DwsProbe.dpr"
+      ],
+      "compiler_exit_code": 1,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n\rsource\\Source\\dws2Comp.pas(642) Error: Undeclared identifier: 'VarToStr'\r\n\rsource\\Source\\dws2Comp.pas(649) Error: Undeclared identifier: 'VarToStr'\r\n\rsource\\Source\\dws2Comp.pas(870) Error: Undeclared identifier: 'VarToStr'\r\n\rDwsProbe.dpr(2) Fatal: Could not compile used unit 'dws2Comp.pas'\r\n",
+      "compatibility_patches": [
+        {
+          "path": "Source\\dws2Compiler.pas",
+          "before_sha256": "34ff8af16009370280524b1fd9fa66d631abbd110c36a7b4fb8a9b1a98aa215c",
+          "after_sha256": "256d364f87a1723dbdf57392c5aa0859087d62671dcee0d2eb76a1fcc3d12fef",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "Source\\dws2Symbols.pas",
+          "before_sha256": "431ba04944036d71d58b7b57d361ffc3e117918e518efcc44863a7bca4b13589",
+          "after_sha256": "095d74ba79022919ad3741fb71b0fa77096bbbb7b66a130957b60acb9a0c4ff4",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        }
+      ]
+    },
+    {
+      "archive": "dws2s10.zip",
+      "archive_sha256": "e8360de34945e92800166e253adfb789fdd9d08b9c111a4d9b8aa82654abbb04",
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "dpr": "library DwsProbe;\nuses dws2Comp;\nfunction CreateScript: Pointer;\nbegin\nResult := TDelphiWebScriptII.Create(nil);\nend;\nexports CreateScript;\nbegin end.\n",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Source;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Delphi5;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Delphi6;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Kylix1;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\ClassesLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\DbLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\dws2Lib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\IboLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\IniLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\SymbolsLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\WebLib;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Source;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Delphi5;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Delphi6;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Kylix1;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\ClassesLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\DbLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\dws2Lib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\IboLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\IniLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\SymbolsLib;C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\source\\Libraries\\WebLib;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-NC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2",
+        "-EC:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2",
+        "C:\\cossacks-deep\\.local\\dwscript-survey-20261117\\probes\\dws2s10-sourceforge-compat-v2\\DwsProbe.dpr"
+      ],
+      "compiler_exit_code": 1,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n\rsource\\Source\\dws2Comp.pas(642) Error: Undeclared identifier: 'VarToStr'\r\n\rsource\\Source\\dws2Comp.pas(649) Error: Undeclared identifier: 'VarToStr'\r\n\rsource\\Source\\dws2Comp.pas(870) Error: Undeclared identifier: 'VarToStr'\r\n\rDwsProbe.dpr(2) Fatal: Could not compile used unit 'dws2Comp.pas'\r\n",
+      "compatibility_patches": [
+        {
+          "path": "Source\\dws2Compiler.pas",
+          "before_sha256": "34ff8af16009370280524b1fd9fa66d631abbd110c36a7b4fb8a9b1a98aa215c",
+          "after_sha256": "256d364f87a1723dbdf57392c5aa0859087d62671dcee0d2eb76a1fcc3d12fef",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        },
+        {
+          "path": "Source\\dws2Symbols.pas",
+          "before_sha256": "431ba04944036d71d58b7b57d361ffc3e117918e518efcc44863a7bca4b13589",
+          "after_sha256": "095d74ba79022919ad3741fb71b0fa77096bbbb7b66a130957b60acb9a0c4ff4",
+          "change": "Add Delphi 7 Variants to first uses clause"
+        }
+      ]
+    }
+  ]
+}
