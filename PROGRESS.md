@@ -16,6 +16,7 @@
 Новая локальная партия добавила ещё 29 тел /2 139 уникальных индексированных байт:
 22 метода геометрии, 2 сетевых и 5 методов SynEdit. Вне прежнего индекса
 доказаны ещё 24 байта cleanup. Источники установлены в основной mixed-проект;
+общий checkpoint HEAD `943ce2f3` прошёл с побайтовым совпадением всего EXE;
 source-edit и runtime для этой партии pending.
 
 ## Конечная цель: сборка без фрагментов оригинального EXE
@@ -71,7 +72,7 @@ EXE checkpoint исходного HEAD `8e5f7c60` прошёл. Отчёт хр�
 После новой партии установленный источник покрывает **1 133 618 / 5 768 048 =
 19,653407877%** физических байт; **4 634 430** байт остаются. Прирост 2 163
 байта состоит из 2 139 индексированных и 24 полных cleanup байт. Общий checkpoint
-этого нового HEAD выполняется отдельно; предыдущий относится к прежнему дереву.
+HEAD `943ce2f3` прошёл; предыдущий относится к прежнему дереву.
 Ниже сохранена подробная классификация аудита для upstream `b61c80fa`;
 она не выдаётся за новый аудит объединённого локального HEAD.
 
@@ -146,7 +147,7 @@ Pascal-интервалов — **1 138 440 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
-| [Геометрия, сеть и SynEdit](decomp/experiments/synedit-wordwrap-more-20261117/README.md) | 29 новых Pascal-тел /2 139 indexed и 24 внеиндексных байта в основной сборке; свежие Pascal/MAP/CFG/ABI/relocation/replay proofs, владение и ledger | Общий checkpoint нового HEAD; source-edit/runtime pending. У геометрии остаются native helpers, у сети socket/lifetime, у SynEdit wrap helpers, VMT/storage и VCL |
+| [Геометрия, сеть и SynEdit](decomp/experiments/synedit-wordwrap-more-20261117/README.md) | 29 новых Pascal-тел /2 139 indexed и 24 внеиндексных байта в основной сборке; свежие Pascal/MAP/CFG/ABI/relocation/replay proofs, владение, ledger и полный побайтовый EXE checkpoint | Source-edit/runtime pending. У геометрии остаются native helpers, у сети socket/lifetime, у SynEdit wrap helpers, VMT/storage и VCL |
 | [XGroup: состояние, участники и коллекция](decomp/recovered/pascal-xgroup-20261116/XGROUP.md) | 34 новых Pascal-тела /1 607 indexed bytes в семи слоях; свежие Pascal/MAP/CFG/ABI/relocation/replay proofs, владение интервалами, ledger и полный byte-exact EXE | Source-edit и поведение pending; native VMT, данные, история, геометрия, путь и lifetime остаются; отдельные границы в руководствах семи слоёв |
 | [Игровая синхронизация записи](decomp/recovered/pascal-game-record-sync-20261116/README.md) | 8 новых Pascal-тел /499 indexed bytes; выбор переменной, состояния и контекста по handle подключён к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native variable/state lookup, validators, record manager и lifetime; source-edit, поведение и полный EXE pending |
 | [Клиенты публичного LAN-сервера](decomp/recovered/pascal-game-lan-client-20261116/README.md) | 13 новых Pascal-тел /390 indexed bytes; поиск клиента по ID/нику и ID-обёртки статистики подключены к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native readiness, client list, by-index getters и network lifetime; source-edit, поведение и полный EXE pending |
