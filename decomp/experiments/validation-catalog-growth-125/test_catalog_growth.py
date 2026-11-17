@@ -1,4 +1,4 @@
-"""The catalog-count repair changes one exact test identity only."""
+"""The catalog-count repair changes one exact test identity only; unique log name."""
 import hashlib,json,unittest
 import runner as r
 

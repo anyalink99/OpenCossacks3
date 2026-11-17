@@ -13,6 +13,10 @@ actual layout observations, named class-slot identities, source-body hashes and
 full interval conflicts against the fixed index, installed layers, accepted ledger
 and interior metadata entries. Proposed catalog entries alone are not owners.
 [Input pins](inputs-sha256.json) preserve the historical helper closure and source.
+The [current acceptance wrapper](../action-family-acceptance-20261118/README.md)
+preserves these inputs and checks exact serialized equality with this frozen proof.
+It resolves the original verifier's tuple-versus-JSON-array comparison error;
+none of the original evidence or contracts was rewritten.
 
 ## Observed setup failures
 

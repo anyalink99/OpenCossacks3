@@ -10,7 +10,8 @@ tooling=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tooling)
 tooling.INVENTORY=HERE/'reviewed-inputs.json'
 tooling.legacy.TESTS=(*tooling.legacy.TESTS,
-    'decomp/experiments/validation-catalog-growth-125/test_migration.py')
+    'decomp/experiments/validation-catalog-growth-125/test_catalog_growth.py',
+    'decomp/experiments/action-family-acceptance-20261118/test_serialization.py')
 tooling.process.SCRIPT=tooling.legacy.old.SCRIPT=HERE.relative_to(ROOT).as_posix()+'/runner.py'
 
 if __name__=='__main__':tooling.process.main()

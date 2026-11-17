@@ -56,7 +56,7 @@ With committed inputs and a current claim, from the repository root:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/batch-preparation-20261118/prepare.py check --recipe decomp/experiments/action-family-20261118/preparation.json
-python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/action-family-20261118/verify.py
+python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/action-family-acceptance-20261118/verify.py
 ```
 
 The proof compiles one fresh carrier for all three groups and preserves its Pascal,
