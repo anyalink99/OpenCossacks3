@@ -63,6 +63,12 @@ def compile_trace(root, toolchain):
     return rows
 
 
+def setup_arguments(parent, work):
+    # Execute audited parent tooling, never worker code before its input hash.
+    return [sys.executable, '-X', 'pycache_prefix=' + str(work / '.local/setup-bytecode'),
+            str(parent / 'tools/recovery.py'), '--repo', str(work), 'setup', '--skip-venv']
+
+
 def artifacts(root, reports):
     """Archive complete source/MAP/image/CFG evidence, not a success log alone."""
     import pefile
@@ -155,7 +161,8 @@ class Workers:
                 require(marker.is_file() and json.loads(marker.read_bytes()) == identity, 'Foreign worker')
                 require(not p.git('status', '--porcelain', root=work).strip(), 'Dirty worker preserved')
                 old = p.git('rev-parse', 'HEAD', root=work).decode().strip()
-                working_snapshot(work, old, p.tree(old, work), self.timings, 'existing_worker_hash')
+                if old != self.head:
+                    working_snapshot(work, old, p.tree(old, work), self.timings, 'existing_worker_hash')
                 self.clean_local(work)
                 if old != self.head:
                     generated = work / 'decomp/recovered/project.json'
@@ -168,9 +175,7 @@ class Workers:
                 with self.timings.span('worker_create', worker=work.name):
                     p.git('worktree', 'add', '--detach', str(work), self.head, root=self.root)
                 marker.write_bytes(ENC(identity))
-        bytecode = work / '.local/setup-bytecode'
-        command([sys.executable, '-X', 'pycache_prefix=' + str(bytecode), 'tools/recovery.py',
-                 'setup', '--skip-venv'], work, logdir / 'setup.log', self.timings, 'worker_setup')
+        command(setup_arguments(self.root, work), work, logdir / 'setup.log', self.timings, 'worker_setup')
         require(p.git('rev-parse', 'HEAD', root=work).decode().strip() == self.head, 'Worker HEAD differs')
 
     def remove(self, work):

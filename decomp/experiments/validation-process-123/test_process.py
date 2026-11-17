@@ -133,6 +133,14 @@ class Contracts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Untracked compiler-directory'):
                 tracked_toolchain(root, tracked, config)
 
+    def test_setup_executes_audited_parent_before_worker_hash(self):
+        from workers import setup_arguments
+        parent, work = Path('C:/owned/parent'), Path('C:/owned/worker')
+        args = setup_arguments(parent, work)
+        self.assertIn(str(parent / 'tools/recovery.py'), args)
+        self.assertNotIn(str(work / 'tools/recovery.py'), args)
+        self.assertEqual(args[args.index('--repo')+1], str(work))
+
     def test_structured_result_is_independent_of_console_progress(self):
         import runner
         with tempfile.TemporaryDirectory() as temp:
