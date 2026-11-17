@@ -1,0 +1,1729 @@
+{
+  "array_typeinfo": {
+    "cell": 5410548,
+    "element_size": 57,
+    "kind": 17,
+    "managed_element_type": 0,
+    "name": "TX64_CommandsArray",
+    "shape_hex": "3900000000000000ffffffff00000000",
+    "source_data_credit": 0,
+    "ti": 5410552
+  },
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "move_runtime_identity": {
+    "address": "0x00403104",
+    "code_sha256": "f65945675ddf72e29e89714746ef6d0076760dddbef94b45b87f02a5679631d6",
+    "end": "0x00403144",
+    "probe_address": 4204604,
+    "proof": "raw_and_complete_reference_free_cfg",
+    "size": 64,
+    "symbol": "System.Move",
+    "unit": "System"
+  },
+  "native_boundaries": [
+    {
+      "native_calls": [
+        {
+          "bytes": "e822daedff",
+          "caller": 5411148,
+          "site": 5411157
+        },
+        {
+          "bytes": "e843d9edff",
+          "caller": 5411336,
+          "site": 5411380
+        }
+      ],
+      "native_va": 4221820,
+      "prefix_sha256": "ecd9722f9a0c522c42497de1e7261d14485cc1adc6c96ea78b4ead1bf9aa326f",
+      "prefix_size": 8,
+      "symbol": "System.@DynArrayHigh"
+    },
+    {
+      "native_calls": [
+        {
+          "bytes": "e8d8dbedff",
+          "caller": 5411148,
+          "site": 5411187
+        }
+      ],
+      "native_va": 4222288,
+      "prefix_sha256": "f00285e8f40f98df4939d8f3af7d01c79b6d69b475c588ffdb0f0d75dd414446",
+      "prefix_size": 8,
+      "symbol": "System.@DynArraySetLength"
+    },
+    {
+      "native_calls": [
+        {
+          "bytes": "e8249fedff",
+          "caller": 5411220,
+          "site": 5411291
+        },
+        {
+          "bytes": "e80a9fedff",
+          "caller": 5411220,
+          "site": 5411317
+        }
+      ],
+      "native_va": 4206852,
+      "prefix_sha256": "5de8e21bf6661c8232c204ade01a799391bd5ca92a9d8b78c8860f6fe8f03f34",
+      "prefix_size": 8,
+      "symbol": "System.Move"
+    }
+  ],
+  "native_class": {
+    "dynamic_methods": [],
+    "fields": [],
+    "header_slots": 19,
+    "init_table": 5410676,
+    "managed_fields": [
+      {
+        "offset": 4,
+        "type": "TX64_CommandsArray",
+        "type_ref": 5410548
+      }
+    ],
+    "methods": [],
+    "name": "TX64_Commands",
+    "parent": 4198816,
+    "parent_name": "TObject",
+    "properties": [],
+    "rtti": 0,
+    "size": 16,
+    "unit": null,
+    "virtual_methods": [],
+    "vmt": 5410676,
+    "vmt_header": 5410600
+  },
+  "reason": "Six independent fixed owners; strict unchanged A4/A5 copy CFG, managed field metadata and concrete native cells/calls; no shape-only callee or interval identity",
+  "rows": [
+    {
+      "indexed_chunks": [
+        {
+          "end": 5411198,
+          "start": 5411148
+        }
+      ],
+      "native": "53568bf28bd88b4304e822daedff3bf07c1d81c600020000568d4304b9010000008b15f48e5200e8d8dbedff83c4045e5bc3",
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4221820,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411195,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 35,
+            "read_width": 4,
+            "relative": false,
+            "target": 5410548,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222288,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411149
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 5411150
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411152
+          },
+          {
+            "kind": "fallthrough",
+            "site": 4,
+            "target": 5411154
+          },
+          {
+            "kind": "fallthrough",
+            "site": 6,
+            "target": 5411157
+          },
+          {
+            "kind": "call",
+            "site": 9,
+            "target": 4221820
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 5411162
+          },
+          {
+            "kind": "fallthrough",
+            "site": 14,
+            "target": 5411164
+          },
+          {
+            "kind": "jl",
+            "site": 16,
+            "target": 5411195
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 5411166
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 5411172
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 5411173
+          },
+          {
+            "kind": "fallthrough",
+            "site": 25,
+            "target": 5411176
+          },
+          {
+            "kind": "fallthrough",
+            "site": 28,
+            "target": 5411181
+          },
+          {
+            "kind": "fallthrough",
+            "site": 33,
+            "target": 5411187
+          },
+          {
+            "kind": "call",
+            "site": 39,
+            "target": 4222288
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 5411192
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 5411195
+          },
+          {
+            "kind": "fallthrough",
+            "site": 47,
+            "target": 5411196
+          },
+          {
+            "kind": "fallthrough",
+            "site": 48,
+            "target": 5411197
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            6
+          ],
+          [
+            39,
+            5
+          ],
+          [
+            44,
+            3
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            1
+          ]
+        ]
+      },
+      "size": 50,
+      "va": 5411148
+    },
+    {
+      "indexed_chunks": [
+        {
+          "end": 5411206,
+          "start": 5411200
+        }
+      ],
+      "native": "33d2895008c3",
+      "native_graph": {
+        "address_fields": [],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411202
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411205
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      "size": 6,
+      "va": 5411200
+    },
+    {
+      "indexed_chunks": [
+        {
+          "end": 5411219,
+          "start": 5411208
+        }
+      ],
+      "native": "8bca8b5008e802000000c3",
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411220,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411210
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411213
+          },
+          {
+            "kind": "call",
+            "site": 5,
+            "target": 5411220
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 5411218
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "size": 11,
+      "va": 5411208
+    },
+    {
+      "indexed_chunks": [
+        {
+          "end": 5411335,
+          "start": 5411220
+        }
+      ],
+      "native": "535657558bf18bfa8bd833c085f6745e3b7b087f598b53080356088bc3e896ffffff8b43083bf87d238b560803d76bd2398b4b048d14116bcf398b6b048d4c0d002bc76bc03991e8249fedff837e040074146bc7398b530403d06b4e08398b4604e80a9fedff8b4608014308b0015d5f5e5bc3",
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411330,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411330,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411148,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411296,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 72,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206852,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 81,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411322,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 98,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206852,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411221
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 5411222
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411223
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 5411224
+          },
+          {
+            "kind": "fallthrough",
+            "site": 4,
+            "target": 5411226
+          },
+          {
+            "kind": "fallthrough",
+            "site": 6,
+            "target": 5411228
+          },
+          {
+            "kind": "fallthrough",
+            "site": 8,
+            "target": 5411230
+          },
+          {
+            "kind": "fallthrough",
+            "site": 10,
+            "target": 5411232
+          },
+          {
+            "kind": "fallthrough",
+            "site": 12,
+            "target": 5411234
+          },
+          {
+            "kind": "je",
+            "site": 14,
+            "target": 5411330
+          },
+          {
+            "kind": "fallthrough",
+            "site": 14,
+            "target": 5411236
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 5411239
+          },
+          {
+            "kind": "jg",
+            "site": 19,
+            "target": 5411330
+          },
+          {
+            "kind": "fallthrough",
+            "site": 19,
+            "target": 5411241
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 5411244
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 5411247
+          },
+          {
+            "kind": "fallthrough",
+            "site": 27,
+            "target": 5411249
+          },
+          {
+            "kind": "call",
+            "site": 29,
+            "target": 5411148
+          },
+          {
+            "kind": "fallthrough",
+            "site": 29,
+            "target": 5411254
+          },
+          {
+            "kind": "fallthrough",
+            "site": 34,
+            "target": 5411257
+          },
+          {
+            "kind": "fallthrough",
+            "site": 37,
+            "target": 5411259
+          },
+          {
+            "kind": "jge",
+            "site": 39,
+            "target": 5411296
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 5411261
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 5411264
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 5411266
+          },
+          {
+            "kind": "fallthrough",
+            "site": 46,
+            "target": 5411269
+          },
+          {
+            "kind": "fallthrough",
+            "site": 49,
+            "target": 5411272
+          },
+          {
+            "kind": "fallthrough",
+            "site": 52,
+            "target": 5411275
+          },
+          {
+            "kind": "fallthrough",
+            "site": 55,
+            "target": 5411278
+          },
+          {
+            "kind": "fallthrough",
+            "site": 58,
+            "target": 5411281
+          },
+          {
+            "kind": "fallthrough",
+            "site": 61,
+            "target": 5411285
+          },
+          {
+            "kind": "fallthrough",
+            "site": 65,
+            "target": 5411287
+          },
+          {
+            "kind": "fallthrough",
+            "site": 67,
+            "target": 5411290
+          },
+          {
+            "kind": "fallthrough",
+            "site": 70,
+            "target": 5411291
+          },
+          {
+            "kind": "call",
+            "site": 71,
+            "target": 4206852
+          },
+          {
+            "kind": "fallthrough",
+            "site": 71,
+            "target": 5411296
+          },
+          {
+            "kind": "fallthrough",
+            "site": 76,
+            "target": 5411300
+          },
+          {
+            "kind": "je",
+            "site": 80,
+            "target": 5411322
+          },
+          {
+            "kind": "fallthrough",
+            "site": 80,
+            "target": 5411302
+          },
+          {
+            "kind": "fallthrough",
+            "site": 82,
+            "target": 5411305
+          },
+          {
+            "kind": "fallthrough",
+            "site": 85,
+            "target": 5411308
+          },
+          {
+            "kind": "fallthrough",
+            "site": 88,
+            "target": 5411310
+          },
+          {
+            "kind": "fallthrough",
+            "site": 90,
+            "target": 5411314
+          },
+          {
+            "kind": "fallthrough",
+            "site": 94,
+            "target": 5411317
+          },
+          {
+            "kind": "call",
+            "site": 97,
+            "target": 4206852
+          },
+          {
+            "kind": "fallthrough",
+            "site": 97,
+            "target": 5411322
+          },
+          {
+            "kind": "fallthrough",
+            "site": 102,
+            "target": 5411325
+          },
+          {
+            "kind": "fallthrough",
+            "site": 105,
+            "target": 5411328
+          },
+          {
+            "kind": "fallthrough",
+            "site": 108,
+            "target": 5411330
+          },
+          {
+            "kind": "fallthrough",
+            "site": 110,
+            "target": 5411331
+          },
+          {
+            "kind": "fallthrough",
+            "site": 111,
+            "target": 5411332
+          },
+          {
+            "kind": "fallthrough",
+            "site": 112,
+            "target": 5411333
+          },
+          {
+            "kind": "fallthrough",
+            "site": 113,
+            "target": 5411334
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            49,
+            3
+          ],
+          [
+            52,
+            3
+          ],
+          [
+            55,
+            3
+          ],
+          [
+            58,
+            3
+          ],
+          [
+            61,
+            4
+          ],
+          [
+            65,
+            2
+          ],
+          [
+            67,
+            3
+          ],
+          [
+            70,
+            1
+          ],
+          [
+            71,
+            5
+          ],
+          [
+            76,
+            4
+          ],
+          [
+            80,
+            2
+          ],
+          [
+            82,
+            3
+          ],
+          [
+            85,
+            3
+          ],
+          [
+            88,
+            2
+          ],
+          [
+            90,
+            4
+          ],
+          [
+            94,
+            3
+          ],
+          [
+            97,
+            5
+          ],
+          [
+            102,
+            3
+          ],
+          [
+            105,
+            3
+          ],
+          [
+            108,
+            2
+          ],
+          [
+            110,
+            1
+          ],
+          [
+            111,
+            1
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            113,
+            1
+          ],
+          [
+            114,
+            1
+          ]
+        ]
+      },
+      "size": 115,
+      "va": 5411220
+    },
+    {
+      "indexed_chunks": [
+        {
+          "end": 5411429,
+          "start": 5411336
+        }
+      ],
+      "native": "5356578bf28bf833db837e340074148b46348a500d3a16753e8a40133a46197536eb06807e3800742e8b4704e843d9edff3b47087f0b8b5708428bc7e803ffffffff47088b4f08498bd68bc7e80f00000084c07402b3018bc35f5e5bc3",
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411371,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411423,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411423,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411377,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411423,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 45,
+            "read_width": 0,
+            "relative": true,
+            "target": 4221820,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411401,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411148,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 77,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411432,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 84,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411423,
+            "width": 1
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411337
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 5411338
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411339
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 5411341
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 5411343
+          },
+          {
+            "kind": "fallthrough",
+            "site": 7,
+            "target": 5411345
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 5411349
+          },
+          {
+            "kind": "je",
+            "site": 13,
+            "target": 5411371
+          },
+          {
+            "kind": "fallthrough",
+            "site": 13,
+            "target": 5411351
+          },
+          {
+            "kind": "fallthrough",
+            "site": 15,
+            "target": 5411354
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 5411357
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 5411359
+          },
+          {
+            "kind": "jne",
+            "site": 23,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 23,
+            "target": 5411361
+          },
+          {
+            "kind": "fallthrough",
+            "site": 25,
+            "target": 5411364
+          },
+          {
+            "kind": "fallthrough",
+            "site": 28,
+            "target": 5411367
+          },
+          {
+            "kind": "jne",
+            "site": 31,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 31,
+            "target": 5411369
+          },
+          {
+            "kind": "jmp",
+            "site": 33,
+            "target": 5411377
+          },
+          {
+            "kind": "fallthrough",
+            "site": 35,
+            "target": 5411375
+          },
+          {
+            "kind": "je",
+            "site": 39,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 5411377
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 5411380
+          },
+          {
+            "kind": "call",
+            "site": 44,
+            "target": 4221820
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 5411385
+          },
+          {
+            "kind": "fallthrough",
+            "site": 49,
+            "target": 5411388
+          },
+          {
+            "kind": "jg",
+            "site": 52,
+            "target": 5411401
+          },
+          {
+            "kind": "fallthrough",
+            "site": 52,
+            "target": 5411390
+          },
+          {
+            "kind": "fallthrough",
+            "site": 54,
+            "target": 5411393
+          },
+          {
+            "kind": "fallthrough",
+            "site": 57,
+            "target": 5411394
+          },
+          {
+            "kind": "fallthrough",
+            "site": 58,
+            "target": 5411396
+          },
+          {
+            "kind": "call",
+            "site": 60,
+            "target": 5411148
+          },
+          {
+            "kind": "fallthrough",
+            "site": 60,
+            "target": 5411401
+          },
+          {
+            "kind": "fallthrough",
+            "site": 65,
+            "target": 5411404
+          },
+          {
+            "kind": "fallthrough",
+            "site": 68,
+            "target": 5411407
+          },
+          {
+            "kind": "fallthrough",
+            "site": 71,
+            "target": 5411408
+          },
+          {
+            "kind": "fallthrough",
+            "site": 72,
+            "target": 5411410
+          },
+          {
+            "kind": "fallthrough",
+            "site": 74,
+            "target": 5411412
+          },
+          {
+            "kind": "call",
+            "site": 76,
+            "target": 5411432
+          },
+          {
+            "kind": "fallthrough",
+            "site": 76,
+            "target": 5411417
+          },
+          {
+            "kind": "fallthrough",
+            "site": 81,
+            "target": 5411419
+          },
+          {
+            "kind": "je",
+            "site": 83,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 83,
+            "target": 5411421
+          },
+          {
+            "kind": "fallthrough",
+            "site": 85,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 87,
+            "target": 5411425
+          },
+          {
+            "kind": "fallthrough",
+            "site": 89,
+            "target": 5411426
+          },
+          {
+            "kind": "fallthrough",
+            "site": 90,
+            "target": 5411427
+          },
+          {
+            "kind": "fallthrough",
+            "site": 91,
+            "target": 5411428
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            3
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            4
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            5
+          ],
+          [
+            49,
+            3
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            2
+          ],
+          [
+            60,
+            5
+          ],
+          [
+            65,
+            3
+          ],
+          [
+            68,
+            3
+          ],
+          [
+            71,
+            1
+          ],
+          [
+            72,
+            2
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            76,
+            5
+          ],
+          [
+            81,
+            2
+          ],
+          [
+            83,
+            2
+          ],
+          [
+            85,
+            2
+          ],
+          [
+            87,
+            2
+          ],
+          [
+            89,
+            1
+          ],
+          [
+            90,
+            1
+          ],
+          [
+            91,
+            1
+          ],
+          [
+            92,
+            1
+          ]
+        ]
+      },
+      "size": 93,
+      "va": 5411336
+    },
+    {
+      "indexed_chunks": [
+        {
+          "end": 5411475,
+          "start": 5411432
+        }
+      ],
+      "native": "5356578bd98bf233d285db7c183b58087d136bd3398b40048d3c10b90e000000f3a5a4b2018bc25f5e5bc3",
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411469,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411469,
+            "width": 1
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411433
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 5411434
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411435
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 5411437
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 5411439
+          },
+          {
+            "kind": "fallthrough",
+            "site": 7,
+            "target": 5411441
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 5411443
+          },
+          {
+            "kind": "jl",
+            "site": 11,
+            "target": 5411469
+          },
+          {
+            "kind": "fallthrough",
+            "site": 11,
+            "target": 5411445
+          },
+          {
+            "kind": "fallthrough",
+            "site": 13,
+            "target": 5411448
+          },
+          {
+            "kind": "jge",
+            "site": 16,
+            "target": 5411469
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 5411450
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 5411453
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 5411456
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 5411459
+          },
+          {
+            "kind": "fallthrough",
+            "site": 27,
+            "target": 5411464
+          },
+          {
+            "kind": "fallthrough",
+            "site": 32,
+            "target": 5411466
+          },
+          {
+            "kind": "fallthrough",
+            "site": 34,
+            "target": 5411467
+          },
+          {
+            "kind": "fallthrough",
+            "site": 35,
+            "target": 5411469
+          },
+          {
+            "kind": "fallthrough",
+            "site": 37,
+            "target": 5411471
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 5411472
+          },
+          {
+            "kind": "fallthrough",
+            "site": 40,
+            "target": 5411473
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 5411474
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ]
+      },
+      "size": 43,
+      "va": 5411432
+    }
+  ]
+}

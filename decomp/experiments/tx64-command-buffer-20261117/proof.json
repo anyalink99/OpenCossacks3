@@ -1,0 +1,3928 @@
+{
+  "array_element": {
+    "managed_element_type": 0,
+    "retained_typeinfo_cell": 5410548,
+    "size": 57,
+    "source_data_credit": 0
+  },
+  "array_typeinfo": {
+    "compiled_cell": 4267940,
+    "compiled_ti": 4267944,
+    "native_cell": 5410548,
+    "native_ti": 5410552,
+    "source_typeinfo_installed": false
+  },
+  "classes": [
+    {
+      "compiled_vmt": 4268172,
+      "native": "TX64_Commands",
+      "native_extent": 16,
+      "native_vmt": 5410676,
+      "source": "TCommandBufferView",
+      "source_prefix": 16,
+      "source_vmt_installed": false
+    },
+    {
+      "compiled_vmt": 4268072,
+      "native": "TX64_Mnemonic",
+      "native_extent": 28,
+      "native_vmt": 5382168,
+      "source": "TMnemonicSignatureView",
+      "source_prefix": 20,
+      "source_vmt_installed": false
+    }
+  ],
+  "data_bytes": 0,
+  "deferred": [],
+  "full_native_bytes": 318,
+  "functions": [
+    {
+      "code": "53568bf28bd88b4304e8ea24ffff3bf07c1d81c600020000568d4304b9010000008b15a41f4100e88026ffff83c4045e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1314c4f2957d653b09331100a7eb17760afe83c3569d4b6cf2aeba35e803dbfc",
+      "compiled_va": 4268212,
+      "graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212140,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268259,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 35,
+            "read_width": 4,
+            "relative": false,
+            "target": 4267940,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212576,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 4268213
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 4268214
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 4268216
+          },
+          {
+            "kind": "fallthrough",
+            "site": 4,
+            "target": 4268218
+          },
+          {
+            "kind": "fallthrough",
+            "site": 6,
+            "target": 4268221
+          },
+          {
+            "kind": "call",
+            "site": 9,
+            "target": 4212140
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 4268226
+          },
+          {
+            "kind": "fallthrough",
+            "site": 14,
+            "target": 4268228
+          },
+          {
+            "kind": "jl",
+            "site": 16,
+            "target": 4268259
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 4268230
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 4268236
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 4268237
+          },
+          {
+            "kind": "fallthrough",
+            "site": 25,
+            "target": 4268240
+          },
+          {
+            "kind": "fallthrough",
+            "site": 28,
+            "target": 4268245
+          },
+          {
+            "kind": "fallthrough",
+            "site": 33,
+            "target": 4268251
+          },
+          {
+            "kind": "call",
+            "site": 39,
+            "target": 4212576
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 4268256
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 4268259
+          },
+          {
+            "kind": "fallthrough",
+            "site": 47,
+            "target": 4268260
+          },
+          {
+            "kind": "fallthrough",
+            "site": 48,
+            "target": 4268261
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            6
+          ],
+          [
+            39,
+            5
+          ],
+          [
+            44,
+            3
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            1
+          ]
+        ]
+      },
+      "indexed_bytes": 50,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        6,
+        1,
+        3,
+        5,
+        6,
+        5,
+        3,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Tx64CommandBuffer.TCommandBufferView.Grow",
+      "name": "TCommandBufferView.Grow",
+      "native": "53568bf28bd88b4304e822daedff3bf07c1d81c600020000568d4304b9010000008b15f48e5200e8d8dbedff83c4045e5bc3",
+      "native_chunks": [
+        {
+          "end": 5411198,
+          "start": 5411148
+        }
+      ],
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4221820,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411195,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 35,
+            "read_width": 4,
+            "relative": false,
+            "target": 5410548,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222288,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411149
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 5411150
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411152
+          },
+          {
+            "kind": "fallthrough",
+            "site": 4,
+            "target": 5411154
+          },
+          {
+            "kind": "fallthrough",
+            "site": 6,
+            "target": 5411157
+          },
+          {
+            "kind": "call",
+            "site": 9,
+            "target": 4221820
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 5411162
+          },
+          {
+            "kind": "fallthrough",
+            "site": 14,
+            "target": 5411164
+          },
+          {
+            "kind": "jl",
+            "site": 16,
+            "target": 5411195
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 5411166
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 5411172
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 5411173
+          },
+          {
+            "kind": "fallthrough",
+            "site": 25,
+            "target": 5411176
+          },
+          {
+            "kind": "fallthrough",
+            "site": 28,
+            "target": 5411181
+          },
+          {
+            "kind": "fallthrough",
+            "site": 33,
+            "target": 5411187
+          },
+          {
+            "kind": "call",
+            "site": 39,
+            "target": 4222288
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 5411192
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 5411195
+          },
+          {
+            "kind": "fallthrough",
+            "site": 47,
+            "target": 5411196
+          },
+          {
+            "kind": "fallthrough",
+            "site": 48,
+            "target": 5411197
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            6
+          ],
+          [
+            39,
+            5
+          ],
+          [
+            44,
+            3
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            1
+          ]
+        ]
+      },
+      "native_sha256": "3a904928a45de98e1351f3ff871bada2845113fdb2c107a110ea399b0f11e600",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4212140,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "22daedff",
+          "native_target": 4221820,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268259,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1d",
+          "native_target": 5411195,
+          "offset": 17,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4267940,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "f48e5200",
+          "native_target": 5410548,
+          "offset": 35,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4212576,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d8dbedff",
+          "native_target": 4222288,
+          "offset": 40,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 50,
+      "status": "full_pascal_exact",
+      "symbol": "Tx64CommandBuffer.TCommandBufferView.Grow",
+      "va": 5411148
+    },
+    {
+      "code": "33d2895008c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "a73e6518f296e1852d768ad1b5aa19f9c095c3ce7b209e6aab537c50eb9275c1",
+      "compiled_va": 4268264,
+      "graph": {
+        "address_fields": [],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 4268266
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 4268269
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      "indexed_bytes": 6,
+      "instruction_sizes": [
+        2,
+        3,
+        1
+      ],
+      "map_symbol": "Tx64CommandBuffer.TCommandBufferView.Clear",
+      "name": "TCommandBufferView.Clear",
+      "native": "33d2895008c3",
+      "native_chunks": [
+        {
+          "end": 5411206,
+          "start": 5411200
+        }
+      ],
+      "native_graph": {
+        "address_fields": [],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411202
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411205
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      "native_sha256": "a73e6518f296e1852d768ad1b5aa19f9c095c3ce7b209e6aab537c50eb9275c1",
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 6,
+      "status": "full_pascal_exact",
+      "symbol": "Tx64CommandBuffer.TCommandBufferView.Clear",
+      "va": 5411200
+    },
+    {
+      "code": "8bca8b5008e802000000c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "3119f7a4452ea2b0d4d0bb20db362f496376835c7413c8b77c30984dc2534eef",
+      "compiled_va": 4268272,
+      "graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268284,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 4268274
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 4268277
+          },
+          {
+            "kind": "call",
+            "site": 5,
+            "target": 4268284
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 4268282
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "indexed_bytes": 11,
+      "instruction_sizes": [
+        2,
+        3,
+        5,
+        1
+      ],
+      "map_symbol": "Tx64CommandBuffer.TCommandBufferView.AppendCommands",
+      "name": "TCommandBufferView.AppendCommands",
+      "native": "8bca8b5008e802000000c3",
+      "native_chunks": [
+        {
+          "end": 5411219,
+          "start": 5411208
+        }
+      ],
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411220,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411210
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411213
+          },
+          {
+            "kind": "call",
+            "site": 5,
+            "target": 5411220
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 5411218
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "native_sha256": "3119f7a4452ea2b0d4d0bb20db362f496376835c7413c8b77c30984dc2534eef",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268284,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02000000",
+          "native_target": 5411220,
+          "offset": 6,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 11,
+      "status": "full_pascal_exact",
+      "symbol": "Tx64CommandBuffer.TCommandBufferView.AppendCommands",
+      "va": 5411208
+    },
+    {
+      "code": "535657558bf18bfa8bd833c085f6745e3b7b087f598b53080356088bc3e896ffffff8b43083bf87d238b560803d76bd2398b4b048d14116bcf398b6b048d4c0d002bc76bc03991e86806ffff837e040074146bc7398b530403d06b4e08398b4604e84e06ffff8b4608014308b0015d5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "69eba6867030de4c8c5767cecdabd7593d37f23aa5bdbbce1face6a783d8a324",
+      "compiled_va": 4268284,
+      "graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268394,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268394,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268212,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268360,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 72,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204464,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 81,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268386,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 98,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204464,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 4268285
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 4268286
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 4268287
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 4268288
+          },
+          {
+            "kind": "fallthrough",
+            "site": 4,
+            "target": 4268290
+          },
+          {
+            "kind": "fallthrough",
+            "site": 6,
+            "target": 4268292
+          },
+          {
+            "kind": "fallthrough",
+            "site": 8,
+            "target": 4268294
+          },
+          {
+            "kind": "fallthrough",
+            "site": 10,
+            "target": 4268296
+          },
+          {
+            "kind": "fallthrough",
+            "site": 12,
+            "target": 4268298
+          },
+          {
+            "kind": "je",
+            "site": 14,
+            "target": 4268394
+          },
+          {
+            "kind": "fallthrough",
+            "site": 14,
+            "target": 4268300
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 4268303
+          },
+          {
+            "kind": "jg",
+            "site": 19,
+            "target": 4268394
+          },
+          {
+            "kind": "fallthrough",
+            "site": 19,
+            "target": 4268305
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 4268308
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 4268311
+          },
+          {
+            "kind": "fallthrough",
+            "site": 27,
+            "target": 4268313
+          },
+          {
+            "kind": "call",
+            "site": 29,
+            "target": 4268212
+          },
+          {
+            "kind": "fallthrough",
+            "site": 29,
+            "target": 4268318
+          },
+          {
+            "kind": "fallthrough",
+            "site": 34,
+            "target": 4268321
+          },
+          {
+            "kind": "fallthrough",
+            "site": 37,
+            "target": 4268323
+          },
+          {
+            "kind": "jge",
+            "site": 39,
+            "target": 4268360
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 4268325
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 4268328
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 4268330
+          },
+          {
+            "kind": "fallthrough",
+            "site": 46,
+            "target": 4268333
+          },
+          {
+            "kind": "fallthrough",
+            "site": 49,
+            "target": 4268336
+          },
+          {
+            "kind": "fallthrough",
+            "site": 52,
+            "target": 4268339
+          },
+          {
+            "kind": "fallthrough",
+            "site": 55,
+            "target": 4268342
+          },
+          {
+            "kind": "fallthrough",
+            "site": 58,
+            "target": 4268345
+          },
+          {
+            "kind": "fallthrough",
+            "site": 61,
+            "target": 4268349
+          },
+          {
+            "kind": "fallthrough",
+            "site": 65,
+            "target": 4268351
+          },
+          {
+            "kind": "fallthrough",
+            "site": 67,
+            "target": 4268354
+          },
+          {
+            "kind": "fallthrough",
+            "site": 70,
+            "target": 4268355
+          },
+          {
+            "kind": "call",
+            "site": 71,
+            "target": 4204464
+          },
+          {
+            "kind": "fallthrough",
+            "site": 71,
+            "target": 4268360
+          },
+          {
+            "kind": "fallthrough",
+            "site": 76,
+            "target": 4268364
+          },
+          {
+            "kind": "je",
+            "site": 80,
+            "target": 4268386
+          },
+          {
+            "kind": "fallthrough",
+            "site": 80,
+            "target": 4268366
+          },
+          {
+            "kind": "fallthrough",
+            "site": 82,
+            "target": 4268369
+          },
+          {
+            "kind": "fallthrough",
+            "site": 85,
+            "target": 4268372
+          },
+          {
+            "kind": "fallthrough",
+            "site": 88,
+            "target": 4268374
+          },
+          {
+            "kind": "fallthrough",
+            "site": 90,
+            "target": 4268378
+          },
+          {
+            "kind": "fallthrough",
+            "site": 94,
+            "target": 4268381
+          },
+          {
+            "kind": "call",
+            "site": 97,
+            "target": 4204464
+          },
+          {
+            "kind": "fallthrough",
+            "site": 97,
+            "target": 4268386
+          },
+          {
+            "kind": "fallthrough",
+            "site": 102,
+            "target": 4268389
+          },
+          {
+            "kind": "fallthrough",
+            "site": 105,
+            "target": 4268392
+          },
+          {
+            "kind": "fallthrough",
+            "site": 108,
+            "target": 4268394
+          },
+          {
+            "kind": "fallthrough",
+            "site": 110,
+            "target": 4268395
+          },
+          {
+            "kind": "fallthrough",
+            "site": 111,
+            "target": 4268396
+          },
+          {
+            "kind": "fallthrough",
+            "site": 112,
+            "target": 4268397
+          },
+          {
+            "kind": "fallthrough",
+            "site": 113,
+            "target": 4268398
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            49,
+            3
+          ],
+          [
+            52,
+            3
+          ],
+          [
+            55,
+            3
+          ],
+          [
+            58,
+            3
+          ],
+          [
+            61,
+            4
+          ],
+          [
+            65,
+            2
+          ],
+          [
+            67,
+            3
+          ],
+          [
+            70,
+            1
+          ],
+          [
+            71,
+            5
+          ],
+          [
+            76,
+            4
+          ],
+          [
+            80,
+            2
+          ],
+          [
+            82,
+            3
+          ],
+          [
+            85,
+            3
+          ],
+          [
+            88,
+            2
+          ],
+          [
+            90,
+            4
+          ],
+          [
+            94,
+            3
+          ],
+          [
+            97,
+            5
+          ],
+          [
+            102,
+            3
+          ],
+          [
+            105,
+            3
+          ],
+          [
+            108,
+            2
+          ],
+          [
+            110,
+            1
+          ],
+          [
+            111,
+            1
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            113,
+            1
+          ],
+          [
+            114,
+            1
+          ]
+        ]
+      },
+      "indexed_bytes": 115,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        5,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        2,
+        3,
+        1,
+        5,
+        4,
+        2,
+        3,
+        3,
+        2,
+        4,
+        3,
+        5,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Tx64CommandBuffer.TCommandBufferView.InsertCommands",
+      "name": "TCommandBufferView.InsertCommands",
+      "native": "535657558bf18bfa8bd833c085f6745e3b7b087f598b53080356088bc3e896ffffff8b43083bf87d238b560803d76bd2398b4b048d14116bcf398b6b048d4c0d002bc76bc03991e8249fedff837e040074146bc7398b530403d06b4e08398b4604e80a9fedff8b4608014308b0015d5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5411335,
+          "start": 5411220
+        }
+      ],
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411330,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411330,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411148,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411296,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 72,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206852,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 81,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411322,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 98,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206852,
+            "width": 4
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411221
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 5411222
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411223
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 5411224
+          },
+          {
+            "kind": "fallthrough",
+            "site": 4,
+            "target": 5411226
+          },
+          {
+            "kind": "fallthrough",
+            "site": 6,
+            "target": 5411228
+          },
+          {
+            "kind": "fallthrough",
+            "site": 8,
+            "target": 5411230
+          },
+          {
+            "kind": "fallthrough",
+            "site": 10,
+            "target": 5411232
+          },
+          {
+            "kind": "fallthrough",
+            "site": 12,
+            "target": 5411234
+          },
+          {
+            "kind": "je",
+            "site": 14,
+            "target": 5411330
+          },
+          {
+            "kind": "fallthrough",
+            "site": 14,
+            "target": 5411236
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 5411239
+          },
+          {
+            "kind": "jg",
+            "site": 19,
+            "target": 5411330
+          },
+          {
+            "kind": "fallthrough",
+            "site": 19,
+            "target": 5411241
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 5411244
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 5411247
+          },
+          {
+            "kind": "fallthrough",
+            "site": 27,
+            "target": 5411249
+          },
+          {
+            "kind": "call",
+            "site": 29,
+            "target": 5411148
+          },
+          {
+            "kind": "fallthrough",
+            "site": 29,
+            "target": 5411254
+          },
+          {
+            "kind": "fallthrough",
+            "site": 34,
+            "target": 5411257
+          },
+          {
+            "kind": "fallthrough",
+            "site": 37,
+            "target": 5411259
+          },
+          {
+            "kind": "jge",
+            "site": 39,
+            "target": 5411296
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 5411261
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 5411264
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 5411266
+          },
+          {
+            "kind": "fallthrough",
+            "site": 46,
+            "target": 5411269
+          },
+          {
+            "kind": "fallthrough",
+            "site": 49,
+            "target": 5411272
+          },
+          {
+            "kind": "fallthrough",
+            "site": 52,
+            "target": 5411275
+          },
+          {
+            "kind": "fallthrough",
+            "site": 55,
+            "target": 5411278
+          },
+          {
+            "kind": "fallthrough",
+            "site": 58,
+            "target": 5411281
+          },
+          {
+            "kind": "fallthrough",
+            "site": 61,
+            "target": 5411285
+          },
+          {
+            "kind": "fallthrough",
+            "site": 65,
+            "target": 5411287
+          },
+          {
+            "kind": "fallthrough",
+            "site": 67,
+            "target": 5411290
+          },
+          {
+            "kind": "fallthrough",
+            "site": 70,
+            "target": 5411291
+          },
+          {
+            "kind": "call",
+            "site": 71,
+            "target": 4206852
+          },
+          {
+            "kind": "fallthrough",
+            "site": 71,
+            "target": 5411296
+          },
+          {
+            "kind": "fallthrough",
+            "site": 76,
+            "target": 5411300
+          },
+          {
+            "kind": "je",
+            "site": 80,
+            "target": 5411322
+          },
+          {
+            "kind": "fallthrough",
+            "site": 80,
+            "target": 5411302
+          },
+          {
+            "kind": "fallthrough",
+            "site": 82,
+            "target": 5411305
+          },
+          {
+            "kind": "fallthrough",
+            "site": 85,
+            "target": 5411308
+          },
+          {
+            "kind": "fallthrough",
+            "site": 88,
+            "target": 5411310
+          },
+          {
+            "kind": "fallthrough",
+            "site": 90,
+            "target": 5411314
+          },
+          {
+            "kind": "fallthrough",
+            "site": 94,
+            "target": 5411317
+          },
+          {
+            "kind": "call",
+            "site": 97,
+            "target": 4206852
+          },
+          {
+            "kind": "fallthrough",
+            "site": 97,
+            "target": 5411322
+          },
+          {
+            "kind": "fallthrough",
+            "site": 102,
+            "target": 5411325
+          },
+          {
+            "kind": "fallthrough",
+            "site": 105,
+            "target": 5411328
+          },
+          {
+            "kind": "fallthrough",
+            "site": 108,
+            "target": 5411330
+          },
+          {
+            "kind": "fallthrough",
+            "site": 110,
+            "target": 5411331
+          },
+          {
+            "kind": "fallthrough",
+            "site": 111,
+            "target": 5411332
+          },
+          {
+            "kind": "fallthrough",
+            "site": 112,
+            "target": 5411333
+          },
+          {
+            "kind": "fallthrough",
+            "site": 113,
+            "target": 5411334
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            3
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            49,
+            3
+          ],
+          [
+            52,
+            3
+          ],
+          [
+            55,
+            3
+          ],
+          [
+            58,
+            3
+          ],
+          [
+            61,
+            4
+          ],
+          [
+            65,
+            2
+          ],
+          [
+            67,
+            3
+          ],
+          [
+            70,
+            1
+          ],
+          [
+            71,
+            5
+          ],
+          [
+            76,
+            4
+          ],
+          [
+            80,
+            2
+          ],
+          [
+            82,
+            3
+          ],
+          [
+            85,
+            3
+          ],
+          [
+            88,
+            2
+          ],
+          [
+            90,
+            4
+          ],
+          [
+            94,
+            3
+          ],
+          [
+            97,
+            5
+          ],
+          [
+            102,
+            3
+          ],
+          [
+            105,
+            3
+          ],
+          [
+            108,
+            2
+          ],
+          [
+            110,
+            1
+          ],
+          [
+            111,
+            1
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            113,
+            1
+          ],
+          [
+            114,
+            1
+          ]
+        ]
+      },
+      "native_sha256": "bec9b8651e9e0da47dbcb7e5932a18a047c672b63c0858200ac703bb737b0f3f",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268394,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5e",
+          "native_target": 5411330,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268394,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "59",
+          "native_target": 5411330,
+          "offset": 20,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268212,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "96ffffff",
+          "native_target": 5411148,
+          "offset": 30,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268360,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "23",
+          "native_target": 5411296,
+          "offset": 40,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204464,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "249fedff",
+          "native_target": 4206852,
+          "offset": 72,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268386,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "14",
+          "native_target": 5411322,
+          "offset": 81,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204464,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0a9fedff",
+          "native_target": 4206852,
+          "offset": 98,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 115,
+      "status": "full_pascal_exact",
+      "symbol": "Tx64CommandBuffer.TCommandBufferView.InsertCommands",
+      "va": 5411220
+    },
+    {
+      "code": "5356578bf28bf833db837e340074148b46348a500d3a16753e8a40133a46197536eb06807e3800742e8b4704e80b24ffff3b47087f0b8b5708428bc7e803ffffffff47088b4f08498bd68bc7e80f00000084c07402b3018bc35f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8b4aaad5221a8c7716ec3d26176e386f1e3d23e6f0550c00be2bb3c614afaf6b",
+      "compiled_va": 4268400,
+      "graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268435,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268487,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268487,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268441,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268487,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 45,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212140,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268465,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268212,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 77,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268496,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 84,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268487,
+            "width": 1
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 4268401
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 4268402
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 4268403
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 4268405
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 4268407
+          },
+          {
+            "kind": "fallthrough",
+            "site": 7,
+            "target": 4268409
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 4268413
+          },
+          {
+            "kind": "je",
+            "site": 13,
+            "target": 4268435
+          },
+          {
+            "kind": "fallthrough",
+            "site": 13,
+            "target": 4268415
+          },
+          {
+            "kind": "fallthrough",
+            "site": 15,
+            "target": 4268418
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 4268421
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 4268423
+          },
+          {
+            "kind": "jne",
+            "site": 23,
+            "target": 4268487
+          },
+          {
+            "kind": "fallthrough",
+            "site": 23,
+            "target": 4268425
+          },
+          {
+            "kind": "fallthrough",
+            "site": 25,
+            "target": 4268428
+          },
+          {
+            "kind": "fallthrough",
+            "site": 28,
+            "target": 4268431
+          },
+          {
+            "kind": "jne",
+            "site": 31,
+            "target": 4268487
+          },
+          {
+            "kind": "fallthrough",
+            "site": 31,
+            "target": 4268433
+          },
+          {
+            "kind": "jmp",
+            "site": 33,
+            "target": 4268441
+          },
+          {
+            "kind": "fallthrough",
+            "site": 35,
+            "target": 4268439
+          },
+          {
+            "kind": "je",
+            "site": 39,
+            "target": 4268487
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 4268441
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 4268444
+          },
+          {
+            "kind": "call",
+            "site": 44,
+            "target": 4212140
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 4268449
+          },
+          {
+            "kind": "fallthrough",
+            "site": 49,
+            "target": 4268452
+          },
+          {
+            "kind": "jg",
+            "site": 52,
+            "target": 4268465
+          },
+          {
+            "kind": "fallthrough",
+            "site": 52,
+            "target": 4268454
+          },
+          {
+            "kind": "fallthrough",
+            "site": 54,
+            "target": 4268457
+          },
+          {
+            "kind": "fallthrough",
+            "site": 57,
+            "target": 4268458
+          },
+          {
+            "kind": "fallthrough",
+            "site": 58,
+            "target": 4268460
+          },
+          {
+            "kind": "call",
+            "site": 60,
+            "target": 4268212
+          },
+          {
+            "kind": "fallthrough",
+            "site": 60,
+            "target": 4268465
+          },
+          {
+            "kind": "fallthrough",
+            "site": 65,
+            "target": 4268468
+          },
+          {
+            "kind": "fallthrough",
+            "site": 68,
+            "target": 4268471
+          },
+          {
+            "kind": "fallthrough",
+            "site": 71,
+            "target": 4268472
+          },
+          {
+            "kind": "fallthrough",
+            "site": 72,
+            "target": 4268474
+          },
+          {
+            "kind": "fallthrough",
+            "site": 74,
+            "target": 4268476
+          },
+          {
+            "kind": "call",
+            "site": 76,
+            "target": 4268496
+          },
+          {
+            "kind": "fallthrough",
+            "site": 76,
+            "target": 4268481
+          },
+          {
+            "kind": "fallthrough",
+            "site": 81,
+            "target": 4268483
+          },
+          {
+            "kind": "je",
+            "site": 83,
+            "target": 4268487
+          },
+          {
+            "kind": "fallthrough",
+            "site": 83,
+            "target": 4268485
+          },
+          {
+            "kind": "fallthrough",
+            "site": 85,
+            "target": 4268487
+          },
+          {
+            "kind": "fallthrough",
+            "site": 87,
+            "target": 4268489
+          },
+          {
+            "kind": "fallthrough",
+            "site": 89,
+            "target": 4268490
+          },
+          {
+            "kind": "fallthrough",
+            "site": 90,
+            "target": 4268491
+          },
+          {
+            "kind": "fallthrough",
+            "site": 91,
+            "target": 4268492
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            3
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            4
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            5
+          ],
+          [
+            49,
+            3
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            2
+          ],
+          [
+            60,
+            5
+          ],
+          [
+            65,
+            3
+          ],
+          [
+            68,
+            3
+          ],
+          [
+            71,
+            1
+          ],
+          [
+            72,
+            2
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            76,
+            5
+          ],
+          [
+            81,
+            2
+          ],
+          [
+            83,
+            2
+          ],
+          [
+            85,
+            2
+          ],
+          [
+            87,
+            2
+          ],
+          [
+            89,
+            1
+          ],
+          [
+            90,
+            1
+          ],
+          [
+            91,
+            1
+          ],
+          [
+            92,
+            1
+          ]
+        ]
+      },
+      "indexed_bytes": 93,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        4,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        2,
+        3,
+        5,
+        3,
+        2,
+        3,
+        1,
+        2,
+        5,
+        3,
+        3,
+        1,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Tx64CommandBuffer.TCommandBufferView.Append",
+      "name": "TCommandBufferView.Append",
+      "native": "5356578bf28bf833db837e340074148b46348a500d3a16753e8a40133a46197536eb06807e3800742e8b4704e843d9edff3b47087f0b8b5708428bc7e803ffffffff47088b4f08498bd68bc7e80f00000084c07402b3018bc35f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5411429,
+          "start": 5411336
+        }
+      ],
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411371,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411423,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411423,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411377,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411423,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 45,
+            "read_width": 0,
+            "relative": true,
+            "target": 4221820,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411401,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411148,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 77,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411432,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 84,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411423,
+            "width": 1
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411337
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 5411338
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411339
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 5411341
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 5411343
+          },
+          {
+            "kind": "fallthrough",
+            "site": 7,
+            "target": 5411345
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 5411349
+          },
+          {
+            "kind": "je",
+            "site": 13,
+            "target": 5411371
+          },
+          {
+            "kind": "fallthrough",
+            "site": 13,
+            "target": 5411351
+          },
+          {
+            "kind": "fallthrough",
+            "site": 15,
+            "target": 5411354
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 5411357
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 5411359
+          },
+          {
+            "kind": "jne",
+            "site": 23,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 23,
+            "target": 5411361
+          },
+          {
+            "kind": "fallthrough",
+            "site": 25,
+            "target": 5411364
+          },
+          {
+            "kind": "fallthrough",
+            "site": 28,
+            "target": 5411367
+          },
+          {
+            "kind": "jne",
+            "site": 31,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 31,
+            "target": 5411369
+          },
+          {
+            "kind": "jmp",
+            "site": 33,
+            "target": 5411377
+          },
+          {
+            "kind": "fallthrough",
+            "site": 35,
+            "target": 5411375
+          },
+          {
+            "kind": "je",
+            "site": 39,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 5411377
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 5411380
+          },
+          {
+            "kind": "call",
+            "site": 44,
+            "target": 4221820
+          },
+          {
+            "kind": "fallthrough",
+            "site": 44,
+            "target": 5411385
+          },
+          {
+            "kind": "fallthrough",
+            "site": 49,
+            "target": 5411388
+          },
+          {
+            "kind": "jg",
+            "site": 52,
+            "target": 5411401
+          },
+          {
+            "kind": "fallthrough",
+            "site": 52,
+            "target": 5411390
+          },
+          {
+            "kind": "fallthrough",
+            "site": 54,
+            "target": 5411393
+          },
+          {
+            "kind": "fallthrough",
+            "site": 57,
+            "target": 5411394
+          },
+          {
+            "kind": "fallthrough",
+            "site": 58,
+            "target": 5411396
+          },
+          {
+            "kind": "call",
+            "site": 60,
+            "target": 5411148
+          },
+          {
+            "kind": "fallthrough",
+            "site": 60,
+            "target": 5411401
+          },
+          {
+            "kind": "fallthrough",
+            "site": 65,
+            "target": 5411404
+          },
+          {
+            "kind": "fallthrough",
+            "site": 68,
+            "target": 5411407
+          },
+          {
+            "kind": "fallthrough",
+            "site": 71,
+            "target": 5411408
+          },
+          {
+            "kind": "fallthrough",
+            "site": 72,
+            "target": 5411410
+          },
+          {
+            "kind": "fallthrough",
+            "site": 74,
+            "target": 5411412
+          },
+          {
+            "kind": "call",
+            "site": 76,
+            "target": 5411432
+          },
+          {
+            "kind": "fallthrough",
+            "site": 76,
+            "target": 5411417
+          },
+          {
+            "kind": "fallthrough",
+            "site": 81,
+            "target": 5411419
+          },
+          {
+            "kind": "je",
+            "site": 83,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 83,
+            "target": 5411421
+          },
+          {
+            "kind": "fallthrough",
+            "site": 85,
+            "target": 5411423
+          },
+          {
+            "kind": "fallthrough",
+            "site": 87,
+            "target": 5411425
+          },
+          {
+            "kind": "fallthrough",
+            "site": 89,
+            "target": 5411426
+          },
+          {
+            "kind": "fallthrough",
+            "site": 90,
+            "target": 5411427
+          },
+          {
+            "kind": "fallthrough",
+            "site": 91,
+            "target": 5411428
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            3
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            4
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            5
+          ],
+          [
+            49,
+            3
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            2
+          ],
+          [
+            60,
+            5
+          ],
+          [
+            65,
+            3
+          ],
+          [
+            68,
+            3
+          ],
+          [
+            71,
+            1
+          ],
+          [
+            72,
+            2
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            76,
+            5
+          ],
+          [
+            81,
+            2
+          ],
+          [
+            83,
+            2
+          ],
+          [
+            85,
+            2
+          ],
+          [
+            87,
+            2
+          ],
+          [
+            89,
+            1
+          ],
+          [
+            90,
+            1
+          ],
+          [
+            91,
+            1
+          ],
+          [
+            92,
+            1
+          ]
+        ]
+      },
+      "native_sha256": "14eb10baee649a03356d7f4c550c31fe2e4452a97f7718dc0136b2a9ba736ef3",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268435,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "14",
+          "native_target": 5411371,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268487,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3e",
+          "native_target": 5411423,
+          "offset": 24,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268487,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "36",
+          "native_target": 5411423,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268441,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "06",
+          "native_target": 5411377,
+          "offset": 34,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268487,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2e",
+          "native_target": 5411423,
+          "offset": 40,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4212140,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "43d9edff",
+          "native_target": 4221820,
+          "offset": 45,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268465,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "native_target": 5411401,
+          "offset": 53,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268212,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03ffffff",
+          "native_target": 5411148,
+          "offset": 61,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268496,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f000000",
+          "native_target": 5411432,
+          "offset": 77,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268487,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 5411423,
+          "offset": 84,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 93,
+      "status": "full_pascal_exact",
+      "symbol": "Tx64CommandBuffer.TCommandBufferView.Append",
+      "va": 5411336
+    },
+    {
+      "code": "5356578bd98bf233d285db7c183b58087d136bd3398b40048d3c10b90e000000f3a5a4b2018bc25f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "80d6f5c824b053c57595f94f4645b28a0dcfa9ea7ee62b259bdbf2befd28e72b",
+      "compiled_va": 4268496,
+      "graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268533,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268533,
+            "width": 1
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 4268497
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 4268498
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 4268499
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 4268501
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 4268503
+          },
+          {
+            "kind": "fallthrough",
+            "site": 7,
+            "target": 4268505
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 4268507
+          },
+          {
+            "kind": "jl",
+            "site": 11,
+            "target": 4268533
+          },
+          {
+            "kind": "fallthrough",
+            "site": 11,
+            "target": 4268509
+          },
+          {
+            "kind": "fallthrough",
+            "site": 13,
+            "target": 4268512
+          },
+          {
+            "kind": "jge",
+            "site": 16,
+            "target": 4268533
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 4268514
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 4268517
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 4268520
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 4268523
+          },
+          {
+            "kind": "fallthrough",
+            "site": 27,
+            "target": 4268528
+          },
+          {
+            "kind": "fallthrough",
+            "site": 32,
+            "target": 4268530
+          },
+          {
+            "kind": "fallthrough",
+            "site": 34,
+            "target": 4268531
+          },
+          {
+            "kind": "fallthrough",
+            "site": 35,
+            "target": 4268533
+          },
+          {
+            "kind": "fallthrough",
+            "site": 37,
+            "target": 4268535
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 4268536
+          },
+          {
+            "kind": "fallthrough",
+            "site": 40,
+            "target": 4268537
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 4268538
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ]
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        5,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Tx64CommandBuffer.TCommandBufferView.Put",
+      "name": "TCommandBufferView.Put",
+      "native": "5356578bd98bf233d285db7c183b58087d136bd3398b40048d3c10b90e000000f3a5a4b2018bc25f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5411475,
+          "start": 5411432
+        }
+      ],
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411469,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 5411469,
+            "width": 1
+          }
+        ],
+        "checker": "experiments/save-replay-13/copy_bounds.py",
+        "edges": [
+          {
+            "kind": "fallthrough",
+            "site": 0,
+            "target": 5411433
+          },
+          {
+            "kind": "fallthrough",
+            "site": 1,
+            "target": 5411434
+          },
+          {
+            "kind": "fallthrough",
+            "site": 2,
+            "target": 5411435
+          },
+          {
+            "kind": "fallthrough",
+            "site": 3,
+            "target": 5411437
+          },
+          {
+            "kind": "fallthrough",
+            "site": 5,
+            "target": 5411439
+          },
+          {
+            "kind": "fallthrough",
+            "site": 7,
+            "target": 5411441
+          },
+          {
+            "kind": "fallthrough",
+            "site": 9,
+            "target": 5411443
+          },
+          {
+            "kind": "jl",
+            "site": 11,
+            "target": 5411469
+          },
+          {
+            "kind": "fallthrough",
+            "site": 11,
+            "target": 5411445
+          },
+          {
+            "kind": "fallthrough",
+            "site": 13,
+            "target": 5411448
+          },
+          {
+            "kind": "jge",
+            "site": 16,
+            "target": 5411469
+          },
+          {
+            "kind": "fallthrough",
+            "site": 16,
+            "target": 5411450
+          },
+          {
+            "kind": "fallthrough",
+            "site": 18,
+            "target": 5411453
+          },
+          {
+            "kind": "fallthrough",
+            "site": 21,
+            "target": 5411456
+          },
+          {
+            "kind": "fallthrough",
+            "site": 24,
+            "target": 5411459
+          },
+          {
+            "kind": "fallthrough",
+            "site": 27,
+            "target": 5411464
+          },
+          {
+            "kind": "fallthrough",
+            "site": 32,
+            "target": 5411466
+          },
+          {
+            "kind": "fallthrough",
+            "site": 34,
+            "target": 5411467
+          },
+          {
+            "kind": "fallthrough",
+            "site": 35,
+            "target": 5411469
+          },
+          {
+            "kind": "fallthrough",
+            "site": 37,
+            "target": 5411471
+          },
+          {
+            "kind": "fallthrough",
+            "site": 39,
+            "target": 5411472
+          },
+          {
+            "kind": "fallthrough",
+            "site": 40,
+            "target": 5411473
+          },
+          {
+            "kind": "fallthrough",
+            "site": 41,
+            "target": 5411474
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ]
+      },
+      "native_sha256": "80d6f5c824b053c57595f94f4645b28a0dcfa9ea7ee62b259bdbf2befd28e72b",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268533,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "18",
+          "native_target": 5411469,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268533,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "13",
+          "native_target": 5411469,
+          "offset": 17,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 43,
+      "status": "full_pascal_exact",
+      "symbol": "Tx64CommandBuffer.TCommandBufferView.Put",
+      "va": 5411432
+    }
+  ],
+  "indexed_bytes": 318,
+  "instruction_bytes": 318,
+  "layouts": [
+    {
+      "code": "b839000000c3",
+      "executed": false,
+      "symbol": "SizeCommand",
+      "value": 57
+    },
+    {
+      "code": "b819000000c3",
+      "executed": false,
+      "symbol": "SizeArgument",
+      "value": 25
+    },
+    {
+      "code": "33c083c004c3",
+      "executed": false,
+      "symbol": "OffsetCommands",
+      "value": 4
+    },
+    {
+      "code": "33c083c008c3",
+      "executed": false,
+      "symbol": "OffsetCount",
+      "value": 8
+    },
+    {
+      "code": "33c083c00cc3",
+      "executed": false,
+      "symbol": "OffsetNative0C",
+      "value": 12
+    },
+    {
+      "code": "33c083c00dc3",
+      "executed": false,
+      "symbol": "OffsetLeftKind",
+      "value": 13
+    },
+    {
+      "code": "33c083c013c3",
+      "executed": false,
+      "symbol": "OffsetRightKind",
+      "value": 19
+    },
+    {
+      "code": "33c083c019c3",
+      "executed": false,
+      "symbol": "OffsetCommandRight",
+      "value": 25
+    },
+    {
+      "code": "33c083c034c3",
+      "executed": false,
+      "symbol": "OffsetCommandInstruction",
+      "value": 52
+    },
+    {
+      "code": "33c083c038c3",
+      "executed": false,
+      "symbol": "OffsetCommandKind",
+      "value": 56
+    }
+  ],
+  "matched_count": 6,
+  "module": "tx64-command-buffer-20261117",
+  "move_runtime_identity": {
+    "address": "0x00403104",
+    "code_sha256": "f65945675ddf72e29e89714746ef6d0076760dddbef94b45b87f02a5679631d6",
+    "end": "0x00403144",
+    "probe_address": 4204604,
+    "proof": "raw_and_complete_reference_free_cfg",
+    "reused_existing_identity": true,
+    "size": 64,
+    "source_credit": 0,
+    "symbol": "System.Move",
+    "unit": "System"
+  },
+  "native_boundaries": [
+    {
+      "native_calls": [
+        {
+          "bytes": "e822daedff",
+          "caller": 5411148,
+          "site": 5411157
+        },
+        {
+          "bytes": "e843d9edff",
+          "caller": 5411336,
+          "site": 5411380
+        }
+      ],
+      "native_va": 4221820,
+      "prefix_sha256": "ecd9722f9a0c522c42497de1e7261d14485cc1adc6c96ea78b4ead1bf9aa326f",
+      "prefix_size": 8,
+      "symbol": "System.@DynArrayHigh"
+    },
+    {
+      "native_calls": [
+        {
+          "bytes": "e8d8dbedff",
+          "caller": 5411148,
+          "site": 5411187
+        }
+      ],
+      "native_va": 4222288,
+      "prefix_sha256": "f00285e8f40f98df4939d8f3af7d01c79b6d69b475c588ffdb0f0d75dd414446",
+      "prefix_size": 8,
+      "symbol": "System.@DynArraySetLength"
+    },
+    {
+      "native_calls": [
+        {
+          "bytes": "e8249fedff",
+          "caller": 5411220,
+          "site": 5411291
+        },
+        {
+          "bytes": "e80a9fedff",
+          "caller": 5411220,
+          "site": 5411317
+        }
+      ],
+      "native_va": 4206852,
+      "prefix_sha256": "5de8e21bf6661c8232c204ade01a799391bd5ca92a9d8b78c8860f6fe8f03f34",
+      "prefix_size": 8,
+      "symbol": "System.Move"
+    }
+  ],
+  "negative_checks": [
+    "full_command_copy_truncated",
+    "copy_dword_count_changed",
+    "growth_increment_changed",
+    "wrong_high_identity",
+    "wrong_array_typeinfo_cell",
+    "wrong_mnemonic_left_kind_field",
+    "foreign_command_owner"
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "record_copy": {
+    "bytes": 57,
+    "checker": "unchanged save-replay-13/copy_bounds.py",
+    "dwords": 14,
+    "tail_bytes": 1
+  },
+  "runtime": "pending: no execution performed",
+  "schema": 1,
+  "source_edit": "pending",
+  "sources": {
+    "CommandBufferLayout.pas": "5f97f82c9813a288e3d1e96f1d8a5e4c88b9c27ab7c4215e41b7bad72a901ead",
+    "Tx64CommandBuffer.pas": "07b82efc5b4fb407cb178ee0889607ac2c37a2df994b06e2c5ad155c38f9d751",
+    "Tx64CommandBufferProbe.dpr": "7b81129d516fe7a583ccdaee327d5a66fabf3dd99e31b4fbede6448ada253bb6"
+  }
+}

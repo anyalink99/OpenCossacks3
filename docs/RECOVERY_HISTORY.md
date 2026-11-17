@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 command buffer — 17 ноября 2026, локально
+
+[Связанная группа операций](../decomp/experiments/tx64-command-buffer-20261117/README.md)
+добавила шесть тел /318 indexed instruction bytes. Пять совпали с первой пробы,
+Append после одной коррекции96→93 байта. Native ownership, managed-array RTTI,
+реальные57-byte command/25-byte argument types, unchanged A4/A5 full CFG,
+полный ABI/replay, десять layout queries и семь corruption refusals пройдены.
+Native prologue pass остаётся, но его append/grow/copy зависимости теперь source.
+Общий checkpoint и source-edit/runtime pending; retained RTTI/RTL дают0 credit.
+
 ## TX64 program preparation — исследование, без зачёта
 
 [705-байтовый проход](../decomp/experiments/tx64-program-prepare-20261117/README.md)

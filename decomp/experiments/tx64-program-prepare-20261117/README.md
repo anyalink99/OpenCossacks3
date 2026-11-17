@@ -29,8 +29,8 @@ already recovered57-byte command/25-byte argument initializers; no duplicate
 source credit is available for those. These are static findings, not a
 recovered or behavior-tested implementation.
 
-Native dependencies remain: full pass, mnemonic library/lookup, command append,
+Native dependencies remain: full pass, mnemonic library/lookup,
 return/debug/program marker helpers, runtime checked class casts, borrowed
 objects, debug flag storage and literal storage. The next useful independent
-slice is command-buffer growth, insertion, validated append and full record
-copy. Source-edit/runtime and an editable prologue path are pending.
+slice was command-buffer growth, insertion, validated append and full record
+copy; that dependency is now recovered in [the command-buffer increment](../tx64-command-buffer-20261117/README.md). Source-edit/runtime and an editable prologue path are pending.

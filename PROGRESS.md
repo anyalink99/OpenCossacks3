@@ -1,23 +1,24 @@
 # Прогресс восстановления
 
 17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
-28 тел /2056 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
+34 тела /2374 полных исходных байта: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
 [prepared x86 encoding state](decomp/recovered/pascal-tx64-encoding/README.md)
 [stream growth с полным catch tail](decomp/recovered/pascal-ds-stream-growth/README.md)
 [nested block frame allocation](decomp/recovered/pascal-tx64-frames/README.md)
 [operand normalization](decomp/recovered/pascal-tx64-operands/README.md)
-и [width/address support](decomp/recovered/pascal-tx64-widths/README.md).
-Прирост: 1927 indexed bytes и129 outside-index bytes. Это2028 байт инструкций
+[width/address support](decomp/recovered/pascal-tx64-widths/README.md)
+и [command-buffer ownership/copy](decomp/recovered/pascal-tx64-command-buffer/README.md).
+Прирост:2245 indexed bytes и129 outside-index bytes. Это2346 байт инструкций
 и28 байт compiler-generated inline jump-table data, без двойного зачёта
 в полном размере тела; самостоятельных source-data установок нет.
-Ledger: 11 034 тела /1 140 496 полных байт, из них 1 121 282 indexed и19 214 вне индекса.
-Установленный исходный объём вырос на2056 байт до1 135 674 /5 768 048;
+Ledger: 11 040 тел /1 140 814 полных байт, из них1 121 600 indexed и19 214 вне индекса.
+Установленный исходный объём вырос на2374 байта до1 135 992 /5 768 048;
 общий checkpoint этого нового дерева ещё pending, прежний относится к прежним входам.
-В исследовательском окне компилятора теперь 193 тела /10263 полных байта,
-из них9986 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
-владение и51 layout checks пройдены. Source-edit/runtime pending.
+В исследовательском окне компилятора теперь 199 тел /10581 полный байт,
+из них10304 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
+владение и61 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
@@ -167,11 +168,15 @@ Pascal-интервалов — **1 138 440 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [TX64 command buffer](decomp/recovered/pascal-tx64-command-buffer/README.md) | 6 полных Pascal-тел /318 indexed bytes: grow/clear/append-range/insert/validated append/Put; unmanaged57-byte command, десять layout queries, полный copy CFG/RTTI/ABI/replay и семь targeted refusals | Native construction/destruction, RTL allocator/Move, retained array RTTI и mnemonic library; общий checkpoint и source-edit/runtime pending |
+| [TX64 width/address support](decomp/recovered/pascal-tx64-widths/README.md) | 4 тела /220 полных байт:192 indexed instructions и28 compiler-generated inline table bytes вне индекса; unchanged strict dense-case ownership/replay; семь layout queries | Encoder/relocator consumers ещё частично native, retained runtime/metadata; общий checkpoint и source-edit/runtime pending |
+| [TX64 nested frames](decomp/recovered/pascal-tx64-frames/README.md) | 1 nested Pascal body /138 indexed bytes; four-byte aligned negative offsets, полный static-link ABI/CFG/replay и пять refusals | Внешний316-byte проход не доказан, block lookup/virtual services и lifetime native; общий checkpoint и source-edit/runtime pending |
+| [TX64 operand normalization](decomp/recovered/pascal-tx64-operands/README.md) | 1 полное тело /74 indexed bytes;25-byte operand, nine layout queries, full ownership/ABI/replay и пять refusals | Полный selector не доказан, mnemonic/command ownership остаются; общий checkpoint и source-edit/runtime pending |
 | [TX64 stream Grow](decomp/recovered/pascal-ds-stream-growth/README.md) | Полное Pascal-тело /70 bytes: 60 indexed и10 внеиндексных catch-tail bytes; unchanged strict SEH/runtime-resume profile, fresh source/MAP/CFG/replay и шесть targeted refusals | Native stream construction/destruction, memory manager и metadata; исходный Position guard/swallowed exception flow сохранён; общий checkpoint и source-edit/runtime pending |
 | [TX64 prepared-state output](decomp/recovered/pascal-tx64-encoding/README.md) | 5 новых Pascal-тел /785 indexed bytes; полный 653-байтовый EmitState, reset и три clearers; 16 layout checks, строгие proofs, exact readonly-cell admission | ModRM/SIB packing kernels, opcode selection/tables, resolver/relocator, stream lifetime и metadata; общий checkpoint и source-edit/runtime pending |
 | [ds executable buffers](decomp/recovered/pascal-ds-code-buffer/README.md) | 4 новых Pascal-тела /152 indexed и 91 внеиндексный байт в основной сборке; cache/protection, release, resize и общий VMT+54 setter; fresh proofs, ownership и Win32 import identities | Native memory manager, error cell, metadata, stream exception handling; общий EXE checkpoint и source-edit/runtime pending; исходный uninitialized empty-install flow сохранён |
 | [ds token consumption](decomp/recovered/pascal-ds-token-consumption/README.md) | 4 новых Pascal-тела /122 indexed code bytes в основной сборке; kind/text matching, consume и factory с native TDSToken; свежие строгие proofs и отдельная identity SameText без зачёта ASM | Scanner/trivia, keyword tables, native constructors/destructors/metadata; общий EXE checkpoint и source-edit/runtime pending |
-| [TX64 linker passes](decomp/recovered/pascal-tx64-linker/README.md) | 8 новых Pascal-тел /404 indexed bytes в основной сборке; запись 16-байтового fixup, обратные проходы программ и виртуальные consumers подготовки/сброса; свежие строгие proofs и 12 layout checks | Общий EXE checkpoint, source-edit/runtime pending; resolver/relocator, encoder, per-program translation/frame layout, metadata и buffer lifetime остаются |
+| [TX64 linker passes](decomp/recovered/pascal-tx64-linker/README.md) | 8 новых Pascal-тел /404 indexed bytes в основной сборке; запись 16-байтового fixup, обратные проходы программ и виртуальные consumers подготовки/сброса; свежие строгие proofs и 12 layout checks | Общий EXE checkpoint, source-edit/runtime pending; resolver/relocator, полный operand selection, per-program translation/внешний frame pass, metadata и native stream lifetime остаются |
 | [Геометрия, сеть и SynEdit](decomp/experiments/synedit-wordwrap-more-20261117/README.md) | 29 новых Pascal-тел /2 139 indexed и 24 внеиндексных байта в основной сборке; свежие Pascal/MAP/CFG/ABI/relocation/replay proofs, владение, ledger и полный побайтовый EXE checkpoint | Source-edit/runtime pending. У геометрии остаются native helpers, у сети socket/lifetime, у SynEdit wrap helpers, VMT/storage и VCL |
 | [XGroup: состояние, участники и коллекция](decomp/recovered/pascal-xgroup-20261116/XGROUP.md) | 34 новых Pascal-тела /1 607 indexed bytes в семи слоях; свежие Pascal/MAP/CFG/ABI/relocation/replay proofs, владение интервалами, ledger и полный byte-exact EXE | Source-edit и поведение pending; native VMT, данные, история, геометрия, путь и lifetime остаются; отдельные границы в руководствах семи слоёв |
 | [Игровая синхронизация записи](decomp/recovered/pascal-game-record-sync-20261116/README.md) | 8 новых Pascal-тел /499 indexed bytes; выбор переменной, состояния и контекста по handle подключён к основной сборке, свежий Pascal/MAP/CFG/ABI/replay proof | Native variable/state lookup, validators, record manager и lifetime; source-edit, поведение и полный EXE pending |
