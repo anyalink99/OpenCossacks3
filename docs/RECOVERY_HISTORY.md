@@ -3146,3 +3146,11 @@ remote использован только для coordination claims.
 содержат исходные добавления без потери текста. Закреплённый historical README
 восстановлен побайтово; новые ссылки вынесены в разрешённые narrative документы.
 Валидатор, checkers и frozen proofs не менялись.
+
+## Derived catalog checkpoint route ? 17 November 2026
+
+Catalog122 permits only an exactly regenerated native_index_v2 discovery overlay,
+with an unchanged generator and no changed historical proof pin. Five focused
+acceptance/refusal tests passed. Manifest121/Fast119/Policy80, source checkers and
+frozen reports remain unchanged; whole-image and ownership obligations remain.
+This tooling change adds zero source credit. The aggregate checkpoint is pending.
