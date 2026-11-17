@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## DS scope class factory — 17 ноября 2026, локально
+
+[Class declaration](../decomp/experiments/ds-scope-factories-20261117/README.md)
+добавил85 indexed instruction bytes одним полным телом с первой пробы.
+Actual class108/scope104, Byte/Flags ABI, восемь layouts, full CFG/replay и
+шесть refusals прошли. Constant161/program122 equal-size drafts отказаны по
+регистрам и вынесены из recovered без зачёта; новые перестановки не делались.
+Constructor inspection показывает unused4-byte context, а не inheritance
+link по имени AParent. Constructor/default initialization/metadata остаются;
+общий checkpoint и source-edit/runtime pending.
+
 ## DS array virtual lifecycle and text — 17 ноября 2026, локально
 
 [Array virtual increment](../decomp/experiments/ds-array-support-20261117/README.md)

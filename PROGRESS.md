@@ -1,7 +1,7 @@
 # Прогресс восстановления
 
 17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
-52 тел /3898 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
+53 тел /3983 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
 [prepared x86 encoding state](decomp/recovered/pascal-tx64-encoding/README.md)
@@ -17,16 +17,17 @@
 [nested block lifetime](decomp/recovered/pascal-ds-block-scope/README.md)
 [array construction](decomp/recovered/pascal-ds-array-construction/README.md)
 [block declarations](decomp/recovered/pascal-ds-block-declarations/README.md)
-и [array virtual lifecycle/text](decomp/recovered/pascal-ds-array-support/README.md).
-Прирост:2966 indexed bytes и932 outside-index bytes. Это3870 байт инструкций
+[array virtual lifecycle/text](decomp/recovered/pascal-ds-array-support/README.md)
+и [scope class factory](decomp/recovered/pascal-ds-scope-factories/README.md).
+Прирост:3051 indexed bytes и932 outside-index bytes. Это3955 байт инструкций
 и28 байт compiler-generated inline jump-table data, без двойного зачёта
 в полном размере тела; самостоятельных source-data установок нет.
-Ledger: 11 058 тел /1 142 338 полных байт, из них1 122 321 indexed и20 017 вне индекса.
-Установленный исходный объём вырос на3898 байт до1 137 516 /5 768 048;
+Ledger: 11 059 тел /1 142 423 полных байт, из них1 122 406 indexed и20 017 вне индекса.
+Установленный исходный объём вырос на3983 байт до1 137 601 /5 768 048;
 общий checkpoint этого нового дерева ещё pending, прежний относится к прежним входам.
-В исследовательском окне компилятора теперь 217 тел /12105 полных байт,
-из них11025 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
-владение и126 layout checks пройдены. Source-edit/runtime pending.
+В исследовательском окне компилятора теперь 218 тел /12190 полных байт,
+из них11110 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
+владение и134 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
@@ -176,6 +177,7 @@ Pascal-интервалов — **1 138 440 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [DS scope class factory](decomp/recovered/pascal-ds-scope-factories/README.md) | 1 полное тело /85 indexed instruction bytes с первой пробы; native class108/scope104, actual Byte/Flags ABI, full CFG/replay, восемь layouts и шесть refusals | Constructor51D888/default initialization/metadata remain; context argument unused, inheritance not inferred; constant161/program122 deferred, общий checkpoint и source-edit/runtime pending |
 | [DS array virtual support](decomp/recovered/pascal-ds-array-support/README.md) | 3 полных тела /295 outside-index instruction bytes; original VMT roots, full constructor/managed/ordinary CFG, strict Integer overload identity, девять layouts и девять refusals | Original metadata/RTL/element virtuals and59 display-literal bytes retained0 data credit; CreateArray Prepare call now source; общий checkpoint и source-edit/runtime pending |
 | [DS block array/variable declarations](decomp/recovered/pascal-ds-block-declarations/README.md) | 2 полных тела /330 outside-index instruction bytes; independent VMT roots and full managed/copy CFG, source name/type/constructor APIs, twelve typed layouts, exact readonly mask bindings и девять refusals | Original metadata/RTL/masks, other declaration kinds and parser remain; общий checkpoint и source-edit/runtime pending |
 | [DS array construction](decomp/recovered/pascal-ds-array-construction/README.md) | 1 полное Pascal-тело /204 instruction bytes:163 indexed и41 внеиндексных managed-finally/constructor-tail bytes; original class64, source naming/base ctor, strict scoped grammar with unchanged shared CFG/FS checks, девять layouts и восемь refusals | Original metadata/RTL remain; virtual Prepare separately recovered and declaration consumer binding now source; общий checkpoint и source-edit/runtime pending |

@@ -46,6 +46,7 @@
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
     "decomp/experiments/ds-block-scope-20261117/proof.json": "decomp/experiments/ds-block-scope-20261117/verify.py",
     "decomp/experiments/ds-code-buffer-20261117/proof.json": "decomp/experiments/ds-code-buffer-20261117/verify.py",
+    "decomp/experiments/ds-scope-factories-20261117/proof.json": "decomp/experiments/ds-scope-factories-20261117/verify.py",
     "decomp/experiments/ds-stream-growth-20261117/proof.json": "decomp/experiments/ds-stream-growth-20261117/verify.py",
     "decomp/experiments/ds-token-consumption-20261117/proof.json": "decomp/experiments/ds-token-consumption-20261117/verify.py",
     "decomp/experiments/ds-watcher-construction-20261117/proof.json": "decomp/experiments/ds-watcher-construction-20261117/verify.py",
@@ -372,6 +373,7 @@
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
     "decomp/experiments/ds-block-scope-20261117/proof.json",
     "decomp/experiments/ds-code-buffer-20261117/proof.json",
+    "decomp/experiments/ds-scope-factories-20261117/proof.json",
     "decomp/experiments/ds-stream-growth-20261117/proof.json",
     "decomp/experiments/ds-token-consumption-20261117/proof.json",
     "decomp/experiments/ds-watcher-construction-20261117/proof.json",
@@ -55981,6 +55983,25 @@
         ]
       ],
       "va": 5360960
+    },
+    {
+      "indexed_ranges": [
+        [
+          5361164,
+          5361249
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-scope-factories-20261117/proof.json",
+        "recovered/project.json:set311"
+      ],
+      "ranges": [
+        [
+          5361164,
+          5361249
+        ]
+      ],
+      "va": 5361164
     },
     {
       "indexed_ranges": [],
@@ -209884,11 +209905,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.444924661140284,
-    "full_proved_bytes": 1142338,
-    "indexed_bytes": 1122321,
+    "byte_percentage": 37.4477605865094,
+    "full_proved_bytes": 1142423,
+    "indexed_bytes": 1122406,
     "outside_index_bytes": 20017,
-    "unique_bodies": 11058,
-    "unique_indexed_bodies": 10977
+    "unique_bodies": 11059,
+    "unique_indexed_bodies": 10978
   }
 }

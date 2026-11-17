@@ -1,0 +1,285 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "bodies": {
+    "5361164": {
+      "indexed_chunks": [
+        {
+          "end": 5361249,
+          "start": 5361164
+        }
+      ],
+      "native": "558bec51535657894dfc8bfa8bd833f685ff740d8bd78bc3e83f2e000085c0752a8b45fc50538a450c508b4508508bcfb201a158d75100e8400a00008bf085f674098bd68bc3e8853500008bc65f5e5b595dc20800",
+      "native_graph": {
+        "MAP_upper": 5361249,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 5361197,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 0,
+            "relative": true,
+            "target": 5373032,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 5361239,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 51,
+            "read_width": 4,
+            "relative": false,
+            "target": 5363544,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 5363848,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 65,
+            "read_width": 0,
+            "relative": true,
+            "target": 5361239,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 71,
+            "read_width": 0,
+            "relative": true,
+            "target": 5374940,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            5
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            3
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            3
+          ],
+          [
+            45,
+            1
+          ],
+          [
+            46,
+            2
+          ],
+          [
+            48,
+            2
+          ],
+          [
+            50,
+            5
+          ],
+          [
+            55,
+            5
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            62,
+            2
+          ],
+          [
+            64,
+            2
+          ],
+          [
+            66,
+            2
+          ],
+          [
+            68,
+            2
+          ],
+          [
+            70,
+            5
+          ],
+          [
+            75,
+            2
+          ],
+          [
+            77,
+            1
+          ],
+          [
+            78,
+            1
+          ],
+          [
+            79,
+            1
+          ],
+          [
+            80,
+            1
+          ],
+          [
+            81,
+            1
+          ],
+          [
+            82,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 85
+      }
+    }
+  },
+  "calls": [
+    {
+      "bytes": "e83f2e0000",
+      "caller": 5361164,
+      "site": 5361188,
+      "symbol": "C3TypeDescriptors.FindAny",
+      "target": 5373032,
+      "target_prefix_sha256": "7a4ddecb3d86a038a4066ba3969d7e92a79cf1b20b2c7fe602fe2f1650aa25df"
+    },
+    {
+      "bytes": "e8400a0000",
+      "caller": 5361164,
+      "site": 5361219,
+      "symbol": "DsScopeFactories.TClassFactory.CreateClass",
+      "target": 5363848,
+      "target_prefix_sha256": "94266022b0611efdefd20656420d113da701203634a4958e64473af3f24e1a50"
+    },
+    {
+      "bytes": "e885350000",
+      "caller": 5361164,
+      "site": 5361234,
+      "symbol": "C3TypeDescriptors.TDescriptor.AddType",
+      "target": 5374940,
+      "target_prefix_sha256": "b380676a0bb59e726afc597844ac6e333333327177481388a66fdb436432b194"
+    }
+  ],
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "reason": "Independent original TDSProgramBlock104 VMT+40 and complete fixed-index85-byte owner. Original TDSTypeClass108 class cell and direct constructor call51D888 establish the retained factory boundary; full typed caller preserves byte-kind/flags/owner/parent ABI. Lookup/table insertion already source. No stub/metadata/constructor credit.",
+  "vmt_roots": [
+    {
+      "offset": 64,
+      "target": 5361164
+    }
+  ]
+}
