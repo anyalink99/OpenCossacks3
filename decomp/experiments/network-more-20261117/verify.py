@@ -33,7 +33,7 @@ def inputs():
              D / 'experiments/network-sockets-20261115/provenance.json']
     for kind in ('indy', 'sckt'):
         paths.extend(p for p in v.source_dir(kind).iterdir() if p.is_file() and p.suffix.lower() in ('.pas', '.dpr', '.inc', '.res'))
-    return {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
+    return {p.relative_to(D).as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
 
 def class_header_boundary(metadata, c, n, a, b, relc, reln, slots, names, bindings, fallback):
     ca, na = a.target, b.target
@@ -125,15 +125,21 @@ def produce(selection, frozen):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--freeze', action='store_true')
+    parser.add_argument('--refresh-uncommitted', action='store_true')
     args = parser.parse_args()
+    assert not (args.freeze and args.refresh_uncommitted)
     selection = read(EXP / 'selection.json')
     before = inputs()
-    if not args.freeze:
+    if not (args.freeze or args.refresh_uncommitted):
         assert before == read(EXP / 'inputs-sha256.json')
     report = json.loads(encoded(produce(selection, args.freeze)))
     assert inputs() == before
     if args.freeze:
         assert not (EXP / 'proof.json').exists()
+        (EXP / 'proof.json').write_bytes(encoded(report))
+        (EXP / 'inputs-sha256.json').write_bytes(encoded(before))
+    elif args.refresh_uncommitted:
+        assert (EXP / 'proof.json').exists()
         (EXP / 'proof.json').write_bytes(encoded(report))
         (EXP / 'inputs-sha256.json').write_bytes(encoded(before))
     else:

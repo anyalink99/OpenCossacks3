@@ -16,8 +16,8 @@
       "instructions": 34,
       "link_proof": {
         "compiled_finally_handlers": [],
-        "compiled_sha256": "9930d92e140eb9d8858b5ee87f21efa92126ef6fc27d6f341a7ffc6b2f540db2",
-        "compiled_va": 4587728,
+        "compiled_sha256": "d4baf0010f4d1c75672ddd9a5edcc1214cd2fb53d15bcd0132de3deca13ca984",
+        "compiled_va": 4587724,
         "instruction_sizes": [
           1,
           1,
@@ -59,7 +59,7 @@
         "patches": [
           {
             "access_width": 0,
-            "compiled_target": 4587743,
+            "compiled_target": 4587739,
             "dependency": null,
             "evidence": "same_internal_instruction",
             "kind": "relative_branch",
@@ -98,7 +98,7 @@
           },
           {
             "access_width": 0,
-            "compiled_target": 4587784,
+            "compiled_target": 4587780,
             "dependency": null,
             "evidence": "same_internal_instruction",
             "kind": "relative_branch",
@@ -111,11 +111,11 @@
           },
           {
             "access_width": 0,
-            "compiled_target": 4587832,
+            "compiled_target": 4587828,
             "dependency": {
               "sha256": "73f04d162421853dee84466af968c164d45f159e0f5d4dbd44442a2500bd6add",
               "size": 59,
-              "va": 4587824
+              "va": 4587820
             },
             "evidence": "immortal_ansi_string_73f04d162421853dee84466af968c164d45f159e0f5d4dbd44442a2500bd6add",
             "kind": "image_immediate",
@@ -167,7 +167,7 @@
           },
           {
             "access_width": 0,
-            "compiled_target": 4590504,
+            "compiled_target": 4590500,
             "dependency": null,
             "evidence": "pinned_symbol_binding",
             "kind": "relative_branch",
@@ -180,7 +180,7 @@
           },
           {
             "access_width": 0,
-            "compiled_target": 4587815,
+            "compiled_target": 4587811,
             "dependency": null,
             "evidence": "same_internal_instruction",
             "kind": "relative_branch",

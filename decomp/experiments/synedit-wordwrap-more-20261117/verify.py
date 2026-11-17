@@ -56,7 +56,7 @@ def inputs():
     paths += [D / 'recovered' / p for p in v.sources()]
     paths += [p for p in (D / 'recovered/pascal-synedit-wordwrap-20261117').glob('*')
               if p.suffix.lower() in ('.pas','.dpr','.md') or p.name == '.gitattributes']
-    return {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in sorted(set(paths)) if p.is_file()}
+    return {p.relative_to(D).as_posix(): sha(p.read_bytes()) for p in sorted(set(paths)) if p.is_file()}
 
 
 def source_owner(symbol, at, size, text, pe, source_path):

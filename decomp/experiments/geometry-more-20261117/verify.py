@@ -51,7 +51,7 @@ def inputs(selection):
         paths.append(D / 'experiments/glscene-math-batch-20261025' / ('layer-' + label + '.json'))
         src = D / 'recovered/pascal-glscene-math' / label
         paths.extend(sorted(src.glob('*')))
-    return {x.relative_to(ROOT).as_posix(): sha(x.read_bytes()) for x in paths if x.is_file() and x.suffix.lower() in ('.json', '.py', '.pas', '.dpr', '.inc')}
+    return {x.relative_to(D).as_posix(): sha(x.read_bytes()) for x in paths if x.is_file() and x.suffix.lower() in ('.json', '.py', '.pas', '.dpr', '.inc')}
 
 def source_owner(row, source, lines, at, size):
     lo, hi = row['source_lines']
@@ -163,16 +163,22 @@ def prove(selection, frozen=False):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--freeze', action='store_true')
+    parser.add_argument('--refresh-uncommitted', action='store_true')
     args = parser.parse_args()
+    assert not (args.freeze and args.refresh_uncommitted)
     selection = read(EXP / 'selection.json')
     before = inputs(selection)
-    if not args.freeze:
+    if not (args.freeze or args.refresh_uncommitted):
         assert before == read(EXP / 'inputs-sha256.json')
     report = prove(selection, args.freeze)
     assert inputs(selection) == before
     assert report['count'] == 22 and report['indexed_bytes'] == 991
     if args.freeze:
         assert not (EXP / 'proof.json').exists()
+        (EXP / 'proof.json').write_bytes(encoded(report))
+        (EXP / 'inputs-sha256.json').write_bytes(encoded(before))
+    elif args.refresh_uncommitted:
+        assert (EXP / 'proof.json').exists()
         (EXP / 'proof.json').write_bytes(encoded(report))
         (EXP / 'inputs-sha256.json').write_bytes(encoded(before))
     else:
