@@ -1,7 +1,8 @@
 # Recovery toolchain improvement roadmap
 
 Status: proposed work, assessed on 17 November 2026 against Cossacks commit
-`81f0c940e0f3c2cf1bda71e2ef50eb588a50dbfd`.
+`81f0c940e0f3c2cf1bda71e2ef50eb588a50dbfd`, with the subsequent LEGIE assessment
+at revision `b6131fe678fac32a0f58210763eefe79282fde9f` incorporated below.
 
 The objective is to shorten the complete recovery cycle: candidate selection,
 evidence gathering, source reconstruction, strict proof, installation and aggregate
@@ -10,6 +11,8 @@ image dependencies. Compiler speed and accepted byte counts alone are insufficie
 
 [Research and evidence](RECOVERY_TOOLCHAIN_RESEARCH.md) explains the Space Rangers
 findings, measured Cossacks bottlenecks and remaining uncertainties.
+[LEGIE research](LEGIE_TOOLCHAIN_RESEARCH.md) adds reference-library comparisons,
+state and string discovery, table recovery and verified matcher counterexamples.
 [Contributor workflow](../CONTRIBUTING.md) remains the operational authority.
 
 ## Existing capabilities
@@ -62,6 +65,78 @@ instruction to execute every item serially.
 | 17 | Artifact-derived batch summaries | Report installed unique bytes, attempts, failures, cache outcomes, stage times and remaining dependencies from recorded evidence. Separate unobserved intervals, reused proofs and fresh execution. |
 | 18 | Reusable source-edit and behavior fixtures | Provide owned fixtures and reproducible edit commands for selected APIs. Separate modeled callbacks, compiled source execution, mapped native code and natural engine behavior. Run relevant tests for behavior/ownership changes or concrete doubts. |
 
+## Extensions informed by LEGIE
+
+These increments refine the existing packages rather than create a separate
+recovery pipeline. Items 19 and 20 extend candidate discovery in 9; item 21 supplies
+state evidence to graph 10; item 22 is a bounded application of source-data work 8.
+
+| ID | Deliverable | Acceptance criteria and boundaries |
+| --- | --- | --- |
+| 19 | Versioned reference-library lookup | Index source units by project/revision, relative path, content hash, declarations and component license. Search existing archives before adding a source. Report exact equality, documented local adaptations and candidate revisions separately. Verify native linkage before choosing a recovery family. |
+| 20 | String and global cross-reference queries | Query text to referring instructions/functions and storage to decoded readers, writers and read-modify-write sites. Record encoding, access width, owner, evidence and unresolved indirect effects. No automatic ownership or completeness claim. |
+| 21 | Evidence for state changes | Starting from a selected state location, identify writes, assigned values, predicates and callers where established. Distinguish a possible writer, a statically established conditional change and an observed runtime transition. Unknown values and aliases remain visible. |
+| 22 | Structured table recovery | Recover one relevant table with its extent, entry identities, handlers, string encoding and initialization/default semantics. Generate meaningful Pascal declarations only for resolved entries; unresolved entries block installation of the affected table. Verify complete contents and removal of the corresponding original dependency. |
+
+### Reference-library discovery
+
+The LEGIE snapshot includes GLScene 1.0.0.0714. Its `VectorGeometry.pas` differs
+from our existing 2006 carrier only by the documented assertion directive, and
+seven other files have newline-normalized equivalents in the recovered tree.
+This is useful provenance for a candidate family, not evidence that all of
+Cossacks uses that revision. The snapshot also includes optional and design-time
+units; absent local filenames do not identify missing game code.
+
+Start item 19 with sources already used by accepted GLScene families and their
+known adaptations. Extend discovery to a requested related family only after
+checking native names, layouts, constants and calls. Display component-specific
+license information before any proposed copying; keep reference snapshots intact.
+
+### Candidate query contract
+
+Item 9 should expose the following operations through the existing catalog or a
+compatible read-only frontend. These are proposed capabilities, not existing CLI
+commands:
+
+- By VA or unambiguous symbol: source candidates, native ownership, accepted and
+  installed implementation, ABI/bindings and previous failure evidence.
+- By text: exact or explicitly requested substring matches, encoding and length,
+  referring instruction sites and functions, with unresolved ownership retained.
+- By storage VA/range: access sites, widths, read/write/read-modify-write effects,
+  overlapping views and unknown indirect accesses relevant to the analysis scope.
+- By state location: writer candidates, established assigned values and conditions,
+  with links to supporting disassembly or separately captured runtime evidence.
+- By library declaration: matching reference revisions, local adaptations and
+  already accepted implementations, without equating names to native identities.
+
+Each result carries binary identity, evidence input hashes, instruction/storage
+addresses, established owner or candidate status, and analysis scope. Dynamic
+claim/acceptance observations retain their snapshot time. Indexes must reject stale
+inputs and key functions by stable identities rather than colliding short names.
+Search should reuse saved analysis; it must not silently reanalyze the whole image.
+
+### Table semantics and diagnostic regression cases
+
+Item 22 starts only when a selected module needs a concrete table. Establish the
+table's full bounds and every relevant handler, including shared handlers and
+out-of-range behavior. Distinguish assigning an empty string from leaving a result
+unchanged. Preserve exact encoding, long strings, embedded quotes and managed
+initialization/lifetime. Avoid source emitters that silently truncate strings,
+replace unknown entries with empty values or split escaped quotes incorrectly.
+
+The LEGIE probes supply focused regression cases for item 1 and any new table or
+query adapter. Apply them when implementing those capabilities; they are not a
+new mandatory suite for every recovered function.
+
+| Case | Required result |
+| --- | --- |
+| Different numeric immediates such as `0x123456` and `0x654321` | Visible operand difference; no address normalization without established identity. |
+| Different globals with otherwise identical instructions | Unresolved/different binding unless independent evidence establishes the identity. |
+| A conditional branch targets code after an earlier return | Include the reachable target and tail in the complete-body analysis. |
+| Duplicate short symbol names or an unresolved indirect access | Preserve ambiguity; do not silently select an owner or report complete effects. |
+| Unknown table entry or unproved handler | Keep it unresolved and refuse acceptance of the affected table. |
+| Empty assignment versus unchanged result, long text or escaped quotes | Preserve semantics and exact content through source generation and verification. |
+
 ## Implementation sequence
 
 ### Package A Explain failures and assemble evidence
@@ -71,10 +146,16 @@ proofs. The output should link the exact artifacts and state the missing fact
 needed for another attempt. It must not perform another compilation merely to
 print a comparison or turn an unchanged rejection into a new recovery attempt.
 
+Add the initial reference lookup from 19 and string/global views from 20 to the
+same candidate report. Begin with a bounded family and saved evidence. Include
+the diagnostic cases above before presenting normalized differences to users.
+Full state-transition recovery and source-table generation are later increments.
+
 Exit criteria: representative failures can be classified from one report;
 existing acceptance results are unchanged; generated diagnostics contain enough
 context to reproduce the classification. Measure inspection time and tool calls,
-not just report-generation speed.
+not just report-generation speed. Record unresolved references and source-search
+hits separately from independently confirmed identities.
 
 ### Package B Reduce orchestration overhead
 
@@ -98,6 +179,10 @@ Keep proof validity separate from installation admissibility: an unchanged body
 certificate can remain valid while a changed manifest or ownership ledger prevents
 installation. Verify both when consuming a certificate.
 
+Feed item 20's decoded storage effects and item 21's established state facts into
+graph 10. Do not treat an incomplete call/state graph as a complete proof dependency
+set; unresolved effects must prevent unsupported narrowing of cache inputs.
+
 Exit criteria: a genuinely unrelated change preserves reuse; each representative
 relevant mutation causes a miss or rejection; corrupted artifacts cannot pass;
 current installation checks and the exact aggregate EXE checkpoint still execute.
@@ -108,6 +193,10 @@ Implement 3, 14 and 15 on connected families whose evidence supports the approac
 Use 6 only when observed output provides a specific reason to investigate compiler
 state. Land the targeted fixes from 5 when their affected workbench paths are used.
 
+Use 19's library candidates and 20's shared-data relationships to choose connected
+families. Count native-confirmed source matches and prerequisites reused, rather
+than reporting every text/name hit as a productive candidate.
+
 Exit criteria: fewer failed attempts or less preparation time on comparable work,
 with unchanged complete-body acceptance and no extra credit for aliases or reused
 implementations. Record failures as well as successes.
@@ -117,6 +206,11 @@ implementations. Record failures as well as successes.
 Use 7, 8 and 18 to carry accepted knowledge into analysis and development. Start
 with one bounded module or data family and its concrete edit scenario. Apply 16
 after representative workloads expose the resource bottleneck.
+
+Use 22 for the first table increment: retain complete ownership and relocation
+evidence, show that the old table bytes are no longer required, and exercise its
+meaningful edit through the existing source-data validation pattern. Record any
+unclosed code, metadata, fixed-address or lifetime dependencies explicitly.
 
 Exit criteria: named dependencies actually removed, supported edits documented,
 and behavior claims limited to the level exercised. Whole-program linker
@@ -132,6 +226,10 @@ including failed probes, integration and waiting. Keep these views separate:
 - Infrastructure: checkout/setup, input audits, proof execution and artifact handling.
 - Independence: code/data/metadata boundaries closed and still unresolved.
 - Developer readiness: supported edits and the precise behavior stage demonstrated.
+
+For discovery work, also measure time to locate an evidence-backed family,
+ambiguous/incorrect suggestions, confirmed library-source candidates and repeated
+manual lookups avoided. A higher number of search hits is not a throughput gain.
 
 Use comparable inputs, machine, worker count, environment and observation settings.
 Separate cold execution, exact-input resumption and future cross-commit reuse.
