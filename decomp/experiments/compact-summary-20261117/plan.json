@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "workload": "compact-summary-frozen-packets-v2",
+  "cases": [
+    {
+      "id": "collection-01",
+      "va": 4348788,
+      "label": "Classes.TCollectionItem.SetCollection",
+      "sequence": "old-new",
+      "inputs": [
+        ".local/compact-summary-20261117/collection-01.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "What next action is supported by this evidence?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What extent is established or proposed, and what remains unproved?"
+        },
+        {
+          "id": "locator",
+          "prompt": "Which concrete source/proof locator should be inspected next, and why?"
+        }
+      ]
+    },
+    {
+      "id": "collection-02",
+      "va": 4348836,
+      "label": "Classes.TCollectionItem.SetIndex",
+      "sequence": "new-old",
+      "inputs": [
+        ".local/compact-summary-20261117/collection-02.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "What next action is supported by this evidence?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What extent is established or proposed, and what remains unproved?"
+        },
+        {
+          "id": "locator",
+          "prompt": "Which concrete source/proof locator should be inspected next, and why?"
+        }
+      ]
+    },
+    {
+      "id": "collection-03",
+      "va": 4348504,
+      "label": "Classes.TCollectionItem.Changed",
+      "sequence": "old-new",
+      "inputs": [
+        ".local/compact-summary-20261117/collection-03.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "What next action is supported by this evidence?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What extent is established or proposed, and what remains unproved?"
+        },
+        {
+          "id": "locator",
+          "prompt": "Which concrete source/proof locator should be inspected next, and why?"
+        }
+      ]
+    },
+    {
+      "id": "collection-04",
+      "va": 4348540,
+      "label": "Classes.TCollectionItem.GetIndex",
+      "sequence": "new-old",
+      "inputs": [
+        ".local/compact-summary-20261117/collection-04.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "What next action is supported by this evidence?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What extent is established or proposed, and what remains unproved?"
+        },
+        {
+          "id": "locator",
+          "prompt": "Which concrete source/proof locator should be inspected next, and why?"
+        }
+      ]
+    }
+  ],
+  "context": {
+    "old_revision": "5fe7aa85",
+    "candidate_sha256": "a7936a87bee98ef5079a740da4ecdfa20dbcc78ec7d67f78adf1d917e9f07d2d",
+    "selection": "First four SHA256(compact-summary-v2:decimalVA) of ten Classes.TCollectionItem named methods; no outcome filtering.",
+    "limits": "Same assistant, seen family knowledge and second-pass facts; no independent review. Packet generation shared and excluded. Locator question does not ask source-body semantics."
+  }
+}

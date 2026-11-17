@@ -366,7 +366,19 @@ def summary_text(packet, evidence_path=None):
            'Full ABI/compiler context remains unresolved; metadata and form bindings are candidate evidence.']
     for i,row in enumerate(packet['records']):
         va=row['identity']['va'];native=row['native'] or {}
-        names=row['names'];units=row['metadata']['candidate_units']
+        # Prefer readable symbols without dropping or resolving competing aliases.
+        names=sorted(row['names'],key=lambda name: ('.vmt[' in name.casefold(), name.casefold()))
+        units=row['metadata']['candidate_units']
+        def extent(label, values):
+            spans=intervals(values)
+            # Count the union, so overlapping observations cannot inflate bytes.
+            merged=[]
+            for a,b in sorted(spans):
+                if merged and a<=merged[-1][1]:merged[-1][1]=max(b,merged[-1][1])
+                else:merged.append([a,b])
+            shown=', '.join(f'[0x{a:08X},0x{b:08X})' for a,b in spans[:3]) or 'none'
+            more=f'; {len(spans)-3} more in detail' if len(spans)>3 else ''
+            return f"  {label}: {shown}; bytes={sum(b-a for a,b in merged)}{more}"
         def accepted(label):
             value=row[label+'_acceptance'];entries=value['entries']
             if value['status']=='unavailable':return 'unavailable'
@@ -378,13 +390,37 @@ def summary_text(packet, evidence_path=None):
             '  Accepted local: '+accepted('local')+'; remote: '+accepted('remote'),
             f"  Claims: {claims['status']}, overlaps={len(claims['entries'])}; units={len(units)}, ambiguous={row['metadata']['shared_or_ambiguous']}; form hints={len(row['forms'])}",
             f"  Previous attempts: {len(row['previous_attempts'])}; source candidates={row['source_candidates']['matched']}"])
+        lines.append(extent('Established',native.get('ranges',[])))
+        lines.append(extent('Proposed (not owned)',native.get('candidate_ranges',[])))
+        boundary=native.get('evidence',{}).get('boundary',{})
+        if boundary.get('reason'):
+            lines.append('  Boundary reason: '+short(boundary['reason'],512))
+        sources=row['source_candidates']
+        for source in sources['rows'][:2]:
+            lines.append('  Source candidate (not a native match): '+short(safe_label(source['path']),240))
+        if sources['matched']>min(2,len(sources['rows'])):
+            lines.append('  Additional/unavailable source candidates: see detail; no candidate selected.')
+        # Merge only identical observations; retain exact/overlap and local/remote provenance.
+        proofs={}
+        for label in ('local','remote'):
+            for entry in row[label+'_acceptance']['entries']:
+                key=(entry['va'],entry['exact_entry'],entry['installed'],tuple(entry['proof_sources']))
+                proofs.setdefault(key,[]).append(label)
+        for (owner,exact,installed,refs),labels in list(proofs.items())[:2]:
+            relation='exact' if exact else 'overlapping owner'
+            lines.append(f"  Proof ({'+'.join(labels)}, {relation} 0x{owner:08X}, installed={installed}):")
+            ordinary=[r for r in refs if not r.startswith('recovered/project.json:')]
+            bindings=[r for r in refs if r.startswith('recovered/project.json:')]
+            for ref in ordinary[:2]+bindings[:2]:lines.append('    '+short(safe_label(ref),240))
+            if len(ordinary)>2 or len(bindings)>2:lines.append('    Additional proof/installation references in detail.')
+        if len(proofs)>2:lines.append('  Additional accepted owners in detail; overlaps are not exact acceptance.')
         for old in row['previous_attempts'][:2]:
             lines.append('    '+short(old.get('error',old.get('reason','saved observation')))+'; '+short(old['source']))
         if len(row['previous_attempts'])>2:lines.append('    More attempts in full evidence.')
         for fact in row['next_facts'][:2]:lines.append('  Next fact: '+short(fact))
         if len(row['next_facts'])>2:lines.append(f"  Additional next facts: {len(row['next_facts'])-2}; see full evidence.")
         lines.append('  Detail: '+(f'{evidence_path}#/records/{i}' if evidence_path else f'catalog --evidence --va 0x{va:08X} --format json (retain supplied attempt options)'))
-    lines.append(f"\nEvidence gaps: {len(packet['gaps'])}")
+    lines.append(f"\nEvidence input gaps: {len(packet['gaps'])}; not a count of unresolved proof obligations.")
     for gap in packet['gaps'][:3]:lines.append('  '+short(gap['reason'])+'; '+short(gap['source']))
     if len(packet['gaps'])>3:lines.append('  Additional gaps retained in full evidence; summary is incomplete.')
     if evidence_path:lines.append('Full snapshot: '+evidence_path)

@@ -199,8 +199,44 @@ class CandidateEvidenceTests(unittest.TestCase):
         self.assertLess(len(text),2200)
         self.assertIn('names=500',text)
         self.assertIn('Previous attempts: 50',text)
-        self.assertIn('Evidence gaps: 10',text)
+        self.assertIn('Evidence input gaps: 10',text)
         self.assertIn('summary is incomplete',text)
+
+    def test_summary_exposes_conditional_extent_reason_and_source_without_promoting_it(self):
+        report=self.packet().query(va=0x2000);row=report['records'][0]
+        row['names']=['TBase.vmt[2]','UnitA.TBase.Click','TBase.vmt[8]']
+        reason='Calls must return; incoming references remain unresolved.'
+        row['native']['evidence']={'boundary':{'reason':reason}}
+        row['source_candidates']={'matched':1,'rows':[{'path':'decomp/recovered/UnitA.pas'}]}
+        text=c.summary_text(report)
+        self.assertIn('0x00002000 UnitA.TBase.Click',text)
+        self.assertIn('Established: none; bytes=0',text)
+        self.assertIn('Proposed (not owned): [0x00002000,0x00002010); bytes=16',text)
+        self.assertIn(reason,text)
+        self.assertIn('Source candidate (not a native match): decomp/recovered/UnitA.pas',text)
+        self.assertIn('not a count of unresolved proof obligations',text)
+
+    def test_summary_proof_locators_preserve_exact_overlap_and_installation_distinction(self):
+        packet=self.packet()
+        text=c.summary_text(packet.query(va=0x1000))
+        self.assertIn('Proof (local+remote, exact 0x00001000, installed=True)',text)
+        self.assertIn('recovered/project.json:layer',text)
+        text=c.summary_text(packet.query(va=0x1005))
+        self.assertIn('overlapping owner 0x00001000',text)
+        self.assertIn('exact=0',text)
+        text=c.summary_text(packet.query(va=0x3000))
+        self.assertIn('installed=False',text)
+        self.assertIn('experiment/proof.json',text)
+
+    def test_summary_ranges_and_sources_remain_bounded_with_explicit_omissions(self):
+        report=self.packet().query(va=0x2000);row=report['records'][0]
+        row['native']['candidate_ranges']=[[0x2000,0x2010],[0x2008,0x2018],[0x2020,0x2030],[0x2040,0x2050]]
+        row['source_candidates']={'matched':3,'rows':[{'path':f'unit{i}.pas'} for i in range(3)]}
+        text=c.summary_text(report)
+        self.assertIn('bytes=56; 1 more in detail',text)
+        self.assertIn('unit0.pas',text)
+        self.assertNotIn('unit2.pas',text)
+        self.assertIn('no candidate selected',text)
 
     def test_captured_failure_join_checks_identity_freshness_and_hashes(self):
         import recovery_attempt as a

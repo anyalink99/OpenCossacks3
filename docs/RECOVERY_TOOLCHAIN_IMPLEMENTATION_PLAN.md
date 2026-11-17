@@ -35,6 +35,18 @@ source paths and accepted proof locators in the compact view, then measure fresh
 cases. This presentation refinement is proposed, not implemented by the pilot.
 Actual recovery-throughput measurement and module inventory remain pending.
 
+The subsequent [compact-summary refinement and measured pilot](../decomp/experiments/compact-summary-20261117/README.md)
+implements those presentation changes. It passes 21 focused tests and all six saved
+cases. Four fresh-address navigation comparisons needed 4 commands versus 8, with
+the same supported decisions in self-review; elapsed totals were 38.83 versus
+49.46 seconds under a small, familiarity-confounded protocol. This is narrower than
+source investigation and is not an end-to-end acceleration claim. A two-function
+JPEG batch then produced zero accepted bytes: after one probe-setup correction,
+strict proofs require independent ReadStream/CalcOutputDimensions callee bindings.
+Both attempt archives retain all declared compiler outputs, and the corrected
+attempt retains both sides' CFGs. Use this observed binding gap to guide the next
+recovery increment; module inventory and comparative batch throughput remain open.
+
 The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
 This plan defines implementation boundaries and decisions; the
 [contributor workflow](../CONTRIBUTING.md) owns execution and acceptance rules.

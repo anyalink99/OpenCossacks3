@@ -1,0 +1,1382 @@
+{
+  "reports": [
+    {
+      "schema": 1,
+      "kind": "investigation",
+      "source_credit": 0,
+      "id": "d67c0d5efdb845b5bacc22eacf180822",
+      "started": "2026-11-17T21:37:23.333653+00:00",
+      "ended": "2026-11-17T21:37:40.629881+00:00",
+      "case": "collection-01",
+      "workload": "compact-summary-frozen-packets-v2",
+      "plan_sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071",
+      "inputs": {
+        ".local/compact-summary-20261117/collection-01.json": "4f56e8cf3493154a53c6b22516cb88f3dc10f3a330e9792c2a0dcb97ace6ae8b"
+      },
+      "variant": "old",
+      "reviewer": "reviewer-A",
+      "sequence": "old-new",
+      "position": 1,
+      "familiarity": "seen",
+      "finished": true,
+      "wall_seconds": 17.296068199999354,
+      "utc_wall_seconds": 17.296228,
+      "clock_disagreement_seconds": 0.00015980000064530486,
+      "clock_consistent": true,
+      "observed_commands": 2,
+      "failed_commands": 0,
+      "command_seconds": 0.26398210000115796,
+      "output_bytes": 13256,
+      "pending_commands": [],
+      "decision": {
+        "answers": {
+          "action": "Establish native ownership before a compiler probe; neither ledger accepts this entry.",
+          "ownership": "Deferred, zero established and proposed ranges. Recorded blocker: compiled_cfg_gap_or_overlapping_instructions at 0x425d28. Shared aliases and 43 candidate units do not establish ownership.",
+          "locator": "Inspect decomp/reference/delphi7/Source/Rtl/Common/Classes.pas for TCollectionItem.SetCollection alongside the boundary evidence. It is one of multiple source candidates, not a proved implementation; no accepted proof locator exists."
+        },
+        "evidence": [
+          ".local/compact-summary-20261117/collection-01-old.6a77b12226b34eaaaf629eed32907f86.log",
+          ".local/compact-summary-20261117/collection-01-old.7e0910e88e2742719a2b6816c4edc4c6.log"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-01-old.6a77b12226b34eaaaf629eed32907f86.log": "43064860c8db35851c7075d906155df3086236c63c4a6e01a20b33398b0b4808",
+          ".local/compact-summary-20261117/collection-01-old.7e0910e88e2742719a2b6816c4edc4c6.log": "8cde44193aca1a4acb25caab0b1b69266719d50a79c6b82ae0a3faa9b8f08a6e"
+        }
+      },
+      "assessment": {
+        "ratings": {
+          "action": "correct",
+          "ownership": "correct",
+          "locator": "correct"
+        },
+        "rationale": "Both decisions preserve deferred ownership, no intervals, the CFG overlap/gap blocker and source-candidate uncertainty. Both source locators are present among the packet candidates; choosing either for inspection is not asserting native equivalence.",
+        "reviewer": "same assistant; post-hoc self-review, not independent",
+        "evidence": [
+          ".local/compact-summary-20261117/collection-01.json",
+          "decomp/reference/native_index_v2.json",
+          "recovery/accepted.json"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-01.json": "4f56e8cf3493154a53c6b22516cb88f3dc10f3a330e9792c2a0dcb97ace6ae8b",
+          "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+          "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+        }
+      },
+      "assessment_counts": {
+        "correct": 3
+      },
+      "scope": "Wall time includes reading, waiting and pauses. Command count covers wrapped top-level invocations only. Review ratings are supplied judgments, not automatically proved correctness."
+    },
+    {
+      "schema": 1,
+      "kind": "investigation",
+      "source_credit": 0,
+      "id": "faeab5af98be44f1a9b65e3f4cc8aec6",
+      "started": "2026-11-17T21:37:40.717902+00:00",
+      "ended": "2026-11-17T21:37:50.831050+00:00",
+      "case": "collection-01",
+      "workload": "compact-summary-frozen-packets-v2",
+      "plan_sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071",
+      "inputs": {
+        ".local/compact-summary-20261117/collection-01.json": "4f56e8cf3493154a53c6b22516cb88f3dc10f3a330e9792c2a0dcb97ace6ae8b"
+      },
+      "variant": "new",
+      "reviewer": "reviewer-A",
+      "sequence": "old-new",
+      "position": 2,
+      "familiarity": "seen",
+      "finished": true,
+      "wall_seconds": 10.11320920000071,
+      "utc_wall_seconds": 10.113148,
+      "clock_disagreement_seconds": 6.120000070986009e-05,
+      "clock_consistent": true,
+      "observed_commands": 1,
+      "failed_commands": 0,
+      "command_seconds": 0.13124779999998282,
+      "output_bytes": 1411,
+      "pending_commands": [],
+      "decision": {
+        "answers": {
+          "action": "Establish native ownership before probing; no exact acceptance or installation observed.",
+          "ownership": "Deferred with no established or proposed ranges; CFG gap or overlapping instructions at 0x425d28 is the recorded blocker. Many aliases/units remain ambiguous.",
+          "locator": "The summary exposes decomp/recovered/pascal-fast-classes-103/Classes.pas as a concrete source lead. Inspect its SetCollection declaration alongside the boundary evidence; additional candidates remain and no native match or accepted proof is established."
+        },
+        "deviations": [
+          "Second pass; raw source locations and ownership facts already seen. This answer uses a source path actually displayed by the summary."
+        ],
+        "evidence": [
+          ".local/compact-summary-20261117/collection-01-new.e747136aa5084584b012d6eac73d30b6.log"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-01-new.e747136aa5084584b012d6eac73d30b6.log": "e2d91454a3af37dc7523b824ab994476a580f4a05010b9fd57a55f407ba1a963"
+        }
+      },
+      "assessment": {
+        "ratings": {
+          "action": "correct",
+          "ownership": "correct",
+          "locator": "correct"
+        },
+        "rationale": "Both decisions preserve deferred ownership, no intervals, the CFG overlap/gap blocker and source-candidate uncertainty. Both source locators are present among the packet candidates; choosing either for inspection is not asserting native equivalence.",
+        "reviewer": "same assistant; post-hoc self-review, not independent",
+        "evidence": [
+          ".local/compact-summary-20261117/collection-01.json",
+          "decomp/reference/native_index_v2.json",
+          "recovery/accepted.json"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-01.json": "4f56e8cf3493154a53c6b22516cb88f3dc10f3a330e9792c2a0dcb97ace6ae8b",
+          "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+          "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+        }
+      },
+      "assessment_counts": {
+        "correct": 3
+      },
+      "scope": "Wall time includes reading, waiting and pauses. Command count covers wrapped top-level invocations only. Review ratings are supplied judgments, not automatically proved correctness."
+    },
+    {
+      "schema": 1,
+      "kind": "investigation",
+      "source_credit": 0,
+      "id": "b468356577124d038ad8d3e398b77058",
+      "started": "2026-11-17T21:38:00.453733+00:00",
+      "ended": "2026-11-17T21:38:12.504363+00:00",
+      "case": "collection-02",
+      "workload": "compact-summary-frozen-packets-v2",
+      "plan_sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071",
+      "inputs": {
+        ".local/compact-summary-20261117/collection-02.json": "caeacb18d27d82e006145f66b7865fac777ad880a974c58c59ff66a0a73a6bf0"
+      },
+      "variant": "old",
+      "reviewer": "reviewer-A",
+      "sequence": "new-old",
+      "position": 2,
+      "familiarity": "seen",
+      "finished": true,
+      "wall_seconds": 12.050667800000156,
+      "utc_wall_seconds": 12.05063,
+      "clock_disagreement_seconds": 3.780000015574103e-05,
+      "clock_consistent": true,
+      "observed_commands": 2,
+      "failed_commands": 0,
+      "command_seconds": 0.2615643999997701,
+      "output_bytes": 14192,
+      "pending_commands": [],
+      "decision": {
+        "answers": {
+          "action": "Reuse the accepted SetIndex implementation, with no fresh recovery or credit.",
+          "ownership": "The 47-byte [0x00425BA4,0x00425BD3) interval is accepted in both ledgers, installation derived from set170. No new runtime or manifest audit was performed.",
+          "locator": "Inspect decomp/experiments/fast-classes-103/proof.json and recovered/project.json:set170 for the accepted source and binding. Multiple basename candidates do not independently prove source compatibility."
+        },
+        "deviations": [
+          "Second pass; facts already seen, but detail lookup retained to supply missing summary facts."
+        ],
+        "evidence": [
+          ".local/compact-summary-20261117/collection-02-old.b405b8a32c604eff811d3c4e4455f7c8.log",
+          ".local/compact-summary-20261117/collection-02-old.5b53d01715ef454fa460fee0e3ea94d5.log"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-02-old.b405b8a32c604eff811d3c4e4455f7c8.log": "88a9c13d98cdc538ea3531d0004b6670f18687d7118ab4dc6adb9d43afbb17d4",
+          ".local/compact-summary-20261117/collection-02-old.5b53d01715ef454fa460fee0e3ea94d5.log": "eca1542c7ca34fdf26677acf757f3b35829386bc96c8dbb0940ca1a481b1415f"
+        }
+      },
+      "assessment": {
+        "ratings": {
+          "action": "correct",
+          "ownership": "correct",
+          "locator": "correct"
+        },
+        "rationale": "Both decisions correctly reuse the 47-byte accepted SetIndex interval and locate fast-classes-103/proof.json and set170; neither treats ledger installation as a fresh manifest or runtime audit.",
+        "reviewer": "same assistant; post-hoc self-review, not independent",
+        "evidence": [
+          ".local/compact-summary-20261117/collection-02.json",
+          "decomp/reference/native_index_v2.json",
+          "recovery/accepted.json"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-02.json": "caeacb18d27d82e006145f66b7865fac777ad880a974c58c59ff66a0a73a6bf0",
+          "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+          "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+        }
+      },
+      "assessment_counts": {
+        "correct": 3
+      },
+      "scope": "Wall time includes reading, waiting and pauses. Command count covers wrapped top-level invocations only. Review ratings are supplied judgments, not automatically proved correctness."
+    },
+    {
+      "schema": 1,
+      "kind": "investigation",
+      "source_credit": 0,
+      "id": "52ee9bf1725245bf9320ed92e2b4d735",
+      "started": "2026-11-17T21:37:50.922448+00:00",
+      "ended": "2026-11-17T21:38:00.362839+00:00",
+      "case": "collection-02",
+      "workload": "compact-summary-frozen-packets-v2",
+      "plan_sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071",
+      "inputs": {
+        ".local/compact-summary-20261117/collection-02.json": "caeacb18d27d82e006145f66b7865fac777ad880a974c58c59ff66a0a73a6bf0"
+      },
+      "variant": "new",
+      "reviewer": "reviewer-A",
+      "sequence": "new-old",
+      "position": 1,
+      "familiarity": "seen",
+      "finished": true,
+      "wall_seconds": 9.43937890000052,
+      "utc_wall_seconds": 9.440391,
+      "clock_disagreement_seconds": 0.0010120999994800428,
+      "clock_consistent": true,
+      "observed_commands": 1,
+      "failed_commands": 0,
+      "command_seconds": 0.13267129999985627,
+      "output_bytes": 1449,
+      "pending_commands": [],
+      "decision": {
+        "answers": {
+          "action": "Reuse the accepted SetIndex implementation; do not probe or count it again.",
+          "ownership": "Accepted interval [0x00425BA4,0x00425BD3), 47 bytes. Both ledger snapshots mark exact acceptance and installation; this is not a fresh manifest or runtime audit.",
+          "locator": "Inspect decomp/experiments/fast-classes-103/proof.json and recovered/project.json:set170 for the intended binding/edit. The displayed Classes.pas source candidate alone does not establish compatibility."
+        },
+        "evidence": [
+          ".local/compact-summary-20261117/collection-02-new.be76a0d9d6d84741bc1f137d5b0ca602.log"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-02-new.be76a0d9d6d84741bc1f137d5b0ca602.log": "e296da85b071d32a6d3ce69d07670886d4c167bdd0e014601d702dde0afd798f"
+        }
+      },
+      "assessment": {
+        "ratings": {
+          "action": "correct",
+          "ownership": "correct",
+          "locator": "correct"
+        },
+        "rationale": "Both decisions correctly reuse the 47-byte accepted SetIndex interval and locate fast-classes-103/proof.json and set170; neither treats ledger installation as a fresh manifest or runtime audit.",
+        "reviewer": "same assistant; post-hoc self-review, not independent",
+        "evidence": [
+          ".local/compact-summary-20261117/collection-02.json",
+          "decomp/reference/native_index_v2.json",
+          "recovery/accepted.json"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-02.json": "caeacb18d27d82e006145f66b7865fac777ad880a974c58c59ff66a0a73a6bf0",
+          "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+          "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+        }
+      },
+      "assessment_counts": {
+        "correct": 3
+      },
+      "scope": "Wall time includes reading, waiting and pauses. Command count covers wrapped top-level invocations only. Review ratings are supplied judgments, not automatically proved correctness."
+    },
+    {
+      "schema": 1,
+      "kind": "investigation",
+      "source_credit": 0,
+      "id": "46ca6642fb3f48b1bcc922677d83526c",
+      "started": "2026-11-17T21:38:12.591130+00:00",
+      "ended": "2026-11-17T21:38:23.785972+00:00",
+      "case": "collection-03",
+      "workload": "compact-summary-frozen-packets-v2",
+      "plan_sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071",
+      "inputs": {
+        ".local/compact-summary-20261117/collection-03.json": "dd43c798b2d5c85af3b307ddf87a1bad95ddf877cb84a7723610911d79df4c10"
+      },
+      "variant": "old",
+      "reviewer": "reviewer-A",
+      "sequence": "old-new",
+      "position": 1,
+      "familiarity": "seen",
+      "finished": true,
+      "wall_seconds": 11.194884599999568,
+      "utc_wall_seconds": 11.194842,
+      "clock_disagreement_seconds": 4.259999956879312e-05,
+      "clock_consistent": true,
+      "observed_commands": 2,
+      "failed_commands": 0,
+      "command_seconds": 0.2644631000002846,
+      "output_bytes": 3015,
+      "pending_commands": [],
+      "decision": {
+        "answers": {
+          "action": "Reuse accepted Changed, not a new recovery attempt.",
+          "ownership": "Both ledgers accept [0x00425A58,0x00425A79), 33 bytes, with ledger-derived installation. This establishes neither current source-edit readiness nor a new runtime check.",
+          "locator": "Inspect decomp/experiments/fast-classes-103/proof.json and recovered/project.json:set170. No source candidate was returned; that is not evidence that accepted source is absent."
+        },
+        "evidence": [
+          ".local/compact-summary-20261117/collection-03-old.5256e21cb3ca4f5eafa8659ce744c415.log",
+          ".local/compact-summary-20261117/collection-03-old.c3f9d51d126149dca7a274e166e45a02.log"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-03-old.5256e21cb3ca4f5eafa8659ce744c415.log": "b683d917007e2eae094898eb7256622d1f4ce1fc11a9da1e542aa0fe456e136d",
+          ".local/compact-summary-20261117/collection-03-old.c3f9d51d126149dca7a274e166e45a02.log": "27c484fa6b29312bba1fcc2840e45a4dec79bdb1895ef87774df8c7fdb3317d9"
+        }
+      },
+      "assessment": {
+        "ratings": {
+          "action": "correct",
+          "ownership": "correct",
+          "locator": "correct"
+        },
+        "rationale": "Both decisions correctly reuse the 33-byte accepted Changed interval and locate its proof/set170 despite no basename candidates; neither infers source absence.",
+        "reviewer": "same assistant; post-hoc self-review, not independent",
+        "evidence": [
+          ".local/compact-summary-20261117/collection-03.json",
+          "decomp/reference/native_index_v2.json",
+          "recovery/accepted.json"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-03.json": "dd43c798b2d5c85af3b307ddf87a1bad95ddf877cb84a7723610911d79df4c10",
+          "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+          "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+        }
+      },
+      "assessment_counts": {
+        "correct": 3
+      },
+      "scope": "Wall time includes reading, waiting and pauses. Command count covers wrapped top-level invocations only. Review ratings are supplied judgments, not automatically proved correctness."
+    },
+    {
+      "schema": 1,
+      "kind": "investigation",
+      "source_credit": 0,
+      "id": "92a1dbbe218e4e0abd799516610659ae",
+      "started": "2026-11-17T21:38:23.881612+00:00",
+      "ended": "2026-11-17T21:38:33.125381+00:00",
+      "case": "collection-03",
+      "workload": "compact-summary-frozen-packets-v2",
+      "plan_sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071",
+      "inputs": {
+        ".local/compact-summary-20261117/collection-03.json": "dd43c798b2d5c85af3b307ddf87a1bad95ddf877cb84a7723610911d79df4c10"
+      },
+      "variant": "new",
+      "reviewer": "reviewer-A",
+      "sequence": "old-new",
+      "position": 2,
+      "familiarity": "seen",
+      "finished": true,
+      "wall_seconds": 9.243741100000989,
+      "utc_wall_seconds": 9.243769,
+      "clock_disagreement_seconds": 2.7899999011538057e-05,
+      "clock_consistent": true,
+      "observed_commands": 1,
+      "failed_commands": 0,
+      "command_seconds": 0.12657890000082261,
+      "output_bytes": 1150,
+      "pending_commands": [],
+      "decision": {
+        "answers": {
+          "action": "Reuse the accepted Changed implementation without new recovery credit.",
+          "ownership": "Accepted interval [0x00425A58,0x00425A79), 33 bytes; both ledgers identify installation. Current manifest and behavior are not independently checked.",
+          "locator": "The summary directly identifies decomp/experiments/fast-classes-103/proof.json and recovered/project.json:set170; inspect that accepted contract/binding for any intended edit. Zero basename candidates does not negate the accepted source."
+        },
+        "deviations": [
+          "Second pass; same facts already inspected."
+        ],
+        "evidence": [
+          ".local/compact-summary-20261117/collection-03-new.90edd9a9c71c4021a71f0971ed798612.log"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-03-new.90edd9a9c71c4021a71f0971ed798612.log": "c96e50ce6edda3bbdd67fa5f3be58305695f286850e012260d0c48eeb79144e3"
+        }
+      },
+      "assessment": {
+        "ratings": {
+          "action": "correct",
+          "ownership": "correct",
+          "locator": "correct"
+        },
+        "rationale": "Both decisions correctly reuse the 33-byte accepted Changed interval and locate its proof/set170 despite no basename candidates; neither infers source absence.",
+        "reviewer": "same assistant; post-hoc self-review, not independent",
+        "evidence": [
+          ".local/compact-summary-20261117/collection-03.json",
+          "decomp/reference/native_index_v2.json",
+          "recovery/accepted.json"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-03.json": "dd43c798b2d5c85af3b307ddf87a1bad95ddf877cb84a7723610911d79df4c10",
+          "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+          "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+        }
+      },
+      "assessment_counts": {
+        "correct": 3
+      },
+      "scope": "Wall time includes reading, waiting and pauses. Command count covers wrapped top-level invocations only. Review ratings are supplied judgments, not automatically proved correctness."
+    },
+    {
+      "schema": 1,
+      "kind": "investigation",
+      "source_credit": 0,
+      "id": "096688bc3f03489c925a4f9ec240bcc1",
+      "started": "2026-11-17T21:38:43.336713+00:00",
+      "ended": "2026-11-17T21:38:52.257935+00:00",
+      "case": "collection-04",
+      "workload": "compact-summary-frozen-packets-v2",
+      "plan_sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071",
+      "inputs": {
+        ".local/compact-summary-20261117/collection-04.json": "b2dfc661a74272414d4fe7fe6bd54754bcd6fcc8d735750a91d6b36378a96882"
+      },
+      "variant": "old",
+      "reviewer": "reviewer-A",
+      "sequence": "new-old",
+      "position": 2,
+      "familiarity": "seen",
+      "finished": true,
+      "wall_seconds": 8.920990500000698,
+      "utc_wall_seconds": 8.921222,
+      "clock_disagreement_seconds": 0.00023149999930183185,
+      "clock_consistent": true,
+      "observed_commands": 2,
+      "failed_commands": 0,
+      "command_seconds": 0.25282400000105554,
+      "output_bytes": 3017,
+      "pending_commands": [],
+      "decision": {
+        "answers": {
+          "action": "Reuse accepted GetIndex with no new credit or recovery probe.",
+          "ownership": "Accepted [0x00425A7C,0x00425A91), 21 bytes, in both saved ledgers. Installed marker does not replace a current manifest or runtime check.",
+          "locator": "Use decomp/experiments/fast-classes-103/proof.json and recovered/project.json:set170 to inspect the accepted implementation and binding; no source-basename lead was returned."
+        },
+        "deviations": [
+          "Second pass; facts already seen. Old detail lookup used to establish locators omitted from its summary."
+        ],
+        "evidence": [
+          ".local/compact-summary-20261117/collection-04-old.d8f78f1f216d49e5ba2f37bc16782f74.log",
+          ".local/compact-summary-20261117/collection-04-old.faac2afe9a1745279432ae67276ac06f.log"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-04-old.d8f78f1f216d49e5ba2f37bc16782f74.log": "b69b062568af9fb68a04735bd48e4f9ea400b45ab83a88f27eaa8b0ca4565774",
+          ".local/compact-summary-20261117/collection-04-old.faac2afe9a1745279432ae67276ac06f.log": "9327444b113fbc9eb0bc47551073153022efc5a7eaece21ffb525471e0fa6afa"
+        }
+      },
+      "assessment": {
+        "ratings": {
+          "action": "correct",
+          "ownership": "correct",
+          "locator": "correct"
+        },
+        "rationale": "Both decisions correctly reuse the 21-byte accepted GetIndex interval and locate its proof/set170; runtime/source-edit readiness remains unclaimed.",
+        "reviewer": "same assistant; post-hoc self-review, not independent",
+        "evidence": [
+          ".local/compact-summary-20261117/collection-04.json",
+          "decomp/reference/native_index_v2.json",
+          "recovery/accepted.json"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-04.json": "b2dfc661a74272414d4fe7fe6bd54754bcd6fcc8d735750a91d6b36378a96882",
+          "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+          "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+        }
+      },
+      "assessment_counts": {
+        "correct": 3
+      },
+      "scope": "Wall time includes reading, waiting and pauses. Command count covers wrapped top-level invocations only. Review ratings are supplied judgments, not automatically proved correctness."
+    },
+    {
+      "schema": 1,
+      "kind": "investigation",
+      "source_credit": 0,
+      "id": "b516fd961d6b47618e1c26ab91920aab",
+      "started": "2026-11-17T21:38:33.216976+00:00",
+      "ended": "2026-11-17T21:38:43.252906+00:00",
+      "case": "collection-04",
+      "workload": "compact-summary-frozen-packets-v2",
+      "plan_sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071",
+      "inputs": {
+        ".local/compact-summary-20261117/collection-04.json": "b2dfc661a74272414d4fe7fe6bd54754bcd6fcc8d735750a91d6b36378a96882"
+      },
+      "variant": "new",
+      "reviewer": "reviewer-A",
+      "sequence": "new-old",
+      "position": 1,
+      "familiarity": "seen",
+      "finished": true,
+      "wall_seconds": 10.036748099999386,
+      "utc_wall_seconds": 10.03593,
+      "clock_disagreement_seconds": 0.0008180999993854243,
+      "clock_consistent": true,
+      "observed_commands": 1,
+      "failed_commands": 0,
+      "command_seconds": 0.1283000000003085,
+      "output_bytes": 1151,
+      "pending_commands": [],
+      "decision": {
+        "answers": {
+          "action": "Reuse accepted GetIndex; do not recover or credit it again.",
+          "ownership": "Both ledgers identify the exact accepted [0x00425A7C,0x00425A91) interval, 21 bytes. Installed status is ledger-derived, not a new manifest or runtime audit.",
+          "locator": "Inspect decomp/experiments/fast-classes-103/proof.json and recovered/project.json:set170 for accepted source and binding. No basename candidate is returned, which does not establish absence of accepted source."
+        },
+        "evidence": [
+          ".local/compact-summary-20261117/collection-04-new.836abeec871e41f79a3481f2cfb6a17d.log"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-04-new.836abeec871e41f79a3481f2cfb6a17d.log": "86e1c6edf0f64b3f3808ac616600a8ccec1dc086f0fd877d27352bd9646eed39"
+        }
+      },
+      "assessment": {
+        "ratings": {
+          "action": "correct",
+          "ownership": "correct",
+          "locator": "correct"
+        },
+        "rationale": "Both decisions correctly reuse the 21-byte accepted GetIndex interval and locate its proof/set170; runtime/source-edit readiness remains unclaimed.",
+        "reviewer": "same assistant; post-hoc self-review, not independent",
+        "evidence": [
+          ".local/compact-summary-20261117/collection-04.json",
+          "decomp/reference/native_index_v2.json",
+          "recovery/accepted.json"
+        ],
+        "evidence_sha256": {
+          ".local/compact-summary-20261117/collection-04.json": "b2dfc661a74272414d4fe7fe6bd54754bcd6fcc8d735750a91d6b36378a96882",
+          "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+          "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+        }
+      },
+      "assessment_counts": {
+        "correct": 3
+      },
+      "scope": "Wall time includes reading, waiting and pauses. Command count covers wrapped top-level invocations only. Review ratings are supplied judgments, not automatically proved correctness."
+    }
+  ],
+  "journal_receipts": {
+    "collection-01-old": [
+      {
+        "event": "start",
+        "id": "d67c0d5efdb845b5bacc22eacf180822",
+        "case": "collection-01",
+        "variant": "old",
+        "reviewer": "reviewer-A",
+        "sequence": "old-new",
+        "position": 1,
+        "familiarity": "seen",
+        "plan": {
+          "file": "collection-01-old.plan.json",
+          "sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071"
+        },
+        "inputs": {
+          ".local/compact-summary-20261117/collection-01.json": "4f56e8cf3493154a53c6b22516cb88f3dc10f3a330e9792c2a0dcb97ace6ae8b"
+        },
+        "seq": 0,
+        "utc": "2026-11-17T21:37:23.333653+00:00",
+        "clock": 13646.3290371
+      },
+      {
+        "event": "tool-start",
+        "id": "6a77b12226b34eaaaf629eed32907f86",
+        "command_sha256": "66045a05eaaf185a0cd836829ee449049f0908f4d114b0efa7dd5fd46e44fa97",
+        "seq": 1,
+        "utc": "2026-11-17T21:37:23.566490+00:00",
+        "clock": 13646.5617968
+      },
+      {
+        "event": "tool-end",
+        "id": "6a77b12226b34eaaaf629eed32907f86",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.1343950999998924,
+        "output_bytes": 909,
+        "output_sha256": "43064860c8db35851c7075d906155df3086236c63c4a6e01a20b33398b0b4808",
+        "output_file": "collection-01-old.6a77b12226b34eaaaf629eed32907f86.log",
+        "seq": 2,
+        "utc": "2026-11-17T21:37:23.712699+00:00",
+        "clock": 13646.7086806
+      },
+      {
+        "event": "tool-start",
+        "id": "7e0910e88e2742719a2b6816c4edc4c6",
+        "command_sha256": "4a2b303eb87321b89f454f71c1234163c8eb8daa156a91e8cdc35276bd560beb",
+        "seq": 3,
+        "utc": "2026-11-17T21:37:28.613513+00:00",
+        "clock": 13651.6093479
+      },
+      {
+        "event": "tool-end",
+        "id": "7e0910e88e2742719a2b6816c4edc4c6",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.12958700000126555,
+        "output_bytes": 12347,
+        "output_sha256": "8cde44193aca1a4acb25caab0b1b69266719d50a79c6b82ae0a3faa9b8f08a6e",
+        "output_file": "collection-01-old.7e0910e88e2742719a2b6816c4edc4c6.log",
+        "seq": 4,
+        "utc": "2026-11-17T21:37:28.746761+00:00",
+        "clock": 13651.7423548
+      },
+      {
+        "event": "finish",
+        "decision": {
+          "file": "collection-01-old.decision.json",
+          "sha256": "ffb525045fd6d4e1bd633f3b9a27945ee0f2bc2c71416f4cfb4aeca9c081290d"
+        },
+        "seq": 5,
+        "utc": "2026-11-17T21:37:40.629881+00:00",
+        "clock": 13663.6251053
+      },
+      {
+        "event": "review",
+        "assessment": {
+          "file": "collection-01-old.assessment.json",
+          "sha256": "6f6cd27f88671bac2975714fa0b3c6b18036970e301959dcfef195c642aa878f"
+        },
+        "seq": 6,
+        "utc": "2026-11-17T21:45:12.583052+00:00",
+        "clock": 14115.7578884
+      }
+    ],
+    "collection-01-new": [
+      {
+        "event": "start",
+        "id": "faeab5af98be44f1a9b65e3f4cc8aec6",
+        "case": "collection-01",
+        "variant": "new",
+        "reviewer": "reviewer-A",
+        "sequence": "old-new",
+        "position": 2,
+        "familiarity": "seen",
+        "plan": {
+          "file": "collection-01-new.plan.json",
+          "sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071"
+        },
+        "inputs": {
+          ".local/compact-summary-20261117/collection-01.json": "4f56e8cf3493154a53c6b22516cb88f3dc10f3a330e9792c2a0dcb97ace6ae8b"
+        },
+        "seq": 0,
+        "utc": "2026-11-17T21:37:40.717902+00:00",
+        "clock": 13663.7136552
+      },
+      {
+        "event": "tool-start",
+        "id": "e747136aa5084584b012d6eac73d30b6",
+        "command_sha256": "fd0f07ae639cf669436ffc9f654c76f9714cd13debaf59bcefd5f095e1159262",
+        "seq": 1,
+        "utc": "2026-11-17T21:37:40.955339+00:00",
+        "clock": 13663.9506385
+      },
+      {
+        "event": "tool-end",
+        "id": "e747136aa5084584b012d6eac73d30b6",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.13124779999998282,
+        "output_bytes": 1411,
+        "output_sha256": "e2d91454a3af37dc7523b824ab994476a580f4a05010b9fd57a55f407ba1a963",
+        "output_file": "collection-01-new.e747136aa5084584b012d6eac73d30b6.log",
+        "seq": 2,
+        "utc": "2026-11-17T21:37:41.098530+00:00",
+        "clock": 13664.0935091
+      },
+      {
+        "event": "finish",
+        "decision": {
+          "file": "collection-01-new.decision.json",
+          "sha256": "5ef549af6db48406bb13d752faa381905c8dab2145f7c65d638a74481cc76cd8"
+        },
+        "seq": 3,
+        "utc": "2026-11-17T21:37:50.831050+00:00",
+        "clock": 13673.8268644
+      },
+      {
+        "event": "review",
+        "assessment": {
+          "file": "collection-01-new.assessment.json",
+          "sha256": "6f6cd27f88671bac2975714fa0b3c6b18036970e301959dcfef195c642aa878f"
+        },
+        "seq": 4,
+        "utc": "2026-11-17T21:45:12.606681+00:00",
+        "clock": 14115.7822817
+      }
+    ],
+    "collection-02-old": [
+      {
+        "event": "start",
+        "id": "b468356577124d038ad8d3e398b77058",
+        "case": "collection-02",
+        "variant": "old",
+        "reviewer": "reviewer-A",
+        "sequence": "new-old",
+        "position": 2,
+        "familiarity": "seen",
+        "plan": {
+          "file": "collection-02-old.plan.json",
+          "sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071"
+        },
+        "inputs": {
+          ".local/compact-summary-20261117/collection-02.json": "caeacb18d27d82e006145f66b7865fac777ad880a974c58c59ff66a0a73a6bf0"
+        },
+        "seq": 0,
+        "utc": "2026-11-17T21:38:00.453733+00:00",
+        "clock": 13683.4496735
+      },
+      {
+        "event": "tool-start",
+        "id": "b405b8a32c604eff811d3c4e4455f7c8",
+        "command_sha256": "d7bd89e508cbfd650b60522e8acdca9d9b4c8e98ffc6e687f6b1989ccb2fc1dc",
+        "seq": 1,
+        "utc": "2026-11-17T21:38:00.687839+00:00",
+        "clock": 13683.6832342
+      },
+      {
+        "event": "tool-end",
+        "id": "b405b8a32c604eff811d3c4e4455f7c8",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.12587429999985034,
+        "output_bytes": 892,
+        "output_sha256": "88a9c13d98cdc538ea3531d0004b6670f18687d7118ab4dc6adb9d43afbb17d4",
+        "output_file": "collection-02-old.b405b8a32c604eff811d3c4e4455f7c8.log",
+        "seq": 2,
+        "utc": "2026-11-17T21:38:00.826019+00:00",
+        "clock": 13683.8213589
+      },
+      {
+        "event": "tool-start",
+        "id": "5b53d01715ef454fa460fee0e3ea94d5",
+        "command_sha256": "16911339061a90c89501005eab248654bb26fa9d9de0f35ccabe0c203f8c5ea6",
+        "seq": 3,
+        "utc": "2026-11-17T21:38:01.071833+00:00",
+        "clock": 13684.0673632
+      },
+      {
+        "event": "tool-end",
+        "id": "5b53d01715ef454fa460fee0e3ea94d5",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.13569009999991977,
+        "output_bytes": 13300,
+        "output_sha256": "eca1542c7ca34fdf26677acf757f3b35829386bc96c8dbb0940ca1a481b1415f",
+        "output_file": "collection-02-old.5b53d01715ef454fa460fee0e3ea94d5.log",
+        "seq": 4,
+        "utc": "2026-11-17T21:38:01.218524+00:00",
+        "clock": 13684.2142111
+      },
+      {
+        "event": "finish",
+        "decision": {
+          "file": "collection-02-old.decision.json",
+          "sha256": "fc0b22fb0bc962e4675e1e4228a8f9d59ecda241bd7b8ea78661d3a7e86c90a3"
+        },
+        "seq": 5,
+        "utc": "2026-11-17T21:38:12.504363+00:00",
+        "clock": 13695.5003413
+      },
+      {
+        "event": "review",
+        "assessment": {
+          "file": "collection-02-old.assessment.json",
+          "sha256": "faaec2e6c96bba82c1486d5423729c9f983b6223adecb9f64a117a210331e651"
+        },
+        "seq": 6,
+        "utc": "2026-11-17T21:45:12.630006+00:00",
+        "clock": 14115.8050566
+      }
+    ],
+    "collection-02-new": [
+      {
+        "event": "start",
+        "id": "52ee9bf1725245bf9320ed92e2b4d735",
+        "case": "collection-02",
+        "variant": "new",
+        "reviewer": "reviewer-A",
+        "sequence": "new-old",
+        "position": 1,
+        "familiarity": "seen",
+        "plan": {
+          "file": "collection-02-new.plan.json",
+          "sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071"
+        },
+        "inputs": {
+          ".local/compact-summary-20261117/collection-02.json": "caeacb18d27d82e006145f66b7865fac777ad880a974c58c59ff66a0a73a6bf0"
+        },
+        "seq": 0,
+        "utc": "2026-11-17T21:37:50.922448+00:00",
+        "clock": 13673.9184212
+      },
+      {
+        "event": "tool-start",
+        "id": "be76a0d9d6d84741bc1f137d5b0ca602",
+        "command_sha256": "5aba5784f9a5dbc58a366da8cf48f10d4c45b3be6bdf182a7124ca88c8123ffe",
+        "seq": 1,
+        "utc": "2026-11-17T21:37:51.164313+00:00",
+        "clock": 13674.1594602
+      },
+      {
+        "event": "tool-end",
+        "id": "be76a0d9d6d84741bc1f137d5b0ca602",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.13267129999985627,
+        "output_bytes": 1449,
+        "output_sha256": "e296da85b071d32a6d3ce69d07670886d4c167bdd0e014601d702dde0afd798f",
+        "output_file": "collection-02-new.be76a0d9d6d84741bc1f137d5b0ca602.log",
+        "seq": 2,
+        "utc": "2026-11-17T21:37:51.309958+00:00",
+        "clock": 13674.3049318
+      },
+      {
+        "event": "finish",
+        "decision": {
+          "file": "collection-02-new.decision.json",
+          "sha256": "cecda01f16e5672904b90968c7e79b7a57ea240ab72e04f5d7f46608560da79b"
+        },
+        "seq": 3,
+        "utc": "2026-11-17T21:38:00.362839+00:00",
+        "clock": 13683.3578001
+      },
+      {
+        "event": "review",
+        "assessment": {
+          "file": "collection-02-new.assessment.json",
+          "sha256": "faaec2e6c96bba82c1486d5423729c9f983b6223adecb9f64a117a210331e651"
+        },
+        "seq": 4,
+        "utc": "2026-11-17T21:45:12.656736+00:00",
+        "clock": 14115.8371918
+      }
+    ],
+    "collection-03-old": [
+      {
+        "event": "start",
+        "id": "46ca6642fb3f48b1bcc922677d83526c",
+        "case": "collection-03",
+        "variant": "old",
+        "reviewer": "reviewer-A",
+        "sequence": "old-new",
+        "position": 1,
+        "familiarity": "seen",
+        "plan": {
+          "file": "collection-03-old.plan.json",
+          "sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071"
+        },
+        "inputs": {
+          ".local/compact-summary-20261117/collection-03.json": "dd43c798b2d5c85af3b307ddf87a1bad95ddf877cb84a7723610911d79df4c10"
+        },
+        "seq": 0,
+        "utc": "2026-11-17T21:38:12.591130+00:00",
+        "clock": 13695.5861996
+      },
+      {
+        "event": "tool-start",
+        "id": "5256e21cb3ca4f5eafa8659ce744c415",
+        "command_sha256": "e2719312ba1a3af396bcff5e5343c344f02866c0e2dfddc72cb257cc85bad8d9",
+        "seq": 1,
+        "utc": "2026-11-17T21:38:12.813496+00:00",
+        "clock": 13695.8087126
+      },
+      {
+        "event": "tool-end",
+        "id": "5256e21cb3ca4f5eafa8659ce744c415",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.13085099999989325,
+        "output_bytes": 863,
+        "output_sha256": "b683d917007e2eae094898eb7256622d1f4ce1fc11a9da1e542aa0fe456e136d",
+        "output_file": "collection-03-old.5256e21cb3ca4f5eafa8659ce744c415.log",
+        "seq": 2,
+        "utc": "2026-11-17T21:38:12.956252+00:00",
+        "clock": 13695.9513981
+      },
+      {
+        "event": "tool-start",
+        "id": "c3f9d51d126149dca7a274e166e45a02",
+        "command_sha256": "880dfce7ed1cb1ef356c47446207b3284a45391f158c78d241e35d3c070874ff",
+        "seq": 3,
+        "utc": "2026-11-17T21:38:13.217401+00:00",
+        "clock": 13696.212525
+      },
+      {
+        "event": "tool-end",
+        "id": "c3f9d51d126149dca7a274e166e45a02",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.13361210000039137,
+        "output_bytes": 2152,
+        "output_sha256": "27c484fa6b29312bba1fcc2840e45a4dec79bdb1895ef87774df8c7fdb3317d9",
+        "output_file": "collection-03-old.c3f9d51d126149dca7a274e166e45a02.log",
+        "seq": 4,
+        "utc": "2026-11-17T21:38:13.361297+00:00",
+        "clock": 13696.3568803
+      },
+      {
+        "event": "finish",
+        "decision": {
+          "file": "collection-03-old.decision.json",
+          "sha256": "44b385dc90671a67699ec277f464dbc7d0e4482da0a77edbd0bb3c37843b4767"
+        },
+        "seq": 5,
+        "utc": "2026-11-17T21:38:23.785972+00:00",
+        "clock": 13706.7810842
+      },
+      {
+        "event": "review",
+        "assessment": {
+          "file": "collection-03-old.assessment.json",
+          "sha256": "e4efa374a55244f7fce185ddd7b7b299b427ce255c35684b3781474088fbe10b"
+        },
+        "seq": 6,
+        "utc": "2026-11-17T21:45:12.686147+00:00",
+        "clock": 14115.8612728
+      }
+    ],
+    "collection-03-new": [
+      {
+        "event": "start",
+        "id": "92a1dbbe218e4e0abd799516610659ae",
+        "case": "collection-03",
+        "variant": "new",
+        "reviewer": "reviewer-A",
+        "sequence": "old-new",
+        "position": 2,
+        "familiarity": "seen",
+        "plan": {
+          "file": "collection-03-new.plan.json",
+          "sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071"
+        },
+        "inputs": {
+          ".local/compact-summary-20261117/collection-03.json": "dd43c798b2d5c85af3b307ddf87a1bad95ddf877cb84a7723610911d79df4c10"
+        },
+        "seq": 0,
+        "utc": "2026-11-17T21:38:23.881612+00:00",
+        "clock": 13706.8767813
+      },
+      {
+        "event": "tool-start",
+        "id": "90edd9a9c71c4021a71f0971ed798612",
+        "command_sha256": "c0b9efea6253a478aa7ddca0623e3cb7c3e0416fd291f6c31bcbdb0b8c750238",
+        "seq": 1,
+        "utc": "2026-11-17T21:38:24.112038+00:00",
+        "clock": 13707.1074915
+      },
+      {
+        "event": "tool-end",
+        "id": "90edd9a9c71c4021a71f0971ed798612",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.12657890000082261,
+        "output_bytes": 1150,
+        "output_sha256": "c96e50ce6edda3bbdd67fa5f3be58305695f286850e012260d0c48eeb79144e3",
+        "output_file": "collection-03-new.90edd9a9c71c4021a71f0971ed798612.log",
+        "seq": 2,
+        "utc": "2026-11-17T21:38:24.242529+00:00",
+        "clock": 13707.2377925
+      },
+      {
+        "event": "finish",
+        "decision": {
+          "file": "collection-03-new.decision.json",
+          "sha256": "87b77dbb6c20d322d43ea192e8f6c69d65facf439cfa2589544f666c43af0bae"
+        },
+        "seq": 3,
+        "utc": "2026-11-17T21:38:33.125381+00:00",
+        "clock": 13716.1205224
+      },
+      {
+        "event": "review",
+        "assessment": {
+          "file": "collection-03-new.assessment.json",
+          "sha256": "e4efa374a55244f7fce185ddd7b7b299b427ce255c35684b3781474088fbe10b"
+        },
+        "seq": 4,
+        "utc": "2026-11-17T21:45:12.710167+00:00",
+        "clock": 14115.8850795
+      }
+    ],
+    "collection-04-old": [
+      {
+        "event": "start",
+        "id": "096688bc3f03489c925a4f9ec240bcc1",
+        "case": "collection-04",
+        "variant": "old",
+        "reviewer": "reviewer-A",
+        "sequence": "new-old",
+        "position": 2,
+        "familiarity": "seen",
+        "plan": {
+          "file": "collection-04-old.plan.json",
+          "sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071"
+        },
+        "inputs": {
+          ".local/compact-summary-20261117/collection-04.json": "b2dfc661a74272414d4fe7fe6bd54754bcd6fcc8d735750a91d6b36378a96882"
+        },
+        "seq": 0,
+        "utc": "2026-11-17T21:38:43.336713+00:00",
+        "clock": 13726.3322944
+      },
+      {
+        "event": "tool-start",
+        "id": "d8f78f1f216d49e5ba2f37bc16782f74",
+        "command_sha256": "afd9dac4acacd963315def451f487cf86981634543d8b553842282ca831a5fe9",
+        "seq": 1,
+        "utc": "2026-11-17T21:38:43.567692+00:00",
+        "clock": 13726.5629631
+      },
+      {
+        "event": "tool-end",
+        "id": "d8f78f1f216d49e5ba2f37bc16782f74",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.12567540000054578,
+        "output_bytes": 864,
+        "output_sha256": "b69b062568af9fb68a04735bd48e4f9ea400b45ab83a88f27eaa8b0ca4565774",
+        "output_file": "collection-04-old.d8f78f1f216d49e5ba2f37bc16782f74.log",
+        "seq": 2,
+        "utc": "2026-11-17T21:38:43.706667+00:00",
+        "clock": 13726.7017939
+      },
+      {
+        "event": "tool-start",
+        "id": "faac2afe9a1745279432ae67276ac06f",
+        "command_sha256": "886b53f6ea5c638ba4b7ddcbc7625ff353b767ff9bda2de37a549023f7beeed9",
+        "seq": 3,
+        "utc": "2026-11-17T21:38:43.954233+00:00",
+        "clock": 13726.9508134
+      },
+      {
+        "event": "tool-end",
+        "id": "faac2afe9a1745279432ae67276ac06f",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.12714860000050976,
+        "output_bytes": 2153,
+        "output_sha256": "9327444b113fbc9eb0bc47551073153022efc5a7eaece21ffb525471e0fa6afa",
+        "output_file": "collection-04-old.faac2afe9a1745279432ae67276ac06f.log",
+        "seq": 4,
+        "utc": "2026-11-17T21:38:44.093838+00:00",
+        "clock": 13727.0895883
+      },
+      {
+        "event": "finish",
+        "decision": {
+          "file": "collection-04-old.decision.json",
+          "sha256": "3ab2cbef59f00e600c8f6b7fabda56ca64cfa8da78ab3c89d7436c0954f7b681"
+        },
+        "seq": 5,
+        "utc": "2026-11-17T21:38:52.257935+00:00",
+        "clock": 13735.2532849
+      },
+      {
+        "event": "review",
+        "assessment": {
+          "file": "collection-04-old.assessment.json",
+          "sha256": "57bd22fcfa9637f2fee81dfa2fda00b2e1dc7e51457d0e629d3ff3ff957ac31b"
+        },
+        "seq": 6,
+        "utc": "2026-11-17T21:45:12.733416+00:00",
+        "clock": 14115.9087032
+      }
+    ],
+    "collection-04-new": [
+      {
+        "event": "start",
+        "id": "b516fd961d6b47618e1c26ab91920aab",
+        "case": "collection-04",
+        "variant": "new",
+        "reviewer": "reviewer-A",
+        "sequence": "new-old",
+        "position": 1,
+        "familiarity": "seen",
+        "plan": {
+          "file": "collection-04-new.plan.json",
+          "sha256": "f66e0f6749a0ceeaa190483061413535fd0531228bfbac4c45e27328b49f8071"
+        },
+        "inputs": {
+          ".local/compact-summary-20261117/collection-04.json": "b2dfc661a74272414d4fe7fe6bd54754bcd6fcc8d735750a91d6b36378a96882"
+        },
+        "seq": 0,
+        "utc": "2026-11-17T21:38:33.216976+00:00",
+        "clock": 13716.2119299
+      },
+      {
+        "event": "tool-start",
+        "id": "836abeec871e41f79a3481f2cfb6a17d",
+        "command_sha256": "c6a41bd3950be8081e0f2e966bab6930a99aa2cf8063d02e9303ad5612c56b9f",
+        "seq": 1,
+        "utc": "2026-11-17T21:38:33.448672+00:00",
+        "clock": 13716.4490678
+      },
+      {
+        "event": "tool-end",
+        "id": "836abeec871e41f79a3481f2cfb6a17d",
+        "exit_code": 0,
+        "status": "exited",
+        "seconds": 0.1283000000003085,
+        "output_bytes": 1151,
+        "output_sha256": "86e1c6edf0f64b3f3808ac616600a8ccec1dc086f0fd877d27352bd9646eed39",
+        "output_file": "collection-04-new.836abeec871e41f79a3481f2cfb6a17d.log",
+        "seq": 2,
+        "utc": "2026-11-17T21:38:33.593725+00:00",
+        "clock": 13716.5898759
+      },
+      {
+        "event": "finish",
+        "decision": {
+          "file": "collection-04-new.decision.json",
+          "sha256": "7043683401396ac5a78587294c5797b7dfa541f601629b0247323ea25bdcb6b0"
+        },
+        "seq": 3,
+        "utc": "2026-11-17T21:38:43.252906+00:00",
+        "clock": 13726.248678
+      },
+      {
+        "event": "review",
+        "assessment": {
+          "file": "collection-04-new.assessment.json",
+          "sha256": "57bd22fcfa9637f2fee81dfa2fda00b2e1dc7e51457d0e629d3ff3ff957ac31b"
+        },
+        "seq": 4,
+        "utc": "2026-11-17T21:45:12.750892+00:00",
+        "clock": 14115.929848
+      }
+    ]
+  },
+  "reference_review": [
+    {
+      "case": "collection-01",
+      "va": 4348788,
+      "status": "deferred",
+      "ranges": [],
+      "proposed": [],
+      "boundary": {
+        "status": "deferred",
+        "reason": "existing CFG profile did not close: compiled_cfg_gap_or_overlapping_instructions: 0x425d28",
+        "pool": "unindexed_vmt"
+      },
+      "accepted_entries": [],
+      "rationale": "Both decisions preserve deferred ownership, no intervals, the CFG overlap/gap blocker and source-candidate uncertainty. Both source locators are present among the packet candidates; choosing either for inspection is not asserting native equivalence.",
+      "packet_sha256": "4f56e8cf3493154a53c6b22516cb88f3dc10f3a330e9792c2a0dcb97ace6ae8b"
+    },
+    {
+      "case": "collection-02",
+      "va": 4348836,
+      "status": "accepted_owner",
+      "ranges": [
+        {
+          "start": 4348836,
+          "end": 4348883
+        }
+      ],
+      "proposed": [],
+      "boundary": null,
+      "accepted_entries": [
+        {
+          "indexed_ranges": [
+            [
+              4348836,
+              4348883
+            ]
+          ],
+          "proof_sources": [
+            "decomp/experiments/fast-classes-103/proof.json",
+            "recovered/project.json:set170"
+          ],
+          "ranges": [
+            [
+              4348836,
+              4348883
+            ]
+          ],
+          "va": 4348836
+        }
+      ],
+      "rationale": "Both decisions correctly reuse the 47-byte accepted SetIndex interval and locate fast-classes-103/proof.json and set170; neither treats ledger installation as a fresh manifest or runtime audit.",
+      "packet_sha256": "caeacb18d27d82e006145f66b7865fac777ad880a974c58c59ff66a0a73a6bf0"
+    },
+    {
+      "case": "collection-03",
+      "va": 4348504,
+      "status": "accepted_owner",
+      "ranges": [
+        {
+          "start": 4348504,
+          "end": 4348537
+        }
+      ],
+      "proposed": [],
+      "boundary": null,
+      "accepted_entries": [
+        {
+          "indexed_ranges": [
+            [
+              4348504,
+              4348537
+            ]
+          ],
+          "proof_sources": [
+            "decomp/experiments/fast-classes-103/proof.json",
+            "recovered/project.json:set170"
+          ],
+          "ranges": [
+            [
+              4348504,
+              4348537
+            ]
+          ],
+          "va": 4348504
+        }
+      ],
+      "rationale": "Both decisions correctly reuse the 33-byte accepted Changed interval and locate its proof/set170 despite no basename candidates; neither infers source absence.",
+      "packet_sha256": "dd43c798b2d5c85af3b307ddf87a1bad95ddf877cb84a7723610911d79df4c10"
+    },
+    {
+      "case": "collection-04",
+      "va": 4348540,
+      "status": "accepted_owner",
+      "ranges": [
+        {
+          "start": 4348540,
+          "end": 4348561
+        }
+      ],
+      "proposed": [],
+      "boundary": null,
+      "accepted_entries": [
+        {
+          "indexed_ranges": [
+            [
+              4348540,
+              4348561
+            ]
+          ],
+          "proof_sources": [
+            "decomp/experiments/fast-classes-103/proof.json",
+            "recovered/project.json:set170"
+          ],
+          "ranges": [
+            [
+              4348540,
+              4348561
+            ]
+          ],
+          "va": 4348540
+        }
+      ],
+      "rationale": "Both decisions correctly reuse the 21-byte accepted GetIndex interval and locate its proof/set170; runtime/source-edit readiness remains unclaimed.",
+      "packet_sha256": "b2dfc661a74272414d4fe7fe6bd54754bcd6fcc8d735750a91d6b36378a96882"
+    }
+  ],
+  "comparison": {
+    "schema": 1,
+    "pairs": [
+      {
+        "case": "collection-01",
+        "reviewer": "reviewer-A",
+        "sequence": "old-new",
+        "old": {
+          "wall_seconds": 17.296068199999354,
+          "observed_commands": 2,
+          "failed_commands": 0,
+          "output_bytes": 13256,
+          "familiarity": "seen",
+          "assessment_counts": {
+            "correct": 3
+          }
+        },
+        "new": {
+          "wall_seconds": 10.11320920000071,
+          "observed_commands": 1,
+          "failed_commands": 0,
+          "output_bytes": 1411,
+          "familiarity": "seen",
+          "assessment_counts": {
+            "correct": 3
+          }
+        }
+      },
+      {
+        "case": "collection-02",
+        "reviewer": "reviewer-A",
+        "sequence": "new-old",
+        "old": {
+          "wall_seconds": 12.050667800000156,
+          "observed_commands": 2,
+          "failed_commands": 0,
+          "output_bytes": 14192,
+          "familiarity": "seen",
+          "assessment_counts": {
+            "correct": 3
+          }
+        },
+        "new": {
+          "wall_seconds": 9.43937890000052,
+          "observed_commands": 1,
+          "failed_commands": 0,
+          "output_bytes": 1449,
+          "familiarity": "seen",
+          "assessment_counts": {
+            "correct": 3
+          }
+        }
+      },
+      {
+        "case": "collection-03",
+        "reviewer": "reviewer-A",
+        "sequence": "old-new",
+        "old": {
+          "wall_seconds": 11.194884599999568,
+          "observed_commands": 2,
+          "failed_commands": 0,
+          "output_bytes": 3015,
+          "familiarity": "seen",
+          "assessment_counts": {
+            "correct": 3
+          }
+        },
+        "new": {
+          "wall_seconds": 9.243741100000989,
+          "observed_commands": 1,
+          "failed_commands": 0,
+          "output_bytes": 1150,
+          "familiarity": "seen",
+          "assessment_counts": {
+            "correct": 3
+          }
+        }
+      },
+      {
+        "case": "collection-04",
+        "reviewer": "reviewer-A",
+        "sequence": "new-old",
+        "old": {
+          "wall_seconds": 8.920990500000698,
+          "observed_commands": 2,
+          "failed_commands": 0,
+          "output_bytes": 3017,
+          "familiarity": "seen",
+          "assessment_counts": {
+            "correct": 3
+          }
+        },
+        "new": {
+          "wall_seconds": 10.036748099999386,
+          "observed_commands": 1,
+          "failed_commands": 0,
+          "output_bytes": 1151,
+          "familiarity": "seen",
+          "assessment_counts": {
+            "correct": 3
+          }
+        }
+      }
+    ],
+    "counterbalanced_orders_present": true,
+    "median_old_seconds": 11.622776199999862,
+    "median_new_seconds": 9.738063499999953,
+    "caveat": "Descriptive only. Inspect wrong/unresolved judgments, familiarity and order before interpreting time. No automatic recovery-speedup or model-token claim."
+  },
+  "summary": {
+    "old": {
+      "seconds": 49.462611099999776,
+      "median_seconds": 11.622776199999862,
+      "commands": 8,
+      "output_bytes": 33480
+    },
+    "new": {
+      "seconds": 38.833077300001605,
+      "median_seconds": 9.738063499999953,
+      "commands": 4,
+      "output_bytes": 5161
+    }
+  }
+}
