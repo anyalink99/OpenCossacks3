@@ -1,0 +1,124 @@
+"""Process123 primitives. No source checker or frozen proof is changed."""
+from contextlib import contextmanager
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'tools'))
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+legacy = load('_process123_catalog122', ROOT / 'decomp/experiments/validation-catalog-122/runner.py')
+p, require, sha = legacy.p, legacy.require, legacy.sha
+cache_module = load('_process123_store54', ROOT / 'decomp/experiments/validation-cache-54/store.py')
+cache_inputs = load('_process123_inputs54', ROOT / 'decomp/experiments/validation-cache-54/inputs.py')
+ENC = lambda value: (json.dumps(value, sort_keys=True, indent=2) + '\n').encode()
+GIT_LOCK = threading.RLock()
+
+
+class Timings:
+    def __init__(self):
+        self.rows = []
+        self.lock = threading.Lock()
+
+    @contextmanager
+    def span(self, phase, **metadata):
+        start = time.perf_counter()
+        ok = False
+        try:
+            yield
+            ok = True
+        finally:
+            with self.lock:
+                self.rows.append(dict(phase=phase, seconds=time.perf_counter()-start,
+                                      passed=ok, **metadata))
+
+    def write(self, path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(ENC(dict(schema=123, clock='wall/perf_counter',
+                                 overlapping_spans_are_not_additive=True, spans=self.rows)))
+
+
+def common_root(root):
+    value = p.git('rev-parse', '--path-format=absolute', '--git-common-dir', root=root)
+    result = Path(value.decode().strip()).resolve().parent
+    Path(root).resolve().relative_to(result)
+    return result
+
+
+def owned_state(path, repository):
+    path = Path(path).absolute()
+    repository = Path(repository).resolve()
+    require(path.resolve() == path and path.is_relative_to(repository / '.local'),
+            'Process state must be an unlinked directory in the owned workspace .local')
+    for parent in [path, *path.parents]:
+        if parent.exists():
+            require(not parent.is_symlink() and not (getattr(parent.lstat(), 'st_file_attributes', 0) & 0x400),
+                    'Linked process state')
+        if parent == repository:
+            break
+    expected = dict(schema=123, purpose='owned-recovery-process', repository=str(repository))
+    if path.exists():
+        marker = path / 'process-owner.json'
+        require(marker.is_file() and json.loads(marker.read_bytes()) == expected, 'Foreign process state')
+    else:
+        path.mkdir(parents=True)
+        (path / 'process-owner.json').write_bytes(ENC(expected))
+    return path
+
+
+def command(args, root, log, timings, phase):
+    with timings.span(phase, command=[str(a) for a in args], cwd=str(root)):
+        return legacy.original_command(args, root, log)
+
+
+def environment_fingerprint():
+    # Preserve the existing cache's complete environment contract. Never discard
+    # extra variables merely to manufacture a hit.
+    return dict(environment=cache_inputs.environment(), runtime=cache_inputs.python_runtime())
+
+
+def environment_inventory():
+    return {name: sha(value.encode()) for name, value in sorted(os.environ.items())
+            if name != 'CODEX_TOOL_CALL_ID'}
+
+
+def working_snapshot(root, head, tracked, timings, phase):
+    """Hash actual bytes, including compiler/libs. Do not trust size or mtime."""
+    result = {}
+    checked = set()
+    with timings.span(phase, files=len(tracked)):
+        for name, identity in tracked.items():
+            data = legacy.old.safe_file(root, name, checked).read_bytes()
+            if name in legacy.old.DOCS:
+                continue
+            actual = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+            require(actual == identity, 'Worker input differs from committed snapshot: ' + name)
+            result[name] = sha(data)
+        project = root / 'decomp/recovered/project.json'
+        if project.exists():
+            require(legacy.manifest.canonical(legacy.manifest.load(root / 'decomp/recovered')) ==
+                    legacy.manifest.canonical(legacy.manifest.load_git(root, head)), 'Worker bundle differs')
+            result['decomp/recovered/project.json'] = sha(legacy.manifest.canonical(json.loads(project.read_bytes())))
+        native = root / 'decomp/game/cossacks.exe'
+        if native.exists():
+            result['decomp/game/cossacks.exe'] = sha(native.read_bytes())
+    return sha(ENC(result))
+
+
+def driver_inventory():
+    return {path.name: sha(path.read_bytes()) for path in sorted(HERE.glob('*.py'))}

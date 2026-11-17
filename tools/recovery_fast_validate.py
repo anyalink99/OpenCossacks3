@@ -31,7 +31,7 @@ def main():
     spec.loader.exec_module(route)
     migration = any(repo.tree_object(base, path) != repo.tree_object('HEAD', path)
                     for path in route.MIGRATION)
-    runner = ('validation-catalog-122' if (root / 'decomp/recovered/project-manifest.json').exists()
+    runner = ('validation-process-123' if (root / 'decomp/recovered/project-manifest.json').exists()
               else 'validation-fast-120' if migration else 'validation-fast-119')
     command = [sys.executable, f'decomp/experiments/{runner}/runner.py',
                'validate', '--claim', args.claim, '--cache', args.cache,

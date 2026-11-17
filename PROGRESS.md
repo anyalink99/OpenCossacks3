@@ -1,6 +1,6 @@
 # Прогресс восстановления
 
-17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
+17 ноября, опубликованный этап ds/TDS и TX64 (`6ab2d40a`): установлены ещё
 55 тел /4166 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
@@ -33,6 +33,11 @@ Ledger: 11 061 тел /1 142 606 полных байт, из них1 122 589 ind
 Поручение задаёт работу как минимум до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
 [Карта компилятора и зависимостей](decomp/recovered/pascal-ds-class-program-construction/COMPILER_MAP.md)
+
+Следующий локальный этап — [Process123](decomp/experiments/validation-process-123/README.md):
+оптимизация проверок и измерений процесса. Новых native-тел или data bytes он не
+добавляет; метрики исходников и pending source-edit/engine-runtime не изменяются.
+Публикация этой оптимизации пользователем не запрошена.
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
 

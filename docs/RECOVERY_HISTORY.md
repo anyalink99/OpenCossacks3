@@ -1,5 +1,12 @@
 # История восстановления
 
+17 ноября 2026: завершённый ds/TDS/TX64 этап опубликован через guarded publish
+в `origin/main` как `6ab2d40a`: 55 новых тел /4166 байт, 19 fresh verifiers,
+144 layout и124 corruption checks, текущий полный EXE побайтно равен baseline.
+Source-edit/engine runtime остаются pending; ограниченный CPU fixture — отдельно.
+Следующая оптимизация процесса готовится только в локальном `main` по поручению
+пользователя; она не увеличивает source credit.
+
 [Главная](../README.md) · [Актуальный прогресс](../PROGRESS.md) · [Проверки](VALIDATION.md)
 
 Здесь сохранены подробные записи этапов из README на коммите `d70085e`

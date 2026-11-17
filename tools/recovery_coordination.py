@@ -11,7 +11,8 @@ SHARED_INPUTS=('decomp/reference/native_ranges.json','decomp/toolchain/c3',
                'decomp/experiments/validation-baseline-95',
                'decomp/experiments/validation-fast-119',
                'tools/recovery.py','tools/recovery_coordination.py',
-               'tools/project_manifest.py','decomp/experiments/validation-manifest-121')
+               'tools/project_manifest.py','decomp/experiments/validation-manifest-121',
+               'decomp/experiments/validation-process-123')
 
 def transient_read_failure(args,stderr):
     # These commands read the server. Never replay push or a local mutation:
