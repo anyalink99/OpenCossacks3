@@ -17,10 +17,23 @@ unchanged. The new route includes the prior tooling tests and five focused
 catalog refusal/acceptance tests. Runtime and source-edit behavior are separate
 obligations and are not certified by a byte-exact checkpoint.
 
-The initial local snapshot 97f528b84 also contains 54 auxiliary diagnostic files
+The initial local snapshot 97f528b84 also contains 55 auxiliary diagnostic files
 in locations disallowed by the old addition policy. They are preserved in place,
 without source credit. `inherited-additions.json` records their exact Git blobs;
 the inventory SHA256 is fixed in this route. Every entry must be absent from the
 remote base and byte-identical in current HEAD. This admits no edit to an old
 input and no future unlisted addition. Three further focused tests enforce these
 constraints. The ordinary audit also protects these files during execution.
+
+DCC fails with access violation 0xC0000005 for the long class/program staging
+paths in isolated checkouts. Relative search paths alone did not resolve it.
+Short owned junctions for the identical cwd and search directories did; the full
+unchanged constructor verifier then passed. Compiler authentication precedes this
+transport. Directory identities, order and duplicates are checked; all compiler
+switches and the unchanged compiler/profile remain intact. Junctions live in a
+fresh owned .local directory of the shared Git workspace and only the junctions
+are removed after compilation. Both targets and alias locations are bounded to
+that workspace. Every invocation records the original/transported arguments and
+cwd in owned .local evidence. Five focused path tests accompany the transport.
+The original user roadmap path is restored verbatim from the initial snapshot
+and included in the fixed inherited-addition inventory.

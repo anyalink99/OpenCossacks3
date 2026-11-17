@@ -94,7 +94,11 @@ strict ABI, relocation, exact replay and ownership proofs. This increment adds
 144 actual layout/type queries and124 targeted corruption refusals. Reused
 historical evidence is distinguished from newly executed verification.
 
-Source-edit, owned CPU fixtures, engine runtime and natural game execution for
+A standalone [CPU fixture](../../experiments/tx64-cpu-fixture-20261117/README.md)
+passes1084 checks for ScalarWidth/WidthBytes/ClampScale and three record clears,
+after strict native proofs of those six bodies in its own EXE. Negative unsigned
+inputs intentionally retain width2. This is a limited source CPU execution test.
+Source-edit, other CPU fixtures, engine runtime and natural game execution for
 these new modules are **pending**. The ordinary pipeline enforces exact baseline
 bytes and will reject a behavior-changing source edit. Such an edit needs its
 own isolated experiment, fresh ABI/edit contract, modified full EXE and owned

@@ -3154,3 +3154,21 @@ with an unchanged generator and no changed historical proof pin. Five focused
 acceptance/refusal tests passed. Manifest121/Fast119/Policy80, source checkers and
 frozen reports remain unchanged; whole-image and ownership obligations remain.
 This tooling change adds zero source credit. The aggregate checkpoint is pending.
+
+## TX64 CPU fixture and isolated DCC transport ? 17 November 2026
+
+The owned standalone fixture passes1084 checks for six accepted width/record-clear
+bodies, each strictly proved in the test EXE before execution. Source and EXE
+snapshots, owned PID and compiler/library identities are retained in the
+[fixture evidence](../decomp/experiments/tx64-cpu-fixture-20261117/result.json).
+The unsigned negative-input width2 behavior is preserved. Engine runtime and the
+source-edit/full-EXE behavior path remain pending; no new source credit.
+
+The aggregate attempt failed on a DCC access violation in deep constructor
+staging paths. Relative search paths alone failed; short owned junctions to all
+identical source/library directories passed the unchanged complete verifier.
+Catalog122 now transports only authenticated DCC paths, preserving switches,
+order and resolved identities; focused tests cover its boundaries. Historical
+compiler, source and body checkers remain unchanged. The original user roadmap
+path has also been restored verbatim and pinned among55 inherited additions.
+The final aggregate checkpoint remains pending.

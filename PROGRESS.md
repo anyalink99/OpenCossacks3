@@ -264,3 +264,7 @@ CPU-фикстуры, исполнение отдельных функций и�
 | [Скриптовые, сеточные и пространственные сервисы, этап91](decomp/recovered/pascal-script-services-91/README.md) | 487 полных тел /50 081 indexed bytes; Pascal/MAP/CFG/replay,2 346 отрицательных контролей,1 581 D7 ABI checks; точный полный baseline, исходная правка и по436 915 CPU checks на два полных EXE | Остаточные native math/list/VM/GUI/GL/data/VMT boundaries, owning lifetime, callbacks и естественные кадры; выбранные CPU-фикстуры не закрывают подсистемы целиком |
 
 | [Диагностика скриптов](decomp/recovered/pascal-script-diagnostics/README.md) | 26 полных Pascal-тел /1 581 indexed byte и88 байт вне индекса; source/token locations, interface registration, filename markers, symbol/code offsets, error formatting и linker finalization; свежие строгие proofs,42 layout checks. Общий EXE byte-exact checkpoint пройден | Полный inverse PC → функция → файл/строка, стек исключения, hook emitters/bridges и loader/compiler остаются native. Source-edit/runtime pending; игра и fixtures не запускались по поручению |
+
+TX64 limited CPU readiness (17 November): 1084 checks passed for six accepted
+width/record-clear bodies. Source-edit, remaining CPU and engine runtime stages
+remain pending. See decomp/experiments/tx64-cpu-fixture-20261117/result.json.

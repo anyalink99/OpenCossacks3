@@ -31,8 +31,18 @@ TESTS = ('tools/test_project_manifest.py', 'tools/test_recovery_coordination.py'
          'tools/test_recovery_transport.py',
          'decomp/experiments/validation-manifest-121/test_baseline.py',
          'decomp/experiments/validation-manifest-121/test_runner.py',
-         'decomp/experiments/validation-catalog-122/test_runner.py')
+         'decomp/experiments/validation-catalog-122/test_catalog.py',
+         'decomp/experiments/validation-catalog-122/test_paths.py')
 original_compare, original_load, original_audit = old.compare, p.load_json, old.audit
+original_command = p.command
+COMPILE_SCRIPTS = set()
+
+
+def command(args, root, log):
+    if len(args) > 1 and args[1] in COMPILE_SCRIPTS:
+        args = [args[0], str(ROOT / 'decomp/experiments/validation-catalog-122/compiler_paths.py'),
+                *args[1:]]
+    return original_command(args, root, log)
 
 
 CATALOG = 'decomp/reference/native_index_v2.json'
@@ -68,7 +78,7 @@ def storage_path(name):
 
 
 INHERITED = Path(__file__).with_name('inherited-additions.json')
-INHERITED_SHA256 = '52ac340061fb59bd29ce29e83e2887b49a25da40e9871ffd228f4ef599e4d73e'
+INHERITED_SHA256 = 'e2b2c48099eedc47b7547c598e088e46a8a8384e11a703a05d7e2f9a29ec4239'
 
 
 def inherited_additions(previous, current):
@@ -112,6 +122,7 @@ def audit(root, base, head):
 
 
 old.compare, p.load_json, old.audit, old.SCRIPT = compare, load_json, audit, SCRIPT
+p.command = command
 
 
 def execute(base, head, storage, cache, workers, nonce):
@@ -119,6 +130,8 @@ def execute(base, head, storage, cache, workers, nonce):
 
     def perform():
         before = audit(ROOT, base, head)
+        COMPILE_SCRIPTS.update(before['new'])
+        COMPILE_SCRIPTS.add('decomp/experiments/validation-manifest-121/baseline.py')
         logs = ROOT / '.local/fast119' / nonce
         tooling = [p.command([sys.executable, script], ROOT, logs / (Path(script).stem + '.log'))
                    for script in TESTS]

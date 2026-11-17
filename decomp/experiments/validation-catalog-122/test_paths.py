@@ -1,0 +1,67 @@
+"""Search transport preserves every compiler option and resolved directory."""
+import tempfile
+import unittest
+from pathlib import Path
+from compiler_paths import shorten, aliases
+
+
+class Paths(unittest.TestCase):
+    def test_only_search_paths_change(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            cwd = root / 'source'
+            cwd.mkdir()
+            lib = root / 'lib'
+            lib.mkdir()
+            args = ['DCC32.EXE', '-B', '-U' + str(lib), '-I' + str(lib),
+                    '-R' + str(lib), '-$R-', '-$C-', 'Fixture.dpr']
+            changed = shorten(args, cwd)
+            self.assertEqual(changed[:2], args[:2])
+            self.assertEqual(changed[5:], args[5:])
+            for argument in changed[2:5]:
+                self.assertEqual((cwd / argument[2:]).resolve(), lib.resolve())
+
+    def test_directory_order_and_duplicates_preserved(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            args = ['DCC32.EXE', '-U' + ';'.join(str(root / p) for p in ['a', 'b', 'a'])]
+            changed = shorten(args, root)
+            self.assertEqual(changed[1], '-Ua;b;a')
+
+    def test_empty_directory_refused(self):
+        with self.assertRaisesRegex(ValueError, 'Empty'):
+            shorten(['DCC32.EXE', '-Ua;;b'], Path.cwd())
+
+    def test_owned_junctions_preserve_targets_order_and_cleanup(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            source, library = root / 'source', root / 'library'
+            source.mkdir()
+            library.mkdir()
+            (source / 'input.pas').write_bytes(b'immutable')
+            args = ['DCC32.EXE', '-B', '-U' + str(library) + ';' + str(library), '-$C-']
+            with aliases(args, source, root) as (changed, cwd):
+                self.assertEqual(Path(cwd).resolve(), source)
+                dirs = changed[2][2:].split(';')
+                self.assertEqual(dirs[0], dirs[1])
+                self.assertEqual(Path(dirs[0]).resolve(), library)
+                self.assertEqual(changed[:2], args[:2])
+                self.assertEqual(changed[3:], args[3:])
+                home = Path(cwd).parent
+            self.assertFalse(home.exists())
+            self.assertEqual((source / 'input.pas').read_bytes(), b'immutable')
+            self.assertTrue(library.is_dir())
+
+    def test_nested_worker_uses_short_shared_owned_home(self):
+        with tempfile.TemporaryDirectory() as temp:
+            common = Path(temp).resolve()
+            worker = common / 'deep' / 'worker'
+            source = worker / 'source'
+            source.mkdir(parents=True)
+            with aliases(['DCC32.EXE'], source, worker, common) as (_, cwd):
+                self.assertEqual(Path(cwd).resolve(), source)
+                self.assertEqual(Path(cwd).parent.parent, common / '.local')
+
+
+if __name__ == '__main__':
+    unittest.main()
