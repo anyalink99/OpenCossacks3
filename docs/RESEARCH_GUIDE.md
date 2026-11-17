@@ -12,6 +12,8 @@
 [исследования toolchain](RECOVERY_TOOLCHAIN_RESEARCH.md).
 Дополнительно: [LEGIE](LEGIE_TOOLCHAIN_RESEARCH.md) и
 [IDR, objdiff и другие recovery-инструменты](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md).
+Приоритеты, зависимости, ограниченные эксперименты и критерии принятия:
+[план реализации toolchain](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md).
 
 ## Начать здесь: сборка и роли каталогов
 

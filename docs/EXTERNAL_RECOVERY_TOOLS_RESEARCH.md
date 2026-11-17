@@ -8,6 +8,8 @@ tool was installed or executed for this assessment.
 See the [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md),
 [Space Rangers research](RECOVERY_TOOLCHAIN_RESEARCH.md) and
 [LEGIE research](LEGIE_TOOLCHAIN_RESEARCH.md).
+The [implementation plan](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md) translates
+these findings into bounded deliverables and validation cases.
 
 ## Examined snapshots
 
@@ -215,6 +217,26 @@ There is no direct Cossacks tool to install from this directory.
 No overall speedup factor follows from this review. Expected gains are fewer
 manual evidence lookups, fewer repeated failed probes and earlier integration
 failure detection. Measure them separately from build/proof execution time.
+
+## Open investigations and decision evidence
+
+These are pending questions, not additional findings or completed experiments.
+Resolve them only when the corresponding implementation increment is selected.
+
+| Question | Smallest useful investigation | Decision or stopping condition |
+| --- | --- | --- |
+| Which additional IDR records reduce manual ABI work? | Compare existing reader output with argument/type/field records for one known family, retaining raw record locations | Extend only fields whose meaning and origin are established; leave conflicting interpretation visible |
+| Can a saved IDP be imported reliably? | Identify its exact format/native identity and compare representative argument, VMT and xref records, including the exporter discrepancy | No compatible identified session: defer IDP import while retaining KB work |
+| Is objdiff cheaper to adopt than enriching the current reports? | Use the same archived cases for text and diagnostic-object paths; check chunks, symbols and unresolved relocations | Keep the simpler route if the adapter loses facts or does not improve diagnosis |
+| Which declarations can actually be shared? | Inventory views and consumers, then isolate declaration-only effects from one replacement | Preserve distinct views when ownership/lifetime differs; do not merge solely on equal size |
+| Does a cross-module audit find anything beyond current body proofs? | Trace installed references for one connected module, including accepted-but-uninstalled targets and shared storage | Retain actionable new information; fold duplicate reporting into the existing dependency view |
+| What makes shared-context validation atomic? | Enumerate header, compiler inputs, dependency resolution and accepted-member changes during validation | Refuse stale integration; uncertain affected scope requires conservative validation |
+| Which byte-origin reports demonstrate useful independence? | Reconcile one semantic generator's region with installed source-data evidence and remaining original reads | Distinguish closed regions from copied/opaque storage; preserve the current whole-file ledger |
+
+The IDR exporter discrepancy is a static code finding. Byte Tactics' header
+fallout numbers are an upstream historical report. Our proposed Delphi probes,
+objdiff adapter, binding audit and transaction checks remain unexecuted. The
+adoption ranking is an engineering judgment about fit, not measured throughput.
 
 ## Reuse boundaries
 

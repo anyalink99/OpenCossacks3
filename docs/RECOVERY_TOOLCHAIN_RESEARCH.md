@@ -11,6 +11,10 @@ acceptance criteria.
 
 [The LEGIE assessment](LEGIE_TOOLCHAIN_RESEARCH.md) adds GLScene reference checks,
 state-centric discovery queries and synthetic examples of matcher limitations.
+[The external-tools assessment](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md) adds IDR,
+objdiff, decompify, awesome-rea and Byte Tactics. The
+[implementation plan](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md) consolidates
+these findings into priorities, report contracts and bounded experiments.
 
 ## Examined revisions and evidence scope
 
@@ -198,6 +202,28 @@ installation checks; deleting conservative key fields is not a justified shortcu
 Reuse valid historical evidence. Additional tests should answer the stated
 uncertainty; broad compiler/checker changes require broader affected-obligation
 validation. No investigation outcome is assumed in the roadmap.
+
+## Synthesis across the reviewed projects
+
+The combined evidence supports extending the existing workflow in three places:
+assemble facts before another source probe, explain the exact failed proof, and
+detect integration problems before combining independently recovered carriers.
+These address different costs from compiler execution or proof orchestration.
+
+| Evidence | Consequence for Cossacks | What remains unestablished |
+| --- | --- | --- |
+| Rangers diagnostics and declaration-shape controls | Reuse existing compiler knowledge and explain failed production proofs | Which specific deferred Cossacks bodies benefit from new controls |
+| LEGIE reference overlap and matcher counterexamples | Improve versioned source discovery while retaining strict operand/CFG checks | Recovery yield of additional library families |
+| Existing Cossacks IDR reader plus richer upstream records | Extend evidence extraction instead of adding a duplicate scanner | Compatibility and usefulness of additional KB/session fields on a chosen family |
+| objdiff x86 diagnostics | Evaluate a frontend on saved failed artifacts | Delphi adapter cost and measured diagnosis improvement |
+| decompify shared-context validation | Validate shared changes against affected obligations and an unchanged input generation | Complete Cossacks dependency closure and concurrency handling |
+| Byte Tactics type/link audits | Track inconsistent views, actual binding targets and original dependencies across modules | Delphi consolidation fallout and newly detected integration defects |
+| Process123 controlled timings | Preserve exact-input reuse and investigate measured orchestration overhead | General end-to-end recovery speedup across new work |
+
+Do not combine the cold-pool timing result, possible diagnosis savings and an
+upstream completion claim into a single speed multiplier. The first implementation
+checkpoint should collect paired evidence on saved cases before expanding into
+compiler changes, cross-commit reuse or a whole-program linker.
 
 ## Approaches without a demonstrated benefit
 

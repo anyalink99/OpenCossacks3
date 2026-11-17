@@ -144,6 +144,11 @@ GLScene's Mozilla Public License. Preserve and review component-specific notices
 the root license is not evidence that all third-party libraries, game assets or
 compiler material have the same terms. No implementation or asset was imported.
 
+The [implementation plan](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md) places the
+reference search and xref views in the first evidence increment, and uses the
+matcher counterexamples in diagnostic validation. Table generation remains a
+separate source-data increment after storage and handler identities are proved.
+
 ## Evidence identities and next actions
 
 SHA256 of inspected files, using their cloned bytes:

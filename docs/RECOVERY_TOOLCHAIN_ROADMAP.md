@@ -1,8 +1,9 @@
 # Recovery toolchain improvement roadmap
 
 Status: proposed work, assessed on 17 November 2026 against Cossacks commit
-`81f0c940e0f3c2cf1bda71e2ef50eb588a50dbfd`, with the subsequent LEGIE assessment
-at revision `b6131fe678fac32a0f58210763eefe79282fde9f` incorporated below.
+`81f0c940e0f3c2cf1bda71e2ef50eb588a50dbfd`, incorporating the LEGIE and six-repository
+assessments at the pinned revisions in the linked research reports. Implementation
+planning was expanded against documentation checkpoint `141c13cf`.
 
 The objective is to shorten the complete recovery cycle: candidate selection,
 evidence gathering, source reconstruction, strict proof, installation and aggregate
@@ -16,6 +17,28 @@ state and string discovery, table recovery and verified matcher counterexamples.
 [External tools research](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md) assesses both IDR
 implementations, objdiff, decompify, awesome-rea and Byte Tactics at pinned revisions.
 [Contributor workflow](../CONTRIBUTING.md) remains the operational authority.
+
+[Implementation plan](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md) maps all 24 IDs
+to priorities, existing code entry points, bounded pilots and decision gates.
+Its proposed record contracts and validation cases are not implemented features.
+
+## Next implementation checkpoint
+
+Begin with three outputs from saved evidence: one candidate packet, one detailed
+failed-proof explanation and one module's type/binding inventory. Extend the
+existing catalog, IDR reader and Process123 triage. The packet should identify the
+missing fact that warrants the next probe; the inventory should identify a concrete
+integration obstacle. Keep source reconstruction as a separately validated step.
+
+Evaluate objdiff against an enriched text report on the same archived cases before
+choosing a frontend. Require complete chunks and explicit unresolved identities.
+Shared-type replacement, cross-commit proof reuse and a relocated editable build
+depend on stronger evidence than these initial read-only reports.
+
+Success means fewer repeated lookups, correct failure explanations and actionable
+integration findings, measured against the existing workflow. It does not require
+new source credit. Use the implementation plan's keep/change/defer criteria before
+expanding a pilot into a general tool.
 
 ## Existing capabilities
 

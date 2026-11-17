@@ -1,0 +1,203 @@
+# Recovery toolchain implementation plan
+
+Planning revision: 17 November 2026, based on Cossacks `141c13cf` and the pinned
+external snapshots in the [research reports](RECOVERY_TOOLCHAIN_RESEARCH.md).
+All deliverables below are proposed. This document does not record implemented
+features, executed experiments or new recovery credit.
+
+The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
+This plan defines implementation boundaries and decisions; the
+[contributor workflow](../CONTRIBUTING.md) owns execution and acceptance rules.
+
+## Priorities and dependencies
+
+Priority expresses expected usefulness given present evidence, not a measured
+return or an instruction to start every track. Prefer the smallest increment that
+removes an observed obstacle. Inventory work can start before the associated
+source changes or full dependency analysis are ready.
+
+| Track | Roadmap IDs | First deliverable | Prerequisite for advancing |
+| --- | --- | --- | --- |
+| P0: evidence and diagnosis | 1, 2, 9, 19, 20 | One report joining an archived candidate's evidence, prior attempts and unresolved facts | Complete artifact identities; diagnostic comparisons preserve strict results |
+| P0: integration inventory | 10, 23, 24 | One module's competing type views and resolved/unresolved code/data edges | Establish owners and affected consumers before modifying declarations or bindings |
+| P1: orchestration cost | 11, 12, 17 | Measured duplicate operations and one bounded new-batch harness improvement | Equivalent strict outcomes and preserved input-mutation detection |
+| P1: compiler context and proof reuse | 4, 13 | Explicit compiler/proof inputs and a conservative invalidation report | Demonstrate dependency completeness before permitting reuse across unrelated commits |
+| Conditional: recovery yield | 3, 5, 6, 14, 15 | One evidence-backed declaration or workbench correction on a connected family | Concrete mismatch and relevant execution path; stop unchanged speculation |
+| Conditional: subsystem development | 7, 8, 18, 21, 22 | One meaningful dependency removed with a documented edit path | Established storage/lifetime/initialization and the relevant behavior checks |
+| Measurement-driven: concurrency | 16 | Comparable one/two/four-worker results | A representative job set and evidence that scheduling is a limiting cost |
+
+P0 integration inventory is an early diagnostic task. The corresponding changes
+to shared types and bindings still belong to roadmap package E. A dependency graph
+for navigation is not automatically a complete dependency set for proof reuse.
+
+## First increment: evidence packet
+
+Extend the existing catalog and Process123 triage presentation. Keep consumers
+read-only initially; do not regenerate native indexes or overwrite annotations
+just to answer a query. A missing source is an explicit partial-result condition.
+
+| Existing entry point | Proposed extension |
+| --- | --- |
+| [Native index tooling](../tools/native_index.py) and `decomp/reference/native_index_v2.json` | Join established/candidate ownership with installed and accepted status; preserve off-index evidence and ambiguities |
+| [IDR reader](../decomp/toolchain/c3/idr.py) and [inventory](../decomp/toolchain/c3/inventory.py) | Expose additional KB records with origin and version, without rerunning unchanged whole-image fingerprint scans |
+| [Metadata links](../decomp/toolchain/c3/metadata_links.py) | Reuse hash-checked observations; its historical-index join must not silently replace the working v2 catalog |
+| [Deferred-work triage](../decomp/experiments/validation-process-123/triage.py) | Link the previous draft, full failure artifacts, missing evidence and reason for reconsideration |
+| [Compiler map](../decomp/recovered/pascal-ds-class-program-construction/COMPILER_MAP.md) | Seed a bounded dependency view; distinguish manually documented edges from decoded and independently proved edges |
+
+The proposed record contract includes:
+
+| Record group | Required information |
+| --- | --- |
+| Identity | Schema version, native image hash, entry VA, known chunks, ownership evidence and index revision |
+| Evidence | Provider, provider revision, input hash, relative artifact path, record offset or instruction site, observation scope |
+| Interpretation | Candidate/inferred/established status, conflicting alternatives, unresolved facts; no numeric confidence invented without calibration |
+| Source context | Candidate unit/revision, adaptations, compiler profile, resolved dependencies and known declaration-order requirements |
+| Previous attempt | Exact draft and output hashes, strict failure, first relevant divergence, attempted correction and missing fact |
+| Live observations | Accepted/installed/claim state, observation time and available snapshot identity; unavailable is distinct from unclaimed |
+| Next decision | Inspect a specific fact, use an already accepted dependency, perform a bounded probe, or defer with a reason |
+
+These are proposed fields, not a schema already consumed by tools. Queries must
+preserve multiple records for colliding names and partial type views. A changed
+file hash may permit triage reconsideration, but the report must explain the new
+relevant fact before suggesting another compiler attempt.
+
+Start with one archived failed candidate and a connected accepted reference.
+Expand the sample to include ambiguous names, an accepted-but-uninstalled body,
+an off-index candidate and stale or unavailable evidence. If an archived case is
+unavailable, mark that validation case pending rather than fabricate a historical
+result. No claim observation in the report reserves work.
+
+Keep this increment if the report reduces repeated lookups and accurately exposes
+unknowns. Defer IDP session import independently if the required session version
+or its binary identity is unavailable; KB and existing metadata remain useful.
+
+## Second increment: explain rejected proofs
+
+The current strict [body proof](../decomp/toolchain/c3/address_link.py), existing
+[Rust comparator](../decomp/toolchain/matching/compare.rs) and triage output provide
+the baseline. Produce a neutral comparison record before choosing a frontend.
+Compare the current report, an enriched text report and an objdiff adapter against
+the same saved artifacts. Compilation is not part of rendering a report.
+
+Show raw bytes and decoded instructions, original/compiled locations, complete
+chunks, the first divergence and any established symbol-plus-offset identity.
+Separate a diagnostic explanation from the original verifier verdict. If the
+archive lacks enough evidence to classify a difference, say what is missing.
+
+| Case | Required diagnostic behavior |
+| --- | --- |
+| Changed numeric constant | Display the operand change; do not normalize it as an address |
+| Different global or alias target | Show distinct or unresolved identity even if opcodes match |
+| Reachable code after an early return | Retain the branch target and tail |
+| Noncontiguous body or exception handler | Retain all independently established chunks and exceptional flow |
+| Ambiguous symbol or unresolved relocation | Retain alternatives; do not synthesize an accepted binding |
+| Missing/stale native, MAP or compiler output | Refuse a complete comparison and identify the missing/stale input |
+
+The [LEGIE report](LEGIE_TOOLCHAIN_RESEARCH.md) supplies concrete examples for
+the first three cases. Additional cases are implementation validation work, not
+tests already executed here. Do not add these to every routine's recovery cycle.
+
+Retain objdiff only if a bounded adapter preserves the facts and improves
+diagnosis enough to justify its maintenance. If conversion loses chunks or makes
+identity assumptions, retain the text report and defer the viewer. Neither path
+changes strict acceptance or computes a replacement progress metric.
+
+## Third increment: type and binding inventory
+
+Choose one module with existing accepted carriers and documented boundaries.
+Build the report from saved source, MAP, contracts and installation manifests.
+Do not compile all historical carriers merely to produce an initial inventory.
+
+A type-view record should identify its consumers, native object hypothesis,
+field offsets/widths, alignment, pointer/managed fields, allocation/copy/free
+permissions and the supporting compiled-layout evidence. Different names may be
+compatible views; equal sizes may conceal incompatible ownership or lifetime.
+Use the existing [camera contract](../decomp/toolchain/c3/camera_contract.py) as
+a design reference, without assuming every record follows its layout.
+
+A binding record should identify the source reference site, compiled binding,
+native target plus interior offset, target owner, installed implementation or
+original dependency, and evidence status. Include imports, VMT/RTTI, constants,
+data and initialization. Report an unresolved indirect call explicitly; do not
+count it as a closed edge. Keep per-body proof and cross-module inventory separate.
+
+Select one real conflict before changing code. For a type change, measure
+declaration-only effects first, then replace one view. For a binding change,
+establish the intended target independently before rerouting it. Read-only
+inventory succeeds when it reveals actionable conflicts and unknowns; successful
+source integration additionally needs affected proofs and the current checkpoint.
+
+## Later increments and decision gates
+
+### Shared declarations and proof reuse
+
+Inventory source/include/DCU resolution, compiler/profile, generated files, unit
+and procedure order, verifier imports, native evidence and relevant environment.
+Unresolved implicit inputs require conservative invalidation. Do not remove HEAD,
+snapshot or environment protection just because a shorter key improves hit rates.
+
+For a declaration edit, prepare an isolated candidate, record the complete input
+generation and affected membership, validate all affected obligations, then check
+that generation again before integration. If the accepted set, dependencies or
+inputs changed, recompute the affected scope. A version check of only the edited
+file is insufficient. Preserve frozen artifacts and record replacement evidence
+separately. Current installation ownership and aggregate validation remain required.
+
+Validate future reuse with relevant mutations: changed include/DCU search winner,
+unit order, generated input, checker dependency, native/index evidence, artifact
+corruption and concurrent accepted-member changes. Include a truly unrelated edit
+as a reuse case only after the relevant-input closure is established.
+
+### Source-owned data and original-image independence
+
+Extend the existing [source-data path](../decomp/recovered/SOURCE_DATA.md) one
+meaningful region at a time. Record file offset/VA, storage versus virtual-only
+extent, owner, semantic generator, dependencies, original reads and proof identity.
+Keep file-backed bytes separate from virtual zero-fill in whole-file accounting.
+
+For a chosen table, establish bounds, entry identities, defaults, encoding,
+relocations and initialization/finalization. Prove independence of the selected
+region using the established poisoned-input pattern where applicable. This does
+not establish independence of neighboring regions or the whole image. For an
+intentional edit, exercise the relevant source-to-EXE and behavior path and state
+the level actually tested. Opaque byte containers cannot satisfy this increment.
+
+### Orchestration and scheduling
+
+Use the [Process123 pipeline](../decomp/experiments/validation-process-123/pipeline.py)
+and [measurement workflow](../decomp/experiments/recovery-measurement-20261117/README.md).
+Identify repeated reads/parses/hashes over the same protected inputs before
+sharing results. Preserve before/after input checks and one producer per fresh
+proof. Introduce a new versioned route where necessary; do not rewrite frozen
+verifiers for benchmark convenience.
+
+Compare concurrency only with identical jobs, input identities and observation
+settings. Separate fresh, pooled-cold and exact-input-resumed runs. Reduce workers
+when contention or memory costs outweigh useful parallel work. No fixed worker
+count or modeled speed multiplier is assumed optimal.
+
+## Experiment report contract
+
+Every future pilot should report the question, baseline/candidate revisions,
+input and artifact identities, exact scope, executed versus reused work, failures,
+unresolved cases and a keep/change/defer decision. Record the failed trials as
+well as successful ones. Suggested measures are:
+
+| Outcome | Measure | Misleading substitute to avoid |
+| --- | --- | --- |
+| Evidence discovery | Time/tool calls to an evidence-backed decision; incorrect and ambiguous suggestions | Number of search hits |
+| Failure diagnosis | Correct classifications and time to identify the next missing fact on the same cases | Pretty output or similarity percentage |
+| Integration | Confirmed conflicts resolved and dependencies closed; affected obligations retained | Number of declarations merged |
+| Infrastructure | Comparable wall time, producer calls, audit/parsing work and reuse reason | Adding overlapping inclusive spans |
+| Recovery | Installed unique source bytes and usable module stages over the full batch | Reused bodies or alias names counted again |
+
+Pair old/new reports on the same cases and record reviewer familiarity or order
+effects. Repeat representative timing trials before generalizing. Do not invent
+an elapsed-time target, model-cost saving or throughput improvement without data.
+Keep the initial diagnostic case set available for comparison when a later case
+motivates changes; changing the workload can otherwise hide regressions.
+
+The first implementation checkpoint should contain the bounded evidence packet,
+failure explanation and integration inventory, their validation evidence, and a
+decision on objdiff. It need not contain a new recovery batch, new linker, hosted
+service, cross-commit cache or global type rewrite.
