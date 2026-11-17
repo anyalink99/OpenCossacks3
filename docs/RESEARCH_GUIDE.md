@@ -7,6 +7,10 @@
 для нового компьютера используйте setup/doctor из CONTRIBUTING.md.
 Все команды ниже выполняются из корня репозитория.
 
+План развития recovery tooling: [дорожная карта](RECOVERY_TOOLCHAIN_ROADMAP.md).
+Основания, сравнение со Space Rangers и измерения:
+[исследования toolchain](RECOVERY_TOOLCHAIN_RESEARCH.md).
+
 ## Начать здесь: сборка и роли каталогов
 
 Основной проект восстановления и сборки — **`decomp/`**. Текущий проверенный
