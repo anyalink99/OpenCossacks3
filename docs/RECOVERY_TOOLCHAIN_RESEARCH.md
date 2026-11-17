@@ -9,6 +9,9 @@ plus reduced production-workflow overhead. The
 [implementation roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) assigns deliverables and
 acceptance criteria.
 
+[The LEGIE assessment](LEGIE_TOOLCHAIN_RESEARCH.md) adds GLScene reference checks,
+state-centric discovery queries and synthetic examples of matcher limitations.
+
 ## Examined revisions and evidence scope
 
 | Project | Revision | Context |
