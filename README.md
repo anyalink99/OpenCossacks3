@@ -16,7 +16,8 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 включая данные, метаданные, ресурсы и неизвестные остатки; сборка остаётся смешанной.
 
 Этап ds/TDS и TX64 добавил **55 уникальных тел /4166 байт** в основной сборке.
-Общий checkpoint нового дерева pending; source-edit/runtime pending.
+Результат общего checkpoint сохраняется в локальном guarded receipt.
+Source-edit и engine runtime нового этапа pending; ограниченный CPU fixture пройден.
 [Механизмы и оставшиеся зависимости](decomp/recovered/pascal-ds-class-program-construction/COMPILER_MAP.md).
 
 Это покрытие исходниками, а не процент готовности игры.
