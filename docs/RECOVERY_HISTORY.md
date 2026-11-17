@@ -1,5 +1,12 @@
 # История восстановления
 
+18 ноября 2026, локально: приняты и подключены 2 dispatch-метода TBasicAction,
+52 новых исходных байта. Проверены native/compiled RTTI, event offsets, callback
+ABI, dynamic/VMT entries и строгие полные proofs. Source-edit/runtime pending.
+Сохранены две ошибки подготовки carrier/fixture; следующей оптимизацией выбран
+узкий helper подготовки library batch, а не новые кеши или планировщик.
+[Партия и критерии следующего шага](../decomp/experiments/action-dispatch-20261117/README.md).
+
 17 ноября 2026: завершённый ds/TDS/TX64 этап опубликован через guarded publish
 в `origin/main` как `6ab2d40a`: 55 новых тел /4166 байт, 19 fresh verifiers,
 144 layout и124 corruption checks, текущий полный EXE побайтно равен baseline.

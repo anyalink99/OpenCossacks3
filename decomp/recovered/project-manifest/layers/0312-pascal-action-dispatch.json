@@ -1,0 +1,136 @@
+{
+  "claim": "Two official TBasicAction event dispatch bodies; borrowed event ABI verified against native RTTI",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ActionDispatch.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "fda0e9223a088809ef65c5453fe7fddfb73a195f7142087764779fd2ccea1aab",
+      "file_offset": 188844,
+      "indexed_bytes": 26,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208180
+        ],
+        "compiled_sha256": "fda0e9223a088809ef65c5453fe7fddfb73a195f7142087764779fd2ccea1aab",
+        "compiled_va": 4285332,
+        "instruction_sizes": [
+          1,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "fda0e9223a088809ef65c5453fe7fddfb73a195f7142087764779fd2ccea1aab",
+        "native_va": 4386220,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4285354,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 4386242,
+            "offset": 7,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "Classes.TBasicAction.Execute",
+      "name": "TBasicAction.Execute",
+      "size": 26,
+      "unit": "Classes",
+      "va": 4386220
+    },
+    {
+      "baseline_sha256": "2f2d2d1626bb19eb55ddc148128ba2a55d168388f2faade8f113e3e21cb9ffbd",
+      "file_offset": 188872,
+      "indexed_bytes": 26,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208180
+        ],
+        "compiled_sha256": "2f2d2d1626bb19eb55ddc148128ba2a55d168388f2faade8f113e3e21cb9ffbd",
+        "compiled_va": 4285360,
+        "instruction_sizes": [
+          1,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "2f2d2d1626bb19eb55ddc148128ba2a55d168388f2faade8f113e3e21cb9ffbd",
+        "native_va": 4386248,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4285382,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 4386270,
+            "offset": 7,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "Classes.TBasicAction.Update",
+      "name": "TBasicAction.Update",
+      "size": 26,
+      "unit": "Classes",
+      "va": 4386248
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "action-dispatch-20261117",
+  "origin": "recovered_pascal",
+  "output_image": "ActionDispatch.dll",
+  "source_directory": "pascal-action-dispatch",
+  "sources": [
+    {
+      "path": "pascal-action-dispatch/ActionDispatch.dpr",
+      "sha256": "350dc9697881adb6aceabd70d6c47f50e37b40754669f9038dc58835ec792296"
+    },
+    {
+      "path": "pascal-fast-classes-103/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    }
+  ]
+}

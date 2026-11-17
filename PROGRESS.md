@@ -1,5 +1,16 @@
 # Прогресс восстановления
 
+18 ноября, локально: [TBasicAction event dispatch](decomp/recovered/pascal-action-dispatch/README.md)
+добавляет 2 тела /52 полных indexed bytes в основной mixed-проект.
+Текущий установленный объём: **1 137 836 /5 768 048 = 19,726534869%**.
+Ledger: 11 063 тела /1 142 658 полных байт; 1 122 641 indexed и20 017 вне индекса.
+Свежие Pascal/MAP/полный CFG, callback ABI/layout, relocation/replay и ownership
+proofs выполнены. Оба метода используют существующие native entry points;
+метаданные класса и lifetime callback-получателей остаются original boundaries.
+Source-edit, CPU fixture и engine-runtime этой пары pending; подсистема не завершена.
+Полный EXE подтверждается отдельным guarded checkpoint, не одной записью ledger.
+[Измеряемая партия и выбранная следующая оптимизация](decomp/experiments/action-dispatch-20261117/README.md).
+
 17 ноября, опубликованный этап ds/TDS и TX64 (`6ab2d40a`): установлены ещё
 55 тел /4166 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)

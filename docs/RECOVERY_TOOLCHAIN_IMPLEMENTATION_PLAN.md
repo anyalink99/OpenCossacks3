@@ -47,6 +47,14 @@ Both attempt archives retain all declared compiler outputs, and the corrected
 attempt retains both sides' CFGs. Use this observed binding gap to guide the next
 recovery increment; module inventory and comparative batch throughput remain open.
 
+A subsequent [connected TBasicAction batch](../decomp/experiments/action-dispatch-20261117/README.md)
+locally installs two methods /52 unique source bytes. Its observed setup failures
+and helper-pin review select the next bounded implementation: reusable preparation
+for official-library batches, with verified source resolution, dynamic helper pins
+and an inspectable layout/ABI inventory from the same fresh carrier. This is a
+more specific next step than a general dependency/type inventory. The new helper
+is selected, not implemented; cross-batch acceleration remains unproved.
+
 The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
 This plan defines implementation boundaries and decisions; the
 [contributor workflow](../CONTRIBUTING.md) owns execution and acceptance rules.

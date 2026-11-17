@@ -11,7 +11,7 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 ## Прогресс
 
-Текущий локальный установленный исходный объём: **1 137 784 /5 768 048 байт всего EXE (19,725633351%)**.
+Текущий локальный установленный исходный объём: **1 137 836 /5 768 048 байт всего EXE (19,726534869%)**.
 Опубликованный checkpoint17 ноября:1 137 784 байта. Учтён весь файл,
 включая данные, метаданные, ресурсы и неизвестные остатки; сборка остаётся смешанной.
 
@@ -19,6 +19,9 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 Результат общего checkpoint сохраняется в локальном guarded receipt.
 Source-edit и engine runtime нового этапа pending; ограниченный CPU fixture пройден.
 [Механизмы и оставшиеся зависимости](decomp/recovered/pascal-ds-class-program-construction/COMPILER_MAP.md).
+
+Локально добавлена [пара dispatch-методов TBasicAction](decomp/recovered/pascal-action-dispatch/README.md):
+2 тела /52 байта; source-edit/runtime pending.
 
 Это покрытие исходниками, а не процент готовности игры.
 [Сохранённая roadmap диагностики](decomp/experiments/script-error-roadmap-20261117/README.md).

@@ -16,6 +16,7 @@
     "decomp/experiments/3ds-payload-48/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/3ds-support-47/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/3ds-support-47/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/action-dispatch-20261117/proof.json": "decomp/experiments/action-dispatch-20261117/validate.py",
     "decomp/experiments/archive-loaders-70/edit-demo.json": "decomp/experiments/archive-loaders-70/edit_demo.py",
     "decomp/experiments/archive-loaders-70/proof.json": "decomp/experiments/archive-loaders-70/verify.py",
     "decomp/experiments/asset-libraries-83/edit-demo.json": "decomp/experiments/asset-libraries-83/edit_demo.py",
@@ -344,6 +345,7 @@
     "decomp/experiments/3ds-payload-48/proof.json",
     "decomp/experiments/3ds-support-47/edit-demo.json",
     "decomp/experiments/3ds-support-47/proof.json",
+    "decomp/experiments/action-dispatch-20261117/proof.json",
     "decomp/experiments/archive-loaders-70/edit-demo.json",
     "decomp/experiments/archive-loaders-70/proof.json",
     "decomp/experiments/asset-libraries-83/edit-demo.json",
@@ -10733,6 +10735,44 @@
         ]
       ],
       "va": 4385700
+    },
+    {
+      "indexed_ranges": [
+        [
+          4386220,
+          4386246
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/action-dispatch-20261117/proof.json",
+        "recovered/project.json:set313"
+      ],
+      "ranges": [
+        [
+          4386220,
+          4386246
+        ]
+      ],
+      "va": 4386220
+    },
+    {
+      "indexed_ranges": [
+        [
+          4386248,
+          4386274
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/action-dispatch-20261117/proof.json",
+        "recovered/project.json:set313"
+      ],
+      "ranges": [
+        [
+          4386248,
+          4386274
+        ]
+      ],
+      "va": 4386248
     },
     {
       "indexed_ranges": [
@@ -209945,11 +209985,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.45386616700998,
-    "full_proved_bytes": 1142606,
-    "indexed_bytes": 1122589,
+    "byte_percentage": 37.455601086059325,
+    "full_proved_bytes": 1142658,
+    "indexed_bytes": 1122641,
     "outside_index_bytes": 20017,
-    "unique_bodies": 11061,
-    "unique_indexed_bodies": 10980
+    "unique_bodies": 11063,
+    "unique_indexed_bodies": 10982
   }
 }
