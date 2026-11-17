@@ -9,6 +9,15 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 prepared-state output — 17 ноября 2026, локально
+
+[Партия x86 emission](../decomp/experiments/tx64-encoding-20261117/README.md)
+добавила пять тел /785 indexed code bytes: полный проход вывода подготовленной
+инструкции, reset state и три clearers. Свежие строгие proofs, ownership,
+16 layout checks и пять targeted refusals пройдены. Добавлен exact retained-cell
+admission перед неизменённым общим prove_body; замороженные checkers сохранены.
+Packing-кандидаты не совпали и не засчитаны. Общий checkpoint и source-edit/runtime pending.
+
 ## ds executable buffers — 17 ноября 2026, локально
 
 [Партия владения буфером](../decomp/experiments/ds-code-buffer-20261117/README.md)

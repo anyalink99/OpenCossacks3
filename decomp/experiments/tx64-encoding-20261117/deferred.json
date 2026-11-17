@@ -1,0 +1,26 @@
+[
+  {
+    "va": 5378952,
+    "symbol": "PackModRM",
+    "source_recovered": false,
+    "source_credit": 0,
+    "reason": "Initial const 3-byte record compiled to a 24-byte by-value stack function. The one native ABI correction to var correctly passes EAX address but yields 19 versus native 21 bytes; no further source correction without new facts. Rejected source retained as explicitly native-bound compiler carrier.",
+    "archive": ".local/tx64-encoding-20261117/deferred",
+    "required_evidence": "Native packed-object/global-helper source form and result evaluation; no register guessing."
+  },
+  {
+    "va": 5429200,
+    "symbol": "PackSIB",
+    "source_recovered": false,
+    "source_credit": 0,
+    "reason": "Initial const 3-byte record compiled to a 24-byte by-value stack function. The one native ABI correction to var correctly passes EAX address but yields 19 versus native 21 bytes; no further source correction without new facts. Rejected source retained as explicitly native-bound compiler carrier.",
+    "archive": ".local/tx64-encoding-20261117/deferred",
+    "required_evidence": "Native packed-object/global-helper source form and result evaluation; no register guessing."
+  },
+  {
+    "va": 5431340,
+    "symbol": "EmitState",
+    "source_recovered": true,
+    "reason": "Initial 669-byte probe incorrectly passed small const records by value. The same one ABI correction to by-reference parameters produced the exact native 653 bytes."
+  }
+]

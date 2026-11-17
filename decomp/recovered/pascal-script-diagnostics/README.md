@@ -44,6 +44,10 @@ another installed recovered body). They never enter the output EXE or source cou
    the native root-program slot `+54`. The native owner records `CodeBuffer +4C`
    and `CodeSize +5C`. This establishes the **forward function/symbol → address**
    relationship, not an enduring reverse PC-to-line index.
+   The transferred size is `BufferSize`, not the emitted-byte `Position`.
+   Program `CodeSize` therefore must not be treated as a proved exact function
+   extent. The [buffer-owner increment](../pascal-ds-code-buffer/README.md)
+   now installs that shared setter from source; this does not create a reverse index.
 4. The separate debug path emits calls carrying **current block, EBP frame,
    line and column**. Native bridges at `0051D010`, `0051D0C4`, `0051D174`
    construct a watcher and invoke interface slots `+10`, `+0C`, `+14`

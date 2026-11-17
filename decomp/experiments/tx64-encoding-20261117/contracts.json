@@ -1,0 +1,217 @@
+[
+  {
+    "ABI": "EAX address of 3-byte Mode/Reg/RM view; low-byte result packs shifts 6 and 3 plus RM. Native source draft failed strict proof; remains native, no source credit.",
+    "native_calls": [
+      {
+        "bytes": "e8dc32ffff",
+        "caller": 5431340,
+        "site": 5431463
+      }
+    ],
+    "prefix_sha256": "0e9bd077827271cdfb57362e36e7582cf92eba57d4fe6fe3ab19440800a08411",
+    "prefix_size": 21,
+    "symbol": "Tx64State.PackModRMNative",
+    "va": 5378952
+  },
+  {
+    "ABI": "EAX address of 3-byte Scale/Index/Base view; low-byte result packs shifts 6 and 3 plus Base. Native source draft failed strict proof; remains native, no source credit.",
+    "native_calls": [
+      {
+        "bytes": "e805f7ffff",
+        "caller": 5431340,
+        "site": 5431494
+      }
+    ],
+    "prefix_sha256": "0e9bd077827271cdfb57362e36e7582cf92eba57d4fe6fe3ab19440800a08411",
+    "prefix_size": 21,
+    "symbol": "Tx64State.PackSIBNative",
+    "va": 5429200
+  },
+  {
+    "ABI": "EAX native 80-byte stream; DL output byte; Boolean result. Already installed DsCodegen.EmitByte 0052E2C0, zero duplicate credit.",
+    "native_calls": [
+      {
+        "bytes": "e873020000",
+        "caller": 5431340,
+        "site": 5431368
+      },
+      {
+        "bytes": "e85f020000",
+        "caller": 5431340,
+        "site": 5431388
+      },
+      {
+        "bytes": "e842020000",
+        "caller": 5431340,
+        "site": 5431417
+      },
+      {
+        "bytes": "e82a020000",
+        "caller": 5431340,
+        "site": 5431441
+      },
+      {
+        "bytes": "e80b020000",
+        "caller": 5431340,
+        "site": 5431472
+      },
+      {
+        "bytes": "e8ec010000",
+        "caller": 5431340,
+        "site": 5431503
+      },
+      {
+        "bytes": "e8b5010000",
+        "caller": 5431340,
+        "site": 5431558
+      },
+      {
+        "bytes": "e8a3010000",
+        "caller": 5431340,
+        "site": 5431576
+      },
+      {
+        "bytes": "e891010000",
+        "caller": 5431340,
+        "site": 5431594
+      },
+      {
+        "bytes": "e87f010000",
+        "caller": 5431340,
+        "site": 5431612
+      },
+      {
+        "bytes": "e843010000",
+        "caller": 5431340,
+        "site": 5431672
+      },
+      {
+        "bytes": "e831010000",
+        "caller": 5431340,
+        "site": 5431690
+      },
+      {
+        "bytes": "e8f8000000",
+        "caller": 5431340,
+        "site": 5431747
+      },
+      {
+        "bytes": "e8c1000000",
+        "caller": 5431340,
+        "site": 5431802
+      },
+      {
+        "bytes": "e8af000000",
+        "caller": 5431340,
+        "site": 5431820
+      },
+      {
+        "bytes": "e89d000000",
+        "caller": 5431340,
+        "site": 5431838
+      },
+      {
+        "bytes": "e88b000000",
+        "caller": 5431340,
+        "site": 5431856
+      },
+      {
+        "bytes": "e856000000",
+        "caller": 5431340,
+        "site": 5431909
+      },
+      {
+        "bytes": "e848000000",
+        "caller": 5431340,
+        "site": 5431923
+      },
+      {
+        "bytes": "e813000000",
+        "caller": 5431340,
+        "site": 5431976
+      }
+    ],
+    "prefix_sha256": "85d8d3d1c1094ee309acf28b66856f339ced4470bea54cabf98d9d4fc1d00613",
+    "prefix_size": 24,
+    "symbol": "Tx64Encoding.TInstructionStreamView.EmitByteNative",
+    "va": 5432000
+  },
+  {
+    "ABI": "EAX stream, DL kind, CL encoded width; stack Symbol then Target in Delphi register calling convention. Newly installed earlier TX64 linker RecordFixup 0052E378; zero duplicate credit.",
+    "native_calls": [
+      {
+        "bytes": "e877020000",
+        "caller": 5431340,
+        "site": 5431548
+      },
+      {
+        "bytes": "e805020000",
+        "caller": 5431340,
+        "site": 5431662
+      },
+      {
+        "bytes": "e8ba010000",
+        "caller": 5431340,
+        "site": 5431737
+      },
+      {
+        "bytes": "e883010000",
+        "caller": 5431340,
+        "site": 5431792
+      },
+      {
+        "bytes": "e818010000",
+        "caller": 5431340,
+        "site": 5431899
+      },
+      {
+        "bytes": "e8d5000000",
+        "caller": 5431340,
+        "site": 5431966
+      }
+    ],
+    "prefix_sha256": "91ed413cad326bdc5acc51f80bb5915267b208cf68dc8a8f64f5558be5bd3dd5",
+    "prefix_size": 24,
+    "symbol": "Tx64Encoding.TInstructionStreamView.RecordFixupNative",
+    "va": 5432184
+  },
+  {
+    "ABI": "EAX address of exactly four meaningful scalar bytes; EAX signed integer result; already accepted 3-byte body 0051B4EC. D7 var enforces pointer ABI for this 4-byte record.",
+    "native_calls": [
+      {
+        "bytes": "e8f8d3feff",
+        "caller": 5431340,
+        "site": 5431535
+      },
+      {
+        "bytes": "e886d3feff",
+        "caller": 5431340,
+        "site": 5431649
+      },
+      {
+        "bytes": "e83bd3feff",
+        "caller": 5431340,
+        "site": 5431724
+      },
+      {
+        "bytes": "e804d3feff",
+        "caller": 5431340,
+        "site": 5431779
+      },
+      {
+        "bytes": "e899d2feff",
+        "caller": 5431340,
+        "site": 5431886
+      },
+      {
+        "bytes": "e856d2feff",
+        "caller": 5431340,
+        "site": 5431953
+      }
+    ],
+    "prefix_sha256": "2f1077715974fe5c7be1e9eb34dd222d3b53fed99b35c99567b9178a4b4e67ff",
+    "prefix_size": 3,
+    "symbol": "Tx64Encoding.ScalarValueNative",
+    "va": 5354732
+  }
+]
