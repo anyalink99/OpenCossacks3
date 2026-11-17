@@ -62,6 +62,23 @@ class Paths(unittest.TestCase):
                 self.assertEqual(Path(cwd).resolve(), source)
                 self.assertEqual(Path(cwd).parent.parent, common / '.local')
 
+    def test_canonical_cache_sibling_in_same_workspace(self):
+        with tempfile.TemporaryDirectory() as temp:
+            common = Path(temp).resolve()
+            worker, canonical = common / 'worker', common / 'canonical'
+            worker.mkdir()
+            canonical.mkdir()
+            with aliases(['DCC32.EXE', '-U' + str(canonical)], canonical, worker, common) as (args, cwd):
+                self.assertEqual(Path(cwd).resolve(), canonical)
+                self.assertEqual(Path(args[1][2:]).resolve(), canonical)
+
+    def test_directory_outside_owned_workspace_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            common = Path(temp).resolve()
+            with self.assertRaises(ValueError):
+                with aliases(['DCC32.EXE'], common.parent, common):
+                    self.fail('External directory admitted')
+
 
 if __name__ == '__main__':
     unittest.main()

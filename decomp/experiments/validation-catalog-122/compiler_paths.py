@@ -40,7 +40,9 @@ def aliases(args, cwd, root, home_root=None):
 
     def link(target):
         target = Path(target).resolve()
-        target.relative_to(root.resolve())
+        # Canonical-cache95 compiles in its marked workspace beside the detached
+        # validation checkout. Both are inside this same owned Git workspace.
+        target.relative_to(home_root)
         if not target.is_dir():
             raise ValueError('Missing DCC directory')
         if target not in links:

@@ -3172,3 +3172,10 @@ order and resolved identities; focused tests cover its boundaries. Historical
 compiler, source and body checkers remain unchanged. The original user roadmap
 path has also been restored verbatim and pinned among55 inherited additions.
 The final aggregate checkpoint remains pending.
+
+Canonical-cache95 uses a marked sibling workspace outside the detached checkout.
+DCC transport bounds both to the same shared Git workspace and refuses external
+targets; seven path tests cover canonical siblings, identity and cleanup.
+Final guarded receipt and full wall-time journal/report remain in ignored .local
+according to the measurement workflow; narrative documents do not assert that
+a merely scheduled checkpoint passed.
