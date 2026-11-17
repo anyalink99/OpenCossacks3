@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 once-only program markers — 17 ноября 2026, локально
+
+[Entry-state/marker increment](../decomp/experiments/tx64-command-markers-20261117/README.md)
+добавил два тела /105 indexed bytes с первой пробы. Claim mutates byte34 once;
+program marker validates kind gates then appends kind2 through source buffer.
+Fresh full CFG/ABI/replay, пять layout queries, native kind-owner extents и
+шесть refusals пройдены. Debug emitter405/405 deferred без зачёта; native
+bridge179 complete two-frame CFG/RET16 is ABI evidence only. Shared checkers
+не изменялись. Общий checkpoint и source-edit/runtime pending.
+
 ## TX64 managed group constructor — 17 ноября 2026, локально
 
 [Constructor increment](../decomp/experiments/tx64-mnemonic-lifetime-20261117/README.md)

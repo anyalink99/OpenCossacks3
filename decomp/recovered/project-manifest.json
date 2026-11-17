@@ -3,7 +3,7 @@
     "path": "project-manifest/base.json",
     "sha256": "1b206142575a7c6bcc24bf1d0bb625643d30b10fa7b1f28cd3d35f9c2ee72b12"
   },
-  "expanded_sha256": "fcd16046453617ae30300fe6606f95a50b628bd67a51b0b9359633727d33b944",
+  "expanded_sha256": "51020f2e2e47caa3346921cbc4505073fedb604ff92313b2c3db96521c3c1b2e",
   "format": "cossacks-project-manifest-v1",
   "pascal": {
     "path": "project-manifest/layers/base-pascal.json",
@@ -1225,6 +1225,10 @@
     {
       "path": "project-manifest/layers/0303-pascal-tx64-mnemonic-lifetime.json",
       "sha256": "41c27437d6e4ab7ed4d293f7172bb869820744385a12f147ec3460fecdecff9b"
+    },
+    {
+      "path": "project-manifest/layers/0304-pascal-tx64-command-markers.json",
+      "sha256": "208ceaa61e7be5b0b3a41ca2ed1cdfa027166a2df3a5defbf778b123fa9f9859"
     }
   ]
 }

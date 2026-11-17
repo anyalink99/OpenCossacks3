@@ -1,0 +1,270 @@
+{
+  "claim": "Exact byte34 claim-once state and kind2 program entry pseudo-command; real57-byte command and gated native symbol extents; source append/initializers reused; debug emitter deferred and bridge ABI only; source-edit/runtime pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "Tx64CommandMarkersProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "2e548bf5cdbc0d28f6921f07ab7a00a9b0276473bf4f74ba55aaa91a8b0359ab",
+      "file_offset": 1179548,
+      "indexed_bytes": 17,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2e548bf5cdbc0d28f6921f07ab7a00a9b0276473bf4f74ba55aaa91a8b0359ab",
+        "compiled_va": 4268412,
+        "instruction_sizes": [
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          1
+        ],
+        "native_sha256": "2e548bf5cdbc0d28f6921f07ab7a00a9b0276473bf4f74ba55aaa91a8b0359ab",
+        "native_va": 5376924,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268426,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 5376938,
+            "offset": 7,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 17
+      },
+      "map_symbol": "Tx64CommandMarkers.TEntryStateView.ClaimEntry",
+      "name": "TEntryStateView.ClaimEntry",
+      "size": 17,
+      "unit": "Tx64CommandMarkers",
+      "va": 5376924
+    },
+    {
+      "baseline_sha256": "601246a4b4e28b1d97c324cdefb3ce4d5cdd790dd05127944f496a0871148cb1",
+      "file_offset": 1227628,
+      "indexed_bytes": 88,
+      "instructions": 38,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "09069f33499be08a8edcb8e7c2795d2ce2adf7daec0c330facccea7e29d80fd2",
+        "compiled_va": 4268432,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          3,
+          5,
+          4,
+          3,
+          3,
+          2,
+          5,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "601246a4b4e28b1d97c324cdefb3ce4d5cdd790dd05127944f496a0871148cb1",
+        "native_va": 5425004,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268520,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b62affff",
+            "native_target": 5370424,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268469,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 5425041,
+            "offset": 25,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268580,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1f2cffff",
+            "native_target": 5370796,
+            "offset": 29,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268511,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2a",
+            "native_target": 5425083,
+            "offset": 36,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268412,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0444ffff",
+            "native_target": 5376924,
+            "offset": 40,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268511,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1f",
+            "native_target": 5425083,
+            "offset": 47,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268076,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "18c9ffff",
+            "native_target": 5411004,
+            "offset": 52,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268640,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "53caffff",
+            "native_target": 5411336,
+            "offset": 69,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268511,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 5425083,
+            "offset": 76,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 88
+      },
+      "map_symbol": "Tx64CommandMarkers.TMarkerStreamView.EmitProgram",
+      "name": "TMarkerStreamView.EmitProgram",
+      "size": 88,
+      "unit": "Tx64CommandMarkers",
+      "va": 5425004
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "tx64-command-markers-20261117",
+  "origin": "recovered_pascal",
+  "output_image": "Tx64CommandMarkersProbe.dll",
+  "source_directory": "pascal-tx64-command-markers",
+  "sources": [
+    {
+      "path": "pascal-tx64-command-markers/MarkerLayout.pas",
+      "sha256": "5f89ca1188781b148869cd2c60e5f8466cb9278ebf1de2a122ebecfa167bb78a"
+    },
+    {
+      "path": "pascal-tx64-command-markers/Tx64CommandMarkers.pas",
+      "sha256": "3b9e1ad9b7cd63493d2a28fe1f1ff198c40f9154edbf8011a54821e449804dc5"
+    },
+    {
+      "path": "pascal-tx64-command-markers/Tx64CommandMarkersProbe.dpr",
+      "sha256": "72b440f87a0a006512d4d4301d76acc62902af2888f60e4c9e8f9bcb4a98934d"
+    },
+    {
+      "path": "pascal-script-diagnostics/DsCodegen.pas",
+      "sha256": "045fd9720465871fbc63702c1c137709c959661100b20d222f4f90d87be067ba"
+    },
+    {
+      "path": "pascal-script-diagnostics/DsLocations.pas",
+      "sha256": "51416b31a516c94ee748b19f0e3a60dfb140027d279c66b9891959fcb2d40a7d"
+    }
+  ],
+  "unit_directories": [
+    "pascal-script-diagnostics"
+  ]
+}

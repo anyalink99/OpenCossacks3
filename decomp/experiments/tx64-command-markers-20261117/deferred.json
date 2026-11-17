@@ -1,0 +1,17 @@
+{
+  "va": 5418284,
+  "status": "deferred",
+  "source_recovered": false,
+  "source_credit": 0,
+  "native_size": 405,
+  "compiled_sizes": [
+    405,
+    405
+  ],
+  "byte_probes": 2,
+  "reason": "Initial and corrected source have identical size/instruction boundaries but non-address bytes differ. One correction used existing const Prog/Skip API and actual Delphi stack-coordinate order. Local command/parameter storage remains different; no further ABI/register permutations without independent evidence.",
+  "archive": ".local/tx64-command-markers-20261117/deferred-final",
+  "draft": "drafts/Tx64CommandMarkers-debug-emitter-deferred.pas",
+  "remaining": "Debug command emitter remains native. Source entry-state and program-marker bodies are independently exact. Native bridge ABI is independently proven as a two-finally-frame179-byte body with four stack arguments/RET16 but receives no source credit here.",
+  "coordinate_note": "Existing Source API declares Line then Column; Delphi register stack places Column atEBP8 and Line atEBPC. Native emitter pushes Column then Line, then EBP/current block, yielding bridge args block/frame/line/column."
+}

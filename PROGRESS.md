@@ -1,7 +1,7 @@
 # Прогресс восстановления
 
 17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
-37 тел /2564 полных исходных байта: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
+39 тел /2669 полных исходных байт: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
 [prepared x86 encoding state](decomp/recovered/pascal-tx64-encoding/README.md)
@@ -11,16 +11,17 @@
 [width/address support](decomp/recovered/pascal-tx64-widths/README.md)
 [command-buffer ownership/copy](decomp/recovered/pascal-tx64-command-buffer/README.md)
 [mnemonic-name groups](decomp/recovered/pascal-tx64-mnemonics/README.md)
-и [managed group construction](decomp/recovered/pascal-tx64-mnemonic-lifetime/README.md).
-Прирост:2435 indexed bytes и129 outside-index bytes. Это2536 байт инструкций
+[managed group construction](decomp/recovered/pascal-tx64-mnemonic-lifetime/README.md)
+и [once-only program markers](decomp/recovered/pascal-tx64-command-markers/README.md).
+Прирост:2540 indexed bytes и129 outside-index bytes. Это2641 байт инструкций
 и28 байт compiler-generated inline jump-table data, без двойного зачёта
 в полном размере тела; самостоятельных source-data установок нет.
-Ledger: 11 043 тела /1 141 004 полных байта, из них1 121 790 indexed и19 214 вне индекса.
-Установленный исходный объём вырос на2564 байта до1 136 182 /5 768 048;
+Ledger: 11 045 тел /1 141 109 полных байт, из них1 121 895 indexed и19 214 вне индекса.
+Установленный исходный объём вырос на2669 байт до1 136 287 /5 768 048;
 общий checkpoint этого нового дерева ещё pending, прежний относится к прежним входам.
-В исследовательском окне компилятора теперь 202 тела /10771 полный байт,
-из них10494 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
-владение и77 layout checks пройдены. Source-edit/runtime pending.
+В исследовательском окне компилятора теперь 204 тела /10876 полных байт,
+из них10599 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
+владение и82 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)
@@ -170,6 +171,7 @@ Pascal-интервалов — **1 138 440 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| [TX64 entry-state/program marker](decomp/recovered/pascal-tx64-command-markers/README.md) | 2 тела /105 indexed bytes с первой пробы: byte34 claim-once и kind2 command; full CFG/ABI/replay, пять layout queries, kind-owner extents и шесть refusals | Debug emitter405 deferred; initial/reset state, native selector/relocation and full mapping remain; bridge179 is ABI evidence only; общий checkpoint и source-edit/runtime pending |
 | [TX64 managed group constructor](decomp/recovered/pascal-tx64-mnemonic-lifetime/README.md) | 1 constructor /73 indexed bytes с первой пробы; strict constructor envelope/full CFG/replay, original class factories,391 runtime identity bytes без credit, четыре typed-layout queries и семь refusals | Native allocation/metadata, child TDSList ctor, refcount/list/destruction; общий checkpoint и source-edit/runtime pending |
 | [TX64 mnemonic-name groups](decomp/recovered/pascal-tx64-mnemonics/README.md) | 2 полных Pascal-тела /117 indexed bytes: reverse SameText name lookup и get/create group; class/managed-name/constructor bindings, двенадцать layout queries и шесть refusals | Overload resolver125 bytes deferred; constructor recovered separately, native destructor/collections/definition parser/tables; общий checkpoint и source-edit/runtime pending |
 | [TX64 command buffer](decomp/recovered/pascal-tx64-command-buffer/README.md) | 6 полных Pascal-тел /318 indexed bytes: grow/clear/append-range/insert/validated append/Put; unmanaged57-byte command, десять layout queries, полный copy CFG/RTTI/ABI/replay и семь targeted refusals | Native construction/destruction, RTL allocator/Move, retained array RTTI и mnemonic library; общий checkpoint и source-edit/runtime pending |
