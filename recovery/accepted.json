@@ -124,6 +124,7 @@
     "decomp/experiments/game-sound-unload-20261116/proof.json": "decomp/experiments/game-sound-unload-20261116/verify.py",
     "decomp/experiments/geometry-math-56/edit-demo.json": "decomp/experiments/geometry-math-56/edit_demo.py",
     "decomp/experiments/geometry-math-56/proof.json": "decomp/experiments/geometry-math-56/verify.py",
+    "decomp/experiments/geometry-more-20261117/proof.json": "decomp/experiments/geometry-more-20261117/verify.py",
     "decomp/experiments/glscene-bitmap-44/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-bitmap-44/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
@@ -154,6 +155,7 @@
     "decomp/experiments/model-formats-53/proof.json": "decomp/experiments/model-formats-53/verify.py",
     "decomp/experiments/native-tools-78/edit-demo.json": "decomp/experiments/native-tools-78/edit_demo.py",
     "decomp/experiments/native-tools-78/proof.json": "decomp/experiments/native-tools-78/verify.py",
+    "decomp/experiments/network-more-20261117/proof.json": "decomp/experiments/network-more-20261117/verify.py",
     "decomp/experiments/network-sockets-20261115/proof.json": "decomp/experiments/network-sockets-20261115/verify.py",
     "decomp/experiments/object-graph-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/object-graph-02/proof.json": "decomp/experiments/3ds-material-50/archive.py",
@@ -271,6 +273,7 @@
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
+    "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
     "decomp/experiments/terra-classes-20261116/proof.json": "decomp/experiments/terra-classes-20261116/verify.py",
     "decomp/experiments/terra-classes-tls-20261116/proof.json": "decomp/experiments/terra-classes-tls-20261116/verify.py",
     "decomp/experiments/terra-graphics-probe/proof.json": "decomp/experiments/terra-graphics-probe/verify.py",
@@ -430,6 +433,7 @@
     "decomp/experiments/game-sound-unload-20261116/proof.json",
     "decomp/experiments/geometry-math-56/edit-demo.json",
     "decomp/experiments/geometry-math-56/proof.json",
+    "decomp/experiments/geometry-more-20261117/proof.json",
     "decomp/experiments/glscene-bitmap-44/edit-demo.json",
     "decomp/experiments/glscene-bitmap-44/proof.json",
     "decomp/experiments/glscene-data-01/proof.json",
@@ -460,6 +464,7 @@
     "decomp/experiments/model-formats-53/proof.json",
     "decomp/experiments/native-tools-78/edit-demo.json",
     "decomp/experiments/native-tools-78/proof.json",
+    "decomp/experiments/network-more-20261117/proof.json",
     "decomp/experiments/network-sockets-20261115/proof.json",
     "decomp/experiments/object-graph-01/proof.json",
     "decomp/experiments/object-graph-02/proof.json",
@@ -577,6 +582,7 @@
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
+    "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
     "decomp/experiments/terra-classes-20261116/proof.json",
     "decomp/experiments/terra-classes-tls-20261116/proof.json",
     "decomp/experiments/terra-graphics-probe/proof.json",
@@ -36283,6 +36289,44 @@
     {
       "indexed_ranges": [
         [
+          4858140,
+          4858158
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set290"
+      ],
+      "ranges": [
+        [
+          4858140,
+          4858158
+        ]
+      ],
+      "va": 4858140
+    },
+    {
+      "indexed_ranges": [
+        [
+          4858160,
+          4858178
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4858160,
+          4858178
+        ]
+      ],
+      "va": 4858160
+    },
+    {
+      "indexed_ranges": [
+        [
           4858180,
           4858204
         ]
@@ -36319,6 +36363,44 @@
     {
       "indexed_ranges": [
         [
+          4858224,
+          4858248
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4858224,
+          4858248
+        ]
+      ],
+      "va": 4858224
+    },
+    {
+      "indexed_ranges": [
+        [
+          4858248,
+          4858272
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4858248,
+          4858272
+        ]
+      ],
+      "va": 4858248
+    },
+    {
+      "indexed_ranges": [
+        [
           4858272,
           4858289
         ]
@@ -36333,6 +36415,25 @@
         ]
       ],
       "va": 4858272
+    },
+    {
+      "indexed_ranges": [
+        [
+          4858292,
+          4858309
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4858292,
+          4858309
+        ]
+      ],
+      "va": 4858292
     },
     {
       "indexed_ranges": [
@@ -36484,6 +36585,25 @@
         ]
       ],
       "va": 4858548
+    },
+    {
+      "indexed_ranges": [
+        [
+          4858584,
+          4858610
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4858584,
+          4858610
+        ]
+      ],
+      "va": 4858584
     },
     {
       "indexed_ranges": [
@@ -37380,6 +37500,25 @@
     {
       "indexed_ranges": [
         [
+          4864584,
+          4864641
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4864584,
+          4864641
+        ]
+      ],
+      "va": 4864584
+    },
+    {
+      "indexed_ranges": [
+        [
           4864644,
           4864707
         ]
@@ -37394,6 +37533,25 @@
         ]
       ],
       "va": 4864644
+    },
+    {
+      "indexed_ranges": [
+        [
+          4864708,
+          4864765
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4864708,
+          4864765
+        ]
+      ],
+      "va": 4864708
     },
     {
       "indexed_ranges": [
@@ -38001,6 +38159,25 @@
     {
       "indexed_ranges": [
         [
+          4871764,
+          4871833
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4871764,
+          4871833
+        ]
+      ],
+      "va": 4871764
+    },
+    {
+      "indexed_ranges": [
+        [
           4871836,
           4871905
         ]
@@ -38039,6 +38216,44 @@
     {
       "indexed_ranges": [
         [
+          4871980,
+          4872024
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4871980,
+          4872024
+        ]
+      ],
+      "va": 4871980
+    },
+    {
+      "indexed_ranges": [
+        [
+          4872024,
+          4872068
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4872024,
+          4872068
+        ]
+      ],
+      "va": 4872024
+    },
+    {
+      "indexed_ranges": [
+        [
           4872068,
           4872115
         ]
@@ -38072,6 +38287,82 @@
         ]
       ],
       "va": 4872208
+    },
+    {
+      "indexed_ranges": [
+        [
+          4872412,
+          4872448
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set290"
+      ],
+      "ranges": [
+        [
+          4872412,
+          4872448
+        ]
+      ],
+      "va": 4872412
+    },
+    {
+      "indexed_ranges": [
+        [
+          4872452,
+          4872488
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4872452,
+          4872488
+        ]
+      ],
+      "va": 4872452
+    },
+    {
+      "indexed_ranges": [
+        [
+          4872492,
+          4872530
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4872492,
+          4872530
+        ]
+      ],
+      "va": 4872492
+    },
+    {
+      "indexed_ranges": [
+        [
+          4872532,
+          4872570
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4872532,
+          4872570
+        ]
+      ],
+      "va": 4872532
     },
     {
       "indexed_ranges": [
@@ -38275,6 +38566,25 @@
     {
       "indexed_ranges": [
         [
+          4874508,
+          4874693
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4874508,
+          4874693
+        ]
+      ],
+      "va": 4874508
+    },
+    {
+      "indexed_ranges": [
+        [
           4875448,
           4875478
         ]
@@ -38426,6 +38736,82 @@
     {
       "indexed_ranges": [
         [
+          4877180,
+          4877217
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4877180,
+          4877217
+        ]
+      ],
+      "va": 4877180
+    },
+    {
+      "indexed_ranges": [
+        [
+          4877220,
+          4877290
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4877220,
+          4877290
+        ]
+      ],
+      "va": 4877220
+    },
+    {
+      "indexed_ranges": [
+        [
+          4877292,
+          4877329
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4877292,
+          4877329
+        ]
+      ],
+      "va": 4877292
+    },
+    {
+      "indexed_ranges": [
+        [
+          4877332,
+          4877402
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4877332,
+          4877402
+        ]
+      ],
+      "va": 4877332
+    },
+    {
+      "indexed_ranges": [
+        [
           4877404,
           4877517
         ]
@@ -38460,6 +38846,44 @@
         ]
       ],
       "va": 4877600
+    },
+    {
+      "indexed_ranges": [
+        [
+          4877692,
+          4877715
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4877692,
+          4877715
+        ]
+      ],
+      "va": 4877692
+    },
+    {
+      "indexed_ranges": [
+        [
+          4877716,
+          4877739
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/geometry-more-20261117/proof.json",
+        "recovered/project.json:set289"
+      ],
+      "ranges": [
+        [
+          4877716,
+          4877739
+        ]
+      ],
+      "va": 4877716
     },
     {
       "indexed_ranges": [
@@ -68365,6 +68789,25 @@
     {
       "indexed_ranges": [
         [
+          5942856,
+          5942993
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/network-more-20261117/proof.json",
+        "recovered/project.json:set292"
+      ],
+      "ranges": [
+        [
+          5942856,
+          5943005
+        ]
+      ],
+      "va": 5942856
+    },
+    {
+      "indexed_ranges": [
+        [
           5943028,
           5943155
         ]
@@ -70474,6 +70917,25 @@
         ]
       ],
       "va": 5970188
+    },
+    {
+      "indexed_ranges": [
+        [
+          5970608,
+          5970884
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/network-more-20261117/proof.json",
+        "recovered/project.json:set291"
+      ],
+      "ranges": [
+        [
+          5970608,
+          5970896
+        ]
+      ],
+      "va": 5970608
     },
     {
       "indexed_ranges": [
@@ -198654,6 +199116,25 @@
     {
       "indexed_ranges": [
         [
+          9080300,
+          9080393
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          9080300,
+          9080393
+        ]
+      ],
+      "va": 9080300
+    },
+    {
+      "indexed_ranges": [
+        [
           9080536,
           9080790
         ]
@@ -198711,6 +199192,25 @@
     {
       "indexed_ranges": [
         [
+          9081148,
+          9081305
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
+        "recovered/project.json:set293"
+      ],
+      "ranges": [
+        [
+          9081148,
+          9081305
+        ]
+      ],
+      "va": 9081148
+    },
+    {
+      "indexed_ranges": [
+        [
           9081368,
           9081410
         ]
@@ -198745,6 +199245,25 @@
         ]
       ],
       "va": 9081412
+    },
+    {
+      "indexed_ranges": [
+        [
+          9081460,
+          9081583
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
+        "recovered/project.json:set293"
+      ],
+      "ranges": [
+        [
+          9081460,
+          9081583
+        ]
+      ],
+      "va": 9081460
     },
     {
       "indexed_ranges": [
@@ -201519,6 +202038,25 @@
         ]
       ],
       "va": 9161952
+    },
+    {
+      "indexed_ranges": [
+        [
+          9161964,
+          9162210
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
+        "recovered/project.json:set293"
+      ],
+      "ranges": [
+        [
+          9161964,
+          9162210
+        ]
+      ],
+      "va": 9161964
     },
     {
       "indexed_ranges": [
@@ -208337,11 +208875,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.27460231985368,
-    "full_proved_bytes": 1136277,
-    "indexed_bytes": 1117216,
-    "outside_index_bytes": 19061,
-    "unique_bodies": 10977,
-    "unique_indexed_bodies": 10904
+    "byte_percentage": 37.342097343638756,
+    "full_proved_bytes": 1138324,
+    "indexed_bytes": 1119239,
+    "outside_index_bytes": 19085,
+    "unique_bodies": 11005,
+    "unique_indexed_bodies": 10932
   }
 }

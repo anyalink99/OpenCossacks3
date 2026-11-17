@@ -1,0 +1,2752 @@
+{
+  "count": 22,
+  "functions": [
+    {
+      "boundaries": [],
+      "compiled_graph": [],
+      "compiled_hex": "558bec8b550c89108b55088950045dc20800",
+      "compiled_va": 4226776,
+      "label": "2006",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7e1c3b37e122f4137a5bf75c643879a8cdb0eda73c1d96234e5deec92ea8507c",
+        "compiled_va": 4226776,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "7e1c3b37e122f4137a5bf75c643879a8cdb0eda73c1d96234e5deec92ea8507c",
+        "native_va": 4858140,
+        "patches": [],
+        "schema": 1,
+        "size": 18
+      },
+      "map_key": [
+        1,
+        "VectorGeometry.TexPointMake",
+        0
+      ],
+      "native_graph": [],
+      "native_hex": "558bec8b550c89108b55088950045dc20800",
+      "size": 18,
+      "source_owner": {
+        "file": "VectorGeometry.pas",
+        "line_end": 1467,
+        "line_start": 1459,
+        "map_lines": [
+          1460,
+          1461,
+          1462,
+          1463
+        ],
+        "prototype": "function TexPointMake(const s, t : Single) : TTexPoint;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "VectorGeometry.TexPointMake",
+      "va": 4858140
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [],
+      "compiled_hex": "558bec8b550c89108b55088950045dc20800",
+      "compiled_va": 4226776,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7e1c3b37e122f4137a5bf75c643879a8cdb0eda73c1d96234e5deec92ea8507c",
+        "compiled_va": 4226776,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "7e1c3b37e122f4137a5bf75c643879a8cdb0eda73c1d96234e5deec92ea8507c",
+        "native_va": 4858160,
+        "patches": [],
+        "schema": 1,
+        "size": 18
+      },
+      "map_key": [
+        1,
+        "Geometry.TexPointMake",
+        0
+      ],
+      "native_graph": [],
+      "native_hex": "558bec8b550c89108b55088950045dc20800",
+      "size": 18,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 1383,
+        "line_start": 1375,
+        "map_lines": [
+          1376,
+          1377,
+          1378,
+          1379
+        ],
+        "prototype": "function TexPointMake(const s, t : Single) : TTexPoint;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.TexPointMake",
+      "va": 4858160
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [],
+      "compiled_hex": "558bec8b551089108b550c8950048b55088950085dc20c00",
+      "compiled_va": 4226840,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8d64257d15a82eca1a172b498f1710ffe1d078baadbee57047cf34ef1218d490",
+        "compiled_va": 4226840,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "8d64257d15a82eca1a172b498f1710ffe1d078baadbee57047cf34ef1218d490",
+        "native_va": 4858224,
+        "patches": [],
+        "schema": 1,
+        "size": 24
+      },
+      "map_key": [
+        1,
+        "Geometry.SetAffineVector",
+        0
+      ],
+      "native_graph": [],
+      "native_hex": "558bec8b551089108b550c8950048b55088950085dc20c00",
+      "size": 24,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 1410,
+        "line_start": 1401,
+        "map_lines": [
+          1402,
+          1403,
+          1404,
+          1405,
+          1406
+        ],
+        "prototype": "procedure SetAffineVector(var v : TAffineVector; const x, y, z : Single); overload;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.SetAffineVector",
+      "va": 4858224
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [],
+      "compiled_hex": "558bec8b551089108b550c8950048b55088950085dc20c00",
+      "compiled_va": 4226796,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8d64257d15a82eca1a172b498f1710ffe1d078baadbee57047cf34ef1218d490",
+        "compiled_va": 4226796,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "8d64257d15a82eca1a172b498f1710ffe1d078baadbee57047cf34ef1218d490",
+        "native_va": 4858248,
+        "patches": [],
+        "schema": 1,
+        "size": 24
+      },
+      "map_key": [
+        1,
+        "Geometry.AffineVectorMake",
+        0
+      ],
+      "native_graph": [],
+      "native_hex": "558bec8b551089108b550c8950048b55088950085dc20c00",
+      "size": 24,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 1392,
+        "line_start": 1383,
+        "map_lines": [
+          1384,
+          1385,
+          1386,
+          1387,
+          1388
+        ],
+        "prototype": "function AffineVectorMake(const x, y, z : Single) : TAffineVector; overload;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.AffineVectorMake",
+      "va": 4858248
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [],
+      "compiled_hex": "8b0a89088b4a048948048b5208895008c3",
+      "compiled_va": 4226888,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "04d9fae8806723777bac548c2d21a9a8ff0724cd5bc682c567da08d3622f0641",
+        "compiled_va": 4226888,
+        "instruction_sizes": [
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          1
+        ],
+        "native_sha256": "04d9fae8806723777bac548c2d21a9a8ff0724cd5bc682c567da08d3622f0641",
+        "native_va": 4858292,
+        "patches": [],
+        "schema": 1,
+        "size": 17
+      },
+      "map_key": [
+        1,
+        "Geometry.SetVector",
+        1
+      ],
+      "native_graph": [],
+      "native_hex": "8b0a89088b4a048948048b5208895008c3",
+      "size": 17,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 1428,
+        "line_start": 1419,
+        "map_lines": [
+          1421,
+          1422,
+          1423,
+          1424
+        ],
+        "prototype": "procedure SetVector(var v : TAffineVector; const vSrc : TVector);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.SetVector",
+      "va": 4858292
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4260824,
+          "kind": "typed_constant",
+          "native_va": 9391124,
+          "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+          "size": 4,
+          "symbol": "Geometry.cOne",
+          "type": "Single"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 18,
+          "read_width": 4,
+          "relative": false,
+          "target": 4260824,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "8b0a89088b4a048948048b52088950088b15d803410089500cc3",
+      "compiled_va": 4227212,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2d9cdad98b0bb6a3ea7573206b03d1ed651e99263e931dd2acbbedfe189f329e",
+        "compiled_va": 4227212,
+        "instruction_sizes": [
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          6,
+          3,
+          1
+        ],
+        "native_sha256": "adb8badc6f2a6028eea010e79c901dc8a80ee84b85a86eaf76182d8e14cca974",
+        "native_va": 4858584,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4260824,
+            "dependency": null,
+            "evidence": "typed_symbol_span_4",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "144c8f00",
+            "native_target": 9391124,
+            "offset": 18,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_key": [
+        1,
+        "Geometry.MakePoint",
+        1
+      ],
+      "native_graph": [
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 18,
+          "read_width": 4,
+          "relative": false,
+          "target": 9391124,
+          "width": 4
+        }
+      ],
+      "native_hex": "8b0a89088b4a048948048b52088950088b15144c8f0089500cc3",
+      "size": 26,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 1546,
+        "line_start": 1536,
+        "map_lines": [
+          1538,
+          1539,
+          1540,
+          1541,
+          1542
+        ],
+        "prototype": "procedure MakePoint(var v : TVector; const av : TAffineVector);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.MakePoint",
+      "va": 4858584
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4235160,
+          "kind": "accepted_callee",
+          "native_va": 4865844,
+          "symbol": "Geometry.CreateRotationMatrix"
+        },
+        {
+          "compiled_va": 4237156,
+          "kind": "accepted_callee",
+          "native_va": 4868116,
+          "symbol": "Geometry.VectorTransform"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4235160,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 35,
+          "read_width": 0,
+          "relative": true,
+          "target": 4237156,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "558bec83c4b05356578bf28bd8ff75088d55c08bc6e82a0500008d4db08d55c08bc3e8e90c00008d75b08bfba5a5a5a55f5e5b8be55dc20400",
+      "compiled_va": 4233812,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8c2e0a8e7b5f6409461360163904cad9bbc6bec6bb22f7c2d6f4b88d25cea10f",
+        "compiled_va": 4233812,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          2,
+          5,
+          3,
+          3,
+          2,
+          5,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "3542e361f4ef65c8969fdb1ad8d818be1d1f5469db305c1560d47ae778931601",
+        "native_va": 4864584,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4235160,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d2040000",
+            "native_target": 4865844,
+            "offset": 22,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4237156,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a50d0000",
+            "native_target": 4868116,
+            "offset": 35,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 57
+      },
+      "map_key": [
+        1,
+        "Geometry.RotateVector",
+        0
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4865844,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 35,
+          "read_width": 0,
+          "relative": true,
+          "target": 4868116,
+          "width": 4
+        }
+      ],
+      "native_hex": "558bec83c4b05356578bf28bd8ff75088d55c08bc6e8d20400008d4db08d55c08bc3e8a50d00008d75b08bfba5a5a5a55f5e5b8be55dc20400",
+      "size": 57,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 4465,
+        "line_start": 4455,
+        "map_lines": [
+          4458,
+          4459,
+          4460,
+          4461
+        ],
+        "prototype": "procedure RotateVector(var vector : TVector; const axis : TAffineVector; angle: Single);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.RotateVector",
+      "va": 4864584
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4235160,
+          "kind": "accepted_callee",
+          "native_va": 4865844,
+          "symbol": "Geometry.CreateRotationMatrix"
+        },
+        {
+          "compiled_va": 4237156,
+          "kind": "accepted_callee",
+          "native_va": 4868116,
+          "symbol": "Geometry.VectorTransform"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4235160,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 35,
+          "read_width": 0,
+          "relative": true,
+          "target": 4237156,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "558bec83c4b05356578bf28bd8ff75088d55c08bc6e8ee0400008d4db08d55c08bc3e8ad0c00008d75b08bfba5a5a5a55f5e5b8be55dc20400",
+      "compiled_va": 4233872,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ddbbf917fc407b5483a7e15327bea350076c60fb50e6c4c7d3985cfe3ad2706a",
+        "compiled_va": 4233872,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          2,
+          5,
+          3,
+          3,
+          2,
+          5,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "3fb0c41bb7ef21aa9199d9a7e8bbcfb7deaadb8ffb228d60122a58183fc40bd6",
+        "native_va": 4864708,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4235160,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "56040000",
+            "native_target": 4865844,
+            "offset": 22,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4237156,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "290d0000",
+            "native_target": 4868116,
+            "offset": 35,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 57
+      },
+      "map_key": [
+        1,
+        "Geometry.RotateVector",
+        1
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4865844,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 35,
+          "read_width": 0,
+          "relative": true,
+          "target": 4868116,
+          "width": 4
+        }
+      ],
+      "native_hex": "558bec83c4b05356578bf28bd8ff75088d55c08bc6e8560400008d4db08d55c08bc3e8290d00008d75b08bfba5a5a5a55f5e5b8be55dc20400",
+      "size": 57,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 4475,
+        "line_start": 4465,
+        "map_lines": [
+          4468,
+          4469,
+          4470,
+          4471
+        ],
+        "prototype": "procedure RotateVector(var vector : TVector; const axis : TVector; angle : Single); overload;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.RotateVector",
+      "va": 4864708
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4228248,
+          "kind": "accepted_callee",
+          "native_va": 4859168,
+          "symbol": "Geometry.VectorSubtract"
+        },
+        {
+          "compiled_va": 4228248,
+          "kind": "accepted_callee",
+          "native_va": 4859168,
+          "symbol": "Geometry.VectorSubtract"
+        },
+        {
+          "compiled_va": 4230200,
+          "kind": "accepted_callee",
+          "native_va": 4860728,
+          "symbol": "Geometry.VectorCrossProduct"
+        },
+        {
+          "compiled_va": 4232032,
+          "kind": "accepted_callee",
+          "native_va": 4862604,
+          "symbol": "Geometry.NormalizeVector"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 24,
+          "read_width": 0,
+          "relative": true,
+          "target": 4228248,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 37,
+          "read_width": 0,
+          "relative": true,
+          "target": 4228248,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 50,
+          "read_width": 0,
+          "relative": true,
+          "target": 4230200,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 57,
+          "read_width": 0,
+          "relative": true,
+          "target": 4232032,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "558bec83c4e45356894dfc8bd88b75088d4df08bc28bd3e880cdffff8d4de48bd38b45fce873cdffff8bce8d55e48d45f0e806d5ffff8bc6e827dcffff5e5b8be55dc20400",
+      "compiled_va": 4241148,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "78bd8a9436c1718a396fef6d6f162e8ba5e0d6e0c5b1fa8f772891bc06f1b2fb",
+        "compiled_va": 4241148,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          3,
+          2,
+          3,
+          3,
+          2,
+          2,
+          5,
+          3,
+          2,
+          3,
+          5,
+          2,
+          3,
+          3,
+          5,
+          2,
+          5,
+          1,
+          1,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "62054b3dd8a8af1c5d4a2d7441f56069d3595469026c861ef2476b22b7a1d17b",
+        "native_va": 4871764,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4228248,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b0ceffff",
+            "native_target": 4859168,
+            "offset": 24,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4228248,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a3ceffff",
+            "native_target": 4859168,
+            "offset": 37,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4230200,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "aed4ffff",
+            "native_target": 4860728,
+            "offset": 50,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4232032,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fbdbffff",
+            "native_target": 4862604,
+            "offset": 57,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 69
+      },
+      "map_key": [
+        1,
+        "Geometry.CalcPlaneNormal",
+        0
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 24,
+          "read_width": 0,
+          "relative": true,
+          "target": 4859168,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 37,
+          "read_width": 0,
+          "relative": true,
+          "target": 4859168,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 50,
+          "read_width": 0,
+          "relative": true,
+          "target": 4860728,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 57,
+          "read_width": 0,
+          "relative": true,
+          "target": 4862604,
+          "width": 4
+        }
+      ],
+      "native_hex": "558bec83c4e45356894dfc8bd88b75088d4df08bc28bd3e8b0ceffff8d4de48bd38b45fce8a3ceffff8bce8d55e48d45f0e8aed4ffff8bc6e8fbdbffff5e5b8be55dc20400",
+      "size": 69,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 5553,
+        "line_start": 5541,
+        "map_lines": [
+          5544,
+          5545,
+          5546,
+          5547,
+          5548,
+          5549
+        ],
+        "prototype": "function CalcPlaneNormal(const p1, p2, p3 : TAffineVector) : TAffineVector;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.CalcPlaneNormal",
+      "va": 4871764
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4229784,
+          "kind": "accepted_callee",
+          "native_va": 4860368,
+          "symbol": "Geometry.VectorDotProduct"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 30,
+          "read_width": 0,
+          "relative": true,
+          "target": 4229784,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "5356578bf18bda8bf88b0389068b43048946048b43088946088bd38bc7e8a2d2ffffd9e0d95e0c9b5f5e5bc3",
+      "compiled_va": 4241364,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c84e4ea1412798fb7015f717ec5f0b654e6f5c6017a394b6053f2e2dcb983668",
+        "compiled_va": 4241364,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          5,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "7736ab081da4aa36ffc054cbe9a41490490d9b6307319e717aaedfc50e4322cc",
+        "native_va": 4871980,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "82d2ffff",
+            "native_target": 4860368,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 44
+      },
+      "map_key": [
+        1,
+        "Geometry.PlaneMake",
+        0
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 30,
+          "read_width": 0,
+          "relative": true,
+          "target": 4860368,
+          "width": 4
+        }
+      ],
+      "native_hex": "5356578bf18bda8bf88b0389068b43048946048b43088946088bd38bc7e882d2ffffd9e0d95e0c9b5f5e5bc3",
+      "size": 44,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 5585,
+        "line_start": 5577,
+        "map_lines": [
+          5578,
+          5579,
+          5580,
+          5581
+        ],
+        "prototype": "function PlaneMake(const point, normal : TAffineVector) : THmgPlane;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.PlaneMake",
+      "va": 4871980
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4229784,
+          "kind": "accepted_callee",
+          "native_va": 4860368,
+          "symbol": "Geometry.VectorDotProduct"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 30,
+          "read_width": 0,
+          "relative": true,
+          "target": 4229784,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "5356578bf18bda8bf88b0389068b43048946048b43088946088bd38bc7e876d2ffffd9e0d95e0c9b5f5e5bc3",
+      "compiled_va": 4241408,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b5407817fe3c9cda30a6f63b85676e786c304493c4497929768ae3468dc97301",
+        "compiled_va": 4241408,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          5,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "376f67f3cf038d13ac88b8048528d7f020221759903b7cfcfb669b88e67e7f43",
+        "native_va": 4872024,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4229784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "56d2ffff",
+            "native_target": 4860368,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 44
+      },
+      "map_key": [
+        1,
+        "Geometry.PlaneMake",
+        1
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 30,
+          "read_width": 0,
+          "relative": true,
+          "target": 4860368,
+          "width": 4
+        }
+      ],
+      "native_hex": "5356578bf18bda8bf88b0389068b43048946048b43088946088bd38bc7e856d2ffffd9e0d95e0c9b5f5e5bc3",
+      "size": 44,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 5593,
+        "line_start": 5585,
+        "map_lines": [
+          5586,
+          5587,
+          5588,
+          5589
+        ],
+        "prototype": "function PlaneMake(const point, normal : TVector) : THmgPlane;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.PlaneMake",
+      "va": 4872024
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4241996,
+          "kind": "same_batch_callee",
+          "native_va": 4872492,
+          "symbol": "VectorGeometry.PointPlaneDistance"
+        },
+        {
+          "compiled_va": 4241952,
+          "kind": "source_typed_adjacent_literal",
+          "native_va": 4872448,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "size": 4,
+          "type": "Single",
+          "value": 0
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4241996,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 22,
+          "read_width": 4,
+          "relative": false,
+          "target": 4241952,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "5356578bf98bf28bd88bcf8bd68bc3e83c000000d81d20ba4000dfe09e0f97c05f5e5bc3",
+      "compiled_va": 4241916,
+      "label": "2006",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "77b2b3275e56e0ca92a82c8ce31f98d821d8e6d93c2fe72760034c63bf3fded0",
+        "compiled_va": 4241916,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          6,
+          2,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "50facaa3e0677c04013359208b44de450c56837622e909b735942bcd8ef1966b",
+        "native_va": 4872412,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4241996,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3c000000",
+            "native_target": 4872492,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4241952,
+            "dependency": null,
+            "evidence": "typed_symbol_span_4",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "00594a00",
+            "native_target": 4872448,
+            "offset": 22,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_key": [
+        1,
+        "VectorGeometry.PointIsInHalfSpace",
+        1
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4872492,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 22,
+          "read_width": 4,
+          "relative": false,
+          "target": 4872448,
+          "width": 4
+        }
+      ],
+      "native_hex": "5356578bf98bf28bd88bcf8bd68bc3e83c000000d81d00594a00dfe09e0f97c05f5e5bc3",
+      "size": 36,
+      "source_owner": {
+        "file": "VectorGeometry.pas",
+        "line_end": 5882,
+        "line_start": 5875,
+        "map_lines": [
+          5876,
+          5877,
+          5878
+        ],
+        "prototype": "function PointIsInHalfSpace(const point, planePoint, planeNormal : TAffineVector) : Boolean;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "VectorGeometry.PointIsInHalfSpace",
+      "va": 4872412
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4241624,
+          "kind": "same_batch_callee",
+          "native_va": 4872532,
+          "symbol": "Geometry.PointPlaneDistance"
+        },
+        {
+          "compiled_va": 4241620,
+          "kind": "source_typed_adjacent_literal",
+          "native_va": 4872488,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "size": 4,
+          "type": "Single",
+          "value": 0
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4241624,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 22,
+          "read_width": 4,
+          "relative": false,
+          "target": 4241620,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "5356578bf98bf28bd88bcf8bd68bc3e814000000d81dd4b84000dfe09e0f97c05f5e5bc3",
+      "compiled_va": 4241584,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "34f23b51424e8a5c1d3ffb36da00d13a6be1fb2c1eaf17c98ed0aaa24a7edf0c",
+        "compiled_va": 4241584,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          6,
+          2,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "1adfdd9f9fb957cae31385bef0291578d1d3c703247531741ae03fd49a291d98",
+        "native_va": 4872452,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4241624,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3c000000",
+            "native_target": 4872532,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4241620,
+            "dependency": null,
+            "evidence": "typed_symbol_span_4",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "28594a00",
+            "native_target": 4872488,
+            "offset": 22,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_key": [
+        1,
+        "Geometry.PointIsInHalfSpace",
+        0
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 16,
+          "read_width": 0,
+          "relative": true,
+          "target": 4872532,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": true,
+          "offset": 22,
+          "read_width": 4,
+          "relative": false,
+          "target": 4872488,
+          "width": 4
+        }
+      ],
+      "native_hex": "5356578bf98bf28bd88bcf8bd68bc3e83c000000d81d28594a00dfe09e0f97c05f5e5bc3",
+      "size": 36,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 5666,
+        "line_start": 5659,
+        "map_lines": [
+          5660,
+          5661,
+          5662
+        ],
+        "prototype": "function PointIsInHalfSpace(const point, planePoint, planeNormal : TVector) : Boolean;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.PointIsInHalfSpace",
+      "va": 4872452
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [],
+      "compiled_hex": "51d900d822d809d94004d86204d84904dec1d94008d86208d84908dec1d91c249bd904245ac3",
+      "compiled_va": 4241664,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a51bd2d5f53f1de271ae2e026f27e74c18652da9ee86e9942008470d65fc18f0",
+        "compiled_va": 4241664,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          1,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "a51bd2d5f53f1de271ae2e026f27e74c18652da9ee86e9942008470d65fc18f0",
+        "native_va": 4872492,
+        "patches": [],
+        "schema": 1,
+        "size": 38
+      },
+      "map_key": [
+        1,
+        "Geometry.PointPlaneDistance",
+        1
+      ],
+      "native_graph": [],
+      "native_hex": "51d900d822d809d94004d86204d84904dec1d94008d86208d84908dec1d91c249bd904245ac3",
+      "size": 38,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 5682,
+        "line_start": 5673,
+        "map_lines": [
+          5674,
+          5675,
+          5678
+        ],
+        "prototype": "function PointPlaneDistance(const point, planePoint, planeNormal : TAffineVector) : Single;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.PointPlaneDistance",
+      "va": 4872492
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [],
+      "compiled_hex": "51d900d822d809d94004d86204d84904dec1d94008d86208d84908dec1d91c249bd904245ac3",
+      "compiled_va": 4241624,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a51bd2d5f53f1de271ae2e026f27e74c18652da9ee86e9942008470d65fc18f0",
+        "compiled_va": 4241624,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          1,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "a51bd2d5f53f1de271ae2e026f27e74c18652da9ee86e9942008470d65fc18f0",
+        "native_va": 4872532,
+        "patches": [],
+        "schema": 1,
+        "size": 38
+      },
+      "map_key": [
+        1,
+        "Geometry.PointPlaneDistance",
+        0
+      ],
+      "native_graph": [],
+      "native_hex": "51d900d822d809d94004d86204d84904dec1d94008d86208d84908dec1d91c249bd904245ac3",
+      "size": 38,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 5673,
+        "line_start": 5666,
+        "map_lines": [
+          5667,
+          5668,
+          5671
+        ],
+        "prototype": "function PointPlaneDistance(const point, planePoint, planeNormal : TVector) : Single;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.PointPlaneDistance",
+      "va": 4872532
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4260528,
+          "kind": "typed_constant",
+          "native_va": 9390696,
+          "sha256": "480376c6bf738a0227f2bbf2b3506b7cde209152c0ba9a9077e5527169eb292e",
+          "size": 12,
+          "symbol": "Geometry.XVector",
+          "type": "TAffineVector"
+        },
+        {
+          "compiled_va": 4244596,
+          "kind": "accepted_callee",
+          "native_va": 4874396,
+          "symbol": "Geometry.QuaternionFromAngleAxis"
+        },
+        {
+          "compiled_va": 4260832,
+          "kind": "typed_constant",
+          "native_va": 9391128,
+          "sha256": "72c2c866475c6c25bfeb6dbeb5775a11db3afeb7523319d78abadeace4cfc6c9",
+          "size": 18,
+          "symbol": "Geometry.cOrder",
+          "type": "array [0..5] of array [1..3] of Byte"
+        },
+        {
+          "compiled_va": 4260540,
+          "kind": "typed_constant",
+          "native_va": 9390708,
+          "sha256": "3695fc5961dab4c804313662c5662248a3536224fb1dd93f8fb23304c437ff0c",
+          "size": 12,
+          "symbol": "Geometry.YVector",
+          "type": "TAffineVector"
+        },
+        {
+          "compiled_va": 4244596,
+          "kind": "accepted_callee",
+          "native_va": 4874396,
+          "symbol": "Geometry.QuaternionFromAngleAxis"
+        },
+        {
+          "compiled_va": 4260552,
+          "kind": "typed_constant",
+          "native_va": 9390720,
+          "sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e",
+          "size": 12,
+          "symbol": "Geometry.ZVector",
+          "type": "TAffineVector"
+        },
+        {
+          "compiled_va": 4244596,
+          "kind": "accepted_callee",
+          "native_va": 4874396,
+          "symbol": "Geometry.QuaternionFromAngleAxis"
+        },
+        {
+          "compiled_va": 4243668,
+          "kind": "accepted_callee",
+          "native_va": 4873836,
+          "symbol": "Geometry.QuaternionMultiply"
+        },
+        {
+          "compiled_va": 4243668,
+          "kind": "accepted_callee",
+          "native_va": 4873836,
+          "symbol": "Geometry.QuaternionMultiply"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "image_immediate",
+          "literal_read": false,
+          "offset": 20,
+          "read_width": 0,
+          "relative": false,
+          "target": 4260528,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 25,
+          "read_width": 0,
+          "relative": true,
+          "target": 4244596,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": false,
+          "offset": 40,
+          "read_width": 0,
+          "relative": false,
+          "target": 4260832,
+          "width": 4
+        },
+        {
+          "kind": "image_immediate",
+          "literal_read": false,
+          "offset": 68,
+          "read_width": 0,
+          "relative": false,
+          "target": 4260540,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 73,
+          "read_width": 0,
+          "relative": true,
+          "target": 4244596,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": false,
+          "offset": 81,
+          "read_width": 0,
+          "relative": false,
+          "target": 4260833,
+          "width": 4
+        },
+        {
+          "kind": "image_immediate",
+          "literal_read": false,
+          "offset": 109,
+          "read_width": 0,
+          "relative": false,
+          "target": 4260552,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 114,
+          "read_width": 0,
+          "relative": true,
+          "target": 4244596,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": false,
+          "offset": 122,
+          "read_width": 0,
+          "relative": false,
+          "target": 4260834,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 150,
+          "read_width": 0,
+          "relative": true,
+          "target": 4243668,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 163,
+          "read_width": 0,
+          "relative": true,
+          "target": 4243668,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "558bec83c4c05356578bf28bd8ff75108d55c0b8b0024100e803ffffff33c08ac38d3c4033c08a87e003410003c056578d75c08d7cc5c0a5a5a5a55f5eff750c8d55c0b8bc024100e8d3feffff33c08a87e103410003c056578d75c08d7cc5c0a5a5a5a55f5eff75088d55c0b8c8024100e8aafeffff33c08a87e203410003c0568d75c08d7cc5c0a5a5a5a55e8bce8d55f08d45e0e8e6faffff8d4dc08bd68d45d0e8d9faffff8bfe8d75c0a5a5a5a55f5e5b8be55dc20c00",
+      "compiled_va": 4244820,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6f485bb2ca5a25e2a9c50a1516cbc08be0abecd75a9b3b33a60c09282ccd0637",
+        "compiled_va": 4244820,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          5,
+          5,
+          2,
+          2,
+          3,
+          2,
+          6,
+          2,
+          1,
+          1,
+          3,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          5,
+          5,
+          2,
+          6,
+          2,
+          1,
+          1,
+          3,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          5,
+          5,
+          2,
+          6,
+          2,
+          1,
+          3,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          3,
+          3,
+          5,
+          3,
+          2,
+          3,
+          5,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "d8af2819ca04f8e602a48767af24f6109fa9c1e1c57688d031fe65b19f64718f",
+        "native_va": 4874508,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4260528,
+            "dependency": null,
+            "evidence": "typed_symbol_span_12",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "684a8f00",
+            "native_target": 9390696,
+            "offset": 20,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4244596,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "73ffffff",
+            "native_target": 4874396,
+            "offset": 25,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4260832,
+            "dependency": null,
+            "evidence": "typed_symbol_span_18",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "184c8f00",
+            "native_target": 9391128,
+            "offset": 40,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4260540,
+            "dependency": null,
+            "evidence": "typed_symbol_span_12",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "744a8f00",
+            "native_target": 9390708,
+            "offset": 68,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4244596,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "43ffffff",
+            "native_target": 4874396,
+            "offset": 73,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4260833,
+            "dependency": null,
+            "evidence": "typed_symbol_span_18",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "194c8f00",
+            "native_target": 9391129,
+            "offset": 81,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4260552,
+            "dependency": null,
+            "evidence": "typed_symbol_span_12",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "804a8f00",
+            "native_target": 9390720,
+            "offset": 109,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4244596,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1affffff",
+            "native_target": 4874396,
+            "offset": 114,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4260834,
+            "dependency": null,
+            "evidence": "typed_symbol_span_18",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "1a4c8f00",
+            "native_target": 9391130,
+            "offset": 122,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4243668,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c6fcffff",
+            "native_target": 4873836,
+            "offset": 150,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4243668,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b9fcffff",
+            "native_target": 4873836,
+            "offset": 163,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 185
+      },
+      "map_key": [
+        1,
+        "Geometry.EulerToQuat",
+        0
+      ],
+      "native_graph": [
+        {
+          "kind": "image_immediate",
+          "literal_read": false,
+          "offset": 20,
+          "read_width": 0,
+          "relative": false,
+          "target": 9390696,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 25,
+          "read_width": 0,
+          "relative": true,
+          "target": 4874396,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": false,
+          "offset": 40,
+          "read_width": 0,
+          "relative": false,
+          "target": 9391128,
+          "width": 4
+        },
+        {
+          "kind": "image_immediate",
+          "literal_read": false,
+          "offset": 68,
+          "read_width": 0,
+          "relative": false,
+          "target": 9390708,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 73,
+          "read_width": 0,
+          "relative": true,
+          "target": 4874396,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": false,
+          "offset": 81,
+          "read_width": 0,
+          "relative": false,
+          "target": 9391129,
+          "width": 4
+        },
+        {
+          "kind": "image_immediate",
+          "literal_read": false,
+          "offset": 109,
+          "read_width": 0,
+          "relative": false,
+          "target": 9390720,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 114,
+          "read_width": 0,
+          "relative": true,
+          "target": 4874396,
+          "width": 4
+        },
+        {
+          "kind": "image_memory",
+          "literal_read": false,
+          "offset": 122,
+          "read_width": 0,
+          "relative": false,
+          "target": 9391130,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 150,
+          "read_width": 0,
+          "relative": true,
+          "target": 4873836,
+          "width": 4
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 163,
+          "read_width": 0,
+          "relative": true,
+          "target": 4873836,
+          "width": 4
+        }
+      ],
+      "native_hex": "558bec83c4c05356578bf28bd8ff75108d55c0b8684a8f00e873ffffff33c08ac38d3c4033c08a87184c8f0003c056578d75c08d7cc5c0a5a5a5a55f5eff750c8d55c0b8744a8f00e843ffffff33c08a87194c8f0003c056578d75c08d7cc5c0a5a5a5a55f5eff75088d55c0b8804a8f00e81affffff33c08a871a4c8f0003c0568d75c08d7cc5c0a5a5a5a55e8bce8d55f08d45e0e8c6fcffff8d4dc08bd68d45d0e8b9fcffff8bfe8d75c0a5a5a5a55f5e5b8be55dc20c00",
+      "size": 185,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 6113,
+        "line_start": 6099,
+        "map_lines": [
+          6106,
+          6107,
+          6108,
+          6109,
+          6110,
+          6111,
+          6112
+        ],
+        "prototype": "function EulerToQuat(const X, Y, Z: Single; eulerOrder: TEulerOrder) : TQuaternion;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.EulerToQuat",
+      "va": 4874508
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 14,
+          "read_width": 0,
+          "relative": true,
+          "target": 4248731,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4248737,
+          "width": 1
+        }
+      ],
+      "compiled_hex": "558bec51d9450cd85d08dfe09e73088b450c8945fceb068b45088945fcd945fc595dc20800",
+      "compiled_va": 4248708,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a72bc3eae5937d43ccffd5439d2b34838fd01f631bd92d673285d202af814dc3",
+        "compiled_va": 4248708,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          3,
+          3,
+          2,
+          1,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "a72bc3eae5937d43ccffd5439d2b34838fd01f631bd92d673285d202af814dc3",
+        "native_va": 4877180,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4248731,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4877203,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4248737,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 4877209,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 37
+      },
+      "map_key": [
+        1,
+        "Geometry.MinFloat",
+        3
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 14,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877203,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877209,
+          "width": 1
+        }
+      ],
+      "native_hex": "558bec51d9450cd85d08dfe09e73088b450c8945fceb068b45088945fcd945fc595dc20800",
+      "size": 37,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 7210,
+        "line_start": 7201,
+        "map_lines": [
+          7202,
+          7203,
+          7204,
+          7205,
+          7206
+        ],
+        "prototype": "function MinFloat(const v1, v2 : Single) : Single;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.MinFloat",
+      "va": 4877180
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 18,
+          "read_width": 0,
+          "relative": true,
+          "target": 4248897,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 40,
+          "read_width": 0,
+          "relative": true,
+          "target": 4248917,
+          "width": 1
+        }
+      ],
+      "compiled_hex": "558bec83c4f0db6d14db6d08ded9dfe09e76168b45148945f08b45188945f4668b451c668945f8eb148b45088945f08b450c8945f4668b4510668945f8db6df08be55dc21800",
+      "compiled_va": 4248856,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d82ef3cc086a2fed1bab98c01b8221642aa9c09a653bd70075268ee95a9d6be0",
+        "compiled_va": 4248856,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          3,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "d82ef3cc086a2fed1bab98c01b8221642aa9c09a653bd70075268ee95a9d6be0",
+        "native_va": 4877220,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4248897,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16",
+            "native_target": 4877261,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4248917,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 4877281,
+            "offset": 40,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 70
+      },
+      "map_key": [
+        1,
+        "Geometry.MinFloat",
+        6
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 18,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877261,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 40,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877281,
+          "width": 1
+        }
+      ],
+      "native_hex": "558bec83c4f0db6d14db6d08ded9dfe09e76168b45148945f08b45188945f4668b451c668945f8eb148b45088945f08b450c8945f4668b4510668945f8db6df08be55dc21800",
+      "size": 70,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 7241,
+        "line_start": 7232,
+        "map_lines": [
+          7233,
+          7234,
+          7235,
+          7236,
+          7237
+        ],
+        "prototype": "function MinFloat(const v1, v2 : Extended) : Extended;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.MinFloat",
+      "va": 4877220
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 14,
+          "read_width": 0,
+          "relative": true,
+          "target": 4249751,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4249757,
+          "width": 1
+        }
+      ],
+      "compiled_hex": "558bec51d9450cd85d08dfe09e76088b450c8945fceb068b45088945fcd945fc595dc20800",
+      "compiled_va": 4249728,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "fcc799558a54c8be7998d845d26b0fb2a3b1bdf4ac6abd893a7ee475e77fcb0f",
+        "compiled_va": 4249728,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          3,
+          3,
+          2,
+          1,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "fcc799558a54c8be7998d845d26b0fb2a3b1bdf4ac6abd893a7ee475e77fcb0f",
+        "native_va": 4877292,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4249751,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4877315,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4249757,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 4877321,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 37
+      },
+      "map_key": [
+        1,
+        "Geometry.MaxFloat",
+        4
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 14,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877315,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 22,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877321,
+          "width": 1
+        }
+      ],
+      "native_hex": "558bec51d9450cd85d08dfe09e76088b450c8945fceb068b45088945fcd945fc595dc20800",
+      "size": 37,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 7353,
+        "line_start": 7344,
+        "map_lines": [
+          7345,
+          7346,
+          7347,
+          7348,
+          7349
+        ],
+        "prototype": "function MaxFloat(const v1, v2 : Single) : Single;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.MaxFloat",
+      "va": 4877292
+    },
+    {
+      "boundaries": [],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 18,
+          "read_width": 0,
+          "relative": true,
+          "target": 4249861,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 40,
+          "read_width": 0,
+          "relative": true,
+          "target": 4249881,
+          "width": 1
+        }
+      ],
+      "compiled_hex": "558bec83c4f0db6d14db6d08ded9dfe09e73168b45148945f08b45188945f4668b451c668945f8eb148b45088945f08b450c8945f4668b4510668945f8db6df08be55dc21800",
+      "compiled_va": 4249820,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d881f08ff49a55189f8b7ae2a9dca1ac9fb2544b649bef974654fd9b42afb362",
+        "compiled_va": 4249820,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          3,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "d881f08ff49a55189f8b7ae2a9dca1ac9fb2544b649bef974654fd9b42afb362",
+        "native_va": 4877332,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4249861,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16",
+            "native_target": 4877373,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4249881,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 4877393,
+            "offset": 40,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 70
+      },
+      "map_key": [
+        1,
+        "Geometry.MaxFloat",
+        6
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 18,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877373,
+          "width": 1
+        },
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 40,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877393,
+          "width": 1
+        }
+      ],
+      "native_hex": "558bec83c4f0db6d14db6d08ded9dfe09e73168b45148945f08b45188945f4668b451c668945f8eb148b45088945f08b450c8945f4668b4510668945f8db6df08be55dc21800",
+      "size": 70,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 7371,
+        "line_start": 7362,
+        "map_lines": [
+          7363,
+          7364,
+          7365,
+          7366,
+          7367
+        ],
+        "prototype": "function MaxFloat(const v1, v2 : Extended) : Extended;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.MaxFloat",
+      "va": 4877332
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4249892,
+          "kind": "accepted_callee",
+          "native_va": 4877404,
+          "symbol": "Geometry.MaxFloat"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 10,
+          "read_width": 0,
+          "relative": true,
+          "target": 4249892,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "51ff30ff7004ff7008e83efbffffd91c249bd904245ac3",
+      "compiled_va": 4251096,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3a1c96f64f79e4b770ecfa2dc48b586cb29f88eca05704b31f94356fa4d70331",
+        "compiled_va": 4251096,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          5,
+          3,
+          1,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "bb9e28d888cdfe3dc6ca322b002e86060bb83c2e860bb40d73e7841dd4ab9b47",
+        "native_va": 4877692,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4249892,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d2feffff",
+            "native_target": 4877404,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_key": [
+        1,
+        "Geometry.MaxXYZComponent",
+        0
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 10,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877404,
+          "width": 4
+        }
+      ],
+      "native_hex": "51ff30ff7004ff7008e8d2feffffd91c249bd904245ac3",
+      "size": 23,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 7649,
+        "line_start": 7642,
+        "map_lines": [
+          7643,
+          7644,
+          7645
+        ],
+        "prototype": "function MaxXYZComponent(const v : TVector) : Single; overload;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.MaxXYZComponent",
+      "va": 4877692
+    },
+    {
+      "boundaries": [
+        {
+          "compiled_va": 4249892,
+          "kind": "accepted_callee",
+          "native_va": 4877404,
+          "symbol": "Geometry.MaxFloat"
+        }
+      ],
+      "compiled_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 10,
+          "read_width": 0,
+          "relative": true,
+          "target": 4249892,
+          "width": 4
+        }
+      ],
+      "compiled_hex": "51ff30ff7004ff7008e826fbffffd91c249bd904245ac3",
+      "compiled_va": 4251120,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "423b56ae6708204742441e681ee41ff2f2bf7f75efd04f155f623031e8dde7f4",
+        "compiled_va": 4251120,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          5,
+          3,
+          1,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "02adf77dfac905eb9c24d700060085c489446b11fd1015819dd4c994e43214a0",
+        "native_va": 4877716,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4249892,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bafeffff",
+            "native_target": 4877404,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_key": [
+        1,
+        "Geometry.MaxXYZComponent",
+        1
+      ],
+      "native_graph": [
+        {
+          "kind": "relative_branch",
+          "literal_read": false,
+          "offset": 10,
+          "read_width": 0,
+          "relative": true,
+          "target": 4877404,
+          "width": 4
+        }
+      ],
+      "native_hex": "51ff30ff7004ff7008e8bafeffffd91c249bd904245ac3",
+      "size": 23,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "line_end": 7656,
+        "line_start": 7649,
+        "map_lines": [
+          7650,
+          7651,
+          7652
+        ],
+        "prototype": "function MaxXYZComponent(const v : TAffineVector): Single; overload;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.MaxXYZComponent",
+      "va": 4877716
+    }
+  ],
+  "indexed_bytes": 991,
+  "inputs": {
+    "decomp/experiments/geometry-more-20261117/selection.json": "356ec10682380c1096827cb87fabba31c60b16b30c7f1ed0b26374a4e15e45ae",
+    "decomp/experiments/geometry-more-20261117/verify.py": "0cbfc10c8bf1e81faa884fdc1494c22ea8834db911d3f6fc94be8443331b04e3",
+    "decomp/experiments/glscene-math-batch-20261025/layer-2003.json": "0e7b620d3f899b564638b5ee7d7b9f468f6b5ffd948df922bc39c9ed0aa3bbdf",
+    "decomp/experiments/glscene-math-batch-20261025/layer-2006.json": "4bd90879e9641474db34d3920f162ecfab975935d16b66c378c80ec49912d744",
+    "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "3be153aed2c609d22d3feddfc4d860a76f44479733a02efcb3cab0b27d7afc75",
+    "decomp/experiments/glscene-math-batch-20261025/source-origins.json": "4def4d9ed9759d214f43d48ddf4f4d4136c35b0ca153e7766ed2c4942c846609",
+    "decomp/recovered/pascal-glscene-math/2003/GLScene.inc": "acc43c6afa3d467666ef1afb0ef9efb0c049b4e0e37e2b8b408f3be4719b07fa",
+    "decomp/recovered/pascal-glscene-math/2003/Geometry.pas": "41a082e2b6d3a539193b8f14927de926c72e8b342e551dd9ba8b26c232a58dac",
+    "decomp/recovered/pascal-glscene-math/2003/GeometryCatalogProbe.dpr": "0ed7194660c51a42a8f5269f2fe6db03bed24b4a26466ffb450c838ee529692c",
+    "decomp/recovered/pascal-glscene-math/2003/VectorTypes.pas": "4878f52398909e1f0280246cc019f6a070a67fd77ced61af49ad36fbee53ad27",
+    "decomp/recovered/pascal-glscene-math/2006/GLScene.inc": "83053bda3fef24df728c7e2f90aeb8acc7f989b9cf01fae40bc15e09f748b43c",
+    "decomp/recovered/pascal-glscene-math/2006/GeometryCatalogProbe.dpr": "4a336410e103419c0da0c51c9a9c40f799d08de46dac2a031f07071b6a072106",
+    "decomp/recovered/pascal-glscene-math/2006/VectorGeometry.pas": "641940e1b05b13b7afbcd176bd15d6e58a294194ccae2151ad7a79bf02eb1224",
+    "decomp/recovered/pascal-glscene-math/2006/VectorTypes.pas": "a860daa09e8f6d399b665ecee7d86f30437d0b4b3032c6fb8751677edd39b2e4"
+  },
+  "module": "geometry-more-20261117",
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "schema": 1,
+  "source_edit_tested": false
+}
