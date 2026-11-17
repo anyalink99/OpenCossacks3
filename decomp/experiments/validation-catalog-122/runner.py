@@ -67,12 +67,27 @@ def storage_path(name):
     return name in {LEGACY, INDEX} or name.startswith(PREFIX)
 
 
+INHERITED = Path(__file__).with_name('inherited-additions.json')
+INHERITED_SHA256 = '52ac340061fb59bd29ce29e83e2887b49a25da40e9871ffd228f4ef599e4d73e'
+
+
+def inherited_additions(previous, current):
+    raw = INHERITED.read_bytes()
+    require(sha(raw) == INHERITED_SHA256, 'Inherited inventory changed')
+    files = json.loads(raw)['files']
+    for name, identity in files.items():
+        require(name not in previous, 'Inherited exemption overlaps historical input: ' + name)
+        require(current.get(name) == identity, 'Inherited auxiliary input changed: ' + name)
+    return files
+
+
 def compare(previous, current):
+    inherited = inherited_additions(previous, current)
     require(INDEX in current and LEGACY not in current, 'Track the bundle, not generated project.json')
     require(MIGRATION <= current.keys(), 'Missing manifest migration input')
     # Only the named tooling surface and storage representation may change.
     # The original metadata contract below still compares every expanded value.
-    keep = lambda name: name != CATALOG and name not in MIGRATION and not storage_path(name)
+    keep = lambda name: name not in inherited and name != CATALOG and name not in MIGRATION and not storage_path(name)
     original_compare({k: v for k, v in previous.items() if keep(k)},
                      {k: v for k, v in current.items() if keep(k)})
 

@@ -16,3 +16,11 @@ Policy80, Fast119, Manifest121 and all source/ABI/relocation/replay checkers rem
 unchanged. The new route includes the prior tooling tests and five focused
 catalog refusal/acceptance tests. Runtime and source-edit behavior are separate
 obligations and are not certified by a byte-exact checkpoint.
+
+The initial local snapshot 97f528b84 also contains 54 auxiliary diagnostic files
+in locations disallowed by the old addition policy. They are preserved in place,
+without source credit. `inherited-additions.json` records their exact Git blobs;
+the inventory SHA256 is fixed in this route. Every entry must be absent from the
+remote base and byte-identical in current HEAD. This admits no edit to an old
+input and no future unlisted addition. Three further focused tests enforce these
+constraints. The ordinary audit also protects these files during execution.

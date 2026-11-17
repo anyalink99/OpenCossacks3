@@ -1,5 +1,6 @@
 """Narrow derived-catalog exception must fail closed."""
 import tempfile
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -52,8 +53,25 @@ class Catalog(unittest.TestCase):
         after = {name: 'same' for name in runner.MIGRATION}
         after.update({runner.INDEX: 'index', runner.CATALOG: 'new',
                       'decomp/toolchain/c3/fixed_image.py': 'changed'})
+        after.update(json.loads(runner.INHERITED.read_bytes())['files'])
         with self.assertRaisesRegex(ValueError, 'Historical input changed'):
             runner.compare(before, after)
+
+    def test_inherited_auxiliary_files_exact(self):
+        files = json.loads(runner.INHERITED.read_bytes())['files']
+        self.assertEqual(runner.inherited_additions({}, files), files)
+
+    def test_inherited_auxiliary_edit_refused(self):
+        files = json.loads(runner.INHERITED.read_bytes())['files']
+        files[next(iter(files))] = 'changed'
+        with self.assertRaisesRegex(ValueError, 'auxiliary input changed'):
+            runner.inherited_additions({}, files)
+
+    def test_inherited_cannot_exempt_old_input(self):
+        files = json.loads(runner.INHERITED.read_bytes())['files']
+        name = next(iter(files))
+        with self.assertRaisesRegex(ValueError, 'overlaps historical input'):
+            runner.inherited_additions({name: 'old'}, files)
 
 
 if __name__ == '__main__':
