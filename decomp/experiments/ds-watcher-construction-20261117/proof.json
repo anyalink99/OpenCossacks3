@@ -1,0 +1,1069 @@
+{
+  "class_references": [
+    {
+      "class_name": "TWatcherFactory",
+      "compiled_cell": 4208720,
+      "compiled_vmt": 4208796,
+      "native_cell": 5355016,
+      "native_class": "TDSWatcher",
+      "native_owning_extent": 20,
+      "native_vmt": 5355092,
+      "source_borrowed_prefix": 20,
+      "source_vmt_installed": false
+    }
+  ],
+  "compiled_cfg": {
+    "edges": [
+      {
+        "kind": "fallthrough",
+        "site": 4208816,
+        "target": 4208817
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208817,
+        "target": 4208819
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208819,
+        "target": 4208821
+      },
+      {
+        "kind": "je",
+        "site": 4208821,
+        "target": 4208831
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208821,
+        "target": 4208823
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208823,
+        "target": 4208826
+      },
+      {
+        "kind": "call",
+        "site": 4208826,
+        "target": 4204788
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208826,
+        "target": 4208831
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208831,
+        "target": 4208834
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208834,
+        "target": 4208837
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208837,
+        "target": 4208840
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208840,
+        "target": 4208843
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208843,
+        "target": 4208846
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208846,
+        "target": 4208849
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208849,
+        "target": 4208852
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208852,
+        "target": 4208854
+      },
+      {
+        "kind": "je",
+        "site": 4208854,
+        "target": 4208871
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208854,
+        "target": 4208856
+      },
+      {
+        "kind": "call",
+        "site": 4208856,
+        "target": 4204876
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208856,
+        "target": 4208861
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208861,
+        "target": 4208868
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208868,
+        "target": 4208871
+      },
+      {
+        "kind": "fallthrough",
+        "site": 4208871,
+        "target": 4208872
+      }
+    ],
+    "implicit_exception_runtime": "runtime_abi spans and16-byte ClassCreate frame; no helper installed",
+    "instructions": [
+      {
+        "bytes": "55",
+        "mnemonic": "push",
+        "operands": "ebp",
+        "va": 4208816
+      },
+      {
+        "bytes": "8bec",
+        "mnemonic": "mov",
+        "operands": "ebp, esp",
+        "va": 4208817
+      },
+      {
+        "bytes": "84d2",
+        "mnemonic": "test",
+        "operands": "dl, dl",
+        "va": 4208819
+      },
+      {
+        "bytes": "7408",
+        "mnemonic": "je",
+        "operands": "0x4038bf",
+        "va": 4208821
+      },
+      {
+        "bytes": "83c4f0",
+        "mnemonic": "add",
+        "operands": "esp, -0x10",
+        "va": 4208823
+      },
+      {
+        "bytes": "e835f0ffff",
+        "mnemonic": "call",
+        "operands": "0x4028f4",
+        "va": 4208826
+      },
+      {
+        "bytes": "894808",
+        "mnemonic": "mov",
+        "operands": "dword ptr [eax + 8], ecx",
+        "va": 4208831
+      },
+      {
+        "bytes": "8b4d10",
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [ebp + 0x10]",
+        "va": 4208834
+      },
+      {
+        "bytes": "894804",
+        "mnemonic": "mov",
+        "operands": "dword ptr [eax + 4], ecx",
+        "va": 4208837
+      },
+      {
+        "bytes": "8b4d0c",
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [ebp + 0xc]",
+        "va": 4208840
+      },
+      {
+        "bytes": "89480c",
+        "mnemonic": "mov",
+        "operands": "dword ptr [eax + 0xc], ecx",
+        "va": 4208843
+      },
+      {
+        "bytes": "8b4d08",
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [ebp + 8]",
+        "va": 4208846
+      },
+      {
+        "bytes": "894810",
+        "mnemonic": "mov",
+        "operands": "dword ptr [eax + 0x10], ecx",
+        "va": 4208849
+      },
+      {
+        "bytes": "84d2",
+        "mnemonic": "test",
+        "operands": "dl, dl",
+        "va": 4208852
+      },
+      {
+        "bytes": "740f",
+        "mnemonic": "je",
+        "operands": "0x4038e7",
+        "va": 4208854
+      },
+      {
+        "bytes": "e86ff0ffff",
+        "mnemonic": "call",
+        "operands": "0x40294c",
+        "va": 4208856
+      },
+      {
+        "bytes": "648f0500000000",
+        "mnemonic": "pop",
+        "operands": "dword ptr fs:[0]",
+        "va": 4208861
+      },
+      {
+        "bytes": "83c40c",
+        "mnemonic": "add",
+        "operands": "esp, 0xc",
+        "va": 4208868
+      },
+      {
+        "bytes": "5d",
+        "mnemonic": "pop",
+        "operands": "ebp",
+        "va": 4208871
+      },
+      {
+        "bytes": "c20c00",
+        "mnemonic": "ret",
+        "operands": "0xc",
+        "va": 4208872
+      }
+    ]
+  },
+  "data_bytes": 0,
+  "deferred": [],
+  "full_native_bytes": 59,
+  "functions": [
+    {
+      "code": "558bec84d2740883c4f0e835f0ffff8948088b4d108948048b4d0c89480c8b4d0889481084d2740fe86ff0ffff648f050000000083c40c5dc20c00",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "99aaefc1f9cf5e02dfd10b0d83f12fb30fdcdb12f08984c7053ffc7c34a86ace",
+      "compiled_va": 4208816,
+      "graph": {
+        "afterconstruction": 4204876,
+        "allocation_guard": 4208819,
+        "classcreate": 4204788,
+        "end": 4208875,
+        "entry": 4208816,
+        "fs_unlink": 4208861,
+        "kind": "d7_plain_ebp_constructor_cleanup",
+        "prologue": "558bec",
+        "saved_flag": "84d2"
+      },
+      "indexed_bytes": 59,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        5,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        5,
+        7,
+        3,
+        1,
+        3
+      ],
+      "map_symbol": "DsWatcherConstruction.TWatcherFactory.CreateWatcher",
+      "name": "TWatcherFactory.CreateWatcher",
+      "native": "558bec84d2740883c4f0e8e191eeff8948088b4d108948048b4d0c89480c8b4d0889481084d2740fe81b92eeff648f050000000083c40c5dc20c00",
+      "native_chunks": [
+        {
+          "end": 5355319,
+          "start": 5355260
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 5355263,
+        "classcreate": 4212972,
+        "end": 5355319,
+        "entry": 5355260,
+        "fs_unlink": 5355305,
+        "kind": "d7_plain_ebp_constructor_cleanup",
+        "prologue": "558bec",
+        "saved_flag": "84d2"
+      },
+      "native_sha256": "fa1cd9a0574e2ec63c9a7ddecdc7b806cf1b390b561d3af126706f9dfd5ba99f",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4208831,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 5355275,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204788,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e191eeff",
+          "native_target": 4212972,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208871,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 5355315,
+          "offset": 39,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b92eeff",
+          "native_target": 4213060,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 59,
+      "status": "full_pascal_exact",
+      "symbol": "DsWatcherConstruction.TWatcherFactory.CreateWatcher",
+      "va": 5355260
+    }
+  ],
+  "indexed_bytes": 59,
+  "instruction_bytes": 59,
+  "layouts": [
+    {
+      "code": "b804000000c3",
+      "executed": false,
+      "symbol": "SizeCoordinates",
+      "typed_address_check": false,
+      "value": 4
+    },
+    {
+      "code": "33c083c004c3",
+      "executed": false,
+      "symbol": "OffsetFrame",
+      "typed_address_check": false,
+      "value": 4
+    },
+    {
+      "code": "33c083c008c3",
+      "executed": false,
+      "symbol": "OffsetBlock",
+      "typed_address_check": false,
+      "value": 8
+    },
+    {
+      "code": "33c083c00cc3",
+      "executed": false,
+      "symbol": "OffsetLine",
+      "typed_address_check": false,
+      "value": 12
+    },
+    {
+      "code": "33c083c010c3",
+      "executed": false,
+      "symbol": "OffsetColumn",
+      "typed_address_check": false,
+      "value": 16
+    },
+    {
+      "code": "33c083c004c3",
+      "executed": false,
+      "symbol": "TypedFrameCell",
+      "typed_address_check": true,
+      "value": 4
+    }
+  ],
+  "matched_count": 1,
+  "module": "ds-watcher-construction-20261117",
+  "native_boundaries": [
+    {
+      "bytes": "e8e191eeff",
+      "native_va": 4212972,
+      "prefix_sha256": "d9d5eef12cba4b1fa186dfdb447fb1c6d4a647a5b3b57501661c396b1ce48415",
+      "prefix_size": 8,
+      "site": 5355270,
+      "symbol": "System.@ClassCreate"
+    },
+    {
+      "bytes": "e81b92eeff",
+      "native_va": 4213060,
+      "prefix_sha256": "627a06ad0dc3b12efb23dbdbb7da46cb16c0d1780db584bf15536092cfc50498",
+      "prefix_size": 8,
+      "site": 5355300,
+      "symbol": "System.@AfterConstruction"
+    }
+  ],
+  "native_cfg": {
+    "edges": [
+      {
+        "kind": "fallthrough",
+        "site": 5355260,
+        "target": 5355261
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355261,
+        "target": 5355263
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355263,
+        "target": 5355265
+      },
+      {
+        "kind": "je",
+        "site": 5355265,
+        "target": 5355275
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355265,
+        "target": 5355267
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355267,
+        "target": 5355270
+      },
+      {
+        "kind": "call",
+        "site": 5355270,
+        "target": 4212972
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355270,
+        "target": 5355275
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355275,
+        "target": 5355278
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355278,
+        "target": 5355281
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355281,
+        "target": 5355284
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355284,
+        "target": 5355287
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355287,
+        "target": 5355290
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355290,
+        "target": 5355293
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355293,
+        "target": 5355296
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355296,
+        "target": 5355298
+      },
+      {
+        "kind": "je",
+        "site": 5355298,
+        "target": 5355315
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355298,
+        "target": 5355300
+      },
+      {
+        "kind": "call",
+        "site": 5355300,
+        "target": 4213060
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355300,
+        "target": 5355305
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355305,
+        "target": 5355312
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355312,
+        "target": 5355315
+      },
+      {
+        "kind": "fallthrough",
+        "site": 5355315,
+        "target": 5355316
+      }
+    ],
+    "implicit_exception_runtime": "runtime_abi spans and16-byte ClassCreate frame; no helper installed",
+    "instructions": [
+      {
+        "bytes": "55",
+        "mnemonic": "push",
+        "operands": "ebp",
+        "va": 5355260
+      },
+      {
+        "bytes": "8bec",
+        "mnemonic": "mov",
+        "operands": "ebp, esp",
+        "va": 5355261
+      },
+      {
+        "bytes": "84d2",
+        "mnemonic": "test",
+        "operands": "dl, dl",
+        "va": 5355263
+      },
+      {
+        "bytes": "7408",
+        "mnemonic": "je",
+        "operands": "0x51b70b",
+        "va": 5355265
+      },
+      {
+        "bytes": "83c4f0",
+        "mnemonic": "add",
+        "operands": "esp, -0x10",
+        "va": 5355267
+      },
+      {
+        "bytes": "e8e191eeff",
+        "mnemonic": "call",
+        "operands": "0x4048ec",
+        "va": 5355270
+      },
+      {
+        "bytes": "894808",
+        "mnemonic": "mov",
+        "operands": "dword ptr [eax + 8], ecx",
+        "va": 5355275
+      },
+      {
+        "bytes": "8b4d10",
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [ebp + 0x10]",
+        "va": 5355278
+      },
+      {
+        "bytes": "894804",
+        "mnemonic": "mov",
+        "operands": "dword ptr [eax + 4], ecx",
+        "va": 5355281
+      },
+      {
+        "bytes": "8b4d0c",
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [ebp + 0xc]",
+        "va": 5355284
+      },
+      {
+        "bytes": "89480c",
+        "mnemonic": "mov",
+        "operands": "dword ptr [eax + 0xc], ecx",
+        "va": 5355287
+      },
+      {
+        "bytes": "8b4d08",
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [ebp + 8]",
+        "va": 5355290
+      },
+      {
+        "bytes": "894810",
+        "mnemonic": "mov",
+        "operands": "dword ptr [eax + 0x10], ecx",
+        "va": 5355293
+      },
+      {
+        "bytes": "84d2",
+        "mnemonic": "test",
+        "operands": "dl, dl",
+        "va": 5355296
+      },
+      {
+        "bytes": "740f",
+        "mnemonic": "je",
+        "operands": "0x51b733",
+        "va": 5355298
+      },
+      {
+        "bytes": "e81b92eeff",
+        "mnemonic": "call",
+        "operands": "0x404944",
+        "va": 5355300
+      },
+      {
+        "bytes": "648f0500000000",
+        "mnemonic": "pop",
+        "operands": "dword ptr fs:[0]",
+        "va": 5355305
+      },
+      {
+        "bytes": "83c40c",
+        "mnemonic": "add",
+        "operands": "esp, 0xc",
+        "va": 5355312
+      },
+      {
+        "bytes": "5d",
+        "mnemonic": "pop",
+        "operands": "ebp",
+        "va": 5355315
+      },
+      {
+        "bytes": "c20c00",
+        "mnemonic": "ret",
+        "operands": "0xc",
+        "va": 5355316
+      }
+    ]
+  },
+  "native_object_factories_only": true,
+  "negative_checks": [
+    "constructor_truncated",
+    "wrong_reserved_frame_size",
+    "changed_fs_unlink_segment",
+    "wrong_block_field_offset",
+    "wrong_constructor_runtime_binding",
+    "runtime_frame_store_abi_changed",
+    "foreign_constructor_owner"
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime": "pending: no execution performed",
+  "runtime_abi": {
+    "catalog_masks_used_as_proof": false,
+    "constructor_frame_bytes": 16,
+    "handler_offset": 41,
+    "implicit_resume_offset": 46,
+    "prior_resume_report": "experiments/ds-stream-growth-20261117/proof.json",
+    "prior_resume_sha256": "5b671e8b921616c87c23e54496653bd68f0a7559bcce527109319fdd2961020e",
+    "saved_ebp_offset": 8,
+    "saved_self_offset": 12,
+    "source_credit": 0,
+    "spans": [
+      {
+        "compiled_code": "52515384d27c03ff50f431d28d4c2410648b1a8919896908c741041d29400089410c64890a5b595ac3e93a0100008b44242c8b400c85c0740e8b08b28150ff51fc58e809000000e880020000c3",
+        "compiled_sha256": "3b80da9290baebe444fa7947bac397bae2446d0a6743296548adea0ee6e97dbf",
+        "compiled_va": 4204788,
+        "field_layout": [
+          [
+            6,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            27,
+            4,
+            "image_immediate",
+            false,
+            0,
+            false
+          ],
+          [
+            42,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            56,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            67,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            72,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ]
+        ],
+        "map_upper": 4204868,
+        "native_code": "52515384d27c03ff50f431d28d4c2410648b1a8919896908c741041549400089410c64890a5b595ac3e94e0100008b44242c8b400c85c0740e8b08b28150ff51fc58e809000000e844040000c3",
+        "native_sha256": "47f4d669e0552fe691ab37ec95a2c38468c3eb2da718ea6968168e27229795fa",
+        "native_va": 4212972,
+        "normalized_sha256": "0a161f4c76f3115807c7169ac9439e958a00e601c5f58d6f903b3a40e953bb21",
+        "size": 77,
+        "source_credit": 0,
+        "symbol": "System.@ClassCreate",
+        "unique_native_correspondence": true
+      },
+      {
+        "compiled_code": "538bd88bc38b10ff52e48bc35bc3",
+        "compiled_sha256": "f2e38dd0b41c964f3dea3cf36303ba4d53864bcad22aa4b17593311d23fa41ff",
+        "compiled_va": 4204876,
+        "field_layout": [],
+        "map_upper": 4204892,
+        "native_code": "538bd88bc38b10ff52e48bc35bc3",
+        "native_sha256": "f2e38dd0b41c964f3dea3cf36303ba4d53864bcad22aa4b17593311d23fa41ff",
+        "native_va": 4213060,
+        "normalized_sha256": "f2e38dd0b41c964f3dea3cf36303ba4d53864bcad22aa4b17593311d23fa41ff",
+        "size": 14,
+        "source_credit": 0,
+        "symbol": "System.@AfterConstruction",
+        "unique_native_correspondence": true
+      },
+      {
+        "compiled_code": "8b442404f74004060000000f85130100008138defaed0e8b50188b4814746efce82ffdffff8b150c50400085d20f84f1000000ffd285c00f84e70000008b54240c8b4c24048139cefaef0e7437e8dafeffff803d18404000007629803d144040000077208d4c24045051e8a1e5ffff83f800580f84ab00000089c28b4424048b480ceb3089c28b4424048b480c803d1840400001761e803d14404000007715508d442408525150e864e5ffff83f800595a587470834804025331db565755648b1b535052518b5424286a005068342b400052ff15145040008b7c2428e8470c0000ffb00000000089a0000000008b6f088b5f04c74704602b400083c305e866feffffffe3e923000000e81a0c00008b88000000008b118990000000008b4108e984fcffffb801000000c38bc0",
+        "compiled_sha256": "b3a7f16d260cbea77925eb0b1a72507523d68db4137ad78a2d0227e176f3a369",
+        "compiled_va": 4205148,
+        "field_layout": [
+          [
+            13,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            30,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            33,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            39,
+            4,
+            "image_memory",
+            false,
+            4,
+            true
+          ],
+          [
+            47,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            57,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            76,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            78,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            84,
+            4,
+            "image_memory",
+            false,
+            1,
+            true
+          ],
+          [
+            90,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            93,
+            4,
+            "image_memory",
+            false,
+            1,
+            true
+          ],
+          [
+            99,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            107,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            117,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            131,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            143,
+            4,
+            "image_memory",
+            false,
+            1,
+            true
+          ],
+          [
+            149,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            152,
+            4,
+            "image_memory",
+            false,
+            1,
+            true
+          ],
+          [
+            158,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            168,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            179,
+            1,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            205,
+            4,
+            "image_immediate",
+            false,
+            0,
+            false
+          ],
+          [
+            212,
+            4,
+            "image_memory",
+            false,
+            4,
+            true
+          ],
+          [
+            221,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            246,
+            4,
+            "image_immediate",
+            false,
+            0,
+            false
+          ],
+          [
+            254,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            261,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            266,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ],
+          [
+            288,
+            4,
+            "relative_branch",
+            true,
+            0,
+            false
+          ]
+        ],
+        "map_upper": 4205448,
+        "native_code": "8b442404f74004060000000f85130100008138defaed0e8b50188b4814746efce817faffff8b1510d08f0085d20f84f1000000ffd285c00f84e70000008b54240c8b4c24048139cefaef0e7437e8c6feffff803d30208f00007629803d2c208f000077208d4c24045051e861c8ffff83f800580f84ab00000089c28b4424048b480ceb3089c28b4424048b480c803d30208f0001761e803d2c208f00007715508d442408525150e824c8ffff83f800595a587470834804025331db565755648b1b535052518b5424286a005068404b400052ff1518d08f008b7c2428e803320000ffb00000000089a0000000008b6f088b5f04c747046c4b400083c305e866feffffffe3e9ab010000e8d63100008b88000000008b118990000000008b4108e9e8f9ffffb801000000c38bc0",
+        "native_sha256": "a3fae6dc811a1f903d0b1b15ac1f683db695077b522b8f8c144ba90fc1167eaf",
+        "native_va": 4213352,
+        "normalized_sha256": "01cbd5d0e09a976748273ac94e965089ddde314b42bc7e1e1fa39cb894d2e7c1",
+        "size": 300,
+        "source_credit": 0,
+        "symbol": "System.@HandleAnyException",
+        "unique_native_correspondence": true
+      }
+    ]
+  },
+  "schema": 1,
+  "source_edit": "pending",
+  "source_vmt_installed": false,
+  "sources": {
+    "DsWatcherConstruction.pas": "d4ed9781a62810528aa76081aa736fe37badfef9d6c1bc2a90fcfe29baa3ea06",
+    "DsWatcherConstructionProbe.dpr": "fbf8b58b66fff713ea8b825aa1773b9f74125f6b908004f1a7f9819f16db49e8",
+    "WatcherConstructionLayout.pas": "44e33d1c65266ea00d4b3d6f39e04ac5636493a0189ab2648b786b2dec4dac05"
+  },
+  "watcher_fields": {
+    "block": 8,
+    "column": 16,
+    "frame": 4,
+    "line": 12,
+    "source_storage_bytes_installed": 0
+  }
+}

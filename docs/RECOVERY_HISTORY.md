@@ -9,6 +9,16 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## DS watcher construction — 17 ноября 2026, локально
+
+[Constructor increment](../decomp/experiments/ds-watcher-construction-20261117/README.md)
+добавил59 indexed instruction bytes одним полным Pascal-телом с первой пробы.
+Frame/Block/Line/Column и RET12 подтверждены настоящими типами, independent
+native owner и вызовом bridge; plain-EBP constructor profile переиспользован
+без изменения. Пройдены full CFG/replay,391 runtime identity bytes без credit,
+шесть layouts и семь refusals. Original class/VMT20 и callback lifetime ещё
+native; общий checkpoint и source-edit/runtime pending.
+
 ## TX64 once-only program markers — 17 ноября 2026, локально
 
 [Entry-state/marker increment](../decomp/experiments/tx64-command-markers-20261117/README.md)

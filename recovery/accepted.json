@@ -44,6 +44,7 @@
     "decomp/experiments/ds-code-buffer-20261117/proof.json": "decomp/experiments/ds-code-buffer-20261117/verify.py",
     "decomp/experiments/ds-stream-growth-20261117/proof.json": "decomp/experiments/ds-stream-growth-20261117/verify.py",
     "decomp/experiments/ds-token-consumption-20261117/proof.json": "decomp/experiments/ds-token-consumption-20261117/verify.py",
+    "decomp/experiments/ds-watcher-construction-20261117/proof.json": "decomp/experiments/ds-watcher-construction-20261117/verify.py",
     "decomp/experiments/environment-colours-62/edit-demo.json": "decomp/experiments/environment-colours-62/edit_demo.py",
     "decomp/experiments/environment-colours-62/proof.json": "decomp/experiments/environment-colours-62/verify.py",
     "decomp/experiments/fast-behaviours-156/proof.json": "decomp/experiments/fast-behaviours-156/verify.py",
@@ -365,6 +366,7 @@
     "decomp/experiments/ds-code-buffer-20261117/proof.json",
     "decomp/experiments/ds-stream-growth-20261117/proof.json",
     "decomp/experiments/ds-token-consumption-20261117/proof.json",
+    "decomp/experiments/ds-watcher-construction-20261117/proof.json",
     "decomp/experiments/environment-colours-62/edit-demo.json",
     "decomp/experiments/environment-colours-62/proof.json",
     "decomp/experiments/fast-behaviours-156/proof.json",
@@ -55664,6 +55666,25 @@
         ]
       ],
       "va": 5355240
+    },
+    {
+      "indexed_ranges": [
+        [
+          5355260,
+          5355319
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/ds-watcher-construction-20261117/proof.json",
+        "recovered/project.json:set306"
+      ],
+      "ranges": [
+        [
+          5355260,
+          5355319
+        ]
+      ],
+      "va": 5355260
     },
     {
       "indexed_ranges": [
@@ -209662,11 +209683,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.430711670466806,
-    "full_proved_bytes": 1141109,
-    "indexed_bytes": 1121895,
+    "byte_percentage": 37.432680136311255,
+    "full_proved_bytes": 1141168,
+    "indexed_bytes": 1121954,
     "outside_index_bytes": 19214,
-    "unique_bodies": 11045,
-    "unique_indexed_bodies": 10971
+    "unique_bodies": 11046,
+    "unique_indexed_bodies": 10972
   }
 }

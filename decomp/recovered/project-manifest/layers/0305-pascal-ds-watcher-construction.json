@@ -1,0 +1,133 @@
+{
+  "claim": "Exact watcher constructor; original20-byte native class factory, Frame4/Block8/Line12/Column16 and left-to-right three stack arguments, unchanged strict plain-EBP constructor envelope and unique complete77/14/300-byte stock-runtime ABI spans; no source VMT/runtime/data credit; source-edit/runtime pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "DsWatcherConstructionProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "fa1cd9a0574e2ec63c9a7ddecdc7b806cf1b390b561d3af126706f9dfd5ba99f",
+      "file_offset": 1157884,
+      "indexed_bytes": 59,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "99aaefc1f9cf5e02dfd10b0d83f12fb30fdcdb12f08984c7053ffc7c34a86ace",
+        "compiled_va": 4208816,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          5,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          5,
+          7,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "fa1cd9a0574e2ec63c9a7ddecdc7b806cf1b390b561d3af126706f9dfd5ba99f",
+        "native_va": 5355260,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208831,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 5355275,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e191eeff",
+            "native_target": 4212972,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208871,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 5355315,
+            "offset": 39,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204876,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1b92eeff",
+            "native_target": 4213060,
+            "offset": 41,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 59
+      },
+      "map_symbol": "DsWatcherConstruction.TWatcherFactory.CreateWatcher",
+      "name": "TWatcherFactory.CreateWatcher",
+      "size": 59,
+      "unit": "DsWatcherConstruction",
+      "va": 5355260
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "ds-watcher-construction-20261117",
+  "origin": "recovered_pascal",
+  "output_image": "DsWatcherConstructionProbe.dll",
+  "source_directory": "pascal-ds-watcher-construction",
+  "sources": [
+    {
+      "path": "pascal-ds-watcher-construction/DsWatcherConstruction.pas",
+      "sha256": "d4ed9781a62810528aa76081aa736fe37badfef9d6c1bc2a90fcfe29baa3ea06"
+    },
+    {
+      "path": "pascal-ds-watcher-construction/DsWatcherConstructionProbe.dpr",
+      "sha256": "fbf8b58b66fff713ea8b825aa1773b9f74125f6b908004f1a7f9819f16db49e8"
+    },
+    {
+      "path": "pascal-ds-watcher-construction/WatcherConstructionLayout.pas",
+      "sha256": "44e33d1c65266ea00d4b3d6f39e04ac5636493a0189ab2648b786b2dec4dac05"
+    }
+  ],
+  "unit_directories": []
+}

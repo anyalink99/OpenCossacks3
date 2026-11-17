@@ -3,7 +3,7 @@
     "path": "project-manifest/base.json",
     "sha256": "1b206142575a7c6bcc24bf1d0bb625643d30b10fa7b1f28cd3d35f9c2ee72b12"
   },
-  "expanded_sha256": "51020f2e2e47caa3346921cbc4505073fedb604ff92313b2c3db96521c3c1b2e",
+  "expanded_sha256": "d8d6611e815ec8d25d266a5616f3138aba6b2d844b5c53f686fc4d4f66e0ebd5",
   "format": "cossacks-project-manifest-v1",
   "pascal": {
     "path": "project-manifest/layers/base-pascal.json",
@@ -1229,6 +1229,10 @@
     {
       "path": "project-manifest/layers/0304-pascal-tx64-command-markers.json",
       "sha256": "208ceaa61e7be5b0b3a41ca2ed1cdfa027166a2df3a5defbf778b123fa9f9859"
+    },
+    {
+      "path": "project-manifest/layers/0305-pascal-ds-watcher-construction.json",
+      "sha256": "959565b90b5620d8353757850da3567a7a9627f28a0de7ccdedd8cb55a48ff76"
     }
   ]
 }

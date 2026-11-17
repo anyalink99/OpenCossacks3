@@ -1,0 +1,99 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "bridge_abi_witness": {
+    "graph": {
+      "constructor_helpers": null,
+      "end": 5361859,
+      "frames": [
+        {
+          "cleanup": 5361825,
+          "continuation": 5361852,
+          "handler": 5361845,
+          "registration": 5361693,
+          "unlink": 5361812
+        },
+        {
+          "cleanup": 5361796,
+          "continuation": 5361812,
+          "handler": 5361805,
+          "registration": 5361750,
+          "unlink": 5361783
+        }
+      ],
+      "fs_instructions": [
+        5361701,
+        5361704,
+        5361758,
+        5361761,
+        5361788,
+        5361817
+      ],
+      "profile": "d7-map-scalar-result-finally-bounds-v1",
+      "upper_bound": 5361860
+    },
+    "native": "558bec6a006a006a00538b5d0833c05568b5d0510064ff306489208d45f8e8b5e6ffff837df800745b8b450c508b4510508b4514508bcbb201a108b65100e8a9e6ffff8945fc33c055688dd0510064ff306489208d45f4e87ce6ffff8b45f48b55fc8b08ff511033c05a59596489106894d051008b45fce8e874eeffc3e98a7ceeffebf033c05a595964891068bcd051008d45f48b1564b65100b902000000e8bc91eeffc3e9627ceeffebe55b8be55dc21000",
+    "return_pop_bytes": 16,
+    "size": 179,
+    "source_credit": 0,
+    "stack_argument_offsets": [
+      8,
+      12,
+      16,
+      20
+    ],
+    "va": 5361680
+  },
+  "class_cells": [
+    {
+      "cell": 5355016,
+      "class_name": "TDSWatcher",
+      "extent": 20,
+      "vmt": 5355092
+    }
+  ],
+  "entry_witness": {
+    "bytes": "e8a9e6ffff",
+    "caller": 5361680,
+    "site": 5361742
+  },
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "indexed_chunks": [
+    {
+      "end": 5355319,
+      "start": 5355260
+    }
+  ],
+  "native": "558bec84d2740883c4f0e8e191eeff8948088b4d108948048b4d0c89480c8b4d0889481084d2740fe81b92eeff648f050000000083c40c5dc20c00",
+  "native_calls": [
+    {
+      "bytes": "e8e191eeff",
+      "native_va": 4212972,
+      "prefix_sha256": "d9d5eef12cba4b1fa186dfdb447fb1c6d4a647a5b3b57501661c396b1ce48415",
+      "prefix_size": 8,
+      "site": 5355270,
+      "symbol": "System.@ClassCreate"
+    },
+    {
+      "bytes": "e81b92eeff",
+      "native_va": 4213060,
+      "prefix_sha256": "627a06ad0dc3b12efb23dbdbb7da46cb16c0d1780db584bf15536092cfc50498",
+      "prefix_size": 8,
+      "site": 5355300,
+      "symbol": "System.@AfterConstruction"
+    }
+  ],
+  "native_graph": {
+    "afterconstruction": 4213060,
+    "allocation_guard": 5355263,
+    "classcreate": 4212972,
+    "end": 5355319,
+    "entry": 5355260,
+    "fs_unlink": 5355305,
+    "kind": "d7_plain_ebp_constructor_cleanup",
+    "prologue": "558bec",
+    "saved_flag": "84d2"
+  },
+  "reason": "Indexed independent 59-byte owner; direct call from complete separately bounded 179-byte debug bridge; original class cell/VMT20 and actual constructor stores. Bridge and runtime ABI identities earn zero source credit.",
+  "size": 59,
+  "va": 5355260
+}
