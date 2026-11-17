@@ -1,0 +1,136 @@
+{
+  "accepted_full_bytes_per_hour": 98.99469590702755,
+  "attempts": {
+    "0042EDAC": [
+      {
+        "outcome": "refused",
+        "reason": "compiler-source-path-forward-slashes"
+      },
+      {
+        "outcome": "refused",
+        "reason": "layout-fixture-padding-assertion"
+      },
+      {
+        "outcome": "match",
+        "reason": ""
+      }
+    ],
+    "0042EDC8": [
+      {
+        "outcome": "refused",
+        "reason": "compiler-source-path-forward-slashes"
+      },
+      {
+        "outcome": "refused",
+        "reason": "layout-fixture-padding-assertion"
+      },
+      {
+        "outcome": "match",
+        "reason": ""
+      }
+    ]
+  },
+  "baseline_ledger_sha256": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d",
+  "batch_scope": {
+    "selected_accepted_bodies": 2,
+    "selected_accepted_full_bytes": 52,
+    "selected_installed_bodies": 2,
+    "selected_installed_full_bytes": 52,
+    "unselected_accepted_bodies": 0,
+    "unselected_accepted_full_bytes": 0
+  },
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "candidate_metrics": {
+    "accepted_selected": 2,
+    "attempts": 6,
+    "deferred": 0,
+    "reported_matches": 2,
+    "selected": 2,
+    "selected_acceptance_rate": 1.0
+  },
+  "candidates": {
+    "0042EDAC": {
+      "abi": "event-layout-pending",
+      "boundary": "frozen-index",
+      "family": "Classes.TBasicAction",
+      "source": "decomp/recovered/pascal-fast-classes-103/Classes.pas"
+    },
+    "0042EDC8": {
+      "abi": "event-layout-pending",
+      "boundary": "frozen-index",
+      "family": "Classes.TBasicAction",
+      "source": "decomp/recovered/pascal-fast-classes-103/Classes.pas"
+    }
+  },
+  "change": "evidence-first-batch-selection",
+  "checkpoint_evidence_sha256": "206efc5494d5dd2ea0105f74460b719b066da70917505c7c10c453387420afc6",
+  "dependencies": {},
+  "ended": "2026-11-17T22:27:37.522719+00:00",
+  "environment": {
+    "compiler_profile": "delphi7-pinned",
+    "machine": "study-host",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "python": "3.10.22",
+    "start_head": "234f3f00ef6af1abe0d7b075299f07275b857046"
+  },
+  "execution_mode": "fresh",
+  "family": "Classes.TBasicAction",
+  "final_ledger_sha256": "8c0049acb9ee6b333b0ff2fa46c56b2278ca5d10b6d4dca7005fa4ead13bf2b8",
+  "finished": true,
+  "frozen_final_ledger": true,
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "interrupted_runs": [],
+  "ledger": {
+    "accepted_bodies": 2,
+    "accepted_full_bytes": 52,
+    "accepted_indexed_bytes": 52,
+    "added_vas": [
+      "0042EDAC",
+      "0042EDC8"
+    ],
+    "installed_bodies": 2,
+    "installed_full_bytes": 52
+  },
+  "measurement_code_sha256": "215483a30f35c9c51ae84e5985fcefe2f2f50a3878555e2be9b398d1d9dbc5c6",
+  "name": "action-dispatch-connected-batch",
+  "note": "Code-ledger observations, not acceptance or whole-image source accounting. Candidate membership is declared, not proof of exclusive authorship. Legacy reports may use a live final ledger. Evidence hashes are references, not validation.",
+  "observation": "detailed",
+  "operations": {
+    "proof": {
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "count": 3,
+      "failed": 2,
+      "seconds": 41.370389499999874
+    }
+  },
+  "readiness": {
+    "cpu-fixture": {
+      "evidence_sha256": null,
+      "status": "pending"
+    },
+    "engine-runtime": {
+      "evidence_sha256": null,
+      "status": "pending"
+    },
+    "source-edit": {
+      "evidence_sha256": null,
+      "status": "pending"
+    }
+  },
+  "schema": 2,
+  "selected_installed_full_bytes_per_hour": 98.99469590702755,
+  "stage_seconds": {
+    "proof": 201.28892499999998,
+    "select": 2.386633,
+    "source": 142.444424
+  },
+  "started": "2026-11-17T21:56:06.512314+00:00",
+  "unobserved_seconds": 1544.8904229999998,
+  "usage": {},
+  "va_seconds": {},
+  "variant": "compact-v2",
+  "wall_seconds": 1891.010405,
+  "workers": 1,
+  "workload": "action-execute-update"
+}

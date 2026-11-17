@@ -1,5 +1,9 @@
 # Connected action-dispatch recovery batch
 
+**Completed locally:** the [final measured result and implementation decision](../action-dispatch-results-20261118/README.md)
+records the successful fresh proof, 164 tooling tests and byte-exact full EXE
+checkpoint, including the failed trials and timing limitations.
+
 This batch recovers and locally installs two official Delphi 7 `TBasicAction`
 methods: Execute at `0x0042EDAC` and Update at `0x0042EDC8`, **52 unique source
 bytes**. Native ownership was already established by the frozen index; both entries

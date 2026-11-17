@@ -1,0 +1,390 @@
+{
+  "checkpoint": {
+    "canonical_build_seconds": 238.6575627000002,
+    "canonical_cache_events": {
+      "assembly:miss": {
+        "count": 83,
+        "seconds": 47.730705499998294
+      },
+      "compile:fresh": {
+        "count": 1,
+        "seconds": 0
+      },
+      "compile:hit": {
+        "count": 34,
+        "seconds": 0.27578579999681097
+      },
+      "compile:miss": {
+        "count": 279,
+        "seconds": 100.44402500000069
+      }
+    },
+    "historical": {
+      "historical_scripts_executed": false,
+      "mode": "accepted-input-preservation",
+      "preserved_verifier_count": 256
+    },
+    "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "image_size": 5768048,
+    "passed": true,
+    "policy": "validation-tooling-124",
+    "raw_execution_sha256": "f3c3f420694b3c9dc7e6c04d448c388e3d33ca2ef4d464826f1762788dbfffe3",
+    "raw_guard_receipt_sha256": "206efc5494d5dd2ea0105f74460b719b066da70917505c7c10c453387420afc6",
+    "route": "process123",
+    "runtime_tested": false,
+    "tooling_migration": {
+      "historical_pin_manifests": 269,
+      "inventory_sha256": "b4d3d1ef701d262ed6ba674a6c7c7957bb4f2d020c6ae03a85db5cfbfb7d94c0",
+      "reviewed_files": 17,
+      "schema": 124
+    },
+    "whole_file_byte_exact": true,
+    "workers": 2
+  },
+  "checkpoint_spans": [
+    {
+      "passed": true,
+      "phase": "metadata_and_pins_preflight",
+      "seconds": 32.23341099999925
+    },
+    {
+      "passed": true,
+      "phase": "deep_relative_dcc_smoke",
+      "seconds": 0.058654399999795714
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.8521208000001934
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 55.04565460000049
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 1.3357252000005246
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.15919279999980063
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.11553129999992962
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.1658943000002182
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.14473920000091312
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.12161419999938516
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.13604300000042713
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.24271529999896302
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 1.6512775999999576
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.19585759999972652
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 1.2947010999996564
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.3951937000001635
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.3468278000000282
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.10498010000083013
+    },
+    {
+      "passed": true,
+      "phase": "tooling_test",
+      "seconds": 0.8750478000001749
+    },
+    {
+      "passed": true,
+      "phase": "runtime_environment_hash",
+      "seconds": 1.1696639000001596
+    },
+    {
+      "passed": true,
+      "phase": "parent_snapshot_hash",
+      "seconds": 7.1488062999997055
+    },
+    {
+      "passed": true,
+      "phase": "worker_create",
+      "seconds": 15.929792799999632
+    },
+    {
+      "passed": true,
+      "phase": "worker_setup",
+      "seconds": 5.098923300000024
+    },
+    {
+      "passed": true,
+      "phase": "worker_inputs_before",
+      "seconds": 7.097934400000668
+    },
+    {
+      "passed": true,
+      "phase": "proof_process",
+      "seconds": 6.182926299999963
+    },
+    {
+      "passed": true,
+      "phase": "worker_inputs_after",
+      "seconds": 6.913212699999349
+    },
+    {
+      "passed": true,
+      "phase": "artifact_archive",
+      "seconds": 0.6530801000008069
+    },
+    {
+      "passed": true,
+      "phase": "parent_snapshot_after",
+      "seconds": 7.0904759999993985
+    },
+    {
+      "passed": true,
+      "phase": "canonical_whole_exe",
+      "seconds": 239.61629320000065
+    },
+    {
+      "passed": true,
+      "phase": "ledger",
+      "seconds": 7.666661299997941
+    },
+    {
+      "passed": true,
+      "phase": "final_input_audit",
+      "seconds": 31.584828999999445
+    }
+  ],
+  "checkpoint_trials": [
+    {
+      "exit_code": 1,
+      "head": "a9aa56f2f1bd766ad948d38cf728a20cb443f95c",
+      "receipt_sha256": "beca0fbdc877dcc39cf392daf2304c39a58b084c7f9cf0a697bc38fa04b05465",
+      "seconds": 57.2343450999997
+    },
+    {
+      "exit_code": 1,
+      "head": "86a875cc7cc136fa9a142e5a5922ece608b9f382",
+      "receipt_sha256": "401e2590df0b4b5538bf0266b2bdfc8e93ab0780d1c6177506bffb60d8841db1",
+      "seconds": 57.24434569999903
+    },
+    {
+      "exit_code": 1,
+      "head": "2046931927c651e09a25f5fb7f878f7760c4b2c5",
+      "receipt_sha256": "ea79cd2670c4ef0bdb0f241147c5016c252a0a667efd4742db6ea38da7ddcb84",
+      "seconds": 65.18226759999925
+    },
+    {
+      "exit_code": 0,
+      "head": "923d0d5c49445a19bc55adec3270576d7637bc3f",
+      "receipt_sha256": "72df31b2c53f643846499e66a9dbfacedf5fa165a528298724b0f706e185600d",
+      "seconds": 471.0461240000004
+    }
+  ],
+  "first_success": {
+    "compiler_seconds": 0.11057439999967755,
+    "proof_seconds": 0.2604191999998875
+  },
+  "limitations": [
+    "One newly recovered batch, no comparable old-toolchain recovery control.",
+    "Elapsed session includes harness construction and checkpoint compatibility repairs.",
+    "Long journal gaps remain unobserved; phase labels are not active CPU time.",
+    "Source-edit, CPU fixture and engine runtime are pending.",
+    "Checkpoint covers source_head; later result documents do not change installed executable inputs."
+  ],
+  "new_proofs": [
+    {
+      "artifact_hashes": {
+        ".local/action-dispatch-20261117/proof-i69txu0j/pascal-action-dispatch/ActionDispatch.dpr": "350dc9697881adb6aceabd70d6c47f50e37b40754669f9038dc58835ec792296",
+        ".local/action-dispatch-20261117/proof-i69txu0j/pascal-action-dispatch/build/ActionDispatch.dll": "180af631fabda8084535fb7f635d6a2b0c835f55f3a81f3fce4a9ee203045b34",
+        ".local/action-dispatch-20261117/proof-i69txu0j/pascal-action-dispatch/build/ActionDispatch.map": "46c20eb14d76814974eb8d42d0c8d53b0e9a7f842f594d00a8b8730a6e710367",
+        ".local/action-dispatch-20261117/proof-i69txu0j/pascal-action-dispatch/build/compiler.log": "914de776fd073cc33901d55cfa6d8fcc19834164e70b926b20f74e751b8835de",
+        ".local/action-dispatch-20261117/proof-i69txu0j/pascal-fast-classes-103/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+        ".local/action-dispatch-20261117/proof-i69txu0j/pascal-fast-classes-103/RTLProbe103.dpr": "a04d1159ae9a3817b9d154e944912943f22c4a866c245ac84647322b81507a33",
+        "decomp/experiments/action-dispatch-20261117/proof.json": "7d63071e6e2c500f12bc5a023ee311d4c01f3f198e6c305d74db119c9daa35cd"
+      },
+      "cache_eligible": true,
+      "certificate_key": "fc383fe77a732e6a1989c16246ebd2401bf2a3539eaf8e6067fd661e4b5e6fd0",
+      "execution_mode": "fresh",
+      "freshly_executed": true,
+      "head": "923d0d5c49445a19bc55adec3270576d7637bc3f",
+      "proof_inputs": {
+        "count": 57,
+        "manifest": "decomp/experiments/action-dispatch-20261117/validation-inputs.json",
+        "sha256": "1161812565d9e034db38cf89c8484e560a5b1892ad179a979cc36aaa8c5c3d80"
+      },
+      "script": "decomp/experiments/action-dispatch-20261117/validate.py"
+    }
+  ],
+  "producer_archives": [
+    {
+      "archive": "proof-l6z8t5ik",
+      "files": {}
+    },
+    {
+      "archive": "proof-lbg8ng4r",
+      "files": {}
+    },
+    {
+      "archive": "proof-n0m36hwi",
+      "files": {}
+    }
+  ],
+  "remote_base": "0156ba19f8e55f2a05dbb1aed288a2df50e561fb",
+  "schema": 1,
+  "source_delta": {
+    "bodies": 2,
+    "indexed_bytes": 52,
+    "installed_bytes": 52,
+    "outside_index_bytes": 0
+  },
+  "source_head": "923d0d5c49445a19bc55adec3270576d7637bc3f",
+  "tooling_suites": [
+    {
+      "raw_log_sha256": "a50a39f9f1ea10f3312cc9b64c2f00bd6e6951eb02c4ff39da9795ee3f076d47",
+      "seconds": 0.02,
+      "suite": "test_baseline",
+      "tests": 6
+    },
+    {
+      "raw_log_sha256": "626bfc0a73c6a9138e19fcd6023ca004031eb1ede2ba42731f939f5dba7dc4c7",
+      "seconds": 0.131,
+      "suite": "test_candidate_evidence",
+      "tests": 21
+    },
+    {
+      "raw_log_sha256": "020db729cd5b8a958a3c27ae609fc37271dc0cf38c35609786ec01203e37ce92",
+      "seconds": 0.017,
+      "suite": "test_catalog",
+      "tests": 8
+    },
+    {
+      "raw_log_sha256": "ea27b6d70a8c9558f0aac22313a5df2e4deea31e3188906d80bae6ced4ccbb6e",
+      "seconds": 0.012,
+      "suite": "test_migration",
+      "tests": 5
+    },
+    {
+      "raw_log_sha256": "d49242bb9aa5da144ccbfaba8fcd9e5df77c79d2d73c4573a217a47e92655282",
+      "seconds": 1.548,
+      "suite": "test_native_catalog_cli",
+      "tests": 4
+    },
+    {
+      "raw_log_sha256": "eea0b50d02d9c812c266bda64e20ba136cdbaeb98e3b8fb3756368fcbb5f3740",
+      "seconds": 0.059,
+      "suite": "test_paths",
+      "tests": 9
+    },
+    {
+      "raw_log_sha256": "47e4c31ba8debae5b20c5a72ca80e5033ca4318d07def7b56318219d6e894435",
+      "seconds": 0.782,
+      "suite": "test_process",
+      "tests": 18
+    },
+    {
+      "raw_log_sha256": "f3cd586f1b06647e117a5ad66744a6d22b8455cbfc70fa7712a67c1a10a2edb4",
+      "seconds": 0.676,
+      "suite": "test_project_manifest",
+      "tests": 9
+    },
+    {
+      "raw_log_sha256": "936bc311d23aa73ba756e3e0f1cba1d1313d7163ea3c7ab3e71e075c32cbe902",
+      "seconds": 0.061,
+      "suite": "test_proof_diagnostics",
+      "tests": 18
+    },
+    {
+      "raw_log_sha256": "c08fdb280d74efbd2b15590e83e6fb04235e37c45ae0673b78488e8956be7529",
+      "seconds": 1.143,
+      "suite": "test_recovery_attempt",
+      "tests": 14
+    },
+    {
+      "raw_log_sha256": "ee48ba8ca9f4259dad5469ad45e1abde309a9f359427089481d6b70ae7e196a5",
+      "seconds": 54.961,
+      "suite": "test_recovery_coordination",
+      "tests": 12
+    },
+    {
+      "raw_log_sha256": "76e89bb63a87ee02f1938b60d06eeda685e12982b545314f236ae1ba4e195afd",
+      "seconds": 0.276,
+      "suite": "test_recovery_investigation",
+      "tests": 8
+    },
+    {
+      "raw_log_sha256": "a2855f6eb6d8ba7e39a4b350c7812fc940a8ff11fbc6619f6f8b8ee3d2484175",
+      "seconds": 0.227,
+      "suite": "test_recovery_measure",
+      "tests": 13
+    },
+    {
+      "raw_log_sha256": "3c869f2919143fd565728cb19c773b57937ecb5566c91493a5cdbe12ad28111c",
+      "seconds": 1.253,
+      "suite": "test_recovery_preflight",
+      "tests": 5
+    },
+    {
+      "raw_log_sha256": "a50a39f9f1ea10f3312cc9b64c2f00bd6e6951eb02c4ff39da9795ee3f076d47",
+      "seconds": 0.02,
+      "suite": "test_recovery_setup",
+      "tests": 6
+    },
+    {
+      "raw_log_sha256": "88fe21e73646ffed058842fde392bc591baa421e1741cc6c97211a0db52fd647",
+      "seconds": 0.005,
+      "suite": "test_recovery_transport",
+      "tests": 5
+    },
+    {
+      "raw_log_sha256": "fa9f1b21bb973b56b34fb351b42f0d0ba2a8f488212b34ef940fa03314df4884",
+      "seconds": 0.055,
+      "suite": "test_runner",
+      "tests": 3
+    }
+  ],
+  "total_tests": 164
+}

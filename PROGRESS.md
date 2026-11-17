@@ -8,7 +8,8 @@ Ledger: 11 063 тела /1 142 658 полных байт; 1 122 641 indexed и20
 proofs выполнены. Оба метода используют существующие native entry points;
 метаданные класса и lifetime callback-получателей остаются original boundaries.
 Source-edit, CPU fixture и engine-runtime этой пары pending; подсистема не завершена.
-Полный EXE подтверждается отдельным guarded checkpoint, не одной записью ledger.
+Полный EXE прошёл guarded checkpoint на `923d0d5c`: побайтное совпадение всего
+образа, свежий proof пары и164 tooling tests. [Итоги и измерения](decomp/experiments/action-dispatch-results-20261118/README.md).
 [Измеряемая партия и выбранная следующая оптимизация](decomp/experiments/action-dispatch-20261117/README.md).
 
 17 ноября, опубликованный этап ds/TDS и TX64 (`6ab2d40a`): установлены ещё
