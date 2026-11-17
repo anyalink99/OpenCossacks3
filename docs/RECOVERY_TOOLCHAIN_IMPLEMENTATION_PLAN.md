@@ -92,6 +92,7 @@ archive lacks enough evidence to classify a difference, say what is missing.
 | Noncontiguous body or exception handler | Retain all independently established chunks and exceptional flow |
 | Ambiguous symbol or unresolved relocation | Retain alternatives; do not synthesize an accepted binding |
 | Missing/stale native, MAP or compiler output | Refuse a complete comparison and identify the missing/stale input |
+| Conflicting `.cfg`/IDE settings or source/DCU candidates | Show each origin and the actual resolution if recorded; otherwise retain uncertainty instead of guessing effective compiler settings |
 
 The [LEGIE report](LEGIE_TOOLCHAIN_RESEARCH.md) supplies concrete examples for
 the first three cases. Additional cases are implementation validation work, not
@@ -120,6 +121,12 @@ native target plus interior offset, target owner, installed implementation or
 original dependency, and evidence status. Include imports, VMT/RTTI, constants,
 data and initialization. Report an unresolved indirect call explicitly; do not
 count it as a closed edge. Keep per-body proof and cross-module inventory separate.
+
+For a VCL family, include form-resource ownership, component classes, event-to-method
+bindings and form creation/lifetime order. The SA-MP assessment supplies mixed text
+and prefixed binary DFM examples. Decode through a format-aware resource reader;
+a text search or a TPF0 signature alone does not establish the form graph. Keep
+inherited or unresolved event targets distinct from independently proved methods.
 
 Select one real conflict before changing code. For a type change, measure
 declaration-only effects first, then replace one view. For a binding change,

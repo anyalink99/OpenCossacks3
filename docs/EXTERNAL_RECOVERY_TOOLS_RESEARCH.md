@@ -1,7 +1,8 @@
 # External recovery tools assessment
 
 Assessment date: 17 November 2026. Cossacks reference: `ed887f1f`, with production
-tooling from `81f0c940`. This is source inspection of six repository snapshots,
+tooling from `81f0c940`. The subsequent SA-MP assessment compares with Cossacks
+`2b6e839d`. This is source inspection of seven repository snapshots,
 not a reproduction of their builds or a measured Cossacks speedup. No external
 tool was installed or executed for this assessment.
 
@@ -23,6 +24,7 @@ Paths in the findings refer to the corresponding snapshot in this table.
 | decompify, described as decomp.wtf in its README | `575b4a30ed481ff5497dfb9ce4f599368a95a04a` | `src/decompnet/network.py`, `server.py`, `scoring.py`, `compiler.py` in that directory |
 | awesome-rea | `1712648131aa0744f528365b99c1453e7ca56d8a` | `README.md`, `categories/` |
 | Byte Tactics | `7538b9bbea2ebc581ab41e8a1c3c9e5991604c38` | `tools/linkcheck.py`, `globals.py`, `linkcmp.py`, `place.py`, `ctx.py`; `docs/unit-header-measurement.md` |
+| SA-MP-dashr | `e627e41ac2acd739e72e6bbea6cebb0b7e236f44` | `exgui/samp.cfg`, `samp.dof`, `samp.dpr`, Pascal/DFM files; `saco/game/address.h`, `camera.cpp`, `scripting.h` |
 
 ## IDR: extend the evidence already available
 
@@ -200,6 +202,100 @@ boundary, original-image dependence, source provenance, reproducible artifacts,
 maintenance status and measured end-to-end cost. Reports about AI throughput on
 other targets require inspection of their original evidence before extrapolation.
 There is no direct Cossacks tool to install from this directory.
+
+## SA-MP-dashr: useful Delphi integration cases
+
+This assessment used a sparse source checkout and the complete tracked-path
+inventory. Game assets, executable inputs and IDA databases were not inspected;
+no build, game execution or native comparison was performed. The README describes
+an ongoing matching decompilation of SA-MP 0.3.7, with several components marked
+complete and others incomplete. Build instructions remain TODO. Those statuses
+are upstream claims, not reproduced evidence.
+
+### Conflicting project settings and source/DCU pairs
+
+A static comparison found two conflicting Boolean compiler settings:
+
+| Setting | `exgui/samp.cfg` | `exgui/samp.dof`, Compiler section |
+| --- | --- | --- |
+| Optimization | `-$O-` | `O=1` |
+| Overflow checking | `-$Q+` | `Q=0` |
+
+This establishes configuration disagreement, not which settings produced any
+historical executable. Effective behavior depends on the invoked build route,
+ordered arguments/configuration and source directives. For example,
+`exgui/FindSort.pas` also contains its own `{$R+}` directive. The source tree has
+four Pascal/DCU pairs: `FindSort`, `GIFImage`, `hh` and `unit_webrunform`.
+The assessment did not establish which copies an actual build resolves.
+
+Refine roadmap item 4 with an effective-settings report: distinguish IDE metadata,
+compiler configuration, ordered command-line options and unit-local directives;
+record the resolved source/DCU and compiler identity. Use the contradictory O/Q
+settings as a regression case for reporting uncertainty, not as a Cossacks profile
+to copy. Item 5's ordered-switch work remains separate from establishing all
+configuration-source precedence.
+
+### PACKAGEINFO and form resources are separate obligations
+
+The README specifically reports that the mostly decompiled Delphi launcher does
+not match because of PACKAGEINFO. No repair or verified matching pipeline was
+found. This supports the existing distinction between recovered function bodies
+and reconstructed whole-image metadata; it does not provide a new linker solution.
+
+Cossacks already has PACKAGEINFO parsing in
+[`native/resources.rs`](../decomp/toolchain/native/resources.rs), and section,
+resource and startup diagnostics in
+[`inspect/layout.rs`](../decomp/toolchain/inspect/layout.rs). The latter explicitly
+keeps anonymous zero startup rows unresolved rather than deriving their identities
+from PACKAGEINFO order. Reuse these facilities for items 8 and 10 before building
+another metadata analyzer.
+
+The launcher has ten DFM files: four begin as text forms and six contain binary
+TPF0 streams after an initial prefix, at observed offsets 17-29. A leading-magic
+check or text-only event scan would miss these binary forms. These observations
+come from inspecting headers, not from a complete DFM parse. The Pascal units
+reference form resources with `{$R *.dfm}`, and the project declares an explicit
+form creation sequence.
+
+For a selected VCL module, extend the dependency view through form resource,
+component class, event name, independently resolved method and creation/lifetime
+order. Cossacks already exposes form properties through
+[`c3metadata.rs`](../decomp/toolchain/c3metadata.rs); the useful increment is joining
+those observations to source and native bindings. Preserve resource envelopes,
+encodings and unresolved/inherited handlers. A matching event name alone does not
+establish a method VA, and resource bytes alone are not an editable source form.
+
+### Native boundaries and declarative command tables
+
+`saco/game/address.h` names engine addresses, including version-specific variants;
+`camera.cpp` combines named script commands with direct inline-assembly calls into
+the original game. This illustrates a useful boundary inventory, but wrapping a
+native operation does not remove its original-image dependency or earn recovered
+source credit. Cossacks items 10 and 24 already require this distinction.
+
+`saco/game/scripting.h` describes commands by opcode and parameter-kind sequence;
+`raknet/SAMPRPC.h` names known RPC identifiers while retaining unknown ones.
+These are examples for items 9 and 22: retain numeric identity, signature, handler,
+caller and unresolved entries together. They are not Cossacks protocol definitions,
+and no shared engine/network-library identity was established in this review.
+Do not substitute a generated signature or varargs wrapper for ABI/handler proof.
+
+### Priority and limits
+
+The full 510-path inventory contained no identified matching scripts, test suite,
+CI configuration or top-level license file. Selected C++ source also contains
+explicit unfinished bodies, such as `CChatWindow::CreateFonts`. The Delphi launcher
+links `EliRT.obj`, with corresponding external declarations in `Main.pas`; that
+object's implementation was not inspected. Several source units have their own
+notices. Source presence, borrowed libraries and prebuilt objects must therefore
+remain separate provenance categories before any proposed copying.
+
+The useful additions are concrete configuration and resource-boundary cases for
+existing roadmap items. They do not justify installing a Windows XP environment,
+adopting the mixed C++/Delphi build, changing Cossacks' pinned compiler, or importing
+SA-MP game code. Prioritize IDR evidence and the Byte Tactics integration audits
+ahead of further SA-MP-specific investigation unless a matching Delphi/VCL problem
+appears in an active Cossacks module. No speedup was measured.
 
 ## Adoption order and validation
 

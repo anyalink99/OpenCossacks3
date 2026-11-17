@@ -16,6 +16,8 @@ findings, measured Cossacks bottlenecks and remaining uncertainties.
 state and string discovery, table recovery and verified matcher counterexamples.
 [External tools research](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md) assesses both IDR
 implementations, objdiff, decompify, awesome-rea and Byte Tactics at pinned revisions.
+It also assesses SA-MP-dashr's conflicting Delphi settings, resource forms and
+explicit native boundaries.
 [Contributor workflow](../CONTRIBUTING.md) remains the operational authority.
 
 [Implementation plan](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md) maps all 24 IDs
@@ -175,6 +177,12 @@ acceptance rules or establish a measured speedup.
 
 ### Extend existing evidence and diagnostics
 
+SA-MP-dashr adds concrete cases to item 4: its Delphi `.cfg` and `.dof` disagree
+on optimization and overflow checking, while Pascal and DCU copies coexist.
+Report configuration origins, effective ordered options, unit-local directives
+and actual source/DCU resolution. Do not infer the active settings from one file
+or copy another project's profile.
+
 For 9 and 19, extend `decomp/toolchain/c3/idr.py` rather than add another basic
 signature matcher. Surface KB argument/type/field evidence and, after validating
 one saved-session format, IDP cross-references and layout observations. Preserve
@@ -218,6 +226,13 @@ references actually resolve. Initially use existing saved artifacts for one
 connected module; do not require a new whole-program linker. A later relocatable
 build needs identity-based comparison of moved targets as well as behavior tests.
 Do not inherit upstream exclusions for local constants, strings or imports.
+
+For VCL modules, join existing form-property metadata to resource ownership,
+component classes, event bindings and creation/lifetime order. Include text forms
+and prefixed binary DFM streams; unresolved/inherited handlers remain explicit.
+Use the existing PACKAGEINFO/startup diagnostics, preserving the distinction
+between package unit order and independently identified startup entries. The
+SA-MP assessment supplies examples, not a solved PACKAGEINFO reconstruction.
 
 For 8 and 17, extend the existing whole-image audit with semantic generator,
 storage owner and remaining original reads per region. Source-generated tables,
