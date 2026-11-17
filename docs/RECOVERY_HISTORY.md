@@ -9,6 +9,19 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## DS nested block lifetime — 17 ноября 2026, локально
+
+[Scope increment](../decomp/experiments/ds-block-scope-20261117/README.md)
+добавил6 тел /341 instruction bytes,204 indexed и137 вне индекса. Native
+VMT roots доказывают constructor92/destructor45; ещё четыре indexed owners
+покрывают typed factory, notification, NewChild и ChildAt. Typed inheritance
+связывает accepted compile-type/list APIs, original class104/list36. Source
+frame allocator теперь получает ChildAt из этой партии. Восемь layouts,
+445 runtime identity bytes без credit, full CFG/replay и семь refusals прошли.
+Ctor factory исправлен по конкретному single-indirection свидетельству;
+harness failures и лишняя неизменная компиляция сохранены в measurement.
+Metadata/RTL/decl builders остаются; общий checkpoint и source-edit/runtime pending.
+
 ## DS watcher construction — 17 ноября 2026, локально
 
 [Constructor increment](../decomp/experiments/ds-watcher-construction-20261117/README.md)
