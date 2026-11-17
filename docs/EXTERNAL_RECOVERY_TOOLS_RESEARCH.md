@@ -402,6 +402,98 @@ provenance remains the stronger starting point.
 bindings. Do not replace the recovery pipeline or infer a measured throughput
 gain from source completeness, assertion counts or upstream playability claims.
 
+## REA issues: metadata use and saved analysis
+
+Assessed on 17 November 2026 against Cossacks `de7e251e`. Issue status was checked
+through the GitHub API; selected implementation source was inspected. No REA or
+Ghidra execution was performed for this review.
+
+### Issue 2811: exploit metadata we already extract
+
+[Issue 2811](https://github.com/morluto/rea/issues/2811) remains open. It proposes
+static Delphi class inheritance, published methods/fields and Ghidra name seeds
+with layout/address provenance. A contributor reports external-parser seed import;
+that is not a delivered REA parser or a result reproduced on Cossacks. The related
+[form-decoding proposal](https://github.com/morluto/rea/issues/2810) supplies the
+other half of event-to-handler navigation.
+
+Cossacks already implements much of this extraction in
+[`c3metadata.rs`](../decomp/toolchain/c3metadata.rs), backed by pinned `undelphi`.
+It exports parents, published methods/fields, virtual/dynamic methods, properties,
+managed fields and form trees. Saved `delphi_metadata.json` contains 1,308 classes,
+14 forms, 202 published-method records and 319 field records. Its 28,205 entrypoint
+facts collapse to 7,008 unique addresses in `metadata_links.json`; 798 addresses
+retain ambiguous candidate units. These are saved observations, not fresh
+extraction, completeness claims or recovered source. Both artifacts' input
+identities agree with the project target pin.
+
+[`metadata_links.py`](../decomp/toolchain/c3/metadata_links.py) already preserves
+shared/inherited ambiguity but joins against the historical native index.
+[`inspect/vmt.rs`](../decomp/toolchain/inspect/vmt.rs) exposes ancestry and bounded
+virtual-slot inspection. Another basic VMT scanner would duplicate existing work.
+The useful increments for items 7, 9, 10, 20 and 23 are:
+
+- Join saved metadata to the current v2 catalog, retaining off-index addresses,
+  unresolved ownership and aliases.
+- Preview name projection into an owned Ghidra copy; preserve manual annotations
+  and all names for shared addresses. A seed establishes neither body extent nor
+  ownership.
+- Link one form component/event through its declaring or inherited method to a
+  candidate code address. Static wiring does not prove runtime control flow or
+  exclude dynamic reassignment.
+- Expose record locations, explicit layout profiles, typed property values and
+  decode limitations. Current form properties use `value_debug`; the saved
+  compiler field is null. Do not infer a compiler profile from familiar VMT
+  offsets or silently treat Delphi versions alike.
+
+Start with one saved form/class family and a read-only evidence packet. Validate
+shared targets, inherited handlers, name conflicts and missing ownership. When
+extending parsing, add bounded malformed-record and unsupported-layout cases.
+No whole-image reanalysis is needed merely to measure better navigation.
+
+### Issue 1048: reuse exists; verified provenance is the useful increment
+
+[Issue 1048](https://github.com/morluto/rea/issues/1048) is closed through
+[PR 7236](https://github.com/morluto/rea/pull/7236), merged on 26 October 2026.
+Selected source was inspected at feature head
+`bfd33f571e64438e399b159c675808d78d765208`; merge identity is
+`19447516a4bdbc9437d112ebd3f12a5fd062db83`.
+
+The implementation fingerprints/copies the selected project into owned storage,
+checks copied identity and the recorded imported binary hash, and opens it with
+`-process -noanalysis -readOnly`. It distinguishes database readiness from unknown
+original analysis completeness/settings. Reported Linux timings are not Cossacks
+benchmarks. Windows existing-project mode is unsupported in the reviewed
+implementation, so this is an architectural reference for our Windows workflow.
+Relevant source:
+[`GhidraProjectSnapshot.ts`](https://github.com/morluto/rea/blob/bfd33f571e64438e399b159c675808d78d765208/src/ghidra/GhidraProjectSnapshot.ts),
+[`GhidraLauncher.ts`](https://github.com/morluto/rea/blob/bfd33f571e64438e399b159c675808d78d765208/src/ghidra/GhidraLauncher.ts),
+[`ReaGhidraBridge.java`](https://github.com/morluto/rea/blob/bfd33f571e64438e399b159c675808d78d765208/bridge/ghidra/ReaGhidraBridge.java).
+
+Our [setup](../tools/recovery_setup.py) already preserves existing projects without
+reimport/reanalysis. [`inventory.py`](../decomp/toolchain/c3/inventory.py) already
+uses read-only, no-analysis processing, and
+[`ExportNativeSnapshot.py`](../decomp/toolchain/adapters/ghidra/ExportNativeSnapshot.py)
+checks the recorded executable hash against the requested pin. Import-once is
+therefore existing functionality, not a new optimization to claim.
+
+For items 7, 9, 12 and 13, first assess remaining provenance gaps: database content
+identity, selected program, Ghidra version, analyzer/seed inputs, observed analysis
+stage and unknowns. Use a quiescent owned copy where isolation is needed; copying
+an actively changing database is not a consistent snapshot. Separate editable
+annotation sessions from immutable evidence. A recorded import hash alone does
+not establish unchanged program bytes or analysis state after database edits.
+
+A bounded pilot should reject wrong binary/program selection, detect changed
+database content, preserve the source project and retain unknown completion.
+Measure preparation, copy/hash, open and query costs separately on the same saved
+Cossacks task. An analysis database or result cache does not replace fresh
+Pascal/MAP/CFG proof or justify proof reuse without complete dependencies.
+
+**Decision:** prioritize existing metadata in the evidence packet and name preview;
+refine database provenance when a concrete gap is established. Neither issue
+warrants a new tool installation, full analysis or recovery credit by itself.
+
 ## Adoption order and validation
 
 1. Extend the existing IDR evidence reader and candidate packet on one bounded

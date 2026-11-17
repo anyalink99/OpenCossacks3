@@ -20,6 +20,8 @@ It also assesses SA-MP-dashr's conflicting Delphi settings, resource forms and
 explicit native boundaries.
 The separate SA-MP 0.3.DL-R1 assessment adds consumer layout contracts, explicit
 unknown native entries, per-file compiler settings and shared tool backends.
+The REA issue review distinguishes existing metadata extraction and saved Ghidra
+reuse from remaining name-projection and database-provenance work.
 [Contributor workflow](../CONTRIBUTING.md) remains the operational authority.
 
 [Implementation plan](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md) maps all 24 IDs
@@ -146,6 +148,19 @@ Qualify addresses by binary/module and kind (VA, RVA or file offset), retaining
 the conversion basis. Source adapters and inline helpers may have no established
 native entry; do not invent addresses or credit for them.
 Search should reuse saved analysis; it must not silently reanalyze the whole image.
+
+REA issue 2811 reinforces using our existing `delphi_metadata.json` and metadata
+links first. Join them to the current catalog, retaining shared/inherited aliases,
+and pilot one form-event-to-method query. Add typed property values, record offsets
+and explicit layout/unknown-profile evidence where needed. Item 7 should preview
+name seeds with provenance on an owned database copy; a label establishes neither
+a complete native body nor source credit.
+
+REA issue 1048's import-once behavior already exists in our saved-project route.
+For items 7, 9, 12 and 13, assess database content identity, selected program,
+analyzer/seed provenance and explicit unknown completion before extending reuse.
+Use consistent owned snapshots where isolation is needed. Measure copy/hash/open
+costs against existing reuse; external Linux timings do not predict Windows gains.
 
 ### Table semantics and diagnostic regression cases
 

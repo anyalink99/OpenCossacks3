@@ -67,6 +67,13 @@ an off-index candidate and stale or unavailable evidence. If an archived case is
 unavailable, mark that validation case pending rather than fabricate a historical
 result. No claim observation in the report reserves work.
 
+Include one existing Delphi form/class family in this packet. Reuse saved metadata,
+join to the current native catalog and retain inherited/shared method aliases.
+Show component/event-to-handler evidence and unresolved ownership. Preview proposed
+Ghidra names separately from applying them, preserving independent annotations.
+Record missing typed property values, record offsets or compiler/layout identity
+as evidence gaps; a debug rendering is not a stable property schema.
+
 Keep this increment if the report reduces repeated lookups and accurately exposes
 unknowns. Defer IDP session import independently if the required session version
 or its binary identity is unavailable; KB and existing metadata remain useful.
@@ -144,6 +151,14 @@ source integration additionally needs affected proofs and the current checkpoint
 ## Later increments and decision gates
 
 ### Shared declarations and proof reuse
+
+Saved Ghidra reuse already exists. Before extending it, inventory database content
+identity, selected program, Ghidra/analyzer/seed inputs and analysis-completion
+unknowns. A quiescent owned snapshot can isolate observation from editing. Validate
+wrong-target/program refusal, changed content, source preservation and unknown
+completion on a bounded Windows pilot; include copy/hash cost in the measurement.
+The implementation linked from REA issue 1048 is a reference for these contracts,
+not a supported Windows replacement. Database reuse and proof reuse are distinct.
 
 Inventory source/include/DCU resolution, compiler/profile, generated files, unit
 and procedure order, verifier imports, native evidence and relevant environment.
