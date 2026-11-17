@@ -1,0 +1,210 @@
+{
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "native": "538bd8803b027540807b06007422807b0801751c807b04007516668b4306668943048d4306e872d8feffc6430800eb18807b06007412807b0800750c8d4306e858d8feffc64308005bc3",
+  "native_graph": {
+    "MAP_upper": 5429830,
+    "fields": [
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 7,
+        "read_width": 0,
+        "relative": true,
+        "target": 5429828,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 13,
+        "read_width": 0,
+        "relative": true,
+        "target": 5429804,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 19,
+        "read_width": 0,
+        "relative": true,
+        "target": 5429804,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 25,
+        "read_width": 0,
+        "relative": true,
+        "target": 5429804,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 38,
+        "read_width": 0,
+        "relative": true,
+        "target": 5354136,
+        "width": 4
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 47,
+        "read_width": 0,
+        "relative": true,
+        "target": 5429828,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 53,
+        "read_width": 0,
+        "relative": true,
+        "target": 5429828,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 59,
+        "read_width": 0,
+        "relative": true,
+        "target": 5429828,
+        "width": 1
+      },
+      {
+        "kind": "relative_branch",
+        "literal_read": false,
+        "offset": 64,
+        "read_width": 0,
+        "relative": true,
+        "target": 5354136,
+        "width": 4
+      }
+    ],
+    "frames": [],
+    "instructions": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        20,
+        4
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        26,
+        4
+      ],
+      [
+        30,
+        4
+      ],
+      [
+        34,
+        3
+      ],
+      [
+        37,
+        5
+      ],
+      [
+        42,
+        4
+      ],
+      [
+        46,
+        2
+      ],
+      [
+        48,
+        4
+      ],
+      [
+        52,
+        2
+      ],
+      [
+        54,
+        4
+      ],
+      [
+        58,
+        2
+      ],
+      [
+        60,
+        3
+      ],
+      [
+        63,
+        5
+      ],
+      [
+        68,
+        4
+      ],
+      [
+        72,
+        1
+      ],
+      [
+        73,
+        1
+      ]
+    ],
+    "profile": "d7-regex-bitset-finally62-v1",
+    "size": 74
+  },
+  "operand_stride": 25,
+  "reason": "Frozen independent owner74; two explicit selector calls with EAX command and command+25; own return52DA45 and next body52DA48. Original bounds established before source probe.",
+  "selector_calls": [
+    {
+      "bytes": "e896ffffff",
+      "site": 5429857
+    },
+    {
+      "bytes": "e88effffff",
+      "site": 5429865
+    }
+  ],
+  "size": 74,
+  "va": 5429756
+}

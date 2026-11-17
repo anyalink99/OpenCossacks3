@@ -1,19 +1,20 @@
 # Прогресс восстановления
 
 17 ноября, текущий локальный этап ds/TDS и TX64: установлены ещё
-23 тела /1762 полных байта кода: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
+24 тела /1836 полных байт кода: [fixups/linker passes](decomp/recovered/pascal-tx64-linker/README.md),
 [token consumption/factory](decomp/recovered/pascal-ds-token-consumption/README.md)
 [executable-buffer ownership](decomp/recovered/pascal-ds-code-buffer/README.md)
 [prepared x86 encoding state](decomp/recovered/pascal-tx64-encoding/README.md)
 [stream growth с полным catch tail](decomp/recovered/pascal-ds-stream-growth/README.md)
-и [nested block frame allocation](decomp/recovered/pascal-tx64-frames/README.md).
-Прирост: 1661 indexed bytes и 101 outside-index byte; новых данных нет.
-Ledger: 11 029 тел /1 140 202 полных байта, из них 1 121 016 indexed и 19 186 вне индекса.
-Установленный исходный объём вырос на 1762 байта до 1 135 380 /5 768 048;
+[nested block frame allocation](decomp/recovered/pascal-tx64-frames/README.md)
+и [operand normalization](decomp/recovered/pascal-tx64-operands/README.md).
+Прирост: 1735 indexed bytes и 101 outside-index byte; новых данных нет.
+Ledger: 11 030 тел /1 140 276 полных байт, из них 1 121 090 indexed и 19 186 вне индекса.
+Установленный исходный объём вырос на 1836 байт до 1 135 454 /5 768 048;
 общий checkpoint этого нового дерева ещё pending, прежний относится к прежним входам.
-В исследовательском окне компилятора теперь 188 тел /9969 полных байт,
-из них 9720 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
-владение и 35 layout checks пройдены. Source-edit/runtime pending.
+В исследовательском окне компилятора теперь 189 тел /10043 полных байта,
+из них 9794 indexed. Свежие Pascal/MAP/CFG/ABI/relocation/replay proofs,
+владение и 44 layout checks пройдены. Source-edit/runtime pending.
 Работа продолжается по поручению до 15:00 Europe/Kyiv; компилятор не объявлен завершённым.
 
 [Главная](README.md) · [История этапов](docs/RECOVERY_HISTORY.md) · [Направление](DEVELOPMENT_DIRECTION.md)

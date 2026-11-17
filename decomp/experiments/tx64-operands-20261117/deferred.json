@@ -1,0 +1,15 @@
+{
+  "va": 5429832,
+  "source_recovered": false,
+  "source_credit": 0,
+  "byte_probes": 2,
+  "native_size": 989,
+  "compiled_sizes": [
+    1083,
+    994
+  ],
+  "compiler_errors": 2,
+  "reason": "First lowering expanded untyped set intersections to256 bits. One correction used16-bit typed sets and native if-range CFG. Residual5-byte/nonaddress difference remains; no further probes without new independent facts.",
+  "draft": "drafts/Tx64Operands-selector-deferred.pas",
+  "remaining": "Full operand roles, state preparation, mnemonic ownership and its retained constants stay native. Only the independently exact normalization is installed."
+}

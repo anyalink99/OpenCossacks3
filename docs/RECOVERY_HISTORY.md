@@ -9,6 +9,15 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 operand normalization — 17 ноября 2026, локально
+
+[Packed operand increment](../decomp/experiments/tx64-operands-20261117/README.md)
+добавил одно полное тело /74 indexed code bytes с первой Pascal-пробы.
+Проверены25-byte operand /2-byte register layouts, девять real-type queries,
+полный CFG/ABI/replay, ownership и пять corruption refusals. Selector после
+одной коррекции994 против989 байт отложен без зачёта. Общий checkpoint и
+source-edit/runtime pending.
+
 ## TX64 nested block frames — 17 ноября 2026, локально
 
 [Вложенный обход](../decomp/experiments/tx64-frames-20261117/README.md)

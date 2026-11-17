@@ -295,6 +295,7 @@
     "decomp/experiments/tx64-encoding-20261117/proof.json": "decomp/experiments/tx64-encoding-20261117/verify.py",
     "decomp/experiments/tx64-frames-20261117/proof.json": "decomp/experiments/tx64-frames-20261117/verify.py",
     "decomp/experiments/tx64-linker-20261117/proof.json": "decomp/experiments/tx64-linker-20261117/verify.py",
+    "decomp/experiments/tx64-operands-20261117/proof.json": "decomp/experiments/tx64-operands-20261117/verify.py",
     "decomp/experiments/ui-synedit-20261116c/proof.json": "decomp/experiments/ui-synedit-20261116c/verify.py",
     "decomp/experiments/ui-unicode-20261116c/proof.json": "decomp/experiments/ui-unicode-20261116c/verify.py",
     "decomp/experiments/unicode-ui-20261116/proof.json": "decomp/experiments/unicode-ui-20261116/verify.py",
@@ -610,6 +611,7 @@
     "decomp/experiments/tx64-encoding-20261117/proof.json",
     "decomp/experiments/tx64-frames-20261117/proof.json",
     "decomp/experiments/tx64-linker-20261117/proof.json",
+    "decomp/experiments/tx64-operands-20261117/proof.json",
     "decomp/experiments/ui-synedit-20261116c/proof.json",
     "decomp/experiments/ui-unicode-20261116c/proof.json",
     "decomp/experiments/unicode-ui-20261116/proof.json",
@@ -58095,6 +58097,25 @@
         ]
       ],
       "va": 5429280
+    },
+    {
+      "indexed_ranges": [
+        [
+          5429756,
+          5429830
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-operands-20261117/proof.json",
+        "recovered/project.json:set300"
+      ],
+      "ranges": [
+        [
+          5429756,
+          5429830
+        ]
+      ],
+      "va": 5429756
     },
     {
       "indexed_ranges": [
@@ -209342,11 +209363,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.40138486576731,
-    "full_proved_bytes": 1140202,
-    "indexed_bytes": 1121016,
+    "byte_percentage": 37.40385378902984,
+    "full_proved_bytes": 1140276,
+    "indexed_bytes": 1121090,
     "outside_index_bytes": 19186,
-    "unique_bodies": 11029,
-    "unique_indexed_bodies": 10955
+    "unique_bodies": 11030,
+    "unique_indexed_bodies": 10956
   }
 }

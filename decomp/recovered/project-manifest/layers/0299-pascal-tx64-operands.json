@@ -1,0 +1,209 @@
+{
+  "claim": "Exact packed operand base/index normalization; real25-byte operand and2-byte register layout; accepted register clear reused; full selector deferred; source-edit/runtime pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "Tx64OperandsProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "434211b44f81143def75e3b0d73ce2cd8ca7713dfe7d29f726d255c541515d9c",
+      "file_offset": 1232380,
+      "indexed_bytes": 74,
+      "instructions": 25,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e88edc9ff01a27fedfb54558a4be9566b850afc8f360d515703559a0907a28d1",
+        "compiled_va": 4226476,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4,
+          4,
+          3,
+          5,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          3,
+          5,
+          4,
+          1,
+          1
+        ],
+        "native_sha256": "434211b44f81143def75e3b0d73ce2cd8ca7713dfe7d29f726d255c541515d9c",
+        "native_va": 5429756,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226548,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "40",
+            "native_target": 5429828,
+            "offset": 7,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226524,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "22",
+            "native_target": 5429804,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226524,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1c",
+            "native_target": 5429804,
+            "offset": 19,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226524,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16",
+            "native_target": 5429804,
+            "offset": 25,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226552,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72d8feff",
+            "native_target": 5354136,
+            "offset": 38,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226548,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "18",
+            "native_target": 5429828,
+            "offset": 47,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226548,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12",
+            "native_target": 5429828,
+            "offset": 53,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226548,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c",
+            "native_target": 5429828,
+            "offset": 59,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226552,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "58d8feff",
+            "native_target": 5354136,
+            "offset": 64,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 74
+      },
+      "map_symbol": "Tx64Operands.NormalizeOperand",
+      "name": "NormalizeOperand",
+      "size": 74,
+      "unit": "Tx64Operands",
+      "va": 5429756
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "tx64-operands-20261117",
+  "origin": "recovered_pascal",
+  "output_image": "Tx64OperandsProbe.dll",
+  "source_directory": "pascal-tx64-operands",
+  "sources": [
+    {
+      "path": "pascal-tx64-operands/Tx64Operands.pas",
+      "sha256": "17a071f9045582275b3d335b876cce0b37a71aaa0bcbca360cead2adc87f7a9c"
+    },
+    {
+      "path": "pascal-tx64-operands/Tx64OperandsLayout.pas",
+      "sha256": "46e25aca524c3d1268aa725b8e1a4cfd2dda3c1279da07ac879424e1b0d4e25a"
+    },
+    {
+      "path": "pascal-tx64-operands/Tx64OperandsProbe.dpr",
+      "sha256": "e1c5926a07eb7f2aeaf36127bb649c0552d514fbe6c58f544ee43502b39ada94"
+    },
+    {
+      "path": "pascal-tx64-encoding/Tx64State.pas",
+      "sha256": "7e82bc3ff81bb187d33111568ade58b01626132a44a84e7b414a58a3a9e0f546"
+    }
+  ],
+  "unit_directories": [
+    "pascal-tx64-encoding"
+  ]
+}
