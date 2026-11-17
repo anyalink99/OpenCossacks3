@@ -1,0 +1,211 @@
+{
+  "conclusion": "No identified source/version relationship to the native ds*/x64_* engine; no recovered bytes",
+  "source_credit": 0,
+  "snapshot_count": 16,
+  "history_commits": 863,
+  "history_source_blobs": 1201,
+  "history_source_bytes": 238230870,
+  "history_marker_matches": 0,
+  "probes": [
+    {
+      "label": "Innerfuse 2 redistributed/modified by Ant Movie Catalog",
+      "exit_code": 0,
+      "linked_symbols": 93,
+      "literal_candidates": 0,
+      "max_literal_bytes": 0,
+      "structural_candidates": 0,
+      "max_structural_bytes": 0
+    },
+    {
+      "label": "http://www.carlo-kok.com/downloads/ifps3/ifps3__1_04.zip",
+      "exit_code": 0,
+      "linked_symbols": 242,
+      "literal_candidates": 1,
+      "max_literal_bytes": 7,
+      "structural_candidates": 0,
+      "max_structural_bytes": 0
+    },
+    {
+      "label": "http://www.carlo-kok.com/downloads/ifps3/ifps3__1_20beta3.zip",
+      "exit_code": 0,
+      "linked_symbols": 371,
+      "literal_candidates": 5,
+      "max_literal_bytes": 7,
+      "structural_candidates": 5,
+      "max_structural_bytes": 19
+    },
+    {
+      "label": "http://www.carlo-kok.com/downloads/ifps3/ifps3__1_20beta6.zip",
+      "exit_code": 0,
+      "linked_symbols": 381,
+      "literal_candidates": 6,
+      "max_literal_bytes": 7,
+      "structural_candidates": 8,
+      "max_structural_bytes": 19
+    },
+    {
+      "label": "RemObjects HEAD",
+      "exit_code": 3221225477,
+      "linked_symbols": 0,
+      "literal_candidates": 0,
+      "max_literal_bytes": 0,
+      "structural_candidates": 0,
+      "max_structural_bytes": 0
+    },
+    {
+      "label": "RemObjects 2006",
+      "exit_code": 0,
+      "linked_symbols": 515,
+      "literal_candidates": 10,
+      "max_literal_bytes": 7,
+      "structural_candidates": 11,
+      "max_structural_bytes": 45
+    },
+    {
+      "label": "RemObjects 2013",
+      "exit_code": 3221225477,
+      "linked_symbols": 0,
+      "literal_candidates": 0,
+      "max_literal_bytes": 0,
+      "structural_candidates": 0,
+      "max_structural_bytes": 0
+    },
+    {
+      "label": "RemObjects 2015",
+      "exit_code": 0,
+      "linked_symbols": 553,
+      "literal_candidates": 10,
+      "max_literal_bytes": 7,
+      "structural_candidates": 11,
+      "max_structural_bytes": 45
+    }
+  ],
+  "adjudication": [
+    {
+      "kind": "literal",
+      "result": "All exact complete-body candidates are at most seven bytes: generic field/count/min helpers. No independent owner identity."
+    },
+    {
+      "kind": "structural_17",
+      "result": "IFPS ErrorType string-return methods match the shape of native compiler-name method 0052F5C8. Native returns x64 Compiler, not Error/Hint/Warning; pointer masking is not literal identity."
+    },
+    {
+      "kind": "structural_45",
+      "result": "TPSProcedure, TPSRuntimeAttribute and TPSProcRec destructors all match native 0051702C after reference masking. Source bodies only free one field then call inherited Destroy; three unrelated classes in one library already share this shape. No established native owner/bindings."
+    },
+    {
+      "kind": "other_structural",
+      "result": "Seven-to-nineteen-byte collection/property accessors, with multiple candidate native addresses; no established class/field ownership."
+    }
+  ],
+  "limits": [
+    "CajScript 1.0 standalone sources not acquired; IFPS2 history is not a comparison of every old release.",
+    "Six author-site Wayback ZIP replays have SHA1/CDX mismatch; saved for exploratory comparison only, not authenticated historical vendor identity.",
+    "RemObjects HEAD and 2013 unmodified D7 compiler runs exited 0xC0000005 with no diagnostic; not successful binary comparisons.",
+    "Whole historical Git scan covers eight rare markers; full class/unit/literal comparison covers the sixteen selected source sets.",
+    "Literal comparison uses the historical fixed native function index; structural comparison only 00517000..00536300. Outside-index/unlinked source code not exhaustively compared.",
+    "No DLL execution, gameplay test, source-edit behavior verification, native installation or accepted-ledger update."
+  ],
+  "inputs": [
+    {
+      "path": "decomp/game/cossacks.exe",
+      "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+    },
+    {
+      "path": "decomp/reference/native_ranges.json",
+      "sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+    },
+    {
+      "path": "decomp/reference/delphi_metadata.json",
+      "sha256": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874"
+    },
+    {
+      "path": "decomp/experiments/script-engine-20261025/fingerprint.json",
+      "sha256": "8afa570180dca57718166ee425e9ef24f8a114dfcaced6fc691291ac17cb7ad6"
+    },
+    {
+      "path": "decomp/experiments/script-engine-20261025/README.md",
+      "sha256": "3ef92ba0b5da8eea0cac1a9a86be6c5fc630f21bed06eeb875068366140e3336"
+    },
+    {
+      "path": "decomp/experiments/script-engine-20261025/rpc/compiler-name-disassembly.json",
+      "sha256": "f05b39b9df9c23b6c9d4adef00198f0021be75d8c43a8df178c672f0591ac911"
+    },
+    {
+      "path": "decomp/experiments/dwscript-survey-20261117/survey.py",
+      "sha256": "03474da915ff47e90c3936a65ba12a8e74f10b29b9aedc80c179640140efcdeb"
+    },
+    {
+      "path": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+      "sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562"
+    },
+    {
+      "path": "decomp/toolchain/c3/geometry_catalog.py",
+      "sha256": "b7d92a6ae32e610ee0e093c6f82850dd8e09fcf3da3609e20c93c569f692fb0e"
+    },
+    {
+      "path": "decomp/toolchain/c3/rtl_catalog.py",
+      "sha256": "72349b81713ab736ed0d1372dd25e79dab64d9f36aa752366b22d6a6cc3c92d2"
+    },
+    {
+      "path": "decomp/toolchain/c3/inventory.py",
+      "sha256": "ae8ed1b5af23e586a69a8bc4db40e069a7764d89ba45141924c72e83493b0167"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/acquire.py",
+      "sha256": "30e78fc532d00760f51abba0efe04ab91bdf273af6ebadf65af3fe9e8ad48d86"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/acquisition.json",
+      "sha256": "3589e556b37c0f998cfe54bf72f29fd9f3a2c0b41faf093f2451b0d4fced2ce5"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/all-history.json",
+      "sha256": "2a9998ee4ce5d4a98e5f026a32f55b5cec1496e2048140f05b15dff5f1e2308e"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/author-archives.json",
+      "sha256": "f1c54053b0588a16437b33eaeaa56ae241b40b0784f4cf4c006d07b5215f7f37"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/compare.py",
+      "sha256": "71cd4c7e2d4e10719393b854a54a1eb37850c0ac6de524a394989df43b0507d0"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/compile_probes.py",
+      "sha256": "6220327847bbe2bef373d7fb3c354e36f945cbb065b687085bf9223cfd551989"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/compiled-probes.json",
+      "sha256": "8e78ed3c71235af750caedde0a5519b1451fd39fde0fdf41059fd1ba95fb0d09"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/early-acquisition.json",
+      "sha256": "4d245a6ddb71749a34b82e22a92bd5ddc7fa3d43e7be128d9872387b7a331719"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/fetch_archived.py",
+      "sha256": "52aac84512d8f921e3c062b4c2d1f710e4dede4aa724bc72d09de35e34981409"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/fetch_early.py",
+      "sha256": "cd1f4e647f4de9fafd469020f332312a27060fa6644370d80203410e4dfd4280"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/README.md",
+      "sha256": "61088a5884886bdf53cccfb7ed8f63da8bf9c9d154c6e58397ced6c69a980841"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/source-comparison.json",
+      "sha256": "97ca00858234cc16748c0fda79e178d632cfdabcaf2e8a43ea77fdb200a6986c"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/summarize.py",
+      "sha256": "4857f2043652c32421db21bc059c0b54a1b45077a1d3f0f44eb446e596b6014f"
+    },
+    {
+      "path": "decomp/experiments/pascal-script-lineage-20261117/verify.py",
+      "sha256": "f72075c6d2b3e3f769a913269709b90e54a0d98387e11c65686285d75064fd0e"
+    }
+  ]
+}

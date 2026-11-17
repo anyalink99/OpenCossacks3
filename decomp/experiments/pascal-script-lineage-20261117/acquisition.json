@@ -1,0 +1,64 @@
+{
+  "requests": [
+    {
+      "label": "official-history",
+      "url": "https://www.remobjects.com/ps",
+      "exit_code": 0,
+      "http": "200\r\nhttps://www.remobjects.com/ps",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/official-history.response",
+      "bytes": 24876,
+      "sha256": "c35e571fb6522ba168fe4e76f0be01992dc0e47487eb7d60641f38edb9e647ff"
+    },
+    {
+      "label": "antp-sources",
+      "url": "https://antp.be/software/moviecatalog/sources",
+      "exit_code": 0,
+      "http": "200\r\nhttps://antp.be/software/moviecatalog/sources",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/antp-sources.response",
+      "bytes": 8005,
+      "sha256": "d59c4087bd4358f7818c94306479b672253d3ec74e27275b7a3df8e397f486e8"
+    },
+    {
+      "label": "ucla-ifps",
+      "url": "https://www.physics.ucla.edu/cms/mey/ZACH_FINAL/ifps/",
+      "exit_code": 0,
+      "http": "403\r\nhttps://www.physics.ucla.edu/cms/mey/ZACH_FINAL/ifps/",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/ucla-ifps.response",
+      "bytes": 326,
+      "sha256": "07d1abe32580ae17200fc9e05711250c08146ebb45775356030c86ae750e4f57"
+    },
+    {
+      "label": "ucla-history",
+      "url": "https://www.physics.ucla.edu/cms/mey/ZACH_FINAL/ifps/history.txt",
+      "exit_code": 0,
+      "http": "403\r\nhttps://www.physics.ucla.edu/cms/mey/ZACH_FINAL/ifps/history.txt",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/ucla-history.response",
+      "bytes": 326,
+      "sha256": "07d1abe32580ae17200fc9e05711250c08146ebb45775356030c86ae750e4f57"
+    },
+    {
+      "label": "author-cdx",
+      "url": "https://web.archive.org/cdx/search/cdx?url=carlo-kok.com%2F&matchType=domain&output=json&filter=statuscode%3A200&filter=original%3A.%2A%5C.%28zip%7Crar%29&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength",
+      "exit_code": 0,
+      "http": "200\r\nhttps://web.archive.org/cdx/search/cdx?url=carlo-kok.com%2F&matchType=domain&output=json&filter=statuscode%3A200&filter=original%3A.%2A%5C.%28zip%7Crar%29&collapse=digest&fl=timestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/author-cdx.response",
+      "bytes": 933,
+      "sha256": "0906adbe47e054cd5d509ca12bd8f98b31fa1287deef6de2a9b74c6eb284acd4"
+    },
+    {
+      "label": "innerfuse-repos",
+      "url": "https://api.github.com/search/repositories?q=innerfuse&per_page=100",
+      "exit_code": 0,
+      "http": "200\r\nhttps://api.github.com/search/repositories?q=innerfuse&per_page=100",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/innerfuse-repos.response",
+      "bytes": 12349,
+      "sha256": "b76291ff6fe19103ac4c56fa44325b4ee1de3c0b4b46e6d6054802e2bb7f6145"
+    }
+  ]
+}

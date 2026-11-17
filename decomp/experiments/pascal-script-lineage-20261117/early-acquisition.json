@@ -1,0 +1,44 @@
+{
+  "requests": [
+    {
+      "label": "antp-source-rar",
+      "url": "https://update.antp.be/amc/amc_sources.rar",
+      "exit_code": 0,
+      "http": "200\r\nhttps://update.antp.be/amc/amc_sources.rar",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/antp-source-rar.response",
+      "bytes": 3321322,
+      "sha256": "96ac957a892094f2b97c9eebcbe31d4f0d78f2557800dcae276ffe551952cfb7"
+    },
+    {
+      "label": "torry-current-ifps3",
+      "url": "https://torry.net/download/vcl/vcltools/scripts/cajscrpt.zip",
+      "exit_code": 0,
+      "http": "200\r\nhttps://torry.net/login",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/torry-current-ifps3.response",
+      "bytes": 32852,
+      "sha256": "cdf52c1997606ab306da9420457b28338168d13d32744f69526d36116a21c895"
+    },
+    {
+      "label": "torry-ifps3-available",
+      "url": "https://archive.org/wayback/available?url=torry.net/download/vcl/vcltools/scripts/cajscrpt.zip&timestamp=20020101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=torry.net/download/vcl/vcltools/scripts/cajscrpt.zip&timestamp=20020101",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/torry-ifps3-available.response",
+      "bytes": 114,
+      "sha256": "f0323fdf545ad4c8aae2cedb9b45963bbcb964e6be2bce2e0b06b8b78274ade4"
+    },
+    {
+      "label": "ucla-ifps-available",
+      "url": "https://archive.org/wayback/available?url=www.physics.ucla.edu/cms/mey/ZACH_FINAL/ifps/&timestamp=20020101",
+      "exit_code": 0,
+      "http": "200\r\nhttps://archive.org/wayback/available?url=www.physics.ucla.edu/cms/mey/ZACH_FINAL/ifps/&timestamp=20020101",
+      "error": "",
+      "local": ".local/pascal-script-lineage-20261117/ucla-ifps-available.response",
+      "bytes": 107,
+      "sha256": "eea7ed6a42276cf784b4ee6e4145ab00e5567a27f3bc3c4d52f98090a90a5dfe"
+    }
+  ]
+}

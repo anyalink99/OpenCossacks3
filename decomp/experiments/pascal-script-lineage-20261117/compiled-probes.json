@@ -1,0 +1,2319 @@
+{
+  "scope": "Unmodified source comparison; no DLL execution, source identity or credit claimed",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+  "structural_window": [
+    "00517000",
+    "00536300"
+  ],
+  "probes": [
+    {
+      "label": "Innerfuse 2 redistributed/modified by Ant Movie Catalog",
+      "source_dir": ".local/pascal-script-lineage-20261117/sources/antp-ifps2",
+      "source_archive_sha256": "96ac957a892094f2b97c9eebcbe31d4f0d78f2557800dcae276ffe551952cfb7",
+      "identity_proof_eligible": true,
+      "source_patches": [],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\antp-ifps2;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\antp-ifps2",
+        "-NC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\0",
+        "-EC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\0",
+        "C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\0\\ScriptProbe.dpr"
+      ],
+      "dpr": "library ScriptProbe;\nuses ifspas;\nfunction CreateEngine: Pointer;\nbegin Result := TIfPasScript.Create(nil); end;\nprocedure RunEngine(E: TIfPasScript);\nbegin E.RunScript; end;\nprocedure SetScript(E: TIfPasScript; const S: string);\nbegin E.SetText(S); end;\nexports CreateEngine, RunEngine, SetScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n11044 lines, 0.06 seconds, 101548 bytes code, 4245 bytes data.\r\n",
+      "build_dir": ".local/pascal-script-lineage-20261117/probes/0",
+      "dll_sha256": "b05d27104d4cdaf77338403d6cbc0ea3af68d02cba953f121a1876115aac6ba8",
+      "map_sha256": "01a6ecbea3c19f7323dc9c2e6881b5e83c83ad115a1a0e331a0f868ec7bd4cf2",
+      "linked_symbols": 93,
+      "literal": [],
+      "script_window_structural": []
+    },
+    {
+      "label": "http://www.carlo-kok.com/downloads/ifps3/ifps3__1_04.zip",
+      "source_dir": ".local/pascal-script-lineage-20261117/sources/author-20041226222816",
+      "source_archive_sha256": "a411a849f68e129c9b0bff2176088f6b98c86f42f7aed75c75881fee8fd44666",
+      "identity_proof_eligible": false,
+      "source_patches": [],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release\\demo;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release\\demo_comp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release\\demo_import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release\\demo_kylix;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release\\demo;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release\\demo_comp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release\\demo_import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222816\\ifps3-release\\demo_kylix",
+        "-NC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\1",
+        "-EC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\1",
+        "C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\1\\ScriptProbe.dpr"
+      ],
+      "dpr": "library ScriptProbe;\nuses ifpscomp, ifps3;\nfunction CreateCompiler: Pointer;\nbegin Result := TIFPSPascalCompiler.Create; end;\nfunction CreateEngine: Pointer;\nbegin Result := TIFPSExec.Create; end;\nfunction CompileScript(C: TIFPSPascalCompiler; const S: string): Boolean;\nbegin Result := C.Compile(S); end;\nexports CreateCompiler, CreateEngine, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n15727 lines, 0.06 seconds, 123356 bytes code, 3537 bytes data.\r\n",
+      "build_dir": ".local/pascal-script-lineage-20261117/probes/1",
+      "dll_sha256": "6024d71631190d98a9394313e2b0aa76740bd05d10079931fd05592cdbe2974d",
+      "map_sha256": "37e89adbf9912c1c7da7bc2f89b2591a0f6931eb63f002e0fb9e6b8435ddbc7c",
+      "linked_symbols": 242,
+      "literal": [
+        {
+          "symbol": "ifps3utl.TIfStringList.Count",
+          "probe_address": 4230964,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5498192
+              ],
+              "code_sha256": "d18814a54c69a19f9dabcfc77548c47ea050c73aafc5f3b4cbce7cc692234e4d"
+            }
+          ],
+          "ambiguous": false
+        }
+      ],
+      "script_window_structural": []
+    },
+    {
+      "label": "http://www.carlo-kok.com/downloads/ifps3/ifps3__1_20beta3.zip",
+      "source_dir": ".local/pascal-script-lineage-20261117/sources/author-20041226222758",
+      "source_archive_sha256": "9926e26ce72a7956e096480e1c3f0b946b5b4d2c0ac16d24f359b5160f3d9125",
+      "identity_proof_eligible": false,
+      "source_patches": [],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\demo_comp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\demo_import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\demo_kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\ide-demo;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\unit-importing;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\demo_comp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\demo_import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\demo_kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\ide-demo;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20041226222758\\ifps3\\unit-importing",
+        "-NC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\2",
+        "-EC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\2",
+        "C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\2\\ScriptProbe.dpr"
+      ],
+      "dpr": "library ScriptProbe;\nuses ifpscomp, ifps3;\nfunction CreateCompiler: Pointer;\nbegin Result := TIFPSPascalCompiler.Create; end;\nfunction CreateEngine: Pointer;\nbegin Result := TIFPSExec.Create; end;\nfunction CompileScript(C: TIFPSPascalCompiler; const S: string): Boolean;\nbegin Result := C.Compile(S); end;\nexports CreateCompiler, CreateEngine, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n22566 lines, 0.14 seconds, 226452 bytes code, 4605 bytes data.\r\n",
+      "build_dir": ".local/pascal-script-lineage-20261117/probes/2",
+      "dll_sha256": "f3d1bbed955176aa1b2a3178cdf69df8beac069bb58186b1b9657d428469f66f",
+      "map_sha256": "5a151740d115b0ddd95b5da67568476db856b0fa78eabc1f08b24a314c505e92",
+      "linked_symbols": 371,
+      "literal": [
+        {
+          "symbol": "ifps3utl.TIfStringList.Count",
+          "probe_address": 4286588,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5498192
+              ],
+              "code_sha256": "d18814a54c69a19f9dabcfc77548c47ea050c73aafc5f3b4cbce7cc692234e4d"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "ifpscomp.TIFPSValueVar.GetRecCount",
+          "probe_address": 4378624,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                9071592,
+                5005496,
+                6225340
+              ],
+              "code_sha256": "da6238bf2f827ab748d6c938f1d43d2dbee7af8a4ef0995d6d7c2d0cd4a32867"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "ifpscomp.TIFPSParameters.GetCount",
+          "probe_address": 4378960,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5498192
+              ],
+              "code_sha256": "d18814a54c69a19f9dabcfc77548c47ea050c73aafc5f3b4cbce7cc692234e4d"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "ifpscomp.TIFPSValueArray.GetCount",
+          "probe_address": 4379148,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                9071592,
+                5005496,
+                6225340
+              ],
+              "code_sha256": "da6238bf2f827ab748d6c938f1d43d2dbee7af8a4ef0995d6d7c2d0cd4a32867"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "ifps3.min",
+          "probe_address": 4384420,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                4432188,
+                4877584
+              ],
+              "code_sha256": "d75f22c5bb9ad811fa22258b3a1bcafabeb842425f732ea9b8a28ff184ce73ab"
+            }
+          ],
+          "ambiguous": true
+        }
+      ],
+      "script_window_structural": [
+        {
+          "symbol": "ifpscomp.TIFPSPascalCompilerError.ErrorType",
+          "probe_address": 4375088,
+          "size": 17,
+          "probe_references": [
+            {
+              "kind": "image_immediate",
+              "offset": 6,
+              "operand_width": 4,
+              "target": 4375116
+            },
+            {
+              "kind": "direct_call",
+              "offset": 11,
+              "operand_width": 4,
+              "target": 4211044
+            }
+          ],
+          "matches": [
+            {
+              "address": 5436872,
+              "references": [
+                {
+                  "kind": "image_immediate",
+                  "offset": 6,
+                  "operand_width": 4,
+                  "target": 5436900
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 11,
+                  "operand_width": 4,
+                  "target": 4215892
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSPascalCompilerHint.ErrorType",
+          "probe_address": 4377244,
+          "size": 17,
+          "probe_references": [
+            {
+              "kind": "image_immediate",
+              "offset": 6,
+              "operand_width": 4,
+              "target": 4377272
+            },
+            {
+              "kind": "direct_call",
+              "offset": 11,
+              "operand_width": 4,
+              "target": 4211044
+            }
+          ],
+          "matches": [
+            {
+              "address": 5436872,
+              "references": [
+                {
+                  "kind": "image_immediate",
+                  "offset": 6,
+                  "operand_width": 4,
+                  "target": 5436900
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 11,
+                  "operand_width": 4,
+                  "target": 4215892
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSPascalCompilerWarning.ErrorType",
+          "probe_address": 4377476,
+          "size": 17,
+          "probe_references": [
+            {
+              "kind": "image_immediate",
+              "offset": 6,
+              "operand_width": 4,
+              "target": 4377504
+            },
+            {
+              "kind": "direct_call",
+              "offset": 11,
+              "operand_width": 4,
+              "target": 4211044
+            }
+          ],
+          "matches": [
+            {
+              "address": 5436872,
+              "references": [
+                {
+                  "kind": "image_immediate",
+                  "offset": 6,
+                  "operand_width": 4,
+                  "target": 5436900
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 11,
+                  "operand_width": 4,
+                  "target": 4215892
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSParameters.GetItem",
+          "probe_address": 4378968,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4286572
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifps3.TIFPSExec.GetTypeNo",
+          "probe_address": 4415232,
+          "size": 9,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 4,
+              "operand_width": 4,
+              "target": 4286572
+            }
+          ],
+          "matches": [
+            {
+              "address": 5374140,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 5374928,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035152
+                }
+              ]
+            },
+            {
+              "address": 5375012,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035832
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    },
+    {
+      "label": "http://www.carlo-kok.com/downloads/ifps3/ifps3__1_20beta6.zip",
+      "source_dir": ".local/pascal-script-lineage-20261117/sources/author-20040814154904",
+      "source_archive_sha256": "217f5adb0fc2e1238409e60714c5c74523b539e5c4854faafc93d477f1844897",
+      "identity_proof_eligible": false,
+      "source_patches": [],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\demo_comp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\demo_import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\demo_kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\ide-demo;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\unit-importing;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\demo_comp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\demo_import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\demo_kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\ide-demo;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\author-20040814154904\\ifps3\\unit-importing",
+        "-NC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\3",
+        "-EC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\3",
+        "C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\3\\ScriptProbe.dpr"
+      ],
+      "dpr": "library ScriptProbe;\nuses ifpscomp, ifps3;\nfunction CreateCompiler: Pointer;\nbegin Result := TIFPSPascalCompiler.Create; end;\nfunction CreateEngine: Pointer;\nbegin Result := TIFPSExec.Create; end;\nfunction CompileScript(C: TIFPSPascalCompiler; const S: string): Boolean;\nbegin Result := C.Compile(S); end;\nexports CreateCompiler, CreateEngine, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n23735 lines, 0.11 seconds, 232272 bytes code, 4621 bytes data.\r\n",
+      "build_dir": ".local/pascal-script-lineage-20261117/probes/3",
+      "dll_sha256": "4d7f5168a0f3bcb12bc53493a1d80136f9a306a92482ae3a2cdfaf6d869e530a",
+      "map_sha256": "032c5a45db4279b424f20f4e651a6e7b78518b7f883e85a60d36968efc3731a3",
+      "linked_symbols": 381,
+      "literal": [
+        {
+          "symbol": "ifps3utl.TIfStringList.Count",
+          "probe_address": 4286772,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "ifpscomp.TIFPSRecordType.RecValCount",
+          "probe_address": 4376920,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5374252,
+                8991644
+              ],
+              "code_sha256": "793d0501d5f8f55b4a881742a6c78663be1421d56e7b841f8cc24378a2c04ec3"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "ifpscomp.TIFPSValueVar.GetRecCount",
+          "probe_address": 4380924,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                6377168,
+                7717760,
+                7920596,
+                7924592,
+                8068940,
+                8578012
+              ],
+              "code_sha256": "b09b0dbca9fcb28368387106594fc63508af49515124f307c2caba086896a367"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "ifpscomp.TIFPSParameters.GetCount",
+          "probe_address": 4381288,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "ifpscomp.TIFPSValueArray.GetCount",
+          "probe_address": 4381476,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                6377168,
+                7717760,
+                7920596,
+                7924592,
+                8068940,
+                8578012
+              ],
+              "code_sha256": "b09b0dbca9fcb28368387106594fc63508af49515124f307c2caba086896a367"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "ifps3.min",
+          "probe_address": 4387016,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                4432188,
+                4877584
+              ],
+              "code_sha256": "d75f22c5bb9ad811fa22258b3a1bcafabeb842425f732ea9b8a28ff184ce73ab"
+            }
+          ],
+          "ambiguous": true
+        }
+      ],
+      "script_window_structural": [
+        {
+          "symbol": "ifps3utl.TIfStringList.Count",
+          "probe_address": 4286772,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSRecordType.RecValCount",
+          "probe_address": 4376920,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5374252,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSPascalCompilerError.ErrorType",
+          "probe_address": 4377388,
+          "size": 17,
+          "probe_references": [
+            {
+              "kind": "image_immediate",
+              "offset": 6,
+              "operand_width": 4,
+              "target": 4377416
+            },
+            {
+              "kind": "direct_call",
+              "offset": 11,
+              "operand_width": 4,
+              "target": 4211032
+            }
+          ],
+          "matches": [
+            {
+              "address": 5436872,
+              "references": [
+                {
+                  "kind": "image_immediate",
+                  "offset": 6,
+                  "operand_width": 4,
+                  "target": 5436900
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 11,
+                  "operand_width": 4,
+                  "target": 4215892
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSPascalCompilerHint.ErrorType",
+          "probe_address": 4379544,
+          "size": 17,
+          "probe_references": [
+            {
+              "kind": "image_immediate",
+              "offset": 6,
+              "operand_width": 4,
+              "target": 4379572
+            },
+            {
+              "kind": "direct_call",
+              "offset": 11,
+              "operand_width": 4,
+              "target": 4211032
+            }
+          ],
+          "matches": [
+            {
+              "address": 5436872,
+              "references": [
+                {
+                  "kind": "image_immediate",
+                  "offset": 6,
+                  "operand_width": 4,
+                  "target": 5436900
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 11,
+                  "operand_width": 4,
+                  "target": 4215892
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSPascalCompilerWarning.ErrorType",
+          "probe_address": 4379776,
+          "size": 17,
+          "probe_references": [
+            {
+              "kind": "image_immediate",
+              "offset": 6,
+              "operand_width": 4,
+              "target": 4379804
+            },
+            {
+              "kind": "direct_call",
+              "offset": 11,
+              "operand_width": 4,
+              "target": 4211032
+            }
+          ],
+          "matches": [
+            {
+              "address": 5436872,
+              "references": [
+                {
+                  "kind": "image_immediate",
+                  "offset": 6,
+                  "operand_width": 4,
+                  "target": 5436900
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 11,
+                  "operand_width": 4,
+                  "target": 4215892
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSParameters.GetCount",
+          "probe_address": 4381288,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifpscomp.TIFPSParameters.GetItem",
+          "probe_address": 4381296,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4286756
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "ifps3.TIFPSExec.RegisterRProcSupFuncs",
+          "probe_address": 4424972,
+          "size": 9,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 4,
+              "operand_width": 4,
+              "target": 4286532
+            }
+          ],
+          "matches": [
+            {
+              "address": 5374080,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035576
+                }
+              ]
+            },
+            {
+              "address": 5374904,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035152
+                }
+              ]
+            },
+            {
+              "address": 5375024,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 4,
+                  "operand_width": 4,
+                  "target": 9035832
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    },
+    {
+      "label": "RemObjects HEAD",
+      "source_dir": ".local/pascal-script-lineage-20261117/sources/remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101",
+      "source_archive_sha256": "f990396dbde6220b1c527da619e0996c2d0f207011819c1d5f6954498ba717c4",
+      "identity_proof_eligible": true,
+      "source_patches": [],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Addon\\DataAbstract;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Addon\\RemObjects SDK;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\Debug;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\IDE;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\Import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\Kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\RemObjects SDK Client;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Source;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Source\\ThirdParty;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\unit-importing;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\unit-importing\\Import;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Addon\\DataAbstract;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Addon\\RemObjects SDK;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\Debug;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\IDE;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\Import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\Kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\RemObjects SDK Client;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Samples\\TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Source;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\Source\\ThirdParty;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\unit-importing;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-20c4c18f8b73f9b27cd912751ee3e01070158101\\unit-importing\\Import",
+        "-NC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\4",
+        "-EC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\4",
+        "C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\4\\ScriptProbe.dpr"
+      ],
+      "dpr": "library ScriptProbe;\nuses uPSCompiler, uPSRuntime;\nfunction CreateCompiler: Pointer;\nbegin Result := TPSPascalCompiler.Create; end;\nfunction CreateEngine: Pointer;\nbegin Result := TPSExec.Create; end;\nfunction CompileScript(C: TPSPascalCompiler; const S: string): Boolean;\nbegin Result := C.Compile(S); end;\nexports CreateCompiler, CreateEngine, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 3221225477,
+      "compiler_log": "",
+      "build_dir": ".local/pascal-script-lineage-20261117/probes/4"
+    },
+    {
+      "label": "RemObjects 2006",
+      "source_dir": ".local/pascal-script-lineage-20261117/sources/remobjects-631352c8bf66f7236f823055b11ae71650ed13fc",
+      "source_archive_sha256": "bec75617208504e45c38e783f0f32e2fb772601444d054ff15ba044a6be37200",
+      "identity_proof_eligible": true,
+      "source_patches": [],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\Debug;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\Import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\Kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\RO-TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Source;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Source\\ThirdParty;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\unit-importing;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\unit-importing\\Import;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\Debug;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\Import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\Kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\RO-TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Samples\\TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Source;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\Source\\ThirdParty;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\unit-importing;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-631352c8bf66f7236f823055b11ae71650ed13fc\\unit-importing\\Import",
+        "-NC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\5",
+        "-EC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\5",
+        "C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\5\\ScriptProbe.dpr"
+      ],
+      "dpr": "library ScriptProbe;\nuses uPSCompiler, uPSRuntime;\nfunction CreateCompiler: Pointer;\nbegin Result := TPSPascalCompiler.Create; end;\nfunction CreateEngine: Pointer;\nbegin Result := TPSExec.Create; end;\nfunction CompileScript(C: TPSPascalCompiler; const S: string): Boolean;\nbegin Result := C.Compile(S); end;\nexports CreateCompiler, CreateEngine, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n29843 lines, 0.16 seconds, 307432 bytes code, 4937 bytes data.\r\n",
+      "build_dir": ".local/pascal-script-lineage-20261117/probes/5",
+      "dll_sha256": "c63c4b5ae95be634bf98a9b8ec5422d15361eb231aa72b487e7f8a66ad79bd4a",
+      "map_sha256": "d30d5cc47337bceb34a6c86d0eb717795d6409412db3588c1094375fcbe6c5bf",
+      "linked_symbols": 515,
+      "literal": [
+        {
+          "symbol": "uPSUtils.TPSStringList.Count",
+          "probe_address": 4298152,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSRecordType.RecValCount",
+          "probe_address": 4400568,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                8518596
+              ],
+              "code_sha256": "ef8eaa402e4d68948e737b41e77741e6c01c6f7016eec3973dd3c9761504d6de"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "uPSCompiler.TPSValueVar.GetRecCount",
+          "probe_address": 4403920,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                6377168,
+                7717760,
+                7920596,
+                7924592,
+                8068940,
+                8578012
+              ],
+              "code_sha256": "b09b0dbca9fcb28368387106594fc63508af49515124f307c2caba086896a367"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSParameters.GetCount",
+          "probe_address": 4404284,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSValueArray.GetCount",
+          "probe_address": 4404472,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                6377168,
+                7717760,
+                7920596,
+                7924592,
+                8068940,
+                8578012
+              ],
+              "code_sha256": "b09b0dbca9fcb28368387106594fc63508af49515124f307c2caba086896a367"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttributeType.GetFieldCount",
+          "probe_address": 4407368,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                8518596
+              ],
+              "code_sha256": "ef8eaa402e4d68948e737b41e77741e6c01c6f7016eec3973dd3c9761504d6de"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttribute.GetValueCount",
+          "probe_address": 4407376,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5382612,
+                5489164,
+                5977780,
+                7717744,
+                7725300
+              ],
+              "code_sha256": "aa976ccb77ab18847d606287f44695971c825f84be36d18ee1636ec1a5584ced"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttributes.GetCount",
+          "probe_address": 4407668,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSParametersDecl.GetParamCount",
+          "probe_address": 4408276,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSInterface.SetInheritedFrom",
+          "probe_address": 4409172,
+          "matches": [
+            {
+              "size": 4,
+              "native_addresses": [
+                5333052,
+                8440292
+              ],
+              "code_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34"
+            }
+          ],
+          "ambiguous": true
+        }
+      ],
+      "script_window_structural": [
+        {
+          "symbol": "uPSUtils.TPSStringList.Count",
+          "probe_address": 4298152,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSProcedure.Destroy",
+          "probe_address": 4401196,
+          "size": 45,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 3,
+              "operand_width": 4,
+              "target": 4207748
+            },
+            {
+              "kind": "direct_call",
+              "offset": 15,
+              "operand_width": 4,
+              "target": 4207024
+            },
+            {
+              "kind": "direct_call",
+              "offset": 27,
+              "operand_width": 4,
+              "target": 4207008
+            },
+            {
+              "kind": "direct_call",
+              "offset": 38,
+              "operand_width": 4,
+              "target": 4207724
+            }
+          ],
+          "matches": [
+            {
+              "address": 5337132,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 3,
+                  "operand_width": 4,
+                  "target": 4213076
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 15,
+                  "operand_width": 4,
+                  "target": 4212084
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 27,
+                  "operand_width": 4,
+                  "target": 4212068
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 38,
+                  "operand_width": 4,
+                  "target": 4213052
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSParameters.GetCount",
+          "probe_address": 4404284,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSParameters.GetItem",
+          "probe_address": 4404292,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4298136
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttribute.GetValueCount",
+          "probe_address": 4407376,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5382612,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttributes.GetCount",
+          "probe_address": 4407668,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttributes.GetItem",
+          "probe_address": 4407676,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4298136
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSParametersDecl.GetParam",
+          "probe_address": 4408256,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4298136
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSParametersDecl.GetParamCount",
+          "probe_address": 4408276,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSRuntime.TPSRuntimeAttribute.Destroy",
+          "probe_address": 4502596,
+          "size": 45,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 3,
+              "operand_width": 4,
+              "target": 4207748
+            },
+            {
+              "kind": "direct_call",
+              "offset": 15,
+              "operand_width": 4,
+              "target": 4207024
+            },
+            {
+              "kind": "direct_call",
+              "offset": 27,
+              "operand_width": 4,
+              "target": 4207008
+            },
+            {
+              "kind": "direct_call",
+              "offset": 38,
+              "operand_width": 4,
+              "target": 4207724
+            }
+          ],
+          "matches": [
+            {
+              "address": 5337132,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 3,
+                  "operand_width": 4,
+                  "target": 4213076
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 15,
+                  "operand_width": 4,
+                  "target": 4212084
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 27,
+                  "operand_width": 4,
+                  "target": 4212068
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 38,
+                  "operand_width": 4,
+                  "target": 4213052
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSRuntime.TPSProcRec.Destroy",
+          "probe_address": 4502964,
+          "size": 45,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 3,
+              "operand_width": 4,
+              "target": 4207748
+            },
+            {
+              "kind": "direct_call",
+              "offset": 15,
+              "operand_width": 4,
+              "target": 4207024
+            },
+            {
+              "kind": "direct_call",
+              "offset": 27,
+              "operand_width": 4,
+              "target": 4207008
+            },
+            {
+              "kind": "direct_call",
+              "offset": 38,
+              "operand_width": 4,
+              "target": 4207724
+            }
+          ],
+          "matches": [
+            {
+              "address": 5337132,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 3,
+                  "operand_width": 4,
+                  "target": 4213076
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 15,
+                  "operand_width": 4,
+                  "target": 4212084
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 27,
+                  "operand_width": 4,
+                  "target": 4212068
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 38,
+                  "operand_width": 4,
+                  "target": 4213052
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    },
+    {
+      "label": "RemObjects 2013",
+      "source_dir": ".local/pascal-script-lineage-20261117/sources/remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2",
+      "source_archive_sha256": "995d7548dbe840086a6aa3dc3d9be1b3c1eef868f6369b3ca7caa2f72b7689e3",
+      "identity_proof_eligible": true,
+      "source_patches": [],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Addon\\DataAbstract;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Addon\\RemObjects SDK;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\Debug;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\IDE;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\Import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\Kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\RemObjects SDK Client;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Source;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Source\\ThirdParty;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\unit-importing;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\unit-importing\\Import;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Addon\\DataAbstract;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Addon\\RemObjects SDK;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\Debug;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\IDE;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\Import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\Kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\RemObjects SDK Client;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Samples\\TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Source;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\Source\\ThirdParty;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\unit-importing;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-8f304011aa7ec2cf7a0a90132df0919a6ccea9e2\\unit-importing\\Import",
+        "-NC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\6",
+        "-EC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\6",
+        "C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\6\\ScriptProbe.dpr"
+      ],
+      "dpr": "library ScriptProbe;\nuses uPSCompiler, uPSRuntime;\nfunction CreateCompiler: Pointer;\nbegin Result := TPSPascalCompiler.Create; end;\nfunction CreateEngine: Pointer;\nbegin Result := TPSExec.Create; end;\nfunction CompileScript(C: TPSPascalCompiler; const S: string): Boolean;\nbegin Result := C.Compile(S); end;\nexports CreateCompiler, CreateEngine, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 3221225477,
+      "compiler_log": "",
+      "build_dir": ".local/pascal-script-lineage-20261117/probes/6"
+    },
+    {
+      "label": "RemObjects 2015",
+      "source_dir": ".local/pascal-script-lineage-20261117/sources/remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1",
+      "source_archive_sha256": "87babeb01a3e4bd254bcac25d8bdb17e681425f9ec6fded5808e660f56930b69",
+      "identity_proof_eligible": true,
+      "source_patches": [],
+      "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+      "command": [
+        "C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\bin\\DCC32.EXE",
+        "-B",
+        "-Q",
+        "-GD",
+        "-$O+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-UC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Addon\\DataAbstract;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Addon\\RemObjects SDK;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\Debug;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\IDE;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\Import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\Kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\RemObjects SDK Client;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Source;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Source\\ThirdParty;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\unit-importing;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\unit-importing\\Import;C:\\cossacks-deep\\decomp\\recovered\\tools\\Delphi7\\lib",
+        "-IC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Addon\\DataAbstract;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Addon\\RemObjects SDK;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\dunit;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\Debug;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\IDE;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\Import;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\Kylix;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\RemObjects SDK Client;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Samples\\TestApp;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Source;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\Source\\ThirdParty;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\unit-importing;C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\sources\\remobjects-2c0bde188afc35c2592e763c66a850041b4f99b1\\unit-importing\\Import",
+        "-NC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\7",
+        "-EC:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\7",
+        "C:\\cossacks-deep\\.local\\pascal-script-lineage-20261117\\probes\\7\\ScriptProbe.dpr"
+      ],
+      "dpr": "library ScriptProbe;\nuses uPSCompiler, uPSRuntime;\nfunction CreateCompiler: Pointer;\nbegin Result := TPSPascalCompiler.Create; end;\nfunction CreateEngine: Pointer;\nbegin Result := TPSExec.Create; end;\nfunction CompileScript(C: TPSPascalCompiler; const S: string): Boolean;\nbegin Result := C.Compile(S); end;\nexports CreateCompiler, CreateEngine, CompileScript;\nbegin end.\n",
+      "compiler_exit_code": 0,
+      "compiler_log": "Borland Delphi Version 15.0\r\nCopyright (c) 1983,2002 Borland Software Corporation\r\n34383 lines, 0.16 seconds, 328456 bytes code, 4977 bytes data.\r\n",
+      "build_dir": ".local/pascal-script-lineage-20261117/probes/7",
+      "dll_sha256": "5dd3d36c8590e6065955dec20f4a622461a43b3921170df8a1bddc44339014bd",
+      "map_sha256": "68d98d1fba50d3b116ba642274dddb11d73f2b96abbfb189d85b79db1c85afd4",
+      "linked_symbols": 553,
+      "literal": [
+        {
+          "symbol": "uPSUtils.TPSStringList.Count",
+          "probe_address": 4300220,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSRecordType.RecValCount",
+          "probe_address": 4410880,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                8518596
+              ],
+              "code_sha256": "ef8eaa402e4d68948e737b41e77741e6c01c6f7016eec3973dd3c9761504d6de"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "uPSCompiler.TPSValueVar.GetRecCount",
+          "probe_address": 4415128,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                6377168,
+                7717760,
+                7920596,
+                7924592,
+                8068940,
+                8578012
+              ],
+              "code_sha256": "b09b0dbca9fcb28368387106594fc63508af49515124f307c2caba086896a367"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSParameters.GetCount",
+          "probe_address": 4415492,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSValueArray.GetCount",
+          "probe_address": 4415680,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                6377168,
+                7717760,
+                7920596,
+                7924592,
+                8068940,
+                8578012
+              ],
+              "code_sha256": "b09b0dbca9fcb28368387106594fc63508af49515124f307c2caba086896a367"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttributeType.GetFieldCount",
+          "probe_address": 4418640,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                8518596
+              ],
+              "code_sha256": "ef8eaa402e4d68948e737b41e77741e6c01c6f7016eec3973dd3c9761504d6de"
+            }
+          ],
+          "ambiguous": false
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttribute.GetValueCount",
+          "probe_address": 4418648,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5382612,
+                5489164,
+                5977780,
+                7717744,
+                7725300
+              ],
+              "code_sha256": "aa976ccb77ab18847d606287f44695971c825f84be36d18ee1636ec1a5584ced"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttributes.GetCount",
+          "probe_address": 4418940,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSParametersDecl.GetParamCount",
+          "probe_address": 4419548,
+          "matches": [
+            {
+              "size": 7,
+              "native_addresses": [
+                5172324,
+                5383628,
+                5433836,
+                5532492,
+                5679412,
+                5720576,
+                5726492,
+                5726800,
+                5790244,
+                5977644,
+                6152380,
+                6158024,
+                6166960,
+                6170344,
+                6389376,
+                7583964,
+                7721416,
+                7906164,
+                7974764,
+                8014604,
+                8015496,
+                8285828,
+                8440340,
+                8729796,
+                8753424,
+                8759396,
+                8847536,
+                8856104,
+                8857292,
+                9015452,
+                9031128
+              ],
+              "code_sha256": "ac9187431c1704d2962317ead32ff9fcdeb9a05a9c8893836050d62352caf5d0"
+            }
+          ],
+          "ambiguous": true
+        },
+        {
+          "symbol": "uPSCompiler.TPSInterface.SetInheritedFrom",
+          "probe_address": 4420492,
+          "matches": [
+            {
+              "size": 4,
+              "native_addresses": [
+                5333052,
+                8440292
+              ],
+              "code_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34"
+            }
+          ],
+          "ambiguous": true
+        }
+      ],
+      "script_window_structural": [
+        {
+          "symbol": "uPSUtils.TPSStringList.Count",
+          "probe_address": 4300220,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSProcedure.Destroy",
+          "probe_address": 4411508,
+          "size": 45,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 3,
+              "operand_width": 4,
+              "target": 4208372
+            },
+            {
+              "kind": "direct_call",
+              "offset": 15,
+              "operand_width": 4,
+              "target": 4207648
+            },
+            {
+              "kind": "direct_call",
+              "offset": 27,
+              "operand_width": 4,
+              "target": 4207632
+            },
+            {
+              "kind": "direct_call",
+              "offset": 38,
+              "operand_width": 4,
+              "target": 4208348
+            }
+          ],
+          "matches": [
+            {
+              "address": 5337132,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 3,
+                  "operand_width": 4,
+                  "target": 4213076
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 15,
+                  "operand_width": 4,
+                  "target": 4212084
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 27,
+                  "operand_width": 4,
+                  "target": 4212068
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 38,
+                  "operand_width": 4,
+                  "target": 4213052
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSParameters.GetCount",
+          "probe_address": 4415492,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSParameters.GetItem",
+          "probe_address": 4415500,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4300204
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttribute.GetValueCount",
+          "probe_address": 4418648,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5382612,
+              "references": []
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttributes.GetCount",
+          "probe_address": 4418940,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSAttributes.GetItem",
+          "probe_address": 4418948,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4300204
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSParametersDecl.GetParam",
+          "probe_address": 4419528,
+          "size": 19,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 12,
+              "operand_width": 4,
+              "target": 4300204
+            }
+          ],
+          "matches": [
+            {
+              "address": 5383544,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            },
+            {
+              "address": 5433816,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 12,
+                  "operand_width": 4,
+                  "target": 9035568
+                }
+              ]
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSCompiler.TPSParametersDecl.GetParamCount",
+          "probe_address": 4419548,
+          "size": 7,
+          "probe_references": [],
+          "matches": [
+            {
+              "address": 5383628,
+              "references": []
+            },
+            {
+              "address": 5433836,
+              "references": []
+            }
+          ],
+          "ambiguous": true,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSRuntime.TPSRuntimeAttribute.Destroy",
+          "probe_address": 4523020,
+          "size": 45,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 3,
+              "operand_width": 4,
+              "target": 4208372
+            },
+            {
+              "kind": "direct_call",
+              "offset": 15,
+              "operand_width": 4,
+              "target": 4207648
+            },
+            {
+              "kind": "direct_call",
+              "offset": 27,
+              "operand_width": 4,
+              "target": 4207632
+            },
+            {
+              "kind": "direct_call",
+              "offset": 38,
+              "operand_width": 4,
+              "target": 4208348
+            }
+          ],
+          "matches": [
+            {
+              "address": 5337132,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 3,
+                  "operand_width": 4,
+                  "target": 4213076
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 15,
+                  "operand_width": 4,
+                  "target": 4212084
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 27,
+                  "operand_width": 4,
+                  "target": 4212068
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 38,
+                  "operand_width": 4,
+                  "target": 4213052
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        },
+        {
+          "symbol": "uPSRuntime.TPSProcRec.Destroy",
+          "probe_address": 4523388,
+          "size": 45,
+          "probe_references": [
+            {
+              "kind": "direct_call",
+              "offset": 3,
+              "operand_width": 4,
+              "target": 4208372
+            },
+            {
+              "kind": "direct_call",
+              "offset": 15,
+              "operand_width": 4,
+              "target": 4207648
+            },
+            {
+              "kind": "direct_call",
+              "offset": 27,
+              "operand_width": 4,
+              "target": 4207632
+            },
+            {
+              "kind": "direct_call",
+              "offset": 38,
+              "operand_width": 4,
+              "target": 4208348
+            }
+          ],
+          "matches": [
+            {
+              "address": 5337132,
+              "references": [
+                {
+                  "kind": "direct_call",
+                  "offset": 3,
+                  "operand_width": 4,
+                  "target": 4213076
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 15,
+                  "operand_width": 4,
+                  "target": 4212084
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 27,
+                  "operand_width": 4,
+                  "target": 4212068
+                },
+                {
+                  "kind": "direct_call",
+                  "offset": 38,
+                  "operand_width": 4,
+                  "target": 4213052
+                }
+              ]
+            }
+          ],
+          "ambiguous": false,
+          "status": "structural_candidate_not_proof"
+        }
+      ]
+    }
+  ]
+}
