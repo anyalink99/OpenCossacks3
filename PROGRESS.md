@@ -1,5 +1,13 @@
 # Прогресс восстановления
 
+18 ноября, локально: [связанный action-family milestone](decomp/experiments/action-family-20261118/README.md)
+добавляет15 тел /718 уникальных исходных байт в трёх группах clients/routing/lifetime.
+Установлено **1 138 554 /5 768 048 = 19,738982755%** всего EXE.
+Ledger: **11 078 тел /1 143 376 полных байт**, из них1 123 074 indexed и20 302 вне индекса.
+Свежие Pascal/MAP/полные CFG, ABI/layout, строгий replay и ownership пройдены.
+Source-edit/CPU fixture/engine-runtime pending; original metadata и callback consumers остаются.
+Общий checkpoint этого входного дерева pending; итог будет сохранён в отчёте milestone.
+
 18 ноября, tooling: реализованы [наблюдение fresh carrier и finalization preflight](decomp/experiments/batch-finalization-20261118/RESULTS.md).
 16 focused tests пройдены. Пара TBasicAction прошла свежий неизменённый proof
 после наблюдения layout с одной компиляцией; новый source credit не добавлен.
@@ -194,15 +202,15 @@ CFG: 27 предложений владельцев /1 221 байт, 1 122 ус�
 
 | Слой | Уникальных тел | Байт внутри индекса | Доля старого индекса |
 | --- | ---: | ---: | ---: |
-| Pascal в основной сборке | 10 981 | 1 117 763 | 37,292852334% |
+| Pascal в основной сборке | 10 998 | 1 118 248 | 37,309033790% |
 | Дополнительный Pascal в проверенных экспериментах | 80 | 4 826 | 0,161013833% |
-| **Всего Pascal без повторов** | **11 061** | **1 122 589** | **37,453866167%** |
+| **Всего Pascal без повторов** | **11 078** | **1 123 074** | **37,470047624%** |
 | Фиксированный старый индекс | 22 368 | 2 997 258 | 100% |
 
-Дополнительно доказаны **20 017 байт вне индекса**; полный объём принятых
-Pascal-интервалов — **1 142 606 байт**. Это историческая ось для сравнения
+Дополнительно доказаны **20 302 байт вне индекса**; полный объём принятых
+Pascal-интервалов — **1 143 376 байт**. Это историческая ось для сравнения
 батчей; её знаменатель не описывает весь EXE. Исторический физический аудит выше
-сохранён на upstream checkpoint; текущий установленный объём —1 137 784 байта
+сохранён на upstream checkpoint; текущий установленный объём —1 138 554 байта
 всего EXE, включая4 bytes source-data EPSILON2 и28 inline table bytes в функциях.
 
 ## Готовность модулей
@@ -212,6 +220,7 @@ Pascal-интервалов — **1 142 606 байт**. Это историче�
 
 | Направление | Достигнуто | Что ещё требуется |
 | --- | --- | --- |
+| Action family: clients/routing/lifetime | 15 новых тел /718 байт; вместе с dispatch17 /770. Fresh source/CFG/ABI/ownership, три слоя main build | Общий checkpoint pending; source-edit/runtime pending, metadata и callback consumers остаются |
 | [DS class/program constructors](decomp/recovered/pascal-ds-class-program-construction/README.md) | 2 полных тела /183 indexed instruction bytes с первой пробы; class108/program128, ClassKind byte96, ParentProgram108, flag6=>clear7, unchanged constructor/full CFG/ABI/replay, десять layouts и восемь refusals | Original VMT/metadata/RTL и virtual default constructors remain; scope class caller now reaches source ctor; общий checkpoint и source-edit/runtime pending |
 | [DS scope class factory](decomp/recovered/pascal-ds-scope-factories/README.md) | 1 полное тело /85 indexed instruction bytes с первой пробы; native class108/scope104, actual Byte/Flags ABI, full CFG/replay, восемь layouts и шесть refusals | Constructor51D888 separately source; default initialization/metadata remain; context argument unused, inheritance not inferred; constant161/program122 deferred, общий checkpoint и source-edit/runtime pending |
 | [DS array virtual support](decomp/recovered/pascal-ds-array-support/README.md) | 3 полных тела /295 outside-index instruction bytes; original VMT roots, full constructor/managed/ordinary CFG, strict Integer overload identity, девять layouts и девять refusals | Original metadata/RTL/element virtuals and59 display-literal bytes retained0 data credit; CreateArray Prepare call now source; общий checkpoint и source-edit/runtime pending |

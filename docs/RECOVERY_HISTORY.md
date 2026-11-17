@@ -1,5 +1,11 @@
 # История восстановления
 
+18 ноября 2026, локально: три связанные группы action clients/routing/lifetime
+добавили15 тел /718 байт (433 indexed,285 outside-index). Общий carrier, реальные
+layout/ABI и независимые entry/ownership proofs прошли. FreeNotification добавлен
+как необходимая зависимость; FreeAndNil и dispatch переиспользованы без credit.
+[Milestone и измерения](../decomp/experiments/action-family-20261118/README.md).
+
 18 ноября 2026, локально: приняты и подключены 2 dispatch-метода TBasicAction,
 52 новых исходных байта. Проверены native/compiled RTTI, event offsets, callback
 ABI, dynamic/VMT entries и строгие полные proofs. Source-edit/runtime pending.
