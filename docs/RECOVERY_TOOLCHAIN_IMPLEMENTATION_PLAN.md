@@ -8,7 +8,7 @@ It adds no recovery credit or measured recovery speedup.
 The bounded [candidate evidence packet](../decomp/experiments/candidate-evidence-20261117/README.md)
 is implemented. The [saved-proof diagnostic consumer](../decomp/experiments/failure-diagnostics-20261117/README.md)
 is also implemented; module inventory remains pending. Missing historical failure
-artifacts remain explicit gaps, and no analyst-time improvement is yet measured.
+artifacts remain explicit gaps, and no analyst-time improvement is established.
 
 The [old/current comparison](../decomp/experiments/toolchain-comparison-20261117/README.md)
 now records eight paired trials and 48 passing focused tests. Ordinary catalog
@@ -24,7 +24,16 @@ new producers can preserve available failure bytes/graphs before re-raising.
 Evidence queries default to a compact summary, with explicit full JSON and
 optional saved snapshots. Investigation journals support reviewed paired cases;
 the existing batch journal can measure and capture one invocation together.
-Actual investigation-study and recovery-throughput results remain pending.
+The [six-case investigation pilot](../decomp/experiments/investigation-study-20261117/README.md)
+is complete. Both workflows reached the same supported decisions under same-reviewer
+review, but all six current summaries needed detail expansion. Familiarity, one
+clock-inconsistent pair and two interrupted/overbroad passes limit interpretation;
+the study does not establish acceleration. Excluding the accidental whole-unit
+read, current output was 13,392 versus 10,970 bytes and required 14 versus 9 wrapped
+commands. Next, expose existing boundary reasons, distinct owned/proposed extents,
+source paths and accepted proof locators in the compact view, then measure fresh
+cases. This presentation refinement is proposed, not implemented by the pilot.
+Actual recovery-throughput measurement and module inventory remain pending.
 
 The [roadmap](RECOVERY_TOOLCHAIN_ROADMAP.md) owns the stable work-package IDs.
 This plan defines implementation boundaries and decisions; the

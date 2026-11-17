@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "workload": "jpeg-held-out-saved-evidence-v1",
+  "context": {
+    "machine": "study-host",
+    "reviewer_kind": "same assistant; persistent context; self-review against raw evidence",
+    "tested_head": "9c61c3c6950ad51f3216bf19d46dafad8b1482d5",
+    "selection": "SHA256(jpeg-investigation-v1:decimalVA), first six named jpeg.TJPEGImage methods; no status-based selection",
+    "eligible_cases": 25,
+    "primed_names_excluded": [
+      "jpeg.TJPEGImage.Assign",
+      "jpeg.TJPEGImage.Create",
+      "jpeg.TJPEGImage.Destroy"
+    ],
+    "observation": "Wrapped top-level inspection commands; elapsed time includes reading, reasoning and recording decisions. Setup, review and synthesis excluded.",
+    "limits": "Second pass is seen. Family knowledge carries across cases. No blinding, independent reviewer, model usage receipts or native execution."
+  },
+  "cases": [
+    {
+      "id": "jpeg-01",
+      "va": 5062764,
+      "label": "jpeg.TJPEGImage.LoadFromStream",
+      "sequence": "old-new",
+      "inputs": [
+        ".local/investigation-study-20261117/claims.json",
+        ".local/investigation-study-20261117/refs.json",
+        ".local/investigation-study-20261117/remote-ledger.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/index-extension-proposal.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/report.json",
+        "decomp/experiments/native-index-audit-20261116/entries/entries.json",
+        "decomp/experiments/native-index-audit-20261116/physical/report/physical-ranges.csv",
+        "decomp/experiments/native-index-completion-20261116/entries/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/entries/report.json",
+        "decomp/experiments/native-index-completion-20261116/regions/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/regions/report.json",
+        "decomp/experiments/native-index-expansion-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/audited-ledger.json",
+        "decomp/experiments/native-index-integration-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/provenance.json",
+        "decomp/game/cossacks.exe",
+        "decomp/recovered/pascal-fast-script-98aa/jpeg.pas",
+        "decomp/reference/compiler_fingerprints.json",
+        "decomp/reference/delphi_metadata.json",
+        "decomp/reference/library_matches.json",
+        "decomp/reference/native_index_v2.json",
+        "decomp/reference/native_ranges.json",
+        "decomp/toolchain/c3/address_link.py",
+        "decomp/toolchain/c3/graph_link.py",
+        "decomp/toolchain/c3/recovery_seh.py",
+        "recovery/accepted.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "Which next action is justified: reuse, inspect integration, inspect evidence/ABI, or establish ownership?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What does the current catalog establish, and what does it not establish?"
+        },
+        {
+          "id": "missing",
+          "prompt": "Which specific missing fact should be inspected next, given source/library hints?"
+        }
+      ]
+    },
+    {
+      "id": "jpeg-02",
+      "va": 5060116,
+      "label": "jpeg.TJPEGImage.Changed",
+      "sequence": "new-old",
+      "inputs": [
+        ".local/investigation-study-20261117/claims.json",
+        ".local/investigation-study-20261117/refs.json",
+        ".local/investigation-study-20261117/remote-ledger.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/index-extension-proposal.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/report.json",
+        "decomp/experiments/native-index-audit-20261116/entries/entries.json",
+        "decomp/experiments/native-index-audit-20261116/physical/report/physical-ranges.csv",
+        "decomp/experiments/native-index-completion-20261116/entries/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/entries/report.json",
+        "decomp/experiments/native-index-completion-20261116/regions/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/regions/report.json",
+        "decomp/experiments/native-index-expansion-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/audited-ledger.json",
+        "decomp/experiments/native-index-integration-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/provenance.json",
+        "decomp/game/cossacks.exe",
+        "decomp/recovered/pascal-fast-script-98aa/jpeg.pas",
+        "decomp/reference/compiler_fingerprints.json",
+        "decomp/reference/delphi_metadata.json",
+        "decomp/reference/library_matches.json",
+        "decomp/reference/native_index_v2.json",
+        "decomp/reference/native_ranges.json",
+        "decomp/toolchain/c3/address_link.py",
+        "decomp/toolchain/c3/graph_link.py",
+        "decomp/toolchain/c3/recovery_seh.py",
+        "recovery/accepted.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "Which next action is justified: reuse, inspect integration, inspect evidence/ABI, or establish ownership?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What does the current catalog establish, and what does it not establish?"
+        },
+        {
+          "id": "missing",
+          "prompt": "Which specific missing fact should be inspected next, given source/library hints?"
+        }
+      ]
+    },
+    {
+      "id": "jpeg-03",
+      "va": 5062872,
+      "label": "jpeg.TJPEGImage.ReadData",
+      "sequence": "old-new",
+      "inputs": [
+        ".local/investigation-study-20261117/claims.json",
+        ".local/investigation-study-20261117/refs.json",
+        ".local/investigation-study-20261117/remote-ledger.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/index-extension-proposal.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/report.json",
+        "decomp/experiments/native-index-audit-20261116/entries/entries.json",
+        "decomp/experiments/native-index-audit-20261116/physical/report/physical-ranges.csv",
+        "decomp/experiments/native-index-completion-20261116/entries/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/entries/report.json",
+        "decomp/experiments/native-index-completion-20261116/regions/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/regions/report.json",
+        "decomp/experiments/native-index-expansion-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/audited-ledger.json",
+        "decomp/experiments/native-index-integration-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/provenance.json",
+        "decomp/game/cossacks.exe",
+        "decomp/recovered/pascal-fast-script-98aa/jpeg.pas",
+        "decomp/reference/compiler_fingerprints.json",
+        "decomp/reference/delphi_metadata.json",
+        "decomp/reference/library_matches.json",
+        "decomp/reference/native_index_v2.json",
+        "decomp/reference/native_ranges.json",
+        "decomp/toolchain/c3/address_link.py",
+        "decomp/toolchain/c3/graph_link.py",
+        "decomp/toolchain/c3/recovery_seh.py",
+        "recovery/accepted.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "Which next action is justified: reuse, inspect integration, inspect evidence/ABI, or establish ownership?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What does the current catalog establish, and what does it not establish?"
+        },
+        {
+          "id": "missing",
+          "prompt": "Which specific missing fact should be inspected next, given source/library hints?"
+        }
+      ]
+    },
+    {
+      "id": "jpeg-04",
+      "va": 5063392,
+      "label": "jpeg.TJPEGImage.SetPalette",
+      "sequence": "new-old",
+      "inputs": [
+        ".local/investigation-study-20261117/claims.json",
+        ".local/investigation-study-20261117/refs.json",
+        ".local/investigation-study-20261117/remote-ledger.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/index-extension-proposal.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/report.json",
+        "decomp/experiments/native-index-audit-20261116/entries/entries.json",
+        "decomp/experiments/native-index-audit-20261116/physical/report/physical-ranges.csv",
+        "decomp/experiments/native-index-completion-20261116/entries/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/entries/report.json",
+        "decomp/experiments/native-index-completion-20261116/regions/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/regions/report.json",
+        "decomp/experiments/native-index-expansion-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/audited-ledger.json",
+        "decomp/experiments/native-index-integration-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/provenance.json",
+        "decomp/game/cossacks.exe",
+        "decomp/recovered/pascal-fast-script-98aa/jpeg.pas",
+        "decomp/reference/compiler_fingerprints.json",
+        "decomp/reference/delphi_metadata.json",
+        "decomp/reference/library_matches.json",
+        "decomp/reference/native_index_v2.json",
+        "decomp/reference/native_ranges.json",
+        "decomp/toolchain/c3/address_link.py",
+        "decomp/toolchain/c3/graph_link.py",
+        "decomp/toolchain/c3/recovery_seh.py",
+        "recovery/accepted.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "Which next action is justified: reuse, inspect integration, inspect evidence/ABI, or establish ownership?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What does the current catalog establish, and what does it not establish?"
+        },
+        {
+          "id": "missing",
+          "prompt": "Which specific missing fact should be inspected next, given source/library hints?"
+        }
+      ]
+    },
+    {
+      "id": "jpeg-05",
+      "va": 5062524,
+      "label": "jpeg.TJPEGImage.GetPalette",
+      "sequence": "old-new",
+      "inputs": [
+        ".local/investigation-study-20261117/claims.json",
+        ".local/investigation-study-20261117/refs.json",
+        ".local/investigation-study-20261117/remote-ledger.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/index-extension-proposal.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/report.json",
+        "decomp/experiments/native-index-audit-20261116/entries/entries.json",
+        "decomp/experiments/native-index-audit-20261116/physical/report/physical-ranges.csv",
+        "decomp/experiments/native-index-completion-20261116/entries/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/entries/report.json",
+        "decomp/experiments/native-index-completion-20261116/regions/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/regions/report.json",
+        "decomp/experiments/native-index-expansion-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/audited-ledger.json",
+        "decomp/experiments/native-index-integration-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/provenance.json",
+        "decomp/game/cossacks.exe",
+        "decomp/recovered/pascal-fast-script-98aa/jpeg.pas",
+        "decomp/reference/compiler_fingerprints.json",
+        "decomp/reference/delphi_metadata.json",
+        "decomp/reference/library_matches.json",
+        "decomp/reference/native_index_v2.json",
+        "decomp/reference/native_ranges.json",
+        "decomp/toolchain/c3/address_link.py",
+        "decomp/toolchain/c3/graph_link.py",
+        "decomp/toolchain/c3/recovery_seh.py",
+        "recovery/accepted.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "Which next action is justified: reuse, inspect integration, inspect evidence/ABI, or establish ownership?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What does the current catalog establish, and what does it not establish?"
+        },
+        {
+          "id": "missing",
+          "prompt": "Which specific missing fact should be inspected next, given source/library hints?"
+        }
+      ]
+    },
+    {
+      "id": "jpeg-06",
+      "va": 5062672,
+      "label": "jpeg.TJPEGImage.GetWidth",
+      "sequence": "new-old",
+      "inputs": [
+        ".local/investigation-study-20261117/claims.json",
+        ".local/investigation-study-20261117/refs.json",
+        ".local/investigation-study-20261117/remote-ledger.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/index-extension-proposal.json",
+        "decomp/experiments/native-index-audit-20261116/boundaries/report.json",
+        "decomp/experiments/native-index-audit-20261116/entries/entries.json",
+        "decomp/experiments/native-index-audit-20261116/physical/report/physical-ranges.csv",
+        "decomp/experiments/native-index-completion-20261116/entries/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/entries/report.json",
+        "decomp/experiments/native-index-completion-20261116/regions/analyze.py",
+        "decomp/experiments/native-index-completion-20261116/regions/report.json",
+        "decomp/experiments/native-index-expansion-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/audited-ledger.json",
+        "decomp/experiments/native-index-integration-20261116/generate.py",
+        "decomp/experiments/native-index-integration-20261116/provenance.json",
+        "decomp/game/cossacks.exe",
+        "decomp/recovered/pascal-fast-script-98aa/jpeg.pas",
+        "decomp/reference/compiler_fingerprints.json",
+        "decomp/reference/delphi_metadata.json",
+        "decomp/reference/library_matches.json",
+        "decomp/reference/native_index_v2.json",
+        "decomp/reference/native_ranges.json",
+        "decomp/toolchain/c3/address_link.py",
+        "decomp/toolchain/c3/graph_link.py",
+        "decomp/toolchain/c3/recovery_seh.py",
+        "recovery/accepted.json"
+      ],
+      "questions": [
+        {
+          "id": "action",
+          "prompt": "Which next action is justified: reuse, inspect integration, inspect evidence/ABI, or establish ownership?"
+        },
+        {
+          "id": "ownership",
+          "prompt": "What does the current catalog establish, and what does it not establish?"
+        },
+        {
+          "id": "missing",
+          "prompt": "Which specific missing fact should be inspected next, given source/library hints?"
+        }
+      ]
+    }
+  ]
+}

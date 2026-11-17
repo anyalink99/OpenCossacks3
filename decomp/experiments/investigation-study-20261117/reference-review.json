@@ -1,0 +1,337 @@
+{
+  "scope": "Same reviewer, post-hoc comparison against raw index, ledger and source; no independent reviewer or native equivalence proof.",
+  "evidence_sha256": {
+    "decomp/reference/native_index_v2.json": "40ddac7cfdf9382106460da318cdedbaaac88ea011822dc86ff5a9f3d8aca85c",
+    "recovery/accepted.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d",
+    "decomp/reference/delphi_metadata.json": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874",
+    "decomp/reference/compiler_fingerprints.json": "116b43ca1acd2cd471882ac29ab2ce202998ab92673c04e5af9b8e4b2ae3cb73",
+    "decomp/reference/library_matches.json": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "decomp/recovered/pascal-fast-script-98aa/jpeg.pas": "ccd8890ea1c8323744b74c329f33bf3cd9b9bf64e52600cbf93c294ef1b51ef2",
+    ".local/investigation-study-20261117/remote-ledger.json": "b1db4b198fe1ef83f9eb6f42bdb42ed6dc9c4a080005c6b474214ae62f0af86d"
+  },
+  "cases": [
+    {
+      "case": "jpeg-01",
+      "va": 5062764,
+      "raw_index_row": {
+        "va": 5062764,
+        "ownership_status": "deferred",
+        "ranges": [],
+        "range_evidence": [],
+        "candidate_ranges": [],
+        "names": [
+          "TJPEGImage.vmt[21]",
+          "TJPEGImage.vmt[84]",
+          "jpeg.TJPEGImage.LoadFromStream"
+        ],
+        "evidence": {
+          "observations": {
+            "record_ids": [
+              6721,
+              34314,
+              59527
+            ],
+            "classifications": [
+              "mapped_executable_unindexed_candidate"
+            ]
+          },
+          "boundary": {
+            "status": "deferred",
+            "reason": "existing CFG profile did not close: graph_segment_or_seh_reference",
+            "pool": "unindexed_vmt"
+          }
+        }
+      },
+      "ledger_entries": {
+        "local": [],
+        "remote": []
+      },
+      "rationale": {
+        "action": "Both defer probing until native ownership is established; neither ledger accepts the entry.",
+        "ownership": "Both retain deferred status, no ranges, and graph_segment_or_seh_reference from the raw index.",
+        "missing": "Both identify the CFG/SEH gap and source Stream Size/Position and ReadStream bindings; source lines 1752-1755 support the latter."
+      }
+    },
+    {
+      "case": "jpeg-02",
+      "va": 5060116,
+      "raw_index_row": {
+        "va": 5060116,
+        "ownership_status": "accepted_owner",
+        "ranges": [
+          {
+            "start": 5060116,
+            "end": 5060122
+          }
+        ],
+        "range_evidence": [
+          {
+            "start": 5060116,
+            "end": 5060122,
+            "basis": "frozen_index"
+          },
+          {
+            "start": 5060116,
+            "end": 5060122,
+            "basis": "accepted_proof"
+          }
+        ],
+        "candidate_ranges": [],
+        "names": [
+          "TJPEGImage.vmt[16]",
+          "TJPEGImage.vmt[4]",
+          "jpeg.TJPEGImage.Changed"
+        ],
+        "evidence": {
+          "accepted": {
+            "proof_sources": [
+              "decomp/experiments/fast-script-98aa/proof.json",
+              "recovered/project.json:set200"
+            ]
+          },
+          "observations": {
+            "record_ids": [
+              6707,
+              34297,
+              59510
+            ],
+            "classifications": [
+              "exact_indexed_entry"
+            ]
+          }
+        }
+      },
+      "ledger_entries": {
+        "local": [
+          {
+            "indexed_ranges": [
+              [
+                5060116,
+                5060122
+              ]
+            ],
+            "proof_sources": [
+              "decomp/experiments/fast-script-98aa/proof.json",
+              "recovered/project.json:set200"
+            ],
+            "ranges": [
+              [
+                5060116,
+                5060122
+              ]
+            ],
+            "va": 5060116
+          }
+        ],
+        "remote": [
+          {
+            "indexed_ranges": [
+              [
+                5060116,
+                5060122
+              ]
+            ],
+            "proof_sources": [
+              "decomp/experiments/fast-script-98aa/proof.json",
+              "recovered/project.json:set200"
+            ],
+            "ranges": [
+              [
+                5060116,
+                5060122
+              ]
+            ],
+            "va": 5060116
+          }
+        ]
+      },
+      "rationale": {
+        "action": "Both reuse the exact accepted entry and avoid new source credit.",
+        "ownership": "Both give the six-byte accepted interval and explicitly limit installation to the set200 ledger marker.",
+        "missing": "Both call for inspecting current binding and accepted contract for any intended edit; neither asserts runtime or source-edit readiness."
+      }
+    },
+    {
+      "case": "jpeg-03",
+      "va": 5062872,
+      "raw_index_row": {
+        "va": 5062872,
+        "ownership_status": "frozen_owner",
+        "ranges": [
+          {
+            "start": 5062872,
+            "end": 5062911
+          }
+        ],
+        "range_evidence": [
+          {
+            "start": 5062872,
+            "end": 5062911,
+            "basis": "frozen_index"
+          }
+        ],
+        "candidate_ranges": [],
+        "names": [
+          "TJPEGImage.vmt[12]",
+          "TJPEGImage.vmt[48]",
+          "jpeg.TJPEGImage.ReadData"
+        ],
+        "evidence": {
+          "observations": {
+            "record_ids": [],
+            "classifications": [
+              "exact_indexed_entry"
+            ]
+          }
+        }
+      },
+      "ledger_entries": {
+        "local": [],
+        "remote": []
+      },
+      "rationale": {
+        "action": "Both inspect ABI and bindings before a probe; neither ledger accepts the frozen entry.",
+        "ownership": "Both distinguish the 39-byte native interval from accepted Pascal implementation.",
+        "missing": "Both identify Stream.Read, ReadStream, Longint Size and argument layout, supported by source lines 1770-1776."
+      }
+    },
+    {
+      "case": "jpeg-04",
+      "va": 5063392,
+      "raw_index_row": {
+        "va": 5063392,
+        "ownership_status": "conditional_vmt_cfg_candidate",
+        "ranges": [],
+        "range_evidence": [],
+        "candidate_ranges": [
+          [
+            5063392,
+            5063478
+          ]
+        ],
+        "names": [
+          "TJPEGImage.vmt[14]",
+          "TJPEGImage.vmt[56]",
+          "jpeg.TJPEGImage.SetPalette"
+        ],
+        "evidence": {
+          "observations": {
+            "record_ids": [
+              6729,
+              34307,
+              59520
+            ],
+            "classifications": [
+              "mapped_executable_unindexed_candidate"
+            ]
+          },
+          "boundary": {
+            "status": "conditional_vmt_cfg_candidate",
+            "reason": "Validated VMT entry and contiguous terminal CFG without known conflicts; proposed extent is conditional on the listed direct and indirect calls returning. Nonreturn behavior and unindexed incoming references remain unresolved.",
+            "pool": "unindexed_vmt"
+          }
+        }
+      },
+      "ledger_entries": {
+        "local": [],
+        "remote": []
+      },
+      "rationale": {
+        "action": "Both require ownership conditions to be resolved before proof or credit.",
+        "ownership": "Both distinguish the 86-byte proposed range from established ownership and retain returning-call/incoming-reference caveats.",
+        "missing": "Both identify palette lifetime, fields, FreeBitmap/DeleteObject/Changed bindings; source lines 1847-1863 support these leads."
+      }
+    },
+    {
+      "case": "jpeg-05",
+      "va": 5062524,
+      "raw_index_row": {
+        "va": 5062524,
+        "ownership_status": "conditional_vmt_cfg_candidate",
+        "ranges": [],
+        "range_evidence": [],
+        "candidate_ranges": [
+          [
+            5062524,
+            5062626
+          ]
+        ],
+        "names": [
+          "TJPEGImage.vmt[36]",
+          "TJPEGImage.vmt[9]",
+          "jpeg.TJPEGImage.GetPalette"
+        ],
+        "evidence": {
+          "observations": {
+            "record_ids": [
+              6716,
+              34302,
+              59515
+            ],
+            "classifications": [
+              "mapped_executable_unindexed_candidate"
+            ]
+          },
+          "boundary": {
+            "status": "conditional_vmt_cfg_candidate",
+            "reason": "Validated VMT entry and contiguous terminal CFG without known conflicts; proposed extent is conditional on the listed direct and indirect calls returning. Nonreturn behavior and unindexed incoming references remain unresolved.",
+            "pool": "unindexed_vmt"
+          }
+        }
+      },
+      "ledger_entries": {
+        "local": [],
+        "remote": []
+      },
+      "rationale": {
+        "action": "Both require closing the conditional native extent before proof.",
+        "ownership": "Both distinguish the 102-byte proposal from owned intervals and preserve both boundary caveats.",
+        "missing": "Both identify allocation/caching in FTempPal and DC release, supported by source lines 1692-1711; native layout and bindings remain unknown."
+      }
+    },
+    {
+      "case": "jpeg-06",
+      "va": 5062672,
+      "raw_index_row": {
+        "va": 5062672,
+        "ownership_status": "frozen_owner",
+        "ranges": [
+          {
+            "start": 5062672,
+            "end": 5062715
+          }
+        ],
+        "range_evidence": [
+          {
+            "start": 5062672,
+            "end": 5062715,
+            "basis": "frozen_index"
+          }
+        ],
+        "candidate_ranges": [],
+        "names": [
+          "TJPEGImage.vmt[11]",
+          "TJPEGImage.vmt[44]",
+          "jpeg.TJPEGImage.GetWidth"
+        ],
+        "evidence": {
+          "observations": {
+            "record_ids": [],
+            "classifications": [
+              "exact_indexed_entry"
+            ]
+          }
+        }
+      },
+      "ledger_entries": {
+        "local": [],
+        "remote": []
+      },
+      "rationale": {
+        "action": "Both inspect ABI/bindings before a probe; neither ledger accepts this frozen entry.",
+        "ownership": "Both distinguish the 43-byte native interval from Pascal acceptance and installation.",
+        "missing": "Both identify the three branches and CalcOutputDimensions call, supported by source lines 1726-1737; native field layout remains unknown."
+      }
+    }
+  ]
+}
