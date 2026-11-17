@@ -9,6 +9,17 @@
 сохранены как история, правильные текущие значения вынесены в PROGRESS.md.
 Сами frozen reports и исходные доказательства не изменялись.
 
+## TX64 fixups и linker passes — 17 ноября 2026, локально
+
+[Первая связанная партия](../decomp/experiments/tx64-linker-20261117/README.md)
+добавила восемь уникальных установленных Pascal-тел /404 indexed code bytes.
+Восстановлены запись fixup, пять обратных linker passes и два вызова виртуальных
+методов программы. Пройдены свежие Pascal/MAP/full CFG/ABI/relocation/replay,
+ownership, 12 layout checks и пять targeted corruption refusals. Данных и
+outside-index bytes нет. Relocation и program lookup не совпали и отложены;
+их статический разбор не засчитан. Общий EXE checkpoint нового дерева,
+source-edit и runtime pending. Работа продолжается; публикация не поручена.
+
 ## CajScript / Innerfuse / RemObjects Pascal Script — 17 ноября 2026, локально
 
 [Исследование происхождения скриптового движка](../decomp/experiments/pascal-script-lineage-20261117/README.md)

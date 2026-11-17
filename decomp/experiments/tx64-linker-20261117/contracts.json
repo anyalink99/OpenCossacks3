@@ -1,0 +1,147 @@
+[
+  {
+    "ABI": "EAX borrowed TX64_Linker, returns Programs(+4).Count(+0C); already installed source set5.",
+    "identity": "independent native caller operands and inspected ABI; no new identity credit",
+    "native_calls": [
+      {
+        "bytes": "e84b010000",
+        "caller": 5433488,
+        "site": 5433500
+      },
+      {
+        "bytes": "e80f010000",
+        "caller": 5433548,
+        "site": 5433560
+      },
+      {
+        "bytes": "e8d3000000",
+        "caller": 5433608,
+        "site": 5433620
+      },
+      {
+        "bytes": "e89a000000",
+        "caller": 5433668,
+        "site": 5433677
+      },
+      {
+        "bytes": "e865000000",
+        "caller": 5433724,
+        "site": 5433730
+      }
+    ],
+    "prefix_sha256": "86be3ea91d57d4965d1e04141fbc1de78df135ce73cece5e7ccb1ddc9d174135",
+    "prefix_size": 24,
+    "symbol": "Tx64Linker.TLinkerView.ProgramCountNative",
+    "va": 5433836
+  },
+  {
+    "ABI": "EAX borrowed TX64_LinkerProg, EDX borrowed stream; returns True; already installed source set1, zero new credit.",
+    "identity": "independent native caller operands and inspected ABI; no new identity credit",
+    "native_calls": [
+      {
+        "bytes": "e8a7040000",
+        "caller": 5433488,
+        "site": 5433524
+      }
+    ],
+    "prefix_sha256": "38ef4950f44a00653cd5e86ab4ddbaee13ac65f4f66aee1c5f4275b9dec52136",
+    "prefix_size": 24,
+    "symbol": "Tx64Linker.TProgramCommandsView.FinalizeNative",
+    "va": 5434720
+  },
+  {
+    "ABI": "EAX borrowed TX64_LinkerProg, EDX borrowed TX64_InstrStream; existing command translation observed in script-engine-20261025/rpc/linker-program-to-commands.json.",
+    "identity": "independent native caller operands and inspected ABI; no new identity credit",
+    "native_calls": [
+      {
+        "bytes": "e823010000",
+        "caller": 5433608,
+        "site": 5433644
+      }
+    ],
+    "prefix_sha256": "b0c268b89f3e2a76873d5b8a6cf71492d4bcee227d8707697924c0e4fe80c720",
+    "prefix_size": 24,
+    "symbol": "Tx64Linker.TProgramCommandsView.PrepareCodeNative",
+    "va": 5433940
+  },
+  {
+    "ABI": "EAX borrowed TX64_LinkerProg; Boolean result; per-program frame assignment invoked by native linker 0052E944.",
+    "identity": "independent native caller operands and inspected ABI; no new identity credit",
+    "native_calls": [
+      {
+        "bytes": "e888040000",
+        "caller": 5433668,
+        "site": 5433699
+      }
+    ],
+    "prefix_sha256": "0b5ee314e4c3e359c9b3a4ca67364d0208e6d4382bfd6ed76a36bd50d020017b",
+    "prefix_size": 24,
+    "symbol": "Tx64Linker.TProgramCommandsView.AssignFrameOffsetsNative",
+    "va": 5434864
+  },
+  {
+    "ABI": "EAX dynamic array pointer; returns signed High, not Length. Identity pinned by prior script diagnostics native-identities.map and System.pas.",
+    "identity": "independent native caller operands and inspected ABI; no new identity credit",
+    "native_calls": [
+      {
+        "bytes": "e8ee87edff",
+        "caller": 5432184,
+        "site": 5432201
+      }
+    ],
+    "prefix_sha256": "f6dbb290cc2cf9875e85036e29206b3670d607916fb9cdd8c2b68e799eff4bd5",
+    "prefix_size": 24,
+    "symbol": "System.@DynArrayHigh",
+    "va": 4221820
+  },
+  {
+    "ABI": "EAX array cell, EDX native typeinfo, ECX dimension count, stack length; Delphi 7 RTL identity from prior native-identities.map.",
+    "identity": "independent native caller operands and inspected ABI; no new identity credit",
+    "native_calls": [
+      {
+        "bytes": "e8a189edff",
+        "caller": 5432184,
+        "site": 5432234
+      }
+    ],
+    "prefix_sha256": "3849c5967fe55884996d78fbfde13b1e383c8b4ab0efe6e7dc4c326b98c87cda",
+    "prefix_size": 24,
+    "symbol": "System.@DynArraySetLength",
+    "va": 4222288
+  },
+  {
+    "ABI": "EAX borrowed TX64_Linker, EDX signed list index; obtains Programs(+4) then calls accepted TPersistentObjectList item 0089DF30; source getter draft deferred.",
+    "identity": "independent native caller operands and inspected ABI; no new identity credit",
+    "native_calls": [
+      {
+        "bytes": "e826010000",
+        "caller": 5433488,
+        "site": 5433517
+      },
+      {
+        "bytes": "e8ea000000",
+        "caller": 5433548,
+        "site": 5433577
+      },
+      {
+        "bytes": "e8ae000000",
+        "caller": 5433608,
+        "site": 5433637
+      },
+      {
+        "bytes": "e875000000",
+        "caller": 5433668,
+        "site": 5433694
+      },
+      {
+        "bytes": "e840000000",
+        "caller": 5433724,
+        "site": 5433747
+      }
+    ],
+    "prefix_sha256": "ecb7686713bd09fdd30dc8395b3fda1b4952fa0a36b01085859ec3b88d96d2f1",
+    "prefix_size": 24,
+    "symbol": "Tx64Linker.TLinkerView.ProgramAt",
+    "va": 5433816
+  }
+]

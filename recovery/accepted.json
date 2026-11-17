@@ -289,6 +289,7 @@
     "decomp/experiments/texture-controls-90/proof.json": "decomp/experiments/texture-controls-90/verify.py",
     "decomp/experiments/texture-users-86/edit-demo.json": "decomp/experiments/texture-users-86/edit_demo.py",
     "decomp/experiments/texture-users-86/proof.json": "decomp/experiments/texture-users-86/verify.py",
+    "decomp/experiments/tx64-linker-20261117/proof.json": "decomp/experiments/tx64-linker-20261117/verify.py",
     "decomp/experiments/ui-synedit-20261116c/proof.json": "decomp/experiments/ui-synedit-20261116c/verify.py",
     "decomp/experiments/ui-unicode-20261116c/proof.json": "decomp/experiments/ui-unicode-20261116c/verify.py",
     "decomp/experiments/unicode-ui-20261116/proof.json": "decomp/experiments/unicode-ui-20261116/verify.py",
@@ -598,6 +599,7 @@
     "decomp/experiments/texture-controls-90/proof.json",
     "decomp/experiments/texture-users-86/edit-demo.json",
     "decomp/experiments/texture-users-86/proof.json",
+    "decomp/experiments/tx64-linker-20261117/proof.json",
     "decomp/experiments/ui-synedit-20261116c/proof.json",
     "decomp/experiments/ui-unicode-20261116c/proof.json",
     "decomp/experiments/unicode-ui-20261116/proof.json",
@@ -57902,6 +57904,25 @@
     {
       "indexed_ranges": [
         [
+          5432184,
+          5432292
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-linker-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          5432184,
+          5432292
+        ]
+      ],
+      "va": 5432184
+    },
+    {
+      "indexed_ranges": [
+        [
           5432292,
           5432402
         ]
@@ -57940,6 +57961,101 @@
     {
       "indexed_ranges": [
         [
+          5433488,
+          5433548
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-linker-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          5433488,
+          5433548
+        ]
+      ],
+      "va": 5433488
+    },
+    {
+      "indexed_ranges": [
+        [
+          5433548,
+          5433608
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-linker-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          5433548,
+          5433608
+        ]
+      ],
+      "va": 5433548
+    },
+    {
+      "indexed_ranges": [
+        [
+          5433608,
+          5433668
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-linker-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          5433608,
+          5433668
+        ]
+      ],
+      "va": 5433608
+    },
+    {
+      "indexed_ranges": [
+        [
+          5433668,
+          5433722
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-linker-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          5433668,
+          5433722
+        ]
+      ],
+      "va": 5433668
+    },
+    {
+      "indexed_ranges": [
+        [
+          5433724,
+          5433766
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-linker-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          5433724,
+          5433766
+        ]
+      ],
+      "va": 5433724
+    },
+    {
+      "indexed_ranges": [
+        [
           5433836,
           5433843
         ]
@@ -57972,6 +58088,44 @@
         ]
       ],
       "va": 5434720
+    },
+    {
+      "indexed_ranges": [
+        [
+          5435180,
+          5435191
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-linker-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          5435180,
+          5435191
+        ]
+      ],
+      "va": 5435180
+    },
+    {
+      "indexed_ranges": [
+        [
+          5435192,
+          5435201
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tx64-linker-20261117/proof.json",
+        "recovered/project.json:set294"
+      ],
+      "ranges": [
+        [
+          5435192,
+          5435201
+        ]
+      ],
+      "va": 5435192
     },
     {
       "indexed_ranges": [
@@ -208894,11 +209048,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.345967547671904,
-    "full_proved_bytes": 1138440,
-    "indexed_bytes": 1119355,
+    "byte_percentage": 37.359446534132196,
+    "full_proved_bytes": 1138844,
+    "indexed_bytes": 1119759,
     "outside_index_bytes": 19085,
-    "unique_bodies": 11006,
-    "unique_indexed_bodies": 10933
+    "unique_bodies": 11014,
+    "unique_indexed_bodies": 10941
   }
 }

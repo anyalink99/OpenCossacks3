@@ -1,0 +1,28 @@
+[
+  {
+    "archive": ".local/tx64-linker-20261117/deferred-sources/Tx64Linker-two-probes.pas",
+    "attempts": 2,
+    "new_evidence_required": "Native enum type and source-level branch construction, without register guessing.",
+    "reason": "Initial if/in source produced 428 bytes versus native 430; single case correction produced 427. Branch selector and register allocation remain unresolved. Native field, pass and width observations do not establish source equivalence.",
+    "symbol": "TInstructionStreamView.Relocate",
+    "va": 5430836
+  },
+  {
+    "attempts": 1,
+    "new_evidence_required": "Callee register-clobber/carrier contract or original calling source.",
+    "reason": "Native getter retains EBX and ESI across accepted list item call; simple Pascal wrapper compiles to 9 bytes versus native 19. Explicit native binding retained; not installed or credited.",
+    "symbol": "TLinkerView.ProgramAt",
+    "va": 5433816
+  },
+  {
+    "attempts": 0,
+    "reason": "Inspected native command/argument loop and symbol virtual slot +08; no Pascal probe yet.",
+    "symbol": "TInstructionStreamView.Resolve",
+    "va": 5432404
+  },
+  {
+    "attempts": 0,
+    "reason": "Unit initialization counter is outside the selected linked mechanism; not attempted or credited.",
+    "va": 5432772
+  }
+]

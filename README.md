@@ -24,6 +24,9 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 [Полная инвентаризация EXE и пропусков индекса](decomp/experiments/native-index-audit-20261116/README.md)
 Локальный ledger с непубликованными блоками: **11 006 тел / 1 119 355 индексированных байт**.
+Продолжение ds/TX64 17 ноября: ещё **8 тел /404 байта** в основной сборке;
+локальный ledger — **11 014 тел /1 119 759 индексированных байт**.
+Общий checkpoint нового дерева pending; [механизм и границы](decomp/recovered/pascal-tx64-linker/README.md).
 
 Кандидаты для восстановления, включая пропуски старого индекса:
 `python tools/recovery.py catalog` — [рабочий индекс](decomp/experiments/native-index-expansion-20261116/README.md).
