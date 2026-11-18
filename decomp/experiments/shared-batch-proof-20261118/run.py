@@ -71,9 +71,11 @@ class Context:
     ledger: dict
 
 
-def prepare(directory, recipe, oracles, run):
-    from evidence import forms, v
+def installed_inputs(recipe, oracles):
+    from evidence import v
+    from project_manifest import load
     native, index, manifest, pins = v.s.base.p.inputs()
+    require(load(D/'recovered') == manifest, 'Expanded project differs from installed manifest')
     pins = {k:h for k,h in pins.items() if k != 'manifest_sha256'}
     [seed] = [l for l in manifest['pascal_layers'] if l.get('module') == recipe['carrier']]
     sources = {r['path']:r['sha256'] for r in seed['sources']}
@@ -84,13 +86,29 @@ def prepare(directory, recipe, oracles, run):
         require(carrier_config(layer) == carrier_config(seed), 'Installed carrier configuration changed')
         require(sorted(f['map_symbol'] for f in layer['functions']) == sorted(family['profiles']),
                 'Installed symbol set differs: '+family['module'])
-    folder = directory/v.UNIT
-    shutil.copytree(D/'recovered'/v.UNIT, folder, ignore=shutil.ignore_patterns('build','*.dcu','*.drc'))
     for unit, oracle in oracles.items():
         require(oracle['pins'] == pins and oracle['sources'] == sources, 'Carrier inputs differ: '+unit)
-    for filename, expected in sources.items():
-        require(digest(directory/filename) == expected, 'Copied carrier source changed: '+filename)
+    return native, index, manifest, pins, sources
+
+
+def context_from_artifacts(directory, built, native, index, manifest, units):
+    from evidence import forms, v
+    folder = directory/v.UNIT
+    text = (folder/'build'/(v.ENTRY+'.map')).read_text()
+    entries = v.s.base.b.b.b.map_entries(text, built)
+    bounds = {u:v.code_symbols(text, built, u, allow_methods=True) for u in units}
+    return Context(built, native, index, manifest, folder, entries, bounds,
+                   read(forms.FROZEN)['native_boundaries'], read(ROOT/'recovery/accepted.json'))
+
+
+def prepare(directory, recipe, oracles, run):
+    from evidence import v
+    from carrier_context import compilation_context
+    native, index, manifest, pins, sources = installed_inputs(recipe, oracles)
+    folder = directory/v.UNIT
+    shutil.copytree(D/'recovered'/v.UNIT, folder, ignore=shutil.ignore_patterns('build','*.dcu','*.drc'))
     settings = v.settings(manifest)
+    run['compilation_context'] = compilation_context(directory, settings, sources)
     compiler = (directory/Path(settings['compiler'])).resolve()
     require(digest(compiler) == settings['compiler_sha256'], 'Compiler pin changed')
     def audit(event, args):
@@ -120,11 +138,8 @@ def prepare(directory, recipe, oracles, run):
     run['artifacts'] = {p.relative_to(directory).as_posix():digest(p) for p in files}
     run['pins'] = pins
     save(directory/'run.json', run)
-    text = (build/(v.ENTRY+'.map')).read_text()
-    entries = v.s.base.b.b.b.map_entries(text, built)
-    bounds = {u:v.code_symbols(text, built, u, allow_methods=True) for u in oracles}
-    return Context(built, native, index, manifest, folder, entries, bounds,
-                   read(forms.FROZEN)['native_boundaries'], read(ROOT/'recovery/accepted.json'))
+    require(compilation_context(directory, settings, sources)==run['compilation_context'], 'Compilation context changed during build')
+    return context_from_artifacts(directory, built, native, index, manifest, oracles)
 
 
 def ownership(ctx, family, row, v):
@@ -271,11 +286,19 @@ def check_exercise(results, directory, oracles):
                 require(passed==outcome,'Unaffected proof differs: '+symbol)
 
 
+def protected_files():
+    return [RECIPE, HERE/'run.py', HERE/'evidence.py', HERE/'carrier_context.py',
+            ROOT/'tools/recovery_attempt.py', ROOT/'recovery/accepted.json',
+            ROOT/'tools/project_manifest.py', D/'recovered/project-manifest.json', D/'recovered/project.json',
+            *sorted((D/'recovered/project-manifest').rglob('*.json'))]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--exercise-partial', action='store_true', help='Compare baseline, omitted and incorrect binding on one compilation')
-    modes.add_argument('--omit-binding', metavar='MAP_SYMBOL', help='Omit a resolved code binding and return nonzero on failed bodies')
+    modes.add_argument('--omit-binding', metavar='MAP_SYMBOL', action='append',
+                       help='One independent omission scenario per option, on one compilation')
     args = parser.parse_args()
     parent = ROOT/'.local/shared-batch-proof'
     parent.mkdir(parents=True, exist_ok=True)
@@ -289,9 +312,7 @@ def main():
         spec = read(RECIPE)
         oracles = check_pins(spec)
         from evidence import forms, resolve
-        protected = [RECIPE,Path(__file__),HERE/'evidence.py',ROOT/'tools/recovery_attempt.py',
-                     ROOT/'recovery/accepted.json',D/'recovered/project-manifest.json']
-        before = {p:digest(p) for p in protected}
+        before = {p:digest(p) for p in protected_files()}
         run['inputs'] = {p.relative_to(ROOT).as_posix():h for p,h in before.items()}
         save(directory/'run.json',run)
         ctx = prepare(directory,spec,oracles,run)
@@ -305,14 +326,16 @@ def main():
                 materials[unit] = {}, [], f'{type(exc).__name__}: {exc}'
         cases = {'baseline':None}
         if args.exercise_partial or args.omit_binding:
-            target = forms.map_va(ctx.entries,args.omit_binding or 'Windows.CallNextHookEx',1)
-            require(any(target in binds for binds,_,_ in materials.values()), 'Unknown or unavailable binding for omission')
+            targets = [forms.map_va(ctx.entries,symbol,1) for symbol in (args.omit_binding or ['Windows.CallNextHookEx'])]
+            require(all(any(t in binds for binds,_,_ in materials.values()) for t in targets),
+                    'Unknown or unavailable binding for omission')
             if args.exercise_partial:
+                target, = targets
                 wrong = forms.map_va(ctx.entries,'Windows.UnhookWindowsHookEx',1)
                 require(materials['Forms'][0][target]!=materials['Forms'][0][wrong], 'Wrong-target control is identical')
                 cases.update(missing=(target,None),wrong=(target,materials['Forms'][0][wrong]))
             else:
-                cases = {'missing':(target,None)}
+                cases = {('missing' if i==1 else f'missing-{i}'):(t,None) for i,t in enumerate(targets,1)}
         results = {}
         for name,fault in cases.items():
             mark = perf_counter()
@@ -320,6 +343,7 @@ def main():
             results[name] = result
             run['scenarios'][name] = {k:result[k] for k in ('status','passed','failed','proved_bytes')}
             run['scenarios'][name].update(seconds=perf_counter()-mark, summary=f'{name}/summary.json',
+                                          summary_sha256=digest(directory/name/'summary.json'),
                                           binding_override=fault)
             save(directory/'run.json',run)
         if args.exercise_partial:
@@ -328,14 +352,15 @@ def main():
         require(all(digest(p)==h for p,h in before.items()), 'Protected inputs changed')
         require(all(digest(directory/p)==h for p,h in run['artifacts'].items()), 'Carrier artifacts changed')
         require(len(run['compiler_launches'])==1,'Unexpected recompilation')
-        run['status'] = 'passed' if args.exercise_partial else next(iter(results.values()))['status']
+        states = {r['status'] for r in results.values()}
+        run['status'] = 'passed' if args.exercise_partial else (states.pop() if len(states)==1 else 'partial')
     except Exception as exc:
         run.update(status='error',error=f'{type(exc).__name__}: {exc}')
         raise
     finally:
         run['seconds'] = perf_counter()-started
         save(directory/'run.json',run)
-        print(json.dumps(dict(status=run['status'],compiler_launches=len(run['compiler_launches']),
+        print(json.dumps(dict(status=run['status'],receipt_sha256=digest(directory/'run.json'),compiler_launches=len(run['compiler_launches']),
                               scenarios=run['scenarios'],run=str(directory/'run.json'))),flush=True)
     return 0 if run['status']=='passed' else 1
 

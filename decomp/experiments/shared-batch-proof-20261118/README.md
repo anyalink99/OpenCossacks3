@@ -67,3 +67,30 @@ the other family is still evaluated. Shared input or compiler failure ends the
 invocation. The implemented body profiles are ordinary routines and the Delphi
 conditional constructor. This is a read-only installed-proof experiment. It
 does not install proposals, update the ledger or run the whole EXE.
+
+## Repair one binding from a closed producer process
+
+For the six installed VCL142 bodies, the producer prints a run ID and SHA256 of its completed `run.json`. Keep the digest from that invocation independently of the directory. It binds the actual DCC command and working directory, compiler and library inventory, search settings, copied sources and resources, verification inputs, DLL/MAP hashes and per-scenario summary hashes. Each summary binds the evidence files of its successful and refused bodies. Receipts predating the compilation-context record cannot be used for this operation.
+
+The following exercise uses one compiler launch and records **two independent partial scenarios** on its output. An exit code of 1 is expected for the producer. Each retry below runs in a new Python process. Substitute the same ID and digest from the producer for both calls.
+
+```powershell
+$tool = 'decomp/experiments/shared-batch-proof-20261118'
+python "$tool/run.py" --omit-binding Windows.CallNextHookEx --omit-binding Windows.GetDeviceCaps
+python "$tool/retry.py" RUN_ID --receipt RECEIPT_SHA256 --scenario missing --body Forms.HintGetMsgHook --binding Windows.CallNextHookEx
+python "$tool/retry.py" RUN_ID --receipt RECEIPT_SHA256 --scenario missing-2 --body Graphics.InitScreenLogPixels --binding Windows.GetDeviceCaps
+```
+
+The retry checks the exact producer, recipe, frozen proofs, pin inventories, installed ledger, expanded project and its manifest shards. It verifies the DLL/MAP and checks both source trees, compiler binaries, library/search context and relevant environment settings. Matching hashes of the installed project and all shards allow reuse of the producer's manifest equivalence check. The current native image/index, saved DLL and detailed MAP are loaded for the verification. The selected family's original evidence adapter must independently resolve the failed compiled and native target pair. A binding name must identify the recorded failing MAP operand. The supported correction restores that witnessed binding after an omission or wrong-target refusal.
+
+Only the selected function goes through strict bounds, both CFGs, linking, exact replay, frozen-row comparison and installed-ownership verification. The process guard rejects child launches. Each attempt writes to a separate `retries/<id>` directory. Its summary links the new proof and the original evidence for the other bodies. Repeated attempts leave the original refusal and sibling proofs available. Separate retries start from the selected original scenario.
+
+This reuse covers the same installed batch on the same local build path. Changes to its Pascal, effective build inputs, checkers or installed project invalidate the retry. The experiment grants zero source credit and supplies no general cross-commit proof certificate.
+
+[Recorded results](retry-results.json) include producer and artifact hashes, fresh and retained counts, and phase timings for each serial retry. To reproduce the two checks and the negative controls from the same producer output, run:
+
+```powershell
+python "$tool/test_retry.py" RUN_ID --receipt RECEIPT_SHA256
+```
+
+The tests compare hashes and modification times of the original evidence, follow every resulting proof link, and reject a wrong binding, a passed body, a wrong receipt and changed copies of a sibling proof, DLL, MAP and Pascal source.

@@ -1,0 +1,65 @@
+{
+  "artifacts": {
+    "pascal-vcl-142/Forms.dcu": "e41f9e75c4701c28f9375d36742545884ed507f9ba1a6423905f419826cf548f",
+    "pascal-vcl-142/Graphics.dcu": "fcc4c2931dffae098686c207265900d8c9edd3235df5435a951a56469105a038",
+    "pascal-vcl-142/build/VCLProbe142.dll": "02d705786e6d37323e207916c062006d95cb01fa67d99e73fca96201ba883705",
+    "pascal-vcl-142/build/VCLProbe142.map": "6025b81feec08a9d9829aa0dcad08a65ad692ec727e8cd740b59b432450aa885",
+    "pascal-vcl-142/build/compiler.log": "b6baed5321af0a3c3fde98b7a2c4c37029f783808bced3b9677296301b15cf4e"
+  },
+  "initial_compiler_launches": 1,
+  "initial_compiler_seconds": 0.5041961999959312,
+  "initial_seconds": 5.210749700003362,
+  "producer_receipt_sha256": "ec80a20387a9c1ded74caa93ff0551c2c73e2a556224d9ce31b4aa92b44c9f4e",
+  "refusals": [
+    "wrong MAP symbol",
+    "already passed body",
+    "changed receipt",
+    "changed sibling proof",
+    "changed DLL",
+    "changed MAP",
+    "changed Pascal"
+  ],
+  "repairs": [
+    {
+      "binding": "Windows.CallNextHookEx",
+      "blocked_process_attempts": 0,
+      "body_check_seconds": 0.020102199996472336,
+      "compiler_launches": 0,
+      "final_audit_seconds": 0.5391320999988238,
+      "preparation_seconds": 2.5329907999985153,
+      "proved_bytes": 504,
+      "rechecked_bytes": 65,
+      "retained_bodies": 5,
+      "retained_bytes": 439,
+      "scenario": "missing",
+      "seconds": 3.228700600004231,
+      "summary_sha256": "6a0bbed3d8f3ab74576130b9ee47c45236c504c2a356d0d8f491da06b7e1c3fb",
+      "symbol": "Forms.HintGetMsgHook",
+      "verified_symbols": [
+        "Forms.HintGetMsgHook"
+      ],
+      "witness_seconds": 0.13566220000211615
+    },
+    {
+      "binding": "Windows.GetDeviceCaps",
+      "blocked_process_attempts": 0,
+      "body_check_seconds": 0.01663149999512825,
+      "compiler_launches": 0,
+      "final_audit_seconds": 0.5111250999980257,
+      "preparation_seconds": 2.519186300000001,
+      "proved_bytes": 504,
+      "rechecked_bytes": 53,
+      "retained_bodies": 5,
+      "retained_bytes": 451,
+      "scenario": "missing-2",
+      "seconds": 3.1501124999995227,
+      "summary_sha256": "bd67689ec2d05e2dd7b27ebf0bce7e38fcba6e2eb2ecfab131be738014cb932d",
+      "symbol": "Graphics.InitScreenLogPixels",
+      "verified_symbols": [
+        "Graphics.InitScreenLogPixels"
+      ],
+      "witness_seconds": 0.10239820000424515
+    }
+  ],
+  "source_credit": 0
+}

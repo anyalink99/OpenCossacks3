@@ -1,0 +1,171 @@
+"""Repair one refused binding against an existing VCL142 DLL/MAP pair."""
+import argparse
+import json
+import re
+import sys
+from time import perf_counter
+from uuid import uuid4
+
+import run as shared
+from run import digest, read, require, save
+
+
+def checked_file(path, expected):
+    require(digest(path) == expected, 'Saved input changed: '+str(path))
+    return path
+
+
+def check_artifacts(directory, artifacts):
+    for name, expected in artifacts.items():
+        checked_file(directory/name, expected)
+
+
+def source_context(directory, receipt, spec, oracles):
+    from carrier_context import compilation_context
+    from evidence import v
+    current = {p.relative_to(shared.ROOT).as_posix():digest(p) for p in shared.protected_files()}
+    require(current == receipt['inputs'], 'Recipe, verifier, ledger or installed project changed')
+    # The producer verified equality of the expanded project and its authoritative
+    # shards. Every byte of both representations, the recipe and the producer
+    # has just matched that receipt. Reuse that comparison, then load the
+    # expanded project once for current ownership and family witness checks.
+    native, index, manifest, pins = v.s.base.p.inputs()
+    pins = {k:value for k,value in pins.items() if k!='manifest_sha256'}
+    require(pins == receipt['pins'], 'Native or verifier pins changed')
+    seed, = [layer for layer in manifest['pascal_layers'] if layer.get('module') == spec['carrier']]
+    sources = {s['path']:s['sha256'] for s in seed['sources']}
+    require(all(o['sources']==sources and o['pins']==pins for o in oracles.values()),'Carrier inputs differ')
+    settings = v.settings(manifest)
+    def check_compilation():
+        require(compilation_context(directory, settings, sources) == receipt['compilation_context'],
+                'Compilation or proof environment differs from the saved context')
+        check_artifacts(directory, receipt['artifacts'])
+    check_compilation()
+    image = directory/v.UNIT/'build'/(v.ENTRY+'.dll')
+    for path in (image, image.with_suffix('.map')):
+        require(path.relative_to(directory).as_posix() in receipt['artifacts'], 'Missing DLL/MAP digest')
+    built = v.base.carrier_compile.load_pe(image.read_bytes())
+    ctx = shared.context_from_artifacts(directory, built, native, index, manifest, oracles)
+    return ctx, check_compilation
+
+
+def check_previous(directory, scenario, receipt, oracles):
+    item = receipt['scenarios'][scenario]
+    require(item['status'] in ('partial','failed'), 'Select a scenario containing a refusal')
+    summary = read(checked_file(directory/scenario/'summary.json', item['summary_sha256']))
+    rows = {r['symbol']:r for o in oracles.values() for r in o['functions']}
+    require(summary['status'] == item['status'] and set(rows) == set(summary['bodies']), 'Incomplete original scenario')
+    for symbol, body in summary['bodies'].items():
+        path = checked_file(directory/scenario/body['evidence'], body['sha256'])
+        if body['status'] == 'passed':
+            require(read(path) == rows[symbol], 'Saved sibling differs from frozen proof: '+symbol)
+    return summary
+
+
+def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launches):
+    start = perf_counter()
+    receipt_path = directory/'run.json'
+    receipt = read(checked_file(receipt_path,receipt_hash))
+    require('compilation_context' in receipt and receipt['compilation_context']['version']==1,
+            'Producer receipt lacks a supported compilation context')
+    require(receipt['status'] in ('passed','partial','failed') and len(receipt['compiler_launches'])==1,
+            'Producer did not complete a single compilation')
+    require(scenario in receipt['scenarios'], 'Unknown scenario')
+    spec = read(shared.RECIPE)
+    oracles = shared.check_pins(spec)
+    summary = check_previous(directory,scenario,receipt,oracles)
+    require(symbol in summary['bodies'], 'Unknown body')
+    failure = summary['bodies'][symbol]
+    require(failure['status']=='failed' and failure['stage']=='link' and
+            failure['reason']=='unresolved_address_identity', 'Body has no repairable binding refusal')
+    require(binding in failure.get('map_symbols',[]), 'Binding differs from failed MAP operand')
+
+    ctx, check_compilation = source_context(directory,receipt,spec,oracles)
+    ready = perf_counter()
+    from evidence import forms, resolve
+    family, = [f for f in spec['families'] if symbol in f['profiles']]
+    unit = family['unit']
+    bindings, spans = resolve(ctx,unit,oracles[unit])
+    target = forms.map_va(ctx.entries,binding,1)
+    require(target == failure['compiled_target'] and bindings.get(target) == failure['native_target'],
+            'Current independent witness does not establish the failed target pair')
+    oracle, = [r for r in oracles[unit]['functions'] if r['symbol']==symbol]
+
+    folder = directory/'retries'/uuid4().hex
+    folder.mkdir(parents=True)
+    original = {s:dict(b,origin=f'../../{scenario}') for s,b in summary['bodies'].items()}
+    report = dict(status='running', source_credit=0, producer_receipt_sha256=receipt_hash, scenario=scenario,
+                  retry_driver_sha256=digest(shared.HERE/'retry.py'), preparation_seconds=ready-start,
+                  witness_seconds=perf_counter()-ready,
+                  original_summary_sha256=receipt['scenarios'][scenario]['summary_sha256'],
+                  artifacts=receipt['artifacts'], verified_symbols=[], bodies=original,
+                  correction=dict(symbol=binding, compiled_target=target,native_target=bindings[target],
+                                  original_override=receipt['scenarios'][scenario]['binding_override']))
+    partial = dict(va=oracle['va'],stage='family-evidence')
+    save(folder/'summary.json',report)
+    started = perf_counter()
+    try:
+        report['verified_symbols'].append(symbol)
+        try:
+            row = shared.verify_body(ctx,family,symbol,family['profiles'][symbol],bindings,spans,oracle,partial)
+        except (ValueError,AssertionError,KeyError) as exc:
+            outcome = shared.failure(folder,symbol,exc,partial,ctx,receipt['pins'])
+        else:
+            path = folder/(symbol+'.proof.json')
+            save(path,row)
+            outcome = dict(status='passed',bytes=row['size'],evidence=path.name,sha256=digest(path))
+        report['body_check_seconds'] = perf_counter()-started
+        finished_body = perf_counter()
+        # Read-only recheck of inputs and original evidence, before committing a verdict.
+        checked_file(receipt_path,receipt_hash)
+        check_previous(directory,scenario,receipt,oracles)
+        shared.check_pins(spec)
+        require({p.relative_to(shared.ROOT).as_posix():digest(p) for p in shared.protected_files()} == receipt['inputs'],
+                'Protected input changed during retry')
+        check_compilation()
+        require(not attempted_launches, 'External process attempted during retry')
+        report['final_audit_seconds'] = perf_counter()-finished_body
+        report['bodies'][symbol] = dict(outcome,origin='.')
+        report['passed'] = sum(b['status']=='passed' for b in report['bodies'].values())
+        report['proved_bytes'] = sum(b.get('bytes',0) for b in report['bodies'].values())
+        report['status'] = ('passed' if report['passed']==len(original) else
+                            'partial' if report['passed'] else 'failed')
+    except Exception as exc:
+        report.update(status='error',error=str(exc))
+        raise
+    finally:
+        report['blocked_process_attempts'] = len(attempted_launches)
+        report['compiler_launches'] = 0  # The process audit hook refuses every child before launch.
+        report['seconds'] = perf_counter()-start
+        save(folder/'summary.json',report)
+    return report, folder/'summary.json'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run_id',help='Directory ID printed by run.py')
+    parser.add_argument('--receipt',required=True,help='SHA256 printed by the completed producer invocation')
+    parser.add_argument('--scenario',default='missing')
+    parser.add_argument('--body',required=True)
+    parser.add_argument('--binding',required=True,help='MAP symbol to restore using the verified family witness')
+    args = parser.parse_args()
+    require(re.fullmatch('[a-f0-9]{32}',args.run_id) and re.fullmatch('[a-f0-9]{64}',args.receipt),
+            'Invalid run ID or receipt SHA256')
+    attempts = []
+    def no_subprocess(event, detail):
+        if event in ('subprocess.Popen','os.system','os.spawn','os.posix_spawn'):
+            attempts.append(event)
+            raise RuntimeError('External process is forbidden during saved-carrier retry: '+event)
+    sys.addaudithook(no_subprocess)
+    started = perf_counter()
+    report, path = repair(shared.ROOT/'.local/shared-batch-proof'/args.run_id,args.receipt,args.scenario,args.body,args.binding,attempts)
+    print(json.dumps(dict(summary=str(path),seconds=perf_counter()-started,
+                          **{k:report[k] for k in ('status','verified_symbols','passed','proved_bytes','compiler_launches','body_check_seconds')})))
+    return 0 if report['status']=='passed' else 1
+
+
+if __name__=='__main__':
+    try:
+        sys.exit(main())
+    except (ValueError,OSError) as exc:
+        sys.exit('Retry refused: '+str(exc))
