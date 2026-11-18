@@ -1,0 +1,94 @@
+{
+  "families": {
+    "click": {
+      "source_files": 22,
+      "units": [
+        "Controls",
+        "Buttons",
+        "ComCtrls"
+      ],
+      "archives": [
+        {
+          "folder": ".local/click-round-18/3a5421e885",
+          "artifacts": {
+            "pascal-vcl-142/build/VCLProbe142.dll": "97c5418833499ec2c108d7a20ecd3ce00c26ecfdd4aee540c43a21a0f436e5d1",
+            "pascal-vcl-142/build/VCLProbe142.map": "23ac40126df2172204782e148daad9e20a2041e510751200f77c7ee774230859",
+            "pascal-vcl-142/build/compiler.log": "b6baed5321af0a3c3fde98b7a2c4c37029f783808bced3b9677296301b15cf4e",
+            "pascal-vcl-142/Controls.dcu": "8f683e14fd24ce8d2145079d2443ece62aa6c6c89f49ca92dd4cff70a6524370",
+            "pascal-vcl-142/Buttons.dcu": "e678dcf3d8cd323f53591eecff41980cb9bb67a4fc39dca27fdd6433bb347b40",
+            "pascal-vcl-142/ComCtrls.dcu": "1dafc640dff478db46878dbc05c1101dc8da4aaee16cf89a1e21eba883265476"
+          },
+          "matching_receipts": [],
+          "matching_source_files": 22
+        },
+        {
+          "folder": ".local/click-round-18/7c622d570b",
+          "artifacts": {
+            "pascal-vcl-142/build/VCLProbe142.dll": "494a0e0876abc02fa8fe2fc5c98f065a34bd276084b993fd330899908ba45f30",
+            "pascal-vcl-142/build/VCLProbe142.map": "5630786de1bd678dcba2772945a132033adaba51a37cb4e423ace251dbbf4f1d",
+            "pascal-vcl-142/build/compiler.log": "b6baed5321af0a3c3fde98b7a2c4c37029f783808bced3b9677296301b15cf4e",
+            "pascal-vcl-142/Controls.dcu": "b3f9130b0f2371250ab954ecc68890649fb9c29955b6b8f3645f12e915d504d8",
+            "pascal-vcl-142/Buttons.dcu": "da43dfbc50b1fd3e0e1fe629150287b5ff8ece7b2c25f194908e96cc273a7687",
+            "pascal-vcl-142/ComCtrls.dcu": "3ea903dcc0d1acc3d178eb2b82af8ea8d224bf92f1ed8006b93288094a86f69d"
+          },
+          "matching_receipts": [],
+          "matching_source_files": 22
+        },
+        {
+          "folder": ".local/click-round-18/a1e5201000",
+          "artifacts": {
+            "pascal-vcl-142/build/VCLProbe142.dll": "a42e066a5058a01243256f63e17523d112703cb818ed9b567528e0a9d3fb91cd",
+            "pascal-vcl-142/build/VCLProbe142.map": "a70f219cde4e67d8806d43b70c6b3dd6c4abd47fdcd7b7b866195cad4620ee97",
+            "pascal-vcl-142/build/compiler.log": "7ecda05f1ed724afb3ed4be33125b33597950ce38264f79046cbceea237eeab1",
+            "pascal-vcl-142/Controls.dcu": "36d3e3240b923078270361289f21b00dd9a8c446b6da311838cc0078fbd4775d",
+            "pascal-vcl-142/Buttons.dcu": "16c8fdf7e117784806fecdba9f93c603ae9d6d8ff461f77199261fde05fb1889",
+            "pascal-vcl-142/ComCtrls.dcu": "7425217094f179c79bbca2686d7d2990bdf95d8b52aa2c041a9a931592d523ba"
+          },
+          "matching_receipts": [],
+          "matching_source_files": 22
+        }
+      ],
+      "proof": "decomp/experiments/vcl-click-20261118/proof.json",
+      "proof_sha256": "e1c34b15e9cfef9bdc5617a7124c0b34959a79b7093711572ead89c9d445c951"
+    },
+    "setdown": {
+      "source_files": 22,
+      "units": [
+        "ComCtrls"
+      ],
+      "archives": [
+        {
+          "folder": ".local/setdown-b63fyeas",
+          "artifacts": {
+            "pascal-vcl-142/build/VCLProbe142.dll": "b7fb9febfa8daa9e20065e163b6fed61f9b66e4d1fa115ad4245b7b79cb47cdb",
+            "pascal-vcl-142/build/VCLProbe142.map": "a9969283a970e5124a7109464efd8ac0c3e8cd19749ca13790a222f662f272c3",
+            "pascal-vcl-142/build/compiler.log": "b6baed5321af0a3c3fde98b7a2c4c37029f783808bced3b9677296301b15cf4e",
+            "pascal-vcl-142/ComCtrls.dcu": "c5ed91fb18ca491d31c048ff459dc6971bdfe82621edf817ccc26b030c028b88"
+          },
+          "matching_receipts": [],
+          "matching_source_files": 22
+        },
+        {
+          "folder": ".local/setdown-nkm7c_9q",
+          "artifacts": {
+            "pascal-vcl-142/build/VCLProbe142.dll": "1a0dbed16bd2b92506a06fa287d543d9e5fe3849af42ca883ac5230b5692c675",
+            "pascal-vcl-142/build/VCLProbe142.map": "d1b91f9fe5913f17af4f1f5621549ab6ec9def6c444e10e1516cb4a8d6054656",
+            "pascal-vcl-142/build/compiler.log": "7ecda05f1ed724afb3ed4be33125b33597950ce38264f79046cbceea237eeab1",
+            "pascal-vcl-142/ComCtrls.dcu": "c185c11488c7a5ba3a19718f56a10d6539285d6ab83c452d1572dc6757598a08"
+          },
+          "matching_receipts": [],
+          "matching_source_files": 22
+        }
+      ],
+      "proof": "decomp/experiments/vcl-setdown-20261118/proof.json",
+      "proof_sha256": "2fec7e65ad212a53aba8036f8cac6ce32dd5ed5bf78de2da5d72d38f8d1d00a1"
+    }
+  },
+  "receipt_sha256": {
+    "95e75c47839d4a6eb0466346ee24a821": "26cab4a50f2c2dc94b84480de902d902ebd878f06a8fe9b3b3217b0d3c9fbc72",
+    "97e45cebea2742a8b0df5b6ba0030281": "92578783861128f5e66e26c850dd13bd38c7e638b70de843d5d1585616e4fba5",
+    "9bf970451b3f44d3871127c9a15bfc9a": "ec80a20387a9c1ded74caa93ff0551c2c73e2a556224d9ce31b4aa92b44c9f4e",
+    "e1198ed549fb42b58bd01f2d676df905": "d3296685ed3ac855713ff3f33babce71c64a13bd26fe4986c6435274489ad6b1"
+  },
+  "provenance": "Retrospective file hashes; original DCU-to-invocation receipts are required for automatic reuse"
+}

@@ -58,7 +58,7 @@ def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default='origin');ap.add_argument('--main',default='main')
     commands=ap.add_subparsers(dest='action',required=True)
     commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
-    review=commands.add_parser('review-refusals',help='Rank archived VCL142 refusals and replay supported bodies')
+    review=commands.add_parser('review-refusals',help='Review archived VCL and Actions refusals and replay supported proofs')
     review.add_argument('--symbol',action='append')
     review.add_argument('--list',type=Path,help='Text file with one qualified symbol per line')
     review.add_argument('--snapshot',choices=('current','click','setdown','forms','graphics'),default='current')
@@ -67,6 +67,11 @@ def main(argv=None):
     review.add_argument('--replay',action='store_true',help='Run the compatible strict verifiers on the saved carrier')
     review.add_argument('--resume',help='SHA256 of a prior strict replay state')
     review.add_argument('--from-scenario',help='Reuse successful siblings from this authenticated producer scenario')
+    review.add_argument('--archive-index',action='store_true',help='List supported archives, per-run artifacts and evidence gaps')
+    review.add_argument('--previous-review',help='Digest of a saved review to resume across families')
+    review.add_argument('--dispatch-archives',type=Path,help='Root of the inventoried ActionDispatch carrier copies')
+    review.add_argument('--family-archives',type=Path,help='Root of the inventoried ActionFamily carrier copies')
+    review.add_argument('--dpr',type=Path,help='Forecast missing MAP names in this proposed ActionFamily DPR')
     catalog=commands.add_parser('catalog',help='Search the read-only native discovery catalog')
     catalog.add_argument('--name');catalog.add_argument('--va');catalog.add_argument('--status');catalog.add_argument('--limit',type=int);catalog.add_argument('--all',action='store_true');catalog.add_argument('--regions',action='store_true')
     catalog.add_argument('--evidence',action='store_true');catalog.add_argument('--attempt-report',action='append',default=[]);catalog.add_argument('--journal',action='append',default=[])
@@ -84,7 +89,9 @@ def main(argv=None):
     for action in ['renew','finish','release','recover','publish','rebind']:
         parser=commands.add_parser(action);parser.add_argument('--claim',required=True)
         if action in ['finish','release']:parser.add_argument('--reason',required=True)
-    run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('--capture-spec');run.add_argument('command',nargs=argparse.REMAINDER)
+    run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('--capture-spec')
+    run.add_argument('--review-report');run.add_argument('--review-symbol');run.add_argument('--changed-fact')
+    run.add_argument('command',nargs=argparse.REMAINDER)
     validate=commands.add_parser('validate');validate.add_argument('--claim',required=True);validate.add_argument('--proof-script',action='append',default=[])
     early=commands.add_parser('preflight');early.add_argument('--base',default='origin/main')
     reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--experiment-verifier',action='append',default=[],metavar='REPORT=SCRIPT');reg.add_argument('--check',action='store_true')
@@ -160,9 +167,15 @@ def main(argv=None):
             ensure(root/'decomp/recovered')
             command=args.command[1:]if args.command[:1]==['--']else args.command
             if command and command[0].lower()in ('python','python.exe'):command[0]=sys.executable
-            if args.capture_spec:
+            trial=(args.review_report,args.review_symbol,args.changed_fact)
+            if any(trial):
+                if not all(trial) or not command:raise ValueError('Supply --review-report, --review-symbol, --changed-fact and a command')
+                command=[sys.executable,str(root/'tools/recovery_trial.py'),'--repo',str(root),'--report',args.review_report,
+                         '--symbol',args.review_symbol,'--change',args.changed_fact,
+                         *(['--spec',args.capture_spec] if args.capture_spec else []),'--',*command]
+            elif args.capture_spec:
                 if not command:raise ValueError('Capture requires a producer command')
-                command=[sys.executable,str(root/'tools/recovery_attempt.py'),'--repo',str(root),'--spec',args.capture_spec,'--',*command]
+                command=[sys.executable,str(root/'tools/recovery_trial.py'),'--repo',str(root),'--spec',args.capture_spec,'--',*command]
             result=repo.run(args.claim,command)
             if result['exit_code']:print(json.dumps(result));return result['exit_code']
         elif args.action=='validate':

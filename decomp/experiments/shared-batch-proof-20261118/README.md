@@ -93,6 +93,41 @@ This reuse covers the same installed batch on the same local build path. Changes
 python "$tool/test_retry.py" RUN_ID --receipt RECEIPT_SHA256
 ```
 
+## Mixed archive reviews
+
+```powershell
+python tools/recovery.py review-refusals --archive-index
+python tools/recovery.py review-refusals --list names.txt --replay
+python tools/recovery.py review-refusals --list names.txt --replay --previous-review REPORT_SHA256
+python tools/recovery.py review-refusals --symbol Classes.TBasicAction.Destroy --dpr path/to/ActionFamily.dpr
+```
+
+Put one qualified symbol per line. The index lists archive directories, inventoried file identities, proof paths, journals and run IDs. For relocated Actions carriers, pass `--family-archives` or `--dispatch-archives`. The optional DPR forecast runs on the proposed Pascal source and the earlier RTLProbe103 reference, before opening the candidate MAP. It reports the required public names and which are expected to be missing. The four-probe comparison in replay uses the archived DPRs.
+
+The VCL worker can recheck an individual supported body. ActionDispatch verifies both methods together. ActionFamily replays the original fourteen-target workload with its strict caller checks and the ABI, ownership and installed-layer audits. Its return values refer to those original probes. Two callers were still refused and FreeNotification entered the claim on probe four. The mixed command keeps a verdict for each requested name. A missing archive in one family leaves the other families available.
+
+Reports and action evidence are stored by content hash under `.local/refusal-review`. On an explicit resume the Actions route checks live input hashes, current ownership inputs and verifier context. Cached evidence must also reproduce the frozen archive study. Changed inputs cause a fresh verification. Fixing an archive path can rerun a single family, while a corrected VCL input can rerun a single body. A review makes no claims and grants zero source credit.
+
+The [Click and SetDown inventory](vcl-archive-inventory.json) records a retrospective comparison of the actual sources, DLL, MAP, DCUs and compiler log in three Click directories and two SetDown directories. All five contain the 22 expected source files at the frozen hashes. The DCUs and MAPs vary by invocation. None of the available VCL producer receipts binds the complete required DCU set to the corresponding archived DLL and MAP. Click needs Controls, Buttons and ComCtrls DCUs. SetDown needs ComCtrls. The common command records that gap. `vcl_archive_inventory.py` repeats the inspection on a host with read access to the original directories.
+
+### Recording subsequent trial decisions
+
+Each review writes an individual event file in `.local/refusal-review/journal` with the selected checks, outcomes, elapsed time and prior report if supplied. Guarded runs with `--capture-spec` also write start and completion events automatically. Link the reason and the changed fact to a prior decision with the following optional arguments.
+
+```powershell
+python tools/recovery.py run --claim CLAIM --review-report REPORT_SHA256 --review-symbol UNIT.METHOD --changed-fact "new evidence for the refused operand" --capture-spec SPEC -- python PRODUCER.py
+```
+
+The claim guard runs first. The linked trial records its reason before launching the producer and saves exit status and the attempt manifest afterwards. A capture specification may declare a fresh JSON output with role `compiler_receipt` and field `compiler_launches` (count or list), and a `report` with per-body results. Missing or stale receipts leave the Delphi launch count unknown. A zero exit alone gives no body verdict. This wrapper was exercised with a local fixture producer.
+
+### Evaluation
+
+The [benchmark and mixed outcomes](mixed-review-results.json) cover 26 named bodies. Twenty passed on the saved inputs, two had outstanding callee bindings, one fell outside the original claim and three lacked a matching DCU receipt. Three distinct historical compiler runs already had evidence for removal in earlier studies. The new route consolidates that evidence. The count of additional historical runs demonstrated avoidable in this evaluation is zero.
+
+Dispatch median wall time fell from 4.67 to 2.69 seconds. The producer now supplies its already authenticated native inputs to the observer, and both use the same saved DLL object. PE parses fell from four to two. Both strict links, both byte replays and the installed ownership audit still ran. On the mixed list, full verification took 22.73 seconds, a complete resume took 8.32 seconds, and restoring the missing Dispatch archive after a partial run took 10.72 seconds.
+
+Run `python decomp/experiments/shared-batch-proof-20261118/measure_mixed_review.py` from the repository root. The benchmark compares the original and current dispatch commands in three alternating pairs against the same full proof digest. Separate profiling runs count file reads, hashes, PE and MAP parses, binding and ownership checks. Inclusive profiler times can overlap. The mixed-command timings are individual observations for full replay, resume and repair of one missing family. No source-recovery throughput estimate follows from those archive timings.
+
 The retry tests compare hashes and modification times of the original evidence, follow every resulting proof link, and reject a wrong binding, a passed body, a wrong receipt and changed copies of a sibling proof, DLL, MAP and Pascal source.
 
 ## Reuse direct-call bindings on saved DLL/MAP pairs

@@ -182,14 +182,7 @@ def review(symbols, snapshot, run, receipt_hash, *, snap=None):
     return result
 
 
-def main(args):
-    symbols = list(args.symbol or [])
-    if args.list:
-        symbols.extend(s.strip() for s in args.list.read_text(encoding='utf-8-sig').splitlines() if s.strip())
-    if not symbols:
-        raise ValueError('Provide --symbol or --list with one qualified name per line')
-    if not re.fullmatch('[0-9a-f]{32}',args.run_id) or not re.fullmatch('[0-9a-f]{64}',args.receipt):
-        raise ValueError('Invalid producer ID or receipt digest')
+def vcl_review(args,symbols):
     run = RUN.parent/args.run_id
     result = review(symbols,args.snapshot,run,args.receipt)
     profiles = {s for f in json.loads((SHARED/'batch.json').read_bytes())['families'] for s in f['profiles']}
@@ -218,6 +211,115 @@ def main(args):
                                 if worker.returncode else json.loads(worker.stdout))
     elif args.replay:
         result['strict'] = dict(status='no compatible ready bodies',verified_now=[],compiler_launches=0)
-    result['report_sha256'] = store(ROOT/'.local/refusal-review/reports',result)
+    return result
+
+
+def main(args):
+    from action_review import index, review as actions, PATHS
+    from time import perf_counter, time_ns
+    started = perf_counter()
+    directory = ROOT/'.local/refusal-review'
+    registry = index()
+    original = json.loads((SHARED/'vcl-archive-inventory.json').read_bytes())
+    if not re.fullmatch('[0-9a-f]{32}',args.run_id) or not re.fullmatch('[0-9a-f]{64}',args.receipt):
+        raise ValueError('Invalid producer ID or receipt digest')
+    if args.archive_index:
+        vcl=dict(run=args.run_id,receipt=args.receipt,verifier='shared-batch-proof-20261118/batch.json')
+        try:
+            producer = json.loads(read_pinned(RUN.parent/args.run_id/'run.json',args.receipt))
+            vcl.update(artifacts=producer['artifacts'],scenarios=producer['scenarios'])
+        except (OSError,KeyError,ValueError) as exc:
+            vcl['error']=str(exc)
+        print(json.dumps(dict(actions=registry,vcl=vcl,legacy_vcl=original),indent=2))
+        return 0
+    symbols = list(args.symbol or [])
+    if args.list:
+        symbols.extend(s.strip() for s in args.list.read_text(encoding='utf-8-sig').splitlines() if s.strip())
+    if not symbols:
+        raise ValueError('Provide --symbol or --list with one qualified name per line')
+    prior = {}
+    if args.previous_review:
+        if not re.fullmatch('[0-9a-f]{64}',args.previous_review):
+            raise ValueError('Invalid review digest')
+        prior = json.loads(read_pinned(directory/'reports'/(args.previous_review+'.json'),args.previous_review))
+    known = {s.casefold():(k,s) for k,r in registry.items() for s in r['symbols']}
+    by_group = defaultdict(list)
+    for s in symbols:
+        k,name = known.get(s.casefold(),('vcl',s))
+        if name not in by_group[k]:
+            by_group[k].append(name)
+    if args.dpr and not by_group['family']:
+        raise ValueError('--dpr requires an ActionFamily symbol')
+    if (args.resume or args.from_scenario) and (not args.replay or not by_group['vcl']):
+        raise ValueError('--resume and --from-scenario require --replay and a VCL body')
+    if args.replay and not args.resume:
+        args.resume = prior.get('vcl_resume')
+    result = dict(cases=[],skipped=[],families=[],source_credit=0)
+    if by_group['vcl']:
+        try:
+            result=vcl_review(args,by_group['vcl'])
+        except (OSError,ValueError) as exc:
+            if not any(by_group[k] for k in registry):
+                raise
+            result['skipped']=[dict(symbol=s,reason=str(exc),action='restore authenticated VCL inputs') for s in by_group['vcl']]
+            result['strict']=dict(status='context changed',reason=str(exc),verified_now=[])
+    if 'strict' in result or prior.get('vcl_resume'):
+        result['vcl_resume']=result.get('strict',{}).get('state_sha256') or prior.get('vcl_resume')
+    gaps = {s: (k,f) for k,f in original['families'].items()
+            for s in (r['symbol'] for r in json.loads((ROOT/f['proof']).read_bytes())['functions'])}
+    for r in result['cases']:
+        if r['symbol'] in gaps:
+            k,f = gaps[r['symbol']]
+            r['archive_gap']=dict(family=k,required_dcus=[u+'.dcu' for u in f['units']],
+                                  candidate_folders=[a['folder'] for a in f['archives']],
+                                  next_check='obtain a matching producer receipt tying these DCUs to this DLL, MAP and original invocation')
+    saved = dict(prior.get('action_resume',{}))
+    reviews = {}
+    for kind in registry:
+        if by_group[kind]:
+            folder = getattr(args,kind+'_archives') or PATHS[kind]
+            proposed=None
+            if kind=='family' and args.dpr:
+                from action_review import forecast_dpr
+                proposed=forecast_dpr(args.dpr)
+            current = actions(kind,registry[kind],by_group[kind],args.replay,saved.get(kind,{}),folder.resolve())
+            if proposed is not None:
+                current['proposed_dpr']=proposed
+            reviews[kind]=current
+            if current.get('inputs'):
+                saved[kind]={k:current[k] for k in ('inputs','work')}
+    if reviews or saved:
+        result.update(archive_reviews=reviews,action_resume=saved,
+                      historical_avoidable_run_ids=sorted({i for r in reviews.values() for i in r['historical_runs']}))
+    if args.replay:
+        verdicts={r['symbol']:r['strict_route'] for r in result['cases']}
+        verdicts.update({s:b['status'] for s,b in result.get('strict',{}).get('bodies',{}).items()})
+        verdicts.update({r['symbol']:'archive or input unavailable' for r in result['skipped']})
+        verdicts.update({s:b['status'] for group in reviews.values() for s,b in group['bodies'].items()})
+        result['requested_body_status']=verdicts
+    seconds = perf_counter()-started
+    report = store(directory/'reports',result)
+    old_rows = {r['symbol']:r for r in prior.get('cases',[])}
+    events=[]
+    strict = result.get('strict',{})
+    for r in result['cases']:
+        outcome=strict.get('bodies',{}).get(r['symbol'],{})
+        reason=r['action']
+        events.append(dict(symbol=r['symbol'],reason=reason,next_check=r['next_check'],
+                           prior_reason=old_rows.get(r['symbol'],{}).get('action'),status=outcome.get('status',r['strict_route']),
+                           via=outcome.get('via'),changed_prediction=r['prediction']!=old_rows[r['symbol']]['prediction']
+                           if r['symbol'] in old_rows else None))
+    for k,r in reviews.items():
+        previous=prior.get('archive_reviews',{}).get(k,{}).get('bodies',{})
+        for name,outcome in r['bodies'].items():
+            events.append(dict(symbol=name,reason=outcome.get('reason',('check layout and ABI' if k=='dispatch' else
+                               'check required MAP entries and callee binding')),prior_status=previous.get(name,{}).get('status'),
+                               **{key:value for key,value in outcome.items() if key!='reason'}))
+    events.extend(result['skipped'])
+    store(directory/'journal',dict(time_ns=time_ns(),seconds=round(seconds,4),report=report,previous=args.previous_review,
+                                   compiler_launches=0,mode='replay' if args.replay else 'inspect',events=events))
+    result['report_sha256']=report
     print(json.dumps(result,indent=2))
-    return 2 if result.get('strict',{}).get('status') in ('failed','partial','context changed') else 0
+    failed = any(b['status'] in ('blocked','deferred','outside original claim') for r in reviews.values() for b in r['bodies'].values())
+    failed |= any(r.get('proposed_dpr',{}).get('status')=='blocked' for r in reviews.values())
+    return 2 if failed or strict.get('status') in ('failed','partial','context changed') else 0

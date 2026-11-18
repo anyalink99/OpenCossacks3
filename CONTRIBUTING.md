@@ -27,6 +27,12 @@ Codex CLI работает с установленными локальными 
 Опция `--replay` запускает совместимый строгий verifier на сохранённых DLL/MAP.
 Примеры возобновления и сравнение рейтингов приведены в [описании пакетной диагностики](decomp/experiments/precompile-ranking-20261118/README.md#batch-review-through-the-recovery-cli).
 
+Один список может включать Forms, Graphics, ActionDispatch и ActionFamily.
+`review-refusals --archive-index` показывает исходные запуски, артефакты и пробелы в описи.
+Для повтора по нескольким семействам используйте `--previous-review SHA256` из предыдущего отчёта.
+Рабочая команда с claim может связать новую пробу с этой диагностикой и записать, какой факт изменился.
+[Смешанный повтор, журнал и примеры команд](decomp/experiments/shared-batch-proof-20261118/README.md#mixed-archive-reviews).
+
 Для отбора одной или нескольких функций используйте [банк наблюдений](decomp/experiments/recovery-knowledge/README.md).
 `tools/recovery_knowledge.py --candidate VA [VA ...]` дополняет обычные карточки
 каталога принятыми аналогами и отложенными попытками. Там же описаны поиск

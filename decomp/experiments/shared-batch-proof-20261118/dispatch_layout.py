@@ -51,14 +51,14 @@ def frozen_verifier():
     return validator, pins
 
 
-def check_context(v, manifest):
+def check_context(v, manifest, *, profile=None):
     keys = ('compiler', 'compiler_sha256', 'libraries', 'compiler_support', 'library_directory', 'unit_directories')
     recipe = {k:manifest['pascal'].get(k) for k in keys}
     require(sha(json.dumps(recipe, sort_keys=True).encode()) == TOOLCHAIN, 'Historical compiler settings differ')
     for ref in [dict(path=recipe['compiler'], sha256=recipe['compiler_sha256']),
                 *recipe['libraries'], *recipe['compiler_support']]:
         checked(D/'recovered'/ref['path'], ref['sha256'])
-    return v.b.base.carrier_compile.verify()['profile']
+    return v.b.base.carrier_compile.verify()['profile'] if profile is None else profile
 
 
 def observations(v, carrier, native, map_text):
@@ -128,23 +128,29 @@ def read_archives(root, history=True):
 def replay(validator, pins, probes, *, inspect_only=False):
     v = validator.v
     row, archive = probes[2]
-    native, _, manifest, _ = v.b.base.p.inputs()
     ownership_inputs = [D/'recovered/project.json', ROOT/'recovery/accepted.json']
     ownership_pins = {p:sha(p.read_bytes()) for p in ownership_inputs}
-    profile = check_context(v, manifest)
     sources = {p:sha(archive[p]) for p in (DPR, PAS)}
     require(sources == v.source_files(), 'Saved DPR or unit differs from verifier inputs')
     carrier = v.b.base.p.load_pe(archive[DLL])
-    observed = observations(v, carrier, native, archive[MAP].decode('cp1252'))
-    result = dict(archive=row['archive'], observations=observed, profile=profile,
+    result = dict(archive=row['archive'],
                   toolchain_sha256=TOOLCHAIN, sources=sources, dll_sha256=sha(archive[DLL]),
                   map_sha256=sha(archive[MAP]), source_credit=0)
+    original_inputs = v.b.base.p.inputs
+    profile = v.b.base.carrier_compile.verify()['profile']
+    def inspected_inputs():
+        inputs = original_inputs()
+        native, _, manifest, _ = inputs
+        result['profile'] = check_context(v,manifest,profile=profile)
+        result['observations'] = observations(v,carrier,native,archive[MAP].decode('cp1252'))
+        return inputs
     if inspect_only:
+        inspected_inputs()
         return result
 
     uses = []
     def use_saved(out, cfg):
-        require(not uses and cfg['compiler_profile'] == profile and cfg['entry_point'] == Path(DPR).name
+        require(not uses and cfg['compiler_profile'] == result['profile'] and cfg['entry_point'] == Path(DPR).name
                 and cfg['source_directory'] == v.UNIT and cfg['output_image'] == Path(DLL).name,
                 'Unexpected carrier request')
         for p,h in sources.items():
@@ -152,16 +158,17 @@ def replay(validator, pins, probes, *, inspect_only=False):
         (out/BUILD).mkdir(exist_ok=True)
         (out/MAP).write_bytes(archive[MAP])
         uses.append(row['archive'])
-        return v.b.base.p.load_pe(archive[DLL])
+        return carrier
 
     # Only intercept compilation and scratch output. The pinned producer and all
     # its layout, CFG, replay, source and ownership checks execute in full.
     with TemporaryDirectory(dir=ROOT/'.local') as temp:
-        with patch.object(v, 'LOCAL', Path(temp)), patch.object(v.b.base.carrier_compile, 'compile_carrier', use_saved):
+        with (patch.object(v, 'LOCAL', Path(temp)), patch.object(v.b.base.p,'inputs',inspected_inputs),
+              patch.object(v.b.base.carrier_compile, 'compile_carrier', use_saved)):
             try:
                 proof, native, manifest = v.produce()
             except (AssertionError, ValueError) as exc:
-                print(json.dumps(dict(stage='strict_proof', archive=row['archive'], observations=observed)),
+                print(json.dumps(dict(stage='strict_proof', archive=row['archive'], observations=result.get('observations'))),
                       file=sys.stderr)
                 raise ValueError('Frozen producer refused the saved carrier') from exc
         require(uses == [row['archive']], 'Producer did not consume exactly one saved carrier')

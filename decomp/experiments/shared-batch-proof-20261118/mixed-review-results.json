@@ -1,0 +1,364 @@
+{
+  "dispatch": {
+    "baseline": "6281b42a",
+    "unprofiled_seconds": {
+      "before": [
+        4.469,
+        4.6827,
+        4.6717
+      ],
+      "after": [
+        2.7342,
+        2.6885,
+        2.6226
+      ]
+    },
+    "medians": {
+      "before": 4.6717,
+      "after": 2.6885
+    },
+    "profiles": {
+      "before": {
+        "read": {
+          "calls": 1120,
+          "inclusive_seconds": 0.2688
+        },
+        "hash": {
+          "calls": 1128,
+          "inclusive_seconds": 0.3662
+        },
+        "prepare_inputs": {
+          "calls": 2,
+          "inclusive_seconds": 3.6541
+        },
+        "parse_pe": {
+          "calls": 4,
+          "inclusive_seconds": 2.6112
+        },
+        "parse_map": {
+          "calls": 4,
+          "inclusive_seconds": 0.0388
+        },
+        "strict_link": {
+          "calls": 2,
+          "inclusive_seconds": 0.0026
+        },
+        "byte_replay": {
+          "calls": 2,
+          "inclusive_seconds": 0.0026
+        },
+        "ownership": {
+          "calls": 1,
+          "inclusive_seconds": 0.0479
+        },
+        "lookup_archives": {
+          "calls": 1,
+          "inclusive_seconds": 0.0033
+        },
+        "layout_binding": {
+          "calls": 1,
+          "inclusive_seconds": 0.1559
+        },
+        "resolve_calls": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "source_audit": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "abi_contract": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "map_forecast": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        }
+      },
+      "after": {
+        "read": {
+          "calls": 1110,
+          "inclusive_seconds": 0.23
+        },
+        "hash": {
+          "calls": 1117,
+          "inclusive_seconds": 0.2778
+        },
+        "prepare_inputs": {
+          "calls": 1,
+          "inclusive_seconds": 1.8948
+        },
+        "parse_pe": {
+          "calls": 2,
+          "inclusive_seconds": 1.208
+        },
+        "parse_map": {
+          "calls": 4,
+          "inclusive_seconds": 0.0998
+        },
+        "strict_link": {
+          "calls": 2,
+          "inclusive_seconds": 0.0017
+        },
+        "byte_replay": {
+          "calls": 2,
+          "inclusive_seconds": 0.0009
+        },
+        "ownership": {
+          "calls": 1,
+          "inclusive_seconds": 0.0458
+        },
+        "lookup_archives": {
+          "calls": 1,
+          "inclusive_seconds": 0.0024
+        },
+        "layout_binding": {
+          "calls": 1,
+          "inclusive_seconds": 0.1446
+        },
+        "resolve_calls": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "source_audit": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "abi_contract": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "map_forecast": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        }
+      }
+    },
+    "strict_proof_sha256": "7d63071e6e2c500f12bc5a023ee311d4c01f3f198e6c305d74db119c9daa35cd"
+  },
+  "other_baselines": {
+    "calls": {
+      "single_command_seconds": 5.9376,
+      "profile": {
+        "read": {
+          "calls": 535,
+          "inclusive_seconds": 0.1893
+        },
+        "hash": {
+          "calls": 465,
+          "inclusive_seconds": 0.0279
+        },
+        "prepare_inputs": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "parse_pe": {
+          "calls": 3,
+          "inclusive_seconds": 1.1019
+        },
+        "parse_map": {
+          "calls": 6,
+          "inclusive_seconds": 0.0709
+        },
+        "strict_link": {
+          "calls": 58,
+          "inclusive_seconds": 0.0637
+        },
+        "byte_replay": {
+          "calls": 48,
+          "inclusive_seconds": 0.025
+        },
+        "ownership": {
+          "calls": 2,
+          "inclusive_seconds": 1.1799
+        },
+        "lookup_archives": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "layout_binding": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "resolve_calls": {
+          "calls": 2,
+          "inclusive_seconds": 0.0613
+        },
+        "source_audit": {
+          "calls": 2,
+          "inclusive_seconds": 0.0127
+        },
+        "abi_contract": {
+          "calls": 2,
+          "inclusive_seconds": 1.3002
+        },
+        "map_forecast": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        }
+      }
+    },
+    "forecast": {
+      "single_command_seconds": 5.4176,
+      "profile": {
+        "read": {
+          "calls": 711,
+          "inclusive_seconds": 0.1069
+        },
+        "hash": {
+          "calls": 266,
+          "inclusive_seconds": 0.0981
+        },
+        "prepare_inputs": {
+          "calls": 1,
+          "inclusive_seconds": 1.6989
+        },
+        "parse_pe": {
+          "calls": 7,
+          "inclusive_seconds": 1.2165
+        },
+        "parse_map": {
+          "calls": 6,
+          "inclusive_seconds": 0.0682
+        },
+        "strict_link": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "byte_replay": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "ownership": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "lookup_archives": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "layout_binding": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "resolve_calls": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "source_audit": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "abi_contract": {
+          "calls": 0,
+          "inclusive_seconds": 0
+        },
+        "map_forecast": {
+          "calls": 2,
+          "inclusive_seconds": 0.0016
+        }
+      }
+    }
+  },
+  "mixed": {
+    "requested": 26,
+    "statuses": {
+      "Classes.TComponent.FreeNotification": "outside original claim",
+      "Classes.TBasicAction.RegisterChanges": "passed",
+      "Classes.TBasicAction.UnRegisterChanges": "passed",
+      "Classes.TBasicAction.SetActionComponent": "deferred",
+      "Classes.TBasicActionLink.SetAction": "passed",
+      "Classes.TBasicActionLink.Change": "passed",
+      "Classes.TBasicActionLink.Execute": "deferred",
+      "Classes.TBasicActionLink.Update": "passed",
+      "Classes.TBasicAction.Change": "passed",
+      "Classes.TBasicAction.SetOnExecute": "passed",
+      "Classes.TBasicAction.Notification": "passed",
+      "Classes.TBasicActionLink.Create": "passed",
+      "Classes.TBasicActionLink.Destroy": "passed",
+      "Classes.TBasicAction.Create": "passed",
+      "Classes.TBasicAction.Destroy": "passed",
+      "Classes.TBasicAction.Execute": "passed",
+      "Classes.TBasicAction.Update": "passed",
+      "Forms.HookHintHooks": "passed",
+      "Forms.UnhookHintHooks": "passed",
+      "Forms.HintGetMsgHook": "passed",
+      "Graphics.InitDefFontData": "passed",
+      "Graphics.TFont.Create": "passed",
+      "Graphics.InitScreenLogPixels": "passed",
+      "Buttons.TSpeedButton.Click": "missing DCU receipt",
+      "ComCtrls.TToolButton.Click": "missing DCU receipt",
+      "ComCtrls.TToolButton.SetDown": "missing DCU receipt"
+    },
+    "counts": {
+      "outside original claim": 1,
+      "passed": 20,
+      "deferred": 2,
+      "missing DCU receipt": 3
+    },
+    "timings_seconds": {
+      "missing_dispatch": 19.5041,
+      "restore_dispatch": 10.7157,
+      "fresh": 22.7316,
+      "resume": 8.3223
+    },
+    "repaired_work": {
+      "family": {
+        "forecast": "reused",
+        "calls": "reused"
+      },
+      "dispatch": {
+        "dispatch": "executed"
+      }
+    },
+    "resumed_work": {
+      "family": {
+        "forecast": "reused",
+        "calls": "reused"
+      },
+      "dispatch": {
+        "dispatch": "reused"
+      }
+    },
+    "vcl_verified_after_repair": [],
+    "checked_compiler_runs": [
+      "1a2ac43bbba7a325",
+      "309c668266134f6f",
+      "a8014b857c4e6baa"
+    ],
+    "newly_attributed_compiler_runs": [],
+    "map_probes": [
+      {
+        "probe": 1,
+        "missing": [
+          "Classes.TCollection.GetCount",
+          "Classes.TCollection.GetItem",
+          "Classes.TCollectionItem.GetIndex",
+          "Variants.@VarToInteger",
+          "Variants.@VarToReal",
+          "Variants.@VarCmpEQ",
+          "Classes.TWriter.WriteSingle",
+          "Classes.TWriter.WriteFloat"
+        ],
+        "required": 95
+      },
+      {
+        "probe": 2,
+        "missing": [],
+        "required": 95
+      },
+      {
+        "probe": 3,
+        "missing": [],
+        "required": 95
+      },
+      {
+        "probe": 4,
+        "missing": [],
+        "required": 95
+      }
+    ],
+    "compiler_launches": 0
+  }
+}
