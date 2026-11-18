@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [обработчики списков и ComboBox TNT Unicode](../decomp/experiments/tnt-list-control-dispatch-20261118/README.md).
+Установлено 8 тел и 800 байтов. Восстановлены восемь методов TNT Unicode для списков, ComboBox и освобождения оконной процедуры.
+
 18 ноября 2026, локально: [события ввода, кнопок и окон VCL](../decomp/experiments/vcl-edit-button-and-window-events-20261118/README.md).
 Установлено 18 тел и 1 344 байта. Восстановлены 18 обработчиков Mask, Buttons, Dialogs, ExtCtrls и Graphics.
 

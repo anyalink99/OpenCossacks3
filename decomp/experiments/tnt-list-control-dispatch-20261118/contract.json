@@ -1,0 +1,356 @@
+{
+  "module": "tnt-list-control-dispatch",
+  "source_directory": "pascal-fast-tnt-112",
+  "claim": "Editable TNT Unicode list, combobox and window-proc lifecycle methods.",
+  "methods": [
+    {
+      "va": 9293668,
+      "size": 86,
+      "method": "TD7PatchedComboBoxStrings.Get",
+      "cls": "TD7PatchedComboBoxStrings",
+      "vmt": 9282700,
+      "width": 20,
+      "slot": 12,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9294712,
+      "size": 111,
+      "method": "TTntComboBoxStrings.Clear",
+      "cls": "TTntComboBoxStrings",
+      "vmt": 9282412,
+      "width": 32,
+      "slot": 72,
+      "native_chunks": [
+        {
+          "start": 9294712,
+          "end": 9294823
+        }
+      ],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9299004,
+      "size": 105,
+      "method": "TTntCustomComboBox.CreateWnd",
+      "cls": "TTntCustomComboBox",
+      "vmt": 9283100,
+      "width": 688,
+      "slot": 160,
+      "native_chunks": [
+        {
+          "start": 9299004,
+          "end": 9299109
+        }
+      ],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9299628,
+      "size": 103,
+      "method": "TTntCustomComboBox.DrawItem",
+      "cls": "TTntCustomComboBox",
+      "vmt": 9283100,
+      "width": 688,
+      "slot": 272,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9300372,
+      "size": 136,
+      "method": "TTntListBoxStrings.Put",
+      "cls": "TTntListBoxStrings",
+      "vmt": 9286280,
+      "width": 32,
+      "slot": 32,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9301348,
+      "size": 155,
+      "method": "TTntListBoxStrings.IndexOf",
+      "cls": "TTntListBoxStrings",
+      "vmt": 9286280,
+      "width": 32,
+      "slot": 88,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9303660,
+      "size": 43,
+      "method": "TTntCustomListBox.LBGetText",
+      "cls": "TTntCustomListBox",
+      "vmt": 9286676,
+      "width": 668,
+      "slot": 393,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9318652,
+      "size": 61,
+      "method": "TWinControlTrap.Destroy",
+      "cls": "TWinControlTrap",
+      "vmt": 9318408,
+      "width": 100,
+      "slot": -4,
+      "native_chunks": [],
+      "unit": "TntControls",
+      "dispatch": "vmt",
+      "source_directory": "pascal-fast-tnt-112"
+    }
+  ],
+  "group_bindings": {
+    "TntControls:vmt": [
+      {
+        "va": 4213052,
+        "kind": "historical",
+        "args": [
+          "System.@ClassDestroy",
+          "decomp/experiments/3ds-payload-48/build.py"
+        ]
+      },
+      {
+        "va": 4213076,
+        "kind": "installed",
+        "args": [
+          "System.@BeforeDestruction",
+          15,
+          "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+        ]
+      },
+      {
+        "va": 4383756,
+        "kind": "installed",
+        "args": [
+          "Classes.TComponent.Destroy",
+          120,
+          "9185c728272c508bf30fc73543bcfcc42167393f3ce9ca97944861a1613d14a4"
+        ]
+      },
+      {
+        "va": 4388092,
+        "kind": "retained_pool",
+        "args": [
+          "Classes.FreeObjectInstance"
+        ]
+      }
+    ],
+    "TntStdCtrls:vmt": [
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4216456,
+        "kind": "installed",
+        "args": [
+          "System.@LStrFromWStr",
+          16,
+          "4bbccbfe8ab4dfc5d95b9ff5b6e5d101bfd30fc06d558fb15bdbc889559e6123"
+        ]
+      },
+      {
+        "va": 4217024,
+        "kind": "historical",
+        "args": [
+          "System.@LStrToPChar",
+          "decomp/experiments/regex-62/build.py"
+        ]
+      },
+      {
+        "va": 4217420,
+        "kind": "installed",
+        "args": [
+          "System.@LStrSetLength",
+          98,
+          "784c1bcfea3dcc4fd9d5df53c676f9d172e624d15de37f023a3403d93f2ea6f0"
+        ]
+      },
+      {
+        "va": 4217672,
+        "kind": "catalog",
+        "args": [
+          "System.@WStrClr"
+        ]
+      },
+      {
+        "va": 4218228,
+        "kind": "retained_wide",
+        "args": [
+          "System.@WStrToPWChar"
+        ]
+      },
+      {
+        "va": 4230132,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.IsWindowUnicode",
+          "user32.dll",
+          "IsWindowUnicode"
+        ]
+      },
+      {
+        "va": 4230444,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.SendMessage",
+          "user32.dll",
+          "SendMessageA"
+        ]
+      },
+      {
+        "va": 4230460,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.SendMessageW",
+          "user32.dll",
+          "SendMessageW"
+        ]
+      },
+      {
+        "va": 4631380,
+        "kind": "installed",
+        "args": [
+          "StdCtrls.TCustomComboBox.CreateWnd",
+          319,
+          "54d919a36a4542637c7682599b3f08b5fa3c0cc42608cb1f65bf67cef1708e98"
+        ]
+      },
+      {
+        "va": 4761344,
+        "kind": "installed",
+        "args": [
+          "Controls.TControlCanvas.UpdateTextFlags",
+          41,
+          "166c9ccc04ce992610f51282d0a39dd592113f3718877978fa7dd03a5e3e99e3"
+        ]
+      },
+      {
+        "va": 4766516,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.GetText",
+          47,
+          "744f83111d91df07c77eb856a0f84879e18a4c3ef4b0d267e33b31a2c24fa67e"
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      },
+      {
+        "va": 9294984,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TntCombo_AfterInherited_CreateWnd",
+          338,
+          "da8869cc38ad07eca2fd93723469891f077521e9a6c157d2f102e5af0a7f1c2d"
+        ]
+      },
+      {
+        "va": 9299500,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TntCombo_DefaultDrawItem",
+          126,
+          "1d4065ddff130dc73ad901d1917e5ca56b1b44a569d75fa411fde1eae814e5e6"
+        ]
+      },
+      {
+        "va": 9299732,
+        "kind": "existing_field",
+        "args": [
+          "TntStdCtrls.TTntCustomComboBox.GetItems"
+        ]
+      },
+      {
+        "va": 9300004,
+        "kind": "existing_field",
+        "args": [
+          "TntStdCtrls.TTntListBoxStrings.GetListBox"
+        ]
+      },
+      {
+        "va": 9316968,
+        "kind": "installed",
+        "args": [
+          "TntControls.TntControl_GetText",
+          367,
+          "8eee14788655b25c84216eb511f9c41e479ac8a0c7210b44f6f376437552941a"
+        ]
+      },
+      {
+        "va": 9317336,
+        "kind": "installed",
+        "args": [
+          "TntControls.TntControl_SetText",
+          306,
+          "3503b33fd86712a5e38ffb0f654e33272167be8f36830053a134972632d14ce7"
+        ]
+      }
+    ],
+    "TntStdCtrls:dmt": [
+      {
+        "va": 4640508,
+        "kind": "retained_listbox",
+        "args": [
+          "StdCtrls.TCustomListBox.LBGetText"
+        ]
+      },
+      {
+        "va": 9302728,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TntCustomListBox_LBGetText",
+          214,
+          "232143cb2fe88ff5b67435008fd2b29dd7e422e209e30d8e6acd506bef1c3277"
+        ]
+      }
+    ]
+  }
+}
