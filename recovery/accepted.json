@@ -377,6 +377,7 @@
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
     "decomp/experiments/vcl-listview-query-and-images-20261118/proof-semantic.json": "decomp/experiments/vcl-listview-query-and-images-20261118/verify.py",
     "decomp/experiments/vcl-listview-workarea-paint-20261118/proof.json": "decomp/experiments/vcl-listview-workarea-paint-20261118/verify.py",
+    "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json": "decomp/experiments/vcl-standard-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
@@ -768,6 +769,7 @@
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
     "decomp/experiments/vcl-listview-query-and-images-20261118/proof-semantic.json",
     "decomp/experiments/vcl-listview-workarea-paint-20261118/proof.json",
+    "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
@@ -26779,6 +26781,48 @@
     {
       "indexed_ranges": [
         [
+          4591460,
+          4591520
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
+        "recovered/project.json:set378"
+      ],
+      "ranges": [
+        [
+          4591460,
+          4591520
+        ]
+      ],
+      "va": 4591460
+    },
+    {
+      "indexed_ranges": [
+        [
+          4593136,
+          4593483
+        ],
+        [
+          4593490,
+          4593497
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
+        "recovered/project.json:set378"
+      ],
+      "ranges": [
+        [
+          4593136,
+          4593497
+        ]
+      ],
+      "va": 4593136
+    },
+    {
+      "indexed_ranges": [
+        [
           4618152,
           4618176
         ]
@@ -43486,6 +43530,29 @@
         ]
       ],
       "va": 4796652
+    },
+    {
+      "indexed_ranges": [
+        [
+          4796796,
+          4797410
+        ],
+        [
+          4797417,
+          4797473
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
+        "recovered/project.json:set378"
+      ],
+      "ranges": [
+        [
+          4796796,
+          4797473
+        ]
+      ],
+      "va": 4796796
     },
     {
       "indexed_ranges": [],
@@ -221091,11 +221158,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.92316176985765,
-    "full_proved_bytes": 1189438,
-    "indexed_bytes": 1136655,
-    "outside_index_bytes": 52783,
-    "unique_bodies": 11776,
-    "unique_indexed_bodies": 11178
+    "byte_percentage": 37.95932815927091,
+    "full_proved_bytes": 1190536,
+    "indexed_bytes": 1137739,
+    "outside_index_bytes": 52797,
+    "unique_bodies": 11779,
+    "unique_indexed_bodies": 11181
   }
 }
