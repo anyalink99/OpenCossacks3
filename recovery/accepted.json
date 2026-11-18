@@ -165,6 +165,7 @@
     "decomp/experiments/lan-game-session-20261116/proof.json": "decomp/experiments/lan-game-session-20261116/verify.py",
     "decomp/experiments/lan-select-20261116/proof.json": "decomp/experiments/lan-select-20261116/verify.py",
     "decomp/experiments/list-action-collections-20261118/proof.json": "decomp/experiments/list-action-collections-20261118/verify.py",
+    "decomp/experiments/list-control-action-insertion-20261118/proof.json": "decomp/experiments/list-control-action-insertion-20261118/verify.py",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/md2-model-52/edit-demo.json": "decomp/experiments/md2-model-52/edit_demo.py",
     "decomp/experiments/md2-model-52/proof.json": "decomp/experiments/md2-model-52/verify.py",
@@ -509,6 +510,7 @@
     "decomp/experiments/lan-game-session-20261116/proof.json",
     "decomp/experiments/lan-select-20261116/proof.json",
     "decomp/experiments/list-action-collections-20261118/proof.json",
+    "decomp/experiments/list-control-action-insertion-20261118/proof.json",
     "decomp/experiments/math-transform-recovery-20261025/pass03/report.json",
     "decomp/experiments/md2-model-52/edit-demo.json",
     "decomp/experiments/md2-model-52/proof.json",
@@ -22281,6 +22283,34 @@
       "va": 4588864
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/list-control-action-insertion-20261118/proof.json",
+        "recovered/project.json:set331"
+      ],
+      "ranges": [
+        [
+          4588964,
+          4589082
+        ]
+      ],
+      "va": 4588964
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/list-control-action-insertion-20261118/proof.json",
+        "recovered/project.json:set331"
+      ],
+      "ranges": [
+        [
+          4589084,
+          4589139
+        ]
+      ],
+      "va": 4589084
+    },
+    {
       "indexed_ranges": [
         [
           4589140,
@@ -22298,6 +22328,34 @@
         ]
       ],
       "va": 4589140
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/list-control-action-insertion-20261118/proof.json",
+        "recovered/project.json:set331"
+      ],
+      "ranges": [
+        [
+          4589192,
+          4589302
+        ]
+      ],
+      "va": 4589192
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/list-control-action-insertion-20261118/proof.json",
+        "recovered/project.json:set331"
+      ],
+      "ranges": [
+        [
+          4589304,
+          4589355
+        ]
+      ],
+      "va": 4589304
     },
     {
       "indexed_ranges": [
@@ -212032,10 +212090,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.57631141530025,
-    "full_proved_bytes": 1151750,
+    "full_proved_bytes": 1152084,
     "indexed_bytes": 1126259,
-    "outside_index_bytes": 25491,
-    "unique_bodies": 11192,
+    "outside_index_bytes": 25825,
+    "unique_bodies": 11196,
     "unique_indexed_bodies": 11024
   }
 }
