@@ -1,0 +1,150 @@
+"""Fixed-slot installer based on the pinned 3DS50 apply path.
+
+This version changes only the MAP lookup for named Pascal rows. Historical
+profiles and the strict replay/placement checks remain in their existing code.
+"""
+import sys
+from pathlib import Path
+from types import FunctionType
+
+REPOSITORY = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPOSITORY / 'decomp/toolchain/c3'))
+import fixed_image_3ds_material as legacy
+from fixed_image_3ds_material import (
+    ROOT, compile_pascal, digest, exported_body, inside, pascal_sets, pefile, reference_free,
+)
+from map_binding import MapBindings
+
+
+def build_function(compile_fn=compile_pascal, assemble_fn=legacy.assemble):
+    namespace = dict(globals(), compile_pascal=compile_fn)
+    apply = FunctionType(apply_pascal.__code__, namespace)
+    namespace['apply_pascal'] = apply
+    return FunctionType(
+        legacy.build_project.__code__,
+        dict(vars(legacy), apply_pascal=apply, assemble=assemble_fn),
+        argdefs=legacy.build_project.__defaults__,
+    )
+
+
+def apply_pascal(project, manifest, rebuilt, allow_changes):
+    # Only edited camera sources need the camera placement backend. Untouched
+    # camera layers keep their normal pinned replay proofs when another module
+    # is edited; reinterpreting them as camera edits can reject valid SEH bodies.
+    camera_layers = [s for s in pascal_sets(manifest) if s.get('module')=='camera']
+    camera_changed = allow_changes and any(
+        digest(inside(project, source['path']).read_bytes()) != source['sha256']
+        for settings in camera_layers for source in settings['sources'])
+    if camera_changed:
+        ordinary={**manifest,'pascal_layers':[s for s in manifest.get('pascal_layers',[])if s.get('module')!='camera']}
+        coverage=apply_pascal(project,ordinary,rebuilt,allow_changes)
+        from camera_edit import apply_camera
+        return apply_camera(project,manifest,rebuilt,coverage)
+    settings_list = pascal_sets(manifest)
+    if not settings_list:
+        return dict(manifest['coverage'])
+    total, instructions, opaque_bytes, opaque_instructions, bodies = 0, 0, 0, 0, 0
+    stock_bytes, stock_bodies = 0, 0
+    owned = []
+    layout = pefile.PE(data=bytes(rebuilt), fast_load=True)
+    for settings in settings_list:
+        layer_allow_changes = allow_changes and settings.get('module') != 'camera'
+        for source in settings['sources']:
+            if not layer_allow_changes and digest(inside(project, source['path']).read_bytes()) != source['sha256']:
+                raise ValueError('Pascal source changed: pass --allow-changes')
+        compiled = compile_pascal(project, settings)
+        mapped = None
+        if any('map_symbol' in r for r in settings['functions']):
+            directory = inside(project, settings.get('source_directory', 'pascal'))
+            map_path = directory / 'build' / (Path(settings.get('entry_point', 'Cossacks.dpr')).stem + '.map')
+            mapped = MapBindings(map_path.read_text(encoding='utf-8'), compiled)
+        for row in settings['functions']:
+            offset, end = row['file_offset'], row['file_offset'] + row['size']
+            if offset < 0 or end > len(rebuilt) or end <= offset:
+                raise ValueError('Invalid Pascal output range')
+            if any(offset < b and end > a for a, b in owned):
+                raise ValueError('Pascal layers have overlapping output ranges')
+            # The file offset must represent this VA in the pinned PE layout,
+            # not an arbitrary header/data overwrite selected by a manifest.
+            expected = layout.get_offset_from_rva(row['va'] - manifest['image_base'])
+            if expected != offset:
+                raise ValueError('Pascal VA/file offset mismatch')
+            owned.append((offset, end))
+            if 'map_symbol' in row:
+                target = mapped.resolve(row)
+            else:
+                try:
+                    target = exported_body(compiled, row['name'])
+                except ValueError:
+                    if 'link_proof' not in row:
+                        raise
+                    target = row['link_proof']['compiled_va']
+            code = compiled.get_data(target - compiled.OPTIONAL_HEADER.ImageBase, row['size'])
+            if 'link_proof' in row:
+                if row['link_proof'].get('cfg_profile') == 'd7-3ds-material-typed-except-finally-v1':
+                    from d7_material_typed_link import replay as replay_material
+                    code = replay_material(code, target, compiled, row['va'], row['link_proof'], layer_allow_changes)
+                elif row['link_proof'].get('cfg_profile') == 'd7-guarded-dense-case-copy-v1':
+                    from d7_case_copy_link import replay as replay_copy_case
+                    code = replay_copy_case(code, target, compiled, row['va'], row['link_proof'], layer_allow_changes)
+                elif row['link_proof'].get('cfg_profile') in ('d7-single-empty-except-save-tail-v1','d7-player-managed-constructor-finally-bounds-v1'):
+                    from importlib import import_module
+                    import types
+                    package='_c3_save_replay_38'
+                    if package not in sys.modules:
+                        namespace=types.ModuleType(package)
+                        namespace.__path__=[str(ROOT/'experiments/save-replay-38')]
+                        sys.modules[package]=namespace
+                    which='empty_except' if row['link_proof']['cfg_profile']=='d7-single-empty-except-save-tail-v1' else 'managed_constructor_bounds'
+                    checker=import_module(package+'.'+which)
+                    native_layout=pefile.PE(data=bytes(rebuilt),fast_load=True)
+                    native_layout.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_BASERELOC']])
+                    code=checker.replay(code,target,compiled,row['va'],row['link_proof'],native_layout,layer_allow_changes)
+                elif row['link_proof'].get('cfg_profile') == 'd7-guarded-dense-case-finally-v1':
+                    from importlib import import_module
+                    import types
+                    package='_c3_save_replay_19'
+                    if package not in sys.modules:
+                        namespace=types.ModuleType(package)
+                        namespace.__path__=[str(ROOT/'experiments/save-replay-19')]
+                        sys.modules[package]=namespace
+                    checker=import_module(package+'.case_finally')
+                    code=checker.replay(code,target,compiled,row['va'],row['link_proof'],layer_allow_changes)
+                elif row['link_proof'].get('cfg_profile') == 'd7-guarded-dense-case-v1':
+                    from d7_case_link import replay as replay_case
+                    code = replay_case(code, target, compiled, row['va'], row['link_proof'], layer_allow_changes)
+                elif 'cfg_profile' in row['link_proof']:
+                    from nested_save_link import replay as replay_nested
+                    native_layout=pefile.PE(data=bytes(rebuilt),fast_load=True)
+                    native_layout.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_BASERELOC']])
+                    code = replay_nested(code, target, compiled, row['va'], row['link_proof'], native_layout, layer_allow_changes)
+                else:
+                    from address_link import replay_link
+                    code = replay_link(code, target, compiled, row['va'], row['link_proof'], layer_allow_changes)
+            elif not reference_free(code, target, compiled):
+                raise ValueError('Pascal edit introduces unproven external references: ' + row['name'])
+            if not layer_allow_changes and digest(code) != row['baseline_sha256']:
+                raise ValueError('Pascal function differs from verified baseline: ' + row['name'])
+            # A fixed-slot edit cannot grow/shrink a function; CFG and reference
+            # validation reject overflow or an unproven new dependency.
+            rebuilt[offset:end] = code
+            total += row['size']
+            instructions += row['instructions']
+            bodies += 1
+            if settings.get('origin') == 'stock_dcu':
+                stock_bytes += row['size']
+                stock_bodies += 1
+            for chunk in manifest['chunks']:
+                for fallback in chunk['fallbacks']:
+                    if row['va'] <= fallback['va'] < row['va'] + row['size']:
+                        opaque_bytes += fallback['size']
+                        opaque_instructions += 1
+    result = dict(manifest['coverage'])
+    result['pascal_recompiled_bodies'] = bodies - stock_bodies
+    result['pascal_recompiled_bytes'] = total - stock_bytes
+    result['stock_dcu_linked_bodies'] = stock_bodies
+    result['stock_dcu_linked_bytes'] = stock_bytes
+    result['nasm_reassembled_bytes'] -= total - opaque_bytes
+    result['nasm_reassembled_instructions'] -= instructions - opaque_instructions
+    result['opaque_indexed_instruction_bytes'] -= opaque_bytes
+    return result

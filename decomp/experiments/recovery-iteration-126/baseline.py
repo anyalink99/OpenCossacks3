@@ -49,6 +49,10 @@ def main():
     sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
     import fixed_image_cached
     backend = fixed_image_cached.backend
+    binder = ROOT / 'decomp/experiments/fixed-map-bindings-127'
+    sys.path.insert(0, str(binder))
+    from install import build_function
+    original_functions = backend.functions
     store_type = backend.Store
     from _c3_validation54.store import ENC
     original_run = subprocess.run
@@ -140,11 +144,20 @@ def main():
     def implementation(root):
         return {**prior(root), **added_inputs}
 
+    for name in ('install.py', 'map_binding.py'):
+        path = binder / name
+        added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
+
+    def functions(ctx=None):
+        return build_function(
+            backend.compile_pascal, lambda n, s, t: backend.assemble(n, s, t, ctx)), None
+
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('--nonce', default='')
     options, _ = parser.parse_known_args()
     origin = time.perf_counter()
     backend.Store = LeafStore
+    backend.functions = functions
     backend.inputs.implementation = implementation
     subprocess.run = launch
     sys.argv = [str(TRANSPORT), str(BASELINE), *sys.argv[1:]]
@@ -152,6 +165,7 @@ def main():
         runpy.run_path(str(TRANSPORT), run_name='__main__')
     finally:
         backend.Store = store_type
+        backend.functions = original_functions
         backend.inputs.implementation = prior
         subprocess.run = original_run
         folder = ROOT / '.local/baseline95'
