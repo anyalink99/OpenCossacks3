@@ -1,0 +1,641 @@
+{
+  "module": "vcl-common-control-messages",
+  "unit": "ComCtrls",
+  "claim": "ComCtrls control messages, notifications and window callbacks",
+  "methods": [
+    {
+      "method": "TCustomTabControl.CanChange",
+      "cls": "TCustomTabControl",
+      "vmt": 4507072,
+      "width": 616,
+      "slot": -77,
+      "va": 4527416,
+      "size": 40,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomTabControl.CMSysColorChange",
+      "cls": "TCustomTabControl",
+      "vmt": 4507072,
+      "width": 616,
+      "slot": -20444,
+      "va": 4530112,
+      "size": 39,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomTabControl.CMTabStopChanged",
+      "cls": "TCustomTabControl",
+      "vmt": 4507072,
+      "width": 616,
+      "slot": -20440,
+      "va": 4530152,
+      "size": 12,
+      "native_chunks": []
+    },
+    {
+      "method": "TTabSheet.DoHide",
+      "cls": "TTabSheet",
+      "vmt": 4507500,
+      "width": 552,
+      "slot": -77,
+      "va": 4530820,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TTabSheet.DoShow",
+      "cls": "TTabSheet",
+      "vmt": 4507500,
+      "width": 552,
+      "slot": -78,
+      "va": 4530852,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TPageControl.DoAddDockClient",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": -59,
+      "va": 4532756,
+      "size": 26,
+      "native_chunks": []
+    },
+    {
+      "method": "TPageControl.DoRemoveDockClient",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": -65,
+      "va": 4532868,
+      "size": 50,
+      "native_chunks": []
+    },
+    {
+      "method": "TPageControl.GetSiteInfo",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": -67,
+      "va": 4533360,
+      "size": 67,
+      "native_chunks": []
+    },
+    {
+      "method": "TTrackBar.Changed",
+      "cls": "TTrackBar",
+      "vmt": 4511744,
+      "width": 576,
+      "slot": -77,
+      "va": 4537112,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.CMCtl3DChanged",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -20464,
+      "va": 4550420,
+      "size": 34,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.ColClick",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -80,
+      "va": 4555532,
+      "size": 31,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.InsertItem",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -84,
+      "va": 4555612,
+      "size": 31,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.CanChange",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -77,
+      "va": 4555748,
+      "size": 69,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.Change",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -79,
+      "va": 4555820,
+      "size": 55,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.Delete",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -82,
+      "va": 4555876,
+      "size": 56,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.CanEdit",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -78,
+      "va": 4555932,
+      "size": 41,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.Edit",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -83,
+      "va": 4555976,
+      "size": 125,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolButton.CMTextChanged",
+      "cls": "TToolButton",
+      "vmt": 4518096,
+      "width": 392,
+      "slot": -20462,
+      "va": 4562660,
+      "size": 79,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolButton.CMHitTest",
+      "cls": "TToolButton",
+      "vmt": 4518096,
+      "width": 392,
+      "slot": -20470,
+      "va": 4564420,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolButton.CheckMenuDropdown",
+      "cls": "TToolButton",
+      "vmt": 4518096,
+      "width": 392,
+      "slot": -57,
+      "va": 4565328,
+      "size": 76,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolButton.ValidateContainer",
+      "cls": "TToolButton",
+      "vmt": 4518096,
+      "width": 392,
+      "slot": -11,
+      "va": 4565636,
+      "size": 90,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.WMCaptureChanged",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 533,
+      "va": 4571968,
+      "size": 41,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.WMEraseBkgnd",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 20,
+      "va": 4573316,
+      "size": 21,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.WMGetDlgCode",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 135,
+      "va": 4573340,
+      "size": 17,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.WMGetText",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 13,
+      "va": 4573360,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.WMSysChar",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 262,
+      "va": 4573552,
+      "size": 39,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.CMControlChange",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": -20426,
+      "va": 4576024,
+      "size": 47,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.CNChar",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": -17150,
+      "va": 4576072,
+      "size": 55,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.CMEnabledChanged",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": -20468,
+      "va": 4576268,
+      "size": 27,
+      "native_chunks": [
+        {
+          "start": 4576268,
+          "end": 4576295
+        }
+      ]
+    },
+    {
+      "method": "TToolBar.CMColorChanged",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": -20467,
+      "va": 4576296,
+      "size": 19,
+      "native_chunks": [
+        {
+          "start": 4576296,
+          "end": 4576315
+        }
+      ]
+    },
+    {
+      "method": "TToolBar.CNSysKeyDown",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": -17148,
+      "va": 4576344,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.CMFontChanged",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": -20466,
+      "va": 4583168,
+      "size": 73,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomComboBoxEx.CNNotify",
+      "cls": "TCustomComboBoxEx",
+      "vmt": 4524596,
+      "width": 672,
+      "slot": -17330,
+      "va": 4585620,
+      "size": 80,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212084,
+      "kind": "installed",
+      "args": [
+        "System.TObject.Free",
+        12,
+        "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+      ]
+    },
+    {
+      "va": 4212492,
+      "kind": "installed",
+      "args": [
+        "System.@IsClass",
+        33,
+        "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+      ]
+    },
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215808,
+      "kind": "installed",
+      "args": [
+        "System.@LStrClr",
+        35,
+        "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+      ]
+    },
+    {
+      "va": 4216312,
+      "kind": "historical",
+      "args": [
+        "System.@LStrFromPChar",
+        "decomp/experiments/regex-62/build.py"
+      ]
+    },
+    {
+      "va": 4217024,
+      "kind": "historical",
+      "args": [
+        "System.@LStrToPChar",
+        "decomp/experiments/regex-62/build.py"
+      ]
+    },
+    {
+      "va": 4249232,
+      "kind": "installed",
+      "args": [
+        "SysUtils.StrLen",
+        23,
+        "14871c0f63287c48b23ca4260d6fdfc62698b6c4e19c66680413c1c8b09eb5cd"
+      ]
+    },
+    {
+      "va": 4249332,
+      "kind": "installed",
+      "args": [
+        "SysUtils.StrLCopy",
+        49,
+        "de2fdc44780d6d8fd825a6bf88f7527c0489ac857b0f8609cd1f74e934303661"
+      ]
+    },
+    {
+      "va": 4384944,
+      "kind": "installed",
+      "args": [
+        "Classes.TComponent.ValidateContainer",
+        18,
+        "a47af92f0ea67747f6e68e08f7fa2d189e1517699112563e89a01f1b7fe4dc39"
+      ]
+    },
+    {
+      "va": 4397152,
+      "kind": "installed",
+      "args": [
+        "Graphics.TFont.GetHandle",
+        407,
+        "b5585aa4864785da9d7109dc2c38e6489f9de640051380156b00b96eb742192a"
+      ]
+    },
+    {
+      "va": 4520520,
+      "kind": "class_cell",
+      "args": [
+        "TToolBar",
+        756
+      ]
+    },
+    {
+      "va": 4533244,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TPageControl.GetPageFromDockClient",
+        80,
+        "e33579d018d218f80d18f7127d3cd548db51cb60b5fa5c514ecbe324cff3aee1"
+      ]
+    },
+    {
+      "va": 4533684,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TPageControl.SelectNextPage",
+        74,
+        "d6f608943848cfe775590e3ea9dbb9ede715dbe92a139217a4fe7db8d69a46c9"
+      ]
+    },
+    {
+      "va": 4542136,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItem.Delete",
+        33,
+        "2fe23cbee9253de4a488adc11e1462828d0a6cffae6a0dbbbe18bc9142ec8b21"
+      ]
+    },
+    {
+      "va": 4542364,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItem.SetCaption",
+        176,
+        "71a02e90bb65b477fad2c1dbdd3c14f9cd095020306c916f619fdc823a6a4471"
+      ]
+    },
+    {
+      "va": 4551724,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TCustomListView.GetItem",
+        305,
+        "feea387d70fdf9f6f5eebabf6df82660bc17e930b88a33ca01ad532873b2ef5b"
+      ]
+    },
+    {
+      "va": 4567836,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TToolBar.InsertButton",
+        187,
+        "1c47c3a83c096f13c4bb870404801425bc769b2bf498f46efc2242de3859bc61"
+      ]
+    },
+    {
+      "va": 4568024,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TToolBar.RemoveButton",
+        143,
+        "30abccfabee87078ce9bcd6c51e0b667d87ef9aa075627077767de36d0970497"
+      ]
+    },
+    {
+      "va": 4571892,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TToolBar.RecreateButtons",
+        65,
+        "af6bcb94f24a5117fcc16963b04a5841c365d31dc4870e3e442309dd9d0ff985"
+      ]
+    },
+    {
+      "va": 4667560,
+      "kind": "installed",
+      "args": [
+        "Forms.GetParentForm",
+        39,
+        "e15cb44c069e5dbbee1016f6bc3a4471f8ce5380cccdaaad16d0eddf4cd56d81"
+      ]
+    },
+    {
+      "va": 4771056,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Perform",
+        49,
+        "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+      ]
+    },
+    {
+      "va": 4780148,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.Broadcast",
+        64,
+        "89b1c7a3da795c60047495821fa3ad5aadc2f492c15a1292866fa5df9f3a5e8b"
+      ]
+    },
+    {
+      "va": 4780212,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.NotifyControls",
+        38,
+        "88deceaad7a6a00c09621953dd69d86b3ac8b468bad79bc5d01127d8730dddfe"
+      ]
+    },
+    {
+      "va": 4782276,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.RecreateWnd",
+        24,
+        "0072de4a847e45c3ca013b8e05049a0494ebbc7aa619f714a7cdf6b6c0d99784"
+      ]
+    },
+    {
+      "va": 4786040,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.WMEraseBkgnd",
+        135,
+        "34287917de1ffcb151b75cffa1da3b00fc3f1c41fac210e696a74e38ef441aaa"
+      ]
+    },
+    {
+      "va": 4787704,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetSiteInfo",
+        91,
+        "b67fe4fdba513008655304e79fafae6f69bb0186d01a2d7b3c2ec950af84f76d"
+      ]
+    },
+    {
+      "va": 4790288,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CMEnabledChanged",
+        72,
+        "feb800340b5dffc0ac9ba040231caa0f678988d8351ea170f861d3f516b384cf"
+      ]
+    },
+    {
+      "va": 4790360,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CMColorChanged",
+        37,
+        "402dbad2fc4abbfa7a57b8cd13f611d8e5550269d0ffd8700f9bf478dec815f9"
+      ]
+    },
+    {
+      "va": 4790588,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CMCtl3DChanged",
+        62,
+        "269cb974176bc85f96b468b6ef400c8842f4b24133d9db96e9d1f4956d5b657c"
+      ]
+    },
+    {
+      "va": 4790716,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CMSysColorChange",
+        6,
+        "ce6960c96626723c3b18a2f5b63fc8a9441594a86f2da753bc448fb757551e7d"
+      ]
+    },
+    {
+      "va": 4791424,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CNSysKeyDown",
+        90,
+        "6b9fbfad4eb66e11ad6a05e29ef6c275c2614d8f9351e681bfbc2ef17c5fb84a"
+      ]
+    },
+    {
+      "va": 4793896,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.HandleAllocated",
+        11,
+        "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc"
+      ]
+    }
+  ]
+}
