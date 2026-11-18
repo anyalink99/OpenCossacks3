@@ -341,6 +341,7 @@
     "decomp/experiments/validation-flow-63/proof.json": "decomp/experiments/validation-flow-63-v2/archive_v1.py",
     "decomp/experiments/validation-history-85/proof.json": "decomp/experiments/validation-history-85/verify.py",
     "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
+    "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/verify.py",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json": "decomp/experiments/vcl-common-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json": "decomp/experiments/vcl-common-controls-methods-20261118/verify.py",
@@ -707,6 +708,7 @@
     "decomp/experiments/validation-flow-63/proof.json",
     "decomp/experiments/validation-history-85/proof.json",
     "decomp/experiments/validation-policy-80/proof.json",
+    "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
@@ -12856,6 +12858,34 @@
       "va": 4402472
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4402588,
+          4402608
+        ]
+      ],
+      "va": 4402588
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4402608,
+          4402628
+        ]
+      ],
+      "va": 4402608
+    },
+    {
       "indexed_ranges": [
         [
           4402628,
@@ -13426,6 +13456,20 @@
       "va": 4408460
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4408564,
+          4408580
+        ]
+      ],
+      "va": 4408564
+    },
+    {
       "indexed_ranges": [
         [
           4408580,
@@ -13985,6 +14029,20 @@
       "va": 4416404
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4416464,
+          4416508
+        ]
+      ],
+      "va": 4416464
+    },
+    {
       "indexed_ranges": [
         [
           4416508,
@@ -14160,6 +14218,20 @@
       "va": 4420992
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4421092,
+          4421119
+        ]
+      ],
+      "va": 4421092
+    },
+    {
       "indexed_ranges": [
         [
           4421120,
@@ -14177,6 +14249,20 @@
         ]
       ],
       "va": 4421120
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4421192,
+          4421226
+        ]
+      ],
+      "va": 4421192
     },
     {
       "indexed_ranges": [
@@ -14430,6 +14516,34 @@
       "va": 4422468
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4422600,
+          4422635
+        ]
+      ],
+      "va": 4422600
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4422988,
+          4423027
+        ]
+      ],
+      "va": 4422988
+    },
+    {
       "indexed_ranges": [
         [
           4424416,
@@ -14556,6 +14670,20 @@
         ]
       ],
       "va": 4427208
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+        "recovered/project.json:set353"
+      ],
+      "ranges": [
+        [
+          4427272,
+          4427293
+        ]
+      ],
+      "va": 4427272
     },
     {
       "indexed_ranges": [
@@ -217235,10 +217363,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.68087365185112,
-    "full_proved_bytes": 1173158,
+    "full_proved_bytes": 1173414,
     "indexed_bytes": 1129393,
-    "outside_index_bytes": 43765,
-    "unique_bodies": 11546,
+    "outside_index_bytes": 44021,
+    "unique_bodies": 11555,
     "unique_indexed_bodies": 11063
   }
 }
