@@ -341,6 +341,7 @@
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json": "decomp/experiments/vcl-common-controls-methods-20261118/verify.py",
     "decomp/experiments/vcl-control-dispatch-20261118/proof.json": "decomp/experiments/vcl-control-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-controls-20261116/proof.json": "decomp/experiments/vcl-controls-20261116/verify.py",
+    "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
@@ -691,6 +692,7 @@
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
     "decomp/experiments/vcl-control-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-controls-20261116/proof.json",
+    "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
@@ -78720,6 +78722,25 @@
     {
       "indexed_ranges": [
         [
+          6200164,
+          6200350
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6200164,
+          6200350
+        ]
+      ],
+      "va": 6200164
+    },
+    {
+      "indexed_ranges": [
+        [
           6200352,
           6200669
         ]
@@ -80893,6 +80914,20 @@
       "va": 6221972
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6222008,
+          6222041
+        ]
+      ],
+      "va": 6222008
+    },
+    {
       "indexed_ranges": [
         [
           6222044,
@@ -81081,6 +81116,20 @@
         ]
       ],
       "va": 6222448
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6222544,
+          6222590
+        ]
+      ],
+      "va": 6222544
     },
     {
       "indexed_ranges": [
@@ -81368,6 +81417,20 @@
       "va": 6224872
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6224956,
+          6225004
+        ]
+      ],
+      "va": 6224956
+    },
+    {
       "indexed_ranges": [
         [
           6225244,
@@ -81387,6 +81450,20 @@
       "va": 6225244
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6225292,
+          6225340
+        ]
+      ],
+      "va": 6225292
+    },
+    {
       "indexed_ranges": [
         [
           6225340,
@@ -81403,6 +81480,20 @@
         ]
       ],
       "va": 6225340
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6225348,
+          6225378
+        ]
+      ],
+      "va": 6225348
     },
     {
       "indexed_ranges": [
@@ -81441,6 +81532,25 @@
         ]
       ],
       "va": 6225548
+    },
+    {
+      "indexed_ranges": [
+        [
+          6225616,
+          6225625
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6225616,
+          6225625
+        ]
+      ],
+      "va": 6225616
     },
     {
       "indexed_ranges": [
@@ -81500,6 +81610,62 @@
       "va": 6226316
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6226504,
+          6226566
+        ]
+      ],
+      "va": 6226504
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6226568,
+          6226603
+        ]
+      ],
+      "va": 6226568
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6226604,
+          6226655
+        ]
+      ],
+      "va": 6226604
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6226732,
+          6226779
+        ]
+      ],
+      "va": 6226732
+    },
+    {
       "indexed_ranges": [
         [
           6226780,
@@ -81555,6 +81721,20 @@
         ]
       ],
       "va": 6226840
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+        "recovered/project.json:set337"
+      ],
+      "ranges": [
+        [
+          6227456,
+          6227612
+        ]
+      ],
+      "va": 6227456
     },
     {
       "indexed_ranges": [
@@ -213179,11 +213359,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.59816472255642,
-    "full_proved_bytes": 1156881,
-    "indexed_bytes": 1126914,
-    "outside_index_bytes": 29967,
-    "unique_bodies": 11271,
-    "unique_indexed_bodies": 11030
+    "byte_percentage": 37.60467066899146,
+    "full_proved_bytes": 1157632,
+    "indexed_bytes": 1127109,
+    "outside_index_bytes": 30523,
+    "unique_bodies": 11283,
+    "unique_indexed_bodies": 11032
   }
 }
