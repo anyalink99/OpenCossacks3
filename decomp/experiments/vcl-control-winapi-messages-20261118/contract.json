@@ -1,0 +1,238 @@
+{
+  "module": "vcl-control-winapi-messages",
+  "unit": "Controls",
+  "claim": "Controls keyboard, pointing, background and state dispatch through named Windows imports",
+  "methods": [
+    {
+      "method": "TControl.PositionDockRect",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -46,
+      "va": 4768620,
+      "size": 208,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.CMDockClient",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -20424,
+      "va": 4788152,
+      "size": 235,
+      "native_chunks": [
+        {
+          "start": 4788152,
+          "end": 4788346
+        },
+        {
+          "start": 4788380,
+          "end": 4788387
+        }
+      ]
+    },
+    {
+      "method": "TWinControl.CMCursorChanged",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -20465,
+      "va": 4790460,
+      "size": 61,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMNCCalcSize",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 131,
+      "va": 4796652,
+      "size": 141,
+      "native_chunks": []
+    },
+    {
+      "method": "THintWindow.WMNCPaint",
+      "cls": "THintWindow",
+      "vmt": 4751164,
+      "width": 536,
+      "slot": 133,
+      "va": 4798348,
+      "size": 97,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4207712,
+      "kind": "installed",
+      "args": [
+        "System.@ROUND",
+        10,
+        "8c144f1eac0c96ef3bd0218cfba1361deb4e41de9ab485b113a00fa178f5568f"
+      ]
+    },
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4229532,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.GetCapture",
+        "user32.dll",
+        "GetCapture"
+      ]
+    },
+    {
+      "va": 4229604,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.GetCursorPos",
+        "user32.dll",
+        "GetCursorPos"
+      ]
+    },
+    {
+      "va": 4229916,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.GetWindowDC",
+        "user32.dll",
+        "GetWindowDC"
+      ]
+    },
+    {
+      "va": 4229948,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.GetWindowRect",
+        "user32.dll",
+        "GetWindowRect"
+      ]
+    },
+    {
+      "va": 4230004,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.InflateRect",
+        "user32.dll",
+        "InflateRect"
+      ]
+    },
+    {
+      "va": 4230236,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.MapWindowPoints",
+        "user32.dll",
+        "MapWindowPoints"
+      ]
+    },
+    {
+      "va": 4230396,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.ReleaseDC",
+        "user32.dll",
+        "ReleaseDC"
+      ]
+    },
+    {
+      "va": 4667560,
+      "kind": "installed",
+      "args": [
+        "Forms.GetParentForm",
+        39,
+        "e15cb44c069e5dbbee1016f6bc3a4471f8ce5380cccdaaad16d0eddf4cd56d81"
+      ]
+    },
+    {
+      "va": 4760504,
+      "kind": "installed",
+      "args": [
+        "Controls.FindDragTarget",
+        71,
+        "bd3adf0617692b33de06cd61dccd822f3798a68a79ee360d6f74668223181fba"
+      ]
+    },
+    {
+      "va": 4766404,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.GetUndockHeight",
+        17,
+        "d724d5f89cfa1b5c85285530dd18e4bd3337dd3a33f5ac8d96eb20accff768ad"
+      ]
+    },
+    {
+      "va": 4766424,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.GetUndockWidth",
+        17,
+        "470df83d1472ae1a55d5666441a9ac270260a1b751298e552ff349c562fd07ce"
+      ]
+    },
+    {
+      "va": 4767124,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.BringToFront",
+        14,
+        "f43068529ae612142b698c8f09aaba1dbcec1f660641aa7ffaa652c658958194"
+      ]
+    },
+    {
+      "va": 4771056,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Perform",
+        49,
+        "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+      ]
+    },
+    {
+      "va": 4778940,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.DisableAlign",
+        8,
+        "37aa182b4dbe6d782f6f25e260587378490a225cb195913d770c13135526d21c"
+      ]
+    },
+    {
+      "va": 4778948,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.EnableAlign",
+        29,
+        "a254a6884dbaa2c2f9f62a17f038afbe942a5ad7a9de61f33705219fab3e4f7f"
+      ]
+    },
+    {
+      "va": 4793124,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetHandle",
+        18,
+        "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+      ]
+    }
+  ],
+  "dispatch": "dmt"
+}
