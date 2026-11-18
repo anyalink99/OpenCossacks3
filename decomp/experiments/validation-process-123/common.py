@@ -97,10 +97,29 @@ def environment_inventory():
             if name != 'CODEX_TOOL_CALL_ID'}
 
 
-def working_snapshot(root, head, tracked, timings, phase):
+def expanded_manifest_digest(root, head, parts, signatures, raw, verified):
+    # A session can span multiple commits. The Git identity and actual SHA256
+    # of every part, plus the physical generated file, delimit this reuse.
+    key = (tuple(sorted(signatures)), sha(raw))
+    if key not in verified:
+        manifest = legacy.manifest
+        disk, _ = manifest.unpack(parts.__getitem__)
+        expected = manifest.canonical(disk)
+        require(expected == manifest.canonical(manifest.load_git(root, head)), 'Worker bundle differs')
+        require(expected == manifest.canonical(manifest.parse(raw)), 'Generated worker manifest differs')
+        verified[key] = sha(expected)
+    return verified[key]
+
+
+def working_snapshot(root, head, tracked, timings, phase, verified=None):
     """Hash actual bytes, including compiler/libs. Do not trust size or mtime."""
     result = {}
     checked = set()
+    parts = {}
+    signatures = []
+    prefix = 'decomp/recovered/'
+    index = prefix + legacy.manifest.INDEX
+    directory = prefix + legacy.manifest.DIRECTORY + '/'
     with timings.span(phase, files=len(tracked)):
         for name, identity in tracked.items():
             data = legacy.old.safe_file(root, name, checked).read_bytes()
@@ -109,11 +128,21 @@ def working_snapshot(root, head, tracked, timings, phase):
             actual = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
             require(actual == identity, 'Worker input differs from committed snapshot: ' + name)
             result[name] = sha(data)
+            if name == index or name.startswith(directory):
+                parts[name[len(prefix):]] = data
+                signatures.append((name, identity, result[name]))
         project = root / 'decomp/recovered/project.json'
         if project.exists():
-            require(legacy.manifest.canonical(legacy.manifest.load(root / 'decomp/recovered')) ==
-                    legacy.manifest.canonical(legacy.manifest.load_git(root, head)), 'Worker bundle differs')
-            result['decomp/recovered/project.json'] = sha(legacy.manifest.canonical(json.loads(project.read_bytes())))
+            name = 'decomp/recovered/project.json'
+            raw = legacy.old.safe_file(root, name, checked).read_bytes()
+            if index in tracked:
+                result[name] = expanded_manifest_digest(root, head, parts, signatures, raw,
+                                                       verified if verified is not None else {})
+            else:
+                expanded = legacy.manifest.canonical(legacy.manifest.parse(raw))
+                require(name in tracked and expanded == legacy.manifest.canonical(
+                        legacy.manifest.load_git(root, head)), 'Worker monolithic manifest differs')
+                result[name] = sha(expanded)
         native = root / 'decomp/game/cossacks.exe'
         if native.exists():
             result['decomp/game/cossacks.exe'] = sha(native.read_bytes())

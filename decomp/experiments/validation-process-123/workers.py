@@ -129,8 +129,16 @@ class Workers:
             self.toolchain_error = None
         except (ValueError, KeyError) as error:
             self.toolchain, self.toolchain_error = None, str(error)
-        self.before = working_snapshot(self.root, head, self.tracked, timings, 'parent_snapshot_hash')
+        self.snapshot_lock = threading.Lock()
+        self.verified_manifests = {}
+        self.before = self.snapshot(self.root, head, self.tracked, 'parent_snapshot_hash')
         self.store_lock = threading.Lock()
+
+    def snapshot(self, work, head, tracked, phase):
+        # Concurrent whole-tree scans contend on Windows. Other lanes may
+        # compile, set up their checkout or use Git while this scan runs.
+        with self.snapshot_lock:
+            return working_snapshot(work, head, tracked, self.timings, phase, self.verified_manifests)
 
     def path(self, index, script):
         name = 'w' + str(index) if self.mode == 'pool' else 'f-' + sha(script.encode())[:12]
@@ -163,7 +171,7 @@ class Workers:
             require(not p.git('status', '--porcelain', root=work).strip(), 'Dirty worker preserved')
             old = p.git('rev-parse', 'HEAD', root=work).decode().strip()
             if old != self.head:
-                working_snapshot(work, old, p.tree(old, work), self.timings, 'existing_worker_hash')
+                self.snapshot(work, old, p.tree(old, work), 'existing_worker_hash')
             self.clean_local(work)
             if old != self.head:
                 generated = work / 'decomp/recovered/project.json'
@@ -201,7 +209,7 @@ class Workers:
 
         def produce():
             self.prepare(work, logdir)
-            before = working_snapshot(work, self.head, self.tracked, self.timings, 'worker_inputs_before')
+            before = self.snapshot(work, self.head, self.tracked, 'worker_inputs_before')
             ignored = ignored_inputs(work)
             require(before == self.before, 'Worker is not the captured parent snapshot')
             before_pins = legacy.old.pins(work, script, self.tracked, set())
@@ -216,8 +224,8 @@ class Workers:
             else:
                 args.append(script)
             result = command(args, work, logdir / 'verifier.log', self.timings, 'proof_process')
-            require(working_snapshot(work, self.head, self.tracked, self.timings,
-                                     'worker_inputs_after') == before, 'Verifier changed snapshot')
+            require(self.snapshot(work, self.head, self.tracked, 'worker_inputs_after') == before,
+                    'Verifier changed snapshot')
             require(legacy.old.pins(work, script, self.tracked, set()) == before_pins, 'Verifier changed pins')
             require(ignored_inputs(work) == ignored, 'Verifier produced unbounded ignored inputs; use fresh legacy route')
             require(not p.git('ls-files', '--others', '--exclude-standard', '-z', root=work).strip(),
@@ -302,6 +310,6 @@ class Workers:
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 rows = [row for batch in pool.map(lane, range(workers)) for row in batch]
         by_script = {row['script']: row for row in rows}
-        require(working_snapshot(self.root, self.head, self.tracked, self.timings,
-                                 'parent_snapshot_after') == self.before, 'Parent inputs changed')
+        require(self.snapshot(self.root, self.head, self.tracked, 'parent_snapshot_after') == self.before,
+                'Parent inputs changed')
         return [by_script[script] for script in scripts]

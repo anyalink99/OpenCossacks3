@@ -1,5 +1,7 @@
 import hashlib
 import json
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -11,6 +13,40 @@ from timing import summary
 
 
 class IterationTests(unittest.TestCase):
+    def test_snapshot_manifest_cache_rechecks_physical_parts_and_generated_file(self):
+        from runner import process
+        from common import working_snapshot
+        from timing import Timings
+        manifest = process.legacy.manifest
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            project = root/'decomp/recovered'
+            project.mkdir(parents=True)
+            generated = project/manifest.LEGACY
+            raw = manifest.encode({'schema': 1, 'pascal': {}, 'pascal_layers': []})
+            generated.write_bytes(raw)
+            manifest.pack(project)
+            git = lambda *args: process.p.git(*args, root=root)
+            git('init')
+            git('-c', 'core.autocrlf=false', 'add', 'decomp/recovered/'+manifest.INDEX,
+                'decomp/recovered/'+manifest.DIRECTORY)
+            git('-c', 'user.email=fixture@example.invalid', '-c', 'user.name=Fixture', 'commit', '-m', 'fixture')
+            head = git('rev-parse', 'HEAD').decode().strip()
+            tracked = process.p.tree(head, root)
+            verified = {}
+            def snapshot():
+                return working_snapshot(root, head, tracked, Timings(), 'test', verified)
+            digest = snapshot()
+            with patch.object(manifest, 'load_git', side_effect=AssertionError('duplicate Git read')):
+                self.assertEqual(snapshot(), digest)
+            generated.write_bytes(raw.replace(b'"schema": 1', b'"schema": 2'))
+            with self.assertRaisesRegex(ValueError, 'Generated worker manifest differs'):
+                snapshot()
+            generated.write_bytes(raw)
+            (project/manifest.DIRECTORY/'base.json').write_bytes(b'{}')
+            with self.assertRaisesRegex(ValueError, 'differs from committed snapshot'):
+                snapshot()
+
     def test_historical_audit_reuses_only_verified_blob_contents(self):
         from runner import growth
         tooling = growth.tooling
