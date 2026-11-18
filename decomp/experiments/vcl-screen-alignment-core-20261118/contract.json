@@ -1,0 +1,145 @@
+{
+  "module": "vcl-screen-alignment-core",
+  "claim": "Editable screen alignment, nested Forms layout and update counter.",
+  "methods": [
+    {
+      "va": 4696576,
+      "size": 8,
+      "method": "TScreen.DisableAlign",
+      "unit": "Forms",
+      "symbol": "Forms.TScreen.DisableAlign",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "named",
+      "native_bound": 4696584,
+      "next_symbol": "Forms.TScreen.EnableAlign",
+      "next_observation": 4245,
+      "observation": 4244,
+      "native_chunks": [],
+      "padding": "",
+      "native_sha256": "173e12b44df375187ff8eb01d6b31c13d9f71dbfa7d824b8750afb717aa03efd",
+      "dependencies": []
+    },
+    {
+      "va": 4697152,
+      "size": 331,
+      "method": "DoAlign",
+      "unit": "Forms",
+      "symbol": "Forms.DoAlign",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "named",
+      "native_bound": 4697484,
+      "next_symbol": "Forms.AlignWork",
+      "next_observation": 4250,
+      "observation": 4249,
+      "native_chunks": [],
+      "padding": "90",
+      "native_sha256": "7e04125098813c182e407a3b0eb24aa7c3634bd288c2e2555b37898662f7e8b5",
+      "dependencies": [
+        [
+          4344740,
+          "installed",
+          "Classes.TList.Add",
+          51,
+          "e984e076321ab4ca47f0989ea3f9bfefc0266e2a7ddafd07dbbaf092c2b1ae3e"
+        ],
+        [
+          4345168,
+          "installed",
+          "Classes.TList.Get",
+          39,
+          "2675b84a878b44b8c33ac45c20c22a22f11563b7376513ddd2a31a41b1d21ed1"
+        ],
+        [
+          4345292,
+          "installed",
+          "Classes.TList.Insert",
+          107,
+          "c7099cfef36912d3fe78921b1136bf39567e968f4dcb2a1e2bc9cbce2646edc1"
+        ],
+        [
+          4694616,
+          "installed",
+          "Forms.TScreen.GetCustomForms",
+          19,
+          "203dbb2130fcd72671d93fcf5c2afa6414ca3d4f27562f9b894fcd5913326bad"
+        ],
+        [
+          4694636,
+          "installed",
+          "Forms.TScreen.GetCustomFormCount",
+          7,
+          "161c12876b864ccdba59b79efffd299fc0013475b68e8ca54213776390abef60"
+        ],
+        [
+          4696624,
+          "installed",
+          "Forms.InsertBefore",
+          95,
+          "d5b58479a068a3324629f89365784f6b0e95af8506287632994ed66ce88c2ff1"
+        ],
+        [
+          4696720,
+          "installed",
+          "Forms.DoPosition",
+          432,
+          "eec144793a3168773efdc021cc0f13bf5a931e7de54f2ada121e817d6d7a5d37"
+        ]
+      ]
+    },
+    {
+      "va": 4697572,
+      "size": 133,
+      "method": "TScreen.AlignForms",
+      "unit": "Forms",
+      "symbol": "Forms.TScreen.AlignForms",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "named",
+      "native_bound": 4697708,
+      "next_symbol": "Forms.TScreen.AlignForm",
+      "next_observation": 4252,
+      "observation": 4251,
+      "native_chunks": [],
+      "padding": "8d4000",
+      "native_sha256": "07138426641774f872b53ab1c1f7fe632631fe80abe54900a869ad7ea6272c2a",
+      "dependencies": [
+        [
+          4212036,
+          "retained_object_constructor",
+          "System.TObject.Create"
+        ],
+        [
+          4212084,
+          "installed",
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4334420,
+          "class_cell",
+          "TList",
+          16
+        ],
+        [
+          4697152,
+          "batch",
+          "Forms.DoAlign"
+        ],
+        [
+          4697484,
+          "installed",
+          "Forms.AlignWork",
+          86,
+          "7d06fa4e9d971157713e7bb2b98c6be4de5ad33cfa788f8dbbdcd64d9ddc152e"
+        ]
+      ]
+    }
+  ]
+}

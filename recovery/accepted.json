@@ -380,6 +380,7 @@
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json": "decomp/experiments/vcl-mdi-palette-20261118/verify.py",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
+    "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-core-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json": "decomp/experiments/vcl-standard-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json": "decomp/experiments/vcl-theme-detail-conversions-20261118/verify.py",
@@ -774,6 +775,7 @@
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+    "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json",
@@ -33632,6 +33634,20 @@
       "va": 4696020
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
+        "recovered/project.json:set381"
+      ],
+      "ranges": [
+        [
+          4696576,
+          4696584
+        ]
+      ],
+      "va": 4696576
+    },
+    {
       "indexed_ranges": [
         [
           4696624,
@@ -33674,6 +33690,20 @@
       "va": 4696720
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
+        "recovered/project.json:set381"
+      ],
+      "ranges": [
+        [
+          4697152,
+          4697483
+        ]
+      ],
+      "va": 4697152
+    },
+    {
       "indexed_ranges": [
         [
           4697484,
@@ -33691,6 +33721,20 @@
         ]
       ],
       "va": 4697484
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
+        "recovered/project.json:set381"
+      ],
+      "ranges": [
+        [
+          4697572,
+          4697705
+        ]
+      ],
+      "va": 4697572
     },
     {
       "indexed_ranges": [
@@ -221215,10 +221259,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.968803486386555,
-    "full_proved_bytes": 1190978,
+    "full_proved_bytes": 1191450,
     "indexed_bytes": 1138023,
-    "outside_index_bytes": 52955,
-    "unique_bodies": 11782,
+    "outside_index_bytes": 53427,
+    "unique_bodies": 11785,
     "unique_indexed_bodies": 11183
   }
 }

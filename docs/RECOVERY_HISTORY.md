@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [Ядро выравнивания форм на экране](../decomp/experiments/vcl-screen-alignment-core-20261118/README.md).
+Установлено 3 тела и 472 байта. Установлены DisableAlign, AlignForms и вложенный DoAlign
+
 18 ноября 2026, локально: [Передача палитры в MDI](../decomp/experiments/vcl-mdi-palette-20261118/README.md).
 Установлено 1 тело и 158 байтов. Установлен TCustomForm.PaletteChanged с обходом дочерних форм
 
