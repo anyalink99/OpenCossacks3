@@ -144,7 +144,7 @@ def main():
     def implementation(root):
         return {**prior(root), **added_inputs}
 
-    for name in ('install.py', 'map_binding.py'):
+    for name in ('install.py', 'map_binding.py', 'carrier_sources.py'):
         path = binder / name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
 

@@ -13,11 +13,15 @@ import fixed_image_3ds_material as legacy
 from fixed_image_3ds_material import (
     ROOT, compile_pascal, digest, exported_body, inside, pascal_sets, pefile, reference_free,
 )
+from carrier_sources import compile_layer
 from map_binding import MapBindings
 
 
 def build_function(compile_fn=compile_pascal, assemble_fn=legacy.assemble):
-    namespace = dict(globals(), compile_pascal=compile_fn)
+    def compile_project_layer(project, settings):
+        return compile_layer(project, settings, compile_fn, compile_pascal)
+
+    namespace = dict(globals(), compile_pascal=compile_project_layer)
     apply = FunctionType(apply_pascal.__code__, namespace)
     namespace['apply_pascal'] = apply
     return FunctionType(
