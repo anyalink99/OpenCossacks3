@@ -63,6 +63,18 @@ discarding the field is safe. A narrower artifact key would require a verified
 dependency boundary for compilation/assembly and the current ownership, catalog
 and full-image checks on the assembled tree.
 
+The local aggregate checkpoint passed on `ca6fdd01` with 19 tooling suites,
+two fresh proofs, a valid ledger and a byte-exact 5,768,048-byte image. Its
+canonical build took 245.67 s. Comparing the family checkpoint to this one
+identified a second trigger. For 278 matched compiler inputs and all 83
+assembler input sets the sole changed context field was the environment digest.
+Two further compiler misses had different compiler input sets. The digest
+alone does not identify which variable changed. Across the earlier 279 matched
+compiler pairs all executable PE sections had identical names, RVAs and raw
+contents, while every complete image and every MAP differed. Sample MAP
+differences include temporary compiler junction paths. This limits what can
+be inferred about reproducibility from matching code sections alone.
+
 ## Reproduce
 
 Use the configured recovery interpreter and an active resource claim. Run
