@@ -6,6 +6,10 @@ The mixed project installs the Delphi 7 implementations of
 57 unique source bytes. These virtual methods supply the checked, help and
 shortcut compatibility predicates used by descendants of `TActionLink`.
 
+These methods extend the consumer side of the existing
+[Classes action family](../../recovered/pascal-action-family/README.md).
+Their 57 source bytes have a separate ledger entry from the Classes methods.
+
 All three test whether the inherited `TBasicActionLink.Action` refers to a
 `TCustomAction`. The action is borrowed and the predicates make no ownership
 changes. The proof checks the compiled and native VMT slots, receiver hierarchy

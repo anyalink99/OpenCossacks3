@@ -7,10 +7,6 @@ source bytes**, in three connected layers. They share the unchanged
 without additional credit. The family now has 17 installed methods /770 bytes,
 including its component-notification dependency.
 
-The [ActnList property compatibility increment](../../experiments/action-link-20261118/README.md)
-extends the consumer side with three `TActionLink` virtual predicates. Its
-57 bytes are counted separately from the Classes methods.
-
 | Group | Methods | Bytes |
 | --- | --- | ---: |
 | Clients | TComponent.FreeNotification; TBasicAction.RegisterChanges, UnRegisterChanges, SetActionComponent; TBasicActionLink.SetAction | 241 |
