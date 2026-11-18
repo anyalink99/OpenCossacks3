@@ -105,7 +105,10 @@ def main(argv):
     parser.add_argument('--dpr', required=True, type=Path)
     parser.add_argument('--producer', type=Path, help='Check this producer before applying the helper profile')
     parser.add_argument('--rtl-archive', type=Path, help='Refine warnings from the saved RTLProbe103 VMTs and instructions')
+    parser.add_argument('--property-tables',action='store_true',help='Trace bounded case tables and unit startup roots')
     args = parser.parse_args(argv)
+    if args.property_tables and not args.rtl_archive:
+        parser.error('--property-tables requires --rtl-archive')
     if args.rtl_archive and not args.producer:
         parser.error('--rtl-archive requires --producer')
     if args.producer:
@@ -119,7 +122,11 @@ def main(argv):
     if args.rtl_archive:
         from map_reachability import ReferenceGraph, refine, check_units
         check_units(args.dpr)
-        result = refine(result, ReferenceGraph(args.rtl_archive, ref))
+        if args.property_tables:
+            from property_tables import PropertyGraph, plan
+            result = plan(result,PropertyGraph(args.rtl_archive,ref))
+        else:
+            result = refine(result, ReferenceGraph(args.rtl_archive, ref))
     print(json.dumps(result, indent=2))
     return 0
 

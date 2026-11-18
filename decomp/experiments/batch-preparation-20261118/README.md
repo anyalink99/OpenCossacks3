@@ -33,6 +33,18 @@ The transitive profile covers the reviewed ActionFamily producer, unit scope and
 
 On [the two archive pairs](../shared-batch-proof-20261118/transitive-map-results.json), the first forecast drops four false warnings and retains all five true ones. The second has zero warnings. Each of the three missed Variant helpers has an instruction-level caller example but no traced path from the selected or omitted classes. The two Pascal branches on `tkVariant` in Classes.pas provide a starting point for checking the compiled dispatch tables. Unresolved indirect edges stay open. These forecasts run independently of candidate DLLs and MAPs and provide no source or compilation credit.
 
+### Table-aware archive series
+
+The optional `--property-tables` flag on the planner adds bounded switch arms, the DLL unit initialization/finalization entries for Classes and Variants, and relocated loads of a class through its VMT self-pointer. The [twenty-check archive report](../shared-batch-proof-20261118/property-series-results.json) covers both property tables, seven Variant helpers, six previous false warnings, four full MAP comparisons and the ActionDispatch control. It records handler addresses, class references and call paths for review.
+
+```powershell
+python $planner --producer $producer --rtl-archive $rtl --property-tables --dpr "$root/carrier-dxns2mov/pascal-action-family/ActionFamily.dpr"
+python decomp/experiments/shared-batch-proof-20261118/property_series.py --archives $root --rtl-archive $rtl
+python decomp/experiments/batch-preparation-20261118/test_property_tables.py --rtl-archive $rtl
+```
+
+The series computes forecasts for both distinct DPRs before reading any candidate MAP. It then checks all 95 required names and replays the original terminal lookup on each of four saved DLLs. The first archive lacks eight names. The table-aware profile flags exactly those eight. The other three archives use the same corrected DPR and all contain the required names. The profile is a retrospective advisory for these inputs. The improved forecast adds no historical compiler run to the previous savings count.
+
 ### Declared source and pin checks
 
 From the repository root, under the current maintenance or batch claim:

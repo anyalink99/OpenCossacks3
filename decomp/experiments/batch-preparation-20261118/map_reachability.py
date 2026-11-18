@@ -122,34 +122,46 @@ class ReferenceGraph:
         if start in self.cache:
             return self.cache[start]
         upper = self.points[bisect_right(self.points,start)]
-        work = [start]
+        work = [(start,())]
         seen = set()
         edges = []
         while work:
-            at = work.pop()
+            at,via = work.pop()
             if at in seen or not start<=at<upper:
                 continue
             seen.add(at)
             ins = next(self.decoder.disasm(image_bytes(self.pe,at,min(15,upper-at)),at,count=1),None)
             if not ins:
                 continue
+            if hasattr(self,'case_arms') and ins.mnemonic=='cmp':
+                work.extend((dest,(*via,record)) for dest,record in self.case_arms(start,upper,ins))
             jump = ins.group(capstone.CS_GRP_JUMP)
             direct = (jump or ins.group(capstone.CS_GRP_CALL)) and len(ins.operands)==1 and ins.operands[0].type==X86_OP_IMM
             target = None
             if direct:
                 target = ins.operands[0].imm & 0xffffffff
                 if jump and start<=target<upper:
-                    work.append(target)
+                    work.append((target,via))
             elif ins.imm_size==4 and self.reloc.get(at+ins.imm_offset)==3:
                 target = int.from_bytes(ins.bytes[ins.imm_offset:ins.imm_offset+4], 'little')
+            vmt_cell = None
+            if hasattr(self,'vmt_cell_target'):
+                vmt_cell = self.vmt_cell_target(ins)
+                if vmt_cell is not None:
+                    target = vmt_cell+76
             if (target in self.vmt_names or target in self.names and
-                    (direct or re.fullmatch(r'Classes\.T\w+\.\w+',self.names[target]))):
+                    (direct or re.fullmatch(r'Classes\.T\w+\.\w+',self.names[target])
+                     or start in getattr(self,'unit_routines',()) and self.names[target].startswith('Variants.@'))):
                 dest = self.vmt_names.get(target,target)
                 label = self.vmt_names.get(target) or self.names[target]
                 edges.append((dest,dict(kind='instruction',owner=self.names[start],site=hex(at),
                                         instruction=ins.mnemonic+' '+ins.op_str, target=label,target_va=hex(target))))
+                if via:
+                    edges[-1][1]['via_tables'] = list(via)
+                if vmt_cell is not None:
+                    edges[-1][1]['class_self_pointer'] = hex(vmt_cell)
             if not (ins.group(capstone.CS_GRP_RET) or ins.mnemonic in ('jmp','int3','ud2','iret')):
-                work.append(at+ins.size)
+                work.append((at+ins.size,via))
         self.cache[start] = edges
         return edges
 

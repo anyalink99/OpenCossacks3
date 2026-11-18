@@ -1,0 +1,1475 @@
+{
+  "reference_dll": "c370afd3d27898d1787e88715db7ccdc66b2d6184fac0ec022e903a6161ed09e",
+  "reference_map": "a364db5bc5c42f5ebf424cc05593d964510acb3226730933cc76061bea034c41",
+  "cutoff": "41b091c7b4f0d1b556c38a738213cad5a5a3a798",
+  "reference_inputs": {
+    "decomp/experiments/fast-classes-103/build.py": "33820ae81e776a1136d4b663996c670f4fd7e3cd7c1d212264b95392f665f018",
+    "decomp/experiments/fast-classes-103/historical-boundaries.json": "3896bfbeac2d03b305a4992af4b0917c9a5156b59195a5cb43f47a3ed0945243",
+    "decomp/experiments/fast-classes-103/proof.json": "b7cd56786be3502db2fe5427f20740ab6fdc0c3126c3c9343cf49d32a01f679e",
+    "decomp/recovered/pascal-fast-classes-103/RTLProbe103.dpr": "a04d1159ae9a3817b9d154e944912943f22c4a866c245ac84647322b81507a33"
+  },
+  "unit_roots": [
+    {
+      "kind": "DLL unit table",
+      "owner": "Classes",
+      "startup": "0x41d91f",
+      "header": "0x41d89c",
+      "site": "0x41d904",
+      "target": "Classes.Classes",
+      "target_va": "0x41d778"
+    },
+    {
+      "kind": "DLL unit table",
+      "owner": "Classes",
+      "startup": "0x41d91f",
+      "header": "0x41d89c",
+      "site": "0x41d908",
+      "target": "Classes.Finalization",
+      "target_va": "0x41d6c8"
+    },
+    {
+      "kind": "DLL unit table",
+      "owner": "Variants",
+      "startup": "0x41d91f",
+      "header": "0x41d89c",
+      "site": "0x41d8e4",
+      "target": "Variants.Variants",
+      "target_va": "0x41307c"
+    },
+    {
+      "kind": "DLL unit table",
+      "owner": "Variants",
+      "startup": "0x41d91f",
+      "header": "0x41d89c",
+      "site": "0x41d8e8",
+      "target": "Variants.Finalization",
+      "target_va": "0x413004"
+    }
+  ],
+  "archive_commit": "91e37f2d4d062348ff56c170a83b9b881da5a173",
+  "unique_dprs": 2,
+  "checks": [
+    {
+      "check": "property case",
+      "name": "Classes.IsDefaultPropertyValue",
+      "result": {
+        "table": {
+          "owner": "Classes.IsDefaultPropertyValue",
+          "compare": "0x41bd62",
+          "guard": "0x41bd65",
+          "jump": "0x41bd6b",
+          "table": "0x41bd72",
+          "default": "0x41be0c",
+          "arms": [
+            "0x41be0c",
+            "0x41bdb6",
+            "0x41bdb6",
+            "0x41bdb6",
+            "0x41bdc1",
+            "0x41bdcc",
+            "0x41bdb6",
+            "0x41bdd7",
+            "0x41bde2",
+            "0x41be0c",
+            "0x41bdcc",
+            "0x41bdcc",
+            "0x41bded",
+            "0x41be0c",
+            "0x41be0c",
+            "0x41be03",
+            "0x41bdf8"
+          ]
+        },
+        "type_kinds": [
+          {
+            "kind": "tkUnknown",
+            "ordinal": 0,
+            "target": "0x41be0c",
+            "handler": null
+          },
+          {
+            "kind": "tkInteger",
+            "ordinal": 1,
+            "target": "0x41bdb6",
+            "handler": "Classes.IsDefaultOrdProp",
+            "call": "0x41bdb7"
+          },
+          {
+            "kind": "tkChar",
+            "ordinal": 2,
+            "target": "0x41bdb6",
+            "handler": "Classes.IsDefaultOrdProp",
+            "call": "0x41bdb7"
+          },
+          {
+            "kind": "tkEnumeration",
+            "ordinal": 3,
+            "target": "0x41bdb6",
+            "handler": "Classes.IsDefaultOrdProp",
+            "call": "0x41bdb7"
+          },
+          {
+            "kind": "tkFloat",
+            "ordinal": 4,
+            "target": "0x41bdc1",
+            "handler": "Classes.IsDefaultFloatProp",
+            "call": "0x41bdc2"
+          },
+          {
+            "kind": "tkString",
+            "ordinal": 5,
+            "target": "0x41bdcc",
+            "handler": "Classes.IsDefaultStrProp",
+            "call": "0x41bdcd"
+          },
+          {
+            "kind": "tkSet",
+            "ordinal": 6,
+            "target": "0x41bdb6",
+            "handler": "Classes.IsDefaultOrdProp",
+            "call": "0x41bdb7"
+          },
+          {
+            "kind": "tkClass",
+            "ordinal": 7,
+            "target": "0x41bdd7",
+            "handler": "Classes.IsDefaultObjectProp",
+            "call": "0x41bdd8"
+          },
+          {
+            "kind": "tkMethod",
+            "ordinal": 8,
+            "target": "0x41bde2",
+            "handler": "Classes.IsDefaultMethodProp",
+            "call": "0x41bde3"
+          },
+          {
+            "kind": "tkWChar",
+            "ordinal": 9,
+            "target": "0x41be0c",
+            "handler": null
+          },
+          {
+            "kind": "tkLString",
+            "ordinal": 10,
+            "target": "0x41bdcc",
+            "handler": "Classes.IsDefaultStrProp",
+            "call": "0x41bdcd"
+          },
+          {
+            "kind": "tkWString",
+            "ordinal": 11,
+            "target": "0x41bdcc",
+            "handler": "Classes.IsDefaultStrProp",
+            "call": "0x41bdcd"
+          },
+          {
+            "kind": "tkVariant",
+            "ordinal": 12,
+            "target": "0x41bded",
+            "handler": "Classes.IsDefaultVariantProp",
+            "call": "0x41bdee"
+          },
+          {
+            "kind": "tkArray",
+            "ordinal": 13,
+            "target": "0x41be0c",
+            "handler": null
+          },
+          {
+            "kind": "tkRecord",
+            "ordinal": 14,
+            "target": "0x41be0c",
+            "handler": null
+          },
+          {
+            "kind": "tkInterface",
+            "ordinal": 15,
+            "target": "0x41be03",
+            "handler": "Classes.IsDefaultInterfaceProp",
+            "call": "0x41be04"
+          },
+          {
+            "kind": "tkInt64",
+            "ordinal": 16,
+            "target": "0x41bdf8",
+            "handler": "Classes.IsDefaultInt64Prop",
+            "call": "0x41bdf9"
+          },
+          {
+            "kind": "tkDynArray",
+            "ordinal": 17,
+            "target": "0x41be0c",
+            "handler": null
+          }
+        ]
+      }
+    },
+    {
+      "check": "property case",
+      "name": "Classes.TWriter.WriteProperty",
+      "result": {
+        "table": {
+          "owner": "Classes.TWriter.WriteProperty",
+          "compare": "0x41c78e",
+          "guard": "0x41c791",
+          "jump": "0x41c797",
+          "table": "0x41c79e",
+          "default": "0x41c828",
+          "arms": [
+            "0x41c828",
+            "0x41c7e2",
+            "0x41c7e2",
+            "0x41c7e2",
+            "0x41c7eb",
+            "0x41c7f4",
+            "0x41c7e2",
+            "0x41c7fd",
+            "0x41c806",
+            "0x41c828",
+            "0x41c7f4",
+            "0x41c7f4",
+            "0x41c80f",
+            "0x41c828",
+            "0x41c828",
+            "0x41c821",
+            "0x41c818"
+          ]
+        },
+        "type_kinds": [
+          {
+            "kind": "tkUnknown",
+            "ordinal": 0,
+            "target": "0x41c828",
+            "handler": null
+          },
+          {
+            "kind": "tkInteger",
+            "ordinal": 1,
+            "target": "0x41c7e2",
+            "handler": "Classes.WriteOrdProp",
+            "call": "0x41c7e3"
+          },
+          {
+            "kind": "tkChar",
+            "ordinal": 2,
+            "target": "0x41c7e2",
+            "handler": "Classes.WriteOrdProp",
+            "call": "0x41c7e3"
+          },
+          {
+            "kind": "tkEnumeration",
+            "ordinal": 3,
+            "target": "0x41c7e2",
+            "handler": "Classes.WriteOrdProp",
+            "call": "0x41c7e3"
+          },
+          {
+            "kind": "tkFloat",
+            "ordinal": 4,
+            "target": "0x41c7eb",
+            "handler": "Classes.WriteFloatProp",
+            "call": "0x41c7ec"
+          },
+          {
+            "kind": "tkString",
+            "ordinal": 5,
+            "target": "0x41c7f4",
+            "handler": "Classes.WriteStrProp",
+            "call": "0x41c7f5"
+          },
+          {
+            "kind": "tkSet",
+            "ordinal": 6,
+            "target": "0x41c7e2",
+            "handler": "Classes.WriteOrdProp",
+            "call": "0x41c7e3"
+          },
+          {
+            "kind": "tkClass",
+            "ordinal": 7,
+            "target": "0x41c7fd",
+            "handler": "Classes.WriteObjectProp",
+            "call": "0x41c7fe"
+          },
+          {
+            "kind": "tkMethod",
+            "ordinal": 8,
+            "target": "0x41c806",
+            "handler": "Classes.WriteMethodProp",
+            "call": "0x41c807"
+          },
+          {
+            "kind": "tkWChar",
+            "ordinal": 9,
+            "target": "0x41c828",
+            "handler": null
+          },
+          {
+            "kind": "tkLString",
+            "ordinal": 10,
+            "target": "0x41c7f4",
+            "handler": "Classes.WriteStrProp",
+            "call": "0x41c7f5"
+          },
+          {
+            "kind": "tkWString",
+            "ordinal": 11,
+            "target": "0x41c7f4",
+            "handler": "Classes.WriteStrProp",
+            "call": "0x41c7f5"
+          },
+          {
+            "kind": "tkVariant",
+            "ordinal": 12,
+            "target": "0x41c80f",
+            "handler": "Classes.WriteVariantProp",
+            "call": "0x41c810"
+          },
+          {
+            "kind": "tkArray",
+            "ordinal": 13,
+            "target": "0x41c828",
+            "handler": null
+          },
+          {
+            "kind": "tkRecord",
+            "ordinal": 14,
+            "target": "0x41c828",
+            "handler": null
+          },
+          {
+            "kind": "tkInterface",
+            "ordinal": 15,
+            "target": "0x41c821",
+            "handler": "Classes.WriteInterfaceProp",
+            "call": "0x41c822"
+          },
+          {
+            "kind": "tkInt64",
+            "ordinal": 16,
+            "target": "0x41c818",
+            "handler": "Classes.WriteInt64Prop",
+            "call": "0x41c819"
+          },
+          {
+            "kind": "tkDynArray",
+            "ordinal": 17,
+            "target": "0x41c828",
+            "handler": null
+          }
+        ]
+      }
+    },
+    {
+      "check": "Variant helper",
+      "name": "Variants.@VarToInteger",
+      "predicted_missing": true,
+      "actually_missing": true,
+      "evidence": {
+        "status": "only_omitted_path_observed",
+        "path": [
+          {
+            "kind": "VMT",
+            "owner": "TWriter",
+            "site": "0x414d78",
+            "offset": 16,
+            "target": "Classes.TWriter.WriteData",
+            "target_va": "0x41afd8"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteData",
+            "site": "0x41b1e4",
+            "instruction": "call 0x41b64c",
+            "target": "Classes.TWriter.WriteProperties",
+            "target_va": "0x41b64c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteProperties",
+            "site": "0x41b6d4",
+            "instruction": "call 0x41c6e0",
+            "target": "Classes.TWriter.WriteProperty",
+            "target_va": "0x41c6e0"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteProperty",
+            "site": "0x41c810",
+            "instruction": "call 0x41c67c",
+            "target": "Classes.WriteVariantProp",
+            "target_va": "0x41c67c",
+            "via_tables": [
+              {
+                "jump": "0x41c797",
+                "slot": "0x41c7ce",
+                "index": 12,
+                "target": "0x41c80f"
+              }
+            ]
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.WriteVariantProp",
+            "site": "0x41c6ba",
+            "instruction": "call 0x41c82c",
+            "target": "Classes.TWriter.WriteVariant",
+            "target_va": "0x41c82c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41c94f",
+            "instruction": "call 0x40e2f0",
+            "target": "Variants.@VarToInteger",
+            "target_va": "0x40e2f0",
+            "via_tables": [
+              {
+                "jump": "0x41c8a3",
+                "slot": "0x41c8b6",
+                "index": 3,
+                "target": "0x41c94d"
+              }
+            ]
+          }
+        ],
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41c94f",
+            "instruction": "call 0x40e2f0",
+            "target": "Variants.@VarToInteger",
+            "target_va": "0x40e2f0",
+            "via_tables": [
+              {
+                "jump": "0x41c8a3",
+                "slot": "0x41c8b6",
+                "index": 3,
+                "target": "0x41c94d"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "Variant helper",
+      "name": "Variants.@VarToReal",
+      "predicted_missing": true,
+      "actually_missing": true,
+      "evidence": {
+        "status": "only_omitted_path_observed",
+        "path": [
+          {
+            "kind": "VMT",
+            "owner": "TWriter",
+            "site": "0x414d78",
+            "offset": 16,
+            "target": "Classes.TWriter.WriteData",
+            "target_va": "0x41afd8"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteData",
+            "site": "0x41b1e4",
+            "instruction": "call 0x41b64c",
+            "target": "Classes.TWriter.WriteProperties",
+            "target_va": "0x41b64c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteProperties",
+            "site": "0x41b6d4",
+            "instruction": "call 0x41c6e0",
+            "target": "Classes.TWriter.WriteProperty",
+            "target_va": "0x41c6e0"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteProperty",
+            "site": "0x41c810",
+            "instruction": "call 0x41c67c",
+            "target": "Classes.WriteVariantProp",
+            "target_va": "0x41c67c",
+            "via_tables": [
+              {
+                "jump": "0x41c797",
+                "slot": "0x41c7ce",
+                "index": 12,
+                "target": "0x41c80f"
+              }
+            ]
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.WriteVariantProp",
+            "site": "0x41c6ba",
+            "instruction": "call 0x41c82c",
+            "target": "Classes.TWriter.WriteVariant",
+            "target_va": "0x41c82c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41c980",
+            "instruction": "call 0x40fc40",
+            "target": "Variants.@VarToReal",
+            "target_va": "0x40fc40",
+            "via_tables": [
+              {
+                "jump": "0x41c8a3",
+                "slot": "0x41c8be",
+                "index": 5,
+                "target": "0x41c97e"
+              }
+            ]
+          }
+        ],
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41c980",
+            "instruction": "call 0x40fc40",
+            "target": "Variants.@VarToReal",
+            "target_va": "0x40fc40",
+            "via_tables": [
+              {
+                "jump": "0x41c8a3",
+                "slot": "0x41c8be",
+                "index": 5,
+                "target": "0x41c97e"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "Variant helper",
+      "name": "Variants.@VarFromBool",
+      "predicted_missing": false,
+      "actually_missing": false,
+      "evidence": {
+        "status": "kept_path",
+        "path": [
+          {
+            "kind": "Pascal ancestor",
+            "owner": "tbasicaction",
+            "target": "tcomponent",
+            "source": "Classes.pas",
+            "line": 1315
+          },
+          {
+            "kind": "VMT",
+            "owner": "TComponent",
+            "site": "0x414eb4",
+            "offset": 20,
+            "target": "Classes.TComponent.ReadState",
+            "target_va": "0x41d2f4"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TComponent.ReadState",
+            "site": "0x41d2f5",
+            "instruction": "call 0x4193a4",
+            "target": "Classes.TReader.ReadData",
+            "target_va": "0x4193a4"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TReader.ReadData",
+            "site": "0x4193dc",
+            "instruction": "call 0x419414",
+            "target": "Classes.TReader.ReadDataInner",
+            "target_va": "0x419414"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TReader.ReadDataInner",
+            "site": "0x419429",
+            "instruction": "call 0x41991c",
+            "target": "Classes.TReader.ReadProperty",
+            "target_va": "0x41991c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TReader.ReadProperty",
+            "site": "0x419a39",
+            "instruction": "call 0x419ca0",
+            "target": "Classes.TReader.ReadPropValue",
+            "target_va": "0x419ca0"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TReader.ReadPropValue",
+            "site": "0x419f45",
+            "instruction": "call 0x419b84",
+            "target": "Classes.SetVariantReference",
+            "target_va": "0x419b84",
+            "via_tables": [
+              {
+                "jump": "0x419d29",
+                "slot": "0x419d60",
+                "index": 12,
+                "target": "0x419f44"
+              }
+            ]
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.SetVariantReference",
+            "site": "0x419ba4",
+            "instruction": "call 0x41a958",
+            "target": "Classes.TReader.ReadVariant",
+            "target_va": "0x41a958"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TReader.ReadVariant",
+            "site": "0x41aae5",
+            "instruction": "call 0x411c98",
+            "target": "Variants.@VarFromBool",
+            "target_va": "0x411c98",
+            "via_tables": [
+              {
+                "jump": "0x41a993",
+                "slot": "0x41a9be",
+                "index": 9,
+                "target": "0x41aad6"
+              }
+            ]
+          }
+        ],
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TReader.ReadVariant",
+            "site": "0x41aae5",
+            "instruction": "call 0x411c98",
+            "target": "Variants.@VarFromBool",
+            "target_va": "0x411c98",
+            "via_tables": [
+              {
+                "jump": "0x41a993",
+                "slot": "0x41a9be",
+                "index": 9,
+                "target": "0x41aad6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "Variant helper",
+      "name": "Variants.@VarCmpEQ",
+      "predicted_missing": true,
+      "actually_missing": true,
+      "evidence": {
+        "status": "only_omitted_path_observed",
+        "path": [
+          {
+            "kind": "VMT",
+            "owner": "TWriter",
+            "site": "0x414d78",
+            "offset": 16,
+            "target": "Classes.TWriter.WriteData",
+            "target_va": "0x41afd8"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteData",
+            "site": "0x41b1e4",
+            "instruction": "call 0x41b64c",
+            "target": "Classes.TWriter.WriteProperties",
+            "target_va": "0x41b64c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteProperties",
+            "site": "0x41b6d4",
+            "instruction": "call 0x41c6e0",
+            "target": "Classes.TWriter.WriteProperty",
+            "target_va": "0x41c6e0"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteProperty",
+            "site": "0x41c757",
+            "instruction": "call 0x41bcb0",
+            "target": "Classes.IsDefaultPropertyValue",
+            "target_va": "0x41bcb0"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.IsDefaultPropertyValue",
+            "site": "0x41bdee",
+            "instruction": "call 0x41bc18",
+            "target": "Classes.IsDefaultVariantProp",
+            "target_va": "0x41bc18",
+            "via_tables": [
+              {
+                "jump": "0x41bd6b",
+                "slot": "0x41bda2",
+                "index": 12,
+                "target": "0x41bded"
+              }
+            ]
+          },
+          {
+            "kind": "instruction",
+            "owner": "Classes.IsDefaultVariantProp",
+            "site": "0x41bc6b",
+            "instruction": "call 0x412a74",
+            "target": "Variants.VarSameValue",
+            "target_va": "0x412a74"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Variants.VarSameValue",
+            "site": "0x412adc",
+            "instruction": "call 0x412ff4",
+            "target": "Variants.@VarCmpEQ",
+            "target_va": "0x412ff4"
+          }
+        ],
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.IsDefaultVariantProp",
+            "site": "0x41bc6b",
+            "instruction": "call 0x412a74",
+            "target": "Variants.VarSameValue",
+            "target_va": "0x412a74"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Variants.VarSameValue",
+            "site": "0x412adc",
+            "instruction": "call 0x412ff4",
+            "target": "Variants.@VarCmpEQ",
+            "target_va": "0x412ff4"
+          }
+        ]
+      }
+    },
+    {
+      "check": "Variant helper",
+      "name": "Variants.@VarClr",
+      "predicted_missing": false,
+      "actually_missing": false,
+      "evidence": {
+        "status": "kept_path",
+        "path": [
+          {
+            "kind": "DLL unit table",
+            "owner": "Variants",
+            "startup": "0x41d91f",
+            "header": "0x41d89c",
+            "site": "0x41d8e4",
+            "target": "Variants.Variants",
+            "target_va": "0x41307c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Variants.Variants",
+            "site": "0x4130c4",
+            "instruction": "mov eax, 0x40d94c",
+            "target": "Variants.@VarClr",
+            "target_va": "0x40d94c"
+          }
+        ],
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.SetVariantReference",
+            "site": "0x419bcd",
+            "instruction": "call 0x40d94c",
+            "target": "Variants.@VarClr",
+            "target_va": "0x40d94c"
+          }
+        ]
+      }
+    },
+    {
+      "check": "Variant helper",
+      "name": "Variants.@VarCopy",
+      "predicted_missing": false,
+      "actually_missing": false,
+      "evidence": {
+        "status": "kept_path",
+        "path": [
+          {
+            "kind": "DLL unit table",
+            "owner": "Variants",
+            "startup": "0x41d91f",
+            "header": "0x41d89c",
+            "site": "0x41d8e4",
+            "target": "Variants.Variants",
+            "target_va": "0x41307c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Variants.Variants",
+            "site": "0x4130de",
+            "instruction": "mov eax, 0x40dc60",
+            "target": "Variants.@VarCopy",
+            "target_va": "0x40dc60"
+          }
+        ],
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TReader.ReadVariant",
+            "site": "0x41aafb",
+            "instruction": "call 0x40dc60",
+            "target": "Variants.@VarCopy",
+            "target_va": "0x40dc60",
+            "via_tables": [
+              {
+                "jump": "0x41a993",
+                "slot": "0x41a9c2",
+                "index": 10,
+                "target": "0x41aaec"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "Variant helper",
+      "name": "Variants.@VarToLStr",
+      "predicted_missing": false,
+      "actually_missing": false,
+      "evidence": {
+        "status": "kept_path",
+        "path": [
+          {
+            "kind": "DLL unit table",
+            "owner": "Variants",
+            "startup": "0x41d91f",
+            "header": "0x41d89c",
+            "site": "0x41d8e4",
+            "target": "Variants.Variants",
+            "target_va": "0x41307c"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Variants.Variants",
+            "site": "0x4130eb",
+            "instruction": "mov eax, 0x410c50",
+            "target": "Variants.@VarToLStr",
+            "target_va": "0x410c50"
+          }
+        ],
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41ca5f",
+            "instruction": "call 0x410c50",
+            "target": "Variants.@VarToLStr",
+            "target_va": "0x410c50"
+          }
+        ]
+      }
+    },
+    {
+      "check": "prior false warning",
+      "name": "Classes.TCollection.Add",
+      "still_warned": false,
+      "present": true,
+      "path": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414eb4",
+          "offset": 20,
+          "target": "Classes.TComponent.ReadState",
+          "target_va": "0x41d2f4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.ReadState",
+          "site": "0x41d2f5",
+          "instruction": "call 0x4193a4",
+          "target": "Classes.TReader.ReadData",
+          "target_va": "0x4193a4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadData",
+          "site": "0x4193dc",
+          "instruction": "call 0x419414",
+          "target": "Classes.TReader.ReadDataInner",
+          "target_va": "0x419414"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadDataInner",
+          "site": "0x419429",
+          "instruction": "call 0x41991c",
+          "target": "Classes.TReader.ReadProperty",
+          "target_va": "0x41991c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadProperty",
+          "site": "0x419a39",
+          "instruction": "call 0x419ca0",
+          "target": "Classes.TReader.ReadPropValue",
+          "target_va": "0x419ca0"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadPropValue",
+          "site": "0x419eb6",
+          "instruction": "call 0x418ca8",
+          "target": "Classes.TReader.ReadCollection",
+          "target_va": "0x418ca8",
+          "via_tables": [
+            {
+              "jump": "0x419d29",
+              "slot": "0x419d4c",
+              "index": 7,
+              "target": "0x419e72"
+            }
+          ]
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadCollection",
+          "site": "0x418cf5",
+          "instruction": "call 0x416260",
+          "target": "Classes.TCollection.Add",
+          "target_va": "0x416260"
+        }
+      ]
+    },
+    {
+      "check": "prior false warning",
+      "name": "Classes.TCollection.Clear",
+      "still_warned": false,
+      "present": true,
+      "path": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414eb4",
+          "offset": 20,
+          "target": "Classes.TComponent.ReadState",
+          "target_va": "0x41d2f4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.ReadState",
+          "site": "0x41d2f5",
+          "instruction": "call 0x4193a4",
+          "target": "Classes.TReader.ReadData",
+          "target_va": "0x4193a4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadData",
+          "site": "0x4193dc",
+          "instruction": "call 0x419414",
+          "target": "Classes.TReader.ReadDataInner",
+          "target_va": "0x419414"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadDataInner",
+          "site": "0x419429",
+          "instruction": "call 0x41991c",
+          "target": "Classes.TReader.ReadProperty",
+          "target_va": "0x41991c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadProperty",
+          "site": "0x419a39",
+          "instruction": "call 0x419ca0",
+          "target": "Classes.TReader.ReadPropValue",
+          "target_va": "0x419ca0"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadPropValue",
+          "site": "0x419eb6",
+          "instruction": "call 0x418ca8",
+          "target": "Classes.TReader.ReadCollection",
+          "target_va": "0x418ca8",
+          "via_tables": [
+            {
+              "jump": "0x419d29",
+              "slot": "0x419d4c",
+              "index": 7,
+              "target": "0x419e72"
+            }
+          ]
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadCollection",
+          "site": "0x418cd7",
+          "instruction": "call 0x41632c",
+          "target": "Classes.TCollection.Clear",
+          "target_va": "0x41632c"
+        }
+      ]
+    },
+    {
+      "check": "prior false warning",
+      "name": "Classes.TReader.ReadString",
+      "still_warned": false,
+      "present": true,
+      "path": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414eb4",
+          "offset": 20,
+          "target": "Classes.TComponent.ReadState",
+          "target_va": "0x41d2f4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.ReadState",
+          "site": "0x41d2f5",
+          "instruction": "call 0x4193a4",
+          "target": "Classes.TReader.ReadData",
+          "target_va": "0x4193a4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadData",
+          "site": "0x4193dc",
+          "instruction": "call 0x419414",
+          "target": "Classes.TReader.ReadDataInner",
+          "target_va": "0x419414"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadDataInner",
+          "site": "0x419429",
+          "instruction": "call 0x41991c",
+          "target": "Classes.TReader.ReadProperty",
+          "target_va": "0x41991c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadProperty",
+          "site": "0x419a39",
+          "instruction": "call 0x419ca0",
+          "target": "Classes.TReader.ReadPropValue",
+          "target_va": "0x419ca0"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadPropValue",
+          "site": "0x419e20",
+          "instruction": "call 0x41a0a0",
+          "target": "Classes.TReader.ReadString",
+          "target_va": "0x41a0a0",
+          "via_tables": [
+            {
+              "jump": "0x419d29",
+              "slot": "0x419d58",
+              "index": 10,
+              "target": "0x419e1a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "prior false warning",
+      "name": "Classes.TReader.ReadSingle",
+      "still_warned": false,
+      "present": true,
+      "path": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414eb4",
+          "offset": 20,
+          "target": "Classes.TComponent.ReadState",
+          "target_va": "0x41d2f4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.ReadState",
+          "site": "0x41d2f5",
+          "instruction": "call 0x4193a4",
+          "target": "Classes.TReader.ReadData",
+          "target_va": "0x4193a4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadData",
+          "site": "0x4193dc",
+          "instruction": "call 0x419414",
+          "target": "Classes.TReader.ReadDataInner",
+          "target_va": "0x419414"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadDataInner",
+          "site": "0x419429",
+          "instruction": "call 0x41991c",
+          "target": "Classes.TReader.ReadProperty",
+          "target_va": "0x41991c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadProperty",
+          "site": "0x419a39",
+          "instruction": "call 0x419ca0",
+          "target": "Classes.TReader.ReadPropValue",
+          "target_va": "0x419ca0"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadPropValue",
+          "site": "0x419f45",
+          "instruction": "call 0x419b84",
+          "target": "Classes.SetVariantReference",
+          "target_va": "0x419b84",
+          "via_tables": [
+            {
+              "jump": "0x419d29",
+              "slot": "0x419d60",
+              "index": 12,
+              "target": "0x419f44"
+            }
+          ]
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.SetVariantReference",
+          "site": "0x419ba4",
+          "instruction": "call 0x41a958",
+          "target": "Classes.TReader.ReadVariant",
+          "target_va": "0x41a958"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadVariant",
+          "site": "0x41aa6f",
+          "instruction": "call 0x419528",
+          "target": "Classes.TReader.ReadSingle",
+          "target_va": "0x419528",
+          "via_tables": [
+            {
+              "jump": "0x41a993",
+              "slot": "0x41a9d6",
+              "index": 15,
+              "target": "0x41aa6c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "prior false warning",
+      "name": "Classes.TWriter.WriteString",
+      "still_warned": false,
+      "present": true,
+      "path": [
+        {
+          "kind": "DLL unit table",
+          "owner": "Classes",
+          "startup": "0x41d91f",
+          "header": "0x41d89c",
+          "site": "0x41d904",
+          "target": "Classes.Classes",
+          "target_va": "0x41d778"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.Classes",
+          "site": "0x41d7c7",
+          "instruction": "call 0x415244",
+          "target": "Classes.TRegGroups.Create",
+          "target_va": "0x415244"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TRegGroups.Create",
+          "site": "0x415285",
+          "instruction": "call 0x415064",
+          "target": "Classes.TRegGroup.Create",
+          "target_va": "0x415064"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TRegGroup.Create",
+          "site": "0x415098",
+          "instruction": "mov eax, dword ptr [0x414834]",
+          "target": "tstringlist",
+          "target_va": "0x414880",
+          "class_self_pointer": "0x414834"
+        },
+        {
+          "kind": "VMT",
+          "owner": "TStringList",
+          "site": "0x414884",
+          "offset": 4,
+          "target": "Classes.TStrings.DefineProperties",
+          "target_va": "0x4168f8"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TStrings.DefineProperties",
+          "site": "0x416912",
+          "instruction": "push 0x417360",
+          "target": "Classes.TStrings.WriteData",
+          "target_va": "0x417360"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TStrings.WriteData",
+          "site": "0x4173af",
+          "instruction": "call 0x41cd5c",
+          "target": "Classes.TWriter.WriteString",
+          "target_va": "0x41cd5c"
+        }
+      ]
+    },
+    {
+      "check": "prior false warning",
+      "name": "Classes.TReader.ReadFloat",
+      "still_warned": false,
+      "present": true,
+      "path": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414eb4",
+          "offset": 20,
+          "target": "Classes.TComponent.ReadState",
+          "target_va": "0x41d2f4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.ReadState",
+          "site": "0x41d2f5",
+          "instruction": "call 0x4193a4",
+          "target": "Classes.TReader.ReadData",
+          "target_va": "0x4193a4"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadData",
+          "site": "0x4193dc",
+          "instruction": "call 0x419414",
+          "target": "Classes.TReader.ReadDataInner",
+          "target_va": "0x419414"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadDataInner",
+          "site": "0x419429",
+          "instruction": "call 0x41991c",
+          "target": "Classes.TReader.ReadProperty",
+          "target_va": "0x41991c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadProperty",
+          "site": "0x419a39",
+          "instruction": "call 0x419ca0",
+          "target": "Classes.TReader.ReadPropValue",
+          "target_va": "0x419ca0"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadPropValue",
+          "site": "0x419dfe",
+          "instruction": "call 0x4194e4",
+          "target": "Classes.TReader.ReadFloat",
+          "target_va": "0x4194e4",
+          "via_tables": [
+            {
+              "jump": "0x419d29",
+              "slot": "0x419d40",
+              "index": 4,
+              "target": "0x419dfb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "whole MAP and frozen helper",
+      "result": {
+        "probe": 1,
+        "archive": "carrier-dxns2mov",
+        "dpr_sha256": "03fd8829151f3e830d458d494be18553018106b0c55a3adb95a5f7d16913848c",
+        "dll_sha256": "44e9349bc477917deb644b6156d91b34de57c62fbd7e8142b887eb326e05e1b5",
+        "map_sha256": "f528d1e9024ec981faa62b06ad8244c08798ee08e1f3aeb536d7c3b995fd8254",
+        "required": 95,
+        "missing_at_lookup": "Classes.TCollection.GetCount",
+        "before": {
+          "correctly_warned": 5,
+          "false_warnings": 6,
+          "missed": 3
+        },
+        "after": {
+          "correctly_warned": 8,
+          "false_warnings": 0,
+          "missed": 0
+        },
+        "warned": [
+          "Classes.TCollection.GetCount",
+          "Classes.TCollection.GetItem",
+          "Classes.TCollectionItem.GetIndex",
+          "Classes.TWriter.WriteSingle",
+          "Classes.TWriter.WriteFloat",
+          "Variants.@VarToInteger",
+          "Variants.@VarToReal",
+          "Variants.@VarCmpEQ"
+        ],
+        "missing": [
+          "Classes.TCollection.GetCount",
+          "Classes.TCollection.GetItem",
+          "Classes.TCollectionItem.GetIndex",
+          "Variants.@VarToInteger",
+          "Variants.@VarToReal",
+          "Variants.@VarCmpEQ",
+          "Classes.TWriter.WriteSingle",
+          "Classes.TWriter.WriteFloat"
+        ],
+        "false_warnings": [],
+        "missed": []
+      }
+    },
+    {
+      "check": "whole MAP and frozen helper",
+      "result": {
+        "probe": 2,
+        "archive": "carrier-clsdx2p4",
+        "dpr_sha256": "678b49d39eb6d67d97835fb0e1ce6453fc2813380f4be462b87f2e3fd8072a74",
+        "dll_sha256": "452bd15778861c52cd6ff7c88caecc78908c46daaac854c474643f9a6a965131",
+        "map_sha256": "951f2e3f8eae006558cbf82b28f05454a0d3ce0b9dcfaf4a12fdbe4822c0b137",
+        "required": 95,
+        "missing_at_lookup": null,
+        "before": {
+          "correctly_warned": 0,
+          "false_warnings": 0,
+          "missed": 0
+        },
+        "after": {
+          "correctly_warned": 0,
+          "false_warnings": 0,
+          "missed": 0
+        },
+        "warned": [],
+        "missing": [],
+        "false_warnings": [],
+        "missed": []
+      }
+    },
+    {
+      "check": "whole MAP and frozen helper",
+      "result": {
+        "probe": 3,
+        "archive": "carrier-wmae3fh8",
+        "dpr_sha256": "678b49d39eb6d67d97835fb0e1ce6453fc2813380f4be462b87f2e3fd8072a74",
+        "dll_sha256": "122cea96726c2c8f8b01d043fa9e43c8fea880f30cb023371eeb0fb466b67fce",
+        "map_sha256": "ad35017ae5aa35b5004f206c2cf8dec35575ad8e84ee71e5e0abd6fce212987c",
+        "required": 95,
+        "missing_at_lookup": null,
+        "before": {
+          "correctly_warned": 0,
+          "false_warnings": 0,
+          "missed": 0
+        },
+        "after": {
+          "correctly_warned": 0,
+          "false_warnings": 0,
+          "missed": 0
+        },
+        "warned": [],
+        "missing": [],
+        "false_warnings": [],
+        "missed": []
+      }
+    },
+    {
+      "check": "whole MAP and frozen helper",
+      "result": {
+        "probe": 4,
+        "archive": "carrier-8m4eooae",
+        "dpr_sha256": "678b49d39eb6d67d97835fb0e1ce6453fc2813380f4be462b87f2e3fd8072a74",
+        "dll_sha256": "5518cfe6840460eaa4e8fd9f22f291513bfafa05a0257313e11ccb8317cf03f2",
+        "map_sha256": "2010ca52138f1e57ba48ca85c07702c6b67809093b7b8fd02bb0aa3a9c7bcda0",
+        "required": 95,
+        "missing_at_lookup": null,
+        "before": {
+          "correctly_warned": 0,
+          "false_warnings": 0,
+          "missed": 0
+        },
+        "after": {
+          "correctly_warned": 0,
+          "false_warnings": 0,
+          "missed": 0
+        },
+        "warned": [],
+        "missing": [],
+        "false_warnings": [],
+        "missed": []
+      }
+    },
+    {
+      "check": "negative producer control",
+      "name": "ActionDispatch",
+      "producer_sha256": "56059fbd86437e74e9220214e83cb2c6f34ef722ac8e483f6b26a73239ddd5ec",
+      "applicable": false,
+      "warnings": 0
+    }
+  ],
+  "checks_run": 20,
+  "compiler_launches": 0,
+  "source_credit": 0
+}
