@@ -349,6 +349,7 @@
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
+    "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json": "decomp/experiments/vcl-standard-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
@@ -708,6 +709,7 @@
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
+    "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
@@ -80844,6 +80846,20 @@
       "va": 6200772
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
+        "recovered/project.json:set346"
+      ],
+      "ranges": [
+        [
+          6201060,
+          6201413
+        ]
+      ],
+      "va": 6201060
+    },
+    {
       "indexed_ranges": [
         [
           6201416,
@@ -82899,6 +82915,20 @@
       "va": 6220504
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
+        "recovered/project.json:set346"
+      ],
+      "ranges": [
+        [
+          6220628,
+          6220666
+        ]
+      ],
+      "va": 6220628
+    },
+    {
       "indexed_ranges": [
         [
           6220736,
@@ -83086,6 +83116,20 @@
         ]
       ],
       "va": 6221412
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
+        "recovered/project.json:set346"
+      ],
+      "ranges": [
+        [
+          6221592,
+          6221928
+        ]
+      ],
+      "va": 6221592
     },
     {
       "indexed_ranges": [
@@ -215623,10 +215667,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.62895953568228,
-    "full_proved_bytes": 1166381,
+    "full_proved_bytes": 1167108,
     "indexed_bytes": 1127837,
-    "outside_index_bytes": 38544,
-    "unique_bodies": 11440,
+    "outside_index_bytes": 39271,
+    "unique_bodies": 11443,
     "unique_indexed_bodies": 11041
   }
 }
