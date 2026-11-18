@@ -48,6 +48,7 @@
     "decomp/experiments/camera-track-list-20261116/proof.json": "decomp/experiments/camera-track-list-20261116/verify.py",
     "decomp/experiments/camera-track-smooth-api-20261116/proof.json": "decomp/experiments/camera-track-smooth-api-20261116/verify.py",
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
+    "decomp/experiments/classes-geometry-20261118/proof.json": "decomp/experiments/classes-geometry-20261118/verify.py",
     "decomp/experiments/commctrl-listview-methods-20261118/proof.json": "decomp/experiments/commctrl-listview-methods-20261118/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
@@ -424,6 +425,7 @@
     "decomp/experiments/camera-track-list-20261116/proof.json",
     "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
+    "decomp/experiments/classes-geometry-20261118/proof.json",
     "decomp/experiments/commctrl-listview-methods-20261118/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
@@ -5293,6 +5295,86 @@
         ]
       ],
       "va": 4339328
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-geometry-20261118/proof.json",
+        "recovered/project.json:set363"
+      ],
+      "ranges": [
+        [
+          4339352,
+          4339367
+        ]
+      ],
+      "va": 4339352
+    },
+    {
+      "indexed_ranges": [
+        [
+          4339368,
+          4339406
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-geometry-20261118/proof.json",
+        "recovered/project.json:set363"
+      ],
+      "ranges": [
+        [
+          4339368,
+          4339406
+        ]
+      ],
+      "va": 4339368
+    },
+    {
+      "indexed_ranges": [
+        [
+          4339408,
+          4339446
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-geometry-20261118/proof.json",
+        "recovered/project.json:set363"
+      ],
+      "ranges": [
+        [
+          4339408,
+          4339446
+        ]
+      ],
+      "va": 4339408
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-geometry-20261118/proof.json",
+        "recovered/project.json:set363"
+      ],
+      "ranges": [
+        [
+          4339448,
+          4339465
+        ]
+      ],
+      "va": 4339448
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-geometry-20261118/proof.json",
+        "recovered/project.json:set363"
+      ],
+      "ranges": [
+        [
+          4339468,
+          4339495
+        ]
+      ],
+      "va": 4339468
     },
     {
       "indexed_ranges": [
@@ -219607,11 +219689,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.77622747190932,
-    "full_proved_bytes": 1179820,
-    "indexed_bytes": 1132251,
-    "outside_index_bytes": 47569,
-    "unique_bodies": 11688,
-    "unique_indexed_bodies": 11136
+    "byte_percentage": 37.7787631228276,
+    "full_proved_bytes": 1179955,
+    "indexed_bytes": 1132327,
+    "outside_index_bytes": 47628,
+    "unique_bodies": 11693,
+    "unique_indexed_bodies": 11138
   }
 }
