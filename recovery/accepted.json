@@ -292,6 +292,7 @@
     "decomp/experiments/state-machine-library-iteration-20261116/proof.json": "decomp/experiments/state-machine-library-iteration-20261116/verify.py",
     "decomp/experiments/state-machine-neighbor-api-20261116/proof.json": "decomp/experiments/state-machine-neighbor-api-20261116/verify.py",
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
+    "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
@@ -635,6 +636,7 @@
     "decomp/experiments/state-machine-library-iteration-20261116/proof.json",
     "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
     "decomp/experiments/state-machine-services-20261116/proof.json",
+    "decomp/experiments/static-list-notifications-20261118/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
@@ -17141,6 +17143,39 @@
         ]
       ],
       "va": 4504572
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/static-list-notifications-20261118/proof.json",
+        "recovered/project.json:set330"
+      ],
+      "ranges": [
+        [
+          4504796,
+          4505200
+        ]
+      ],
+      "va": 4504796
+    },
+    {
+      "indexed_ranges": [
+        [
+          4505200,
+          4505481
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/static-list-notifications-20261118/proof.json",
+        "recovered/project.json:set330"
+      ],
+      "ranges": [
+        [
+          4505200,
+          4505481
+        ]
+      ],
+      "va": 4505200
     },
     {
       "indexed_ranges": [],
@@ -211996,11 +212031,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.56693617966822,
-    "full_proved_bytes": 1151065,
-    "indexed_bytes": 1125978,
-    "outside_index_bytes": 25087,
-    "unique_bodies": 11190,
-    "unique_indexed_bodies": 11023
+    "byte_percentage": 37.57631141530025,
+    "full_proved_bytes": 1151750,
+    "indexed_bytes": 1126259,
+    "outside_index_bytes": 25491,
+    "unique_bodies": 11192,
+    "unique_indexed_bodies": 11024
   }
 }
