@@ -1,0 +1,701 @@
+{
+  "module": "vcl-control-message-dispatch",
+  "unit": "Controls",
+  "claim": "VCL control messages, focus and docking callbacks",
+  "methods": [
+    {
+      "method": "TControl.SetParentComponent",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -8,
+      "va": 4763056,
+      "size": 40,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.Resize",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -49,
+      "va": 4763432,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.Dock",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -52,
+      "va": 4764432,
+      "size": 265,
+      "native_chunks": [
+        {
+          "start": 4764432,
+          "end": 4764683
+        }
+      ]
+    },
+    {
+      "method": "TControl.SetZOrder",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -50,
+      "va": 4767268,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.DoStartDrag",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -36,
+      "va": 4768544,
+      "size": 31,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.DoEndDock",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -27,
+      "va": 4768848,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.DoStartDock",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -29,
+      "va": 4768892,
+      "size": 31,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.DesignWndProc",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -22,
+      "va": 4770792,
+      "size": 49,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.Click",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -21,
+      "va": 4771960,
+      "size": 108,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.WMRButtonDown",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 516,
+      "va": 4772636,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.WMRButtonDblClk",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 518,
+      "va": 4772676,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.WMMButtonDown",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 519,
+      "va": 4772716,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.WMMButtonDblClk",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 521,
+      "va": 4772756,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.CMVisibleChanged",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -20469,
+      "va": 4773588,
+      "size": 38,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.CMParentBiDiModeChanged",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -20419,
+      "va": 4773700,
+      "size": 34,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.CMParentFontChanged",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -20472,
+      "va": 4773900,
+      "size": 46,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.CMFloat",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -20422,
+      "va": 4774320,
+      "size": 96,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.AdjustSize",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -18,
+      "va": 4775420,
+      "size": 31,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMCommand",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 273,
+      "va": 4785684,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMNotify",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 78,
+      "va": 4785716,
+      "size": 34,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMHScroll",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 276,
+      "va": 4785832,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMCompareItem",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 57,
+      "va": 4785896,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMDeleteItem",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 45,
+      "va": 4785932,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMDrawItem",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 43,
+      "va": 4785968,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMMeasureItem",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 44,
+      "va": 4786004,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.DoEnter",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -62,
+      "va": 4787264,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.DockOver",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -60,
+      "va": 4787460,
+      "size": 63,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMSysKeyDown",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 260,
+      "va": 4788748,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMKeyUp",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 257,
+      "va": 4788936,
+      "size": 31,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMSysKeyUp",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 261,
+      "va": 4788968,
+      "size": 31,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMCharToItem",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 47,
+      "va": 4789508,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMVKeyToItem",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 46,
+      "va": 4789592,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.PaletteChanged",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -47,
+      "va": 4789740,
+      "size": 85,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.WMQueryNewPalette",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 783,
+      "va": 4789828,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.CMChanged",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -20425,
+      "va": 4790136,
+      "size": 18,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.CMChildKey",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -20434,
+      "va": 4790156,
+      "size": 18,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.CMParentCtl3DChanged",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -20463,
+      "va": 4790652,
+      "size": 61,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.CNChar",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -17150,
+      "va": 4791348,
+      "size": 76,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.CNSysChar",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -17146,
+      "va": 4791516,
+      "size": 50,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.CanFocus",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -72,
+      "va": 4792932,
+      "size": 61,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.GetTabOrderList",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": -76,
+      "va": 4794092,
+      "size": 94,
+      "native_chunks": []
+    },
+    {
+      "method": "THintWindow.CMTextChanged",
+      "cls": "THintWindow",
+      "vmt": 4751164,
+      "width": 536,
+      "slot": -20462,
+      "va": 4798724,
+      "size": 151,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212492,
+      "kind": "installed",
+      "args": [
+        "System.@IsClass",
+        33,
+        "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+      ]
+    },
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215844,
+      "kind": "installed",
+      "args": [
+        "System.@LStrArrayClr",
+        47,
+        "6f79ea2a4747eb11b899942ea243e3fde22892adda2894c4cc41e0d437260c18"
+      ]
+    },
+    {
+      "va": 4344740,
+      "kind": "installed",
+      "args": [
+        "Classes.TList.Add",
+        51,
+        "e984e076321ab4ca47f0989ea3f9bfefc0266e2a7ddafd07dbbaf092c2b1ae3e"
+      ]
+    },
+    {
+      "va": 4345168,
+      "kind": "installed",
+      "args": [
+        "Classes.TList.Get",
+        39,
+        "2675b84a878b44b8c33ac45c20c22a22f11563b7376513ddd2a31a41b1d21ed1"
+      ]
+    },
+    {
+      "va": 4345580,
+      "kind": "installed",
+      "args": [
+        "Classes.TList.Remove",
+        31,
+        "fd0cf74520f1fce03b6ba59cf9c0d89bb69cba025293311ec5e27ab9745ebc1b"
+      ]
+    },
+    {
+      "va": 4401808,
+      "kind": "installed",
+      "args": [
+        "Graphics.TCanvas.TextWidth",
+        28,
+        "b45a93192028292e5f1ae67474b8711de6f45ff6d6234299037a55395eb98201"
+      ]
+    },
+    {
+      "va": 4401836,
+      "kind": "installed",
+      "args": [
+        "Graphics.TCanvas.TextHeight",
+        29,
+        "e046de69d569ccfee6e0e1ccccffc99ed484de1a797d48ba44b3b24ce7f7f992"
+      ]
+    },
+    {
+      "va": 4667560,
+      "kind": "installed",
+      "args": [
+        "Forms.GetParentForm",
+        39,
+        "e15cb44c069e5dbbee1016f6bc3a4471f8ce5380cccdaaad16d0eddf4cd56d81"
+      ]
+    },
+    {
+      "va": 4749464,
+      "kind": "class_cell",
+      "args": [
+        "TWinControl",
+        516
+      ]
+    },
+    {
+      "va": 4763096,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.PaletteChanged",
+        117,
+        "91fee9c1819b5e24b95f15329cd86374f8fca1a0da4f72e35417cabc3cded0a0"
+      ]
+    },
+    {
+      "va": 4764360,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetWidth",
+        35,
+        "e94246fc832e7f4bb336d361be94edf258510f4b588188a366c06b3f37701262"
+      ]
+    },
+    {
+      "va": 4764396,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetHeight",
+        35,
+        "f92ba425457a62a3a9d0a7746046bc1ee278c8ce17c1865e1048e71dc8c29d26"
+      ]
+    },
+    {
+      "va": 4766516,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.GetText",
+        47,
+        "744f83111d91df07c77eb856a0f84879e18a4c3ef4b0d267e33b31a2c24fa67e"
+      ]
+    },
+    {
+      "va": 4766760,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetFont",
+        13,
+        "6c535e03abfd12bdcdff5ec25502264de56c6736e55d5996e38a59f9a7535db6"
+      ]
+    },
+    {
+      "va": 4767140,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetZOrderPosition",
+        126,
+        "6a6bb71492b4b986dd303b1548d94db4ff51228e51d549c6bf112b25c62c984c"
+      ]
+    },
+    {
+      "va": 4767612,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.InvalidateControl",
+        138,
+        "1f1124786d9123ce4e8461ba7e1bd8b0000273ac15401920a77cd304a9c1a1f8"
+      ]
+    },
+    {
+      "va": 4771056,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Perform",
+        49,
+        "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+      ]
+    },
+    {
+      "va": 4772156,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.DoMouseDown",
+        132,
+        "3bc9e51d51642b910465b8b8a05205d001ef1e1d0e7cdcdaeafb71839112660e"
+      ]
+    },
+    {
+      "va": 4774048,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.CreateFloatingDockSite",
+        131,
+        "a2d310b8103b917b1ee4098d9d5f91bbd09e5e78c1479785f915e8b78e04ad60"
+      ]
+    },
+    {
+      "va": 4774180,
+      "kind": "installed",
+      "args": [
+        "Controls.UpdateFloatingDockSitePos",
+        137,
+        "c93f377e42b1c7771c655da78b83c0a14a77f415829062b2427b734be7ff16cf"
+      ]
+    },
+    {
+      "va": 4780056,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetControl",
+        60,
+        "fa10c56cd99ec15150cc480edd9b32481ff92bb6b97be0b737af6fc8538ab868"
+      ]
+    },
+    {
+      "va": 4780116,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetControlCount",
+        31,
+        "1d08e69d2de9ed47d2bed9f0fdbc37f2ec42da485c8b04adbf0e7581e9c337f2"
+      ]
+    },
+    {
+      "va": 4784036,
+      "kind": "installed",
+      "args": [
+        "Controls.DoControlMsg",
+        51,
+        "01031118e4daab0052478a61c5537cee8d247e53347cca2be3c7363e25e1bf40"
+      ]
+    },
+    {
+      "va": 4788600,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.DoKeyDown",
+        101,
+        "3f3e279932dd74a6bab2965ce441a5de5964d6451d657c9c08f1c1eb811faab7"
+      ]
+    },
+    {
+      "va": 4788832,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.DoKeyUp",
+        101,
+        "ecf0f87b56ee7f847da502b1013fe61816ea17289ed64980e3e1b4a47df0f059"
+      ]
+    },
+    {
+      "va": 4793124,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetHandle",
+        18,
+        "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+      ]
+    },
+    {
+      "va": 4793444,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.SetCtl3D",
+        36,
+        "95f0feacc271249ed55b27396fc1c882eff87d02478487f2828395449ea7f20a"
+      ]
+    },
+    {
+      "va": 4797584,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.UpdateUIState",
+        99,
+        "885686e482d5c2702b68da133865b2dd92a880bc109842f6d255ff960c3dcc83"
+      ]
+    }
+  ]
+}
