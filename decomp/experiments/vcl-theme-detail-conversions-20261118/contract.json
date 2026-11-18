@@ -1,0 +1,54 @@
+{
+  "module": "vcl-theme-detail-conversions",
+  "claim": "Editable button and toolbar theme detail conversions.",
+  "methods": [
+    {
+      "va": 4591328,
+      "size": 131,
+      "method": "TThemeServices.GetElementDetails",
+      "unit": "Themes",
+      "symbol": "Themes.TThemeServices.GetElementDetails",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "named",
+      "source_overload": "TThemedButton",
+      "discriminator": 0,
+      "element": "teButton",
+      "native_bound": 4591460,
+      "observation": 3544,
+      "next_observation": 3545,
+      "next_symbol": "Themes.TThemeServices.GetElementDetails",
+      "native_chunks": [
+        {
+          "start": 4591328,
+          "end": 4591459
+        }
+      ],
+      "padding": "90",
+      "native_sha256": "8a88f7474c476577216b3d895649d2c5ecf68fedff5faffe89dcd984e8e6af97"
+    },
+    {
+      "va": 4591800,
+      "size": 153,
+      "method": "TThemeServices.GetElementDetails",
+      "unit": "Themes",
+      "symbol": "Themes.TThemeServices.GetElementDetails",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "named",
+      "source_overload": "TThemedToolBar",
+      "discriminator": 18,
+      "element": "teToolBar",
+      "native_bound": 4591956,
+      "observation": 3547,
+      "next_observation": 3548,
+      "next_symbol": "Themes.TThemeServices.GetElementDetails",
+      "native_chunks": [
+        {
+          "start": 4591800,
+          "end": 4591953
+        }
+      ],
+      "padding": "8d4000",
+      "native_sha256": "e54769b408298b225767f2da188723e4809579f454a1f4d34dcfb4829dca6fbd"
+    }
+  ]
+}

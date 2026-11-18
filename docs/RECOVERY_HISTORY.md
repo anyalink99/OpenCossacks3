@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [Детали темы для кнопок и панели инструментов](../decomp/experiments/vcl-theme-detail-conversions-20261118/README.md).
+Установлено 2 тела и 284 байта. Установлены две перегрузки GetElementDetails с независимыми типами аргументов
+
 18 ноября 2026, локально: [Границы окон VCL и тема редактирования](../decomp/experiments/vcl-nonclient-border-20261118/README.md).
 Установлено 3 тела и 1 098 байтов. Установлены WMNCPaint, PaintBorder и перегрузка GetElementDetails для TThemedEdit
 
