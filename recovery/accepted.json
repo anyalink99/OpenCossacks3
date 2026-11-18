@@ -323,6 +323,7 @@
     "decomp/experiments/validation-flow-63/proof.json": "decomp/experiments/validation-flow-63-v2/archive_v1.py",
     "decomp/experiments/validation-history-85/proof.json": "decomp/experiments/validation-history-85/verify.py",
     "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
+    "decomp/experiments/vcl-click-20261118/proof.json": "decomp/experiments/vcl-click-20261118/verify.py",
     "decomp/experiments/vcl-controls-20261116/proof.json": "decomp/experiments/vcl-controls-20261116/verify.py",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/water-resources-84/edit-demo.json": "decomp/experiments/water-resources-84/edit_demo.py",
@@ -653,6 +654,7 @@
     "decomp/experiments/validation-flow-63/proof.json",
     "decomp/experiments/validation-history-85/proof.json",
     "decomp/experiments/validation-policy-80/proof.json",
+    "decomp/experiments/vcl-click-20261118/proof.json",
     "decomp/experiments/vcl-controls-20261116/proof.json",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/water-resources-84/edit-demo.json",
@@ -16268,6 +16270,25 @@
     {
       "indexed_ranges": [
         [
+          4491696,
+          4491702
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-click-20261118/proof.json",
+        "recovered/project.json:set317"
+      ],
+      "ranges": [
+        [
+          4491696,
+          4491702
+        ]
+      ],
+      "va": 4491696
+    },
+    {
+      "indexed_ranges": [
+        [
           4491704,
           4491721
         ]
@@ -20262,6 +20283,25 @@
         ]
       ],
       "va": 4562380
+    },
+    {
+      "indexed_ranges": [
+        [
+          4562584,
+          4562590
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-click-20261118/proof.json",
+        "recovered/project.json:set317"
+      ],
+      "ranges": [
+        [
+          4562584,
+          4562590
+        ]
+      ],
+      "va": 4562584
     },
     {
       "indexed_ranges": [
@@ -210242,11 +210282,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.470047623527904,
-    "full_proved_bytes": 1143376,
-    "indexed_bytes": 1123074,
+    "byte_percentage": 37.47044798946237,
+    "full_proved_bytes": 1143388,
+    "indexed_bytes": 1123086,
     "outside_index_bytes": 20302,
-    "unique_bodies": 11078,
-    "unique_indexed_bodies": 10991
+    "unique_bodies": 11080,
+    "unique_indexed_bodies": 10993
   }
 }

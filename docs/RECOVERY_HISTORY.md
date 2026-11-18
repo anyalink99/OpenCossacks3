@@ -1,5 +1,9 @@
 # История восстановления
 
+18 ноября 2026. Банк наблюдений связал исторические отказы кнопок с одним
+унаследованным вызовом TControl.Click. Два свободных тела сверены с новой
+компиляцией и установлены в основной Pascal-проект. [Результаты партии](../decomp/experiments/vcl-click-20261118/README.md).
+
 18 ноября 2026, локально: три связанные группы action clients/routing/lifetime
 добавили15 тел /718 байт (433 indexed,285 outside-index). Общий carrier, реальные
 layout/ABI и независимые entry/ownership proofs прошли. FreeNotification добавлен
