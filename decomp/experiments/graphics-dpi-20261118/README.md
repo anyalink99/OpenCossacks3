@@ -19,6 +19,9 @@ VA break ties. This heuristic currently recognizes direct calls through import
 thunks followed by the x86 A3 instruction within an archived candidate.
 Further dependencies, runtime aliases and claims made after sync require independent checks.
 
+To inspect remaining dependencies of the ranked families before compiling and compare
+the ranking with selection by bytes, use the [dependency preview and historical replay](../precompile-ranking-20261118/README.md).
+
 ## Forecast and outcome
 
 Before the claim and compilation, Graphics ranked first among 47 eligible
