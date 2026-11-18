@@ -1,0 +1,27 @@
+{
+  "carrier": "official-vcl-142",
+  "families": [
+    {
+      "unit": "Forms",
+      "module": "forms-hints-20261118",
+      "inventory_sha256": "de29d1f91b25cb6cde522b7c316a3a14d9d6b8de9a5b20eb954710172b548109",
+      "proof_sha256": "ca5f5d1b666756c6daf6a2dd3d639929f34ba786ac78100eced53dea96b836d7",
+      "profiles": {
+        "Forms.HintGetMsgHook": "ordinary",
+        "Forms.HookHintHooks": "ordinary",
+        "Forms.UnhookHintHooks": "ordinary"
+      }
+    },
+    {
+      "unit": "Graphics",
+      "module": "graphics-dpi-20261118",
+      "inventory_sha256": "079ac972135b15593c5acc4bfa33864aae42f7f87b5ecacf83ac7ef57f392214",
+      "proof_sha256": "5e318ef907246877b6428817dd353d8ae1e2fa805f070b2c76bbea0d575b3267",
+      "profiles": {
+        "Graphics.TFont.Create": "constructor",
+        "Graphics.InitScreenLogPixels": "ordinary",
+        "Graphics.InitDefFontData": "ordinary"
+      }
+    }
+  ]
+}
