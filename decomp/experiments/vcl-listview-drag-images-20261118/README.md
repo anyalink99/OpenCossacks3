@@ -16,9 +16,10 @@ the two internal finally entries. All seven installed bodies replay exactly.
 GDI and common-control operations are bound by their DLL imports. The native
 `TBitmap.SetHandle` boundary has a verified `HBITMAP` signature, class width,
 import identity and matching instruction shape. Its palette state and Delphi
-except handling remain to be recovered. Image-list creation remains a native
-dependency of the accepted handle getter. Those routines receive zero new
-source credit in this layer.
+except handling remain to be recovered. The accepted handle getter now reaches
+the [Pascal image-list construction layer](../imagelist-construction-20261118/README.md).
+The retained bitmap setter and previously counted methods receive zero
+additional source credit here.
 
 Run `python decomp/experiments/vcl-listview-drag-images-20261118/verify.py` to
 recompile and verify the methods. The [editable build instructions](../../recovered/README.md)

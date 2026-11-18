@@ -17,11 +17,13 @@ The view-origin and count methods use the accepted `CommCtrl` operations directl
 The proof pairs `GetViewOrigin` with the two calls in `DrawWorkAreas`, with an
 eight-byte `TPoint` result. The relocated `GetSelCount` VMT slot ties the count
 getter to `ListView_GetSelectedCount`. The verifier also checks the complete
-retained `InvalidPoint(const At: TSmallPoint)` overload
-and the parent `WMContextMenu` selector. Image-list creation remains at the
-native `CreateImageList` boundary. Its mask table and exception resource
-descriptor still require verification for installation. The display lookup table
-and retained boundaries receive zero new source credit.
+`InvalidPoint(const At: TSmallPoint)` overload and the parent `WMContextMenu`
+selector. Those boundaries have since been recovered in the [Classes geometry](../classes-geometry-20261118/README.md)
+and [context dispatch](../vcl-context-dispatch-20261118/README.md) layers. The
+[image-list construction layer](../imagelist-construction-20261118/README.md)
+supplies `CreateImageList` with a verified mask table and exception resource
+descriptor. The display lookup table and the previously counted methods receive
+zero additional source credit here.
 
 `proof-semantic.json` is the active report. `proof.json` and its original carrier
 preserve the initial byte proof at `64585866` for audit. The new proof corrects
