@@ -19,6 +19,7 @@
     "decomp/experiments/action-dispatch-20261117/proof.json": "decomp/experiments/action-dispatch-20261117/validate.py",
     "decomp/experiments/action-family-20261118/proof.json": "decomp/experiments/action-family-acceptance-20261118/verify.py",
     "decomp/experiments/action-link-20261118/proof.json": "decomp/experiments/action-link-20261118/verify.py",
+    "decomp/experiments/action-routing-20261118/proof.json": "decomp/experiments/action-routing-20261118/verify.py",
     "decomp/experiments/archive-loaders-70/edit-demo.json": "decomp/experiments/archive-loaders-70/edit_demo.py",
     "decomp/experiments/archive-loaders-70/proof.json": "decomp/experiments/archive-loaders-70/verify.py",
     "decomp/experiments/asset-libraries-83/edit-demo.json": "decomp/experiments/asset-libraries-83/edit_demo.py",
@@ -352,6 +353,7 @@
     "decomp/experiments/action-dispatch-20261117/proof.json",
     "decomp/experiments/action-family-20261118/proof.json",
     "decomp/experiments/action-link-20261118/proof.json",
+    "decomp/experiments/action-routing-20261118/proof.json",
     "decomp/experiments/archive-loaders-70/edit-demo.json",
     "decomp/experiments/archive-loaders-70/proof.json",
     "decomp/experiments/asset-libraries-83/edit-demo.json",
@@ -24434,6 +24436,34 @@
       "va": 4652100
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-routing-20261118/proof.json",
+        "recovered/project.json:set320"
+      ],
+      "ranges": [
+        [
+          4652144,
+          4652229
+        ]
+      ],
+      "va": 4652144
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-routing-20261118/proof.json",
+        "recovered/project.json:set320"
+      ],
+      "ranges": [
+        [
+          4652232,
+          4652317
+        ]
+      ],
+      "va": 4652232
+    },
+    {
       "indexed_ranges": [
         [
           4652580,
@@ -24584,6 +24614,34 @@
         ]
       ],
       "va": 4652956
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-routing-20261118/proof.json",
+        "recovered/project.json:set320"
+      ],
+      "ranges": [
+        [
+          4653096,
+          4653125
+        ]
+      ],
+      "va": 4653096
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-routing-20261118/proof.json",
+        "recovered/project.json:set320"
+      ],
+      "ranges": [
+        [
+          4653128,
+          4653157
+        ]
+      ],
+      "va": 4653128
     },
     {
       "indexed_ranges": [
@@ -25006,6 +25064,20 @@
         ]
       ],
       "va": 4655136
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-routing-20261118/proof.json",
+        "recovered/project.json:set320"
+      ],
+      "ranges": [
+        [
+          4655348,
+          4655444
+        ]
+      ],
+      "va": 4655348
     },
     {
       "indexed_ranges": [
@@ -210367,10 +210439,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.473584189282334,
-    "full_proved_bytes": 1143554,
+    "full_proved_bytes": 1143878,
     "indexed_bytes": 1123180,
-    "outside_index_bytes": 20374,
-    "unique_bodies": 11085,
+    "outside_index_bytes": 20698,
+    "unique_bodies": 11090,
     "unique_indexed_bodies": 10995
   }
 }
