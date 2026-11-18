@@ -1,0 +1,183 @@
+{
+  "archive": "proof-lbg8ng4r",
+  "observations": {
+    "compiled_base_bytes": 84,
+    "native_base_bytes": 84,
+    "compiled_fixture_bytes": 88,
+    "refused_fixture_expectation": 84,
+    "reproduces_size_refusal": true,
+    "methods": {
+      "Classes.TBasicAction.Execute": {
+        "event": "OnExecute",
+        "fields": {
+          "dll": {
+            "type": "TNotifyEvent",
+            "getter": "0xff000040",
+            "offset": 64
+          },
+          "native": {
+            "type": "TNotifyEvent",
+            "getter": "0xff000040",
+            "offset": 64
+          }
+        },
+        "compiled_va": "0x416394",
+        "native_va": "0x42edac",
+        "sender_writes": [
+          {
+            "offset": 10,
+            "asm": "mov edx, eax"
+          }
+        ],
+        "instructions": [
+          {
+            "offset": 0,
+            "asm": "push ebx"
+          },
+          {
+            "offset": 1,
+            "asm": "cmp word ptr [eax + 0x42], 0"
+          },
+          {
+            "offset": 6,
+            "asm": "je 0x4163aa"
+          },
+          {
+            "offset": 8,
+            "asm": "mov ebx, eax"
+          },
+          {
+            "offset": 10,
+            "asm": "mov edx, eax"
+          },
+          {
+            "offset": 12,
+            "asm": "mov eax, dword ptr [ebx + 0x44]"
+          },
+          {
+            "offset": 15,
+            "asm": "call dword ptr [ebx + 0x40]"
+          },
+          {
+            "offset": 18,
+            "asm": "mov al, 1"
+          },
+          {
+            "offset": 20,
+            "asm": "pop ebx"
+          },
+          {
+            "offset": 21,
+            "asm": "ret"
+          },
+          {
+            "offset": 22,
+            "asm": "xor eax, eax"
+          },
+          {
+            "offset": 24,
+            "asm": "pop ebx"
+          },
+          {
+            "offset": 25,
+            "asm": "ret"
+          }
+        ]
+      },
+      "Classes.TBasicAction.Update": {
+        "event": "OnUpdate",
+        "fields": {
+          "dll": {
+            "type": "TNotifyEvent",
+            "getter": "0xff000048",
+            "offset": 72
+          },
+          "native": {
+            "type": "TNotifyEvent",
+            "getter": "0xff000048",
+            "offset": 72
+          }
+        },
+        "compiled_va": "0x4163b0",
+        "native_va": "0x42edc8",
+        "sender_writes": [
+          {
+            "offset": 10,
+            "asm": "mov edx, eax"
+          }
+        ],
+        "instructions": [
+          {
+            "offset": 0,
+            "asm": "push ebx"
+          },
+          {
+            "offset": 1,
+            "asm": "cmp word ptr [eax + 0x4a], 0"
+          },
+          {
+            "offset": 6,
+            "asm": "je 0x4163c6"
+          },
+          {
+            "offset": 8,
+            "asm": "mov ebx, eax"
+          },
+          {
+            "offset": 10,
+            "asm": "mov edx, eax"
+          },
+          {
+            "offset": 12,
+            "asm": "mov eax, dword ptr [ebx + 0x4c]"
+          },
+          {
+            "offset": 15,
+            "asm": "call dword ptr [ebx + 0x48]"
+          },
+          {
+            "offset": 18,
+            "asm": "mov al, 1"
+          },
+          {
+            "offset": 20,
+            "asm": "pop ebx"
+          },
+          {
+            "offset": 21,
+            "asm": "ret"
+          },
+          {
+            "offset": 22,
+            "asm": "xor eax, eax"
+          },
+          {
+            "offset": 24,
+            "asm": "pop ebx"
+          },
+          {
+            "offset": 25,
+            "asm": "ret"
+          }
+        ]
+      }
+    }
+  },
+  "profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "toolchain_sha256": "346846264d01046a6a525908a27881793487ff4b8b2589cb60b4b768eb10e958",
+  "sources": {
+    "pascal-action-dispatch/ActionDispatch.dpr": "350dc9697881adb6aceabd70d6c47f50e37b40754669f9038dc58835ec792296",
+    "pascal-fast-classes-103/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+  },
+  "dll_sha256": "23b5c5f2f0f967991e8cdc3335582778d74dfb98b2c275898e69c6e958d9c909",
+  "map_sha256": "fc3eb21e91a8a32cde06116bec40cad54e05d34e26523da89be6c986b378d59d",
+  "source_credit": 0,
+  "full_proof_sha256": "7d63071e6e2c500f12bc5a023ee311d4c01f3f198e6c305d74db119c9daa35cd",
+  "bodies": 2,
+  "bytes": 52,
+  "avoidable_compiler_runs": [
+    "1a2ac43bbba7a325"
+  ],
+  "compiler_launches": 0,
+  "blocked_process_attempts": 0
+}

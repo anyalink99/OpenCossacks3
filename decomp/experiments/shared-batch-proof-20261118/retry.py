@@ -185,7 +185,10 @@ def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launche
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ['dispatch-layout']:
+        from dispatch_layout import main as dispatch_retry
+        return dispatch_retry(sys.argv[2:])
+    parser = argparse.ArgumentParser(description=__doc__, epilog='For the archived ActionDispatch layout retry, use dispatch-layout --help.')
     parser.add_argument('run_id',help='Directory ID printed by run.py')
     parser.add_argument('--receipt',required=True,help='SHA256 printed by the completed producer invocation')
     parser.add_argument('--scenario',default='missing')

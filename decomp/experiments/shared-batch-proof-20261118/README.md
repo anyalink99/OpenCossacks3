@@ -115,6 +115,27 @@ python "$tool/test_call_bindings.py" --saved
 
 ## Measured retries on the merged carrier
 
+### ActionDispatch fixture refusal (roadmap 1, 4 and 11)
+
+On probe 2 the DLL and native image both give an 84-byte TBasicAction. The compiler gives its test descendant TActionLayout 88 bytes. OnExecute and OnUpdate are TNotifyEvent properties at offsets 64 and 72. Both compiled methods move EAX into EDX to pass Sender. The diagnostic reads the VMTs, RTTI, MAP and complete method instructions before running the corrected assertions.
+
+Run these from the repository root with the recovery Python. Set `$archives` to the original local ActionDispatch experiment directory or to a directory of exact archived copies.
+
+```powershell
+$tool = 'decomp/experiments/shared-batch-proof-20261118'
+$archives = '.local/dispatch-layout-replay'
+python "$tool/retry.py" dispatch-layout --archives $archives --inspect-only
+python "$tool/retry.py" dispatch-layout --archives $archives --replay-only
+python "$tool/retry.py" dispatch-layout --archives $archives
+python "$tool/test_dispatch_layout.py" --archives $archives
+```
+
+Inspection and strict replay need only the second local archive. The historical comparison also checks the first failed compiler log, both compiled carriers, the separate third proof and the run journal. The original journal and summary identify the runs and archive names. Their per-file inventories were empty. The [archive fingerprints](dispatch-layout-inputs.json) were taken during this retrospective inspection. Original compiler-log times fall within the three recorded invocations. The archive records do not capture the full historical process environment.
+
+The verifier checks the archived Pascal inputs, pinned compiler, libraries and support files, native image and original acceptance helpers. It substitutes the saved DLL and MAP only at the compilation step. The frozen producer then runs its source, layout, ABI, CFG, relocation, byte replay and ownership checks, and compares the installed layer. A process guard forbids child launches. [The replay](dispatch-layout-results.json) reproduced the complete serialized proof for both methods (52 bytes). Journal invocation `1a2ac43bbba7a325` therefore needed proof work but could skip its Delphi compilation. The journal's 15.68 seconds cover the entire invocation. The first probe's path failure belongs to the existing preparation preflight.
+
+### Forms and Graphics
+
 For a single link refusal with one recorded MAP operand the scenario is sufficient:
 
 ```powershell
