@@ -1,5 +1,9 @@
 # История восстановления
 
+18 ноября 2026, локально: [родительские методы TContainedAction](../decomp/experiments/contained-action-parenting-20261118/README.md)
+добавили 72 исходных байта вне исторического индекса. Границы подтверждены
+по динамическим слотам, полным CFG и проверке пересечений.
+
 18 ноября 2026, локально: [TContainedAction.ReadState](../decomp/experiments/contained-action-streaming-20261118/README.md)
 добавил 49 уникальных исходных байт. Метод подключает потоковую загрузку действия
 к существующим `TComponent.ReadState` и `TContainedAction.SetActionList`.

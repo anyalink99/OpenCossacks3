@@ -44,6 +44,7 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
+    "decomp/experiments/contained-action-parenting-20261118/proof.json": "decomp/experiments/contained-action-parenting-20261118/verify.py",
     "decomp/experiments/contained-action-streaming-20261118/proof.json": "decomp/experiments/contained-action-streaming-20261118/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
@@ -376,6 +377,7 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
+    "decomp/experiments/contained-action-parenting-20261118/proof.json",
     "decomp/experiments/contained-action-streaming-20261118/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
@@ -24333,6 +24335,34 @@
       "va": 4651832
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/contained-action-parenting-20261118/proof.json",
+        "recovered/project.json:set319"
+      ],
+      "ranges": [
+        [
+          4651860,
+          4651876
+        ]
+      ],
+      "va": 4651860
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/contained-action-parenting-20261118/proof.json",
+        "recovered/project.json:set319"
+      ],
+      "ranges": [
+        [
+          4651876,
+          4651891
+        ]
+      ],
+      "va": 4651876
+    },
+    {
       "indexed_ranges": [
         [
           4651892,
@@ -24388,6 +24418,20 @@
         ]
       ],
       "va": 4652060
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/contained-action-parenting-20261118/proof.json",
+        "recovered/project.json:set319"
+      ],
+      "ranges": [
+        [
+          4652100,
+          4652141
+        ]
+      ],
+      "va": 4652100
     },
     {
       "indexed_ranges": [
@@ -210323,10 +210367,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.473584189282334,
-    "full_proved_bytes": 1143482,
+    "full_proved_bytes": 1143554,
     "indexed_bytes": 1123180,
-    "outside_index_bytes": 20302,
-    "unique_bodies": 11082,
+    "outside_index_bytes": 20374,
+    "unique_bodies": 11085,
     "unique_indexed_bodies": 10995
   }
 }

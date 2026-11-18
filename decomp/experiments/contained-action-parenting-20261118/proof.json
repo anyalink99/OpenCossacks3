@@ -1,0 +1,741 @@
+{
+  "abi": {
+    "action_list_offset": 92,
+    "class_vmts": {
+      "TBasicAction": [
+        4269400,
+        4339156
+      ],
+      "TComponent": [
+        4268920,
+        4338676
+      ],
+      "TContainedAction": [
+        4495820,
+        4649204
+      ],
+      "TCustomActionList": [
+        4496264,
+        4649648
+      ]
+    },
+    "component_state_offset": 28,
+    "convention": "Delphi register",
+    "loading_mask": 1
+  },
+  "full_native_bytes": 72,
+  "functions": [
+    {
+      "code": "8b505c85d274038bc2c3e80df4fcffc3",
+      "compiled_finally_handlers": [
+        4208720
+      ],
+      "compiled_sha256": "1e7a61d7d33e09df62bbb0f48977aadb56c27d4c9685f1b7ae14855e9c305efc",
+      "compiled_va": 4498476,
+      "graph": {
+        "MAP_upper": 4498492,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4498486,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4298824,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 16
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        5,
+        1
+      ],
+      "loaded_native_intervals": [
+        [
+          4651860,
+          4651876
+        ]
+      ],
+      "map_symbol": "ActnList.TContainedAction.GetParentComponent",
+      "name": "TContainedAction.GetParentComponent",
+      "native": "8b505c85d274038bc2c3e88decfbffc3",
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 4651876,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4651870,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4384752,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 16
+      },
+      "native_sha256": "5a86f58d720fbaf2b212b3be52d749c9392bcaa42ae32d5550a7fe474e5504b2",
+      "outside_index_bytes": 16,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4498486,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03",
+          "native_target": 4651870,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4298824,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8decfbff",
+          "native_target": 4384752,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "receiver_vmt": 4649204,
+      "selector": -14,
+      "sha256": "5a86f58d720fbaf2b212b3be52d749c9392bcaa42ae32d5550a7fe474e5504b2",
+      "size": 16,
+      "status": "full_pascal_exact",
+      "symbol": "ActnList.TContainedAction.GetParentComponent",
+      "va": 4651860
+    },
+    {
+      "code": "83785c007403b001c3e8cef3fcffc3",
+      "compiled_finally_handlers": [
+        4208720
+      ],
+      "compiled_sha256": "89083471206731b30767be52adf2cbed08cd5da98260dfb2121c56b6260e1f0b",
+      "compiled_va": 4498492,
+      "graph": {
+        "MAP_upper": 4498508,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4498501,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4298776,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 15
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        4,
+        2,
+        2,
+        1,
+        5,
+        1
+      ],
+      "loaded_native_intervals": [
+        [
+          4651876,
+          4651891
+        ]
+      ],
+      "map_symbol": "ActnList.TContainedAction.HasParent",
+      "name": "TContainedAction.HasParent",
+      "native": "83785c007403b001c3e84eecfbffc3",
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 4651891,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4651885,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4384704,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 15
+      },
+      "native_sha256": "e3724c2ccacd43d44b7d205ec374c6d5d270074b5b4bee16ffb2959a327cbac2",
+      "outside_index_bytes": 15,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4498501,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03",
+          "native_target": 4651885,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4298776,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "4eecfbff",
+          "native_target": 4384704,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "receiver_vmt": 4649204,
+      "selector": -15,
+      "sha256": "e3724c2ccacd43d44b7d205ec374c6d5d270074b5b4bee16ffb2959a327cbac2",
+      "size": 15,
+      "status": "full_pascal_exact",
+      "symbol": "ActnList.TContainedAction.HasParent",
+      "va": 4651876
+    },
+    {
+      "code": "53568bf28bd8f6431c01751a8bc68b153c9b4400e8538dfbff84c074098bd68bc3e8b2ffffff5e5bc3",
+      "compiled_finally_handlers": [
+        4208720
+      ],
+      "compiled_sha256": "97246796aab09d1363086828e8c58a6305b2d891dcbecddbac1a8c6f4c0ce5f7",
+      "compiled_va": 4498716,
+      "graph": {
+        "MAP_upper": 4498760,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4498754,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 16,
+            "read_width": 4,
+            "relative": false,
+            "target": 4496188,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207240,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4498754,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 4498676,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            5
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 41
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "loaded_native_intervals": [
+        [
+          4652100,
+          4652141
+        ]
+      ],
+      "map_symbol": "ActnList.TContainedAction.SetParentComponent",
+      "name": "TContainedAction.SetParentComponent",
+      "native": "53568bf28bd8f6431c01751a8bc68b1564f24600e8af4af9ff84c074098bd68bc3e8b2ffffff5e5bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 4652141,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4652138,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 16,
+            "read_width": 4,
+            "relative": false,
+            "target": 4649572,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212492,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4652138,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 4652060,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            5
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 41
+      },
+      "native_sha256": "6f21bc9454635744aac06d5f66b881f0efea188b26e36400af2eaa9ab8b022ad",
+      "outside_index_bytes": 41,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4498754,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1a",
+          "native_target": 4652138,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4496188,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "64f24600",
+          "native_target": 4649572,
+          "offset": 16,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207240,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "af4af9ff",
+          "native_target": 4212492,
+          "offset": 21,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4498754,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 4652138,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4498676,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b2ffffff",
+          "native_target": 4652060,
+          "offset": 34,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "receiver_vmt": 4649204,
+      "selector": -8,
+      "sha256": "6f21bc9454635744aac06d5f66b881f0efea188b26e36400af2eaa9ab8b022ad",
+      "size": 41,
+      "status": "full_pascal_exact",
+      "symbol": "ActnList.TContainedAction.SetParentComponent",
+      "va": 4652100
+    }
+  ],
+  "indexed_bytes": 0,
+  "matched_count": 3,
+  "module": "contained-action-parenting",
+  "outside_index_bytes": 72,
+  "runtime_tested": false,
+  "schema": 1,
+  "source_edit_completed": false
+}
