@@ -41,14 +41,14 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
         before = process.preflight.run(ROOT, base, head, state, timings)
-        process.command([sys.executable, str(HERE/'baseline.py'), '--cache', str(cache),
-                         '--workers', str(workers), '--nonce', nonce],
-                        ROOT, logs/'baseline.log', timings, 'canonical_whole_exe')
         actual = []
         if before['audit']['new']:
             with timings.span('new_proofs'):
                 pool = process.Workers(ROOT, state, head, base, timings, mode, resume)
                 actual = pool.run(before['audit']['new'], workers, nonce)
+        process.command([sys.executable, str(HERE/'baseline.py'), '--cache', str(cache),
+                         '--workers', str(workers), '--nonce', nonce],
+                        ROOT, logs/'baseline.log', timings, 'canonical_whole_exe')
         tests.extend(test(script) for script in suites if script not in EARLY)
         evidence = json.loads((ROOT/'.local/baseline95/current.json').read_bytes())
         audit = before['audit']
