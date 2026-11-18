@@ -22,6 +22,11 @@ Codex CLI работает с установленными локальными 
 
 ## Продуктивность восстановления
 
+Для списка отказов VCL142 используйте `python tools/recovery.py review-refusals --list names.txt`.
+Команда группирует общие привязки и показывает следующую проверку для каждого тела.
+Опция `--replay` запускает совместимый строгий verifier на сохранённых DLL/MAP.
+Примеры возобновления и сравнение рейтингов приведены в [описании пакетной диагностики](decomp/experiments/precompile-ranking-20261118/README.md#batch-review-through-the-recovery-cli).
+
 Для отбора одной или нескольких функций используйте [банк наблюдений](decomp/experiments/recovery-knowledge/README.md).
 `tools/recovery_knowledge.py --candidate VA [VA ...]` дополняет обычные карточки
 каталога принятыми аналогами и отложенными попытками. Там же описаны поиск

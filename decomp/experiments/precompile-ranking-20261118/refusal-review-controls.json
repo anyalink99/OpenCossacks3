@@ -1,0 +1,33 @@
+{
+  "compatible_carrier_rows": 18,
+  "missing_symbol_isolated": 1,
+  "partial_resume_control": {
+    "first_status": "partial",
+    "refused": "Graphics.TFont.Create",
+    "reused": "Forms.HintGetMsgHook",
+    "verified_after_correction": [
+      "Graphics.TFont.Create"
+    ],
+    "compiler_launches": 0
+  },
+  "ownership_conflict": "Graphics.TCanvas.Ellipse",
+  "partial_scenario_replayed": [
+    "Forms.HintGetMsgHook"
+  ],
+  "partial_scenario_reused": [
+    "Forms.HookHintHooks",
+    "Forms.UnhookHintHooks",
+    "Graphics.TFont.Create",
+    "Graphics.InitScreenLogPixels"
+  ],
+  "resumed_verified_now": [],
+  "resume_preserved_bodies": 5,
+  "context_control": {
+    "status": "context changed",
+    "reason": "Compilation or proof environment differs: compiler_environment_sha256",
+    "action": "restore the producer build context or rebuild the affected carrier",
+    "compiler_launches": 0
+  },
+  "invalid_receipt_refused": true,
+  "compiler_launches": 0
+}

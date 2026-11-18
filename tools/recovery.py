@@ -58,6 +58,15 @@ def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default='origin');ap.add_argument('--main',default='main')
     commands=ap.add_subparsers(dest='action',required=True)
     commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
+    review=commands.add_parser('review-refusals',help='Rank archived VCL142 refusals and replay supported bodies')
+    review.add_argument('--symbol',action='append')
+    review.add_argument('--list',type=Path,help='Text file with one qualified symbol per line')
+    review.add_argument('--snapshot',choices=('current','click','setdown','forms','graphics'),default='current')
+    review.add_argument('--run-id',default='e1198ed549fb42b58bd01f2d676df905')
+    review.add_argument('--receipt',default='d3296685ed3ac855713ff3f33babce71c64a13bd26fe4986c6435274489ad6b1')
+    review.add_argument('--replay',action='store_true',help='Run the compatible strict verifiers on the saved carrier')
+    review.add_argument('--resume',help='SHA256 of a prior strict replay state')
+    review.add_argument('--from-scenario',help='Reuse successful siblings from this authenticated producer scenario')
     catalog=commands.add_parser('catalog',help='Search the read-only native discovery catalog')
     catalog.add_argument('--name');catalog.add_argument('--va');catalog.add_argument('--status');catalog.add_argument('--limit',type=int);catalog.add_argument('--all',action='store_true');catalog.add_argument('--regions',action='store_true')
     catalog.add_argument('--evidence',action='store_true');catalog.add_argument('--attempt-report',action='append',default=[]);catalog.add_argument('--journal',action='append',default=[])
@@ -99,6 +108,11 @@ def main(argv=None):
     if args.action!='setup'and core and Path(core).resolve()!=Path(sys.executable).resolve():
         if not Path(core).exists():raise Refusal('python_environment_missing','Configured core venv disappeared; rerun setup')
         return subprocess.run([core,str(Path(__file__).resolve()),*(sys.argv[1:]if argv is None else argv)]).returncode
+    if args.action=='review-refusals':
+        if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
+        sys.path.insert(0,str(root/'decomp/experiments/precompile-ranking-20261118'))
+        from refusal_review import main as review_refusals
+        return review_refusals(args)
     if args.action=='diagnose':
         import proof_diagnostics
         options=['--attempt' if args.attempt else '--report',args.attempt or args.report,'--va',args.va,'--format',args.format]

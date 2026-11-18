@@ -56,16 +56,23 @@ def requested_cases(symbols):
     return cases
 
 
-def inspect_carrier(cohort, plan):
-    receipt = json.loads(read_pinned(RUN / 'run.json', RECEIPT))
+def inspect_carrier(cohort, plan, *, run=RUN, receipt_hash=RECEIPT, analyze=None, native_data=None):
+    receipt = json.loads(read_pinned(run / 'run.json', receipt_hash))
     checked(receipt['pins']['binary_sha256'] == cohort['binary'], 'Receipt targets different image')
     def artifact(extension):
         (path, digest), = [(p,h) for p,h in receipt['artifacts'].items() if p.endswith(extension)]
-        return read_pinned(RUN / path, digest)
+        file = (run/path).resolve()
+        file.relative_to(run.resolve())
+        return read_pinned(file, digest)
     built = load_pe(artifact('.dll'))
-    native = load_pe(read_pinned(ROOT / 'decomp/game/cossacks.exe', cohort['binary']))
+    if native_data is None:
+        native_data = read_pinned(ROOT / 'decomp/game/cossacks.exe', cohort['binary'])
+    checked(sha(native_data)==cohort['binary'],'Native image changed')
+    native = load_pe(native_data)
     by_address = defaultdict(set)
-    for row in map_entries(artifact('.map').decode(receipt['compilation_context']['map_encoding']), built):
+    map_text = artifact('.map').decode(receipt['compilation_context']['map_encoding'])
+    entries = map_entries(map_text,built)
+    for row in entries:
         by_address[row['address']].add(row['symbol'])
     built_import, native_import = import_thunks(built), import_thunks(native)
     def import_name(identity):
@@ -85,8 +92,13 @@ def inspect_carrier(cohort, plan):
         checked((row['symbol'],row['size'],row['hits'][0]['va']) ==
                 (item['symbol'],item['size'],item['va']), 'Plan differs from archive')
         entry = row['compiled_va']
-        compiled = sites(built, entry, item['size'], item['kind'], item['compiled'])
-        original = sites(native, item['va'], item['size'], item['kind'], item['native'])
+        try:
+            compiled = sites(built, entry, item['size'], item['kind'], item['compiled'])
+            original = sites(native, item['va'], item['size'], item['kind'], item['native'])
+        except ValueError as exc:
+            checks.append(dict(compiled_entry=entry,body_map_names=sorted(by_address[entry]),all_sites_aligned=False,
+                               body_in_map=False,decode_error=str(exc),matched_offsets=[]))
+            continue
         common = sorted(offset for offset in compiled.keys() & original.keys() if compiled[offset] == original[offset])
         record = dict(compiled_entry=entry, body_map_names=sorted(by_address[entry]),
                       compiled_offsets=sorted(compiled), native_offsets=sorted(original), matched_offsets=common)
@@ -107,8 +119,11 @@ def inspect_carrier(cohort, plan):
                 record['next_check'] = 'Disambiguate the compiled target before proposing a native name'
         checks.append(record)
     stats = target_info.cache_info()
-    return checks, dict(cases_queried=stats.hits+stats.misses, distinct_target_queries=stats.misses,
-                        repeated_queries_reused=stats.hits), native
+    queries = dict(cases_queried=stats.hits+stats.misses, distinct_target_queries=stats.misses,
+                   repeated_queries_reused=stats.hits)
+    if analyze is not None:
+        analyze(checks,entries,map_text,built,native,receipt,archive)
+    return checks, queries, native
 
 
 def benchmark(cohort, plan):

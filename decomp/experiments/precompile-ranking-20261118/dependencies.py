@@ -25,7 +25,7 @@ def aligned_refs(compiled, native):
 
 
 class Evidence:
-    def __init__(self, snap):
+    def __init__(self, snap, pe=None):
         self.snap = snap
         self.directory = snap.path.rsplit('/',1)[0]
         self.proof = self.directory+'/proof.json'
@@ -36,7 +36,7 @@ class Evidence:
         self.source_cache = {}
         self.owners = {r['va']:r for r in snap.local['functions']}
         self.inputs['decomp/game/cossacks.exe'] = snap.local['binary_sha256']
-        self.pe = selector.x.old.load_pe(snap.image)
+        self.pe = pe if pe is not None else selector.x.old.load_pe(snap.image)
         official = json.loads(self.load(self.proof))
         checked(official['pins']['binary_sha256']==snap.local['binary_sha256'],'Carrier target differs')
         self.sources = official['sources']

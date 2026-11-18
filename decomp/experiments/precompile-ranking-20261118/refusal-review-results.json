@@ -1,0 +1,1500 @@
+{
+  "cohort": "590e9e9d3d26ee82c845807d7048e2312243c564819ffa9f055bfef6ad74d43d",
+  "cutoff": "5574e6d2674920b7047c7f769743734eb20d7551",
+  "observation": "c25a18471e104f26296e2cdbdccd588e110aa68c",
+  "snapshot": {
+    "head": "5574e6d2674920b7047c7f769743734eb20d7551",
+    "coordination": "1809d7a4bd3f90dbbfa0dba56f917b50c94a5f3b",
+    "remote_main": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+    "archive": "decomp/experiments/official-vcl-142/excluded.json"
+  },
+  "families": [
+    {
+      "kind": "relative_branch",
+      "compiled": 4836476,
+      "native": 4765520,
+      "consumers": [
+        "Controls.TWinControl.ChangeScale"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 170,
+      "witnessed": 1,
+      "named": 1,
+      "named_bytes": 170
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4931712,
+      "native": 6185724,
+      "consumers": [
+        "Mask.TCustomMaskEdit.SetEditText"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 104,
+      "witnessed": 1,
+      "named": 1,
+      "named_bytes": 104
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4368620,
+      "native": 4421592,
+      "consumers": [
+        "Buttons.TButtonGlyph.GlyphChanged"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 46,
+      "witnessed": 1,
+      "named": 1,
+      "named_bytes": 46
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4842984,
+      "native": 4771960,
+      "consumers": [
+        "Buttons.TSpeedButton.Click",
+        "ComCtrls.TToolButton.Click"
+      ],
+      "single_remaining_named": 2,
+      "total_bytes": 12,
+      "witnessed": 0,
+      "named": 2,
+      "named_bytes": 12
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5008144,
+      "native": 9437168,
+      "consumers": [
+        "ComCtrls.ToolMenuGetMsgHook"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 724,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 724
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4247356,
+      "native": 4267796,
+      "consumers": [
+        "SysUtils.GetFormatSettings"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 715,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 715
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4924092,
+      "native": 6180376,
+      "consumers": [
+        "MaskUtils.PadInputLiterals"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 454,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 454
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4347640,
+      "native": 4399444,
+      "consumers": [
+        "Buttons.TButtonGlyph.DrawButtonText"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 222,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 222
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4227996,
+      "native": 4244640,
+      "consumers": [
+        "StdCtrls.TMemoStrings.SetTextStr"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 201,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 201
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5008192,
+      "native": 9437212,
+      "consumers": [
+        "WinHelpViewer.TWinHelpViewer.HelpFile"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 195,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 195
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5007644,
+      "native": 9436632,
+      "consumers": [
+        "MultiMon.InitAnApi"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 191,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 191
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5007508,
+      "native": 9436496,
+      "consumers": [
+        "Graphics.SystemPaletteOverride"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 149,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 149
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4346888,
+      "native": 4398692,
+      "consumers": [
+        "ExtCtrls.Frame3D"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 95,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 95
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5007516,
+      "native": 9436504,
+      "consumers": [
+        "Graphics.InitDefFontData"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 95,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 95
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5000752,
+      "native": 9386480,
+      "consumers": [
+        "ComCtrls.TToolButton.SetDown"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 94,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 94
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5008312,
+      "native": 9437364,
+      "consumers": [
+        "Controls.RegisterDockSite"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 93,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 93
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4204892,
+      "native": 4207596,
+      "consumers": [
+        "Windows.CreateWindow"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 85,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 85
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5007684,
+      "native": 9436672,
+      "consumers": [
+        "HelpIntfs.GetHelpSystem"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 70,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 70
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4300172,
+      "native": 4348884,
+      "consumers": [
+        "ComCtrls.TListColumns.Create"
+      ],
+      "single_remaining_named": 1,
+      "total_bytes": 66,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 66
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5007996,
+      "native": 9436984,
+      "consumers": [
+        "Dialogs.TCommonDialog.MessageHook"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 40,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 40
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4383152,
+      "native": 4437008,
+      "consumers": [
+        "Forms.TApplication.ValidateHelpSystem"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 38,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 38
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4753924,
+      "native": 4647220,
+      "consumers": [
+        "WinHelpViewer.TWinHelpViewer.InternalShutDown"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 37,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 37
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5008124,
+      "native": 9437148,
+      "consumers": [
+        "ComCtrls.GetComCtlVersion"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 30,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 30
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4394160,
+      "native": 4444272,
+      "consumers": [
+        "Themes.TThemeServices.UpdateThemes"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 26,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 26
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4904868,
+      "native": 4724652,
+      "consumers": [
+        "Menus.TMainMenu.Unmerge"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 26,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 26
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5007500,
+      "native": 9436488,
+      "consumers": [
+        "Classes.FreeObjectInstance"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 19,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 19
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4405212,
+      "native": 4451524,
+      "consumers": [
+        "ExtDlgs.TOpenPictureDialog.DoClose"
+      ],
+      "single_remaining_named": 1,
+      "total_bytes": 18,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 18
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4372432,
+      "native": 4425992,
+      "consumers": [
+        "Graphics.TBitmap.WriteData"
+      ],
+      "single_remaining_named": 1,
+      "total_bytes": 8,
+      "witnessed": 0,
+      "named": 1,
+      "named_bytes": 8
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4959804,
+      "native": 6213256,
+      "consumers": [
+        "Grids.ModifyPixelScrollBar"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 416,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4405564,
+      "native": 4451876,
+      "consumers": [
+        "Dialogs.TOpenDialog.WndProc"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 252,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 4998340,
+      "native": 9384440,
+      "consumers": [
+        "Classes.AllocateHWnd"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 173,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5002648,
+      "native": 9419928,
+      "consumers": [
+        "Grids.TCustomGrid.SetFixedCols"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 149,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5003756,
+      "native": 9424216,
+      "consumers": [
+        "ExtCtrls.TTimer.UpdateTimer"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 139,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5001164,
+      "native": 9386740,
+      "consumers": [
+        "StdCtrls.TCustomMemo.CreateParams"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 100,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5003764,
+      "native": 9424244,
+      "consumers": [
+        "Mask.TCustomMaskEdit.Create"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 77,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5002984,
+      "native": 9421172,
+      "consumers": [
+        "Menus.TMenuItem.GetItem"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 35,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "relative_branch",
+      "compiled": 4893956,
+      "native": 4713684,
+      "consumers": [
+        "ImgList.TCustomImageList.Draw"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 34,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5002484,
+      "native": 9419348,
+      "consumers": [
+        "MaskUtils.MaskIntlLiteralToChar"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 32,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    },
+    {
+      "kind": "image_memory",
+      "compiled": 5003692,
+      "native": 9423912,
+      "consumers": [
+        "Forms.TApplication.UnhookSynchronizeWakeup"
+      ],
+      "single_remaining_named": 0,
+      "total_bytes": 13,
+      "witnessed": 0,
+      "named": 0,
+      "named_bytes": 0
+    }
+  ],
+  "proof_inputs": {
+    "decomp/experiments/graphics-dpi-20261118/proof.json": "5e318ef907246877b6428817dd353d8ae1e2fa805f070b2c76bbea0d575b3267",
+    "decomp/experiments/vcl-click-20261118/proof.json": "e1c34b15e9cfef9bdc5617a7124c0b34959a79b7093711572ead89c9d445c951",
+    "decomp/experiments/vcl-setdown-20261118/proof.json": "2fec7e65ad212a53aba8036f8cac6ce32dd5ed5bf78de2da5d72d38f8d1d00a1",
+    "decomp/experiments/vcl-setdown-20261118/verify.py": "f24a436fad4dfaaf28e1ba1791a06c40fdeb6af988d300e019674182c3141c7d"
+  },
+  "orders": {
+    "bytes": [
+      "ComCtrls.ToolMenuGetMsgHook",
+      "SysUtils.GetFormatSettings",
+      "MaskUtils.PadInputLiterals",
+      "Grids.ModifyPixelScrollBar",
+      "Dialogs.TOpenDialog.WndProc",
+      "Buttons.TButtonGlyph.DrawButtonText",
+      "StdCtrls.TMemoStrings.SetTextStr",
+      "WinHelpViewer.TWinHelpViewer.HelpFile",
+      "MultiMon.InitAnApi",
+      "Classes.AllocateHWnd",
+      "Controls.TWinControl.ChangeScale",
+      "Graphics.SystemPaletteOverride",
+      "Grids.TCustomGrid.SetFixedCols",
+      "ExtCtrls.TTimer.UpdateTimer",
+      "Mask.TCustomMaskEdit.SetEditText",
+      "StdCtrls.TCustomMemo.CreateParams",
+      "Graphics.InitDefFontData",
+      "ExtCtrls.Frame3D",
+      "ComCtrls.TToolButton.SetDown",
+      "Controls.RegisterDockSite",
+      "Windows.CreateWindow",
+      "Mask.TCustomMaskEdit.Create",
+      "HelpIntfs.GetHelpSystem",
+      "ComCtrls.TListColumns.Create",
+      "Buttons.TButtonGlyph.GlyphChanged",
+      "Dialogs.TCommonDialog.MessageHook",
+      "Forms.TApplication.ValidateHelpSystem",
+      "WinHelpViewer.TWinHelpViewer.InternalShutDown",
+      "Menus.TMenuItem.GetItem",
+      "ImgList.TCustomImageList.Draw",
+      "MaskUtils.MaskIntlLiteralToChar",
+      "ComCtrls.GetComCtlVersion",
+      "Themes.TThemeServices.UpdateThemes",
+      "Menus.TMainMenu.Unmerge",
+      "Classes.FreeObjectInstance",
+      "ExtDlgs.TOpenPictureDialog.DoClose",
+      "Forms.TApplication.UnhookSynchronizeWakeup",
+      "Graphics.TBitmap.WriteData",
+      "Buttons.TSpeedButton.Click",
+      "ComCtrls.TToolButton.Click"
+    ],
+    "previous": [
+      "Forms.TApplication.UnhookSynchronizeWakeup",
+      "Graphics.InitDefFontData",
+      "Dialogs.TCommonDialog.MessageHook",
+      "Controls.RegisterDockSite",
+      "ComCtrls.TToolButton.SetDown",
+      "Mask.TCustomMaskEdit.Create",
+      "StdCtrls.TCustomMemo.CreateParams",
+      "ComCtrls.GetComCtlVersion",
+      "ComCtrls.ToolMenuGetMsgHook",
+      "SysUtils.GetFormatSettings",
+      "MaskUtils.PadInputLiterals",
+      "Grids.ModifyPixelScrollBar",
+      "Dialogs.TOpenDialog.WndProc",
+      "Buttons.TButtonGlyph.DrawButtonText",
+      "StdCtrls.TMemoStrings.SetTextStr",
+      "WinHelpViewer.TWinHelpViewer.HelpFile",
+      "MultiMon.InitAnApi",
+      "Classes.AllocateHWnd",
+      "Controls.TWinControl.ChangeScale",
+      "Graphics.SystemPaletteOverride",
+      "Grids.TCustomGrid.SetFixedCols",
+      "ExtCtrls.TTimer.UpdateTimer",
+      "Mask.TCustomMaskEdit.SetEditText",
+      "ExtCtrls.Frame3D",
+      "Windows.CreateWindow",
+      "HelpIntfs.GetHelpSystem",
+      "ComCtrls.TListColumns.Create",
+      "Buttons.TButtonGlyph.GlyphChanged",
+      "Forms.TApplication.ValidateHelpSystem",
+      "WinHelpViewer.TWinHelpViewer.InternalShutDown",
+      "Menus.TMenuItem.GetItem",
+      "ImgList.TCustomImageList.Draw",
+      "MaskUtils.MaskIntlLiteralToChar",
+      "Themes.TThemeServices.UpdateThemes",
+      "Menus.TMainMenu.Unmerge",
+      "Classes.FreeObjectInstance",
+      "ExtDlgs.TOpenPictureDialog.DoClose",
+      "Graphics.TBitmap.WriteData",
+      "Buttons.TSpeedButton.Click",
+      "ComCtrls.TToolButton.Click"
+    ],
+    "review": [
+      "Controls.TWinControl.ChangeScale",
+      "Mask.TCustomMaskEdit.SetEditText",
+      "Buttons.TButtonGlyph.GlyphChanged",
+      "Buttons.TSpeedButton.Click",
+      "ComCtrls.TToolButton.Click",
+      "ComCtrls.ToolMenuGetMsgHook",
+      "SysUtils.GetFormatSettings",
+      "MaskUtils.PadInputLiterals",
+      "Buttons.TButtonGlyph.DrawButtonText",
+      "StdCtrls.TMemoStrings.SetTextStr",
+      "WinHelpViewer.TWinHelpViewer.HelpFile",
+      "MultiMon.InitAnApi",
+      "Graphics.SystemPaletteOverride",
+      "ExtCtrls.Frame3D",
+      "Graphics.InitDefFontData",
+      "ComCtrls.TToolButton.SetDown",
+      "Controls.RegisterDockSite",
+      "Windows.CreateWindow",
+      "HelpIntfs.GetHelpSystem",
+      "ComCtrls.TListColumns.Create",
+      "Dialogs.TCommonDialog.MessageHook",
+      "Forms.TApplication.ValidateHelpSystem",
+      "WinHelpViewer.TWinHelpViewer.InternalShutDown",
+      "ComCtrls.GetComCtlVersion",
+      "Themes.TThemeServices.UpdateThemes",
+      "Menus.TMainMenu.Unmerge",
+      "Classes.FreeObjectInstance",
+      "ExtDlgs.TOpenPictureDialog.DoClose",
+      "Graphics.TBitmap.WriteData",
+      "Grids.ModifyPixelScrollBar",
+      "Dialogs.TOpenDialog.WndProc",
+      "Classes.AllocateHWnd",
+      "Grids.TCustomGrid.SetFixedCols",
+      "ExtCtrls.TTimer.UpdateTimer",
+      "StdCtrls.TCustomMemo.CreateParams",
+      "Mask.TCustomMaskEdit.Create",
+      "Menus.TMenuItem.GetItem",
+      "ImgList.TCustomImageList.Draw",
+      "MaskUtils.MaskIntlLiteralToChar",
+      "Forms.TApplication.UnhookSynchronizeWakeup"
+    ]
+  },
+  "scores": {
+    "bytes": {
+      "confirmed_positions": [
+        17,
+        19,
+        39,
+        40
+      ],
+      "confirmed_in_first_ten": 0,
+      "observed_bytes_in_first_ten": 0
+    },
+    "previous": {
+      "confirmed_positions": [
+        2,
+        5,
+        39,
+        40
+      ],
+      "confirmed_in_first_ten": 2,
+      "observed_bytes_in_first_ten": 189
+    },
+    "review": {
+      "confirmed_positions": [
+        4,
+        5,
+        15,
+        16
+      ],
+      "confirmed_in_first_ten": 2,
+      "observed_bytes_in_first_ten": 12
+    }
+  },
+  "checks": [
+    {
+      "symbol": "Buttons.TSpeedButton.Click",
+      "va": 4491696,
+      "size": 6,
+      "old_name": "Controls.TControl.Click",
+      "new_name": "Controls.TControl.Click",
+      "action": "inspect native identity",
+      "target": 4771960,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        1
+      ],
+      "proof": "decomp/experiments/vcl-click-20261118/proof.json",
+      "accepted_symbol": "Buttons.TSpeedButton.Click",
+      "proved_names": [
+        "Controls.TControl.Click"
+      ],
+      "outcome": "confirmed body",
+      "old_first_check": "correct",
+      "new_first_check": "correct"
+    },
+    {
+      "symbol": "ComCtrls.TToolButton.SetDown",
+      "va": 4564456,
+      "size": 94,
+      "old_name": "DownMessage",
+      "new_name": "ComCtrls.DownMessage",
+      "action": "inspect native identity",
+      "target": 9386480,
+      "old_family_rank": 24,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        68
+      ],
+      "proof": "decomp/experiments/vcl-setdown-20261118/proof.json",
+      "accepted_symbol": "ComCtrls.TToolButton.SetDown",
+      "proved_names": [
+        "ComCtrls.DownMessage"
+      ],
+      "outcome": "confirmed body",
+      "old_first_check": "correct",
+      "new_first_check": "correct"
+    },
+    {
+      "symbol": "ComCtrls.TToolButton.Click",
+      "va": 4562584,
+      "size": 6,
+      "old_name": "Controls.TControl.Click",
+      "new_name": "Controls.TControl.Click",
+      "action": "inspect native identity",
+      "target": 4771960,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        1
+      ],
+      "proof": "decomp/experiments/vcl-click-20261118/proof.json",
+      "accepted_symbol": "ComCtrls.TToolButton.Click",
+      "proved_names": [
+        "Controls.TControl.Click"
+      ],
+      "outcome": "confirmed body",
+      "old_first_check": "correct",
+      "new_first_check": "correct"
+    },
+    {
+      "symbol": "Graphics.InitDefFontData",
+      "va": 4428316,
+      "size": 95,
+      "old_name": null,
+      "new_name": "Graphics.ScreenLogPixels",
+      "action": "inspect native identity",
+      "target": 9436504,
+      "old_family_rank": 10,
+      "strict_route": "saved carrier and family verifier",
+      "witness": null,
+      "matched_offsets": [
+        6,
+        66
+      ],
+      "proof": "decomp/experiments/graphics-dpi-20261118/proof.json",
+      "accepted_symbol": "Graphics.InitDefFontData",
+      "proved_names": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "outcome": "confirmed body",
+      "old_first_check": "unnamed",
+      "new_first_check": "correct"
+    },
+    {
+      "symbol": "Buttons.TButtonGlyph.GlyphChanged",
+      "va": 4486296,
+      "size": 46,
+      "old_name": "Graphics.TBitmap.GetTransparentColor",
+      "new_name": "Graphics.TBitmap.GetTransparentColor",
+      "action": "binding witnessed",
+      "target": 4421592,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": {
+        "basis": "whole_callee_cfg_link_replay",
+        "proof": "decomp/experiments/terra-graphics-probe/proof.json",
+        "symbol": "Graphics.TBitmap.GetTransparentColor"
+      },
+      "matched_offsets": [
+        14
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Classes.FreeObjectInstance",
+      "va": 4388092,
+      "size": 19,
+      "old_name": null,
+      "new_name": "Classes.InstFreeList",
+      "action": "inspect native identity",
+      "target": 9436488,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        6,
+        14
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "ComCtrls.GetComCtlVersion",
+      "va": 4525352,
+      "size": 30,
+      "old_name": "ComCtlVersion",
+      "new_name": "ComCtrls.ComCtlVersion",
+      "action": "inspect native identity",
+      "target": 9437148,
+      "old_family_rank": 44,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        2,
+        20,
+        25
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "ComCtrls.TListColumns.Create",
+      "va": 4540388,
+      "size": 66,
+      "old_name": null,
+      "new_name": "Classes.TCollection.Create",
+      "action": "inspect native identity",
+      "target": 4348884,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        32
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Controls.RegisterDockSite",
+      "va": 4757432,
+      "size": 93,
+      "old_name": "DockSiteList",
+      "new_name": "Controls.DockSiteList",
+      "action": "inspect native identity",
+      "target": 9437364,
+      "old_family_rank": 20,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        13,
+        33,
+        42,
+        61,
+        80
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Controls.TWinControl.ChangeScale",
+      "va": 4791856,
+      "size": 170,
+      "old_name": null,
+      "new_name": "Controls.TControl.ChangeScale",
+      "action": "binding witnessed",
+      "target": 4765520,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": {
+        "basis": "whole_callee_cfg_link_replay",
+        "proof": "decomp/experiments/vcl-controls-20261116/proof.json",
+        "symbol": "Controls.TControl.ChangeScale"
+      },
+      "matched_offsets": [
+        132
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Dialogs.TCommonDialog.MessageHook",
+      "va": 4451064,
+      "size": 40,
+      "old_name": "HelpMsg",
+      "new_name": "Dialogs.HelpMsg",
+      "action": "inspect native identity",
+      "target": 9436984,
+      "old_family_rank": 14,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        6
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Dialogs.TOpenDialog.WndProc",
+      "va": 4451916,
+      "size": 252,
+      "old_name": null,
+      "new_name": null,
+      "action": "inspect caller and operand alignment",
+      "target": 4451876,
+      "old_family_rank": null,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [],
+      "outcome": "open"
+    },
+    {
+      "symbol": "ExtCtrls.TTimer.UpdateTimer",
+      "va": 4474392,
+      "size": 139,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 9424216,
+      "old_family_rank": null,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        76
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "ExtCtrls.Frame3D",
+      "va": 4471436,
+      "size": 95,
+      "old_name": "Graphics.TPen.SetWidth",
+      "new_name": "Graphics.TPen.SetWidth",
+      "action": "inspect native identity",
+      "target": 4398692,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        31
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "ExtDlgs.TOpenPictureDialog.DoClose",
+      "va": 4495544,
+      "size": 18,
+      "old_name": "Dialogs.TCommonDialog.DoClose",
+      "new_name": "Dialogs.TCommonDialog.DoClose",
+      "action": "inspect native identity",
+      "target": 4451524,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        1
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+      "va": 4709888,
+      "size": 13,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 9423912,
+      "old_family_rank": 7,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        1
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Forms.TApplication.ValidateHelpSystem",
+      "va": 4707256,
+      "size": 38,
+      "old_name": null,
+      "new_name": "HelpIntfs.GetHelpSystem",
+      "action": "inspect native identity",
+      "target": 4437008,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        21
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Graphics.SystemPaletteOverride",
+      "va": 4404900,
+      "size": 149,
+      "old_name": null,
+      "new_name": "Graphics.SystemPalette16",
+      "action": "inspect native identity",
+      "target": 9436496,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        15,
+        71,
+        95
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Graphics.TBitmap.WriteData",
+      "va": 4425984,
+      "size": 8,
+      "old_name": "Graphics.TBitmap.WriteStream",
+      "new_name": "Graphics.TBitmap.WriteStream",
+      "action": "inspect native identity",
+      "target": 4425992,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        3
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Grids.TCustomGrid.SetFixedCols",
+      "va": 6219092,
+      "size": 149,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 9419928,
+      "old_family_rank": null,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        72
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Grids.ModifyPixelScrollBar",
+      "va": 6210724,
+      "size": 416,
+      "old_name": null,
+      "new_name": null,
+      "action": "inspect caller and operand alignment",
+      "target": 6213256,
+      "old_family_rank": null,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [],
+      "outcome": "open"
+    },
+    {
+      "symbol": "HelpIntfs.GetHelpSystem",
+      "va": 4437008,
+      "size": 70,
+      "old_name": null,
+      "new_name": "HelpIntfs.HelpManager",
+      "action": "inspect native identity",
+      "target": 9436672,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        16,
+        36,
+        44
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.Draw",
+      "va": 4713648,
+      "size": 34,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 4713684,
+      "old_family_rank": null,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        25
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Mask.TCustomMaskEdit.Create",
+      "va": 6183056,
+      "size": 77,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 9424244,
+      "old_family_rank": 26,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        39
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Mask.TCustomMaskEdit.SetEditText",
+      "va": 6183660,
+      "size": 104,
+      "old_name": null,
+      "new_name": "Mask.TCustomMaskEdit.CheckCursor",
+      "action": "binding witnessed",
+      "target": 6185724,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": {
+        "basis": "whole_callee_cfg_link_replay",
+        "proof": "decomp/experiments/vcl-grid-mask-20261116/proof.json",
+        "symbol": "Mask.TCustomMaskEdit.CheckCursor"
+      },
+      "matched_offsets": [
+        66
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "MaskUtils.MaskIntlLiteralToChar",
+      "va": 6180376,
+      "size": 32,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 9419348,
+      "old_family_rank": null,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        12
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "MaskUtils.PadInputLiterals",
+      "va": 6181952,
+      "size": 454,
+      "old_name": null,
+      "new_name": "MaskUtils.MaskIntlLiteralToChar",
+      "action": "inspect native identity",
+      "target": 6180376,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        153,
+        196
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Menus.TMenuItem.GetItem",
+      "va": 4731920,
+      "size": 35,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 9421172,
+      "old_family_rank": null,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        13
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Menus.TMainMenu.Unmerge",
+      "va": 4740380,
+      "size": 26,
+      "old_name": null,
+      "new_name": "Menus.TMenuItem.MergeWith",
+      "action": "inspect native identity",
+      "target": 4724652,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        21
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "MultiMon.InitAnApi",
+      "va": 4429720,
+      "size": 191,
+      "old_name": null,
+      "new_name": "MultiMon.InitApis",
+      "action": "inspect native identity",
+      "target": 9436632,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        44,
+        164
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "StdCtrls.TCustomMemo.CreateParams",
+      "va": 4625588,
+      "size": 100,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 9386740,
+      "old_family_rank": 33,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        36
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "StdCtrls.TMemoStrings.SetTextStr",
+      "va": 4625180,
+      "size": 201,
+      "old_name": null,
+      "new_name": "SysUtils.AdjustLineBreaks",
+      "action": "inspect native identity",
+      "target": 4244640,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        37
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "SysUtils.GetFormatSettings",
+      "va": 4268172,
+      "size": 715,
+      "old_name": null,
+      "new_name": "SysUtils.InitSysLocale",
+      "action": "inspect native identity",
+      "target": 4267796,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        31
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Themes.TThemeServices.UpdateThemes",
+      "va": 4593500,
+      "size": 26,
+      "old_name": "UxTheme.UseThemes",
+      "new_name": "UxTheme.UseThemes",
+      "action": "inspect native identity",
+      "target": 4444272,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        17
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "WinHelpViewer.TWinHelpViewer.HelpFile",
+      "va": 4646196,
+      "size": 195,
+      "old_name": null,
+      "new_name": "WinHelpViewer.WinHelpTester",
+      "action": "inspect native identity",
+      "target": 9437212,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        78,
+        89,
+        100,
+        111
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "WinHelpViewer.TWinHelpViewer.InternalShutDown",
+      "va": 4646404,
+      "size": 37,
+      "old_name": "WinHelpViewer.TWinHelpViewer.SoftShutDown",
+      "new_name": "WinHelpViewer.TWinHelpViewer.SoftShutDown",
+      "action": "inspect native identity",
+      "target": 4647220,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        6
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Windows.CreateWindow",
+      "va": 4231372,
+      "size": 85,
+      "old_name": null,
+      "new_name": "System.Set8087CW",
+      "action": "inspect native identity",
+      "target": 4207596,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        71
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Buttons.TButtonGlyph.DrawButtonText",
+      "va": 4488356,
+      "size": 222,
+      "old_name": "Graphics.TBrush.SetStyle",
+      "new_name": "Graphics.TBrush.SetStyle",
+      "action": "inspect native identity",
+      "target": 4399444,
+      "old_family_rank": null,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        32
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "Classes.AllocateHWnd",
+      "va": 4388128,
+      "size": 173,
+      "old_name": null,
+      "new_name": null,
+      "action": "resolve ambiguous or missing MAP symbol",
+      "target": 9384440,
+      "old_family_rank": null,
+      "strict_route": "resolve diagnosis before replay",
+      "witness": null,
+      "matched_offsets": [
+        13
+      ],
+      "outcome": "open"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "va": 4580404,
+      "size": 724,
+      "old_name": null,
+      "new_name": "ComCtrls.LastMenuItem",
+      "action": "inspect native identity",
+      "target": 9437168,
+      "old_family_rank": 49,
+      "strict_route": "requires a compatible complete proof adapter",
+      "witness": null,
+      "matched_offsets": [
+        17,
+        25,
+        329,
+        411,
+        429,
+        460
+      ],
+      "outcome": "open"
+    }
+  ],
+  "first_checks": {
+    "old": {
+      "correct": 3,
+      "unnamed": 1
+    },
+    "new": {
+      "correct": 4
+    }
+  },
+  "storage_family_comparison": [
+    {
+      "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+      "previous": 7,
+      "carrier": 7,
+      "outcome": "open"
+    },
+    {
+      "symbol": "Graphics.InitDefFontData",
+      "previous": 10,
+      "carrier": 13,
+      "outcome": "confirmed body"
+    },
+    {
+      "symbol": "Controls.RegisterDockSite",
+      "previous": 20,
+      "carrier": 14,
+      "outcome": "open"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "previous": 49,
+      "carrier": 20,
+      "outcome": "open"
+    },
+    {
+      "symbol": "ComCtrls.TToolButton.SetDown",
+      "previous": 24,
+      "carrier": 27,
+      "outcome": "confirmed body"
+    },
+    {
+      "symbol": "Dialogs.TCommonDialog.MessageHook",
+      "previous": 14,
+      "carrier": 35,
+      "outcome": "open"
+    },
+    {
+      "symbol": "ComCtrls.GetComCtlVersion",
+      "previous": 44,
+      "carrier": 38,
+      "outcome": "open"
+    },
+    {
+      "symbol": "Mask.TCustomMaskEdit.Create",
+      "previous": 26,
+      "carrier": 41,
+      "outcome": "open"
+    },
+    {
+      "symbol": "StdCtrls.TCustomMemo.CreateParams",
+      "previous": 33,
+      "carrier": 42,
+      "outcome": "open"
+    }
+  ],
+  "eligible_storage_families": 49,
+  "target_queries": {
+    "cases_queried": 38,
+    "distinct_target_queries": 37,
+    "repeated_queries_reused": 1
+  },
+  "strict": {
+    "status": "passed",
+    "state_sha256": "9e95706ce57874e3eb9bc296eafe63c4e150dbad1c06ffe064a1bf94b98cf158",
+    "bodies": {
+      "Graphics.InitDefFontData": {
+        "status": "passed",
+        "via": "strict replay",
+        "size": 95,
+        "proof_sha256": "fea5aa5aec83ee2681dc51485c0d106167021991e312c8f966201f9918fe5ff9"
+      }
+    },
+    "verified_now": [
+      "Graphics.InitDefFontData"
+    ],
+    "compiler_launches": 0
+  },
+  "journal_evidence": {
+    "tracked": [
+      {
+        "path": "decomp/experiments/action-dispatch-results-20261118/journal.jsonl",
+        "sha256": "675cbf95d02278d13906e7a24a7a36c7bb7198ac68b81c9a07b26ab8726703c7",
+        "events": 23,
+        "family": "Classes.TBasicAction",
+        "mentions": []
+      },
+      {
+        "path": "decomp/experiments/action-family-20261118/journal.jsonl",
+        "sha256": "52417a2f1c0113a38fdd56d49dfd77b4e78794275a4bea3b371c91cbc8019e5f",
+        "events": 60,
+        "family": "Classes.Actions",
+        "mentions": []
+      }
+    ],
+    "confirmed_avoidable_launches": 0,
+    "basis": "No cited invocation and equivalent strict replay document an avoidable historical DCC run for these bodies"
+  },
+  "command_seconds": [
+    9.171,
+    9.033,
+    9.661
+  ],
+  "median_command_seconds": 9.171
+}

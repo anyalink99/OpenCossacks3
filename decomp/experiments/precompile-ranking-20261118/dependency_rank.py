@@ -148,7 +148,7 @@ def main():
     ap.add_argument('--snapshot', choices=['current', *[d['label'] for d in datasets()]], default='current')
     ap.add_argument('--storage', type=lambda value: int(value, 0))
     ap.add_argument('--limit', type=int, default=3)
-    ap.add_argument('--order', choices=('dependencies','selector'), default='dependencies',
+    ap.add_argument('--order', choices=('dependencies','selector','carrier'), default='dependencies',
                     help='Show both ranks and the binding analysis in the requested order')
     ap.add_argument('--json', action='store_true', help='Include each body, target pair and decoded storage access')
     args = ap.parse_args()
@@ -156,6 +156,23 @@ def main():
         ap.error('limit must be positive')
     snap = Snapshot(decision(args.snapshot))
     plans, inputs = rank_dependencies(snap, snap.ranking())
+    if args.order == 'carrier':
+        from refusal_review import review, carrier_priority
+        from vcl_trial_replay import RUN, RECEIPT
+        names = [b['symbol'] for p in plans for b in p['bodies']]
+        diagnostic = review(names,args.snapshot,RUN,RECEIPT,snap=snap)
+        by_symbol = {r['symbol']:r for r in diagnostic['cases']}
+        for p in plans:
+            rows = [by_symbol[b['symbol']] for b in p['bodies'] if b['symbol'] in by_symbol
+                    and by_symbol[b['symbol']]['va']==b['va']]
+            p['carrier'] = carrier_priority(rows)
+            p['carrier']['checks'] = [dict(symbol=r['symbol'],action=r['action'],next_check=r['next_check'],
+                                           last_recorded_obstacle=r['last_recorded_obstacle'],witness=r['witness']) for r in rows]
+            p['dependency_rank'] = p['rank']
+        plans.sort(key=lambda p:(-p['plan']['review_bytes'],-p['carrier']['witnessed'],-p['carrier']['named'],
+                                 -p['carrier']['named_bytes'],p['dependency_rank']))
+        for rank,p in enumerate(plans,1):
+            p['rank'] = rank
     if args.order == 'selector':
         plans.sort(key=lambda p: p['plan']['previous_rank'])
     selected = [p for p in plans if args.storage in (None, p['storage_va'])][:args.limit]
@@ -169,6 +186,8 @@ def main():
         print(f"#{p['rank']} (previous #{plan['previous_rank']}) 0x{p['storage_va']:08X} | "
               f"{plan['ready_bytes']} body bytes with all pairs recorded | "
               f"{plan['review_bytes']} body bytes after at most one binding with a lead")
+        if 'carrier' in p:
+            print(f"  saved carrier: {p['carrier']['named']} named consumers, {p['carrier']['witnessed']} independently witnessed")
         for o in plan['one_binding']:
             print(f"  0x{o['compiled']:08X} -> 0x{o['native']:08X}: {o['bodies']} bodies / {o['bytes']} bytes, lead={o['has_lead']}")
         for b in p['bodies']:

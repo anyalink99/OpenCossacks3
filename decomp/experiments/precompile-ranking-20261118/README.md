@@ -127,3 +127,36 @@ All five refusals missing aligned operand records yielded matching sites on the 
 The [timings](vcl-trial-timings.json) cover three paired runs in one Python process. Each pair used the same data and verified equality of all 18 per-body outputs. Median combined readback and classification took 18.0718 seconds for 18 independent loads and 0.9649 seconds with one load. The grouped run made 15 distinct target queries for 18 consumers. Timing excludes Python startup, generating the locked predictions and grading later proofs.
 
 The available historical records establish zero avoidable Delphi launches for this cohort. The Forms proof records success on its first fresh build with the established bindings. The saved shared-carrier receipt records one compilation across its scenarios. The two tracked attempt journals describe the Actions experiments, and the five local attempt manifests cover 3DS import or workflow pilots. Those records cannot translate the three reused lookups or the four excluded declarations into a count of historical compiler invocations.
+
+### Batch review through the recovery CLI
+
+```powershell
+python tools/recovery.py review-refusals --list names.txt --replay
+python tools/recovery.py review-refusals --symbol Forms.HintGetMsgHook --symbol Forms.HookHintHooks --from-scenario missing --replay
+python tools/recovery.py review-refusals --list names.txt --replay --resume PREVIOUS_STATE_SHA256
+python decomp/experiments/precompile-ranking-20261118/dependency_rank.py --order carrier --limit 5
+```
+
+Use one qualified symbol per line. The default evidence snapshot is the local commit and cached remote refs. Use `--snapshot click` for the historical decision. Explicitly named bodies can already be installed. The family selector retains its existing ownership and claim filters for choosing new work.
+
+The batch command checks the saved MAP first, decodes both callers, reports conflicting imports, and looks for reusable direct-call proofs and recorded storage pairs. Each consumer keeps its own operand offsets. A named target can guide investigation even when its native identity is open. The count `single_remaining_named` shows consumers whose archived dependency list leaves just that pair open. Incomplete observations have an unknown count. For an explicit refusal list the primary sort favors witnessed targets, then the number and size of consumers with a name to check. The optional carrier order in the storage-family selector preserves the existing estimate of bytes behind at most one binding, then uses saved-carrier evidence to break ties. The existing default order remains available without a carrier archive.
+
+The default producer receipt covers six Forms and Graphics bodies. A strict replay verifies the current compiler context and sources, both artifacts, independently derived family bindings, full CFG/link/replay, frozen equivalence and installed ownership. Other units receive diagnostics. Click and SetDown have historical fresh-build verifiers requiring additional unit DCUs outside this receipt. A missing verifier or name leaves a specific follow-up on the row. A changed build context identifies the mismatched field. The strict worker uses the producer's pinned Python and blocks external processes.
+
+Each command saves its report in `.local/refusal-review/reports/<report_sha256>.json`. The strict worker stores proofs and state in the adjacent `strict` directory. Passing a state digest reuses matching successful rows after checking the active inputs, the proof and current ownership. Failed or newly requested rows run their verifier. A subset resume retains the other saved rows. A producer scenario provides an independently authenticated starting point for selectively repairing a failure.
+
+**Evaluation.** The [locked 40 cases](refusal-holdout.json) exclude all addresses of the earlier 18. The design used only later ledger membership to seek gradeable cases. Four eligible addresses acquired proofs in the observation window. The other 36 have unknown outcomes. The four positives include cases discussed in earlier experiments, so these results are retrospective. Nine cases had an existing storage-family rank. The other 31 used the documented byte-order fallback in that comparator. Byte order and rank order alone emit no binding name. The first-check comparison uses the previous diagnostic and the new MAP-first diagnostic.
+
+| Order for the same 40 cases | Subsequently proved bodies in first 10 | Subsequently proved bytes in first 10 |
+| --- | ---: | ---: |
+| Body size | 0 | 0 |
+| Previous dependency ranking with fallback | 2 | 189 |
+| Saved-carrier refusal review | 2 | 12 |
+
+The previous diagnostic named the independently proved target in three of four gradeable cases. The batch review named all four and reproduced the complete 95-byte Graphics.InitDefFontData proof. Three other calls on the list had reusable callee proofs. Those witnesses close individual bindings. Acceptance of their callers remains open. The tracked attempt journals provide no matching historical Delphi invocation to count as avoided. See the [per-case outcomes, actual family ranks and end-to-end timings](refusal-review-results.json).
+
+The [compatibility checks](refusal-review-controls.json) compare all 18 older rows, isolate a missing symbol and detect the Ellipse/Rectangle conflict. In the five requested bodies with a compatible verifier, the archived partial scenario required one strict repair. Four producer results were reused. A subsequent subset resume rechecked ownership and retained all five results. A changed compiler environment and a wrong receipt both caused refusals.
+
+A separate control supplied the wrong candidate VA for Graphics.TFont.Create alongside a valid Forms.HintGetMsgHook. The worker persisted the partial result. Correcting the VA and resuming ran only the Graphics verifier.
+
+Reproduce with `score_refusal_review.py` and `test_refusal_review.py` in this directory. Run `refusal_holdout.py` to regenerate the locked cohort and historical comparators. All three use the recovery Python environment and local Git objects.
