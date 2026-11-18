@@ -1,5 +1,10 @@
 # История восстановления
 
+18 ноября 2026, локально: [ActnList.TActionLink](../decomp/experiments/action-link-20261118/README.md)
+добавил три предиката совместимости свойств, 57 уникальных исходных байт.
+Партия использует существующий исходник Delphi 7 и подтверждает полные CFG,
+принадлежность виртуальных слотов и точный replay.
+
 18 ноября 2026, локально: три связанные группы action clients/routing/lifetime
 добавили15 тел /718 байт (433 indexed,285 outside-index). Общий carrier, реальные
 layout/ABI и независимые entry/ownership proofs прошли. FreeNotification добавлен
