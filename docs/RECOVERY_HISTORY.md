@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [Маршрут выравнивания форм по рабочей области](../decomp/experiments/vcl-screen-alignment-dispatch-20261118/README.md).
+Установлено 3 тела и 190 байтов. Установлены EnableAlign, AlignForm и RequestAlign
+
 18 ноября 2026, локально: [Ядро выравнивания форм на экране](../decomp/experiments/vcl-screen-alignment-core-20261118/README.md).
 Установлено 3 тела и 472 байта. Установлены DisableAlign, AlignForms и вложенный DoAlign
 

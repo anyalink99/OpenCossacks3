@@ -1,0 +1,114 @@
+{
+  "module": "vcl-screen-alignment-dispatch",
+  "claim": "Editable screen work-area alignment dispatch and resumption.",
+  "methods": [
+    {
+      "va": 4696584,
+      "size": 32,
+      "method": "TScreen.EnableAlign",
+      "unit": "Forms",
+      "symbol": "Forms.TScreen.EnableAlign",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "named",
+      "native_bound": 4696616,
+      "next_symbol": "Forms.TScreen.Realign",
+      "next_observation": 4246,
+      "observation": 4245,
+      "native_chunks": [],
+      "padding": "",
+      "native_sha256": "d89db6062c10cb54a3a21ab49a9ecc6b62a9377146c646e60a5045130de45398",
+      "dependencies": [
+        [
+          4696616,
+          "retained_realign",
+          "Forms.TScreen.Realign"
+        ]
+      ]
+    },
+    {
+      "va": 4697708,
+      "size": 133,
+      "method": "TScreen.AlignForm",
+      "unit": "Forms",
+      "symbol": "Forms.TScreen.AlignForm",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "named",
+      "native_bound": 4697844,
+      "next_symbol": "Forms.TScreen.ResetFonts",
+      "next_observation": 4253,
+      "observation": 4252,
+      "native_chunks": [],
+      "padding": "8d4000",
+      "native_sha256": "5cd3bd02048ee5bd722e5a7a58511b22d17fb204c35179afb6fc7c2d1092c719",
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4230756,
+          "import_thunk",
+          "Windows.SystemParametersInfo",
+          "user32.dll",
+          "SystemParametersInfoA"
+        ],
+        [
+          4696576,
+          "installed",
+          "Forms.TScreen.DisableAlign",
+          8,
+          "173e12b44df375187ff8eb01d6b31c13d9f71dbfa7d824b8750afb717aa03efd"
+        ],
+        [
+          4696584,
+          "batch",
+          "Forms.TScreen.EnableAlign"
+        ],
+        [
+          4697572,
+          "installed",
+          "Forms.TScreen.AlignForms",
+          133,
+          "07138426641774f872b53ab1c1f7fe632631fe80abe54900a869ad7ea6272c2a"
+        ]
+      ]
+    },
+    {
+      "va": 4691412,
+      "size": 25,
+      "method": "TCustomForm.RequestAlign",
+      "unit": "Forms",
+      "symbol": "Forms.TCustomForm.RequestAlign",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "dmt",
+      "native_bound": 4691440,
+      "next_symbol": "Forms.TCustomForm.WMSettingChange",
+      "next_observation": 4178,
+      "observation": 4177,
+      "native_chunks": [],
+      "padding": "8d4000",
+      "native_sha256": "4f35c7a7141adf68a1560d5b8503d723f89eeee6ac92914182d00186b72669d7",
+      "dependencies": [
+        [
+          4697708,
+          "batch",
+          "Forms.TScreen.AlignForm"
+        ],
+        [
+          4763416,
+          "installed",
+          "Controls.TControl.RequestAlign",
+          14,
+          "bb7400b0bfea26e88d6015996aa93900d97fa6f20a69ab571f04e898a69b1eb1"
+        ],
+        [
+          9437240,
+          "forms_screen"
+        ]
+      ]
+    }
+  ]
+}

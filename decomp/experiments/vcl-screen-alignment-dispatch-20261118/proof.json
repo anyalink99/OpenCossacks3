@@ -1,0 +1,1551 @@
+{
+  "abi": {
+    "boundaries": [
+      {
+        "arguments": [
+          "Forms.TScreen.Realign"
+        ],
+        "compiled_va": 4801664,
+        "evidence": {
+          "compiled_graph": {
+            "MAP_upper": 4801672,
+            "fields": [
+              {
+                "kind": "relative_branch",
+                "literal_read": false,
+                "offset": 3,
+                "read_width": 0,
+                "relative": true,
+                "target": 4802756,
+                "width": 4
+              }
+            ],
+            "frames": [],
+            "instructions": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": "d7-regex-bitset-finally62-v1",
+            "size": 8
+          },
+          "forwarded_parameter": "AForm=nil",
+          "native_graph": {
+            "MAP_upper": 4696624,
+            "fields": [
+              {
+                "kind": "relative_branch",
+                "literal_read": false,
+                "offset": 3,
+                "read_width": 0,
+                "relative": true,
+                "target": 4697708,
+                "width": 4
+              }
+            ],
+            "frames": [],
+            "instructions": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "profile": "d7-regex-bitset-finally62-v1",
+            "size": 8
+          },
+          "patches": [
+            {
+              "access_width": 0,
+              "compiled_target": 4802756,
+              "dependency": null,
+              "evidence": "pinned_symbol_binding",
+              "kind": "relative_branch",
+              "literal_read": false,
+              "native_field_hex": "3d040000",
+              "native_target": 4697708,
+              "offset": 3,
+              "relative": true,
+              "width": 4
+            }
+          ],
+          "source_credit": 0
+        },
+        "kind": "retained_realign",
+        "native_va": 4696616
+      },
+      {
+        "arguments": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        "compiled_va": 4209076,
+        "evidence": {
+          "sha256": "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc",
+          "size": 54
+        },
+        "kind": "installed",
+        "native_va": 4214044
+      },
+      {
+        "arguments": [
+          "Windows.SystemParametersInfo",
+          "user32.dll",
+          "SystemParametersInfoA"
+        ],
+        "compiled_va": 4222580,
+        "evidence": [
+          {
+            "compiled_va": 4222580,
+            "identities": [
+              "complete6byte_import_thunk_identity"
+            ],
+            "native_va": 4230756,
+            "source_credit": 0,
+            "symbol": "Windows.SystemParametersInfo"
+          }
+        ],
+        "kind": "import_thunk",
+        "native_va": 4230756
+      },
+      {
+        "arguments": [
+          "Forms.TScreen.DisableAlign",
+          8,
+          "173e12b44df375187ff8eb01d6b31c13d9f71dbfa7d824b8750afb717aa03efd"
+        ],
+        "compiled_va": 4801624,
+        "evidence": {
+          "sha256": "173e12b44df375187ff8eb01d6b31c13d9f71dbfa7d824b8750afb717aa03efd",
+          "size": 8
+        },
+        "kind": "installed",
+        "native_va": 4696576
+      },
+      {
+        "arguments": [
+          "Forms.TScreen.EnableAlign"
+        ],
+        "compiled_va": 4801632,
+        "evidence": {},
+        "kind": "batch",
+        "native_va": 4696584
+      },
+      {
+        "arguments": [
+          "Forms.TScreen.AlignForms",
+          133,
+          "07138426641774f872b53ab1c1f7fe632631fe80abe54900a869ad7ea6272c2a"
+        ],
+        "compiled_va": 4802620,
+        "evidence": {
+          "sha256": "07138426641774f872b53ab1c1f7fe632631fe80abe54900a869ad7ea6272c2a",
+          "size": 133
+        },
+        "kind": "installed",
+        "native_va": 4697572
+      },
+      {
+        "arguments": [
+          "Forms.TScreen.AlignForm"
+        ],
+        "compiled_va": 4802756,
+        "evidence": {},
+        "kind": "batch",
+        "native_va": 4697708
+      },
+      {
+        "arguments": [
+          "Controls.TControl.RequestAlign",
+          14,
+          "bb7400b0bfea26e88d6015996aa93900d97fa6f20a69ab571f04e898a69b1eb1"
+        ],
+        "compiled_va": 4834372,
+        "evidence": {
+          "sha256": "bb7400b0bfea26e88d6015996aa93900d97fa6f20a69ab571f04e898a69b1eb1",
+          "size": 14
+        },
+        "kind": "installed",
+        "native_va": 4763416
+      },
+      {
+        "arguments": [],
+        "compiled_va": 5008216,
+        "evidence": {
+          "compiled": {
+            "cell": 5003760,
+            "class_vmt": 4769792,
+            "done_store": 4884548,
+            "init_store": 4884900,
+            "storage": 5008216,
+            "storage_width": 4
+          },
+          "native": {
+            "cell": 9424220,
+            "class_vmt": 4665516,
+            "done_store": 4813024,
+            "init_store": 4813376,
+            "storage": 9437240,
+            "storage_width": 4
+          },
+          "storage_width": 4,
+          "variable": "Forms.Screen"
+        },
+        "kind": "forms_screen",
+        "native_va": 9437240
+      }
+    ]
+  },
+  "full_native_bytes": 190,
+  "functions": [
+    {
+      "boundary": {
+        "dmt": null,
+        "next_entry": 4696616
+      },
+      "code": "66ff888c0000006683b88c00000000750ef6808e000000107405e801000000c3",
+      "compiled_dmt": null,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d89db6062c10cb54a3a21ab49a9ecc6b62a9377146c646e60a5045130de45398",
+      "compiled_va": 4801632,
+      "dependencies": [
+        [
+          4696616,
+          "retained_realign",
+          "Forms.TScreen.Realign"
+        ]
+      ],
+      "dispatch": "named",
+      "graph": {
+        "MAP_upper": 4801664,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4801663,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 0,
+            "relative": true,
+            "target": 4801663,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4801664,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            7
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        7,
+        8,
+        2,
+        7,
+        2,
+        5,
+        1
+      ],
+      "map_symbol": "Forms.TScreen.EnableAlign",
+      "method": "TScreen.EnableAlign",
+      "name": "TScreen.EnableAlign",
+      "native": "66ff888c0000006683b88c00000000750ef6808e000000107405e801000000c3",
+      "native_bound": 4696616,
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 4696616,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4696615,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 0,
+            "relative": true,
+            "target": 4696615,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4696616,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            7
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "native_sha256": "d89db6062c10cb54a3a21ab49a9ecc6b62a9377146c646e60a5045130de45398",
+      "next_observation": 4246,
+      "next_symbol": "Forms.TScreen.Realign",
+      "observation": 4245,
+      "outside_index_bytes": 32,
+      "padding": "",
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4801663,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "native_target": 4696615,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4801663,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 4696615,
+          "offset": 25,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4801664,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "01000000",
+          "native_target": 4696616,
+          "offset": 27,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 32,
+      "source_directory": "pascal-vcl-142",
+      "status": "full_pascal_exact",
+      "symbol": "Forms.TScreen.EnableAlign",
+      "unit": "Forms",
+      "va": 4696584
+    },
+    {
+      "boundary": {
+        "dmt": null,
+        "next_entry": 4697844
+      },
+      "code": "558bec83c4ec538bda8945fc8b45fc6683b88c00000000740d8b45fc6683888e00000010eb5a8b45fce866fbffff33c055683d49490064ff306489206a008d45ec506a006a30e86525f7ff8d4dec8bd38b45fce820ffffff33c05a595964891068444949008b45fc6683a08e000000ef8b45fce824fbffffc3e972f0f6ffebe55b8be55dc3",
+      "compiled_dmt": null,
+      "compiled_finally_handlers": [
+        4209076
+      ],
+      "compiled_sha256": "89f4a461175c7af25023a845078b434e8d9654860dbffca7399995cbb1d238f7",
+      "compiled_va": 4802756,
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4230756,
+          "import_thunk",
+          "Windows.SystemParametersInfo",
+          "user32.dll",
+          "SystemParametersInfoA"
+        ],
+        [
+          4696576,
+          "installed",
+          "Forms.TScreen.DisableAlign",
+          8,
+          "173e12b44df375187ff8eb01d6b31c13d9f71dbfa7d824b8750afb717aa03efd"
+        ],
+        [
+          4696584,
+          "batch",
+          "Forms.TScreen.EnableAlign"
+        ],
+        [
+          4697572,
+          "installed",
+          "Forms.TScreen.AlignForms",
+          133,
+          "07138426641774f872b53ab1c1f7fe632631fe80abe54900a869ad7ea6272c2a"
+        ]
+      ],
+      "dispatch": "named",
+      "graph": {
+        "MAP_upper": 4802892,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4802794,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4802884,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 42,
+            "read_width": 0,
+            "relative": true,
+            "target": 4801624,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": false,
+            "target": 4802877,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 71,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222580,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 84,
+            "read_width": 0,
+            "relative": true,
+            "target": 4802620,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 97,
+            "read_width": 0,
+            "relative": false,
+            "target": 4802884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 116,
+            "read_width": 0,
+            "relative": true,
+            "target": 4801632,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 122,
+            "read_width": 0,
+            "relative": true,
+            "target": 4209076,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 127,
+            "read_width": 0,
+            "relative": true,
+            "target": 4802857,
+            "width": 1
+          }
+        ],
+        "frames": [
+          {
+            "cleanup": 4802857,
+            "continuation": 4802884,
+            "handler": 4802877,
+            "registration": 4802802,
+            "unlink": 4802844
+          }
+        ],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            8
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            5
+          ],
+          [
+            46,
+            2
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            5
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            3
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            62,
+            3
+          ],
+          [
+            65,
+            1
+          ],
+          [
+            66,
+            2
+          ],
+          [
+            68,
+            2
+          ],
+          [
+            70,
+            5
+          ],
+          [
+            75,
+            3
+          ],
+          [
+            78,
+            2
+          ],
+          [
+            80,
+            3
+          ],
+          [
+            83,
+            5
+          ],
+          [
+            88,
+            2
+          ],
+          [
+            90,
+            1
+          ],
+          [
+            91,
+            1
+          ],
+          [
+            92,
+            1
+          ],
+          [
+            93,
+            3
+          ],
+          [
+            96,
+            5
+          ],
+          [
+            101,
+            3
+          ],
+          [
+            104,
+            8
+          ],
+          [
+            112,
+            3
+          ],
+          [
+            115,
+            5
+          ],
+          [
+            120,
+            1
+          ],
+          [
+            121,
+            5
+          ],
+          [
+            126,
+            2
+          ],
+          [
+            128,
+            1
+          ],
+          [
+            129,
+            2
+          ],
+          [
+            131,
+            1
+          ],
+          [
+            132,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 133
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        3,
+        8,
+        2,
+        3,
+        8,
+        2,
+        3,
+        5,
+        2,
+        1,
+        5,
+        3,
+        3,
+        2,
+        3,
+        1,
+        2,
+        2,
+        5,
+        3,
+        2,
+        3,
+        5,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        3,
+        8,
+        3,
+        5,
+        1,
+        5,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "map_symbol": "Forms.TScreen.AlignForm",
+      "method": "TScreen.AlignForm",
+      "name": "TScreen.AlignForm",
+      "native": "558bec83c4ec538bda8945fc8b45fc6683b88c00000000740d8b45fc6683888e00000010eb5a8b45fce866fbffff33c05568e5ae470064ff306489206a008d45ec506a006a30e8addff8ff8d4dec8bd38b45fce820ffffff33c05a595964891068ecae47008b45fc6683a08e000000ef8b45fce824fbffffc3e9329ef8ffebe55b8be55dc3",
+      "native_bound": 4697844,
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 4697844,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4697746,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4697836,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 42,
+            "read_width": 0,
+            "relative": true,
+            "target": 4696576,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": false,
+            "target": 4697829,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 71,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230756,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 84,
+            "read_width": 0,
+            "relative": true,
+            "target": 4697572,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 97,
+            "read_width": 0,
+            "relative": false,
+            "target": 4697836,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 116,
+            "read_width": 0,
+            "relative": true,
+            "target": 4696584,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 122,
+            "read_width": 0,
+            "relative": true,
+            "target": 4214044,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 127,
+            "read_width": 0,
+            "relative": true,
+            "target": 4697809,
+            "width": 1
+          }
+        ],
+        "frames": [
+          {
+            "cleanup": 4697809,
+            "continuation": 4697836,
+            "handler": 4697829,
+            "registration": 4697754,
+            "unlink": 4697796
+          }
+        ],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            8
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            5
+          ],
+          [
+            46,
+            2
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            5
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            3
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            62,
+            3
+          ],
+          [
+            65,
+            1
+          ],
+          [
+            66,
+            2
+          ],
+          [
+            68,
+            2
+          ],
+          [
+            70,
+            5
+          ],
+          [
+            75,
+            3
+          ],
+          [
+            78,
+            2
+          ],
+          [
+            80,
+            3
+          ],
+          [
+            83,
+            5
+          ],
+          [
+            88,
+            2
+          ],
+          [
+            90,
+            1
+          ],
+          [
+            91,
+            1
+          ],
+          [
+            92,
+            1
+          ],
+          [
+            93,
+            3
+          ],
+          [
+            96,
+            5
+          ],
+          [
+            101,
+            3
+          ],
+          [
+            104,
+            8
+          ],
+          [
+            112,
+            3
+          ],
+          [
+            115,
+            5
+          ],
+          [
+            120,
+            1
+          ],
+          [
+            121,
+            5
+          ],
+          [
+            126,
+            2
+          ],
+          [
+            128,
+            1
+          ],
+          [
+            129,
+            2
+          ],
+          [
+            131,
+            1
+          ],
+          [
+            132,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 133
+      },
+      "native_sha256": "5cd3bd02048ee5bd722e5a7a58511b22d17fb204c35179afb6fc7c2d1092c719",
+      "next_observation": 4253,
+      "next_symbol": "Forms.TScreen.ResetFonts",
+      "observation": 4252,
+      "outside_index_bytes": 133,
+      "padding": "8d4000",
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4802794,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 4697746,
+          "offset": 24,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4802884,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5a",
+          "native_target": 4697836,
+          "offset": 37,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4801624,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "66fbffff",
+          "native_target": 4696576,
+          "offset": 42,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4802877,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "e5ae4700",
+          "native_target": 4697829,
+          "offset": 50,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4222580,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "addff8ff",
+          "native_target": 4230756,
+          "offset": 71,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4802620,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "20ffffff",
+          "native_target": 4697572,
+          "offset": 84,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4802884,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "ecae4700",
+          "native_target": 4697836,
+          "offset": 97,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4801632,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "24fbffff",
+          "native_target": 4696584,
+          "offset": 116,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209076,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "329ef8ff",
+          "native_target": 4214044,
+          "offset": 122,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4802857,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e5",
+          "native_target": 4697809,
+          "offset": 127,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 133,
+      "source_directory": "pascal-vcl-142",
+      "status": "full_pascal_exact",
+      "symbol": "Forms.TScreen.AlignForm",
+      "unit": "Forms",
+      "va": 4697708
+    },
+    {
+      "boundary": {
+        "dmt": {
+          "cell": 4661314,
+          "va": 4691412
+        },
+        "next_entry": 4691440
+      },
+      "code": "83783000750d8bd0a1586b4c00e8a6170000c3e820930000c3",
+      "compiled_dmt": {
+        "cell": 4763770,
+        "va": 4796684
+      },
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "63aff1cb52c0ccb69ad6b499bbfc04600bef0ee81fa8f460f0f50f11f40b9016",
+      "compiled_va": 4796684,
+      "dependencies": [
+        [
+          4697708,
+          "batch",
+          "Forms.TScreen.AlignForm"
+        ],
+        [
+          4763416,
+          "installed",
+          "Controls.TControl.RequestAlign",
+          14,
+          "bb7400b0bfea26e88d6015996aa93900d97fa6f20a69ab571f04e898a69b1eb1"
+        ],
+        [
+          9437240,
+          "forms_screen"
+        ]
+      ],
+      "dispatch": "dmt",
+      "graph": {
+        "MAP_upper": 4796712,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4796703,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 9,
+            "read_width": 4,
+            "relative": false,
+            "target": 5008216,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4802756,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4834372,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 25
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        4,
+        2,
+        2,
+        5,
+        5,
+        1,
+        5,
+        1
+      ],
+      "map_symbol": "Forms.TCustomForm.RequestAlign",
+      "method": "TCustomForm.RequestAlign",
+      "name": "TCustomForm.RequestAlign",
+      "native": "83783000750d8bd0a138009000e886180000c3e82c190100c3",
+      "native_bound": 4691440,
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 4691440,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4691431,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 9,
+            "read_width": 4,
+            "relative": false,
+            "target": 9437240,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4697708,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4763416,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 25
+      },
+      "native_sha256": "4f35c7a7141adf68a1560d5b8503d723f89eeee6ac92914182d00186b72669d7",
+      "next_observation": 4178,
+      "next_symbol": "Forms.TCustomForm.WMSettingChange",
+      "observation": 4177,
+      "outside_index_bytes": 25,
+      "padding": "8d4000",
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4796703,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 4691431,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 5008216,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "38009000",
+          "native_target": 9437240,
+          "offset": 9,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4802756,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "86180000",
+          "native_target": 4697708,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4834372,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2c190100",
+          "native_target": 4763416,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 25,
+      "source_directory": "pascal-vcl-142",
+      "status": "full_pascal_exact",
+      "symbol": "Forms.TCustomForm.RequestAlign",
+      "unit": "Forms",
+      "va": 4691412
+    }
+  ],
+  "indexed_bytes": 0,
+  "matched_count": 3,
+  "module": "vcl-screen-alignment-dispatch",
+  "outside_index_bytes": 190,
+  "runtime_tested": false,
+  "schema": 1,
+  "source_edit_completed": false
+}
