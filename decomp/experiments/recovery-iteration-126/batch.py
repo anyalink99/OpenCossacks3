@@ -1,6 +1,7 @@
 """Plan native dependencies, check carrier retention, and run the default acceptance entry point."""
 import argparse
 from collections import defaultdict
+from graphlib import CycleError, TopologicalSorter
 import hashlib
 import json
 from pathlib import Path
@@ -25,6 +26,26 @@ TRANSPORT = HERE.parent/'validation-catalog-122/compiler_paths.py'
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def proof_order(sizes, callers):
+    graph = TopologicalSorter()
+    for va in sizes:
+        graph.add(va, *(target for target, sites in callers.items() if target in sizes and va in sites))
+    try:
+        graph.prepare()
+    except CycleError:
+        pass  # Independent ready nodes remain available even with a cycle.
+    waves = []
+    done = set()
+    while graph.is_active():
+        ready = sorted(graph.get_ready())
+        if not ready:
+            break
+        waves.append(ready)
+        done.update(ready)
+        graph.done(*ready)
+    return waves, sorted(set(sizes)-done)
 
 
 def plan(args):
@@ -57,13 +78,17 @@ def plan(args):
     manifest = read(ROOT/'decomp/recovered/project.json')
     layers = [manifest['pascal'], *manifest['pascal_layers']]
     names = defaultdict(set)
+    owners = defaultdict(set)
     for layer in layers:
         for row in layer.get('functions', []):
-            if row['va'] in callers and row.get('map_symbol'):
-                names[row['va']].add(row['map_symbol'])
+            if row.get('map_symbol'):
+                owners[row['map_symbol']].add(row['va'])
+                if row['va'] in callers:
+                    names[row['va']].add(row['map_symbol'])
     helpers = read(args.helpers) if args.helpers else {}
     for name, item in helpers.items():
         names[item['va']].add(name)
+        owners[name].add(item['va'])
     publics = defaultdict(set)
     if args.map or args.image:
         if not (args.map and args.image):
@@ -75,13 +100,24 @@ def plan(args):
     for target in callers:
         required.update(names[target])
     accepted = {r['va'] for r in ledger['functions']}
+    at_native = defaultdict(set)
+    for name, addresses in publics.items():
+        for address in addresses:
+            at_native[address].update(owners.get(name, ()))
+    candidates = []
+    for target in sorted(callers):
+        for name in sorted(names[target]):
+            if owners[name] == {target} and len(publics[name]) == 1:
+                address = next(iter(publics[name]))
+                if at_native[address] == {target}:
+                    candidates.append(dict(symbol=name, native=target, compiled=address))
+    waves, blocked = proof_order(sizes, callers)
     edges = [dict(target=q, names=sorted(names[q]), callers=sorted(sites), in_batch=q in sizes,
                   accepted=q in accepted) for q, sites in sorted(callers.items())]
     return dict(selected=len(sizes), direct_targets=edges, indirect_sites=indirect,
                 missing_map_symbols=sorted(k for k in required if not publics[k]) if args.map else None,
                 ambiguous_map_symbols={k:sorted(publics[k]) for k in sorted(required) if len(publics[k])>1},
-                initial_proof_targets=[q for q in sizes if not any(
-                    q in sites and dep in sizes for dep,sites in callers.items())],
+                binding_candidates=candidates, proof_waves=waves, blocked_by_cycles=blocked,
                 compiler_invocations=0, source_credit=0)
 
 
@@ -140,7 +176,7 @@ def main():
     else:
         recipe = args.recipe.resolve().relative_to(ROOT)
         data = read(ROOT/recipe)
-        commands = [('pin_contract', [str(PREPARE), 'check', '--recipe', str(recipe)]),
+        commands = [('pin_contract', [str(PREPARE), 'check', '--recipe', recipe.as_posix()]),
                     ('default_verifier', [str(TRANSPORT), data['verifier']])]
         for phase, command in commands:
             before = time.perf_counter()

@@ -1,10 +1,12 @@
 import hashlib
 import json
 import unittest
+from unittest.mock import patch
 
 import admit
 import baseline
 import batch
+import measure
 from timing import summary
 
 
@@ -49,6 +51,25 @@ class IterationTests(unittest.TestCase):
         self.assertEqual(batch.retention(updated, seed), (updated, []))
         with self.assertRaises(ValueError):
             batch.retention(initial.replace('Refs[0]', 'Refs[5]'), seed)
+
+    def test_cyclic_and_independent_proof_groups(self):
+        self.assertEqual(batch.proof_order([1,2,3,4,5], {1:{2},2:{1},3:{4}}),
+                         ([[3,5],[4]], [1,2]))
+
+    def test_old_candidate_registrations_do_not_invent_a_probe_result(self):
+        raw = dict(candidates={'A':{}}, attempts={'A':[dict(outcome='match')]},
+                   wall_seconds=4, stage_seconds={'proof':4}, unobserved_seconds=0,
+                   ended='2026-01-01T00:00:04+00:00')
+        rows = [dict(event=event, utc=f'2026-01-01T00:00:0{i}+00:00', id='a',
+                     kind='probe', exit_code=0) for i,event in enumerate(('start','run-start','run-end'))]
+        with patch.object(measure,'original_report',return_value=raw):
+            metrics = measure.report(rows,None,None)['bottlenecks']
+            self.assertIsNone(metrics['probes']['first_probe_match_fraction'])
+            self.assertEqual(metrics['probes']['missing_outcomes'],1)
+            rows.append(dict(event='probe-result', utc=raw['ended'],id='a',selected=15,matched=11))
+            probes = measure.report(rows,None,None)['bottlenecks']['probes']
+            self.assertEqual(probes['first_probe_match_fraction'],11/15)
+            self.assertIsNone(probes['first_observed_full_match_at'])
 
 
 if __name__=='__main__':

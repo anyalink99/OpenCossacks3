@@ -37,8 +37,9 @@ pin manifest с выбранным checkpoint. Отказ не разрешае�
 
 Версионированный маршрут [Process123](decomp/experiments/validation-process-123/README.md)
 добавляет ранний preflight, точное возобновление проверок, однократный producer,
-краткую диагностику и измеряемый пул owned workers. Обычный
-`tools/recovery_fast_validate.py` выбирает его для sharded manifest. Старые
+краткую диагностику и измеряемый пул owned workers. Для sharded manifest
+`tools/recovery_fast_validate.py` запускает [приёмку и учёт времени](decomp/experiments/recovery-iteration-126/README.md)
+на основе этого маршрута. Старые
 source-checkers и frozen proofs не меняются; полный EXE итогового дерева обязателен.
 Кэш сертификатов консервативно привязан к HEAD/base и полному набору входов.
 Переиспользование явно отличается от нового исполнения. Benchmark запускается
@@ -140,7 +141,7 @@ python tools/project_manifest.py check
 Не редактируйте SHA256 вручную: `pack` вычисляет ссылки и общий digest.
 
 `recovery_fast_validate.py` выбирает версионированный маршрут
-[manifest121](decomp/experiments/validation-manifest-121/README.md).
+[iteration126](decomp/experiments/recovery-iteration-126/README.md) с проверкой хранения manifest121.
 Обычный `recovery.py validate --claim WINDOW_UUID` для этого формата также
 направляется туда; путь к кэшу берётся из локального `validation_cache`.
 Новые proof scripts сначала регистрируйте в ledger с их pinned inputs.
