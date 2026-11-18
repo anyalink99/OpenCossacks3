@@ -74,7 +74,7 @@ def recorded_correction(summary):
     return symbol, names[0]
 
 
-def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launches):
+def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launches, reuse_calls=False):
     start = perf_counter()
     timings = {}
     receipt_path = directory/'run.json'
@@ -105,9 +105,30 @@ def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launche
     unit = family['unit']
     bindings, spans = resolve(ctx,unit,oracles[unit])
     target = forms.map_va(ctx.entries,binding,1)
+    oracle, = [r for r in oracles[unit]['functions'] if r['symbol']==symbol]
+    call_audit = None
+    if reuse_calls or failure.get('error','').endswith('(relative_branch)'):
+        from address_link import image_bytes
+        from call_bindings import import_thunks, requests, resolve as resolve_calls
+        at,va,size = oracle['compiled_va'],oracle['va'],oracle['size']
+        demand = requests({symbol:(at,image_bytes(ctx.built,at,size),va,image_bytes(ctx.native,va,size))},
+                          ctx.built,ctx.native)
+        # The omitted pair must be independently reconstructible without the family
+        # answer. Preserve an explicit disagreement and fail closed on an alias.
+        base = dict(bindings)
+        if base.get(target)==failure['native_target']:
+            del base[target]
+        additions,call_audit = resolve_calls(demand,ctx.entries,base,ctx.ledger,{}, {},
+            lambda v,s:image_bytes(ctx.native,v,s),lambda *_:False,
+            imports=(import_thunks(ctx.built),import_thunks(ctx.native)))
+        require(not any(r['compiled']==target and r['status']=='conflict' for r in call_audit),
+                'Conflicting witnesses for the refused call')
+        if additions.get(target)==failure['native_target']:
+            bindings = {**base,**additions}
+        elif reuse_calls:
+            raise ValueError('Call preflight did not establish the refused pair')
     require(target == failure['compiled_target'] and bindings.get(target) == failure['native_target'],
             'Current independent witness does not establish the failed target pair')
-    oracle, = [r for r in oracles[unit]['functions'] if r['symbol']==symbol]
 
     folder = directory/'retries'/uuid4().hex
     folder.mkdir(parents=True)
@@ -122,6 +143,8 @@ def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launche
                                   symbol=binding, compiled_target=target,native_target=bindings[target],
                                   original_override=receipt['scenarios'][scenario]['binding_override']))
     partial = dict(va=oracle['va'],stage='family-evidence')
+    if call_audit is not None:
+        report['call_preflight'] = call_audit
     save(folder/'summary.json',report)
     started = perf_counter()
     try:
@@ -168,6 +191,7 @@ def main():
     parser.add_argument('--scenario',default='missing')
     parser.add_argument('--body',help='Select a refused body; omit both overrides to use the unique archived refusal')
     parser.add_argument('--binding',help='MAP symbol to restore using the verified family witness')
+    parser.add_argument('--reuse-calls',action='store_true',help='Re-establish refused direct imports from both archived images before proof')
     args = parser.parse_args()
     if (args.body is None)!=(args.binding is None):
         parser.error('Supply both --body and --binding or omit both')
@@ -180,7 +204,7 @@ def main():
             raise RuntimeError('External process is forbidden during saved-carrier retry: '+event)
     sys.addaudithook(no_subprocess)
     started = perf_counter()
-    report, path = repair(shared.ROOT/'.local/shared-batch-proof'/args.run_id,args.receipt,args.scenario,args.body,args.binding,attempts)
+    report, path = repair(shared.ROOT/'.local/shared-batch-proof'/args.run_id,args.receipt,args.scenario,args.body,args.binding,attempts,args.reuse_calls)
     print(json.dumps(dict(summary=str(path),seconds=perf_counter()-started,
                           **{k:report[k] for k in ('status','verified_symbols','passed','proved_bytes','compiler_launches','body_check_seconds')})))
     return 0 if report['status']=='passed' else 1

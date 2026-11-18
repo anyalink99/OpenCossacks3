@@ -1,0 +1,1755 @@
+{
+  "archive": "decomp/experiments/official-vcl-142/excluded.json",
+  "archive_commit": "876a070f8b1728c324e287e2859739b9cac80888",
+  "evidence_cutoff": "67fc99fc4beed0561424bdad353080e63906428d",
+  "carrier_receipt": "d3296685ed3ac855713ff3f33babce71c64a13bd26fe4986c6435274489ad6b1",
+  "artifact_sha256": {
+    "pascal-vcl-142/Forms.dcu": "39b9e2b2c4fa08f8873fd2f68218f4a80e72b4577c2ce85f45fa12ab812ff13d",
+    "pascal-vcl-142/Graphics.dcu": "48d0f52067d995bb1c1019f2445394dc7d196f9e387786659b59abb00585f10f",
+    "pascal-vcl-142/build/VCLProbe142.dll": "b985649ecb0e0fc1be7b29efd1eca629b92f7ba5f2c626b85203a4febad237c8",
+    "pascal-vcl-142/build/VCLProbe142.map": "0f2ec11c1d6a7c6adaab856f958900c217b8ba793103364a8f8ceae16ca1eef5",
+    "pascal-vcl-142/build/compiler.log": "1c667fd520524c3084f2591fbe032595aea8d2496645153254a85e1df3e30ecc"
+  },
+  "historical_groups": 126,
+  "decoded_groups": 121,
+  "status_counts": {
+    "no_prior_owner": 114,
+    "native_only": 6,
+    "reused": 1
+  },
+  "consumers_by_status": {
+    "no_prior_owner": 304,
+    "native_only": 17,
+    "reused": 2
+  },
+  "incompatible": [
+    {
+      "compiled": 4350660,
+      "native": 4403108,
+      "caller": "Graphics.DupBits",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4358052,
+      "native": 4410648,
+      "caller": "Graphics.GraphicFilter",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4368384,
+      "native": 4421120,
+      "caller": "Buttons.CopyImage",
+      "reason": "ambiguous caller"
+    },
+    {
+      "compiled": 4363552,
+      "native": 4416280,
+      "caller": "Graphics.CopyBitmapAsMask",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4824768,
+      "native": 4753816,
+      "caller": "Menus.TMenu.ParentBiDiModeChanged",
+      "reason": "ambiguous caller"
+    },
+    {
+      "compiled": 4891812,
+      "native": 4711540,
+      "caller": "ImgList.TCustomImageList.GetCount",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4840876,
+      "native": 4769852,
+      "caller": "Controls.TDockZone.SetControlName",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4335904,
+      "native": 4388092,
+      "caller": "Classes.DeallocateHWnd",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4335904,
+      "native": 4388092,
+      "caller": "Forms.FreeObjectInstance",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4959804,
+      "native": 6213256,
+      "caller": "Grids.ModifyPixelScrollBar",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4959804,
+      "native": 6213256,
+      "caller": "Grids.TCustomGrid.UpdateScrollRange",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4966844,
+      "native": 6220296,
+      "caller": "Grids.TCustomGrid.HideEdit",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4970392,
+      "native": 6223844,
+      "caller": "Grids.TSparseList.Put",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4974524,
+      "native": 6227976,
+      "caller": "Grids.TStringGrid.SetCells",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4934072,
+      "native": 6188084,
+      "caller": "Mask.TCustomMaskEdit.GetText",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4931712,
+      "native": 6185724,
+      "caller": "Mask.TCustomMaskEdit.SetEditText",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4924092,
+      "native": 6180376,
+      "caller": "MaskUtils.PadInputLiterals",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4924092,
+      "native": 6180376,
+      "caller": "MaskUtils.MaskDoFormatText",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4484228,
+      "native": 4491732,
+      "caller": "Buttons.CopyImage",
+      "reason": "ambiguous caller"
+    },
+    {
+      "compiled": 4753924,
+      "native": 4647220,
+      "caller": "WinHelpViewer.TWinHelpViewer.RestartWinHelp",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4342444,
+      "native": 4394284,
+      "caller": "Graphics.TFont.SetData",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4342444,
+      "native": 4394284,
+      "caller": "Graphics.TPen.SetData",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4342444,
+      "native": 4394284,
+      "caller": "Graphics.TBrush.SetData",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4204892,
+      "native": 4207596,
+      "caller": "Windows.CreateWindowEx",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4204892,
+      "native": 4207596,
+      "caller": "Windows.CreateWindow",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4800964,
+      "native": 4695824,
+      "caller": "Controls.TWinControl.SetIme",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4800964,
+      "native": 4695824,
+      "caller": "Controls.TWinControl.ResetIme",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4904868,
+      "native": 4724652,
+      "caller": "Menus.TMainMenu.Merge",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4904868,
+      "native": 4724652,
+      "caller": "Menus.TMainMenu.Unmerge",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4311632,
+      "native": 4362296,
+      "caller": "Classes.TReader.ReadListBegin",
+      "reason": "unmatched archived operand"
+    },
+    {
+      "compiled": 4311632,
+      "native": 4362296,
+      "caller": "Classes.TReader.ReadListEnd",
+      "reason": "unmatched archived operand"
+    }
+  ],
+  "pairs": [
+    {
+      "compiled": 4206952,
+      "native": 4211896,
+      "map_names": [
+        "System.TObject.ClassType"
+      ],
+      "consumers": [
+        "Controls.TControl.CreateFloatingDockSite",
+        "Forms.TCustomForm.GetFloating",
+        "Forms.ValidateHintWindow"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4232296,
+      "native": 4251128,
+      "map_names": [
+        "SysUtils.Format"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomTabControl.UpdateTabImages",
+        "ComCtrls.TTabStrings.Delete",
+        "ComCtrls.TTabStrings.GetObject"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4243544,
+      "native": 4263628,
+      "map_names": [
+        "SysUtils.Exception.CreateResFmt"
+      ],
+      "consumers": [
+        "ComCtrls.ProgressLimitError",
+        "ComCtrls.TTabSheet.SetPageIndex",
+        "StdCtrls.TCustomListBox.GetSelected",
+        "StdCtrls.TCustomListBox.SetSelected"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4246660,
+      "native": 4266896,
+      "map_names": [
+        "SysUtils.AnsiPos"
+      ],
+      "consumers": [
+        "Controls.GetLongHint",
+        "Controls.GetShortHint"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4247056,
+      "native": 4267488,
+      "map_names": [
+        "SysUtils.AnsiStrScan"
+      ],
+      "consumers": [
+        "Dialogs.AllocFilterStr",
+        "Dialogs.ExtractFileName"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4298568,
+      "native": 4347356,
+      "map_names": [
+        "Classes.TBits.GetBit"
+      ],
+      "consumers": [
+        "Buttons.TGlyphList.Delete",
+        "ComCtrls.CalcSize"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4335904,
+      "native": 4388092,
+      "map_names": [
+        "Classes.FreeObjectInstance"
+      ],
+      "consumers": [
+        "Dialogs.TCommonDialog.Destroy"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4344860,
+      "native": 4396664,
+      "map_names": [
+        "Graphics.TFont.Create"
+      ],
+      "consumers": [
+        "Controls.TControl.Create",
+        "Graphics.TCanvas.Create"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4345248,
+      "native": 4397052,
+      "map_names": [
+        "Graphics.TFont.SetData"
+      ],
+      "consumers": [
+        "Graphics.TFont.SetCharset",
+        "Graphics.TFont.SetHandle",
+        "Graphics.TFont.SetHeight",
+        "Graphics.TFont.SetName",
+        "Graphics.TFont.SetStyle"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4346184,
+      "native": 4397988,
+      "map_names": [
+        "Graphics.TPen.Create"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.DrawMove",
+        "Grids.TCustomGrid.DrawSizingLine"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4346500,
+      "native": 4398304,
+      "map_names": [
+        "Graphics.TPen.SetData"
+      ],
+      "consumers": [
+        "Graphics.TPen.SetColor",
+        "Graphics.TPen.SetStyle",
+        "Graphics.TPen.SetWidth"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4346588,
+      "native": 4398392,
+      "map_names": [
+        "Graphics.TPen.SetColor"
+      ],
+      "consumers": [
+        "Controls.DrawGrabberLine",
+        "ExtCtrls.BevelLine",
+        "ExtCtrls.DoRect"
+      ],
+      "status": "native_only"
+    },
+    {
+      "compiled": 4346888,
+      "native": 4398692,
+      "map_names": [
+        "Graphics.TPen.SetWidth"
+      ],
+      "consumers": [
+        "ExtCtrls.Frame3D",
+        "Grids.DrawAxisLines"
+      ],
+      "status": "native_only"
+    },
+    {
+      "compiled": 4346932,
+      "native": 4398736,
+      "map_names": [
+        "Graphics.TBrush.Create"
+      ],
+      "consumers": [
+        "Controls.TDragDockObject.Create",
+        "ExtCtrls.TSplitter.AllocateLineDC"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4347232,
+      "native": 4399036,
+      "map_names": [
+        "Graphics.TBrush.SetData"
+      ],
+      "consumers": [
+        "Graphics.TBrush.SetColor",
+        "Graphics.TBrush.SetStyle"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4347356,
+      "native": 4399160,
+      "map_names": [
+        "Graphics.TBrush.SetColor"
+      ],
+      "consumers": [
+        "Controls.TWinControl.CMColorChanged",
+        "Grids.DrawCells",
+        "StdCtrls.TCustomComboBox.CNDrawItem",
+        "StdCtrls.TCustomGroupBox.Paint",
+        "StdCtrls.TCustomListBox.CNDrawItem"
+      ],
+      "status": "native_only"
+    },
+    {
+      "compiled": 4347692,
+      "native": 4399496,
+      "map_names": [
+        "Graphics.TCanvas.Create"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.Create",
+        "ComCtrls.TCustomTabControl.Create",
+        "Controls.TCustomControl.Create",
+        "Controls.TGraphicControl.Create",
+        "Graphics.TBitmapCanvas.Create",
+        "StdCtrls.TCustomCombo.Create",
+        "StdCtrls.TCustomListBox.Create"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4350660,
+      "native": 4403108,
+      "map_names": [
+        "Graphics.GDIError"
+      ],
+      "consumers": [
+        "Graphics.GDICheck"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4358052,
+      "native": 4410648,
+      "map_names": [
+        "Graphics.GetFileFormats"
+      ],
+      "consumers": [
+        "Graphics.TPicture.Create"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4363552,
+      "native": 4416280,
+      "map_names": [
+        "Graphics.DeselectBitmap"
+      ],
+      "consumers": [
+        "Graphics.TBitmap.MaskHandleNeeded",
+        "Graphics.TBitmap.PaletteNeeded"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4367308,
+      "native": 4420044,
+      "map_names": [
+        "Graphics.TBitmap.CopyImage"
+      ],
+      "consumers": [
+        "Graphics.TBitmap.FreeImage",
+        "Graphics.TBitmap.LoadFromClipboardFormat",
+        "Graphics.TBitmap.SetHeight",
+        "Graphics.TBitmap.SetMonochrome",
+        "Graphics.TBitmap.SetTransparentColor"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4368384,
+      "native": 4421120,
+      "map_names": [
+        "Graphics.TBitmap.GetCanvas"
+      ],
+      "consumers": [
+        "Graphics.TBitmap.GetTransparentColor"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4369088,
+      "native": 4422284,
+      "map_names": [
+        "Graphics.TBitmap.PaletteNeeded"
+      ],
+      "consumers": [
+        "Graphics.TBitmap.DIBNeeded",
+        "Graphics.TBitmap.GetPalette"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4369536,
+      "native": 4422732,
+      "map_names": [
+        "Graphics.TBitmap.NewImage"
+      ],
+      "consumers": [
+        "Graphics.TBitmap.Dormant",
+        "Graphics.TBitmap.ReadStream"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4372432,
+      "native": 4425992,
+      "map_names": [
+        "Graphics.TBitmap.WriteStream"
+      ],
+      "consumers": [
+        "Graphics.TBitmap.SaveToStream",
+        "Graphics.TBitmap.WriteData"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4373736,
+      "native": 4427296,
+      "map_names": [
+        "Graphics.TIcon.GetHandle"
+      ],
+      "consumers": [
+        "Forms.TApplication.GetIconHandle",
+        "Forms.TCustomForm.GetIconHandle"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4379848,
+      "native": 4434676,
+      "map_names": [
+        "CommCtrl.ImageList_DragShowNolock"
+      ],
+      "consumers": [
+        "Controls.TDragImageList.HideDragImage",
+        "Controls.TDragImageList.ShowDragImage"
+      ],
+      "status": "reused",
+      "basis": "identical_relocated_import_thunks",
+      "symbol": "CommCtrl.ImageList_DragShowNolock",
+      "library": "comctl32.dll"
+    },
+    {
+      "compiled": 4443092,
+      "native": 4474392,
+      "map_names": [
+        "ExtCtrls.TTimer.UpdateTimer"
+      ],
+      "consumers": [
+        "ExtCtrls.TTimer.SetEnabled",
+        "ExtCtrls.TTimer.SetInterval",
+        "ExtCtrls.TTimer.SetOnTimer"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4453180,
+      "native": 4476624,
+      "map_names": [
+        "ExtCtrls.TSplitter.DrawLine"
+      ],
+      "consumers": [
+        "ExtCtrls.TSplitter.MouseUp",
+        "ExtCtrls.TSplitter.StopSizing"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4475964,
+      "native": 4486504,
+      "map_names": [
+        "Buttons.TButtonGlyph.CreateButtonGlyph"
+      ],
+      "consumers": [
+        "Buttons.TButtonGlyph.DrawButtonGlyph",
+        "Buttons.TSpeedButton.Loaded"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4484228,
+      "native": 4491732,
+      "map_names": [
+        "Buttons.TBitBtn.GetGlyph"
+      ],
+      "consumers": [
+        "Buttons.TBitBtn.GetPalette"
+      ],
+      "status": "native_only"
+    },
+    {
+      "compiled": 4555308,
+      "native": 4525268,
+      "map_names": [
+        "ComCtrls.InitCommonControl"
+      ],
+      "consumers": [
+        "ComCtrls.CheckCommonControl",
+        "ComCtrls.TProgressBar.Create"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4555464,
+      "native": 4525352,
+      "map_names": [
+        "ComCtrls.GetComCtlVersion"
+      ],
+      "consumers": [
+        "ComCtrls.TToolBar.CMDialogChar",
+        "ComCtrls.TToolBar.GetButtonSize",
+        "ComCtrls.TToolBar.UpdateItem",
+        "ComCtrls.TToolButton.Paint",
+        "Themes.TThemeServices.Create"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4563908,
+      "native": 4533760,
+      "map_names": [
+        "ComCtrls.TPageControl.SetActivePage"
+      ],
+      "consumers": [
+        "ComCtrls.TPageControl.RemovePage",
+        "ComCtrls.TPageControl.SelectNextPage"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4581332,
+      "native": 4544132,
+      "map_names": [
+        "ComCtrls.TTreeNodes.SetUpdateState"
+      ],
+      "consumers": [
+        "ComCtrls.TTreeNodes.BeginUpdate",
+        "ComCtrls.TTreeNodes.EndUpdate"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4596848,
+      "native": 4537764,
+      "map_names": [
+        "ComCtrls.ProgressLimitError"
+      ],
+      "consumers": [
+        "ComCtrls.TProgressBar.SetParams",
+        "ComCtrls.TProgressBar.SetPosition"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4597492,
+      "native": 4538408,
+      "map_names": [
+        "ComCtrls.TProgressBar.SetParams"
+      ],
+      "consumers": [
+        "ComCtrls.TProgressBar.SetMax",
+        "ComCtrls.TProgressBar.SetMin"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4611260,
+      "native": 4539640,
+      "map_names": [
+        "ComCtrls.TListColumn.DoChange"
+      ],
+      "consumers": [
+        "ComCtrls.TListColumn.SetAutoSize",
+        "ComCtrls.TListColumn.SetCaption",
+        "ComCtrls.TListColumn.SetImageIndex",
+        "ComCtrls.TListColumn.SetWidth"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4613472,
+      "native": 4541852,
+      "map_names": [
+        "ComCtrls.TSubItems.RefreshItem"
+      ],
+      "consumers": [
+        "ComCtrls.TSubItems.AddObject",
+        "ComCtrls.TSubItems.Insert",
+        "ComCtrls.TSubItems.Put"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4615500,
+      "native": 4543880,
+      "map_names": [
+        "ComCtrls.TListItems.GetItem"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.CopySelection",
+        "ComCtrls.TCustomListView.GetItem",
+        "ComCtrls.TCustomListView.GetItemAt",
+        "ComCtrls.TCustomListView.GetTopItem",
+        "ComCtrls.TCustomListView.RestoreChecks",
+        "ComCtrls.TCustomListView.SaveChecks",
+        "ComCtrls.TCustomListView.SelectAll",
+        "ComCtrls.TListItems.Delete"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4615752,
+      "native": 4544132,
+      "map_names": [
+        "ComCtrls.TListItems.SetUpdateState"
+      ],
+      "consumers": [
+        "ComCtrls.TListItems.BeginUpdate",
+        "ComCtrls.TListItems.EndUpdate",
+        "ComCtrls.TSubItems.SetUpdateState"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4628876,
+      "native": 4556960,
+      "map_names": [
+        "ComCtrls.TCustomListView.AlphaSort"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.SetSortType",
+        "ComCtrls.TListItem.SetData"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4629652,
+      "native": 4557736,
+      "map_names": [
+        "ComCtrls.TCustomListView.GetNextItem"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.GetDropTarget",
+        "ComCtrls.TCustomListView.GetSelected"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4629968,
+      "native": 4558052,
+      "map_names": [
+        "ComCtrls.TCustomListView.GetItemAt"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.DoDragOver",
+        "ComCtrls.TCustomListView.MouseUp"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4630164,
+      "native": 4558248,
+      "map_names": [
+        "ComCtrls.TCustomListView.UpdateColumn"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.UpdateColumns",
+        "ComCtrls.TSubItems.SetColumnWidth"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4642636,
+      "native": 4567404,
+      "map_names": [
+        "ComCtrls.TToolBar.RepositionButtons"
+      ],
+      "consumers": [
+        "ComCtrls.TToolBar.RemoveButton",
+        "ComCtrls.TToolButton.CMVisibleChanged"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4647124,
+      "native": 4571892,
+      "map_names": [
+        "ComCtrls.TToolBar.RecreateButtons"
+      ],
+      "consumers": [
+        "ComCtrls.TToolBar.SetButtonHeight",
+        "ComCtrls.TToolBar.SetButtonWidth",
+        "ComCtrls.TToolBar.SetDisabledImages",
+        "ComCtrls.TToolBar.SetHotImages",
+        "ComCtrls.TToolBar.SetImages",
+        "ComCtrls.TToolButton.SetStyle"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4648076,
+      "native": 4572840,
+      "map_names": [
+        "ComCtrls.TToolBar.ReorderButton"
+      ],
+      "consumers": [
+        "ComCtrls.TToolBar.AdjustControl",
+        "ComCtrls.TToolBar.InsertButton",
+        "ComCtrls.TToolButton.SetBounds"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4753924,
+      "native": 4647220,
+      "map_names": [
+        "WinHelpViewer.TWinHelpViewer.SoftShutDown"
+      ],
+      "consumers": [
+        "WinHelpViewer.TWinHelpViewer.InternalShutDown"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4755076,
+      "native": 4648372,
+      "map_names": [
+        "WinHelpViewer.FindWinHelp"
+      ],
+      "consumers": [
+        "WinHelpViewer.TWinHelpViewer.IsNewQuery",
+        "WinHelpViewer.TWinHelpViewer.MakeWinHelpHappy"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4772860,
+      "native": 4668624,
+      "map_names": [
+        "Forms.TControlScrollBar.ControlSize"
+      ],
+      "consumers": [
+        "Forms.TControlScrollBar.NeedsScrollBarVisible",
+        "Forms.TControlScrollBar.Update"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4773988,
+      "native": 4669760,
+      "map_names": [
+        "Forms.TControlScrollBar.SetPosition"
+      ],
+      "consumers": [
+        "Forms.TControlScrollBar.ChangeBiDiPosition",
+        "Forms.TScrollingWinControl.ScaleScrollBars",
+        "Forms.TScrollingWinControl.ScrollInView"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4774300,
+      "native": 4670072,
+      "map_names": [
+        "Forms.TControlScrollBar.DoSetRange"
+      ],
+      "consumers": [
+        "Forms.TControlScrollBar.CalcAutoRange",
+        "Forms.TControlScrollBar.SetRange"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4775516,
+      "native": 4671288,
+      "map_names": [
+        "Forms.TScrollingWinControl.CalcAutoRange"
+      ],
+      "consumers": [
+        "Forms.TScrollingWinControl.AlignControls",
+        "Forms.TScrollingWinControl.SetAutoScroll"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4775644,
+      "native": 4671416,
+      "map_names": [
+        "Forms.TScrollingWinControl.UpdateScrollBars"
+      ],
+      "consumers": [
+        "Forms.TControlScrollBar.DoSetRange",
+        "Forms.TControlScrollBar.SetVisible"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4785300,
+      "native": 4680020,
+      "map_names": [
+        "Forms.TCustomForm.RefreshMDIMenu"
+      ],
+      "consumers": [
+        "Forms.TCustomForm.CMMenuChanged",
+        "Forms.TCustomForm.SetWindowMenu"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4788580,
+      "native": 4683300,
+      "map_names": [
+        "Forms.TCustomForm.SetActiveControl"
+      ],
+      "consumers": [
+        "Controls.TWinControl.SelectFirst",
+        "Forms.TCustomForm.FocusControl",
+        "Forms.TCustomForm.Loaded"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4789712,
+      "native": 4684440,
+      "map_names": [
+        "Forms.TCustomForm.SendCancelMode"
+      ],
+      "consumers": [
+        "Controls.TControl.SendCancelMode",
+        "Forms.TCustomForm.WMEnterMenuLoop"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4801100,
+      "native": 4695960,
+      "map_names": [
+        "Forms.TScreen.GetCursors"
+      ],
+      "consumers": [
+        "Controls.TWinControl.WMSetCursor",
+        "Forms.TScreen.SetCursor",
+        "Grids.TCustomGrid.WMSetCursor"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4803532,
+      "native": 4698484,
+      "map_names": [
+        "Forms.ShowWinNoAnimate"
+      ],
+      "consumers": [
+        "Forms.TApplication.Minimize",
+        "Forms.TApplication.Restore"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4808680,
+      "native": 4703792,
+      "map_names": [
+        "Forms.TApplication.ProcessMessage"
+      ],
+      "consumers": [
+        "Forms.TApplication.HandleMessage",
+        "Forms.TApplication.ProcessMessages"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4811412,
+      "native": 4707120,
+      "map_names": [
+        "Forms.TApplication.UpdateVisible"
+      ],
+      "consumers": [
+        "Forms.TScreen.AddForm",
+        "Forms.TScreen.RemoveForm"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4824768,
+      "native": 4753816,
+      "map_names": [
+        "Controls.FindControl"
+      ],
+      "consumers": [
+        "Controls.DoControlMsg",
+        "Controls.FindVCLWindow",
+        "Controls.GetCaptureControl",
+        "Dialogs.GetTopWindow",
+        "Forms.TApplication.IsKeyMsg",
+        "Forms.TCustomForm.GetActiveMDIChild"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4825564,
+      "native": 4754612,
+      "map_names": [
+        "Controls.GetCaptureControl"
+      ],
+      "consumers": [
+        "ComCtrls.IsToolButtonMouseMsg",
+        "Controls.TControl.GetMouseCapture"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4828668,
+      "native": 4757712,
+      "map_names": [
+        "Controls.DragFindWindow"
+      ],
+      "consumers": [
+        "Controls.DragFindTarget",
+        "Controls.ValidDockTarget"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4831460,
+      "native": 4760504,
+      "map_names": [
+        "Controls.FindDragTarget"
+      ],
+      "consumers": [
+        "Buttons.TSpeedButton.UpdateTracking",
+        "Forms.TApplication.ActivateHint",
+        "Forms.TApplication.DoMouseIdle",
+        "Forms.TApplication.HintMouseMessage"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4834220,
+      "native": 4763264,
+      "map_names": [
+        "Controls.TControl.SetAction"
+      ],
+      "consumers": [
+        "ComCtrls.TToolButton.SetMenuItem",
+        "Controls.TControl.Notification"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4834636,
+      "native": 4763680,
+      "map_names": [
+        "Controls.TControl.SetAlign"
+      ],
+      "consumers": [
+        "ComCtrls.TTabSheet.Create",
+        "Forms.TCustomDockForm.CMUnDockClient",
+        "Forms.TCustomDockForm.DoAddDockClient"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4836304,
+      "native": 4765348,
+      "map_names": [
+        "Controls.TControl.SendCancelMode"
+      ],
+      "consumers": [
+        "Controls.TControl.WMLButtonDblClk",
+        "Controls.TControl.WMLButtonDown",
+        "Controls.TControl.WMNCLButtonDown"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4838024,
+      "native": 4767068,
+      "map_names": [
+        "Controls.TControl.GetMouseCapture"
+      ],
+      "consumers": [
+        "ComCtrls.TToolButton.MouseMove",
+        "Controls.TControl.SetMouseCapture",
+        "Controls.TControl.WMCancelMode"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4839200,
+      "native": 4768228,
+      "map_names": [
+        "Controls.TControl.BeginDrag"
+      ],
+      "consumers": [
+        "Controls.TControl.BeginAutoDrag",
+        "Forms.TCustomForm.WMNCLButtonDown"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4839452,
+      "native": 4768428,
+      "map_names": [
+        "Controls.TControl.Dragging"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.WndProc",
+        "StdCtrls.TCustomCombo.WndProc"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4840876,
+      "native": 4769852,
+      "map_names": [
+        "Controls.TControl.ManualDock"
+      ],
+      "consumers": [
+        "Controls.TDockTree.LoadFromStream"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4842984,
+      "native": 4771960,
+      "map_names": [
+        "Controls.TControl.Click"
+      ],
+      "consumers": [
+        "Buttons.TSpeedButton.Click",
+        "ComCtrls.TToolButton.Click",
+        "StdCtrls.TCustomCheckBox.Click"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4843312,
+      "native": 4772288,
+      "map_names": [
+        "Controls.TControl.WMLButtonDown"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.WMLButtonDown",
+        "ComCtrls.TPageControl.WMLButtonDown",
+        "Mask.TCustomMaskEdit.WMLButtonDown"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4847608,
+      "native": 4776308,
+      "map_names": [
+        "Controls.TWinControl.Destroy"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomTabControl.Destroy",
+        "Controls.TCustomControl.Destroy",
+        "Forms.TScrollingWinControl.Destroy",
+        "StdCtrls.TCustomListBox.Destroy"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4850092,
+      "native": 4778792,
+      "map_names": [
+        "Controls.TWinControl.AlignControl"
+      ],
+      "consumers": [
+        "Controls.TControl.RequestAlign",
+        "Controls.TWinControl.Realign"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4850280,
+      "native": 4778980,
+      "map_names": [
+        "Controls.TWinControl.Realign"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomTabControl.TabsChanged",
+        "Controls.TWinControl.EnableAlign",
+        "Controls.TWinControl.ScrollBy",
+        "Controls.TWinControl.WMSize",
+        "ExtCtrls.TCustomPanel.SetBevelInner",
+        "ExtCtrls.TCustomPanel.SetBevelOuter",
+        "ExtCtrls.TCustomPanel.SetBevelWidth",
+        "ExtCtrls.TCustomPanel.SetBorderWidth",
+        "StdCtrls.TCustomGroupBox.CMCtl3DChanged",
+        "StdCtrls.TCustomGroupBox.CMTextChanged"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4850820,
+      "native": 4779520,
+      "map_names": [
+        "Controls.TWinControl.ContainsControl"
+      ],
+      "consumers": [
+        "ComCtrls.TPageControl.ChangeActivePage",
+        "Forms.TCustomForm.DefocusControl"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4850840,
+      "native": 4779540,
+      "map_names": [
+        "Controls.TWinControl.RemoveFocus"
+      ],
+      "consumers": [
+        "Controls.TWinControl.CMEnabledChanged",
+        "Controls.TWinControl.CMVisibleChanged",
+        "Controls.TWinControl.RemoveControl"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4853576,
+      "native": 4531400,
+      "map_names": [
+        "Controls.TWinControl.RecreateWnd"
+      ],
+      "consumers": [
+        "ComCtrls.TAnimate.SetCenter",
+        "StdCtrls.TCustomCheckBox.SetAlignment",
+        "StdCtrls.TCustomStaticText.SetShowAccelChar",
+        "StdCtrls.TRadioButton.SetAlignment"
+      ],
+      "status": "native_only"
+    },
+    {
+      "compiled": 4853916,
+      "native": 4782616,
+      "map_names": [
+        "Controls.TWinControl.UpdateControlState"
+      ],
+      "consumers": [
+        "Controls.TWinControl.CMRecreateWnd",
+        "Controls.TWinControl.InsertControl",
+        "Controls.TWinControl.SetParentWindow",
+        "Forms.TCustomForm.SetFormStyle"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4855336,
+      "native": 4784036,
+      "map_names": [
+        "Controls.DoControlMsg"
+      ],
+      "consumers": [
+        "Controls.TWinControl.WMCharToItem",
+        "Controls.TWinControl.WMCommand",
+        "Controls.TWinControl.WMHScroll",
+        "Controls.TWinControl.WMParentNotify",
+        "Controls.TWinControl.WMVKeyToItem",
+        "Controls.TWinControl.WMVScroll"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4857748,
+      "native": 4786448,
+      "map_names": [
+        "Controls.TWinControl.WMSize"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomTabControl.WMSize",
+        "StdCtrls.TCustomCheckBox.WMSize",
+        "StdCtrls.TCustomGroupBox.WMSize",
+        "StdCtrls.TCustomListBox.WMSize"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4860264,
+      "native": 4789032,
+      "map_names": [
+        "Controls.TWinControl.DoKeyUp"
+      ],
+      "consumers": [
+        "Controls.TWinControl.WMKeyUp",
+        "Controls.TWinControl.WMSysKeyUp"
+      ],
+      "status": "native_only"
+    },
+    {
+      "compiled": 4861720,
+      "native": 4790288,
+      "map_names": [
+        "Controls.TWinControl.CMEnabledChanged"
+      ],
+      "consumers": [
+        "ComCtrls.TToolBar.CMEnabledChanged",
+        "ExtCtrls.TCustomLabeledEdit.CMEnabledchanged"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4861792,
+      "native": 4790360,
+      "map_names": [
+        "Controls.TWinControl.CMColorChanged"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomListView.CMColorChanged",
+        "ComCtrls.TCustomStatusBar.CMColorChanged"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4871700,
+      "native": 4800268,
+      "map_names": [
+        "Controls.TDragImageList.DragUnlock"
+      ],
+      "consumers": [
+        "Controls.TDragImageList.DragLock",
+        "Controls.TDragImageList.EndDrag"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4872272,
+      "native": 4800840,
+      "map_names": [
+        "Controls.NextVisibleZone"
+      ],
+      "consumers": [
+        "Controls.TDockZone.FirstVisibleChild",
+        "Controls.TDockZone.NextVisible"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4872392,
+      "native": 4800960,
+      "map_names": [
+        "Controls.TDockZone.GetVisibleChildCount"
+      ],
+      "consumers": [
+        "Controls.ShowZone",
+        "Controls.TDockZone.GetHeightWidth",
+        "Controls.TDockZone.ResetChildren"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4872420,
+      "native": 4800988,
+      "map_names": [
+        "Controls.TDockZone.GetVisible"
+      ],
+      "consumers": [
+        "Controls.NextVisibleZone",
+        "Controls.TDockZone.GetZoneLimit",
+        "Controls.TDockZone.PrevVisible"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4872616,
+      "native": 4801184,
+      "map_names": [
+        "Controls.TDockZone.GetTopLeft"
+      ],
+      "consumers": [
+        "Controls.CalcSplitterPos",
+        "Controls.TDockZone.GetLimitBegin"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4872724,
+      "native": 4801292,
+      "map_names": [
+        "Controls.TDockZone.GetHeightWidth"
+      ],
+      "consumers": [
+        "Controls.TDockTree.GetControlBounds",
+        "Controls.TDockZone.GetLimitSize",
+        "Controls.TDockZone.Update"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4873692,
+      "native": 4802260,
+      "map_names": [
+        "Controls.TDockZone.GetZoneLimit"
+      ],
+      "consumers": [
+        "Controls.DoFindZone",
+        "Controls.DoGetNextLimit",
+        "Controls.TDockTree.GetNextLimit",
+        "Controls.TDockTree.InsertNewParent",
+        "Controls.TDockZone.GetTopLeft",
+        "Controls.TDockZone.ResetZoneLimits"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4873908,
+      "native": 4802476,
+      "map_names": [
+        "Controls.TDockZone.NextVisible"
+      ],
+      "consumers": [
+        "Controls.DoSetNewBounds",
+        "Controls.ParentNotLast"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4873948,
+      "native": 4802516,
+      "map_names": [
+        "Controls.TDockZone.FirstVisibleChild"
+      ],
+      "consumers": [
+        "Controls.TDockTree.InternalHitTest",
+        "Controls.TDockZone.GetVisible",
+        "Controls.TDockZone.GetVisibleChildCount"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4880756,
+      "native": 4809324,
+      "map_names": [
+        "Controls.TDockTree.DrawSizeSplitter"
+      ],
+      "consumers": [
+        "Controls.TDockTree.SplitterMouseDown",
+        "Controls.TDockTree.SplitterMouseUp"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4883432,
+      "native": 4812000,
+      "map_names": [
+        "Controls.TMouse.SettingChanged"
+      ],
+      "consumers": [
+        "Controls.TControl.WMMouseWheel",
+        "Controls.TMouse.Create"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4891812,
+      "native": 4711540,
+      "map_names": [
+        "ImgList.TCustomImageList.GetHandle"
+      ],
+      "consumers": [
+        "ComCtrls.TCustomComboBoxEx.SetImages",
+        "ComCtrls.TCustomListView.ImageListChange",
+        "ComCtrls.TCustomListView.SetLargeImages",
+        "ComCtrls.TCustomListView.SetSmallImages",
+        "ComCtrls.TCustomTabControl.SetImages",
+        "ComCtrls.TToolBar.UpdateImages",
+        "Controls.TDragImageList.SetDragImage"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4892616,
+      "native": 4712344,
+      "map_names": [
+        "ImgList.TCustomImageList.GetCount"
+      ],
+      "consumers": [
+        "Buttons.TSpeedButton.ActionChange",
+        "ComCtrls.GetImageBitmap"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4924092,
+      "native": 6180376,
+      "map_names": [
+        "MaskUtils.MaskIntlLiteralToChar"
+      ],
+      "consumers": [
+        "Mask.TCustomMaskEdit.DoInputChar",
+        "Mask.TCustomMaskEdit.FindLiteralChar"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4929648,
+      "native": 6183660,
+      "map_names": [
+        "Mask.TCustomMaskEdit.SetEditText"
+      ],
+      "consumers": [
+        "Mask.TCustomMaskEdit.Reset",
+        "Mask.TCustomMaskEdit.SetEditMask"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4931088,
+      "native": 6185100,
+      "map_names": [
+        "Mask.TCustomMaskEdit.SetCursor"
+      ],
+      "consumers": [
+        "Mask.TCustomMaskEdit.CMTextChanged",
+        "Mask.TCustomMaskEdit.CheckCursor",
+        "Mask.TCustomMaskEdit.CursorDec",
+        "Mask.TCustomMaskEdit.CursorInc"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4931712,
+      "native": 6185724,
+      "map_names": [
+        "Mask.TCustomMaskEdit.CheckCursor"
+      ],
+      "consumers": [
+        "Mask.TCustomMaskEdit.HomeEndKeys"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4932844,
+      "native": 6186856,
+      "map_names": [
+        "Mask.TCustomMaskEdit.CursorDec"
+      ],
+      "consumers": [
+        "Mask.TCustomMaskEdit.ArrowKeys",
+        "Mask.TCustomMaskEdit.DeleteKeys"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4934072,
+      "native": 6188084,
+      "map_names": [
+        "Mask.TCustomMaskEdit.AddEditFormat"
+      ],
+      "consumers": [
+        "Mask.TCustomMaskEdit.ReformatText"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4935016,
+      "native": 6189028,
+      "map_names": [
+        "Mask.TCustomMaskEdit.DoInputChar"
+      ],
+      "consumers": [
+        "Mask.TCustomMaskEdit.InputChar",
+        "Mask.TCustomMaskEdit.InputString"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4948316,
+      "native": 6201768,
+      "map_names": [
+        "Grids.TCustomGrid.HideEditor"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.MoveCurrent",
+        "Grids.TCustomGrid.SetEditorMode"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4948332,
+      "native": 6201784,
+      "map_names": [
+        "Grids.TCustomGrid.ShowEditor"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.SetOptions",
+        "Grids.TCustomGrid.ShowEditorChar"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4957700,
+      "native": 6211152,
+      "map_names": [
+        "Grids.TCustomGrid.ModifyScrollBar"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.UpdateScrollPos",
+        "Grids.TCustomGrid.WMHScroll",
+        "Grids.TCustomGrid.WMVScroll"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4958376,
+      "native": 6211828,
+      "map_names": [
+        "Grids.TCustomGrid.MoveCurrent"
+      ],
+      "consumers": [
+        "Grids.DoChange",
+        "Grids.TCustomGrid.FocusCell"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4959548,
+      "native": 6213000,
+      "map_names": [
+        "Grids.TCustomGrid.TopLeftMoved"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.ClampInView",
+        "Grids.TCustomGrid.MoveTopLeft"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4959804,
+      "native": 6213256,
+      "map_names": [
+        "Grids.TCustomGrid.UpdateScrollPos"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.TopLeftMoved"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4960744,
+      "native": 6214196,
+      "map_names": [
+        "Grids.TCustomGrid.UpdateScrollRange"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.ColWidthsChanged",
+        "Grids.TCustomGrid.RowHeightsChanged"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4966400,
+      "native": 6219852,
+      "map_names": [
+        "Grids.TCustomGrid.HideEdit"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.HideEditor",
+        "Grids.TCustomGrid.UpdateEdit"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4966620,
+      "native": 6220072,
+      "map_names": [
+        "Grids.TCustomGrid.UpdateEdit"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.InvalidateEditor",
+        "Grids.TCustomGrid.MouseUp",
+        "Grids.TCustomGrid.MoveColumn",
+        "Grids.TCustomGrid.MoveRow",
+        "Grids.TCustomGrid.ShowEditor"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4966844,
+      "native": 6220296,
+      "map_names": [
+        "Grids.TCustomGrid.UpdateText"
+      ],
+      "consumers": [
+        "Grids.TCustomGrid.WMCommand"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4970392,
+      "native": 6223844,
+      "map_names": [
+        "Grids.TSparsePointerArray.PutAt"
+      ],
+      "consumers": [
+        "Grids.TSparseList.Delete"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4970668,
+      "native": 6224120,
+      "map_names": [
+        "Grids.TSparseList.Create"
+      ],
+      "consumers": [
+        "Grids.TStringGrid.Initialize",
+        "Grids.TStringSparseList.Create"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4971268,
+      "native": 6224720,
+      "map_names": [
+        "Grids.TSparseList.NewList"
+      ],
+      "consumers": [
+        "Grids.TSparseList.Clear",
+        "Grids.TSparseList.Create"
+      ],
+      "status": "no_prior_owner"
+    },
+    {
+      "compiled": 4974524,
+      "native": 6227976,
+      "map_names": [
+        "Grids.TStringGrid.EnsureDataRow"
+      ],
+      "consumers": [
+        "Grids.TStringGrid.SetCells",
+        "Grids.TStringGrid.SetObjects"
+      ],
+      "status": "no_prior_owner"
+    }
+  ],
+  "compiler_launches": 0,
+  "source_credit": 0,
+  "historical_runs_avoided": null,
+  "run_evidence": "No per-refusal DCC launch ledger in excluded.json"
+}

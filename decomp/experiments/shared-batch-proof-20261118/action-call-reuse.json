@@ -1,0 +1,584 @@
+{
+  "selection_commit": "41b091c7b4f0d1b556c38a738213cad5a5a3a798",
+  "ledger_sha256": "8c0049acb9ee6b333b0ff2fa46c56b2278ca5d10b6d4dca7005fa4ead13bf2b8",
+  "archives": [
+    {
+      "archive": "carrier-clsdx2p4",
+      "dll": "452bd15778861c52cd6ff7c88caecc78908c46daaac854c474643f9a6a965131",
+      "map": "951f2e3f8eae006558cbf82b28f05454a0d3ce0b9dcfaf4a12fdbe4822c0b137",
+      "sources": {
+        "pascal-action-family/ActionFamily.dpr": "678b49d39eb6d67d97835fb0e1ce6453fc2813380f4be462b87f2e3fd8072a74",
+        "pascal-action-family/ActionFamilyLayout.pas": "f628a1c5b32ab396b1ac8a037aaa5b0e0a16ae114c0113f4a0b2c25c26cec1b6",
+        "pascal-fast-classes-103/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+        "pascal-fast-classes-103/RTLProbe103.dpr": "a04d1159ae9a3817b9d154e944912943f22c4a866c245ac84647322b81507a33"
+      },
+      "call_pairs": [
+        {
+          "compiled": 4206448,
+          "native": 4212036,
+          "map_names": [
+            "System.TObject.Create"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Create",
+            "Classes.TBasicActionLink.Create"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4206480,
+          "native": 4212068,
+          "map_names": [
+            "System.TObject.Destroy"
+          ],
+          "consumers": [
+            "Classes.TBasicActionLink.Destroy"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4206976,
+          "native": 4212604,
+          "map_names": [
+            "System.@CallDynaInst"
+          ],
+          "consumers": [
+            "Classes.TBasicActionLink.Execute"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4207312,
+          "native": 4212972,
+          "map_names": [
+            "System.@ClassCreate"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Create",
+            "Classes.TBasicActionLink.Create"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4207392,
+          "native": 4213052,
+          "map_names": [
+            "System.@ClassDestroy"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy",
+            "Classes.TBasicActionLink.Destroy"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4207400,
+          "native": 4213060,
+          "map_names": [
+            "System.@AfterConstruction"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Create",
+            "Classes.TBasicActionLink.Create"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4207416,
+          "native": 4213076,
+          "map_names": [
+            "System.@BeforeDestruction"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy",
+            "Classes.TBasicActionLink.Destroy"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4242644,
+          "native": 4270872,
+          "map_names": [
+            "SysUtils.FreeAndNil"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy"
+          ],
+          "status": "reused",
+          "basis": "whole_callee_cfg_link_replay",
+          "proof": "decomp/experiments/fast-sysutils-106/proof.json",
+          "symbol": "SysUtils.FreeAndNil"
+        },
+        {
+          "compiled": 4282864,
+          "native": 4344740,
+          "map_names": [
+            "Classes.TList.Add"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.RegisterChanges"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4282940,
+          "native": 4344816,
+          "map_names": [
+            "Classes.TList.Delete"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.UnRegisterChanges"
+          ],
+          "status": "reused",
+          "basis": "same_unit_source_unique_map",
+          "proof": "decomp/experiments/fast-classes-103/proof.json",
+          "symbol": "Classes.TList.Delete"
+        },
+        {
+          "compiled": 4283180,
+          "native": 4345168,
+          "map_names": [
+            "Classes.TList.Get"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.SetOnExecute",
+            "Classes.TBasicAction.UnRegisterChanges"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4283412,
+          "native": 4345400,
+          "map_names": [
+            "Classes.TList.Last"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy"
+          ],
+          "status": "reused",
+          "basis": "same_unit_source_unique_map",
+          "proof": "decomp/experiments/fast-classes-103/proof.json",
+          "symbol": "Classes.TList.Last"
+        },
+        {
+          "compiled": 4313236,
+          "native": 4383680,
+          "map_names": [
+            "Classes.TComponent.Create"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Create"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4313312,
+          "native": 4383756,
+          "map_names": [
+            "Classes.TComponent.Destroy"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy"
+          ],
+          "status": "reused",
+          "basis": "same_unit_source_unique_map",
+          "proof": "decomp/experiments/fast-classes-103/proof.json",
+          "symbol": "Classes.TComponent.Destroy"
+        },
+        {
+          "compiled": 4313444,
+          "native": 4383888,
+          "map_names": [
+            "Classes.TComponent.FreeNotification"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.SetActionComponent"
+          ],
+          "status": "no_prior_owner"
+        },
+        {
+          "compiled": 4314004,
+          "native": 4384448,
+          "map_names": [
+            "Classes.TComponent.RemoveFreeNotification"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy",
+            "Classes.TBasicAction.SetActionComponent"
+          ],
+          "status": "reused",
+          "basis": "same_unit_source_unique_map",
+          "proof": "decomp/experiments/fast-classes-103/proof.json",
+          "symbol": "Classes.TComponent.RemoveFreeNotification"
+        },
+        {
+          "compiled": 4314032,
+          "native": 4384476,
+          "map_names": [
+            "Classes.TComponent.Notification"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Notification"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4315840,
+          "native": 4386388,
+          "map_names": [
+            "Classes.TBasicAction.RegisterChanges"
+          ],
+          "consumers": [
+            "Classes.TBasicActionLink.SetAction"
+          ],
+          "status": "no_prior_owner"
+        },
+        {
+          "compiled": 4315852,
+          "native": 4386400,
+          "map_names": [
+            "Classes.TBasicAction.UnRegisterChanges"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy",
+            "Classes.TBasicActionLink.Destroy",
+            "Classes.TBasicActionLink.SetAction"
+          ],
+          "status": "no_prior_owner"
+        },
+        {
+          "compiled": 4315916,
+          "native": 4386464,
+          "map_names": [
+            "Classes.TBasicAction.SetActionComponent"
+          ],
+          "consumers": [
+            "Classes.TBasicActionLink.Execute"
+          ],
+          "status": "no_prior_owner"
+        }
+      ],
+      "before": {
+        "passed": 11,
+        "bytes": 479,
+        "refused": {
+          "Classes.TBasicAction.SetActionComponent": "unresolved_address_identity: 0041d164 -> 0042e490 (relative_branch)",
+          "Classes.TBasicActionLink.Execute": "unresolved_address_identity: 0041db0c -> 0042eea0 (relative_branch)",
+          "Classes.TBasicAction.Destroy": "unresolved_address_identity: 0040bcd4 -> 00412b18 (relative_branch)"
+        }
+      },
+      "after": {
+        "passed": 12,
+        "bytes": 567,
+        "refused": {
+          "Classes.TBasicAction.SetActionComponent": "unresolved_address_identity: 0041d164 -> 0042e490 (relative_branch)",
+          "Classes.TBasicActionLink.Execute": "unresolved_address_identity: 0041db0c -> 0042eea0 (relative_branch)"
+        }
+      },
+      "newly_passing": [
+        "Classes.TBasicAction.Destroy"
+      ],
+      "compiler_launches": 0
+    },
+    {
+      "archive": "carrier-wmae3fh8",
+      "dll": "122cea96726c2c8f8b01d043fa9e43c8fea880f30cb023371eeb0fb466b67fce",
+      "map": "ad35017ae5aa35b5004f206c2cf8dec35575ad8e84ee71e5e0abd6fce212987c",
+      "sources": {
+        "pascal-action-family/ActionFamily.dpr": "678b49d39eb6d67d97835fb0e1ce6453fc2813380f4be462b87f2e3fd8072a74",
+        "pascal-action-family/ActionFamilyLayout.pas": "f628a1c5b32ab396b1ac8a037aaa5b0e0a16ae114c0113f4a0b2c25c26cec1b6",
+        "pascal-fast-classes-103/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+        "pascal-fast-classes-103/RTLProbe103.dpr": "a04d1159ae9a3817b9d154e944912943f22c4a866c245ac84647322b81507a33"
+      },
+      "call_pairs": [
+        {
+          "compiled": 4206448,
+          "native": 4212036,
+          "map_names": [
+            "System.TObject.Create"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Create",
+            "Classes.TBasicActionLink.Create"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4206480,
+          "native": 4212068,
+          "map_names": [
+            "System.TObject.Destroy"
+          ],
+          "consumers": [
+            "Classes.TBasicActionLink.Destroy"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4206976,
+          "native": 4212604,
+          "map_names": [
+            "System.@CallDynaInst"
+          ],
+          "consumers": [
+            "Classes.TBasicActionLink.Execute"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4207312,
+          "native": 4212972,
+          "map_names": [
+            "System.@ClassCreate"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Create",
+            "Classes.TBasicActionLink.Create"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4207392,
+          "native": 4213052,
+          "map_names": [
+            "System.@ClassDestroy"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy",
+            "Classes.TBasicActionLink.Destroy"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4207400,
+          "native": 4213060,
+          "map_names": [
+            "System.@AfterConstruction"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Create",
+            "Classes.TBasicActionLink.Create"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4207416,
+          "native": 4213076,
+          "map_names": [
+            "System.@BeforeDestruction"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy",
+            "Classes.TBasicActionLink.Destroy"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4242644,
+          "native": 4270872,
+          "map_names": [
+            "SysUtils.FreeAndNil"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy"
+          ],
+          "status": "reused",
+          "basis": "whole_callee_cfg_link_replay",
+          "proof": "decomp/experiments/fast-sysutils-106/proof.json",
+          "symbol": "SysUtils.FreeAndNil"
+        },
+        {
+          "compiled": 4282864,
+          "native": 4344740,
+          "map_names": [
+            "Classes.TList.Add"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.RegisterChanges"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4282940,
+          "native": 4344816,
+          "map_names": [
+            "Classes.TList.Delete"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.UnRegisterChanges"
+          ],
+          "status": "reused",
+          "basis": "same_unit_source_unique_map",
+          "proof": "decomp/experiments/fast-classes-103/proof.json",
+          "symbol": "Classes.TList.Delete"
+        },
+        {
+          "compiled": 4283180,
+          "native": 4345168,
+          "map_names": [
+            "Classes.TList.Get"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.SetOnExecute",
+            "Classes.TBasicAction.UnRegisterChanges"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4283412,
+          "native": 4345400,
+          "map_names": [
+            "Classes.TList.Last"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy"
+          ],
+          "status": "reused",
+          "basis": "same_unit_source_unique_map",
+          "proof": "decomp/experiments/fast-classes-103/proof.json",
+          "symbol": "Classes.TList.Last"
+        },
+        {
+          "compiled": 4313236,
+          "native": 4383680,
+          "map_names": [
+            "Classes.TComponent.Create"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Create"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4313312,
+          "native": 4383756,
+          "map_names": [
+            "Classes.TComponent.Destroy"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy"
+          ],
+          "status": "reused",
+          "basis": "same_unit_source_unique_map",
+          "proof": "decomp/experiments/fast-classes-103/proof.json",
+          "symbol": "Classes.TComponent.Destroy"
+        },
+        {
+          "compiled": 4313444,
+          "native": 4383888,
+          "map_names": [
+            "Classes.TComponent.FreeNotification"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.SetActionComponent"
+          ],
+          "status": "no_prior_owner"
+        },
+        {
+          "compiled": 4314004,
+          "native": 4384448,
+          "map_names": [
+            "Classes.TComponent.RemoveFreeNotification"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy",
+            "Classes.TBasicAction.SetActionComponent"
+          ],
+          "status": "reused",
+          "basis": "same_unit_source_unique_map",
+          "proof": "decomp/experiments/fast-classes-103/proof.json",
+          "symbol": "Classes.TComponent.RemoveFreeNotification"
+        },
+        {
+          "compiled": 4314032,
+          "native": 4384476,
+          "map_names": [
+            "Classes.TComponent.Notification"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Notification"
+          ],
+          "status": "carrier_witness"
+        },
+        {
+          "compiled": 4315840,
+          "native": 4386388,
+          "map_names": [
+            "Classes.TBasicAction.RegisterChanges"
+          ],
+          "consumers": [
+            "Classes.TBasicActionLink.SetAction"
+          ],
+          "status": "no_prior_owner"
+        },
+        {
+          "compiled": 4315852,
+          "native": 4386400,
+          "map_names": [
+            "Classes.TBasicAction.UnRegisterChanges"
+          ],
+          "consumers": [
+            "Classes.TBasicAction.Destroy",
+            "Classes.TBasicActionLink.Destroy",
+            "Classes.TBasicActionLink.SetAction"
+          ],
+          "status": "no_prior_owner"
+        },
+        {
+          "compiled": 4315916,
+          "native": 4386464,
+          "map_names": [
+            "Classes.TBasicAction.SetActionComponent"
+          ],
+          "consumers": [
+            "Classes.TBasicActionLink.Execute"
+          ],
+          "status": "no_prior_owner"
+        }
+      ],
+      "before": {
+        "passed": 11,
+        "bytes": 479,
+        "refused": {
+          "Classes.TBasicAction.SetActionComponent": "unresolved_address_identity: 0041d164 -> 0042e490 (relative_branch)",
+          "Classes.TBasicActionLink.Execute": "unresolved_address_identity: 0041db0c -> 0042eea0 (relative_branch)",
+          "Classes.TBasicAction.Destroy": "unresolved_address_identity: 0040bcd4 -> 00412b18 (relative_branch)"
+        }
+      },
+      "after": {
+        "passed": 12,
+        "bytes": 567,
+        "refused": {
+          "Classes.TBasicAction.SetActionComponent": "unresolved_address_identity: 0041d164 -> 0042e490 (relative_branch)",
+          "Classes.TBasicActionLink.Execute": "unresolved_address_identity: 0041db0c -> 0042eea0 (relative_branch)"
+        }
+      },
+      "newly_passing": [
+        "Classes.TBasicAction.Destroy"
+      ],
+      "compiler_launches": 0
+    }
+  ],
+  "avoidable_compiler_runs": [
+    {
+      "run_id": "309c668266134f6f",
+      "probe": 3,
+      "earlier_archive": "carrier-clsdx2p4",
+      "later_archive": "carrier-wmae3fh8",
+      "journal_start": 6,
+      "journal_end": 7
+    }
+  ],
+  "initial_exploratory_compilations": 4,
+  "source_credit": 0,
+  "journal_sha256": "52417a2f1c0113a38fdd56d49dfd77b4e78794275a4bea3b371c91cbc8019e5f",
+  "inventory_sha256": "ab998dd0de0932b845abd822ab2617eeda4343fc9bb1a5837af0429055688664",
+  "probe_log_sha256": "530b0d3fdc15088d7f9955a7543f74127d38db34d503ffda7aebdeb587b45817",
+  "new_scope_claim": "3d1fc38a-67ec-47f0-9b2a-becc8f9c2501",
+  "excluded": [
+    "1: initial build",
+    "2: changed DPR",
+    "4: new FreeNotification proof scope",
+    "acceptance and checkpoint executions"
+  ]
+}

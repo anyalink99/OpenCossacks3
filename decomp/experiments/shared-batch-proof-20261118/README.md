@@ -93,7 +93,25 @@ This reuse covers the same installed batch on the same local build path. Changes
 python "$tool/test_retry.py" RUN_ID --receipt RECEIPT_SHA256
 ```
 
-The tests compare hashes and modification times of the original evidence, follow every resulting proof link, and reject a wrong binding, a passed body, a wrong receipt and changed copies of a sibling proof, DLL, MAP and Pascal source.
+The retry tests compare hashes and modification times of the original evidence, follow every resulting proof link, and reject a wrong binding, a passed body, a wrong receipt and changed copies of a sibling proof, DLL, MAP and Pascal source.
+
+## Reuse direct-call bindings on saved DLL/MAP pairs
+
+For a recorded direct-branch refusal the retry checks the actual compiled and native operands before proving the body. A matching relocated import thunk in both images establishes the DLL name, import name and target addresses. Add `--reuse-calls` to require this independent route. Each saved retry summary records the pair, consumers and evidence. A disagreement prevents substitution.
+
+The [ActionFamily replay](action-call-reuse.json) uses the accepted ledger and callee proofs at the journal's starting commit. It rechecks archives 2 and 3 against the committed inventory, derives demand from the decoded branches, and shares validated pairs among the original 14 callers. The original harness's source-identity rule is limited to its pinned Classes unit and a unique MAP entry. An accepted callee from another carrier requires complete compiled/native bounds, linking and byte replay on the saved images. Each caller still goes through its original strict proof. The later result grades the replay and supplies the unchanged siblings for the separate ABI, ownership and installed-layer audit.
+
+On archive 2 the historical limited resolver reproduces archive 3's 11 successful bodies and all three refusal reasons. Preflight reuses five additional pairs beyond the carrier's existing witnesses. Four were available to the limited resolver. The fifth, `SysUtils.FreeAndNil`, proves the 88-byte destructor and leaves two callers blocked. Journal entries 6 and 7 identify **one avoidable DCC invocation**, probe 3. The first two compilations used different DPRs. Probe 4 included a new claimed body. Acceptance and checkpoint builds are outside this count. The saved images have distinct DLL and MAP hashes; each replay uses its own pair.
+
+The [VCL142 survey](vcl-call-reuse.json) reads original refusal pairs and uses callee evidence from the parent of the first archive commit. Of 126 repeated branch pairs, 121 have at least one aligned operand on the saved VCL carrier. The report lists compatible consumers, missing or ambiguous operands and the status of each pair. The survey inspects callee identities only. Its refusal rows have no independent count of compiler launches.
+
+Run from the repository root with the recovery environment. For a relocated ActionFamily archive, pass `--archives PATH` pointing to the directory of inventoried carrier copies. The original milestone journal's local claim and probe logs must also be available.
+
+```powershell
+python "$tool/action_archive.py"
+python "$tool/vcl_call_audit.py" RUN_ID --receipt RECEIPT_SHA256
+python "$tool/test_call_bindings.py" --saved
+```
 
 ## Measured retries on the merged carrier
 
