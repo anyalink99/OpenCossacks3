@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [рисование рабочих областей ListView](../decomp/experiments/vcl-listview-workarea-paint-20261118/README.md).
+Установлено 3 тела и 460 байтов. Восстановлены WMPaint, DrawWorkAreas и четырёхаргументная перегрузка TCanvas.Rectangle.
+
 18 ноября 2026, локально: [диспетчеризация контекстного меню, docking и подсказок](../decomp/experiments/vcl-context-dispatch-20261118/README.md).
 Установлено 4 тела и 777 байтов. Восстановлены четыре обработчика в Controls и ComCtrls, все 777 байт вне фиксированного индекса.
 
