@@ -345,6 +345,7 @@
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
+    "decomp/experiments/vcl-standard-control-messages-20261118/proof.json": "decomp/experiments/vcl-standard-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
     "decomp/experiments/water-resources-84/edit-demo.json": "decomp/experiments/water-resources-84/edit_demo.py",
     "decomp/experiments/water-resources-84/proof.json": "decomp/experiments/water-resources-84/verify.py",
@@ -697,6 +698,7 @@
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
+    "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
     "decomp/experiments/water-resources-84/edit-demo.json",
     "decomp/experiments/water-resources-84/proof.json",
@@ -23303,6 +23305,20 @@
       "va": 4619152
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4620124,
+          4620251
+        ]
+      ],
+      "va": 4620124
+    },
+    {
       "indexed_ranges": [
         [
           4620252,
@@ -23339,6 +23355,25 @@
         ]
       ],
       "va": 4620272
+    },
+    {
+      "indexed_ranges": [
+        [
+          4620300,
+          4620319
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4620300,
+          4620319
+        ]
+      ],
+      "va": 4620300
     },
     {
       "indexed_ranges": [
@@ -23524,6 +23559,39 @@
         ]
       ],
       "va": 4621676
+    },
+    {
+      "indexed_ranges": [
+        [
+          4621700,
+          4621854
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4621700,
+          4621854
+        ]
+      ],
+      "va": 4621700
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4621856,
+          4621892
+        ]
+      ],
+      "va": 4621856
     },
     {
       "indexed_ranges": [
@@ -23825,6 +23893,20 @@
       "va": 4624140
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4624180,
+          4624209
+        ]
+      ],
+      "va": 4624180
+    },
+    {
       "indexed_ranges": [
         [
           4624212,
@@ -24029,6 +24111,20 @@
       "va": 4626100
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4626156,
+          4626206
+        ]
+      ],
+      "va": 4626156
+    },
+    {
       "indexed_ranges": [
         [
           4626208,
@@ -24046,6 +24142,20 @@
         ]
       ],
       "va": 4626208
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4626216,
+          4626251
+        ]
+      ],
+      "va": 4626216
     },
     {
       "indexed_ranges": [
@@ -24228,6 +24338,34 @@
       "va": 4628036
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4628044,
+          4628077
+        ]
+      ],
+      "va": 4628044
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4628080,
+          4628100
+        ]
+      ],
+      "va": 4628080
+    },
+    {
       "indexed_ranges": [
         [
           4628136,
@@ -24266,6 +24404,20 @@
       "va": 4629208
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4629844,
+          4629880
+        ]
+      ],
+      "va": 4629844
+    },
+    {
       "indexed_ranges": [
         [
           4629880,
@@ -24287,6 +24439,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4630068,
+          4630097
+        ]
+      ],
+      "va": 4630068
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
         "recovered/project.json:set336"
       ],
@@ -24297,6 +24463,34 @@
         ]
       ],
       "va": 4630100
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4630192,
+          4630221
+        ]
+      ],
+      "va": 4630192
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4630224,
+          4630267
+        ]
+      ],
+      "va": 4630224
     },
     {
       "indexed_ranges": [
@@ -24635,6 +24829,20 @@
       "va": 4633532
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4633780,
+          4633824
+        ]
+      ],
+      "va": 4633780
+    },
+    {
       "indexed_ranges": [
         [
           4634016,
@@ -24715,6 +24923,20 @@
       "va": 4634800
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4634884,
+          4634956
+        ]
+      ],
+      "va": 4634884
+    },
+    {
       "indexed_ranges": [
         [
           4634968,
@@ -24750,6 +24972,20 @@
         ]
       ],
       "va": 4635000
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4635200,
+          4635242
+        ]
+      ],
+      "va": 4635200
     },
     {
       "indexed_ranges": [
@@ -24847,6 +25083,20 @@
       "va": 4635636
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4635660,
+          4635679
+        ]
+      ],
+      "va": 4635660
+    },
+    {
       "indexed_ranges": [
         [
           4635680,
@@ -24864,6 +25114,20 @@
         ]
       ],
       "va": 4635680
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4635792,
+          4635923
+        ]
+      ],
+      "va": 4635792
     },
     {
       "indexed_ranges": [
@@ -24885,6 +25149,20 @@
       "va": 4635924
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4636008,
+          4636050
+        ]
+      ],
+      "va": 4636008
+    },
+    {
       "indexed_ranges": [
         [
           4636128,
@@ -24902,6 +25180,20 @@
         ]
       ],
       "va": 4636128
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4636236,
+          4636278
+        ]
+      ],
+      "va": 4636236
     },
     {
       "indexed_ranges": [],
@@ -24972,6 +25264,25 @@
     {
       "indexed_ranges": [
         [
+          4636636,
+          4636655
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4636636,
+          4636655
+        ]
+      ],
+      "va": 4636636
+    },
+    {
+      "indexed_ranges": [
+        [
           4636656,
           4636662
         ]
@@ -24987,6 +25298,34 @@
         ]
       ],
       "va": 4636656
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4636664,
+          4636819
+        ]
+      ],
+      "va": 4636664
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4636820,
+          4636836
+        ]
+      ],
+      "va": 4636820
     },
     {
       "indexed_ranges": [
@@ -25316,6 +25655,20 @@
       "va": 4640480
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4640688,
+          4640850
+        ]
+      ],
+      "va": 4640688
+    },
+    {
       "indexed_ranges": [
         [
           4640872,
@@ -25394,6 +25747,39 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4642008,
+          4642060
+        ]
+      ],
+      "va": 4642008
+    },
+    {
+      "indexed_ranges": [
+        [
+          4642460,
+          4642479
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4642460,
+          4642479
+        ]
+      ],
+      "va": 4642460
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
         "recovered/project.json:set336"
       ],
@@ -25404,6 +25790,20 @@
         ]
       ],
       "va": 4642860
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4643080,
+          4643126
+        ]
+      ],
+      "va": 4643080
     },
     {
       "indexed_ranges": [
@@ -25518,6 +25918,20 @@
         ]
       ],
       "va": 4644256
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
+        "recovered/project.json:set339"
+      ],
+      "ranges": [
+        [
+          4644568,
+          4644722
+        ]
+      ],
+      "va": 4644568
     },
     {
       "indexed_ranges": [
@@ -213954,11 +214368,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.61304498978733,
-    "full_proved_bytes": 1159795,
-    "indexed_bytes": 1127360,
-    "outside_index_bytes": 32435,
-    "unique_bodies": 11325,
-    "unique_indexed_bodies": 11033
+    "byte_percentage": 37.62008475746833,
+    "full_proved_bytes": 1161450,
+    "indexed_bytes": 1127571,
+    "outside_index_bytes": 33879,
+    "unique_bodies": 11353,
+    "unique_indexed_bodies": 11037
   }
 }

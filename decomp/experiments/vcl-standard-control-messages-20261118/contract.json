@@ -1,0 +1,495 @@
+{
+  "module": "vcl-standard-control-messages",
+  "unit": "StdCtrls",
+  "claim": "StdCtrls keyboard, mouse, rendering and focus messages",
+  "methods": [
+    {
+      "method": "TCustomGroupBox.CMDialogChar",
+      "cls": "TCustomGroupBox",
+      "vmt": 4593680,
+      "width": 528,
+      "slot": -20474,
+      "va": 4620124,
+      "size": 127,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGroupBox.WMSize",
+      "cls": "TCustomGroupBox",
+      "vmt": 4593680,
+      "width": 528,
+      "slot": 5,
+      "va": 4620300,
+      "size": 19,
+      "native_chunks": [
+        {
+          "start": 4620300,
+          "end": 4620319
+        }
+      ]
+    },
+    {
+      "method": "TCustomLabel.CMDialogChar",
+      "cls": "TCustomLabel",
+      "vmt": 4595960,
+      "width": 396,
+      "slot": -20474,
+      "va": 4621700,
+      "size": 154,
+      "native_chunks": [
+        {
+          "start": 4621700,
+          "end": 4621854
+        }
+      ]
+    },
+    {
+      "method": "TCustomLabel.CMMouseEnter",
+      "cls": "TCustomLabel",
+      "vmt": 4595960,
+      "width": 396,
+      "slot": -20461,
+      "va": 4621856,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomEdit.CNCommand",
+      "cls": "TCustomEdit",
+      "vmt": 4598044,
+      "width": 544,
+      "slot": -17135,
+      "va": 4624180,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomMemo.WMGetDlgCode",
+      "cls": "TCustomMemo",
+      "vmt": 4600864,
+      "width": 556,
+      "slot": 135,
+      "va": 4626156,
+      "size": 50,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomMemo.KeyPress",
+      "cls": "TCustomMemo",
+      "vmt": 4600864,
+      "width": 556,
+      "slot": -70,
+      "va": 4626216,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.WMGetDlgCode",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 135,
+      "va": 4628044,
+      "size": 33,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.CMCancelMode",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": -20476,
+      "va": 4628080,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.Change",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": -77,
+      "va": 4629844,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.DropDown",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": -79,
+      "va": 4630068,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.CloseUp",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": -80,
+      "va": 4630192,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.Select",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": -78,
+      "va": 4630224,
+      "size": 43,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomComboBox.CNMeasureItem",
+      "cls": "TCustomComboBox",
+      "vmt": 4604716,
+      "width": 660,
+      "slot": -17364,
+      "va": 4633780,
+      "size": 44,
+      "native_chunks": []
+    },
+    {
+      "method": "TButtonControl.ActionChange",
+      "cls": "TButtonControl",
+      "vmt": 4607916,
+      "width": 524,
+      "slot": -17,
+      "va": 4634884,
+      "size": 72,
+      "native_chunks": []
+    },
+    {
+      "method": "TButtonControl.WMEraseBkGnd",
+      "cls": "TButtonControl",
+      "vmt": 4607916,
+      "width": 524,
+      "slot": 20,
+      "va": 4635200,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TButton.CNCommand",
+      "cls": "TButton",
+      "vmt": 4608288,
+      "width": 536,
+      "slot": -17135,
+      "va": 4635660,
+      "size": 19,
+      "native_chunks": []
+    },
+    {
+      "method": "TButton.CMDialogChar",
+      "cls": "TButton",
+      "vmt": 4608288,
+      "width": 536,
+      "slot": -20474,
+      "va": 4635792,
+      "size": 131,
+      "native_chunks": []
+    },
+    {
+      "method": "TButton.WMEraseBkgnd",
+      "cls": "TButton",
+      "vmt": 4608288,
+      "width": 536,
+      "slot": 20,
+      "va": 4636008,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCheckBox.GetControlsAlignment",
+      "cls": "TCustomCheckBox",
+      "vmt": 4610108,
+      "width": 532,
+      "slot": -54,
+      "va": 4636236,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCheckBox.WMSize",
+      "cls": "TCustomCheckBox",
+      "vmt": 4610108,
+      "width": 532,
+      "slot": 5,
+      "va": 4636636,
+      "size": 19,
+      "native_chunks": [
+        {
+          "start": 4636636,
+          "end": 4636655
+        }
+      ]
+    },
+    {
+      "method": "TCustomCheckBox.CMDialogChar",
+      "cls": "TCustomCheckBox",
+      "vmt": 4610108,
+      "width": 532,
+      "slot": -20474,
+      "va": 4636664,
+      "size": 155,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCheckBox.CNCommand",
+      "cls": "TCustomCheckBox",
+      "vmt": 4610108,
+      "width": 532,
+      "slot": -17135,
+      "va": 4636820,
+      "size": 16,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListBox.LBGetTextLen",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": 394,
+      "va": 4640688,
+      "size": 162,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListBox.CNCommand",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": -17135,
+      "va": 4642008,
+      "size": 52,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListBox.WMSize",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": 5,
+      "va": 4642460,
+      "size": 19,
+      "native_chunks": [
+        {
+          "start": 4642460,
+          "end": 4642479
+        }
+      ]
+    },
+    {
+      "method": "TCustomListBox.CNMeasureItem",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": -17364,
+      "va": 4643080,
+      "size": 46,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomStaticText.CMDialogChar",
+      "cls": "TCustomStaticText",
+      "vmt": 4616008,
+      "width": 532,
+      "slot": -20474,
+      "va": 4644568,
+      "size": 154,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212492,
+      "kind": "installed",
+      "args": [
+        "System.@IsClass",
+        33,
+        "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+      ]
+    },
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215808,
+      "kind": "installed",
+      "args": [
+        "System.@LStrClr",
+        35,
+        "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+      ]
+    },
+    {
+      "va": 4216512,
+      "kind": "installed",
+      "args": [
+        "System.@LStrLen",
+        8,
+        "99d7e25e4a5e9ebfb91e85f92ec577ca925299bb3358b56c22ed6b662ed0c303"
+      ]
+    },
+    {
+      "va": 4590492,
+      "kind": "installed",
+      "args": [
+        "Themes.ThemeServices",
+        30,
+        "a141bc21440cccbd416babf2e6c3dbd431e2aa7d025cc039f05f1e2c8dd47435"
+      ]
+    },
+    {
+      "va": 4590716,
+      "kind": "installed",
+      "args": [
+        "Themes.TThemeServices.GetThemesEnabled",
+        24,
+        "35ec5c29d4c883a898c374b1c01083f41d4aae426576754a3066d593285ad819"
+      ]
+    },
+    {
+      "va": 4627472,
+      "kind": "installed",
+      "args": [
+        "StdCtrls.TCustomCombo.GetDroppedDown",
+        33,
+        "91d2d5b37ae0eb06c0427a8dc156d63ece80ddee9253a663c16b299e946d6b65"
+      ]
+    },
+    {
+      "va": 4639576,
+      "kind": "installed",
+      "args": [
+        "StdCtrls.TCustomListBox.SetColumnWidth",
+        83,
+        "35a0990765c14d2fc23fb9a51664d4d8ce0a679b723a605e7c48e5f4547b1649"
+      ]
+    },
+    {
+      "va": 4650532,
+      "kind": "class_cell",
+      "args": [
+        "TCustomAction",
+        160
+      ]
+    },
+    {
+      "va": 4667448,
+      "kind": "installed",
+      "args": [
+        "Forms.IsAccel",
+        109,
+        "f0aeeef01b43b10ca973d67b8f93472533fe2c77b80abc24df9190bff306b349"
+      ]
+    },
+    {
+      "va": 4765504,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Changed",
+        14,
+        "1d23b4536690339f0937985147e26afe4aab366d8d6b2dcd703ecdef74c38d59"
+      ]
+    },
+    {
+      "va": 4766516,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.GetText",
+        47,
+        "744f83111d91df07c77eb856a0f84879e18a4c3ef4b0d267e33b31a2c24fa67e"
+      ]
+    },
+    {
+      "va": 4771056,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Perform",
+        49,
+        "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+      ]
+    },
+    {
+      "va": 4773992,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.CMMouseEnter",
+        23,
+        "6cacde1bb39a78e4c4c06441cfc0826c66fa7dcd979dec7917ca165af1279a1c"
+      ]
+    },
+    {
+      "va": 4786040,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.WMEraseBkgnd",
+        135,
+        "34287917de1ffcb151b75cffa1da3b00fc3f1c41fac210e696a74e38ef441aaa"
+      ]
+    },
+    {
+      "va": 4786448,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.WMSize",
+        49,
+        "0260cf4e960096e28dc11df455dc6166ca7ae5f6674e8b3101f4a9045347c28e"
+      ]
+    },
+    {
+      "va": 4789000,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.KeyPress",
+        31,
+        "026aeaf7b8ce8a4247a50ccec08f9fe9331c2b3c15f8e2c6e4cb54c31e9642b4"
+      ]
+    },
+    {
+      "va": 4790184,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CMDialogChar",
+        6,
+        "fd0c371c8d3f8226f9c2a1c7b7e443a503f0bc019073072858f5b19fb889065e"
+      ]
+    },
+    {
+      "va": 4794500,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.SelectFirst",
+        67,
+        "f8a552a9eb7ff6f6d339c4b880f76abaf85bd302ae3c3d4afecc7370f041b4cc"
+      ]
+    },
+    {
+      "va": 4795892,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.ActionChange",
+        64,
+        "e14d11b5ad590369cefc0b9591a43a8cb29c41c8ba139d23a3e52c84aa8f3c1d"
+      ]
+    }
+  ]
+}
