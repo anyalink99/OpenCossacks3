@@ -1,0 +1,78 @@
+{
+  "module": "vcl-dialog-messages",
+  "unit": "Dialogs",
+  "claim": "Delphi dialog actions, selection events and window messages",
+  "methods": [
+    {
+      "method": "TCommonDialog.DoClose",
+      "cls": "TCommonDialog",
+      "vmt": 4447960,
+      "width": 88,
+      "slot": -17,
+      "va": 4451524,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TCommonDialog.DoShow",
+      "cls": "TCommonDialog",
+      "vmt": 4447960,
+      "width": 88,
+      "slot": -18,
+      "va": 4451544,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TOpenDialog.DoCanClose",
+      "cls": "TOpenDialog",
+      "vmt": 4448940,
+      "width": 180,
+      "slot": -19,
+      "va": 4452168,
+      "size": 40,
+      "native_chunks": []
+    },
+    {
+      "method": "TOpenDialog.DoFolderChange",
+      "cls": "TOpenDialog",
+      "vmt": 4448940,
+      "width": 180,
+      "slot": -21,
+      "va": 4452240,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TOpenDialog.DoIncludeItem",
+      "cls": "TOpenDialog",
+      "vmt": 4448940,
+      "width": 180,
+      "slot": -23,
+      "va": 4454032,
+      "size": 27,
+      "native_chunks": []
+    },
+    {
+      "method": "TFindDialog.Find",
+      "cls": "TFindDialog",
+      "vmt": 4450152,
+      "width": 684,
+      "slot": -19,
+      "va": 4455456,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TFindDialog.Replace",
+      "cls": "TFindDialog",
+      "vmt": 4450152,
+      "width": 684,
+      "slot": -20,
+      "va": 4455860,
+      "size": 20,
+      "native_chunks": []
+    }
+  ],
+  "bindings": []
+}
