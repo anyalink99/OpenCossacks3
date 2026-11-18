@@ -346,6 +346,7 @@
     "decomp/experiments/validation-flow-63/proof.json": "decomp/experiments/validation-flow-63-v2/archive_v1.py",
     "decomp/experiments/validation-history-85/proof.json": "decomp/experiments/validation-history-85/verify.py",
     "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
+    "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json": "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/verify.py",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json": "decomp/experiments/vcl-common-control-messages-20261118/verify.py",
@@ -727,6 +728,7 @@
     "decomp/experiments/validation-flow-63/proof.json",
     "decomp/experiments/validation-history-85/proof.json",
     "decomp/experiments/validation-policy-80/proof.json",
+    "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json",
@@ -20237,6 +20239,20 @@
       "va": 4531400
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
+        "recovered/project.json:set368"
+      ],
+      "ranges": [
+        [
+          4531432,
+          4531455
+        ]
+      ],
+      "va": 4531432
+    },
+    {
       "indexed_ranges": [
         [
           4531624,
@@ -23706,6 +23722,20 @@
       "va": 4561872
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
+        "recovered/project.json:set368"
+      ],
+      "ranges": [
+        [
+          4561968,
+          4562068
+        ]
+      ],
+      "va": 4561968
+    },
+    {
       "indexed_ranges": [
         [
           4562068,
@@ -24700,6 +24730,20 @@
       "va": 4571968
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
+        "recovered/project.json:set368"
+      ],
+      "ranges": [
+        [
+          4572012,
+          4572187
+        ]
+      ],
+      "va": 4572012
+    },
+    {
       "indexed_ranges": [
         [
           4572188,
@@ -25286,6 +25330,20 @@
       "va": 4582416
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
+        "recovered/project.json:set368"
+      ],
+      "ranges": [
+        [
+          4582704,
+          4582795
+        ]
+      ],
+      "va": 4582704
+    },
+    {
       "indexed_ranges": [
         [
           4582916,
@@ -25746,6 +25804,20 @@
         ]
       ],
       "va": 4587236
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
+        "recovered/project.json:set368"
+      ],
+      "ranges": [
+        [
+          4587360,
+          4587460
+        ]
+      ],
+      "va": 4587360
     },
     {
       "indexed_ranges": [
@@ -39399,6 +39471,20 @@
         ]
       ],
       "va": 4773700
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
+        "recovered/project.json:set368"
+      ],
+      "ranges": [
+        [
+          4773736,
+          4773828
+        ]
+      ],
+      "va": 4773736
     },
     {
       "indexed_ranges": [
@@ -220052,10 +220138,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.812927682568535,
-    "full_proved_bytes": 1182527,
+    "full_proved_bytes": 1183108,
     "indexed_bytes": 1133351,
-    "outside_index_bytes": 49176,
-    "unique_bodies": 11714,
+    "outside_index_bytes": 49757,
+    "unique_bodies": 11720,
     "unique_indexed_bodies": 11150
   }
 }

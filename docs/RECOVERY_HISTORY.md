@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [обработчики Actions, панели инструментов и колеса мыши](../decomp/experiments/vcl-actions-toolbar-dispatch-20261118/README.md).
+Установлено 6 тел и 581 байт. Восстановлены шесть обработчиков в ComCtrls и Controls, включая ActionChange для ListView и ComboBoxEx.
+
 18 ноября 2026, локально: [создание, размеры и удаление в ImgList](../decomp/experiments/imagelist-construction-20261118/README.md).
 Установлено 7 тел и 656 байтов. Восстановлены семь методов и использующие их опубликованные свойства размеров.
 
