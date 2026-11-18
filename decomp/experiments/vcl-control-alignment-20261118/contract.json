@@ -1,0 +1,199 @@
+{
+  "module": "vcl-control-alignment",
+  "claim": "Editable alignment configuration and layout boundaries for VCL controls.",
+  "methods": [
+    {
+      "va": 4763680,
+      "size": 168,
+      "method": "TControl.SetAlign",
+      "unit": "Controls",
+      "symbol": "Controls.TControl.SetAlign",
+      "source_directory": "pascal-vcl-142",
+      "native_bound": 4763848,
+      "native_chunks": [
+        {
+          "start": 4763680,
+          "end": 4763848
+        }
+      ],
+      "observation": 4698,
+      "next_observation": 4699,
+      "next_symbol": "Controls.TControl.SetBounds",
+      "padding": "",
+      "dispatch": "rtti",
+      "native_sha256": "204c87891604f94bf7b5aefa08d2a9def8fc220b8137a041e7a2a50d513e09fc",
+      "dependencies": [
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4763232,
+          "installed",
+          "Controls.TControl.SetAnchors",
+          31,
+          "85db2da83ec950d2372fc75496eb5dceaf36ba8e6112af172a299f1dc28fc31f"
+        ],
+        [
+          9387612,
+          "anchor_align_table"
+        ]
+      ]
+    },
+    {
+      "va": 4778532,
+      "size": 259,
+      "method": "TWinControl.AlignControls",
+      "unit": "Controls",
+      "symbol": "Controls.TWinControl.AlignControls",
+      "source_directory": "pascal-vcl-142",
+      "native_bound": 4778792,
+      "native_chunks": [
+        {
+          "start": 4778532,
+          "end": 4778755
+        },
+        {
+          "start": 4778762,
+          "end": 4778791
+        }
+      ],
+      "observation": 4886,
+      "next_observation": 4887,
+      "next_symbol": "Controls.TWinControl.AlignControl",
+      "padding": "90",
+      "dispatch": "vmt",
+      "native_sha256": "99ce92cc4f0cdd9273e7210cb0b1e4513118d05f82dfa3c31cadfaed54839fe1",
+      "dependencies": [
+        [
+          4212036,
+          "retained_object_constructor",
+          "System.TObject.Create"
+        ],
+        [
+          4212084,
+          "installed",
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ],
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4334420,
+          "class_cell",
+          "TList",
+          16
+        ],
+        [
+          4778080,
+          "installed",
+          "Controls.DoAlign",
+          362,
+          "04766b4697d35aed0c0d3e0f6cbcc76726eca6fd8e671cf1e47c42f76bc56f6f"
+        ],
+        [
+          4778448,
+          "installed",
+          "Controls.AlignWork",
+          79,
+          "a67b108e271795e787a2a06ac9d9fce7692f44060cc610b577156f483e028a9d"
+        ]
+      ]
+    },
+    {
+      "va": 4778792,
+      "size": 147,
+      "method": "TWinControl.AlignControl",
+      "unit": "Controls",
+      "symbol": "Controls.TWinControl.AlignControl",
+      "source_directory": "pascal-vcl-142",
+      "native_bound": 4778940,
+      "native_chunks": [
+        {
+          "start": 4778792,
+          "end": 4778927
+        },
+        {
+          "start": 4778934,
+          "end": 4778939
+        }
+      ],
+      "observation": 4887,
+      "next_observation": 4888,
+      "next_symbol": "Controls.TWinControl.DisableAlign",
+      "padding": "90",
+      "dispatch": "named",
+      "native_sha256": "5602111877dea7a9aa63add07d46f0385ef8d182b71c2d071f69b4bf9e9719fc",
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4778940,
+          "installed",
+          "Controls.TWinControl.DisableAlign",
+          8,
+          "37aa182b4dbe6d782f6f25e260587378490a225cb195913d770c13135526d21c"
+        ],
+        [
+          4778948,
+          "installed",
+          "Controls.TWinControl.EnableAlign",
+          29,
+          "a254a6884dbaa2c2f9f62a17f038afbe942a5ad7a9de61f33705219fab3e4f7f"
+        ],
+        [
+          4793896,
+          "installed",
+          "Controls.TWinControl.HandleAllocated",
+          11,
+          "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc"
+        ]
+      ]
+    },
+    {
+      "va": 4778980,
+      "size": 8,
+      "method": "TWinControl.Realign",
+      "unit": "Controls",
+      "symbol": "Controls.TWinControl.Realign",
+      "source_directory": "pascal-vcl-142",
+      "native_bound": 4778988,
+      "native_chunks": [
+        {
+          "start": 4778980,
+          "end": 4778988
+        }
+      ],
+      "observation": 4890,
+      "next_observation": 4891,
+      "next_symbol": "Controls.TWinControl.DoFlipChildren",
+      "padding": "",
+      "dispatch": "named",
+      "native_sha256": "903f5c2c86a738def9e1cb1929601890ea822d3282beb16cb0b0a9fb12744995",
+      "dependencies": [
+        [
+          4778792,
+          "batch",
+          "Controls.TWinControl.AlignControl"
+        ]
+      ]
+    }
+  ]
+}

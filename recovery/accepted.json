@@ -357,6 +357,7 @@
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json": "decomp/experiments/vcl-common-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json": "decomp/experiments/vcl-common-controls-methods-20261118/verify.py",
     "decomp/experiments/vcl-context-dispatch-20261118/proof.json": "decomp/experiments/vcl-context-dispatch-20261118/verify.py",
+    "decomp/experiments/vcl-control-alignment-20261118/proof.json": "decomp/experiments/vcl-control-alignment-20261118/verify.py",
     "decomp/experiments/vcl-control-dispatch-20261118/proof.json": "decomp/experiments/vcl-control-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-control-message-dispatch-20261118/proof.json": "decomp/experiments/vcl-control-message-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-control-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-control-winapi-messages-20261118/verify.py",
@@ -746,6 +747,7 @@
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
     "decomp/experiments/vcl-context-dispatch-20261118/proof.json",
+    "decomp/experiments/vcl-control-alignment-20261118/proof.json",
     "decomp/experiments/vcl-control-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-control-message-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-control-winapi-messages-20261118/proof.json",
@@ -37719,6 +37721,25 @@
     {
       "indexed_ranges": [
         [
+          4763680,
+          4763848
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+        "recovered/project.json:set376"
+      ],
+      "ranges": [
+        [
+          4763680,
+          4763848
+        ]
+      ],
+      "va": 4763680
+    },
+    {
+      "indexed_ranges": [
+        [
           4763848,
           4763998
         ]
@@ -40594,6 +40615,52 @@
     {
       "indexed_ranges": [
         [
+          4778532,
+          4778755
+        ],
+        [
+          4778762,
+          4778791
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+        "recovered/project.json:set376"
+      ],
+      "ranges": [
+        [
+          4778532,
+          4778791
+        ]
+      ],
+      "va": 4778532
+    },
+    {
+      "indexed_ranges": [
+        [
+          4778792,
+          4778927
+        ],
+        [
+          4778934,
+          4778939
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+        "recovered/project.json:set376"
+      ],
+      "ranges": [
+        [
+          4778792,
+          4778939
+        ]
+      ],
+      "va": 4778792
+    },
+    {
+      "indexed_ranges": [
+        [
           4778940,
           4778948
         ]
@@ -40628,6 +40695,25 @@
         ]
       ],
       "va": 4778948
+    },
+    {
+      "indexed_ranges": [
+        [
+          4778980,
+          4778988
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+        "recovered/project.json:set376"
+      ],
+      "ranges": [
+        [
+          4778980,
+          4778988
+        ]
+      ],
+      "va": 4778980
     },
     {
       "indexed_ranges": [
@@ -220980,11 +221066,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.89763844153556,
-    "full_proved_bytes": 1188652,
-    "indexed_bytes": 1135890,
-    "outside_index_bytes": 52762,
-    "unique_bodies": 11771,
-    "unique_indexed_bodies": 11173
+    "byte_percentage": 37.91658909576687,
+    "full_proved_bytes": 1189234,
+    "indexed_bytes": 1136458,
+    "outside_index_bytes": 52776,
+    "unique_bodies": 11775,
+    "unique_indexed_bodies": 11177
   }
 }
