@@ -40,3 +40,43 @@ The other eight snapshots are included in the report. Five earlier VCL transitio
 [Decision inputs](snapshots.json) pin separate selection and outcome revisions. For the seven older VCL transitions the cutoff is the commit introducing that refusal archive. The coordination ref is reconstructed from its history at that time. The upstream ledger is taken from the recorded claim base and is an approximation of the contemporaneous main ref. Older outcomes use the later registered ledger solely to corroborate the next VCL proof. For the four recent cases the coordination snapshot is the immediate parent of the batch's claim. Reproduction requires those Git objects and the pinned local reference image.
 
 [Results by snapshot](results.json) include the ranking-order digest, the first family under each strategy, all families with observed outcomes, and forecast versus accepted sizes. The recent wall times run from claim creation to the local verdict commit. They include waiting and exclude pre-claim work and the full checkpoint. They describe the historically chosen family only. Use `backtest.py --write` to regenerate the report after deliberately changing the sample or ranking.
+
+## Dependency-aware selection (roadmap 10, 20, 24 and 15)
+
+Use the dependency view on the existing selector's shortlist, or try its experimental order. All three commands read archived evidence. An explicit storage address in this view filters the **eligible** list at the requested cutoff. The detailed JSON lists every body's known and open address pairs, candidate names, and decoded storage accesses.
+
+```powershell
+python decomp/experiments/precompile-ranking-20261118/dependency_rank.py --order selector --limit 3
+python decomp/experiments/precompile-ranking-20261118/dependency_rank.py --snapshot setdown --storage 0x008F39F0 --json
+python decomp/experiments/precompile-ranking-20261118/backtest.py --dependencies
+```
+
+Each eligible body contributes its size once. A binding is a pair of compiled and native target addresses in the same carrier. Repeated uses of a pair share an identity obligation. A recorded pair still requires width, ABI, ownership and replay checks. For storage, the xref decoder checks the relocation and operand at the archived site and retains the actual access width, read/write effect, index and scale where available. An indexed load identifies a place to investigate. Establishing its bounds and source identity requires further evidence.
+
+1. Count bytes in bodies with all target pairs recorded. For every remaining pair, count the bodies and bytes for which it is the **only** open pair. The detailed report also includes bodies with several open pairs. An unmatched operand, conflicting mapping or competing archive observation excludes that body from the forecast.
+2. Rank by the already covered bytes plus the greatest additional bytes available from **one** pair with an inspection lead. A lead can be a name, a known native boundary or a decoded storage access with a known effect. Bodies waiting on different pairs are separate opportunities. The value is a forecast of address-binding work only.
+3. Break ties by the least obstructed body. Compare its number of open targets without a lead, then its total open pairs. Families without a consistent body follow equally scored families with one. The existing selector breaks remaining ties. No names, addresses, outcomes or time measurements specific to the evaluation cases enter the rule.
+
+### Replay on the same 11 decisions
+
+The production selector, byte order and dependency order see identical eligible bodies and claims. The new order is fixed before the scoring code opens the next receipt. The three-way report includes input hashes, the complete experimental order and the scoring quantities for its first family and every observed family. [Machine-readable replay](dependency-results.json)
+
+| Decision | Eligible | Position of family in next proof, selector / bytes / dependencies |
+| --- | ---: | --- |
+| VCL121→124, 124→127, 127→130, 130→133 and 136→139 | 0 each | No eligible family |
+| VCL133→136 | 2 | 64-byte family 1 / 1 / 2. 46-byte family 2 / 2 / 1. Both were accepted. |
+| VCL139→142 | 1 | 1 / 1 / 1 |
+| Click | 49 | Both accepted bodies outside selector scope |
+| SetDown | 49 | 31 / 27 / **24** |
+| Forms | 48 | **1** / 11 / 9 |
+| Graphics | 47 | **1** / 14 / 9 |
+
+Across all five snapshots with an observed eligible family, the first choice overlaps the next proof 4/5 times for the existing selector and 2/5 each for bytes and dependencies (639, 135 and 117 observed bytes respectively). On the original three recent comparable decisions the counts are 2/3, 0/3 and 0/3. The experimental first choice on all three was the 803-byte Controls family at 0x009000AC. One binding could cover the 85-byte DragMessage by the archive. DragTo still had 17 open pairs. No receipt in those three decisions establishes its yield. Both Forms and Graphics had at least two open pairs even in their closest body, but the imported API stores had put them first under the existing selector. Graphics was originally selected using that rule. These historical ranks do not measure time saved. Keep the existing selector as the default and use the dependency view to plan partial work.
+
+### Why SetDown moved from 31 to 24
+
+The 94-byte method had five distinct target pairs at the decision boundary. Two pairs were already recorded. GetIndex and UpdateButtonStates had known native targets and open compiled bindings. At the third open pair the decoder observed a relocated four-byte read at 0x0045A629 from `[eax*4 + 0x008F39F0]`. At selection time it had neither a proved Boolean index range nor the complete identity of DownMessage. The later proof confirms both and accepts all 94 bytes. Its table identity and fresh MAP were kept out of the ranking inputs.
+
+Each of the three open pairs had a lead, so the method moved ahead of some families with unknown targets or longer paths. Eight of the 23 families above it had bytes behind at most one supported binding, nine more had fewer open pairs on their closest equally supported body, and six tied on those criteria and won on the previous order. Sorted by bytes alone it ranked 27th. This explains both the improvement and why predicting an easy first-pass acceptance would have exceeded the evidence.
+
+Reproduce the focused tests with `python decomp/experiments/precompile-ranking-20261118/test_dependency_rank.py`. Use `backtest.py --dependencies --write` to regenerate only the three-way results.

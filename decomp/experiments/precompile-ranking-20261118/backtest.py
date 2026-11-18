@@ -1,8 +1,10 @@
-"""Compare two orders of the same historically available storage families."""
+"""Compare selection orders of the same historically available storage families."""
 import argparse
 from datetime import datetime
 import json
+from collections import Counter
 
+from dependency_rank import order_key, rank_dependencies
 from snapshot import HERE, LEDGER, Snapshot, blob, checked, datasets, git, obj, revision, sha
 
 
@@ -67,12 +69,28 @@ def measured_window(snap, later, actual):
                 round(sum(a['size'] for a in actual.values())*3600/seconds,1))
 
 
-def evaluate(case):
+def explain_position(plans, row):
+    key = order_key(row['plan'])
+    reasons = Counter()
+    for other in plans[:row['rank']-1]:
+        for label, a, b in zip(('review_bytes','complete_observation','unknown_targets','open_pairs','previous_rank'),
+                               order_key(other['plan']), key):
+            if a != b:
+                reasons[label] += 1
+                break
+    return dict(rank=row['rank'],plan=row['plan'],bodies=row['bodies'],ahead_by_first_difference=dict(reasons))
+
+
+def evaluate(case, dependencies=False):
     snap = Snapshot(case['selection'])
     ranked = snap.ranking()
     baseline = by_bytes(ranked)
     orders = {'selector':[f['storage_va'] for f in ranked], 'bytes':[f['storage_va'] for f in baseline]}
-    # Freeze both predictions before opening any subsequent ledger, claim or receipt.
+    if dependencies:
+        plans, inputs = rank_dependencies(snap,ranked)
+        orders['dependencies'] = [p['storage_va'] for p in plans]
+        checked(sorted(orders['dependencies'])==sorted(orders['selector']), 'Different eligible families')
+    # Freeze all predictions before opening any subsequent ledger, claim or receipt.
     digest = sha(json.dumps(orders,sort_keys=True).encode())
     later = case['observation']
     actual, proof_digest = accepted(snap,later)
@@ -88,34 +106,57 @@ def evaluate(case):
                 and recorded['families']==ranked[:len(recorded['families'])] and recorded['families'],
                 'Archived Graphics forecast differs from replay')
         saved = True
-    return dict(label=case['label'],selection=snap.selection,observation=later,
+    row = dict(label=case['label'],selection=snap.selection,observation=later,
                 archive_sha256=snap.archive_digest,order_sha256=digest,proof_sha256=proof_digest,
                 eligible=len(ranked),accepted_new_bodies=len(actual),accepted_new_bytes=sum(a['size'] for a in actual.values()),
                 top=first,matches=matches,wall_time=measured_window(snap,later,actual),saved_forecast_reproduced=saved)
+    if dependencies:
+        row['dependency_input_sha256'] = inputs
+        row['first_dependency_plan'] = plans[0]['plan'] if plans else None
+        for m in matches:
+            pos = orders['dependencies'].index(m['storage_va'])
+            m['dependencies_rank'] = pos+1
+            m['dependency_plan'] = plans[pos]['plan']
+            if case['label']=='setdown':
+                m['position_explained'] = explain_position(plans,plans[pos])
+        row['dependency_order'] = orders['dependencies']
+    return row
 
 
 def summarize(rows):
     comparable = [r for r in rows if r['matches'] and r['eligible']>1 and
                   r['top']['selector']['storage_va']!=r['top']['bytes']['storage_va']]
-    return dict(snapshots=len(rows),no_eligible=sum(not r['eligible'] for r in rows),
+    # Preserve the prior comparison cohort independently of how the new method ranks.
+    strategies = list(rows[0]['top'])
+    summary = dict(snapshots=len(rows),no_eligible=sum(not r['eligible'] for r in rows),
                 different_first_with_observed_family=[r['label'] for r in comparable],
                 top1_observed_hits={k:sum(bool(r['top'][k]['observed']) for r in comparable)
-                                    for k in ('selector','bytes')},
+                                    for k in strategies},
                 top1_observed_overlap_bytes={k:sum(r['top'][k]['observed_accepted_bytes'] for r in comparable)
-                                            for k in ('selector','bytes')})
+                                            for k in strategies})
+    if 'dependencies' in strategies:
+        labeled = [r for r in rows if r['matches']]
+        summary['all_snapshots_with_observed_eligible_family'] = dict(
+            labels=[r['label'] for r in labeled],
+            top1_hits={k:sum(bool(r['top'][k]['observed']) for r in labeled) for k in strategies},
+            top1_observed_bytes={k:sum(r['top'][k]['observed_accepted_bytes'] for r in labeled) for k in strategies})
+    return summary
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write',action='store_true',help='Update results.json after a successful replay')
+    parser.add_argument('--dependencies',action='store_true',help='Compare the dependency order with both original orders')
+    parser.add_argument('--write',action='store_true',help='Save the selected comparison after a successful replay')
     args = parser.parse_args()
-    rows = [evaluate(d) for d in datasets()]
+    rows = [evaluate(d,args.dependencies) for d in datasets()]
     report = dict(summary=summarize(rows),decisions=rows)
     if args.write:
-        (HERE/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-    print('Snapshot       Eligible  Next proof (bodies/bytes)  Observed family ranks (selector/bytes)')
+        name = 'dependency-results.json' if args.dependencies else 'results.json'
+        (HERE/name).write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    columns = list(rows[0]['top'])
+    print('Snapshot       Eligible  Next proof (bodies/bytes)  Observed family ranks ('+'/'.join(columns)+')')
     for r in rows:
-        ranks = ', '.join(f"{m['selector_rank']}/{m['bytes_rank']}" for m in r['matches']) or '-'
+        ranks = ', '.join('/'.join(str(m[k+'_rank']) for k in columns) for m in r['matches']) or '-'
         print(f"{r['label']:14} {r['eligible']:8}  {r['accepted_new_bodies']:4}/{r['accepted_new_bytes']:<16} {ranks}")
     print(json.dumps(report['summary'],indent=2))
 

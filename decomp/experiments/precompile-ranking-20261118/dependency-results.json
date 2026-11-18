@@ -1,0 +1,1688 @@
+{
+  "summary": {
+    "snapshots": 11,
+    "no_eligible": 5,
+    "different_first_with_observed_family": [
+      "setdown",
+      "forms",
+      "graphics"
+    ],
+    "top1_observed_hits": {
+      "selector": 2,
+      "bytes": 0,
+      "dependencies": 0
+    },
+    "top1_observed_overlap_bytes": {
+      "selector": 504,
+      "bytes": 0,
+      "dependencies": 0
+    },
+    "all_snapshots_with_observed_eligible_family": {
+      "labels": [
+        "vcl133-136",
+        "vcl139-142",
+        "setdown",
+        "forms",
+        "graphics"
+      ],
+      "top1_hits": {
+        "selector": 4,
+        "bytes": 2,
+        "dependencies": 2
+      },
+      "top1_observed_bytes": {
+        "selector": 639,
+        "bytes": 135,
+        "dependencies": 117
+      }
+    }
+  },
+  "decisions": [
+    {
+      "label": "vcl121-124",
+      "selection": {
+        "head": "eaa014e958132f7557149430bfa3c07233e6de70",
+        "coordination": "3db1b23931ee25986e7c47c6a4b617cea3e5ec58",
+        "remote_main": "1f10e80cb8048cdd26c0075b46994d09570bce71",
+        "archive": "decomp/experiments/official-vcl-121/excluded.json"
+      },
+      "observation": {
+        "commit": "a9815d3ee18ba37bd7235c222ed9dfce64c666f4",
+        "report": "decomp/experiments/official-vcl-124/proof.json",
+        "ledger_commit": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "claim_commit": null
+      },
+      "archive_sha256": "c25ec76d9661db0d137f4c41a8fc4e4d46af69ec042edf816268d8c67d4b9d16",
+      "order_sha256": "bc9f62e4bc83fe67943e5e619742ced9e1aecbab6256f92b8a3fcb2fce52b85c",
+      "proof_sha256": "c1bebe238d8eebed6cf3652f04ab9c5b80edf282ffdfadee6518fa85b97bc853",
+      "eligible": 0,
+      "accepted_new_bodies": 21,
+      "accepted_new_bytes": 4096,
+      "top": {
+        "selector": null,
+        "bytes": null,
+        "dependencies": null
+      },
+      "matches": [],
+      "wall_time": null,
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {},
+      "first_dependency_plan": null,
+      "dependency_order": []
+    },
+    {
+      "label": "vcl124-127",
+      "selection": {
+        "head": "a9815d3ee18ba37bd7235c222ed9dfce64c666f4",
+        "coordination": "487af07bbe6503a08062b70ffe13e872fcfca52a",
+        "remote_main": "1f10e80cb8048cdd26c0075b46994d09570bce71",
+        "archive": "decomp/experiments/official-vcl-124/excluded.json"
+      },
+      "observation": {
+        "commit": "03930a1b834f6fb54d6c2c7da5da85a310aee99d",
+        "report": "decomp/experiments/official-vcl-127/proof.json",
+        "ledger_commit": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "claim_commit": null
+      },
+      "archive_sha256": "5fef3dec7dbb3ac52c12e558fe3a7ef2d9a016c969793aba3c4c2445a02cd2aa",
+      "order_sha256": "bc9f62e4bc83fe67943e5e619742ced9e1aecbab6256f92b8a3fcb2fce52b85c",
+      "proof_sha256": "341cbd104ad4a36e39b94c70b90ef74c3a365012797a3f2f0c0c570a8920ef5b",
+      "eligible": 0,
+      "accepted_new_bodies": 16,
+      "accepted_new_bytes": 1355,
+      "top": {
+        "selector": null,
+        "bytes": null,
+        "dependencies": null
+      },
+      "matches": [],
+      "wall_time": null,
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {},
+      "first_dependency_plan": null,
+      "dependency_order": []
+    },
+    {
+      "label": "vcl127-130",
+      "selection": {
+        "head": "03930a1b834f6fb54d6c2c7da5da85a310aee99d",
+        "coordination": "0c9ccb67e48ff2f70cb8f9fc59a580ee74a48301",
+        "remote_main": "1f10e80cb8048cdd26c0075b46994d09570bce71",
+        "archive": "decomp/experiments/official-vcl-127/excluded.json"
+      },
+      "observation": {
+        "commit": "f51856b4dc0c500fd305c29ca51d87fa4b6283be",
+        "report": "decomp/experiments/official-vcl-130/proof.json",
+        "ledger_commit": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "claim_commit": null
+      },
+      "archive_sha256": "3eb6ff07a1cddea1afc6559fe4e17b5af08d19400398054998bfce7623cf85fa",
+      "order_sha256": "bc9f62e4bc83fe67943e5e619742ced9e1aecbab6256f92b8a3fcb2fce52b85c",
+      "proof_sha256": "61d6f4d63c5a7a5ad65ad328511dab9babbfe121690e9c7b6cd6ccfd6c6fcad5",
+      "eligible": 0,
+      "accepted_new_bodies": 21,
+      "accepted_new_bytes": 2037,
+      "top": {
+        "selector": null,
+        "bytes": null,
+        "dependencies": null
+      },
+      "matches": [],
+      "wall_time": null,
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {},
+      "first_dependency_plan": null,
+      "dependency_order": []
+    },
+    {
+      "label": "vcl130-133",
+      "selection": {
+        "head": "f51856b4dc0c500fd305c29ca51d87fa4b6283be",
+        "coordination": "a517d8fa7f6387b109f6ce384fe237ad99cf6a62",
+        "remote_main": "1f10e80cb8048cdd26c0075b46994d09570bce71",
+        "archive": "decomp/experiments/official-vcl-130/excluded.json"
+      },
+      "observation": {
+        "commit": "8c3819abb0ad4ca8b7f8b2fd56f050409dd1a83c",
+        "report": "decomp/experiments/official-vcl-133/proof.json",
+        "ledger_commit": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "claim_commit": null
+      },
+      "archive_sha256": "4d0ddeb2bf3915759000a13f0ec5231ebe7248de27134a20e66cc50550f2567a",
+      "order_sha256": "bc9f62e4bc83fe67943e5e619742ced9e1aecbab6256f92b8a3fcb2fce52b85c",
+      "proof_sha256": "71a5b83cf747185ca1cff0624b86adcb1b0928b9b29659bce4db83a3f16352a8",
+      "eligible": 0,
+      "accepted_new_bodies": 11,
+      "accepted_new_bytes": 1299,
+      "top": {
+        "selector": null,
+        "bytes": null,
+        "dependencies": null
+      },
+      "matches": [],
+      "wall_time": null,
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {},
+      "first_dependency_plan": null,
+      "dependency_order": []
+    },
+    {
+      "label": "vcl133-136",
+      "selection": {
+        "head": "8c3819abb0ad4ca8b7f8b2fd56f050409dd1a83c",
+        "coordination": "cc5f8969f401ab106e96ad8beff929ef074532a9",
+        "remote_main": "0367a8741ef7d09ec54072ec5b6f8ac2a9614630",
+        "archive": "decomp/experiments/official-vcl-133/excluded.json"
+      },
+      "observation": {
+        "commit": "b9a6c5a4bd1568993ccac32d2f90cfa79aab169e",
+        "report": "decomp/experiments/official-vcl-136/proof.json",
+        "ledger_commit": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "claim_commit": null
+      },
+      "archive_sha256": "a08104962a2998cae7d705379b9417ebf63471f8531882d295b95e448ad4c7ce",
+      "order_sha256": "43245b79cd9e1e3d1a479826da1bac7b63c76acedaa433b9c0780394b025121a",
+      "proof_sha256": "8a8569a24363cc10e3957f57331c2e0433b64e534b8b71477b42772fde9ba8bb",
+      "eligible": 2,
+      "accepted_new_bodies": 17,
+      "accepted_new_bytes": 1997,
+      "top": {
+        "selector": {
+          "storage_va": 9386572,
+          "forecast_bodies": 1,
+          "forecast_bytes": 64,
+          "observed_accepted_bytes": 64,
+          "observed": [
+            {
+              "va": 4590652,
+              "symbol": "Themes.TThemeServices.GetTheme",
+              "forecast_bytes": 64,
+              "accepted_bytes": 64
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4590652,
+              "symbol": "Themes.TThemeServices.GetTheme",
+              "bytes": 64
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0
+        },
+        "bytes": {
+          "storage_va": 9386572,
+          "forecast_bodies": 1,
+          "forecast_bytes": 64,
+          "observed_accepted_bytes": 64,
+          "observed": [
+            {
+              "va": 4590652,
+              "symbol": "Themes.TThemeServices.GetTheme",
+              "forecast_bytes": 64,
+              "accepted_bytes": 64
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4590652,
+              "symbol": "Themes.TThemeServices.GetTheme",
+              "bytes": 64
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0
+        },
+        "dependencies": {
+          "storage_va": 9421640,
+          "forecast_bodies": 1,
+          "forecast_bytes": 46,
+          "observed_accepted_bytes": 46,
+          "observed": [
+            {
+              "va": 4590760,
+              "symbol": "Themes.TThemeServices.UnloadThemeData",
+              "forecast_bytes": 46,
+              "accepted_bytes": 46
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4590760,
+              "symbol": "Themes.TThemeServices.UnloadThemeData",
+              "bytes": 46
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0
+        }
+      },
+      "matches": [
+        {
+          "storage_va": 9386572,
+          "forecast_bodies": 1,
+          "forecast_bytes": 64,
+          "observed_accepted_bytes": 64,
+          "observed": [
+            {
+              "va": 4590652,
+              "symbol": "Themes.TThemeServices.GetTheme",
+              "forecast_bytes": 64,
+              "accepted_bytes": 64
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4590652,
+              "symbol": "Themes.TThemeServices.GetTheme",
+              "bytes": 64
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0,
+          "selector_rank": 1,
+          "bytes_rank": 1,
+          "dependencies_rank": 2,
+          "dependency_plan": {
+            "ready_bytes": 0,
+            "ready_bodies": 0,
+            "one_binding": [],
+            "one_away_bodies": 0,
+            "one_away_bytes": 0,
+            "best_binding": null,
+            "review_bytes": 0,
+            "nearest_path": [
+              0,
+              2
+            ],
+            "previous_rank": 1
+          }
+        },
+        {
+          "storage_va": 9421640,
+          "forecast_bodies": 1,
+          "forecast_bytes": 46,
+          "observed_accepted_bytes": 46,
+          "observed": [
+            {
+              "va": 4590760,
+              "symbol": "Themes.TThemeServices.UnloadThemeData",
+              "forecast_bytes": 46,
+              "accepted_bytes": 46
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4590760,
+              "symbol": "Themes.TThemeServices.UnloadThemeData",
+              "bytes": 46
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0,
+          "selector_rank": 2,
+          "bytes_rank": 2,
+          "dependencies_rank": 1,
+          "dependency_plan": {
+            "ready_bytes": 0,
+            "ready_bodies": 0,
+            "one_binding": [
+              {
+                "compiled": 5003112,
+                "native": 9421640,
+                "bodies": 1,
+                "bytes": 46,
+                "consumers": [
+                  4590760
+                ],
+                "has_lead": true
+              }
+            ],
+            "one_away_bodies": 1,
+            "one_away_bytes": 46,
+            "best_binding": {
+              "compiled": 5003112,
+              "native": 9421640,
+              "bodies": 1,
+              "bytes": 46,
+              "consumers": [
+                4590760
+              ],
+              "has_lead": true
+            },
+            "review_bytes": 46,
+            "nearest_path": [
+              0,
+              1
+            ],
+            "previous_rank": 2
+          }
+        }
+      ],
+      "wall_time": null,
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {
+        "decomp/experiments/official-vcl-133/excluded.json": "a08104962a2998cae7d705379b9417ebf63471f8531882d295b95e448ad4c7ce",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "decomp/experiments/official-vcl-133/proof.json": "71a5b83cf747185ca1cff0624b86adcb1b0928b9b29659bce4db83a3f16352a8",
+        "decomp/experiments/official-vcl-133/native-idr-evidence.map": "bedb7ebf56886e74695c60ddca6725ebe307d5612ea6be6fa83c77adbd1a61b7",
+        "decomp/recovered/pascal-vcl-133/Themes.pas": "784afb5b38b6008d9d06c1588a91a15617eb9a1c170a74cc19f1eef56ba15246"
+      },
+      "first_dependency_plan": {
+        "ready_bytes": 0,
+        "ready_bodies": 0,
+        "one_binding": [
+          {
+            "compiled": 5003112,
+            "native": 9421640,
+            "bodies": 1,
+            "bytes": 46,
+            "consumers": [
+              4590760
+            ],
+            "has_lead": true
+          }
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 46,
+        "best_binding": {
+          "compiled": 5003112,
+          "native": 9421640,
+          "bodies": 1,
+          "bytes": 46,
+          "consumers": [
+            4590760
+          ],
+          "has_lead": true
+        },
+        "review_bytes": 46,
+        "nearest_path": [
+          0,
+          1
+        ],
+        "previous_rank": 2
+      },
+      "dependency_order": [
+        9421640,
+        9386572
+      ]
+    },
+    {
+      "label": "vcl136-139",
+      "selection": {
+        "head": "b9a6c5a4bd1568993ccac32d2f90cfa79aab169e",
+        "coordination": "cc5f8969f401ab106e96ad8beff929ef074532a9",
+        "remote_main": "0367a8741ef7d09ec54072ec5b6f8ac2a9614630",
+        "archive": "decomp/experiments/official-vcl-136/excluded.json"
+      },
+      "observation": {
+        "commit": "67fc99fc4beed0561424bdad353080e63906428d",
+        "report": "decomp/experiments/official-vcl-139/proof.json",
+        "ledger_commit": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "claim_commit": null
+      },
+      "archive_sha256": "448338dbe362b56f7afdcfc3b4b55eee67b4e9daa334d15c56d627fc018e92f7",
+      "order_sha256": "bc9f62e4bc83fe67943e5e619742ced9e1aecbab6256f92b8a3fcb2fce52b85c",
+      "proof_sha256": "d0ef65b73ba0ab239f60a758b68e3ca7add06c6c299879c6555f70cf789047a4",
+      "eligible": 0,
+      "accepted_new_bodies": 1,
+      "accepted_new_bytes": 100,
+      "top": {
+        "selector": null,
+        "bytes": null,
+        "dependencies": null
+      },
+      "matches": [],
+      "wall_time": null,
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {},
+      "first_dependency_plan": null,
+      "dependency_order": []
+    },
+    {
+      "label": "vcl139-142",
+      "selection": {
+        "head": "67fc99fc4beed0561424bdad353080e63906428d",
+        "coordination": "73f03733bd9d6a686d7605a4832f6b1c3a10faaf",
+        "remote_main": "0367a8741ef7d09ec54072ec5b6f8ac2a9614630",
+        "archive": "decomp/experiments/official-vcl-139/excluded.json"
+      },
+      "observation": {
+        "commit": "876a070f8b1728c324e287e2859739b9cac80888",
+        "report": "decomp/experiments/official-vcl-142/proof.json",
+        "ledger_commit": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "claim_commit": null
+      },
+      "archive_sha256": "9c018395072f43c3f8c17140bcfacaad09c4187ddda5110acc6a134b82822af3",
+      "order_sha256": "e337701a461e40a6c002c6651b7731e3b51e93b55d2ec47d54647c57c8a0a406",
+      "proof_sha256": "707f8858928c9408eb78b525ddb2bfe4dfbe3616be68eb06b129cce8d202bd82",
+      "eligible": 1,
+      "accepted_new_bodies": 4,
+      "accepted_new_bytes": 575,
+      "top": {
+        "selector": {
+          "storage_va": 9420864,
+          "forecast_bodies": 2,
+          "forecast_bytes": 71,
+          "observed_accepted_bytes": 71,
+          "observed": [
+            {
+              "va": 4811844,
+              "symbol": "Controls.TMouse.GetMouseData",
+              "forecast_bytes": 25,
+              "accepted_bytes": 25
+            },
+            {
+              "va": 4811872,
+              "symbol": "Controls.TMouse.GetNativeData",
+              "forecast_bytes": 46,
+              "accepted_bytes": 46
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4811844,
+              "symbol": "Controls.TMouse.GetMouseData",
+              "bytes": 25
+            },
+            {
+              "va": 4811872,
+              "symbol": "Controls.TMouse.GetNativeData",
+              "bytes": 46
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0
+        },
+        "bytes": {
+          "storage_va": 9420864,
+          "forecast_bodies": 2,
+          "forecast_bytes": 71,
+          "observed_accepted_bytes": 71,
+          "observed": [
+            {
+              "va": 4811844,
+              "symbol": "Controls.TMouse.GetMouseData",
+              "forecast_bytes": 25,
+              "accepted_bytes": 25
+            },
+            {
+              "va": 4811872,
+              "symbol": "Controls.TMouse.GetNativeData",
+              "forecast_bytes": 46,
+              "accepted_bytes": 46
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4811844,
+              "symbol": "Controls.TMouse.GetMouseData",
+              "bytes": 25
+            },
+            {
+              "va": 4811872,
+              "symbol": "Controls.TMouse.GetNativeData",
+              "bytes": 46
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0
+        },
+        "dependencies": {
+          "storage_va": 9420864,
+          "forecast_bodies": 2,
+          "forecast_bytes": 71,
+          "observed_accepted_bytes": 71,
+          "observed": [
+            {
+              "va": 4811844,
+              "symbol": "Controls.TMouse.GetMouseData",
+              "forecast_bytes": 25,
+              "accepted_bytes": 25
+            },
+            {
+              "va": 4811872,
+              "symbol": "Controls.TMouse.GetNativeData",
+              "forecast_bytes": 46,
+              "accepted_bytes": 46
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4811844,
+              "symbol": "Controls.TMouse.GetMouseData",
+              "bytes": 25
+            },
+            {
+              "va": 4811872,
+              "symbol": "Controls.TMouse.GetNativeData",
+              "bytes": 46
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0
+        }
+      },
+      "matches": [
+        {
+          "storage_va": 9420864,
+          "forecast_bodies": 2,
+          "forecast_bytes": 71,
+          "observed_accepted_bytes": 71,
+          "observed": [
+            {
+              "va": 4811844,
+              "symbol": "Controls.TMouse.GetMouseData",
+              "forecast_bytes": 25,
+              "accepted_bytes": 25
+            },
+            {
+              "va": 4811872,
+              "symbol": "Controls.TMouse.GetNativeData",
+              "forecast_bytes": 46,
+              "accepted_bytes": 46
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4811844,
+              "symbol": "Controls.TMouse.GetMouseData",
+              "bytes": 25
+            },
+            {
+              "va": 4811872,
+              "symbol": "Controls.TMouse.GetNativeData",
+              "bytes": 46
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0,
+          "selector_rank": 1,
+          "bytes_rank": 1,
+          "dependencies_rank": 1,
+          "dependency_plan": {
+            "ready_bytes": 0,
+            "ready_bodies": 0,
+            "one_binding": [
+              {
+                "compiled": 5002904,
+                "native": 9420864,
+                "bodies": 1,
+                "bytes": 25,
+                "consumers": [
+                  4811844
+                ],
+                "has_lead": true
+              }
+            ],
+            "one_away_bodies": 1,
+            "one_away_bytes": 25,
+            "best_binding": {
+              "compiled": 5002904,
+              "native": 9420864,
+              "bodies": 1,
+              "bytes": 25,
+              "consumers": [
+                4811844
+              ],
+              "has_lead": true
+            },
+            "review_bytes": 25,
+            "nearest_path": [
+              0,
+              1
+            ],
+            "previous_rank": 1
+          }
+        }
+      ],
+      "wall_time": null,
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {
+        "decomp/experiments/official-vcl-139/excluded.json": "9c018395072f43c3f8c17140bcfacaad09c4187ddda5110acc6a134b82822af3",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "decomp/experiments/official-vcl-139/proof.json": "d0ef65b73ba0ab239f60a758b68e3ca7add06c6c299879c6555f70cf789047a4",
+        "decomp/experiments/official-vcl-139/native-idr-evidence.map": "529694088e4d5b98856c6752149474d729fc48c5241c5b89d4a1f4a4b416e2f0",
+        "decomp/recovered/pascal-vcl-136/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97"
+      },
+      "first_dependency_plan": {
+        "ready_bytes": 0,
+        "ready_bodies": 0,
+        "one_binding": [
+          {
+            "compiled": 5002904,
+            "native": 9420864,
+            "bodies": 1,
+            "bytes": 25,
+            "consumers": [
+              4811844
+            ],
+            "has_lead": true
+          }
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 25,
+        "best_binding": {
+          "compiled": 5002904,
+          "native": 9420864,
+          "bodies": 1,
+          "bytes": 25,
+          "consumers": [
+            4811844
+          ],
+          "has_lead": true
+        },
+        "review_bytes": 25,
+        "nearest_path": [
+          0,
+          1
+        ],
+        "previous_rank": 1
+      },
+      "dependency_order": [
+        9420864
+      ]
+    },
+    {
+      "label": "click",
+      "selection": {
+        "head": "5574e6d2674920b7047c7f769743734eb20d7551",
+        "coordination": "1809d7a4bd3f90dbbfa0dba56f917b50c94a5f3b",
+        "remote_main": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "archive": "decomp/experiments/official-vcl-142/excluded.json"
+      },
+      "observation": {
+        "commit": "745ccedc725dfcd375564565d13880f35e34d917",
+        "report": "decomp/experiments/vcl-click-20261118/proof.json",
+        "ledger_commit": "745ccedc725dfcd375564565d13880f35e34d917",
+        "claim_commit": "01cd2baac55e6e833cabd183ba1c37dc38e58ddb"
+      },
+      "archive_sha256": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+      "order_sha256": "9ca1ffdd6c37fbe55aca5d4e43211024de2156cd3f6fb018aab579f2e5b189c7",
+      "proof_sha256": "e1c34b15e9cfef9bdc5617a7124c0b34959a79b7093711572ead89c9d445c951",
+      "eligible": 49,
+      "accepted_new_bodies": 2,
+      "accepted_new_bytes": 12,
+      "top": {
+        "selector": {
+          "storage_va": 9437260,
+          "forecast_bodies": 3,
+          "forecast_bytes": 272,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 3
+        },
+        "bytes": {
+          "storage_va": 9437328,
+          "forecast_bodies": 6,
+          "forecast_bytes": 811,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 6
+        },
+        "dependencies": {
+          "storage_va": 9437356,
+          "forecast_bodies": 2,
+          "forecast_bytes": 803,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 2
+        }
+      },
+      "matches": [],
+      "wall_time": {
+        "claim_to_local_commit_seconds": 1410.6,
+        "observed_bytes_per_wall_hour": 30.6
+      },
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {
+        "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "decomp/experiments/official-vcl-142/proof.json": "707f8858928c9408eb78b525ddb2bfe4dfbe3616be68eb06b129cce8d202bd82",
+        "decomp/experiments/official-vcl-142/native-idr-evidence.map": "d2ddf98c49c59e6730279db1717657346190bc842825cdf3ada7862c15f6eafb",
+        "decomp/recovered/project-manifest.json": "0ff95407a1a0ce3c2ef23d001808d2963cea40deff6158383e1774424dff4c1a",
+        "decomp/recovered/project-manifest/layers/0227-pascal-vcl-142.json": "9e6a062688cf32ae454565b9aa0067403b323d460320a4baefa7de76f9478502",
+        "decomp/recovered/project-manifest/layers/0239-pascal-vcl-142.json": "575ffbb116718ecbbb1cd1e29eee3e15218fb852ab5631f04e68456b978cd015",
+        "decomp/recovered/project-manifest/layers/0240-pascal-vcl-142.json": "8b01e527e183b9df174996a97726469872f0db0262f3c25720c11a019ebff2dd",
+        "decomp/recovered/project-manifest/layers/0241-pascal-vcl-142.json": "177d1d68943edf697330c30fbc9307381ce9f9d06c6782d74c2c95a71ef83af8",
+        "decomp/recovered/project-manifest/layers/0244-pascal-vcl-142.json": "628ab3fa65403a2a2e67a261d44237610a13f5cdc32b8c46f263819e93c62c93",
+        "decomp/recovered/project-manifest/layers/0245-pascal-vcl-142.json": "ae53a32fa09c15ef1b50debad2f132e6a493253415299f601960a8816860393a",
+        "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+        "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+        "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+        "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+        "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+        "decomp/recovered/pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+        "decomp/recovered/pascal-vcl-142/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+        "decomp/recovered/pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+        "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa"
+      },
+      "first_dependency_plan": {
+        "ready_bytes": 0,
+        "ready_bodies": 0,
+        "one_binding": [
+          {
+            "compiled": 5008304,
+            "native": 9437356,
+            "bodies": 1,
+            "bytes": 85,
+            "consumers": [
+              4757528
+            ],
+            "has_lead": true
+          }
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 85,
+        "best_binding": {
+          "compiled": 5008304,
+          "native": 9437356,
+          "bodies": 1,
+          "bytes": 85,
+          "consumers": [
+            4757528
+          ],
+          "has_lead": true
+        },
+        "review_bytes": 85,
+        "nearest_path": [
+          0,
+          1
+        ],
+        "previous_rank": 7
+      },
+      "dependency_order": [
+        9437356,
+        9387136,
+        9387032,
+        9387800,
+        9387040,
+        9437216,
+        9423912,
+        9437324,
+        9437260,
+        9436504,
+        9437328,
+        9387796,
+        9420792,
+        9436984,
+        9385156,
+        9385160,
+        9436496,
+        9437184,
+        9437310,
+        9437364,
+        9437320,
+        9385304,
+        9384508,
+        9386480,
+        9387324,
+        9424244,
+        9385308,
+        9387272,
+        9437160,
+        9387044,
+        9387604,
+        9437156,
+        9386740,
+        9436988,
+        9437180,
+        9437152,
+        9386152,
+        9437312,
+        9437316,
+        9387600,
+        9420404,
+        6222832,
+        5320408,
+        9437148,
+        4408592,
+        9437248,
+        4548560,
+        9423008,
+        9437168
+      ]
+    },
+    {
+      "label": "setdown",
+      "selection": {
+        "head": "745ccedc725dfcd375564565d13880f35e34d917",
+        "coordination": "01cd2baac55e6e833cabd183ba1c37dc38e58ddb",
+        "remote_main": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "archive": "decomp/experiments/official-vcl-142/excluded.json"
+      },
+      "observation": {
+        "commit": "28bdfe39e74d46d02b426e9dd84ad8334f282b6d",
+        "report": "decomp/experiments/vcl-setdown-20261118/proof.json",
+        "ledger_commit": "28bdfe39e74d46d02b426e9dd84ad8334f282b6d",
+        "claim_commit": "8178c0d4a4f79964f307327b6ad32d8df6a7ed50"
+      },
+      "archive_sha256": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+      "order_sha256": "9ca1ffdd6c37fbe55aca5d4e43211024de2156cd3f6fb018aab579f2e5b189c7",
+      "proof_sha256": "2fec7e65ad212a53aba8036f8cac6ce32dd5ed5bf78de2da5d72d38f8d1d00a1",
+      "eligible": 49,
+      "accepted_new_bodies": 1,
+      "accepted_new_bytes": 94,
+      "top": {
+        "selector": {
+          "storage_va": 9437260,
+          "forecast_bodies": 3,
+          "forecast_bytes": 272,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 3
+        },
+        "bytes": {
+          "storage_va": 9437328,
+          "forecast_bodies": 6,
+          "forecast_bytes": 811,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 6
+        },
+        "dependencies": {
+          "storage_va": 9437356,
+          "forecast_bodies": 2,
+          "forecast_bytes": 803,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 2
+        }
+      },
+      "matches": [
+        {
+          "storage_va": 9386480,
+          "forecast_bodies": 1,
+          "forecast_bytes": 94,
+          "observed_accepted_bytes": 94,
+          "observed": [
+            {
+              "va": 4564456,
+              "symbol": "ComCtrls.TToolButton.SetDown",
+              "forecast_bytes": 94,
+              "accepted_bytes": 94
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4564456,
+              "symbol": "ComCtrls.TToolButton.SetDown",
+              "bytes": 94
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0,
+          "selector_rank": 31,
+          "bytes_rank": 27,
+          "dependencies_rank": 24,
+          "dependency_plan": {
+            "ready_bytes": 0,
+            "ready_bodies": 0,
+            "one_binding": [],
+            "one_away_bodies": 0,
+            "one_away_bytes": 0,
+            "best_binding": null,
+            "review_bytes": 0,
+            "nearest_path": [
+              0,
+              3
+            ],
+            "previous_rank": 31
+          },
+          "position_explained": {
+            "rank": 24,
+            "plan": {
+              "ready_bytes": 0,
+              "ready_bodies": 0,
+              "one_binding": [],
+              "one_away_bodies": 0,
+              "one_away_bytes": 0,
+              "best_binding": null,
+              "review_bytes": 0,
+              "nearest_path": [
+                0,
+                3
+              ],
+              "previous_rank": 31
+            },
+            "bodies": [
+              {
+                "va": 4564456,
+                "symbol": "ComCtrls.TToolButton.SetDown",
+                "size": 94,
+                "bindings": [
+                  {
+                    "compiled": 4222696,
+                    "native": 4230936,
+                    "statuses": [
+                      "recorded_pair"
+                    ],
+                    "names": [],
+                    "storage_sites": []
+                  },
+                  {
+                    "compiled": 4640444,
+                    "native": 4565212,
+                    "statuses": [
+                      "native_only"
+                    ],
+                    "names": [
+                      "ComCtrls.TToolButton.GetIndex"
+                    ],
+                    "storage_sites": []
+                  },
+                  {
+                    "compiled": 4645252,
+                    "native": 4570020,
+                    "statuses": [
+                      "native_only"
+                    ],
+                    "names": [
+                      "ComCtrls.TToolBar.UpdateButtonStates"
+                    ],
+                    "storage_sites": []
+                  },
+                  {
+                    "compiled": 4842080,
+                    "native": 4771056,
+                    "statuses": [
+                      "recorded_pair"
+                    ],
+                    "names": [
+                      "Controls.TControl.Perform"
+                    ],
+                    "storage_sites": []
+                  },
+                  {
+                    "compiled": 5000752,
+                    "native": 9386480,
+                    "statuses": [
+                      "unresolved"
+                    ],
+                    "names": [],
+                    "storage_sites": [
+                      {
+                        "field_va": 4564524,
+                        "effect": "read",
+                        "access_bytes": 4,
+                        "base": null,
+                        "index": "eax",
+                        "segment": null,
+                        "scale": 4
+                      }
+                    ]
+                  }
+                ],
+                "open_count": 3,
+                "blocked": false,
+                "unmatched_offsets": [],
+                "differing_observations": false,
+                "conflicting_compiled_targets": []
+              }
+            ],
+            "ahead_by_first_difference": {
+              "review_bytes": 8,
+              "open_pairs": 9,
+              "previous_rank": 6
+            }
+          }
+        }
+      ],
+      "wall_time": {
+        "claim_to_local_commit_seconds": 562.0,
+        "observed_bytes_per_wall_hour": 602.1
+      },
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {
+        "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "decomp/experiments/official-vcl-142/proof.json": "707f8858928c9408eb78b525ddb2bfe4dfbe3616be68eb06b129cce8d202bd82",
+        "decomp/experiments/official-vcl-142/native-idr-evidence.map": "d2ddf98c49c59e6730279db1717657346190bc842825cdf3ada7862c15f6eafb",
+        "decomp/recovered/project-manifest.json": "715a174c96beed5ded5bd91b6d1a474e207b51401fbb7cdcf9b3604e6bb5ae3c",
+        "decomp/recovered/project-manifest/layers/0227-pascal-vcl-142.json": "9e6a062688cf32ae454565b9aa0067403b323d460320a4baefa7de76f9478502",
+        "decomp/recovered/project-manifest/layers/0239-pascal-vcl-142.json": "575ffbb116718ecbbb1cd1e29eee3e15218fb852ab5631f04e68456b978cd015",
+        "decomp/recovered/project-manifest/layers/0240-pascal-vcl-142.json": "8b01e527e183b9df174996a97726469872f0db0262f3c25720c11a019ebff2dd",
+        "decomp/recovered/project-manifest/layers/0241-pascal-vcl-142.json": "177d1d68943edf697330c30fbc9307381ce9f9d06c6782d74c2c95a71ef83af8",
+        "decomp/recovered/project-manifest/layers/0244-pascal-vcl-142.json": "628ab3fa65403a2a2e67a261d44237610a13f5cdc32b8c46f263819e93c62c93",
+        "decomp/recovered/project-manifest/layers/0245-pascal-vcl-142.json": "ae53a32fa09c15ef1b50debad2f132e6a493253415299f601960a8816860393a",
+        "decomp/recovered/project-manifest/layers/0316-pascal-vcl-142.json": "3c10866b40ad2817614134efecc247ae3cb8a53a3db834adf1c9365a388dc68e",
+        "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+        "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+        "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+        "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+        "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+        "decomp/recovered/pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+        "decomp/recovered/pascal-vcl-142/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+        "decomp/recovered/pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+        "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa"
+      },
+      "first_dependency_plan": {
+        "ready_bytes": 0,
+        "ready_bodies": 0,
+        "one_binding": [
+          {
+            "compiled": 5008304,
+            "native": 9437356,
+            "bodies": 1,
+            "bytes": 85,
+            "consumers": [
+              4757528
+            ],
+            "has_lead": true
+          }
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 85,
+        "best_binding": {
+          "compiled": 5008304,
+          "native": 9437356,
+          "bodies": 1,
+          "bytes": 85,
+          "consumers": [
+            4757528
+          ],
+          "has_lead": true
+        },
+        "review_bytes": 85,
+        "nearest_path": [
+          0,
+          1
+        ],
+        "previous_rank": 7
+      },
+      "dependency_order": [
+        9437356,
+        9387136,
+        9387032,
+        9387800,
+        9387040,
+        9437216,
+        9423912,
+        9437324,
+        9437260,
+        9436504,
+        9437328,
+        9387796,
+        9420792,
+        9436984,
+        9385156,
+        9385160,
+        9436496,
+        9437184,
+        9437310,
+        9437364,
+        9437320,
+        9385304,
+        9384508,
+        9386480,
+        9387324,
+        9424244,
+        9385308,
+        9387272,
+        9437160,
+        9387044,
+        9387604,
+        9437156,
+        9386740,
+        9436988,
+        9437180,
+        9437152,
+        9386152,
+        9437312,
+        9437316,
+        9387600,
+        9420404,
+        6222832,
+        5320408,
+        9437148,
+        4408592,
+        9437248,
+        4548560,
+        9423008,
+        9437168
+      ]
+    },
+    {
+      "label": "forms",
+      "selection": {
+        "head": "663ec3af4b7145793e633878f02ada69be80ca39",
+        "coordination": "8178c0d4a4f79964f307327b6ad32d8df6a7ed50",
+        "remote_main": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "archive": "decomp/experiments/official-vcl-142/excluded.json"
+      },
+      "observation": {
+        "commit": "030e2a7622e27b743f502f704513da0b1f8e273e",
+        "report": "decomp/experiments/forms-hints-20261118/proof.json",
+        "ledger_commit": "030e2a7622e27b743f502f704513da0b1f8e273e",
+        "claim_commit": "481ca331f9e76a5f28e4a3478f07d6767c1fb85c"
+      },
+      "archive_sha256": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+      "order_sha256": "8904cd745b2fea59e14be5da4d502181fbc4d849dc74b603e62f7af496051152",
+      "proof_sha256": "ca5f5d1b666756c6daf6a2dd3d639929f34ba786ac78100eced53dea96b836d7",
+      "eligible": 48,
+      "accepted_new_bodies": 3,
+      "accepted_new_bytes": 272,
+      "top": {
+        "selector": {
+          "storage_va": 9437260,
+          "forecast_bodies": 3,
+          "forecast_bytes": 272,
+          "observed_accepted_bytes": 272,
+          "observed": [
+            {
+              "va": 4698120,
+              "symbol": "Forms.HintGetMsgHook",
+              "forecast_bytes": 65,
+              "accepted_bytes": 65
+            },
+            {
+              "va": 4698188,
+              "symbol": "Forms.HookHintHooks",
+              "forecast_bytes": 115,
+              "accepted_bytes": 115
+            },
+            {
+              "va": 4698304,
+              "symbol": "Forms.UnhookHintHooks",
+              "forecast_bytes": 92,
+              "accepted_bytes": 92
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4698120,
+              "symbol": "Forms.HintGetMsgHook",
+              "bytes": 65
+            },
+            {
+              "va": 4698188,
+              "symbol": "Forms.HookHintHooks",
+              "bytes": 115
+            },
+            {
+              "va": 4698304,
+              "symbol": "Forms.UnhookHintHooks",
+              "bytes": 92
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0
+        },
+        "bytes": {
+          "storage_va": 9437328,
+          "forecast_bodies": 6,
+          "forecast_bytes": 811,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 6
+        },
+        "dependencies": {
+          "storage_va": 9437356,
+          "forecast_bodies": 2,
+          "forecast_bytes": 803,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 2
+        }
+      },
+      "matches": [
+        {
+          "storage_va": 9437260,
+          "forecast_bodies": 3,
+          "forecast_bytes": 272,
+          "observed_accepted_bytes": 272,
+          "observed": [
+            {
+              "va": 4698120,
+              "symbol": "Forms.HintGetMsgHook",
+              "forecast_bytes": 65,
+              "accepted_bytes": 65
+            },
+            {
+              "va": 4698188,
+              "symbol": "Forms.HookHintHooks",
+              "forecast_bytes": 115,
+              "accepted_bytes": 115
+            },
+            {
+              "va": 4698304,
+              "symbol": "Forms.UnhookHintHooks",
+              "forecast_bytes": 92,
+              "accepted_bytes": 92
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4698120,
+              "symbol": "Forms.HintGetMsgHook",
+              "bytes": 65
+            },
+            {
+              "va": 4698188,
+              "symbol": "Forms.HookHintHooks",
+              "bytes": 115
+            },
+            {
+              "va": 4698304,
+              "symbol": "Forms.UnhookHintHooks",
+              "bytes": 92
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0,
+          "selector_rank": 1,
+          "bytes_rank": 11,
+          "dependencies_rank": 9,
+          "dependency_plan": {
+            "ready_bytes": 0,
+            "ready_bodies": 0,
+            "one_binding": [],
+            "one_away_bodies": 0,
+            "one_away_bytes": 0,
+            "best_binding": null,
+            "review_bytes": 0,
+            "nearest_path": [
+              0,
+              2
+            ],
+            "previous_rank": 1
+          }
+        }
+      ],
+      "wall_time": {
+        "claim_to_local_commit_seconds": 409.8,
+        "observed_bytes_per_wall_hour": 2389.5
+      },
+      "saved_forecast_reproduced": null,
+      "dependency_input_sha256": {
+        "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "decomp/experiments/official-vcl-142/proof.json": "707f8858928c9408eb78b525ddb2bfe4dfbe3616be68eb06b129cce8d202bd82",
+        "decomp/experiments/official-vcl-142/native-idr-evidence.map": "d2ddf98c49c59e6730279db1717657346190bc842825cdf3ada7862c15f6eafb",
+        "decomp/recovered/project-manifest.json": "925d61c6572aa548b3a02044a7b085cd00feb0cd34f75b61050af6825e64c348",
+        "decomp/recovered/project-manifest/layers/0227-pascal-vcl-142.json": "9e6a062688cf32ae454565b9aa0067403b323d460320a4baefa7de76f9478502",
+        "decomp/recovered/project-manifest/layers/0239-pascal-vcl-142.json": "575ffbb116718ecbbb1cd1e29eee3e15218fb852ab5631f04e68456b978cd015",
+        "decomp/recovered/project-manifest/layers/0240-pascal-vcl-142.json": "8b01e527e183b9df174996a97726469872f0db0262f3c25720c11a019ebff2dd",
+        "decomp/recovered/project-manifest/layers/0241-pascal-vcl-142.json": "177d1d68943edf697330c30fbc9307381ce9f9d06c6782d74c2c95a71ef83af8",
+        "decomp/recovered/project-manifest/layers/0244-pascal-vcl-142.json": "628ab3fa65403a2a2e67a261d44237610a13f5cdc32b8c46f263819e93c62c93",
+        "decomp/recovered/project-manifest/layers/0245-pascal-vcl-142.json": "ae53a32fa09c15ef1b50debad2f132e6a493253415299f601960a8816860393a",
+        "decomp/recovered/project-manifest/layers/0316-pascal-vcl-142.json": "3c10866b40ad2817614134efecc247ae3cb8a53a3db834adf1c9365a388dc68e",
+        "decomp/recovered/project-manifest/layers/0317-pascal-vcl-142.json": "ef82584c296848153083682834e1e81c3d802f6f78d00470bcdee19c0f970bde",
+        "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+        "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+        "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+        "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+        "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+        "decomp/recovered/pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+        "decomp/recovered/pascal-vcl-142/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+        "decomp/recovered/pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+        "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa"
+      },
+      "first_dependency_plan": {
+        "ready_bytes": 0,
+        "ready_bodies": 0,
+        "one_binding": [
+          {
+            "compiled": 5008304,
+            "native": 9437356,
+            "bodies": 1,
+            "bytes": 85,
+            "consumers": [
+              4757528
+            ],
+            "has_lead": true
+          }
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 85,
+        "best_binding": {
+          "compiled": 5008304,
+          "native": 9437356,
+          "bodies": 1,
+          "bytes": 85,
+          "consumers": [
+            4757528
+          ],
+          "has_lead": true
+        },
+        "review_bytes": 85,
+        "nearest_path": [
+          0,
+          1
+        ],
+        "previous_rank": 7
+      },
+      "dependency_order": [
+        9437356,
+        9387136,
+        9387032,
+        9387800,
+        9387040,
+        9437216,
+        9423912,
+        9437324,
+        9437260,
+        9436504,
+        9437328,
+        9387796,
+        9420792,
+        9436984,
+        9385156,
+        9385160,
+        9436496,
+        9437184,
+        9437310,
+        9437364,
+        9437320,
+        9437160,
+        9385304,
+        9384508,
+        9387324,
+        9424244,
+        9385308,
+        9387272,
+        9387044,
+        9387604,
+        9437156,
+        9386740,
+        9436988,
+        9437180,
+        9437152,
+        9386152,
+        9437312,
+        9437316,
+        9387600,
+        9420404,
+        6222832,
+        5320408,
+        9437148,
+        4408592,
+        9437248,
+        4548560,
+        9423008,
+        9437168
+      ]
+    },
+    {
+      "label": "graphics",
+      "selection": {
+        "head": "030e2a7622e27b743f502f704513da0b1f8e273e",
+        "coordination": "481ca331f9e76a5f28e4a3478f07d6767c1fb85c",
+        "remote_main": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+        "archive": "decomp/experiments/official-vcl-142/excluded.json"
+      },
+      "observation": {
+        "commit": "8a038cfa2fe529b7387ec16298a4264cfe31e5e9",
+        "report": "decomp/experiments/graphics-dpi-20261118/proof.json",
+        "ledger_commit": "8a038cfa2fe529b7387ec16298a4264cfe31e5e9",
+        "claim_commit": "3658b3d96f907290b55b89739c6f3610e630e54e"
+      },
+      "archive_sha256": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+      "order_sha256": "69599411fc617e72ad073519daad0e7af2ccc4243a7b78b9324224993dabb038",
+      "proof_sha256": "5e318ef907246877b6428817dd353d8ae1e2fa805f070b2c76bbea0d575b3267",
+      "eligible": 47,
+      "accepted_new_bodies": 3,
+      "accepted_new_bytes": 232,
+      "top": {
+        "selector": {
+          "storage_va": 9436504,
+          "forecast_bodies": 3,
+          "forecast_bytes": 232,
+          "observed_accepted_bytes": 232,
+          "observed": [
+            {
+              "va": 4396664,
+              "symbol": "Graphics.TFont.Create",
+              "forecast_bytes": 84,
+              "accepted_bytes": 84
+            },
+            {
+              "va": 4428192,
+              "symbol": "Graphics.InitScreenLogPixels",
+              "forecast_bytes": 53,
+              "accepted_bytes": 53
+            },
+            {
+              "va": 4428316,
+              "symbol": "Graphics.InitDefFontData",
+              "forecast_bytes": 95,
+              "accepted_bytes": 95
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4396664,
+              "symbol": "Graphics.TFont.Create",
+              "bytes": 84
+            },
+            {
+              "va": 4428192,
+              "symbol": "Graphics.InitScreenLogPixels",
+              "bytes": 53
+            },
+            {
+              "va": 4428316,
+              "symbol": "Graphics.InitDefFontData",
+              "bytes": 95
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0
+        },
+        "bytes": {
+          "storage_va": 9437328,
+          "forecast_bodies": 6,
+          "forecast_bytes": 811,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 6
+        },
+        "dependencies": {
+          "storage_va": 9437356,
+          "forecast_bodies": 2,
+          "forecast_bytes": 803,
+          "observed_accepted_bytes": 0,
+          "observed": [],
+          "exact_matches": [],
+          "forecast_minus_accepted_bytes": null,
+          "unlabeled_bodies": 2
+        }
+      },
+      "matches": [
+        {
+          "storage_va": 9436504,
+          "forecast_bodies": 3,
+          "forecast_bytes": 232,
+          "observed_accepted_bytes": 232,
+          "observed": [
+            {
+              "va": 4396664,
+              "symbol": "Graphics.TFont.Create",
+              "forecast_bytes": 84,
+              "accepted_bytes": 84
+            },
+            {
+              "va": 4428192,
+              "symbol": "Graphics.InitScreenLogPixels",
+              "forecast_bytes": 53,
+              "accepted_bytes": 53
+            },
+            {
+              "va": 4428316,
+              "symbol": "Graphics.InitDefFontData",
+              "forecast_bytes": 95,
+              "accepted_bytes": 95
+            }
+          ],
+          "exact_matches": [
+            {
+              "va": 4396664,
+              "symbol": "Graphics.TFont.Create",
+              "bytes": 84
+            },
+            {
+              "va": 4428192,
+              "symbol": "Graphics.InitScreenLogPixels",
+              "bytes": 53
+            },
+            {
+              "va": 4428316,
+              "symbol": "Graphics.InitDefFontData",
+              "bytes": 95
+            }
+          ],
+          "forecast_minus_accepted_bytes": 0,
+          "unlabeled_bodies": 0,
+          "selector_rank": 1,
+          "bytes_rank": 14,
+          "dependencies_rank": 9,
+          "dependency_plan": {
+            "ready_bytes": 0,
+            "ready_bodies": 0,
+            "one_binding": [],
+            "one_away_bodies": 0,
+            "one_away_bytes": 0,
+            "best_binding": null,
+            "review_bytes": 0,
+            "nearest_path": [
+              0,
+              2
+            ],
+            "previous_rank": 1
+          }
+        }
+      ],
+      "wall_time": {
+        "claim_to_local_commit_seconds": 368.9,
+        "observed_bytes_per_wall_hour": 2263.7
+      },
+      "saved_forecast_reproduced": true,
+      "dependency_input_sha256": {
+        "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "decomp/experiments/official-vcl-142/proof.json": "707f8858928c9408eb78b525ddb2bfe4dfbe3616be68eb06b129cce8d202bd82",
+        "decomp/experiments/official-vcl-142/native-idr-evidence.map": "d2ddf98c49c59e6730279db1717657346190bc842825cdf3ada7862c15f6eafb",
+        "decomp/recovered/project-manifest.json": "87382960279b84ae303e8f71806e678657f3948626f4f5a4697de1d36ba8dccf",
+        "decomp/recovered/project-manifest/layers/0227-pascal-vcl-142.json": "9e6a062688cf32ae454565b9aa0067403b323d460320a4baefa7de76f9478502",
+        "decomp/recovered/project-manifest/layers/0239-pascal-vcl-142.json": "575ffbb116718ecbbb1cd1e29eee3e15218fb852ab5631f04e68456b978cd015",
+        "decomp/recovered/project-manifest/layers/0240-pascal-vcl-142.json": "8b01e527e183b9df174996a97726469872f0db0262f3c25720c11a019ebff2dd",
+        "decomp/recovered/project-manifest/layers/0241-pascal-vcl-142.json": "177d1d68943edf697330c30fbc9307381ce9f9d06c6782d74c2c95a71ef83af8",
+        "decomp/recovered/project-manifest/layers/0244-pascal-vcl-142.json": "628ab3fa65403a2a2e67a261d44237610a13f5cdc32b8c46f263819e93c62c93",
+        "decomp/recovered/project-manifest/layers/0245-pascal-vcl-142.json": "ae53a32fa09c15ef1b50debad2f132e6a493253415299f601960a8816860393a",
+        "decomp/recovered/project-manifest/layers/0316-pascal-vcl-142.json": "3c10866b40ad2817614134efecc247ae3cb8a53a3db834adf1c9365a388dc68e",
+        "decomp/recovered/project-manifest/layers/0317-pascal-vcl-142.json": "ef82584c296848153083682834e1e81c3d802f6f78d00470bcdee19c0f970bde",
+        "decomp/recovered/project-manifest/layers/0318-pascal-vcl-142.json": "070eb8e7f7714afc81289468d43bf9cd52e48fd56fcd75e0da6ac5addc0cf401",
+        "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+        "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+        "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+        "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+        "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+        "decomp/recovered/pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+        "decomp/recovered/pascal-vcl-142/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+        "decomp/recovered/pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+        "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa"
+      },
+      "first_dependency_plan": {
+        "ready_bytes": 0,
+        "ready_bodies": 0,
+        "one_binding": [
+          {
+            "compiled": 5008304,
+            "native": 9437356,
+            "bodies": 1,
+            "bytes": 85,
+            "consumers": [
+              4757528
+            ],
+            "has_lead": true
+          }
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 85,
+        "best_binding": {
+          "compiled": 5008304,
+          "native": 9437356,
+          "bodies": 1,
+          "bytes": 85,
+          "consumers": [
+            4757528
+          ],
+          "has_lead": true
+        },
+        "review_bytes": 85,
+        "nearest_path": [
+          0,
+          1
+        ],
+        "previous_rank": 6
+      },
+      "dependency_order": [
+        9437356,
+        9387136,
+        9387032,
+        9387800,
+        9387040,
+        9437216,
+        9423912,
+        9437324,
+        9436504,
+        9437184,
+        9437328,
+        9387796,
+        9420792,
+        9436984,
+        9385156,
+        9385160,
+        9436496,
+        9437310,
+        9437364,
+        9437320,
+        9437160,
+        9385304,
+        9384508,
+        9387324,
+        9424244,
+        9385308,
+        9387272,
+        9387044,
+        9387604,
+        9437156,
+        9386740,
+        9437180,
+        9436988,
+        9437152,
+        9386152,
+        9437312,
+        9437316,
+        9387600,
+        9420404,
+        6222832,
+        5320408,
+        9437148,
+        4408592,
+        9437248,
+        4548560,
+        9423008,
+        9437168
+      ]
+    }
+  ]
+}
