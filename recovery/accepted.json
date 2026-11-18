@@ -22,6 +22,7 @@
     "decomp/experiments/action-list-lifecycle-20261118/proof.json": "decomp/experiments/action-list-lifecycle-20261118/verify.py",
     "decomp/experiments/action-properties-20261118/proof.json": "decomp/experiments/action-properties-20261118/verify.py",
     "decomp/experiments/action-routing-20261118/proof.json": "decomp/experiments/action-routing-20261118/verify.py",
+    "decomp/experiments/action-shortcuts-20261118/proof.json": "decomp/experiments/action-shortcuts-20261118/verify.py",
     "decomp/experiments/archive-loaders-70/edit-demo.json": "decomp/experiments/archive-loaders-70/edit_demo.py",
     "decomp/experiments/archive-loaders-70/proof.json": "decomp/experiments/archive-loaders-70/verify.py",
     "decomp/experiments/asset-libraries-83/edit-demo.json": "decomp/experiments/asset-libraries-83/edit_demo.py",
@@ -358,6 +359,7 @@
     "decomp/experiments/action-list-lifecycle-20261118/proof.json",
     "decomp/experiments/action-properties-20261118/proof.json",
     "decomp/experiments/action-routing-20261118/proof.json",
+    "decomp/experiments/action-shortcuts-20261118/proof.json",
     "decomp/experiments/archive-loaders-70/edit-demo.json",
     "decomp/experiments/archive-loaders-70/proof.json",
     "decomp/experiments/asset-libraries-83/edit-demo.json",
@@ -25318,6 +25320,20 @@
       "va": 4655572
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-shortcuts-20261118/proof.json",
+        "recovered/project.json:set323"
+      ],
+      "ranges": [
+        [
+          4655584,
+          4655627
+        ]
+      ],
+      "va": 4655584
+    },
+    {
       "indexed_ranges": [
         [
           4655628,
@@ -28858,6 +28874,25 @@
     {
       "indexed_ranges": [
         [
+          4721180,
+          4721229
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/action-shortcuts-20261118/proof.json",
+        "recovered/project.json:set323"
+      ],
+      "ranges": [
+        [
+          4721180,
+          4721229
+        ]
+      ],
+      "va": 4721180
+    },
+    {
+      "indexed_ranges": [
+        [
           4721236,
           4721320
         ]
@@ -28877,6 +28912,25 @@
     {
       "indexed_ranges": [
         [
+          4721320,
+          4721809
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/action-shortcuts-20261118/proof.json",
+        "recovered/project.json:set323"
+      ],
+      "ranges": [
+        [
+          4721320,
+          4721822
+        ]
+      ],
+      "va": 4721320
+    },
+    {
+      "indexed_ranges": [
+        [
           4721836,
           4721928
         ]
@@ -28892,6 +28946,25 @@
         ]
       ],
       "va": 4721836
+    },
+    {
+      "indexed_ranges": [
+        [
+          4721928,
+          4722147
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/action-shortcuts-20261118/proof.json",
+        "recovered/project.json:set323"
+      ],
+      "ranges": [
+        [
+          4721928,
+          4722163
+        ]
+      ],
+      "va": 4721928
     },
     {
       "indexed_ranges": [
@@ -29008,6 +29081,20 @@
       "va": 4722948
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-shortcuts-20261118/proof.json",
+        "recovered/project.json:set323"
+      ],
+      "ranges": [
+        [
+          4723000,
+          4723052
+        ]
+      ],
+      "va": 4723000
+    },
+    {
       "indexed_ranges": [
         [
           4723052,
@@ -29025,6 +29112,39 @@
         ]
       ],
       "va": 4723052
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-shortcuts-20261118/proof.json",
+        "recovered/project.json:set323"
+      ],
+      "ranges": [
+        [
+          4723368,
+          4723398
+        ]
+      ],
+      "va": 4723368
+    },
+    {
+      "indexed_ranges": [
+        [
+          4724564,
+          4724650
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/action-shortcuts-20261118/proof.json",
+        "recovered/project.json:set323"
+      ],
+      "ranges": [
+        [
+          4724564,
+          4724650
+        ]
+      ],
+      "va": 4724564
     },
     {
       "indexed_ranges": [
@@ -210638,11 +210758,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.473584189282334,
-    "full_proved_bytes": 1144854,
-    "indexed_bytes": 1123180,
-    "outside_index_bytes": 21674,
-    "unique_bodies": 11104,
-    "unique_indexed_bodies": 10995
+    "byte_percentage": 37.50170989617844,
+    "full_proved_bytes": 1145851,
+    "indexed_bytes": 1124023,
+    "outside_index_bytes": 21828,
+    "unique_bodies": 11111,
+    "unique_indexed_bodies": 10999
   }
 }
