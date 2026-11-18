@@ -11,6 +11,27 @@ from timing import summary
 
 
 class IterationTests(unittest.TestCase):
+    def test_historical_audit_reuses_only_verified_blob_contents(self):
+        from runner import growth
+        tooling = growth.tooling
+        body = b'{"experiments/a.py": "digest"}'
+        length = str(len(body)).encode()
+        oid = hashlib.sha1(b'blob '+length+b'\0'+body).hexdigest()
+        frame = oid.encode()+b' blob '+length+b'\n'+body+b'\n'
+        lookup = tooling.historical_pin_paths
+        self.addCleanup(lookup.cache_clear)
+        with patch.object(tooling.subprocess, 'run') as read:
+            for invalid in (frame[:-1], frame+b'x', frame.replace(b'digest', b'tamper')):
+                read.return_value.stdout = invalid
+                with self.assertRaises(ValueError):
+                    lookup(baseline.ROOT, (oid,))
+            read.return_value.stdout = frame
+            paths = lookup(baseline.ROOT, (oid,))
+            self.assertEqual(paths[oid], {'experiments/a.py', 'decomp/experiments/a.py'})
+            read.reset_mock()
+            self.assertEqual(lookup(baseline.ROOT, (oid,)), paths)
+            read.assert_not_called()
+
     def test_tracing_and_catalog_are_scoped_only_for_leaf_keys(self):
         def key(env, catalog='v1', source='a', other='kept', claimed=None):
             full = {k:v for k,v in env.items() if k != 'CODEX_TOOL_CALL_ID'}

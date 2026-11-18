@@ -1,5 +1,5 @@
 """Real Git races against a local bare remote; never touches live origin/main."""
-import hashlib,json,subprocess,sys,tempfile,unittest
+import hashlib,json,shutil,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from recovery_coordination import Repository,Refusal,encoded
 
@@ -10,23 +10,43 @@ def git(root,*args):
     return result.stdout.strip()
 
 class Coordination(unittest.TestCase):
-    def setUp(self):
-        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
-        self.remote=self.root/'remote.git';git(self.root,'init','--bare',str(self.remote))
-        git(self.remote,'config','receive.denyNonFastForwards','true')
-        self.seed=self.root/'seed';git(self.root,'clone',str(self.remote),str(self.seed))
-        git(self.seed,'config','user.name','Fixture');git(self.seed,'config','user.email','fixture@example.invalid')
-        git(self.seed,'checkout','-b','main');(self.seed/'.gitignore').write_text('.local/\n')
-        (self.seed/'.gitattributes').write_bytes(b'* text eol=lf\n')
+    @classmethod
+    def setUpClass(cls):
+        template = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(template.cleanup)
+        cls.template = root = Path(template.name)
+        remote, seed = root/'remote.git', root/'seed'
+        git(root, 'init', '--bare', str(remote))
+        git(remote, 'config', 'receive.denyNonFastForwards', 'true')
+        git(root, 'clone', str(remote), str(seed))
+        git(seed, 'config', 'user.name', 'Fixture')
+        git(seed, 'config', 'user.email', 'fixture@example.invalid')
+        git(seed, 'checkout', '-b', 'main')
+        (seed/'.gitignore').write_text('.local/\n')
+        (seed/'.gitattributes').write_bytes(b'* text eol=lf\n')
         index={'ranges':{str(va):{'chunks':[{'start':va,'end':va+32}]}for va in [0x401000,0x401010,0x402000,0x403000]}}
-        path=self.seed/'decomp/reference/native_ranges.json';path.parent.mkdir(parents=True);path.write_bytes(encoded(index))
-        self.ledger={'schema':1,'binary_sha256':'1'*64,'index_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'functions':[]}
-        (self.seed/'recovery').mkdir();(self.seed/'recovery/accepted.json').write_bytes(encoded(self.ledger))
-        git(self.seed,'add','.');git(self.seed,'commit','-m','fixture baseline');git(self.seed,'push','origin','main')
-        git(self.remote,'symbolic-ref','HEAD','refs/heads/main')
+        path=seed/'decomp/reference/native_ranges.json';path.parent.mkdir(parents=True);path.write_bytes(encoded(index))
+        ledger={'schema':1,'binary_sha256':'1'*64,'index_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'functions':[]}
+        (seed/'recovery').mkdir();(seed/'recovery/accepted.json').write_bytes(encoded(ledger))
+        git(seed,'add','.');git(seed,'commit','-m','fixture baseline');git(seed,'push','origin','main')
+        git(remote,'symbolic-ref','HEAD','refs/heads/main')
+        for name in ('a','b'):
+            directory = root/name
+            git(root,'clone',str(remote),str(directory))
+            git(directory,'config','user.name',name)
+            git(directory,'config','user.email',name+'@example.invalid')
+        # All subsequently copied clones must fetch/push in their own fixture.
+        for name in ('seed','a','b'):
+            git(root/name,'remote','set-url','origin','../remote.git')
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)/'fixture'
+        shutil.copytree(self.template, self.root)
+        self.remote, self.seed = self.root/'remote.git', self.root/'seed'
+        self.ledger = json.loads((self.seed/'recovery/accepted.json').read_bytes())
         self.a,self.b=[self.root/name for name in ['a','b']]
-        for directory in [self.a,self.b]:
-            git(self.root,'clone',str(self.remote),str(directory));git(directory,'config','user.name',directory.name);git(directory,'config','user.email',directory.name+'@example.invalid')
         self.ra,self.rb=Repository(self.a),Repository(self.b)
     def tearDown(self):
         # Validation worktrees reside inside their clone; remove registration first.
@@ -35,7 +55,6 @@ class Coordination(unittest.TestCase):
                 if row.startswith('worktree ')and Path(row[9:]).resolve()!=repo.root:
                     Path(row[9:]).resolve().relative_to(self.root.resolve())
                     repo.git('worktree','remove','--force',row[9:])
-        self.temp.cleanup()
     def claim(self,repo,va='00401000',resource=None):
         return repo.claim(repo.root.name,'fixture task',[]if resource else repo.targets([va]),[resource]if resource else[])
     def processes(self,arguments):

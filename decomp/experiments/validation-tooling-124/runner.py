@@ -1,7 +1,11 @@
 """Bounded reporting-tool migration over the unchanged Process123 checkpoint."""
 import importlib.util
+from functools import lru_cache
+import hashlib
+import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -20,6 +24,32 @@ ACTION_PINS = 'decomp/experiments/action-dispatch-20261117/validation-inputs.jso
 original_compare = legacy.original_compare
 original_pins = legacy.old.pins
 original_audit = legacy.audit
+
+
+@lru_cache(maxsize=2)
+def historical_pin_paths(root, objects):
+    """Read immutable committed pin inventories once per set of Git blob IDs."""
+    if not objects:
+        return {}
+    request = ''.join(oid+'\n' for oid in objects).encode('ascii')
+    result = subprocess.run(['git', 'cat-file', '--batch'], cwd=root, input=request,
+                            capture_output=True, check=True)
+    stream = io.BytesIO(result.stdout)
+    pins = {}
+    for oid in objects:
+        header = stream.readline().split()
+        require(len(header) == 3 and header[:2] == [oid.encode('ascii'), b'blob']
+                and header[2].isdigit(), 'Invalid historical Git blob header: ' + oid)
+        raw = stream.read(int(header[2]))
+        require(len(raw) == int(header[2]) and stream.read(1) == b'\n',
+                'Truncated historical pin inventory: ' + oid)
+        require(hashlib.sha1(b'blob '+header[2]+b'\0'+raw).hexdigest() == oid,
+                'Historical pin blob identity changed: ' + oid)
+        entries = json.loads(raw)
+        require(isinstance(entries, dict), 'Unsupported historical pin inventory: ' + oid)
+        pins[oid] = frozenset(entries) | frozenset('decomp/' + key for key in entries)
+    require(not stream.read(1), 'Unexpected trailing historical pin data')
+    return pins
 
 
 def reviewed(previous, current, entries):
@@ -81,11 +111,9 @@ def audit(root, base, head):
     # A migration cannot silently invalidate a historical pinned proof input.
     manifests = [name for name in previous if name.endswith('/inputs-sha256.json')
                  or name.endswith('/validation-inputs.json')]
+    pinned = historical_pin_paths(root, tuple(sorted({previous[name] for name in manifests})))
     for name in manifests:
-        entries = legacy.original_load(base, name, root)
-        require(isinstance(entries, dict), 'Unsupported historical pin inventory')
-        pinned = set(entries) | {'decomp/' + key for key in entries}
-        require(not changed & pinned, 'Migration changes historical proof pins: ' + name)
+        require(not changed & pinned[previous[name]], 'Migration changes historical proof pins: ' + name)
     result = original_audit(root, base, head)
     result['tooling_migration'] = dict(schema=124,
         inventory_sha256=sha(INVENTORY.read_bytes()),

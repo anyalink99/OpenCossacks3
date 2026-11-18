@@ -156,25 +156,26 @@ class Workers:
         # is the durable repository identity.
         identity['repository'] = p.git('rev-parse', '--path-format=absolute', '--git-common-dir',
                                        root=self.root).decode().strip()
-        with GIT_LOCK:
-            if work.exists():
-                require(marker.is_file() and json.loads(marker.read_bytes()) == identity, 'Foreign worker')
-                require(not p.git('status', '--porcelain', root=work).strip(), 'Dirty worker preserved')
-                old = p.git('rev-parse', 'HEAD', root=work).decode().strip()
-                if old != self.head:
-                    working_snapshot(work, old, p.tree(old, work), self.timings, 'existing_worker_hash')
-                self.clean_local(work)
-                if old != self.head:
-                    generated = work / 'decomp/recovered/project.json'
-                    if generated.exists():
-                        generated.unlink()  # Owned generated file verified against old bundle above.
-                    with self.timings.span('worker_checkout', worker=work.name):
-                        p.git('switch', '--detach', self.head, root=work)
-            else:
-                require(not marker.exists(), 'Missing registered worker; preserve marker')
-                with self.timings.span('worker_create', worker=work.name):
-                    p.git('worktree', 'add', '--detach', str(work), self.head, root=self.root)
-                marker.write_bytes(ENC(identity))
+        # run() owns the state-wide session lock; each lane owns its worktree.
+        # Checking files / cleaning owned outputs touches only that lane.
+        if work.exists():
+            require(marker.is_file() and json.loads(marker.read_bytes()) == identity, 'Foreign worker')
+            require(not p.git('status', '--porcelain', root=work).strip(), 'Dirty worker preserved')
+            old = p.git('rev-parse', 'HEAD', root=work).decode().strip()
+            if old != self.head:
+                working_snapshot(work, old, p.tree(old, work), self.timings, 'existing_worker_hash')
+            self.clean_local(work)
+            if old != self.head:
+                generated = work / 'decomp/recovered/project.json'
+                if generated.exists():
+                    generated.unlink()  # Owned generated file verified against old bundle above.
+                with GIT_LOCK, self.timings.span('worker_checkout', worker=work.name):
+                    p.git('switch', '--detach', self.head, root=work)
+        else:
+            require(not marker.exists(), 'Missing registered worker; preserve marker')
+            with GIT_LOCK, self.timings.span('worker_create', worker=work.name):
+                p.git('worktree', 'add', '--detach', str(work), self.head, root=self.root)
+            marker.write_bytes(ENC(identity))
         command(setup_arguments(self.root, work), work, logdir / 'setup.log', self.timings, 'worker_setup')
         require(p.git('rev-parse', 'HEAD', root=work).decode().strip() == self.head, 'Worker HEAD differs')
 
@@ -290,6 +291,9 @@ class Workers:
         buckets = [[] for _ in range(workers)]
         for ordinal, script in enumerate(scripts):
             buckets[ordinal % workers].append(script)
+        if self.mode == 'fresh':
+            paths = {self.path(i, script) for i, script in enumerate(scripts)}
+            require(len(paths) == len(scripts), 'Fresh worker path collision')
 
         def lane(index):
             return [self.one(index, script, nonce) for script in buckets[index]]
