@@ -212,21 +212,22 @@ def ensure(project):
     project = Path(project).resolve()
     if not (project / INDEX).exists():
         return  # Historical monolithic checkout / standalone experiment.
-    value = load(project)
+    value, files = unpack(lambda name: safe_path(project, name).read_bytes())
+    # unpack already verified the expanded canonical digest against these exact bytes.
+    expected = parse(files[INDEX])['expanded_sha256']
     target = safe_path(project, LEGACY)
     receipt = safe_path(project, '.local/project-manifest-generated.json')
-    data = encode(value)
     if target.exists():
         current = target.read_bytes()
-        if canonical(parse(current)) == canonical(value):
-            # Adopt equivalent formatting without invalidating historical raw hashes.
-            data = current
-        else:
-            previous = parse(receipt.read_bytes()) if receipt.exists() else {}
-            require(sha(current) == previous.get('sha256'),
-                    'project.json contains local edits; run tools/project_manifest.py pack or preserve it before refresh')
-    if not target.exists() or target.read_bytes() != data:
-        atomic_write(target, data)
+        if sha(canonical(parse(current))) == expected:
+            # Preserve equivalent formatting; most guarded runs take this path.
+            atomic_write(receipt, encode({'sha256': sha(current)}))
+            return
+        previous = parse(receipt.read_bytes()) if receipt.exists() else {}
+        require(sha(current) == previous.get('sha256'),
+                'project.json contains local edits; run tools/project_manifest.py pack or preserve it before refresh')
+    data = encode(value)
+    atomic_write(target, data)
     atomic_write(receipt, encode({'sha256': sha(data)}))
 
 

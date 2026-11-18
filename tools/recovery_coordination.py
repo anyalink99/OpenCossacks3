@@ -54,15 +54,24 @@ class Repository:
     def rev(self,name='HEAD'):return self.git('rev-parse',name).stdout.strip()
     def dirty(self):return bool(self.git('status','--porcelain').stdout)
     def fetch(self):
-        self.git('fetch','--no-tags',self.remote,f'refs/heads/{self.main}:refs/remotes/{self.remote}/{self.main}')
-        exists=self.git('ls-remote','--exit-code','--heads',self.remote,'refs/heads/'+COORD,check=False)
-        if exists.returncode==0:
-            self.git('fetch','--no-tags',self.remote,f'refs/heads/{COORD}:refs/remotes/{self.remote}/{COORD}')
-            parent=self.rev(f'refs/remotes/{self.remote}/{COORD}')
-        elif exists.returncode==2:parent=None
-        else:raise Refusal('remote_unavailable',exists.stderr.strip())
-        base=self.rev(f'refs/remotes/{self.remote}/{self.main}')
-        return base,parent
+        main_ref = f'refs/remotes/{self.remote}/{self.main}'
+        coord_ref = f'refs/remotes/{self.remote}/{COORD}'
+        main_spec = f'refs/heads/{self.main}:{main_ref}'
+        coord_spec = f'refs/heads/{COORD}:{coord_ref}'
+        result = self.git('fetch', '--atomic', '--no-tags', self.remote,
+                          main_spec, coord_spec, check=False)
+        if result.returncode == 0:
+            return self.rev(main_ref), self.rev(coord_ref)
+        # A new remote may have only main. Confirm absence on the server before
+        # proceeding; a cached tracking ref cannot establish current ownership.
+        exists = self.git('ls-remote', '--exit-code', '--heads', self.remote,
+                          'refs/heads/' + COORD, check=False)
+        if exists.returncode == 2:
+            self.git('fetch', '--no-tags', self.remote, main_spec)
+            return self.rev(main_ref), None
+        if exists.returncode:
+            raise Refusal('remote_unavailable', exists.stderr.strip())
+        raise Refusal('git_error', result.stderr.strip())
     def json_at(self,ref,path):
         if path=='decomp/recovered/project.json':
             from project_manifest import load_git

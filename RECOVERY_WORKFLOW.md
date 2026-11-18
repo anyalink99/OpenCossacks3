@@ -18,6 +18,13 @@ Do not repeat unchanged historical suites, negative matrices, full EXE builds or
 behavior demonstrations per function. Group compatible accepted candidates into
 one carrier/proof/claim when practical; preserve prior frozen modules unchanged.
 
+When inspecting several known addresses, pass them together to
+`python decomp/experiments/recovery-throughput-20261118/catalog_batch.py 0x42ee54 0x42ee60`.
+It reads the catalog, ledgers and last-fetched claims once and returns one
+evidence report per address in input order. Use `--format json` for full records.
+Use the ordinary sync and claim procedure before selecting work.
+[Measured preparation and guarded-run times](decomp/experiments/recovery-throughput-20261118/README.md).
+
 Avoid double compilation merely to run both freeze and default. Retain one real
 fresh proof-producing execution; a candidate-only freeze is not a passed proof.
 For an aggregate checkpoint, the supported route checks only newly introduced
