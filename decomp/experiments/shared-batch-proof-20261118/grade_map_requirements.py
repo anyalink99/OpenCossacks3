@@ -26,7 +26,7 @@ def grade(prediction, entries):
                 missed=[s for s in missing if s not in warned])
 
 
-def study(archives, prediction):
+def study(archives, prediction, rtl_archive=None, second_prediction=None):
     # Verify the independent forecast before scoring. Nothing from the second
     # DPR, maps, original refusal, or the later proof enters forecast().
     ref = reference()
@@ -37,7 +37,20 @@ def study(archives, prediction):
     require(journal[0]['environment']['start_head']==CUTOFF, 'Cutoff differs from journal')
     inventory = json.loads(records[inventory_path])
     first, second = inventory[:2]
-    require(forecast(archives/first['archive']/DPR, ref)==prediction, 'Precommitted forecast differs')
+    graph = None
+    if rtl_archive:
+        from map_reachability import ReferenceGraph, applies, check_units, refine
+        require(applies(HERE.parent/'action-family-20261118/build.py'), 'ActionFamily profile must apply')
+        graph = ReferenceGraph(rtl_archive,ref)
+    def predict(dpr):
+        base = forecast(dpr,ref)
+        if graph:
+            check_units(dpr)
+            return refine(base,graph)
+        return base
+    require(predict(archives/first['archive']/DPR)==prediction, 'Precommitted forecast differs')
+    if graph:
+        require(predict(archives/second['archive']/DPR)==second_prediction, 'Second forecast differs')
     def guard(event, _):
         if event in ('subprocess.Popen','os.system','os.spawn','os.posix_spawn'):
             raise RuntimeError('Child process forbidden during archive grading')
@@ -50,8 +63,11 @@ def study(archives, prediction):
         raw = {p:checked(folder/p, h['sha256']) for p,h in record['files'].items()}
         compiled = b.b.base.p.load_pe(raw[UNIT+'build/ActionFamily.dll'])
         entries = b.b.base.b.b.b.map_entries(raw[UNIT+'build/ActionFamily.map'].decode('cp1252'), compiled)
-        active = prediction if n==0 else forecast(folder/DPR, ref)
+        active = prediction if n==0 else (second_prediction or forecast(folder/DPR, ref))
         score = grade(active, entries)
+        if graph:
+            before = grade(forecast(folder/DPR,ref),entries)
+            score['baseline'] = {k:before[k] for k in ('correctly_warned','false_warnings','missed')}
         names = {r['symbol']:r['address'] for r in entries}
         try:
             b.b.terminals(compiled,native,names)
@@ -79,15 +95,26 @@ def study(archives, prediction):
     require(refusal and f"KeyError: '{refusal}'" in log and 'names[symbol]' in log,
             'Original failure not reproduced')
     avoidable = exact_fix and refusal in prediction['warning_by_symbol'] and not scores[1]['missing']
-    return dict(cutoff=CUTOFF, forecast=prediction, scores=scores, corrected_dpr_matches_prediction=exact_fix,
+    result = dict(cutoff=CUTOFF, forecast=prediction, scores=scores, corrected_dpr_matches_prediction=exact_fix,
                 historical_probe_count=len(starts), avoided_probe_ids=[starts[0]['id']] if avoidable else [],
                 original_error=refusal, later_probe_end_to_end_success_claimed=False,
                 compiler_launches=0, source_credit=0)
+    if graph:
+        control = HERE.parent/'action-dispatch-20261117/verify.py'
+        require(not applies(control),'ActionDispatch must not inherit the terminal requirements')
+        result['negative_control'] = dict(producer=control.name,module=control.parent.name,
+                                          producer_sha256=sha(control.read_bytes()),applicable=False,required=0,warnings=0)
+    return result
 
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archives', type=Path, default=LOCAL)
     parser.add_argument('--forecast', type=Path, required=True)
+    parser.add_argument('--rtl-archive', type=Path)
+    parser.add_argument('--second-forecast', type=Path)
     args = parser.parse_args()
-    print(json.dumps(study(args.archives, json.loads(args.forecast.read_bytes())), indent=2))
+    if bool(args.rtl_archive)!=bool(args.second_forecast):
+        parser.error('Supply both --rtl-archive and --second-forecast for transitive scoring')
+    second = json.loads(args.second_forecast.read_bytes()) if args.second_forecast else None
+    print(json.dumps(study(args.archives,json.loads(args.forecast.read_bytes()),args.rtl_archive,second),indent=2))

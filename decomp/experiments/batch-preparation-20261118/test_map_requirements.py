@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from map_requirements import forecast, keep, lex, reference, sha
+from map_requirements import ROOT, forecast, keep, lex, reference, sha
 
 
 DPR = b"""library Sample;
@@ -45,6 +45,30 @@ class MapRequirements(unittest.TestCase):
         self.assertEqual(len(ref['required']), 95)
         self.assertIn('Classes.TCollection.GetCount', ref['required'])
         self.assertNotIn('Classes.TBasicAction.Execute', ref['required'])
+
+    def test_producer_scope(self):
+        from map_reachability import applies
+        experiments = ROOT/'decomp/experiments'
+        self.assertTrue(applies(experiments/'action-family-20261118/build.py'))
+        self.assertFalse(applies(experiments/'action-dispatch-20261117/verify.py'))
+        with TemporaryDirectory() as folder:
+            other = Path(folder)/'producer.py'
+            other.write_text('def produce(): return b.terminals()')
+            with self.assertRaisesRegex(ValueError, 'Unreviewed producer'):
+                applies(other)
+
+    def test_partial_caller_chain_does_not_predict_absence(self):
+        from map_reachability import refine
+        from unittest.mock import Mock
+        graph = Mock()
+        graph.paths.side_effect = [{'Classes.TReader.Read':['reachable']}, {}]
+        graph.inbound_examples.return_value = {'Variants.@VarToReal':['caller only']}
+        base = dict(keep_classes=['tlist'],append_reference_classes=['treader'],
+                    required_symbols=['Classes.TReader.Read','Classes.TReader.ReadFloat','Variants.@VarToReal'],
+                    warning_by_symbol={'Classes.TReader.Read':'treader','Classes.TReader.ReadFloat':'treader'})
+        result = refine(base,graph)
+        self.assertEqual(result['warning_by_symbol'],{'Classes.TReader.ReadFloat':'treader'})
+        self.assertEqual(result['helper_paths']['Variants.@VarToReal']['status'],'no_path_observed')
 
 
 if __name__ == '__main__':

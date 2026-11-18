@@ -1,0 +1,517 @@
+{
+  "cutoff": "41b091c7b4f0d1b556c38a738213cad5a5a3a798",
+  "forecast": {
+    "profile": "fast-classes-103.terminals",
+    "cutoff": "41b091c7b4f0d1b556c38a738213cad5a5a3a798",
+    "reference_inputs": {
+      "decomp/experiments/fast-classes-103/build.py": "33820ae81e776a1136d4b663996c670f4fd7e3cd7c1d212264b95392f665f018",
+      "decomp/experiments/fast-classes-103/historical-boundaries.json": "3896bfbeac2d03b305a4992af4b0917c9a5156b59195a5cb43f47a3ed0945243",
+      "decomp/experiments/fast-classes-103/proof.json": "b7cd56786be3502db2fe5427f20740ab6fdc0c3126c3c9343cf49d32a01f679e",
+      "decomp/recovered/pascal-fast-classes-103/RTLProbe103.dpr": "a04d1159ae9a3817b9d154e944912943f22c4a866c245ac84647322b81507a33"
+    },
+    "dpr_sha256": "03fd8829151f3e830d458d494be18553018106b0c55a3adb95a5f7d16913848c",
+    "required_symbols": [
+      "System.@GetMem",
+      "System.LoadResString",
+      "SysUtils.Trim",
+      "Classes.TCollection.Add",
+      "Classes.TCollection.GetCount",
+      "Classes.TCollection.GetItem",
+      "Classes.TCollectionItem.GetIndex",
+      "System.@HandleFinally",
+      "System.@HandleOnException",
+      "System.@RaiseAgain",
+      "System.@DoneExcept",
+      "System.@LStrClr",
+      "System.@RaiseExcept",
+      "SysUtils.Exception.Create",
+      "SysUtils.Exception.CreateFmt",
+      "System.@FreeMem",
+      "System.@ReallocMem",
+      "SysUtils.AllocMem",
+      "System.@ClassCreate",
+      "System.@AfterConstruction",
+      "System.@BeforeDestruction",
+      "System.@ClassDestroy",
+      "Classes.TStream.GetPosition",
+      "Classes.TStream.SetPosition",
+      "System.TObject.Create",
+      "System.TObject.Destroy",
+      "System.TObject.Free",
+      "Classes.TList.Get",
+      "Classes.TList.SetCount",
+      "Classes.TList.Put",
+      "System.@CopyRecord",
+      "System.@FinalizeRecord",
+      "System.Move",
+      "System.@FillChar",
+      "System.@LStrAsg",
+      "System.@LStrArrayClr",
+      "SysUtils.StrToInt",
+      "Classes.TList.Add",
+      "System.@LStrFromChar",
+      "System.@LStrFromPChar",
+      "System.@LStrToPChar",
+      "System.@AStrCmp",
+      "SysUtils.StrToIntDef",
+      "Classes.TList.Clear",
+      "System.@DynArraySetLength",
+      "System.@DynArrayClear",
+      "System.@DynArrayHigh",
+      "System.@UniqueStringA",
+      "System.@LStrFromString",
+      "System.@LStrToString",
+      "System.@LStrCat3",
+      "Classes.TCollection.Clear",
+      "System.@LStrCmp",
+      "System.@LStrCat",
+      "Variants.@VarToInteger",
+      "Variants.@VarToReal",
+      "Variants.@VarFromBool",
+      "Variants.@VarCmpEQ",
+      "Variants.@VarClr",
+      "Variants.@VarCopy",
+      "Variants.@VarToLStr",
+      "Classes.TStream.WriteBuffer",
+      "System.@IsClass",
+      "SysUtils.IntToStr",
+      "System.@LStrLAsg",
+      "Classes.TList.Remove",
+      "Classes.TStrings.BeginUpdate",
+      "Classes.TStrings.EndUpdate",
+      "SysUtils.SameText",
+      "System.@DynArrayLength",
+      "System.@LStrFromPCharLen",
+      "System.@LStrLen",
+      "System.@_llmul",
+      "System.TObject.ClassName",
+      "Classes.TReader.ReadInteger",
+      "Classes.TReader.ReadString",
+      "Classes.TReader.ReadSingle",
+      "Classes.TReader.Read",
+      "System.@LStrCatN",
+      "System.@LStrCopy",
+      "System.@LStrDelete",
+      "System.@LStrPos",
+      "System.@CallDynaInst",
+      "System.@LStrFromWStr",
+      "System.@WStrAsg",
+      "System.@WStrClr",
+      "System.@WStrFromLStr",
+      "System.@WStrLen",
+      "System.TObject.InheritsFrom",
+      "Classes.TWriter.WriteInteger",
+      "Classes.TWriter.WriteSingle",
+      "Classes.TWriter.WriteString",
+      "Classes.TWriter.Write",
+      "Classes.TWriter.WriteFloat",
+      "Classes.TReader.ReadFloat"
+    ],
+    "warning_by_symbol": {
+      "Classes.TCollection.Add": "tcollection",
+      "Classes.TCollection.GetCount": "tcollection",
+      "Classes.TCollection.GetItem": "tcollection",
+      "Classes.TCollectionItem.GetIndex": "tcollectionitem",
+      "Classes.TCollection.Clear": "tcollection",
+      "Classes.TReader.ReadString": "treader",
+      "Classes.TReader.ReadSingle": "treader",
+      "Classes.TWriter.WriteSingle": "twriter",
+      "Classes.TWriter.WriteString": "twriter",
+      "Classes.TWriter.WriteFloat": "twriter",
+      "Classes.TReader.ReadFloat": "treader"
+    },
+    "keep_classes": [
+      "tbasicaction",
+      "tbasicactionlink",
+      "tactionview",
+      "tlinkview",
+      "tlist"
+    ],
+    "append_reference_classes": [
+      "tstringlist",
+      "tcollection",
+      "tcollectionitem",
+      "tmemorystream",
+      "tfilestream",
+      "tstringstream",
+      "treader",
+      "twriter",
+      "tcomponent",
+      "tpersistent"
+    ],
+    "proposed_dpr_tokens_sha256": "426b0b1e1d39c1a7023c00ae5f0b035a7d6789040d963b7fcacd8e4eacfc38da",
+    "compiler_launches": 0,
+    "retained_paths": {
+      "Classes.TReader.ReadInteger": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414ea4",
+          "offset": 4,
+          "target": "Classes.TComponent.DefineProperties",
+          "target_va": "0x41d20c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.DefineProperties",
+          "site": "0x41d22a",
+          "instruction": "push 0x41cfb8",
+          "target": "Classes.TComponent.ReadLeft",
+          "target_va": "0x41cfb8"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.ReadLeft",
+          "site": "0x41cfc0",
+          "instruction": "call 0x419700",
+          "target": "Classes.TReader.ReadInteger",
+          "target_va": "0x419700"
+        }
+      ],
+      "Classes.TReader.Read": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414ea4",
+          "offset": 4,
+          "target": "Classes.TComponent.DefineProperties",
+          "target_va": "0x41d20c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.DefineProperties",
+          "site": "0x41d22a",
+          "instruction": "push 0x41cfb8",
+          "target": "Classes.TComponent.ReadLeft",
+          "target_va": "0x41cfb8"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.ReadLeft",
+          "site": "0x41cfc0",
+          "instruction": "call 0x419700",
+          "target": "Classes.TReader.ReadInteger",
+          "target_va": "0x419700"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TReader.ReadInteger",
+          "site": "0x419758",
+          "instruction": "call 0x418bc8",
+          "target": "Classes.TReader.Read",
+          "target_va": "0x418bc8"
+        }
+      ],
+      "Classes.TWriter.WriteInteger": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414ea4",
+          "offset": 4,
+          "target": "Classes.TComponent.DefineProperties",
+          "target_va": "0x41d20c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.DefineProperties",
+          "site": "0x41d230",
+          "instruction": "push 0x41cfe0",
+          "target": "Classes.TComponent.WriteLeft",
+          "target_va": "0x41cfe0"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.WriteLeft",
+          "site": "0x41cfe5",
+          "instruction": "call 0x41b52c",
+          "target": "Classes.TWriter.WriteInteger",
+          "target_va": "0x41b52c"
+        }
+      ],
+      "Classes.TWriter.Write": [
+        {
+          "kind": "Pascal ancestor",
+          "owner": "tbasicaction",
+          "target": "tcomponent",
+          "source": "Classes.pas",
+          "line": 1315
+        },
+        {
+          "kind": "VMT",
+          "owner": "TComponent",
+          "site": "0x414ea4",
+          "offset": 4,
+          "target": "Classes.TComponent.DefineProperties",
+          "target_va": "0x41d20c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.DefineProperties",
+          "site": "0x41d230",
+          "instruction": "push 0x41cfe0",
+          "target": "Classes.TComponent.WriteLeft",
+          "target_va": "0x41cfe0"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TComponent.WriteLeft",
+          "site": "0x41cfe5",
+          "instruction": "call 0x41b52c",
+          "target": "Classes.TWriter.WriteInteger",
+          "target_va": "0x41b52c"
+        },
+        {
+          "kind": "instruction",
+          "owner": "Classes.TWriter.WriteInteger",
+          "site": "0x41b551",
+          "instruction": "call 0x41ac58",
+          "target": "Classes.TWriter.Write",
+          "target_va": "0x41ac58"
+        }
+      ]
+    },
+    "helper_paths": {
+      "Variants.@VarToInteger": {
+        "status": "no_path_observed",
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41c94f",
+            "instruction": "call 0x40e2f0",
+            "target": "Variants.@VarToInteger",
+            "target_va": "0x40e2f0"
+          }
+        ]
+      },
+      "Variants.@VarToReal": {
+        "status": "no_path_observed",
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41c9b6",
+            "instruction": "call 0x40fc40",
+            "target": "Variants.@VarToReal",
+            "target_va": "0x40fc40"
+          }
+        ]
+      },
+      "Variants.@VarFromBool": {
+        "status": "no_path_observed"
+      },
+      "Variants.@VarCmpEQ": {
+        "status": "no_path_observed",
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.IsDefaultVariantProp",
+            "site": "0x41bc6b",
+            "instruction": "call 0x412a74",
+            "target": "Variants.VarSameValue",
+            "target_va": "0x412a74"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Variants.VarSameValue",
+            "site": "0x412adc",
+            "instruction": "call 0x412ff4",
+            "target": "Variants.@VarCmpEQ",
+            "target_va": "0x412ff4"
+          }
+        ]
+      },
+      "Variants.@VarClr": {
+        "status": "no_path_observed",
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.SetVariantReference",
+            "site": "0x419bcd",
+            "instruction": "call 0x40d94c",
+            "target": "Variants.@VarClr",
+            "target_va": "0x40d94c"
+          }
+        ]
+      },
+      "Variants.@VarCopy": {
+        "status": "no_path_observed",
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41c94f",
+            "instruction": "call 0x40e2f0",
+            "target": "Variants.@VarToInteger",
+            "target_va": "0x40e2f0"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Variants.@VarToInteger",
+            "site": "0x40e513",
+            "instruction": "call 0x40e248",
+            "target": "Variants.VarToIntAny",
+            "target_va": "0x40e248"
+          },
+          {
+            "kind": "instruction",
+            "owner": "Variants.VarToIntAny",
+            "site": "0x40e26d",
+            "instruction": "call 0x40dc60",
+            "target": "Variants.@VarCopy",
+            "target_va": "0x40dc60"
+          }
+        ]
+      },
+      "Variants.@VarToLStr": {
+        "status": "no_path_observed",
+        "caller_example": [
+          {
+            "kind": "instruction",
+            "owner": "Classes.TWriter.WriteVariant",
+            "site": "0x41ca5f",
+            "instruction": "call 0x410c50",
+            "target": "Variants.@VarToLStr",
+            "target_va": "0x410c50"
+          }
+        ]
+      }
+    },
+    "reference_dll_sha256": "c370afd3d27898d1787e88715db7ccdc66b2d6184fac0ec022e903a6161ed09e",
+    "reference_map_sha256": "a364db5bc5c42f5ebf424cc05593d964510acb3226730933cc76061bea034c41"
+  },
+  "scores": [
+    {
+      "required": 95,
+      "present": 87,
+      "missing": [
+        "Classes.TCollection.GetCount",
+        "Classes.TCollection.GetItem",
+        "Classes.TCollectionItem.GetIndex",
+        "Variants.@VarToInteger",
+        "Variants.@VarToReal",
+        "Variants.@VarCmpEQ",
+        "Classes.TWriter.WriteSingle",
+        "Classes.TWriter.WriteFloat"
+      ],
+      "correctly_warned": [
+        "Classes.TCollection.GetCount",
+        "Classes.TCollection.GetItem",
+        "Classes.TCollectionItem.GetIndex",
+        "Classes.TWriter.WriteSingle",
+        "Classes.TWriter.WriteFloat"
+      ],
+      "false_warnings": [
+        "Classes.TCollection.Add",
+        "Classes.TCollection.Clear",
+        "Classes.TReader.ReadString",
+        "Classes.TReader.ReadSingle",
+        "Classes.TWriter.WriteString",
+        "Classes.TReader.ReadFloat"
+      ],
+      "missed": [
+        "Variants.@VarToInteger",
+        "Variants.@VarToReal",
+        "Variants.@VarCmpEQ"
+      ],
+      "baseline": {
+        "correctly_warned": [
+          "Classes.TCollection.GetCount",
+          "Classes.TCollection.GetItem",
+          "Classes.TCollectionItem.GetIndex",
+          "Classes.TWriter.WriteSingle",
+          "Classes.TWriter.WriteFloat"
+        ],
+        "false_warnings": [
+          "Classes.TCollection.Add",
+          "Classes.TCollection.Clear",
+          "Classes.TReader.ReadInteger",
+          "Classes.TReader.ReadString",
+          "Classes.TReader.ReadSingle",
+          "Classes.TReader.Read",
+          "Classes.TWriter.WriteInteger",
+          "Classes.TWriter.WriteString",
+          "Classes.TWriter.Write",
+          "Classes.TReader.ReadFloat"
+        ],
+        "missed": [
+          "Variants.@VarToInteger",
+          "Variants.@VarToReal",
+          "Variants.@VarCmpEQ"
+        ]
+      },
+      "archive": "carrier-dxns2mov",
+      "dpr_sha256": "03fd8829151f3e830d458d494be18553018106b0c55a3adb95a5f7d16913848c",
+      "map_sha256": "f528d1e9024ec981faa62b06ad8244c08798ee08e1f3aeb536d7c3b995fd8254",
+      "first_missing_at_lookup": "Classes.TCollection.GetCount",
+      "suggested_classes": [
+        "tstringlist",
+        "tcollection",
+        "tcollectionitem",
+        "tmemorystream",
+        "tfilestream",
+        "tstringstream",
+        "treader",
+        "twriter",
+        "tcomponent",
+        "tpersistent"
+      ]
+    },
+    {
+      "required": 95,
+      "present": 95,
+      "missing": [],
+      "correctly_warned": [],
+      "false_warnings": [],
+      "missed": [],
+      "baseline": {
+        "correctly_warned": [],
+        "false_warnings": [],
+        "missed": []
+      },
+      "archive": "carrier-clsdx2p4",
+      "dpr_sha256": "678b49d39eb6d67d97835fb0e1ce6453fc2813380f4be462b87f2e3fd8072a74",
+      "map_sha256": "951f2e3f8eae006558cbf82b28f05454a0d3ce0b9dcfaf4a12fdbe4822c0b137",
+      "first_missing_at_lookup": null,
+      "suggested_classes": []
+    }
+  ],
+  "corrected_dpr_matches_prediction": true,
+  "historical_probe_count": 4,
+  "avoided_probe_ids": [
+    "a8014b857c4e6baa"
+  ],
+  "original_error": "Classes.TCollection.GetCount",
+  "later_probe_end_to_end_success_claimed": false,
+  "compiler_launches": 0,
+  "source_credit": 0,
+  "negative_control": {
+    "producer": "verify.py",
+    "module": "action-dispatch-20261117",
+    "producer_sha256": "56059fbd86437e74e9220214e83cb2c6f34ef722ac8e483f6b26a73239ddd5ec",
+    "applicable": false,
+    "required": 0,
+    "warnings": 0
+  }
+}

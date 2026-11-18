@@ -17,6 +17,24 @@ python decomp/experiments/batch-preparation-20261118/map_requirements.py --dpr P
 
 ## Run before a producer
 
+For the transitive MAP advisory, pass the producer and saved reference carrier to the same planning command. For example:
+
+```powershell
+$planner = 'decomp/experiments/batch-preparation-20261118/map_requirements.py'
+$producer = 'decomp/experiments/action-family-20261118/build.py'
+$rtl = '.local/fast-classes-103/proof-0xg4fi6p'
+$root = '.local/binding-reuse-action-audit'
+python $planner --producer $producer --rtl-archive $rtl --dpr "$root/carrier-dxns2mov/pascal-action-family/ActionFamily.dpr" > .local/transitive-first.json
+python $planner --producer $producer --rtl-archive $rtl --dpr "$root/carrier-clsdx2p4/pascal-action-family/ActionFamily.dpr" > .local/transitive-second.json
+python decomp/experiments/shared-batch-proof-20261118/grade_map_requirements.py --archives $root --forecast .local/transitive-first.json --second-forecast .local/transitive-second.json --rtl-archive $rtl
+```
+
+The transitive profile covers the reviewed ActionFamily producer, unit scope and layout unit. It reads pinned RTLProbe103 artifacts, checks their source and compiled proof rows against the pre-decision proof and traces Pascal ancestors, relocated method-table entries, direct branches and relocated method pointers. Each retained path records its instruction or table address in RTLProbe103. Reaching one overload establishes presence of its name for this specific helper. The producer guard also recognizes the archived ActionDispatch verifier, which imports the Classes helper module and never calls its terminals routine. Other producer revisions need a scope review.
+
+On [the two archive pairs](../shared-batch-proof-20261118/transitive-map-results.json), the first forecast drops four false warnings and retains all five true ones. The second has zero warnings. Each of the three missed Variant helpers has an instruction-level caller example but no traced path from the selected or omitted classes. The two Pascal branches on `tkVariant` in Classes.pas provide a starting point for checking the compiled dispatch tables. Unresolved indirect edges stay open. These forecasts run independently of candidate DLLs and MAPs and provide no source or compilation credit.
+
+### Declared source and pin checks
+
 From the repository root, under the current maintenance or batch claim:
 
 ```powershell

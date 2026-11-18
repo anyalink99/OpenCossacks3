@@ -103,8 +103,24 @@ def forecast(dpr, ref):
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dpr', required=True, type=Path)
+    parser.add_argument('--producer', type=Path, help='Check this producer before applying the helper profile')
+    parser.add_argument('--rtl-archive', type=Path, help='Refine warnings from the saved RTLProbe103 VMTs and instructions')
     args = parser.parse_args(argv)
-    print(json.dumps(forecast(args.dpr, reference()), indent=2))
+    if args.rtl_archive and not args.producer:
+        parser.error('--rtl-archive requires --producer')
+    if args.producer:
+        from map_reachability import applies
+        if not applies(args.producer):
+            print(json.dumps(dict(applicable=False,required_symbols=[],warning_by_symbol={},
+                                  producer_sha256=sha(args.producer.read_bytes()),compiler_launches=0)))
+            return 0
+    ref = reference()
+    result = forecast(args.dpr, ref)
+    if args.rtl_archive:
+        from map_reachability import ReferenceGraph, refine, check_units
+        check_units(args.dpr)
+        result = refine(result, ReferenceGraph(args.rtl_archive, ref))
+    print(json.dumps(result, indent=2))
     return 0
 
 
