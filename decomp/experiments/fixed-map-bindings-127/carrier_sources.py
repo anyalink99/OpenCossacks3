@@ -1,4 +1,4 @@
-"""Reproduce the declared source scope of the two ListView proofs."""
+"""Reproduce the declared source scope of the ListView and ImageList proofs."""
 from pathlib import Path
 import shutil
 import tempfile
@@ -6,12 +6,16 @@ import tempfile
 from fixed_image_3ds_material import inside
 
 
-SOURCE_DIRECTORY = 'pascal-vcl-listview-query-and-images'
-ENTRY = 'ListViewOriginAndImagesProbe.dpr'
+SCOPED_CARRIERS = {
+    ('pascal-vcl-listview-query-and-images', 'ListViewOriginAndImagesProbe.dpr'),
+    ('pascal-imagelist-construction', 'ImageListCreationProbe.dpr'),
+}
 
 
 def compile_layer(project, settings, compile_project, compile_fresh):
-    if (settings.get('source_directory'), settings.get('entry_point')) != (SOURCE_DIRECTORY, ENTRY):
+    directory = settings.get('source_directory')
+    entry = settings.get('entry_point')
+    if (directory, entry) not in SCOPED_CARRIERS:
         return compile_project(project, settings)
 
     # The original proofs compiled just these declared paths. Exposing sibling
@@ -19,7 +23,7 @@ def compile_layer(project, settings, compile_project, compile_fresh):
     # Always compile this carrier fresh inside the authenticated project build.
     scratch = inside(project, '.local')
     scratch.mkdir(exist_ok=True)
-    output = inside(project, SOURCE_DIRECTORY) / 'build'
+    output = inside(project, directory) / 'build'
     output.mkdir(exist_ok=True)
     scoped_settings = dict(settings)
 
@@ -34,7 +38,7 @@ def compile_layer(project, settings, compile_project, compile_fresh):
             {**item, 'path': tool_path(item['path'])} for item in settings.get(key, [])
         ]
 
-    with tempfile.TemporaryDirectory(prefix='listview-', dir=scratch) as folder:
+    with tempfile.TemporaryDirectory(prefix='vcl-', dir=scratch) as folder:
         scope = Path(folder)
         for item in settings['sources']:
             source = inside(project, item['path'])
@@ -42,7 +46,7 @@ def compile_layer(project, settings, compile_project, compile_fresh):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
         compiled = compile_fresh(scope, scoped_settings)
-        generated = scope / SOURCE_DIRECTORY / 'build'
-        for name in (settings['output_image'], Path(ENTRY).with_suffix('.map').name, 'compiler.log'):
+        generated = scope / directory / 'build'
+        for name in (settings['output_image'], Path(entry).with_suffix('.map').name, 'compiler.log'):
             shutil.copyfile(generated / name, output / name)
         return compiled
