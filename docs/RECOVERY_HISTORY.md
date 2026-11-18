@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [Копирование ImgList и чтение потока D2](../decomp/experiments/imagelist-copy-and-stream-20261118/README.md).
+Установлено 4 тела и 1 316 байтов. Установлены Add, AddImages, CopyImages и ReadD2Stream
+
 18 ноября 2026, локально: [Выбор Unicode action-link в TNT](../decomp/experiments/tnt-action-link-selection-20261118/README.md).
 Установлено 7 тел и 408 байтов. Установлены селектор TNT, пять Unicode overrides и обработчик клавиши кнопки
 

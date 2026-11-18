@@ -166,6 +166,7 @@
     "decomp/experiments/heightfield-cache-93/edit-demo.json": "decomp/experiments/heightfield-cache-93/edit_demo.py",
     "decomp/experiments/heightfield-cache-93/proof.json": "decomp/experiments/heightfield-cache-93/verify.py",
     "decomp/experiments/imagelist-construction-20261118/proof.json": "decomp/experiments/imagelist-construction-20261118/verify.py",
+    "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json": "decomp/experiments/imagelist-copy-and-stream-20261118/verify.py",
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json": "decomp/experiments/imagelist-lifecycle-20261118/verify.py",
     "decomp/experiments/lan-client-records-20261116/proof.json": "decomp/experiments/lan-client-records-20261116/verify.py",
     "decomp/experiments/lan-game-session-20261116/proof.json": "decomp/experiments/lan-game-session-20261116/verify.py",
@@ -553,6 +554,7 @@
     "decomp/experiments/heightfield-cache-93/edit-demo.json",
     "decomp/experiments/heightfield-cache-93/proof.json",
     "decomp/experiments/imagelist-construction-20261118/proof.json",
+    "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json",
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json",
     "decomp/experiments/lan-client-records-20261116/proof.json",
     "decomp/experiments/lan-game-session-20261116/proof.json",
@@ -34831,6 +34833,25 @@
     {
       "indexed_ranges": [
         [
+          4711856,
+          4712002
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json",
+        "recovered/project.json:set374"
+      ],
+      "ranges": [
+        [
+          4711856,
+          4712059
+        ]
+      ],
+      "va": 4711856
+    },
+    {
+      "indexed_ranges": [
+        [
           4712344,
           4712377
         ]
@@ -34922,6 +34943,44 @@
         ]
       ],
       "va": 4713140
+    },
+    {
+      "indexed_ranges": [
+        [
+          4713760,
+          4714111
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json",
+        "recovered/project.json:set374"
+      ],
+      "ranges": [
+        [
+          4713760,
+          4714183
+        ]
+      ],
+      "va": 4713760
+    },
+    {
+      "indexed_ranges": [
+        [
+          4714184,
+          4714216
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json",
+        "recovered/project.json:set374"
+      ],
+      "ranges": [
+        [
+          4714184,
+          4714216
+        ]
+      ],
+      "va": 4714184
     },
     {
       "indexed_ranges": [
@@ -35055,6 +35114,25 @@
         ]
       ],
       "va": 4714912
+    },
+    {
+      "indexed_ranges": [
+        [
+          4715400,
+          4715986
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json",
+        "recovered/project.json:set374"
+      ],
+      "ranges": [
+        [
+          4715400,
+          4716058
+        ]
+      ],
+      "va": 4715400
     },
     {
       "indexed_ranges": [
@@ -220881,11 +220959,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.85723484598256,
-    "full_proved_bytes": 1186882,
-    "indexed_bytes": 1134679,
-    "outside_index_bytes": 52203,
-    "unique_bodies": 11766,
-    "unique_indexed_bodies": 11168
+    "byte_percentage": 37.89443551405985,
+    "full_proved_bytes": 1188198,
+    "indexed_bytes": 1135794,
+    "outside_index_bytes": 52404,
+    "unique_bodies": 11770,
+    "unique_indexed_bodies": 11172
   }
 }
