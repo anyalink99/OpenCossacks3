@@ -5,23 +5,23 @@
       "symbol": "ComCtrls.TToolButton.SetDown",
       "head": "745ccedc725dfcd375564565d13880f35e34d917",
       "reason": "unresolved_address_identity",
-      "action": "establish target identity and extent; check indexed bounds and independently identify callees",
+      "action": "test local array candidate(s) DownMessage against MAP, element values and all reachable index bounds",
       "hand_separate_git_commands": 10,
       "batched_git_commands": 2,
       "input_files_both_routes": 10,
       "combined_reports": 1,
       "separate_seconds": [
-        0.6214611999967019,
-        0.6507434000013745,
-        0.6203762000004645
+        0.6456686000019545,
+        0.591994499998691,
+        0.6186095000011846
       ],
       "batched_seconds": [
-        0.26603130000148667,
-        0.2554995999962557,
-        0.25343819999397965
+        0.2568870999966748,
+        0.2820637000040733,
+        0.25709910000296077
       ],
-      "separate_median": 0.6214611999967019,
-      "batched_median": 0.2554995999962557,
+      "separate_median": 0.6186095000011846,
+      "batched_median": 0.25709910000296077,
       "validation": {
         "proof": "decomp/experiments/vcl-setdown-20261118/proof.json",
         "commit": "28bdfe39e74d46d02b426e9dd84ad8334f282b6d",
@@ -36,23 +36,23 @@
       "symbol": "Forms.HintGetMsgHook",
       "head": "663ec3af4b7145793e633878f02ada69be80ca39",
       "reason": "unresolved_address_identity",
-      "action": "establish target identity and extent; check indexed bounds and independently identify callees",
+      "action": "inspect native reads and writers of the refused cell; compare with the candidate declarations and MAP",
       "hand_separate_git_commands": 10,
       "batched_git_commands": 2,
       "input_files_both_routes": 10,
       "combined_reports": 1,
       "separate_seconds": [
-        0.5476421999992453,
-        0.5550379999986035,
-        0.5778497000064817
+        0.590914000000339,
+        0.55614770000102,
+        0.6024351000014576
       ],
       "batched_seconds": [
-        0.19896470000094268,
-        0.20376039999973727,
-        0.21118570000544423
+        0.20137930000055349,
+        0.20288569999684114,
+        0.22522459999890998
       ],
-      "separate_median": 0.5550379999986035,
-      "batched_median": 0.20376039999973727,
+      "separate_median": 0.590914000000339,
+      "batched_median": 0.20288569999684114,
       "validation": {
         "proof": "decomp/experiments/forms-hints-20261118/proof.json",
         "commit": "030e2a7622e27b743f502f704513da0b1f8e273e",
@@ -66,23 +66,23 @@
       "symbol": "Graphics.InitScreenLogPixels",
       "head": "030e2a7622e27b743f502f704513da0b1f8e273e",
       "reason": "unresolved_address_identity",
-      "action": "establish target identity and extent; check indexed bounds and independently identify callees",
+      "action": "inspect native reads and writers of the refused cell; compare with the candidate declarations and MAP",
       "hand_separate_git_commands": 10,
       "batched_git_commands": 2,
       "input_files_both_routes": 10,
       "combined_reports": 1,
       "separate_seconds": [
-        0.5695596000005025,
-        0.575100800000655,
-        0.5722047999952338
+        0.5897671999991871,
+        0.5789040000017849,
+        0.596201000000292
       ],
       "batched_seconds": [
-        0.20898290000332054,
-        0.207440600002883,
-        0.19838139999774285
+        0.20986339999944903,
+        0.199174999994284,
+        0.2217951000056928
       ],
-      "separate_median": 0.5722047999952338,
-      "batched_median": 0.207440600002883,
+      "separate_median": 0.5897671999991871,
+      "batched_median": 0.20986339999944903,
       "validation": {
         "proof": "decomp/experiments/graphics-dpi-20261118/proof.json",
         "commit": "8a038cfa2fe529b7387ec16298a4264cfe31e5e9",
@@ -102,40 +102,40 @@
       "input_files_both_routes": 9,
       "combined_reports": 1,
       "separate_seconds": [
-        0.5177041999995708,
-        0.5427501000012853,
-        0.5347566999989795
+        0.5407847000024049,
+        0.5566633000053116,
+        0.5542284000039217
       ],
       "batched_seconds": [
-        0.1999294000052032,
-        0.20051319999765838,
-        0.21218729999964125
+        0.21344220000173664,
+        0.22183209999639075,
+        0.20319890000246232
       ],
-      "separate_median": 0.5347566999989795,
-      "batched_median": 0.20051319999765838,
+      "separate_median": 0.5542284000039217,
+      "batched_median": 0.21344220000173664,
       "validation": null
     },
     {
       "symbol": "Buttons.TBitBtn.GetGlyph",
       "head": "663ec3af4b7145793e633878f02ada69be80ca39",
       "reason": "non_address_bytes_differ",
-      "action": "obtain first instruction difference and compiler context before selecting a source change",
+      "action": "inspect the accepted proof already recorded for this native entry",
       "hand_separate_git_commands": 9,
       "batched_git_commands": 2,
       "input_files_both_routes": 9,
       "combined_reports": 1,
       "separate_seconds": [
-        0.48327859999699285,
-        0.5031407999995281,
-        0.5086212000023806
+        0.5370714000018779,
+        0.4975075000038487,
+        0.4986113999984809
       ],
       "batched_seconds": [
-        0.1861709000004339,
-        0.18760770000517368,
-        0.19449530000565574
+        0.1938229000006686,
+        0.22926259999803733,
+        0.2001728000032017
       ],
-      "separate_median": 0.5031407999995281,
-      "batched_median": 0.18760770000517368,
+      "separate_median": 0.4986113999984809,
+      "batched_median": 0.2001728000032017,
       "validation": null
     },
     {
@@ -148,17 +148,17 @@
       "input_files_both_routes": 9,
       "combined_reports": 1,
       "separate_seconds": [
-        0.5158776999960537,
-        0.5559002000009059,
-        0.5060131999998703
+        0.5459537000060664,
+        0.5496816000013496,
+        0.5207138000041596
       ],
       "batched_seconds": [
-        0.19741570000041975,
-        0.20466319999832194,
-        0.1960493000005954
+        0.2264011999941431,
+        0.2076909000024898,
+        0.20041330000094604
       ],
-      "separate_median": 0.5158776999960537,
-      "batched_median": 0.19741570000041975,
+      "separate_median": 0.5459537000060664,
+      "batched_median": 0.2076909000024898,
       "validation": null
     }
   ],

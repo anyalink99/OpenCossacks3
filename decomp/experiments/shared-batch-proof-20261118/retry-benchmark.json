@@ -1,0 +1,571 @@
+{
+  "baseline": "8c1e0762",
+  "medians": {
+    "Forms": {
+      "after": {
+        "body_check_seconds": 0.015544400004728232,
+        "final_audit_seconds": 0.49316949999774806,
+        "preparation_seconds": 0.9702791000017896,
+        "wall": 1.7507130999947549,
+        "witness_seconds": 0.12462509999750182
+      },
+      "before": {
+        "body_check_seconds": 0.018570600004750304,
+        "final_audit_seconds": 0.5091197000001557,
+        "preparation_seconds": 2.620945100003155,
+        "wall": 3.6085466999938944,
+        "witness_seconds": 0.13615469999786
+      }
+    },
+    "Graphics": {
+      "after": {
+        "body_check_seconds": 0.014069800003198907,
+        "final_audit_seconds": 0.5294552999985171,
+        "preparation_seconds": 0.8646765000012238,
+        "wall": 1.662223500003165,
+        "witness_seconds": 0.08567960000073072
+      },
+      "before": {
+        "body_check_seconds": 0.016941900001256727,
+        "final_audit_seconds": 0.4874998000013875,
+        "preparation_seconds": 2.5424364999998943,
+        "wall": 3.587660799996229,
+        "witness_seconds": 0.10552359999564942
+      }
+    }
+  },
+  "receipt": "d3296685ed3ac855713ff3f33babce71c64a13bd26fe4986c6435274489ad6b1",
+  "rounds": 5,
+  "rows": [
+    {
+      "body_check_seconds": 0.025330800002848264,
+      "details": null,
+      "final_audit_seconds": 0.5090474000026006,
+      "hits": null,
+      "preparation_seconds": 2.539858299998741,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "before",
+      "wall": 3.570610900002066,
+      "witness_seconds": 0.14269499999500113
+    },
+    {
+      "body_check_seconds": 0.015546700000413693,
+      "details": {
+        "final_artifacts": 0.0017365000021527521,
+        "final_compiler_and_sources": 0.26383200000418583,
+        "final_pins": 0.06861930000013672,
+        "final_previous": 0.0014566999961971305,
+        "final_protected_inputs": 0.1974077999984729,
+        "images_and_relocations": 0.07490250000410015,
+        "installed_project_view": 0.004337799997301772,
+        "map_entries_and_bounds": 0.006600300002901349,
+        "ownership_and_boundaries": 0.06730930000048829,
+        "prepare_artifacts": 0.0020989000040572137,
+        "prepare_compiler_and_sources": 0.34621380000317004,
+        "prepare_pins": 0.0651307000007364,
+        "prepare_previous": 0.0016971000004559755,
+        "prepare_protected_inputs": 0.1663122000027215,
+        "read_verified_inputs": 0.148355299999821
+      },
+      "final_audit_seconds": 0.5331096000008984,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.9954973999992944,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "after",
+      "wall": 1.8265315999960876,
+      "witness_seconds": 0.1186768999978085
+    },
+    {
+      "body_check_seconds": 0.015528500000073109,
+      "details": {
+        "final_artifacts": 0.0014274999994086102,
+        "final_compiler_and_sources": 0.2498531000019284,
+        "final_pins": 0.065404100001615,
+        "final_previous": 0.0011416999986977316,
+        "final_protected_inputs": 0.19552400000247872,
+        "images_and_relocations": 0.06806049999431707,
+        "installed_project_view": 0.004536099993856624,
+        "map_entries_and_bounds": 0.005326899998181034,
+        "ownership_and_boundaries": 0.029334400001971517,
+        "prepare_artifacts": 0.0019536000036168844,
+        "prepare_compiler_and_sources": 0.26138510000600945,
+        "prepare_pins": 0.06744550000439631,
+        "prepare_previous": 0.0011508999959914945,
+        "prepare_protected_inputs": 0.19622590000653872,
+        "read_verified_inputs": 0.1550693000026513
+      },
+      "final_audit_seconds": 0.5134070000058273,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.893249000000651,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "after",
+      "wall": 1.662223500003165,
+      "witness_seconds": 0.08801919999677921
+    },
+    {
+      "body_check_seconds": 0.016201999998884276,
+      "details": null,
+      "final_audit_seconds": 0.49011939999763854,
+      "hits": null,
+      "preparation_seconds": 2.5294719000012265,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "before",
+      "wall": 3.485566600000311,
+      "witness_seconds": 0.10552359999564942
+    },
+    {
+      "body_check_seconds": 0.016941900001256727,
+      "details": null,
+      "final_audit_seconds": 0.4556771999996272,
+      "hits": null,
+      "preparation_seconds": 2.5424364999998943,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "before",
+      "wall": 4.619620899997244,
+      "witness_seconds": 0.09070770000107586
+    },
+    {
+      "body_check_seconds": 0.012700599996605888,
+      "details": {
+        "final_artifacts": 0.0018160999970859848,
+        "final_compiler_and_sources": 0.39210109999839915,
+        "final_pins": 0.057701300000189804,
+        "final_previous": 0.0021770999956061132,
+        "final_protected_inputs": 0.1983817000000272,
+        "images_and_relocations": 0.049029699999664444,
+        "installed_project_view": 0.0026942000040435232,
+        "map_entries_and_bounds": 0.004213799998979084,
+        "ownership_and_boundaries": 0.02980789999855915,
+        "prepare_artifacts": 0.0021599999963655137,
+        "prepare_compiler_and_sources": 0.2513159000009182,
+        "prepare_pins": 0.07422280000173487,
+        "prepare_previous": 0.0011027000000467524,
+        "prepare_protected_inputs": 0.19332000000576954,
+        "read_verified_inputs": 0.13916320000134874
+      },
+      "final_audit_seconds": 0.6522452999997768,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.8567925000024843,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "after",
+      "wall": 1.7731436000030953,
+      "witness_seconds": 0.08567960000073072
+    },
+    {
+      "body_check_seconds": 0.015539899999566842,
+      "details": {
+        "final_artifacts": 0.001593599998159334,
+        "final_compiler_and_sources": 0.21770100000139792,
+        "final_pins": 0.07953869999619201,
+        "final_previous": 0.0017638999997870997,
+        "final_protected_inputs": 0.17743270000210032,
+        "images_and_relocations": 0.08328510000137612,
+        "installed_project_view": 0.003206600005796645,
+        "map_entries_and_bounds": 0.005067699996288866,
+        "ownership_and_boundaries": 0.0536703000034322,
+        "prepare_artifacts": 0.0018951000020024367,
+        "prepare_compiler_and_sources": 0.28985970000212546,
+        "prepare_pins": 0.07196530000510393,
+        "prepare_previous": 0.0009980999966501258,
+        "prepare_protected_inputs": 0.24999400000524474,
+        "read_verified_inputs": 0.13768740000523394
+      },
+      "final_audit_seconds": 0.47816099999909056,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 1.0581612000023597,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "after",
+      "wall": 1.8509258999984013,
+      "witness_seconds": 0.12462509999750182
+    },
+    {
+      "body_check_seconds": 0.01810299999488052,
+      "details": null,
+      "final_audit_seconds": 0.5091197000001557,
+      "hits": null,
+      "preparation_seconds": 2.620945100003155,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "before",
+      "wall": 3.6085466999938944,
+      "witness_seconds": 0.13615469999786
+    },
+    {
+      "body_check_seconds": 0.020131000004766975,
+      "details": null,
+      "final_audit_seconds": 0.5121198999986518,
+      "hits": null,
+      "preparation_seconds": 3.0059876999948756,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "before",
+      "wall": 4.028298000004725,
+      "witness_seconds": 0.15139900000212947
+    },
+    {
+      "body_check_seconds": 0.015128200000617653,
+      "details": {
+        "final_artifacts": 0.0019317999976919964,
+        "final_compiler_and_sources": 0.23153120000642957,
+        "final_pins": 0.0601024999996298,
+        "final_previous": 0.0012787000014213845,
+        "final_protected_inputs": 0.187051100001554,
+        "images_and_relocations": 0.0526596999989124,
+        "installed_project_view": 0.0027053999947384,
+        "map_entries_and_bounds": 0.004255300002114382,
+        "ownership_and_boundaries": 0.03467369999998482,
+        "prepare_artifacts": 0.0026993000064976513,
+        "prepare_compiler_and_sources": 0.2638165000025765,
+        "prepare_pins": 0.06924540000181878,
+        "prepare_previous": 0.0011966000020038337,
+        "prepare_protected_inputs": 0.17450950000056764,
+        "read_verified_inputs": 0.13242639999953099
+      },
+      "final_audit_seconds": 0.48194969999894965,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.8429380999950808,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "after",
+      "wall": 1.622710100004042,
+      "witness_seconds": 0.13918150000245078
+    },
+    {
+      "body_check_seconds": 0.01385139999911189,
+      "details": {
+        "final_artifacts": 0.0017302000051131472,
+        "final_compiler_and_sources": 0.23437900000135414,
+        "final_pins": 0.060597399999096524,
+        "final_previous": 0.0019976000039605424,
+        "final_protected_inputs": 0.18568709999817656,
+        "images_and_relocations": 0.062450499994156417,
+        "installed_project_view": 0.003072399995289743,
+        "map_entries_and_bounds": 0.004816200002096593,
+        "ownership_and_boundaries": 0.030493799997202586,
+        "prepare_artifacts": 0.0019291000062366948,
+        "prepare_compiler_and_sources": 0.24161340000136988,
+        "prepare_pins": 0.06620999999722699,
+        "prepare_previous": 0.0017886999994516373,
+        "prepare_protected_inputs": 0.26433019999967655,
+        "read_verified_inputs": 0.1527429999987362
+      },
+      "final_audit_seconds": 0.484453900004155,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.9645859000011114,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "after",
+      "wall": 1.6921537000016542,
+      "witness_seconds": 0.07209419999708189
+    },
+    {
+      "body_check_seconds": 0.016426900001533795,
+      "details": null,
+      "final_audit_seconds": 0.4874998000013875,
+      "hits": null,
+      "preparation_seconds": 2.537466800000402,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "before",
+      "wall": 3.45659059999889,
+      "witness_seconds": 0.10085350000008475
+    },
+    {
+      "body_check_seconds": 0.018578600000182632,
+      "details": null,
+      "final_audit_seconds": 0.4850439000001643,
+      "hits": null,
+      "preparation_seconds": 2.7088266999999178,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "before",
+      "wall": 3.6343807999946875,
+      "witness_seconds": 0.11452949999511475
+    },
+    {
+      "body_check_seconds": 0.014069800003198907,
+      "details": {
+        "final_artifacts": 0.0020117999956710264,
+        "final_compiler_and_sources": 0.24400510000123177,
+        "final_pins": 0.06654510000225855,
+        "final_previous": 0.0010477000032551587,
+        "final_protected_inputs": 0.21578710000176216,
+        "images_and_relocations": 0.05521299999963958,
+        "installed_project_view": 0.002510500002244953,
+        "map_entries_and_bounds": 0.005043099998147227,
+        "ownership_and_boundaries": 0.03087760000198614,
+        "prepare_artifacts": 0.0029646000039065257,
+        "prepare_compiler_and_sources": 0.2601169000045047,
+        "prepare_pins": 0.06786819999979343,
+        "prepare_previous": 0.0011326000021654181,
+        "prepare_protected_inputs": 0.18447670000023209,
+        "read_verified_inputs": 0.15235930000199005
+      },
+      "final_audit_seconds": 0.5294552999985171,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.8646765000012238,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "after",
+      "wall": 1.6428495000000112,
+      "witness_seconds": 0.09366859999863664
+    },
+    {
+      "body_check_seconds": 0.018455299999914132,
+      "details": {
+        "final_artifacts": 0.0022126000039861538,
+        "final_compiler_and_sources": 0.2651311999943573,
+        "final_pins": 0.0632603999983985,
+        "final_previous": 0.001973099999304395,
+        "final_protected_inputs": 0.2149407000033534,
+        "images_and_relocations": 0.07555880000290927,
+        "installed_project_view": 0.002987699997902382,
+        "map_entries_and_bounds": 0.004697600001236424,
+        "ownership_and_boundaries": 0.03635339999891585,
+        "prepare_artifacts": 0.0016802000027382746,
+        "prepare_compiler_and_sources": 0.2850304000021424,
+        "prepare_pins": 0.07005100000242237,
+        "prepare_previous": 0.001051500003086403,
+        "prepare_protected_inputs": 0.18602499999542488,
+        "read_verified_inputs": 0.1406591999984812
+      },
+      "final_audit_seconds": 0.5477172000028077,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.9065926999974181,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "after",
+      "wall": 1.7474540999974124,
+      "witness_seconds": 0.12876259999757167
+    },
+    {
+      "body_check_seconds": 0.018570600004750304,
+      "details": null,
+      "final_audit_seconds": 0.5242441000009421,
+      "hits": null,
+      "preparation_seconds": 2.501017499998852,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "before",
+      "wall": 3.504607399998349,
+      "witness_seconds": 0.13506620000407565
+    },
+    {
+      "body_check_seconds": 0.017566200003784616,
+      "details": null,
+      "final_audit_seconds": 0.5046306000003824,
+      "hits": null,
+      "preparation_seconds": 2.640099599993846,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "before",
+      "wall": 3.6340150000032736,
+      "witness_seconds": 0.12853990000439808
+    },
+    {
+      "body_check_seconds": 0.015544400004728232,
+      "details": {
+        "final_artifacts": 0.0014286000005085953,
+        "final_compiler_and_sources": 0.22972950000257697,
+        "final_pins": 0.06747200000245357,
+        "final_previous": 0.0012777000010828488,
+        "final_protected_inputs": 0.193205499999749,
+        "images_and_relocations": 0.07422940000105882,
+        "installed_project_view": 0.0024771999960648827,
+        "map_entries_and_bounds": 0.0037739999970654026,
+        "ownership_and_boundaries": 0.02855940000154078,
+        "prepare_artifacts": 0.0016647000011289492,
+        "prepare_compiler_and_sources": 0.2767925000007381,
+        "prepare_pins": 0.09088219999830471,
+        "prepare_previous": 0.0016541000004508533,
+        "prepare_protected_inputs": 0.2018406000061077,
+        "read_verified_inputs": 0.16470290000142995
+      },
+      "final_audit_seconds": 0.49316949999774806,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.9702791000017896,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "after",
+      "wall": 1.7507130999947549,
+      "witness_seconds": 0.1190541999967536
+    },
+    {
+      "body_check_seconds": 0.014363100002810825,
+      "details": {
+        "final_artifacts": 0.0016765999971539713,
+        "final_compiler_and_sources": 0.32031540000025416,
+        "final_pins": 0.06429980000393698,
+        "final_previous": 0.0015291999952751212,
+        "final_protected_inputs": 0.18237589999625925,
+        "images_and_relocations": 0.04803090000496013,
+        "installed_project_view": 0.003526899999997113,
+        "map_entries_and_bounds": 0.0042542000010143965,
+        "ownership_and_boundaries": 0.029993299998750445,
+        "prepare_artifacts": 0.0017732999986037612,
+        "prepare_compiler_and_sources": 0.2473065999947721,
+        "prepare_pins": 0.06150769999658223,
+        "prepare_previous": 0.0014416999983950518,
+        "prepare_protected_inputs": 0.1833995999986655,
+        "read_verified_inputs": 0.1380799999969895
+      },
+      "final_audit_seconds": 0.5702548999979626,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.8204105000040727,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "after",
+      "wall": 1.6353722999992897,
+      "witness_seconds": 0.07788719999371096
+    },
+    {
+      "body_check_seconds": 0.019206200006010476,
+      "details": null,
+      "final_audit_seconds": 0.5027120000013383,
+      "hits": null,
+      "preparation_seconds": 2.6410784000036074,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "before",
+      "wall": 3.587660799996229,
+      "witness_seconds": 0.10817549999774201
+    }
+  ],
+  "warmups": [
+    {
+      "body_check_seconds": 0.02404000000387896,
+      "details": null,
+      "final_audit_seconds": 0.572966899999301,
+      "hits": null,
+      "preparation_seconds": 2.7606520999979693,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "before",
+      "wall": 3.912121900000784,
+      "witness_seconds": 0.1949187999998685
+    },
+    {
+      "body_check_seconds": 0.015562799999315757,
+      "details": {
+        "final_artifacts": 0.0014397999984794296,
+        "final_compiler_and_sources": 0.22902490000706166,
+        "final_pins": 0.061020400004053954,
+        "final_previous": 0.0015002000000094995,
+        "final_protected_inputs": 0.17611069999838946,
+        "images_and_relocations": 0.05302789999404922,
+        "installed_project_view": 0.0025524000011500902,
+        "map_entries_and_bounds": 0.004375899996375665,
+        "ownership_and_boundaries": 0.03009089999977732,
+        "prepare_artifacts": 0.0016222000049310736,
+        "prepare_compiler_and_sources": 0.24656629999662982,
+        "prepare_pins": 0.07113609999942128,
+        "prepare_previous": 0.0014026999997440726,
+        "prepare_protected_inputs": 0.19822150000254624,
+        "read_verified_inputs": 0.146309999996447
+      },
+      "final_audit_seconds": 0.46915639999497216,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.8637548999977298,
+      "proof": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "unit": "Forms",
+      "version": "after",
+      "wall": 1.6045171000005212,
+      "witness_seconds": 0.10672389999672305
+    },
+    {
+      "body_check_seconds": 0.01795970000239322,
+      "details": null,
+      "final_audit_seconds": 0.5158107000024756,
+      "hits": null,
+      "preparation_seconds": 2.6527045000038925,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "before",
+      "wall": 3.6293810999995912,
+      "witness_seconds": 0.10498869999719318
+    },
+    {
+      "body_check_seconds": 0.016047999997681472,
+      "details": {
+        "final_artifacts": 0.0016628999946988188,
+        "final_compiler_and_sources": 0.23490739999397192,
+        "final_pins": 0.06547850000060862,
+        "final_previous": 0.001877099995908793,
+        "final_protected_inputs": 0.1918528000023798,
+        "images_and_relocations": 0.049721699993824586,
+        "installed_project_view": 0.005777999998826999,
+        "map_entries_and_bounds": 0.00724620000255527,
+        "ownership_and_boundaries": 0.036041799998201896,
+        "prepare_artifacts": 0.0028663999983109534,
+        "prepare_compiler_and_sources": 0.26948909999919124,
+        "prepare_pins": 0.0731071999980486,
+        "prepare_previous": 0.001006899998174049,
+        "prepare_protected_inputs": 0.16291030000138562,
+        "read_verified_inputs": 0.1530237999977544
+      },
+      "final_audit_seconds": 0.4958368000006885,
+      "hits": {
+        "map": true,
+        "project": true,
+        "relocations": true
+      },
+      "preparation_seconds": 0.867856999997457,
+      "proof": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "unit": "Graphics",
+      "version": "after",
+      "wall": 1.6267700999960653,
+      "witness_seconds": 0.09376440000050934
+    }
+  ]
+}

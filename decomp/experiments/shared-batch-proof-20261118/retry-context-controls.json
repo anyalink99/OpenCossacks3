@@ -1,0 +1,88 @@
+{
+  "all_family_proofs_checked": [
+    "Forms.HintGetMsgHook",
+    "Forms.HookHintHooks",
+    "Forms.UnhookHintHooks",
+    "Graphics.TFont.Create",
+    "Graphics.InitScreenLogPixels",
+    "Graphics.InitDefFontData"
+  ],
+  "artifacts": {
+    "pascal-vcl-142/Forms.dcu": "39b9e2b2c4fa08f8873fd2f68218f4a80e72b4577c2ce85f45fa12ab812ff13d",
+    "pascal-vcl-142/Graphics.dcu": "48d0f52067d995bb1c1019f2445394dc7d196f9e387786659b59abb00585f10f",
+    "pascal-vcl-142/build/VCLProbe142.dll": "b985649ecb0e0fc1be7b29efd1eca629b92f7ba5f2c626b85203a4febad237c8",
+    "pascal-vcl-142/build/VCLProbe142.map": "0f2ec11c1d6a7c6adaab856f958900c217b8ba793103364a8f8ceae16ca1eef5",
+    "pascal-vcl-142/build/compiler.log": "1c667fd520524c3084f2591fbe032595aea8d2496645153254a85e1df3e30ecc"
+  },
+  "cache_hits_after_corruption": {
+    "map": false,
+    "project": false,
+    "relocations": false
+  },
+  "initial_compiler_launches": 1,
+  "initial_compiler_seconds": 0.5455008999997517,
+  "initial_seconds": 6.005099599999085,
+  "producer_receipt_sha256": "d3296685ed3ac855713ff3f33babce71c64a13bd26fe4986c6435274489ad6b1",
+  "recorded_selection": [
+    "Forms",
+    "Graphics"
+  ],
+  "refusals": [
+    "wrong MAP symbol",
+    "already passed body",
+    "changed receipt",
+    "changed sibling proof",
+    "changed DLL",
+    "changed MAP",
+    "changed Pascal",
+    "changed DCC environment",
+    "ambiguous body",
+    "ambiguous MAP symbol",
+    "unsupported refusal stage"
+  ],
+  "repairs": [
+    {
+      "binding": "Windows.CallNextHookEx",
+      "blocked_process_attempts": 0,
+      "body_check_seconds": 0.01404270000057295,
+      "compiler_launches": 0,
+      "final_audit_seconds": 0.47123460000148043,
+      "preparation_seconds": 0.7884391999978106,
+      "proof_sha256": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5",
+      "proved_bytes": 504,
+      "rechecked_bytes": 65,
+      "retained_bodies": 5,
+      "retained_bytes": 439,
+      "scenario": "missing",
+      "seconds": 1.386706099998264,
+      "summary_sha256": "a9c3e04530e7c3a93e144b1036f5da12d92761af9caed618e6de757ad042d01c",
+      "symbol": "Forms.HintGetMsgHook",
+      "verified_symbols": [
+        "Forms.HintGetMsgHook"
+      ],
+      "witness_seconds": 0.11236880000069505
+    },
+    {
+      "binding": "Windows.GetDeviceCaps",
+      "blocked_process_attempts": 0,
+      "body_check_seconds": 0.013087300001643598,
+      "compiler_launches": 0,
+      "final_audit_seconds": 0.493621699999494,
+      "preparation_seconds": 0.946793199997046,
+      "proof_sha256": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852",
+      "proved_bytes": 504,
+      "rechecked_bytes": 53,
+      "retained_bodies": 5,
+      "retained_bytes": 451,
+      "scenario": "missing-2",
+      "seconds": 1.53085419999843,
+      "summary_sha256": "98f4e3f46c3c69397bb886337dcb3c51b25916d4a0d187748e1b3f772d992637",
+      "symbol": "Graphics.InitScreenLogPixels",
+      "verified_symbols": [
+        "Graphics.InitScreenLogPixels"
+      ],
+      "witness_seconds": 0.07671169999957783
+    }
+  ],
+  "source_credit": 0
+}

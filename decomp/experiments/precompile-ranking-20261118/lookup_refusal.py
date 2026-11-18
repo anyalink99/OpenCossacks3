@@ -62,7 +62,8 @@ def declarations(raw, method):
         for i,line in enumerate(lines):
             m = re.match(r'^\s*(\w+)\s*:\s*([A-Za-z_]\w*(?:\.\w+)*|array\s*\[.+\].+);\s*(?:\{.*\})?\s*$',line,re.I)
             if m and m[1].lower() in identifiers and (start<=i<end or len(m[1])>=5):
-                storage.append(dict(name=m[1],line=i+1,declaration=line.strip()))
+                storage.append(dict(name=m[1],line=i+1,declaration=line.strip(),
+                                    indexed_use=bool(re.search(r'\b'+re.escape(m[1])+r'\s*\[',body,re.I))))
         counts = Counter(item['name'].lower() for item in storage)
         found.append(dict(line=start+1,end_before=end+1,storage_candidates=[
             item for item in storage if counts[item['name'].lower()]==1 or start<item['line']<=end],
@@ -71,8 +72,12 @@ def declarations(raw, method):
 
 
 def lookup(label, symbol, separate=False, symptom=None):
-    selection = next(s['selection'] for s in json.loads((HERE/'snapshots.json').read_bytes()) if s['label']==label)
-    head, archive = selection['head'], selection['archive']
+    if label=='current':
+        head = subprocess.check_output(['git','rev-parse','--verify','HEAD^{commit}'],cwd=ROOT,text=True).strip()
+        archive = 'decomp/experiments/official-vcl-142/excluded.json'
+    else:
+        selection = next(s['selection'] for s in json.loads((HERE/'snapshots.json').read_bytes()) if s['label']==label)
+        head, archive = selection['head'], selection['archive']
     if 'official-vcl-142/' not in archive:
         raise ValueError('This lookup supports the VCL142 archive')
     if not re.fullmatch(r'[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+',symbol):
@@ -127,24 +132,36 @@ def lookup(label, symbol, separate=False, symptom=None):
     if len(rows)!=1 or len(hits)!=1:
         action = 'resolve archive ambiguity or missing native candidate'
     elif reason=='unresolved_address_identity':
-        action = 'establish target identity and extent; check indexed bounds and independently identify callees'
+        arrays = [item['name'] for d in source['declarations'] for item in d['storage_candidates']
+                  if d['line']<item['line']<d['end_before'] and item['indexed_use']
+                  and re.search(r':\s*array\s*\[',item['declaration'],re.I)]
+        if '(image_memory)' in rows[0]['error'] and arrays:
+            action = 'test local array candidate(s) '+', '.join(arrays)+' against MAP, element values and all reachable index bounds'
+        elif '(image_memory)' in rows[0]['error']:
+            action = 'inspect native reads and writers of the refused cell; compare with the candidate declarations and MAP'
+        else:
+            action = 'establish the refused target pair independently; inspect existing callee proofs'
     elif reason in ('body_size_differs','non_address_bytes_differ'):
         action = 'obtain first instruction difference and compiler context before selecting a source change'
     else:
         action = 'inspect archived CFG and checker profile; cause unresolved'
+    body_proofs = owners.get(hits[0]['va'],[]) if len(hits)==1 else []
+    if body_proofs:
+        action = 'inspect the accepted proof already recorded for this native entry'
     return dict(head=head,binary=ledger['binary_sha256'],symbol=symbol,reason=reason,rows=len(rows),
                 candidates=[h['va'] for h in hits],error=rows[0]['error'] if len(rows)==1 else None,
-                operand_evidence_recorded=len(hits)==1 and 'refs' in hits[0],
+                native_entry_proofs=body_proofs,operand_evidence_recorded=len(hits)==1 and 'refs' in hits[0],
                 operands=operands,source=source,observed_lessons=hints,
+                lesson_match='reason and supplied difference' if symptom else 'reason only; example may involve another operand kind',
                 supplied_symptom=symptom,conditional_controls=[dict(path=control[0],scope=control[1],
                                            evidence=RESEARCH)] if control else [],
                 next_action=action,source_credit=0,inputs={p:sha(b) for p,b in files.items()},
-                git_commands=len(files) if separate else 1+int(bool(extra)))
+                git_commands=int(label=='current')+(len(files) if separate else 1+int(bool(extra))))
 
 
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('snapshot',choices=['click','setdown','forms','graphics'])
+    p.add_argument('snapshot',choices=['current','click','setdown','forms','graphics'])
     p.add_argument('symbol')
     p.add_argument('--symptom',help='Observed first difference or a control topic: '+', '.join(CONTROLS))
     a = p.parse_args()

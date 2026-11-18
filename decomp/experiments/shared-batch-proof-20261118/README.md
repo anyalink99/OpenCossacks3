@@ -94,3 +94,23 @@ python "$tool/test_retry.py" RUN_ID --receipt RECEIPT_SHA256
 ```
 
 The tests compare hashes and modification times of the original evidence, follow every resulting proof link, and reject a wrong binding, a passed body, a wrong receipt and changed copies of a sibling proof, DLL, MAP and Pascal source.
+
+## Measured retries on the merged carrier
+
+For a single link refusal with one recorded MAP operand the scenario is sufficient:
+
+```powershell
+python "$tool/retry.py" RUN_ID --receipt RECEIPT_SHA256 --scenario missing
+```
+
+The summary anchored by the producer receipt identifies the refused body and operand. An independent family witness must still establish both target addresses. An ambiguous body, ambiguous symbol or unsupported refusal stage requires investigation. The explicit two-argument correction remains available. A compiler-context refusal now identifies which recorded field changed.
+
+The first retry derives the native and DLL relocation indexes with the frozen address checker, reads the detailed MAP with the original parser, and selects every installed project row intersecting any of the six oracle intervals. Each later retry reads these derived inputs from the local authenticated cache. Its key binds the independently supplied receipt digest, parser and cache implementation, pefile and Python version. Each invocation checks the original protected inputs and compiler context before and after the proof, reads and authenticates the live native/index and carrier bytes, and checks current ownership. Corrupt cache entries are rebuilt. An unrelated local commit (`ee176dfb`) retained the same carrier and producer receipt from the merged tree.
+
+The [paired timings](retry-benchmark.json) record five unprofiled warm pairs per family, alternating old/new order, in separate Python processes. Parent wall time includes process startup and exit. Warmups are listed separately. The [read profile](retry-reads.json) counts whole-file reads through pathlib, including repeated reads served by the OS cache. The [controls](retry-context-controls.json) compare all six bodies with their frozen rows, verify raw relocation blocks and MAP data against the original parsers, exercise explicit and recorded corrections, change the DCC environment and corrupt three derived inputs in a private cache.
+
+```powershell
+python "$tool/benchmark_retry.py" RUN_ID --receipt RECEIPT_SHA256 --output .local/retry-benchmark.json
+python "$tool/profile_reads.py" RUN_ID --receipt RECEIPT_SHA256 --output .local/retry-reads.json
+python "$tool/test_retry.py" RUN_ID --receipt RECEIPT_SHA256
+```

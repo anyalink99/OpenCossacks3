@@ -8,6 +8,7 @@ from uuid import uuid4
 
 import run as shared
 from run import digest, read, require, save
+from retry_inputs import prepare, timer
 
 
 def checked_file(path, expected):
@@ -20,33 +21,34 @@ def check_artifacts(directory, artifacts):
         checked_file(directory/name, expected)
 
 
-def source_context(directory, receipt, spec, oracles):
+def check_build_context(actual, expected):
+    changed = sorted(key for key in actual.keys() | expected.keys() if actual.get(key)!=expected.get(key)
+                     or (key in actual)!=(key in expected))
+    require(not changed,'Compilation or proof environment differs: '+', '.join(changed))
+
+
+def source_context(directory, receipt, receipt_hash, spec, oracles, timings):
     from carrier_context import compilation_context
-    from evidence import v
-    current = {p.relative_to(shared.ROOT).as_posix():digest(p) for p in shared.protected_files()}
-    require(current == receipt['inputs'], 'Recipe, verifier, ledger or installed project changed')
-    # The producer verified equality of the expanded project and its authoritative
-    # shards. Every byte of both representations, the recipe and the producer
-    # has just matched that receipt. Reuse that comparison, then load the
-    # expanded project once for current ownership and family witness checks.
-    native, index, manifest, pins = v.s.base.p.inputs()
-    pins = {k:value for k,value in pins.items() if k!='manifest_sha256'}
-    require(pins == receipt['pins'], 'Native or verifier pins changed')
-    seed, = [layer for layer in manifest['pascal_layers'] if layer.get('module') == spec['carrier']]
-    sources = {s['path']:s['sha256'] for s in seed['sources']}
-    require(all(o['sources']==sources and o['pins']==pins for o in oracles.values()),'Carrier inputs differ')
-    settings = v.settings(manifest)
-    def check_compilation():
-        require(compilation_context(directory, settings, sources) == receipt['compilation_context'],
-                'Compilation or proof environment differs from the saved context')
-        check_artifacts(directory, receipt['artifacts'])
-    check_compilation()
-    image = directory/v.UNIT/'build'/(v.ENTRY+'.dll')
-    for path in (image, image.with_suffix('.map')):
-        require(path.relative_to(directory).as_posix() in receipt['artifacts'], 'Missing DLL/MAP digest')
-    built = v.base.carrier_compile.load_pe(image.read_bytes())
-    ctx = shared.context_from_artifacts(directory, built, native, index, manifest, oracles)
-    return ctx, check_compilation
+    def protected():
+        current = {p.relative_to(shared.ROOT).as_posix():digest(p) for p in shared.protected_files()}
+        require(current == receipt['inputs'], 'Recipe, verifier, ledger or installed project changed')
+    with timer(timings, 'prepare_protected_inputs'):
+        protected()
+    ctx, settings, sources, hits = prepare(directory, receipt, receipt_hash, spec, oracles, timings)
+    require(all(o['sources']==sources and o['pins']==receipt['pins'] for o in oracles.values()),'Carrier inputs differ')
+    def check_compilation(phase):
+        with timer(timings, phase+'_compiler_and_sources'):
+            check_build_context(compilation_context(directory, settings, sources),receipt['compilation_context'])
+        with timer(timings, phase+'_artifacts'):
+            check_artifacts(directory, receipt['artifacts'])
+    check_compilation('prepare')
+    def final_check():
+        with timer(timings, 'final_protected_inputs'):
+            protected()
+            checked_file(shared.D/'game/cossacks.exe',receipt['pins']['binary_sha256'])
+            checked_file(shared.D/'reference/native_ranges.json',receipt['pins']['index_sha256'])
+        check_compilation('final')
+    return ctx, final_check, hits
 
 
 def check_previous(directory, scenario, receipt, oracles):
@@ -62,8 +64,19 @@ def check_previous(directory, scenario, receipt, oracles):
     return summary
 
 
+def recorded_correction(summary):
+    failed = [(name,body) for name,body in summary['bodies'].items() if body['status']=='failed']
+    require(len(failed)==1, 'Recorded correction requires exactly one refusal')
+    symbol, failure = failed[0]
+    names = failure.get('map_symbols',[])
+    require(failure.get('stage')=='link' and failure.get('reason')=='unresolved_address_identity'
+            and len(names)==1, 'Recorded correction has no unique refused MAP operand')
+    return symbol, names[0]
+
+
 def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launches):
     start = perf_counter()
+    timings = {}
     receipt_path = directory/'run.json'
     receipt = read(checked_file(receipt_path,receipt_hash))
     require('compilation_context' in receipt and receipt['compilation_context']['version']==1,
@@ -72,15 +85,20 @@ def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launche
             'Producer did not complete a single compilation')
     require(scenario in receipt['scenarios'], 'Unknown scenario')
     spec = read(shared.RECIPE)
-    oracles = shared.check_pins(spec)
-    summary = check_previous(directory,scenario,receipt,oracles)
+    with timer(timings, 'prepare_pins'):
+        oracles = shared.check_pins(spec)
+    with timer(timings, 'prepare_previous'):
+        summary = check_previous(directory,scenario,receipt,oracles)
+    recorded = symbol is None and binding is None
+    if recorded:
+        symbol, binding = recorded_correction(summary)
     require(symbol in summary['bodies'], 'Unknown body')
     failure = summary['bodies'][symbol]
     require(failure['status']=='failed' and failure['stage']=='link' and
             failure['reason']=='unresolved_address_identity', 'Body has no repairable binding refusal')
     require(binding in failure.get('map_symbols',[]), 'Binding differs from failed MAP operand')
 
-    ctx, check_compilation = source_context(directory,receipt,spec,oracles)
+    ctx, final_check, hits = source_context(directory,receipt,receipt_hash,spec,oracles,timings)
     ready = perf_counter()
     from evidence import forms, resolve
     family, = [f for f in spec['families'] if symbol in f['profiles']]
@@ -95,11 +113,13 @@ def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launche
     folder.mkdir(parents=True)
     original = {s:dict(b,origin=f'../../{scenario}') for s,b in summary['bodies'].items()}
     report = dict(status='running', source_credit=0, producer_receipt_sha256=receipt_hash, scenario=scenario,
-                  retry_driver_sha256=digest(shared.HERE/'retry.py'), preparation_seconds=ready-start,
-                  witness_seconds=perf_counter()-ready,
+                  retry_driver_sha256=digest(shared.HERE/'retry.py'),
+                  retry_inputs_sha256=digest(shared.HERE/'retry_inputs.py'), preparation_seconds=ready-start,
+                  witness_seconds=perf_counter()-ready, phase_seconds=timings, input_cache_hits=hits,
                   original_summary_sha256=receipt['scenarios'][scenario]['summary_sha256'],
                   artifacts=receipt['artifacts'], verified_symbols=[], bodies=original,
-                  correction=dict(symbol=binding, compiled_target=target,native_target=bindings[target],
+                  correction=dict(selection='recorded' if recorded else 'explicit',
+                                  symbol=binding, compiled_target=target,native_target=bindings[target],
                                   original_override=receipt['scenarios'][scenario]['binding_override']))
     partial = dict(va=oracle['va'],stage='family-evidence')
     save(folder/'summary.json',report)
@@ -117,12 +137,12 @@ def repair(directory, receipt_hash, scenario, symbol, binding, attempted_launche
         report['body_check_seconds'] = perf_counter()-started
         finished_body = perf_counter()
         # Read-only recheck of inputs and original evidence, before committing a verdict.
-        checked_file(receipt_path,receipt_hash)
-        check_previous(directory,scenario,receipt,oracles)
-        shared.check_pins(spec)
-        require({p.relative_to(shared.ROOT).as_posix():digest(p) for p in shared.protected_files()} == receipt['inputs'],
-                'Protected input changed during retry')
-        check_compilation()
+        with timer(timings, 'final_previous'):
+            checked_file(receipt_path,receipt_hash)
+            check_previous(directory,scenario,receipt,oracles)
+        with timer(timings, 'final_pins'):
+            shared.check_pins(spec)
+        final_check()
         require(not attempted_launches, 'External process attempted during retry')
         report['final_audit_seconds'] = perf_counter()-finished_body
         report['bodies'][symbol] = dict(outcome,origin='.')
@@ -146,9 +166,11 @@ def main():
     parser.add_argument('run_id',help='Directory ID printed by run.py')
     parser.add_argument('--receipt',required=True,help='SHA256 printed by the completed producer invocation')
     parser.add_argument('--scenario',default='missing')
-    parser.add_argument('--body',required=True)
-    parser.add_argument('--binding',required=True,help='MAP symbol to restore using the verified family witness')
+    parser.add_argument('--body',help='Select a refused body; omit both overrides to use the unique archived refusal')
+    parser.add_argument('--binding',help='MAP symbol to restore using the verified family witness')
     args = parser.parse_args()
+    if (args.body is None)!=(args.binding is None):
+        parser.error('Supply both --body and --binding or omit both')
     require(re.fullmatch('[a-f0-9]{32}',args.run_id) and re.fullmatch('[a-f0-9]{64}',args.receipt),
             'Invalid run ID or receipt SHA256')
     attempts = []
