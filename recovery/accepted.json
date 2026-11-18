@@ -351,6 +351,7 @@
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json": "decomp/experiments/vcl-standard-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
+    "decomp/experiments/vcl-window-lifecycle-20261118/proof.json": "decomp/experiments/vcl-window-lifecycle-20261118/verify.py",
     "decomp/experiments/water-resources-84/edit-demo.json": "decomp/experiments/water-resources-84/edit_demo.py",
     "decomp/experiments/water-resources-84/proof.json": "decomp/experiments/water-resources-84/verify.py",
     "decomp/experiments/widget-action-links-20261118/proof.json": "decomp/experiments/widget-action-links-20261118/verify.py",
@@ -708,6 +709,7 @@
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
+    "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
     "decomp/experiments/water-resources-84/edit-demo.json",
     "decomp/experiments/water-resources-84/proof.json",
     "decomp/experiments/widget-action-links-20261118/proof.json",
@@ -28224,6 +28226,20 @@
       "va": 4670944
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
+        "recovered/project.json:set344"
+      ],
+      "ranges": [
+        [
+          4670976,
+          4671006
+        ]
+      ],
+      "va": 4670976
+    },
+    {
       "indexed_ranges": [
         [
           4671288,
@@ -28298,6 +28314,20 @@
         ]
       ],
       "va": 4671400
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
+        "recovered/project.json:set344"
+      ],
+      "ranges": [
+        [
+          4671664,
+          4671686
+        ]
+      ],
+      "va": 4671664
     },
     {
       "indexed_ranges": [
@@ -28565,6 +28595,20 @@
       "va": 4676412
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
+        "recovered/project.json:set344"
+      ],
+      "ranges": [
+        [
+          4676560,
+          4676599
+        ]
+      ],
+      "va": 4676560
+    },
+    {
       "indexed_ranges": [
         [
           4676600,
@@ -28620,6 +28664,20 @@
         ]
       ],
       "va": 4676696
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
+        "recovered/project.json:set344"
+      ],
+      "ranges": [
+        [
+          4676924,
+          4676986
+        ]
+      ],
+      "va": 4676924
     },
     {
       "indexed_ranges": [
@@ -29293,6 +29351,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
+        "recovered/project.json:set344"
+      ],
+      "ranges": [
+        [
+          4686444,
+          4686499
+        ]
+      ],
+      "va": 4686444
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-form-messages-20261118/proof.json",
         "recovered/project.json:set342"
       ],
@@ -29454,6 +29526,20 @@
         ]
       ],
       "va": 4689868
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
+        "recovered/project.json:set344"
+      ],
+      "ranges": [
+        [
+          4690032,
+          4690131
+        ]
+      ],
+      "va": 4690032
     },
     {
       "indexed_ranges": [
@@ -29715,6 +29801,20 @@
         ]
       ],
       "va": 4692768
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
+        "recovered/project.json:set344"
+      ],
+      "ranges": [
+        [
+          4693028,
+          4693104
+        ]
+      ],
+      "va": 4693028
     },
     {
       "indexed_ranges": [
@@ -215442,10 +215542,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.62225340628001,
-    "full_proved_bytes": 1165256,
+    "full_proved_bytes": 1165639,
     "indexed_bytes": 1127636,
-    "outside_index_bytes": 37620,
-    "unique_bodies": 11428,
+    "outside_index_bytes": 38003,
+    "unique_bodies": 11435,
     "unique_indexed_bodies": 11040
   }
 }
