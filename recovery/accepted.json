@@ -370,6 +370,7 @@
     "decomp/experiments/water-resources-84/proof.json": "decomp/experiments/water-resources-84/verify.py",
     "decomp/experiments/widget-action-links-20261118/proof.json": "decomp/experiments/widget-action-links-20261118/verify.py",
     "decomp/experiments/win32-control-helpers-20261118/proof.json": "decomp/experiments/win32-control-helpers-20261118/verify.py",
+    "decomp/experiments/win32-geometry-and-query-20261118/proof.json": "decomp/experiments/win32-geometry-and-query-20261118/verify.py",
     "decomp/experiments/win32-value-helpers-20261118/proof.json": "decomp/experiments/win32-value-helpers-20261118/verify.py",
     "decomp/experiments/xgroup-20261116/proof.json": "decomp/experiments/xgroup-20261116/verify.py",
     "decomp/experiments/xgroup-actions-20261116/proof.json": "decomp/experiments/xgroup-actions-20261116/verify.py",
@@ -744,6 +745,7 @@
     "decomp/experiments/water-resources-84/proof.json",
     "decomp/experiments/widget-action-links-20261118/proof.json",
     "decomp/experiments/win32-control-helpers-20261118/proof.json",
+    "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
     "decomp/experiments/win32-value-helpers-20261118/proof.json",
     "decomp/experiments/xgroup-20261116/proof.json",
     "decomp/experiments/xgroup-actions-20261116/proof.json",
@@ -871,6 +873,44 @@
     {
       "indexed_ranges": [
         [
+          4226660,
+          4226754
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4226660,
+          4226754
+        ]
+      ],
+      "va": 4226660
+    },
+    {
+      "indexed_ranges": [
+        [
+          4226756,
+          4226867
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4226756,
+          4226867
+        ]
+      ],
+      "va": 4226756
+    },
+    {
+      "indexed_ranges": [
+        [
           4226868,
           4226889
         ]
@@ -924,6 +964,20 @@
         ]
       ],
       "va": 4226916
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4226944,
+          4226985
+        ]
+      ],
+      "va": 4226944
     },
     {
       "indexed_ranges": [
@@ -1019,6 +1073,25 @@
         ]
       ],
       "va": 4230976
+    },
+    {
+      "indexed_ranges": [
+        [
+          4231052,
+          4231065
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4231052,
+          4231065
+        ]
+      ],
+      "va": 4231052
     },
     {
       "indexed_ranges": [
@@ -1133,6 +1206,44 @@
         ]
       ],
       "va": 4231172
+    },
+    {
+      "indexed_ranges": [
+        [
+          4231196,
+          4231283
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4231196,
+          4231283
+        ]
+      ],
+      "va": 4231196
+    },
+    {
+      "indexed_ranges": [
+        [
+          4231460,
+          4231614
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4231460,
+          4231614
+        ]
+      ],
+      "va": 4231460
     },
     {
       "indexed_ranges": [
@@ -15621,6 +15732,20 @@
       "va": 4434948
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4434964,
+          4435021
+        ]
+      ],
+      "va": 4434964
+    },
+    {
       "indexed_ranges": [
         [
           4435024,
@@ -15868,6 +15993,20 @@
       "va": 4435316
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4435332,
+          4435355
+        ]
+      ],
+      "va": 4435332
+    },
+    {
       "indexed_ranges": [
         [
           4435356,
@@ -16037,6 +16176,25 @@
         ]
       ],
       "va": 4435608
+    },
+    {
+      "indexed_ranges": [
+        [
+          4435636,
+          4435652
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-geometry-and-query-20261118/proof.json",
+        "recovered/project.json:set361"
+      ],
+      "ranges": [
+        [
+          4435636,
+          4435652
+        ]
+      ],
+      "va": 4435636
     },
     {
       "indexed_ranges": [
@@ -219272,11 +219430,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.740194537807554,
-    "full_proved_bytes": 1178431,
-    "indexed_bytes": 1131171,
-    "outside_index_bytes": 47260,
-    "unique_bodies": 11669,
-    "unique_indexed_bodies": 11123
+    "byte_percentage": 37.75604235604676,
+    "full_proved_bytes": 1179027,
+    "indexed_bytes": 1131646,
+    "outside_index_bytes": 47381,
+    "unique_bodies": 11678,
+    "unique_indexed_bodies": 11129
   }
 }
