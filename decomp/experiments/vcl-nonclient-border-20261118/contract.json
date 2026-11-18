@@ -1,0 +1,330 @@
+{
+  "module": "vcl-nonclient-border",
+  "claim": "Editable VCL non-client border painting and themed edit details.",
+  "methods": [
+    {
+      "va": 4796796,
+      "size": 677,
+      "method": "TWinControl.WMNCPaint",
+      "unit": "Controls",
+      "symbol": "Controls.TWinControl.WMNCPaint",
+      "source_directory": "pascal-vcl-142",
+      "native_bound": 4797476,
+      "native_chunks": [
+        {
+          "start": 4796796,
+          "end": 4797410
+        },
+        {
+          "start": 4797417,
+          "end": 4797473
+        }
+      ],
+      "observation": 5077,
+      "next_observation": 5078,
+      "next_symbol": "Controls.TWinControl.WMContextMenu",
+      "padding": "8d4000",
+      "dispatch": "dmt",
+      "native_sha256": "40e3443b9bfb8d2525f1abf576d832779e653dc220774b9e0433103f8594652c",
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4228436,
+          "import_thunk",
+          "Windows.ExcludeClipRect",
+          "gdi32.dll",
+          "ExcludeClipRect"
+        ],
+        [
+          4228724,
+          "import_thunk",
+          "Windows.IntersectClipRect",
+          "gdi32.dll",
+          "IntersectClipRect"
+        ],
+        [
+          4229340,
+          "import_thunk",
+          "Windows.DrawEdge",
+          "user32.dll",
+          "DrawEdge"
+        ],
+        [
+          4229492,
+          "import_thunk",
+          "Windows.FillRect",
+          "user32.dll",
+          "FillRect"
+        ],
+        [
+          4229580,
+          "import_thunk",
+          "Windows.GetClientRect",
+          "user32.dll",
+          "GetClientRect"
+        ],
+        [
+          4229916,
+          "import_thunk",
+          "Windows.GetWindowDC",
+          "user32.dll",
+          "GetWindowDC"
+        ],
+        [
+          4229924,
+          "import_thunk",
+          "Windows.GetWindowLong",
+          "user32.dll",
+          "GetWindowLongA"
+        ],
+        [
+          4229948,
+          "import_thunk",
+          "Windows.GetWindowRect",
+          "user32.dll",
+          "GetWindowRect"
+        ],
+        [
+          4230004,
+          "import_thunk",
+          "Windows.InflateRect",
+          "user32.dll",
+          "InflateRect"
+        ],
+        [
+          4230236,
+          "import_thunk",
+          "Windows.MapWindowPoints",
+          "user32.dll",
+          "MapWindowPoints"
+        ],
+        [
+          4230284,
+          "import_thunk",
+          "Windows.OffsetRect",
+          "user32.dll",
+          "OffsetRect"
+        ],
+        [
+          4230396,
+          "import_thunk",
+          "Windows.ReleaseDC",
+          "user32.dll",
+          "ReleaseDC"
+        ],
+        [
+          4399212,
+          "installed",
+          "Graphics.TBrush.GetHandle",
+          222,
+          "1f87fa8904076d3607fac401b8042ec40d7d66c1d23bb08d661cf8a8e7fbb4f0"
+        ],
+        [
+          4590492,
+          "installed",
+          "Themes.ThemeServices",
+          30,
+          "a141bc21440cccbd416babf2e6c3dbd431e2aa7d025cc039f05f1e2c8dd47435"
+        ],
+        [
+          4590716,
+          "installed",
+          "Themes.TThemeServices.GetThemesEnabled",
+          24,
+          "35ec5c29d4c883a898c374b1c01083f41d4aae426576754a3066d593285ad819"
+        ],
+        [
+          4593136,
+          "batch",
+          "Themes.TThemeServices.PaintBorder"
+        ],
+        [
+          4793124,
+          "installed",
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ],
+        [
+          9387808,
+          "edge_table"
+        ],
+        [
+          9387824,
+          "edge_table"
+        ],
+        [
+          9387840,
+          "edge_table"
+        ],
+        [
+          9387856,
+          "edge_table"
+        ],
+        [
+          9420864,
+          "multimon_metrics_cell"
+        ]
+      ]
+    },
+    {
+      "va": 4593136,
+      "size": 361,
+      "method": "TThemeServices.PaintBorder",
+      "unit": "Themes",
+      "symbol": "Themes.TThemeServices.PaintBorder",
+      "source_directory": "pascal-vcl-142",
+      "native_bound": 4593500,
+      "native_chunks": [
+        {
+          "start": 4593136,
+          "end": 4593483
+        },
+        {
+          "start": 4593490,
+          "end": 4593497
+        }
+      ],
+      "observation": 3550,
+      "next_observation": 3551,
+      "next_symbol": "Themes.TThemeServices.UpdateThemes",
+      "padding": "8d4000",
+      "dispatch": "named",
+      "native_sha256": "59e1bcb10c8f6cf7b93f2f86aeec2aaef208b1bbe927eb6a87bb33d10b83dabd",
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4228436,
+          "import_thunk",
+          "Windows.ExcludeClipRect",
+          "gdi32.dll",
+          "ExcludeClipRect"
+        ],
+        [
+          4229492,
+          "import_thunk",
+          "Windows.FillRect",
+          "user32.dll",
+          "FillRect"
+        ],
+        [
+          4229876,
+          "import_thunk",
+          "Windows.GetSysColorBrush",
+          "user32.dll",
+          "GetSysColorBrush"
+        ],
+        [
+          4229892,
+          "import_thunk",
+          "Windows.GetSystemMetrics",
+          "user32.dll",
+          "GetSystemMetrics"
+        ],
+        [
+          4229916,
+          "import_thunk",
+          "Windows.GetWindowDC",
+          "user32.dll",
+          "GetWindowDC"
+        ],
+        [
+          4229924,
+          "import_thunk",
+          "Windows.GetWindowLong",
+          "user32.dll",
+          "GetWindowLongA"
+        ],
+        [
+          4229948,
+          "import_thunk",
+          "Windows.GetWindowRect",
+          "user32.dll",
+          "GetWindowRect"
+        ],
+        [
+          4230004,
+          "import_thunk",
+          "Windows.InflateRect",
+          "user32.dll",
+          "InflateRect"
+        ],
+        [
+          4230284,
+          "import_thunk",
+          "Windows.OffsetRect",
+          "user32.dll",
+          "OffsetRect"
+        ],
+        [
+          4230396,
+          "import_thunk",
+          "Windows.ReleaseDC",
+          "user32.dll",
+          "ReleaseDC"
+        ],
+        [
+          4339368,
+          "installed",
+          "Classes.Rect",
+          38,
+          "4ba7bddcae0312b9347bf9d3a9e4021615ad7cd857ddd35f86c3121dbc9f6691"
+        ],
+        [
+          4590984,
+          "installed",
+          "Themes.TThemeServices.DrawElement",
+          67,
+          "3048c2933b2c26644e3e60b7a3b695615ca7d9fcdf4fc46bac2631b840956ce3"
+        ],
+        [
+          4591460,
+          "batch",
+          "Themes.TThemeServices.GetElementDetails"
+        ],
+        [
+          4793124,
+          "installed",
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      ]
+    },
+    {
+      "va": 4591460,
+      "size": 60,
+      "method": "TThemeServices.GetElementDetails",
+      "unit": "Themes",
+      "symbol": "Themes.TThemeServices.GetElementDetails",
+      "source_directory": "pascal-vcl-142",
+      "native_bound": 4591520,
+      "native_chunks": [
+        {
+          "start": 4591460,
+          "end": 4591520
+        }
+      ],
+      "observation": 3545,
+      "next_observation": 3546,
+      "next_symbol": "Themes.TThemeServices.GetElementDetails",
+      "padding": "",
+      "dispatch": "named",
+      "native_sha256": "7729653ee326a4bafc721c7ed80d12e8eb52cdecc6107ef85490b2b2aab55bf0",
+      "dependencies": [],
+      "source_overload": "(Detail: TThemedEdit)"
+    }
+  ]
+}

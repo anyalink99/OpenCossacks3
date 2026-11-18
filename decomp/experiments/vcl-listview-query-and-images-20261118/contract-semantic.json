@@ -1,0 +1,267 @@
+{
+  "module": "vcl-listview-query-and-images",
+  "claim": "Complete Delphi ListView rectangle and context queries, image setters and image-list handles.",
+  "methods": [
+    {
+      "unit": "ComCtrls",
+      "cls": "TListItem",
+      "method": "TListItem.DisplayRect",
+      "symbol": "ComCtrls.TListItem.DisplayRect",
+      "va": 4543468,
+      "size": 48,
+      "native_chunks": [],
+      "observation": 3166,
+      "source_directory": "pascal-vcl-142",
+      "vmt": 4515968,
+      "width": 44,
+      "dependencies": [
+        4543440,
+        4542172,
+        4434964
+      ],
+      "callers": [
+        [
+          3254,
+          4556469,
+          4556432
+        ],
+        [
+          3289,
+          4561175,
+          4560993
+        ],
+        [
+          3293,
+          4561453,
+          4561397
+        ]
+      ]
+    },
+    {
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.GetSelCount",
+      "symbol": "ComCtrls.TCustomListView.GetSelCount",
+      "va": 4552032,
+      "size": 17,
+      "native_chunks": [
+        {
+          "start": 4552032,
+          "end": 4552049
+        }
+      ],
+      "observation": 3238,
+      "source_directory": "pascal-vcl-142",
+      "vmt": 4516916,
+      "width": 888,
+      "dependencies": [
+        4793124,
+        4435636
+      ],
+      "retired_idr_name": "ComCtrls.TCustomListView.GetHoverTime"
+    },
+    {
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.GetViewOrigin",
+      "symbol": "ComCtrls.TCustomListView.GetViewOrigin",
+      "va": 4557064,
+      "size": 23,
+      "native_chunks": [],
+      "observation": 3260,
+      "source_directory": "pascal-vcl-142",
+      "vmt": 4516916,
+      "width": 888,
+      "dependencies": [
+        4793124,
+        4435332
+      ],
+      "callers": [
+        [
+          3287,
+          4560837,
+          4560594
+        ],
+        [
+          3287,
+          4560837,
+          4560612
+        ]
+      ],
+      "retired_idr_name": "ComCtrls.TCustomListView.GetBoundingRect"
+    },
+    {
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.SetLargeImages",
+      "symbol": "ComCtrls.TCustomListView.SetLargeImages",
+      "va": 4557144,
+      "size": 112,
+      "native_chunks": [
+        {
+          "start": 4557144,
+          "end": 4557256
+        }
+      ],
+      "observation": 3262,
+      "source_directory": "pascal-vcl-142",
+      "vmt": 4516916,
+      "width": 888,
+      "dependencies": [
+        4714824,
+        4714892,
+        4383888,
+        4711540,
+        4548324
+      ]
+    },
+    {
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.SetSmallImages",
+      "symbol": "ComCtrls.TCustomListView.SetSmallImages",
+      "va": 4557256,
+      "size": 118,
+      "native_chunks": [
+        {
+          "start": 4557256,
+          "end": 4557374
+        }
+      ],
+      "observation": 3263,
+      "source_directory": "pascal-vcl-142",
+      "vmt": 4516916,
+      "width": 888,
+      "dependencies": [
+        4714824,
+        4714892,
+        4383888,
+        4711540,
+        4548324
+      ]
+    },
+    {
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.SetStateImages",
+      "symbol": "ComCtrls.TCustomListView.SetStateImages",
+      "va": 4557376,
+      "size": 185,
+      "native_chunks": [
+        {
+          "start": 4557376,
+          "end": 4557561
+        }
+      ],
+      "observation": 3264,
+      "source_directory": "pascal-vcl-142",
+      "vmt": 4516916,
+      "width": 888,
+      "dependencies": [
+        4714824,
+        4549840,
+        4714892,
+        4383888,
+        4711540,
+        4548324,
+        4549700,
+        4549972
+      ]
+    },
+    {
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.WMContextMenu",
+      "symbol": "ComCtrls.TCustomListView.WMContextMenu",
+      "va": 4561336,
+      "size": 117,
+      "native_chunks": [],
+      "observation": 3293,
+      "source_directory": "pascal-vcl-142",
+      "vmt": 4516916,
+      "width": 888,
+      "dependencies": [
+        4339468,
+        4557576,
+        4543468,
+        4226944,
+        4765260,
+        4231140,
+        4797476
+      ],
+      "dispatch": "dmt",
+      "selector": 123
+    },
+    {
+      "unit": "ComCtrls",
+      "cls": "TCustomComboBoxEx",
+      "method": "TCustomComboBoxEx.SetImages",
+      "symbol": "ComCtrls.TCustomComboBoxEx.SetImages",
+      "va": 4585820,
+      "size": 146,
+      "native_chunks": [
+        {
+          "start": 4585820,
+          "end": 4585966
+        }
+      ],
+      "observation": 3476,
+      "source_directory": "pascal-vcl-142",
+      "vmt": 4524596,
+      "width": 672,
+      "dependencies": [
+        4714824,
+        4714892,
+        4383888,
+        4793896,
+        4711540,
+        4793124,
+        4230308,
+        4771056,
+        4782276
+      ]
+    },
+    {
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.HandleNeeded",
+      "symbol": "ImgList.TCustomImageList.HandleNeeded",
+      "va": 4711080,
+      "size": 12,
+      "native_chunks": [
+        {
+          "start": 4711080,
+          "end": 4711092
+        }
+      ],
+      "observation": 4354,
+      "source_directory": "pascal-fast-vcl-117",
+      "vmt": 4710416,
+      "width": 104,
+      "dependencies": [
+        4711696
+      ]
+    },
+    {
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.GetHandle",
+      "symbol": "ImgList.TCustomImageList.GetHandle",
+      "va": 4711540,
+      "size": 15,
+      "native_chunks": [
+        {
+          "start": 4711540,
+          "end": 4711555
+        }
+      ],
+      "observation": 4361,
+      "source_directory": "pascal-fast-vcl-117",
+      "vmt": 4710416,
+      "width": 104,
+      "dependencies": [
+        4711080
+      ]
+    }
+  ]
+}

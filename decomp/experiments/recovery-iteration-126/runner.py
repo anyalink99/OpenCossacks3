@@ -1,4 +1,4 @@
-"""Fail early on catalog, frozen-report and new-proof errors in the canonical checkpoint."""
+"""Validate frozen inputs, the canonical whole image and all new proofs."""
 import importlib.util
 import json
 from pathlib import Path
@@ -14,12 +14,13 @@ growth = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(growth)
 process = growth.tooling.process
 legacy = process.legacy
-growth.tooling.INVENTORY = HERE.parent / 'validation-phase-timings' / 'reviewed-inputs.json'
+growth.tooling.INVENTORY = HERE.parent / 'validation-map-timings' / 'reviewed-inputs.json'
 SCRIPT = HERE.relative_to(ROOT).as_posix() + '/runner.py'
 process.SCRIPT = legacy.old.SCRIPT = SCRIPT
 EARLY = ('tools/test_native_catalog_cli.py',
          'decomp/experiments/validation-catalog-growth-125/test_catalog_growth.py',
-         'decomp/experiments/action-family-acceptance-20261118/test_serialization.py')
+         'decomp/experiments/action-family-acceptance-20261118/test_serialization.py',
+         'decomp/experiments/fixed-map-bindings-127/test_map_binding.py')
 
 
 def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True):
@@ -35,7 +36,7 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                                timings, 'tooling_test')
 
     def perform():
-        suites = (*legacy.TESTS, 'decomp/experiments/validation-process-123/test_process.py',
+        suites = (*legacy.TESTS, EARLY[-1], 'decomp/experiments/validation-process-123/test_process.py',
                   HERE.relative_to(ROOT).as_posix() + '/test_iteration.py', 'tools/test_recovery_knowledge.py',
                   'decomp/experiments/validation-phase-timings/test_phases.py')
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
@@ -46,10 +47,10 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
             with timings.span('new_proofs'):
                 pool = process.Workers(ROOT, state, head, base, timings, mode, resume)
                 actual = pool.run(before['audit']['new'], workers, nonce)
-        tests.extend(test(script) for script in suites if script not in EARLY)
         process.command([sys.executable, str(HERE/'profile_baseline.py'), '--cache', str(cache),
                          '--workers', str(workers), '--nonce', nonce],
                         ROOT, logs/'baseline.log', timings, 'canonical_whole_exe')
+        tests.extend(test(script) for script in suites if script not in EARLY)
         evidence = json.loads((ROOT/'.local/baseline95/current.json').read_bytes())
         audit = before['audit']
         process.require(evidence.get('route') == 'canonical-cache95' and evidence.get('request_nonce') == nonce

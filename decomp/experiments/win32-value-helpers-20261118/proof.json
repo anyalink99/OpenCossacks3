@@ -1,0 +1,659 @@
+{
+  "abi": {
+    "convention": "Delphi register and hidden record result",
+    "longint_width": 4,
+    "point_width": 8,
+    "rect_width": 16,
+    "smallpoint_width": 4,
+    "word_width": 2
+  },
+  "full_native_bytes": 108,
+  "functions": [
+    {
+      "code": "558bec538b5d0889038953048b450c89430c894b085b5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8ca81c82d5f72eac92f49d13dddf28e20d5ddedfd8d80f5117d566479f159f95",
+      "compiled_va": 4207704,
+      "graph": {
+        "MAP_upper": 4207732,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "Types.Rect",
+      "method": "Rect",
+      "name": "Rect",
+      "native": "558bec538b5d0889038953048b450c89430c894b085b5dc20800",
+      "native_chunks": [
+        {
+          "end": 4226650,
+          "start": 4226624
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4226650,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "8ca81c82d5f72eac92f49d13dddf28e20d5ddedfd8d80f5117d566479f159f95",
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 26,
+      "status": "full_pascal_exact",
+      "symbol": "Types.Rect",
+      "unit": "Types",
+      "va": 4226624
+    },
+    {
+      "code": "558bec538b5d08890389530403c8894b0803550c89530c5b5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1864a54173627cd376de219c42398ced533b39095b5909194080f14b38fb324b",
+      "compiled_va": 4207732,
+      "graph": {
+        "MAP_upper": 4207760,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 28
+      },
+      "indexed_bytes": 28,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "Types.Bounds",
+      "method": "Bounds",
+      "name": "Bounds",
+      "native": "558bec538b5d08890389530403c8894b0803550c89530c5b5dc20800",
+      "native_chunks": [
+        {
+          "end": 4226944,
+          "start": 4226916
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4226944,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 28
+      },
+      "native_sha256": "1864a54173627cd376de219c42398ced533b39095b5909194080f14b38fb324b",
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 28,
+      "status": "full_pascal_exact",
+      "symbol": "Types.Bounds",
+      "unit": "Types",
+      "va": 4226916
+    },
+    {
+      "code": "0fb7c00fb7d2c1e2100bc2c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "a6319fdeed58120e9eb572e14de2fb58cdced60ed2a5b9bd6ee7aeed76cd2e6f",
+      "compiled_va": 4207816,
+      "graph": {
+        "MAP_upper": 4207828,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 12
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "map_symbol": "Windows.MakeLong",
+      "method": "MakeLong",
+      "name": "MakeLong",
+      "native": "0fb7c00fb7d2c1e2100bc2c3",
+      "native_chunks": [
+        {
+          "end": 4230948,
+          "start": 4230936
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4230948,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 12
+      },
+      "native_sha256": "a6319fdeed58120e9eb572e14de2fb58cdced60ed2a5b9bd6ee7aeed76cd2e6f",
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 12,
+      "status": "full_pascal_exact",
+      "symbol": "Windows.MakeLong",
+      "unit": "Windows",
+      "va": 4230936
+    },
+    {
+      "code": "518904240fbf042489020fbf4424028942045ac3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "2a1a5473d100850e448b3c40efe290991afb4e43d0f0e93187e4a30b1209d80c",
+      "compiled_va": 4207828,
+      "graph": {
+        "MAP_upper": 4207848,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 20
+      },
+      "indexed_bytes": 20,
+      "instruction_sizes": [
+        1,
+        3,
+        4,
+        2,
+        5,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "Windows.SmallPointToPoint",
+      "method": "SmallPointToPoint",
+      "name": "SmallPointToPoint",
+      "native": "518904240fbf042489020fbf4424028942045ac3",
+      "native_chunks": [
+        {
+          "end": 4231140,
+          "start": 4231120
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4231140,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 20
+      },
+      "native_sha256": "2a1a5473d100850e448b3c40efe290991afb4e43d0f0e93187e4a30b1209d80c",
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 20,
+      "status": "full_pascal_exact",
+      "symbol": "Windows.SmallPointToPoint",
+      "unit": "Windows",
+      "va": 4231120
+    },
+    {
+      "code": "51668b1066891424668b400466894424028b04245ac3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "b0202adcc3565b492e1851a5a87965b50c65f5a9409db362235f8cab4613f1c3",
+      "compiled_va": 4207848,
+      "graph": {
+        "MAP_upper": 4207872,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        1,
+        3,
+        4,
+        4,
+        5,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "Windows.PointToSmallPoint",
+      "method": "PointToSmallPoint",
+      "name": "PointToSmallPoint",
+      "native": "51668b1066891424668b400466894424028b04245ac3",
+      "native_chunks": [
+        {
+          "end": 4231162,
+          "start": 4231140
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4231162,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "b0202adcc3565b492e1851a5a87965b50c65f5a9409db362235f8cab4613f1c3",
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 22,
+      "status": "full_pascal_exact",
+      "symbol": "Windows.PointToSmallPoint",
+      "unit": "Windows",
+      "va": 4231140
+    }
+  ],
+  "indexed_bytes": 108,
+  "matched_count": 5,
+  "module": "win32-value-helpers",
+  "outside_index_bytes": 0,
+  "runtime_tested": false,
+  "schema": 1,
+  "source_edit_completed": false
+}

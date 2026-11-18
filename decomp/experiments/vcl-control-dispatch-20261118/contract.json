@@ -1,0 +1,351 @@
+{
+  "module": "vcl-control-dispatch",
+  "unit": "Controls",
+  "claim": "VCL control properties, action dispatch and owned painting helpers",
+  "methods": [
+    {
+      "method": "TControlCanvas.Destroy",
+      "cls": "TControlCanvas",
+      "vmt": 4744752,
+      "width": 100,
+      "slot": -4,
+      "va": 4761056,
+      "size": 44,
+      "native_chunks": []
+    },
+    {
+      "method": "TSizeConstraints.AssignTo",
+      "cls": "TSizeConstraints",
+      "vmt": 4745548,
+      "width": 32,
+      "slot": 0,
+      "va": 4761448,
+      "size": 69,
+      "native_chunks": []
+    },
+    {
+      "method": "TSizeConstraints.Change",
+      "cls": "TSizeConstraints",
+      "vmt": 4745548,
+      "width": 32,
+      "slot": 12,
+      "va": 4761660,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.GetAction",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 60,
+      "va": 4763216,
+      "size": 14,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.SetAutoSize",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 92,
+      "va": 4765956,
+      "size": 24,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.SetName",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 24,
+      "va": 4765980,
+      "size": 164,
+      "native_chunks": [
+        {
+          "start": 4765980,
+          "end": 4766144
+        }
+      ]
+    },
+    {
+      "method": "TControl.SetEnabled",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 100,
+      "va": 4766352,
+      "size": 23,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.SetBiDiMode",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 112,
+      "va": 4766664,
+      "size": 27,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.Update",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 136,
+      "va": 4767844,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TControl.AssignTo",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 0,
+      "va": 4774960,
+      "size": 169,
+      "native_chunks": [
+        {
+          "start": 4774960,
+          "end": 4775129
+        }
+      ]
+    },
+    {
+      "method": "TControl.InitiateAction",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": 120,
+      "va": 4775544,
+      "size": 15,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.PaintWindow",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 184,
+      "va": 4784392,
+      "size": 37,
+      "native_chunks": []
+    },
+    {
+      "method": "TWinControl.AssignTo",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 0,
+      "va": 4795964,
+      "size": 48,
+      "native_chunks": []
+    },
+    {
+      "method": "THintWindow.IsHintMsg",
+      "cls": "THintWindow",
+      "vmt": 4751164,
+      "width": 536,
+      "slot": 220,
+      "va": 4798616,
+      "size": 100,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212492,
+      "kind": "installed",
+      "args": [
+        "System.@IsClass",
+        33,
+        "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+      ]
+    },
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4213052,
+      "kind": "historical",
+      "args": [
+        "System.@ClassDestroy",
+        "decomp/experiments/3ds-payload-48/build.py"
+      ]
+    },
+    {
+      "va": 4213076,
+      "kind": "installed",
+      "args": [
+        "System.@BeforeDestruction",
+        15,
+        "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+      ]
+    },
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215808,
+      "kind": "installed",
+      "args": [
+        "System.@LStrClr",
+        35,
+        "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+      ]
+    },
+    {
+      "va": 4216844,
+      "kind": "installed",
+      "args": [
+        "System.@LStrCmp",
+        162,
+        "fec07dae772378f8b49d8d255608b962ef8d0518e9f941cc17ce0b1337fdaf17"
+      ]
+    },
+    {
+      "va": 4347772,
+      "kind": "installed",
+      "args": [
+        "Classes.TPersistent.AssignTo",
+        7,
+        "bebdaf404508295e23579fffc161062dbe6e4b522c0c5612cb54ba7ce06cf4bf"
+      ]
+    },
+    {
+      "va": 4385048,
+      "kind": "installed",
+      "args": [
+        "Classes.TComponent.SetName",
+        139,
+        "8874ed7bb6eb6216c2aa469a5a4284eeb30fe1b246be1409c6fabf1011e8e965"
+      ]
+    },
+    {
+      "va": 4399692,
+      "kind": "installed",
+      "args": [
+        "Graphics.TCanvas.Destroy",
+        91,
+        "c0cb28fc3614d79641f7a1a4223518158760eb998e494711a794a6a2b7ff1472"
+      ]
+    },
+    {
+      "va": 4650532,
+      "kind": "class_cell",
+      "args": [
+        "TCustomAction",
+        160
+      ]
+    },
+    {
+      "va": 4654000,
+      "kind": "installed",
+      "args": [
+        "ActnList.TCustomAction.SetCaption",
+        95,
+        "20f94c8c8c055b0c805538023120f4d98be0f9721007c48f94fe635faf396984"
+      ]
+    },
+    {
+      "va": 4654360,
+      "kind": "installed",
+      "args": [
+        "ActnList.TCustomAction.SetEnabled",
+        117,
+        "21854bcbb86db0398e802ba222cef9203307c1e849aba3dc01a8ee8f4e639e57"
+      ]
+    },
+    {
+      "va": 4654848,
+      "kind": "installed",
+      "args": [
+        "ActnList.TCustomAction.SetHint",
+        95,
+        "abc0efc65e3df8fea513df773eab1babc1a2b03531255288bd406e93f519a5fb"
+      ]
+    },
+    {
+      "va": 4655136,
+      "kind": "installed",
+      "args": [
+        "ActnList.TCustomAction.SetVisible",
+        93,
+        "59f3298915c39855938879e9db046573644b9aee2071a57d4a854e379a942852"
+      ]
+    },
+    {
+      "va": 4745472,
+      "kind": "class_cell",
+      "args": [
+        "TSizeConstraints",
+        32
+      ]
+    },
+    {
+      "va": 4747700,
+      "kind": "class_cell",
+      "args": [
+        "TControl",
+        348
+      ]
+    },
+    {
+      "va": 4761268,
+      "kind": "installed",
+      "args": [
+        "Controls.TControlCanvas.FreeHandle",
+        50,
+        "97505bd97bb5e8552614afbaf356a4f64e2efc477fdd09726d8791e400de39a5"
+      ]
+    },
+    {
+      "va": 4766516,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.GetText",
+        47,
+        "744f83111d91df07c77eb856a0f84879e18a4c3ef4b0d267e33b31a2c24fa67e"
+      ]
+    },
+    {
+      "va": 4766564,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetText",
+        97,
+        "1d07de706f4d5d5a3fa382643a332b9bc36c1899419def0f4dc2df62255070a7"
+      ]
+    },
+    {
+      "va": 4771056,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Perform",
+        49,
+        "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+      ]
+    },
+    {
+      "va": 4774960,
+      "kind": "vmt_slot",
+      "args": [
+        "TImage",
+        0,
+        384
+      ]
+    }
+  ]
+}

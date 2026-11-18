@@ -1,0 +1,233 @@
+{
+  "module": "vcl-context-dispatch",
+  "claim": "Editable Delphi DMT context-menu, docking and ListView hint handlers.",
+  "methods": [
+    {
+      "symbol": "ComCtrls.TCustomListView.CMHintShow",
+      "method": "TCustomListView.CMHintShow",
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "va": 4560880,
+      "size": 295,
+      "slot": -20432,
+      "vmt": 4516916,
+      "width": 888,
+      "dispatch": "dmt",
+      "native_chunks": [],
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4215808,
+          "installed",
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ],
+        [
+          4215892,
+          "installed",
+          "System.@LStrAsg",
+          67,
+          "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+        ],
+        [
+          4215960,
+          "installed",
+          "System.@LStrLAsg",
+          41,
+          "f6520119d609e77b3d1445679974a4f3476051ec4cea842a839d99149853a9dc"
+        ],
+        [
+          4229892,
+          "import_thunk",
+          "Windows.GetSystemMetrics",
+          "user32.dll",
+          "GetSystemMetrics"
+        ],
+        [
+          4543468,
+          "installed",
+          "ComCtrls.TListItem.DisplayRect",
+          48,
+          "cfcdba7f9133b0e8c0b78df49bfa4970c491dea9ac54da9d6455934522e4ed7e"
+        ],
+        [
+          4558052,
+          "installed",
+          "ComCtrls.TCustomListView.GetItemAt",
+          98,
+          "69e056edef6af486950999681757cd4ecd0ed95755f9abac954157381e1e38bb"
+        ],
+        [
+          4764984,
+          "installed",
+          "Controls.TControl.GetClientWidth",
+          24,
+          "94e857acddb30b11ade73133e77b289153969fb22246c98f570d7ac68928cfbf"
+        ],
+        [
+          4765260,
+          "installed",
+          "Controls.TControl.ClientToScreen",
+          44,
+          "91c639e9d00318d86d485e7908b0636ec17dfa008565c3ea9e58624e04a76bd3"
+        ],
+        [
+          4775560,
+          "installed",
+          "Controls.TControl.CMHintShow",
+          42,
+          "15b4ea3dc03c9cd867d7bb25a8885c6e6d862a835b4ec2abaa8273b9cf4d0dc5"
+        ]
+      ]
+    },
+    {
+      "symbol": "Controls.TControl.WMContextMenu",
+      "method": "TControl.WMContextMenu",
+      "unit": "Controls",
+      "cls": "TControl",
+      "va": 4775604,
+      "size": 295,
+      "slot": 123,
+      "vmt": 4747776,
+      "width": 348,
+      "dispatch": "dmt",
+      "native_chunks": [],
+      "dependencies": [
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4230332,
+          "import_thunk",
+          "Windows.PtInRect",
+          "user32.dll",
+          "PtInRect"
+        ],
+        [
+          4231120,
+          "installed",
+          "Windows.SmallPointToPoint",
+          20,
+          "2a1a5473d100850e448b3c40efe290991afb4e43d0f0e93187e4a30b1209d80c"
+        ],
+        [
+          4339328,
+          "installed",
+          "Classes.Point",
+          24,
+          "f267a7081a961b85aba9296da30c9f8885640905cb007032b50a3f10c55de0ce"
+        ],
+        [
+          4339448,
+          "classes_geometry",
+          "Classes.InvalidPoint"
+        ],
+        [
+          4765260,
+          "installed",
+          "Controls.TControl.ClientToScreen",
+          44,
+          "91c639e9d00318d86d485e7908b0636ec17dfa008565c3ea9e58624e04a76bd3"
+        ],
+        [
+          4765304,
+          "installed",
+          "Controls.TControl.ScreenToClient",
+          44,
+          "fc56ccfcd64279bdba4539cc75dbfdfedf1394ba595375f99ebc01af34250cdb"
+        ],
+        [
+          4765348,
+          "installed",
+          "Controls.TControl.SendCancelMode",
+          46,
+          "c5633c393dca5461367e500f2c551fbd7a37ea314e35e1501dda589b8037bcc6"
+        ]
+      ]
+    },
+    {
+      "symbol": "Controls.TWinControl.DockDrop",
+      "method": "TWinControl.DockDrop",
+      "unit": "Controls",
+      "cls": "TWinControl",
+      "va": 4787328,
+      "size": 80,
+      "slot": -73,
+      "vmt": 4749540,
+      "width": 516,
+      "dispatch": "dmt",
+      "native_chunks": [],
+      "dependencies": [
+        [
+          4339352,
+          "classes_geometry",
+          "Classes.SmallPoint"
+        ],
+        [
+          4771056,
+          "installed",
+          "Controls.TControl.Perform",
+          49,
+          "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+        ]
+      ]
+    },
+    {
+      "symbol": "Controls.TWinControl.WMContextMenu",
+      "method": "TWinControl.WMContextMenu",
+      "unit": "Controls",
+      "cls": "TWinControl",
+      "va": 4797476,
+      "size": 107,
+      "slot": 123,
+      "vmt": 4749540,
+      "width": 516,
+      "dispatch": "dmt",
+      "native_chunks": [],
+      "dependencies": [
+        [
+          4231120,
+          "installed",
+          "Windows.SmallPointToPoint",
+          20,
+          "2a1a5473d100850e448b3c40efe290991afb4e43d0f0e93187e4a30b1209d80c"
+        ],
+        [
+          4765304,
+          "installed",
+          "Controls.TControl.ScreenToClient",
+          44,
+          "fc56ccfcd64279bdba4539cc75dbfdfedf1394ba595375f99ebc01af34250cdb"
+        ],
+        [
+          4771056,
+          "installed",
+          "Controls.TControl.Perform",
+          49,
+          "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+        ],
+        [
+          4775604,
+          "batch",
+          "Controls.TControl.WMContextMenu"
+        ],
+        [
+          4783120,
+          "installed",
+          "Controls.TWinControl.ControlAtPos",
+          147,
+          "15e30fca39870094b1f617d1ca52fc583a27282fb53855848db304f0fb92811f"
+        ]
+      ]
+    }
+  ]
+}

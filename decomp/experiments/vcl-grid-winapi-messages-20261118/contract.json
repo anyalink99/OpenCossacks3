@@ -1,0 +1,182 @@
+{
+  "module": "vcl-grid-winapi-messages",
+  "unit": "Grids",
+  "claim": "Grid mouse and editor messages with verified Windows call boundaries",
+  "methods": [
+    {
+      "method": "TCustomGrid.AdjustSize",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -77,
+      "va": 6201060,
+      "size": 353,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.WMLButtonDown",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": 513,
+      "va": 6220628,
+      "size": 38,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.WMTimer",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": 275,
+      "va": 6221592,
+      "size": 336,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4229604,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.GetCursorPos",
+        "user32.dll",
+        "GetCursorPos"
+      ]
+    },
+    {
+      "va": 4229804,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.GetMessageTime",
+        "user32.dll",
+        "GetMessageTime"
+      ]
+    },
+    {
+      "va": 4230108,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.IsRectEmpty",
+        "user32.dll",
+        "IsRectEmpty"
+      ]
+    },
+    {
+      "va": 4230428,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.ScrollWindow",
+        "user32.dll",
+        "ScrollWindow"
+      ]
+    },
+    {
+      "va": 4230836,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.UpdateWindow",
+        "user32.dll",
+        "UpdateWindow"
+      ]
+    },
+    {
+      "va": 4764984,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.GetClientWidth",
+        24,
+        "94e857acddb30b11ade73133e77b289153969fb22246c98f570d7ac68928cfbf"
+      ]
+    },
+    {
+      "va": 4765304,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.ScreenToClient",
+        44,
+        "fc56ccfcd64279bdba4539cc75dbfdfedf1394ba595375f99ebc01af34250cdb"
+      ]
+    },
+    {
+      "va": 4772288,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.WMLButtonDown",
+        70,
+        "213830ce00802abbc3b82fcdff605be3a503c8159d590dedb0a333391e8e707b"
+      ]
+    },
+    {
+      "va": 4793124,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetHandle",
+        18,
+        "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+      ]
+    },
+    {
+      "va": 6200772,
+      "kind": "installed",
+      "args": [
+        "Grids.DoSizeAdjust",
+        286,
+        "01c4d67a239bd8926a9b42f8ff4823632ca7b01b2cc29601d16e57a442404319"
+      ]
+    },
+    {
+      "va": 6205996,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.CalcCoordFromPoint",
+        91,
+        "88d4832c7f27ddb071927f0d46810ce5a5f7d0247e4d450b35aa3fd7f2ba9a2e"
+      ]
+    },
+    {
+      "va": 6206088,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.CalcDrawInfo",
+        35,
+        "f4d459579b1ae0cd0d34703efc1621edfd908bb7d1e1f636c971ca750c5e2727"
+      ]
+    },
+    {
+      "va": 6209712,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.GridRectToScreenRect",
+        237,
+        "f844427c85a4e4ddef27f1227df3a3ce4e0d09a9289adf331ca45268b12424ad"
+      ]
+    },
+    {
+      "va": 6211828,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.MoveCurrent",
+        341,
+        "23051dc69f44492c514f76af72f4e194824703c23f36378a96ab54520b8f6e95"
+      ]
+    },
+    {
+      "va": 6218116,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.MoveAndScroll",
+        376,
+        "bd3b3e1ba2085e5d90ee32c5084d4af746fdeea4a4b708bc6aae1d4b998728cd"
+      ]
+    }
+  ],
+  "dispatch": "dmt"
+}

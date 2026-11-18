@@ -1,0 +1,133 @@
+{
+  "module": "classes-geometry",
+  "claim": "Editable Delphi Classes geometry helpers and the two InvalidPoint overloads.",
+  "methods": [
+    {
+      "va": 4339352,
+      "size": 15,
+      "method": "SmallPoint",
+      "unit": "Classes",
+      "symbol": "Classes.SmallPoint",
+      "source_directory": "pascal-fast-classes-115",
+      "args": "AX, AY: SmallInt",
+      "result": "TSmallPoint",
+      "observation": 1483,
+      "native_chunks": [],
+      "dependencies": [],
+      "callers": [
+        [
+          4961,
+          4787408,
+          4787346
+        ]
+      ],
+      "embedded": [
+        [
+          4339245,
+          4339352
+        ]
+      ],
+      "next_entry": 4339368
+    },
+    {
+      "va": 4339368,
+      "size": 38,
+      "method": "Rect",
+      "unit": "Classes",
+      "symbol": "Classes.Rect",
+      "source_directory": "pascal-fast-classes-115",
+      "args": "ALeft, ATop, ARight, ABottom: Integer",
+      "result": "TRect",
+      "observation": 1484,
+      "native_chunks": [
+        {
+          "start": 4339368,
+          "end": 4339406
+        }
+      ],
+      "dependencies": [
+        4226624
+      ],
+      "callers": [],
+      "embedded": [],
+      "next_entry": null
+    },
+    {
+      "va": 4339408,
+      "size": 38,
+      "method": "Bounds",
+      "unit": "Classes",
+      "symbol": "Classes.Bounds",
+      "source_directory": "pascal-fast-classes-115",
+      "args": "ALeft, ATop, AWidth, AHeight: Integer",
+      "result": "TRect",
+      "observation": 1485,
+      "native_chunks": [
+        {
+          "start": 4339408,
+          "end": 4339446
+        }
+      ],
+      "dependencies": [
+        4226916
+      ],
+      "callers": [],
+      "embedded": [],
+      "next_entry": null
+    },
+    {
+      "va": 4339448,
+      "size": 17,
+      "method": "InvalidPoint",
+      "unit": "Classes",
+      "symbol": "Classes.InvalidPoint",
+      "source_directory": "pascal-fast-classes-115",
+      "args": "const At: TPoint",
+      "result": "Boolean",
+      "observation": 1486,
+      "native_chunks": [],
+      "dependencies": [],
+      "callers": [
+        [
+          4871,
+          4775899,
+          4775657
+        ],
+        [
+          4871,
+          4775899,
+          4775820
+        ]
+      ],
+      "embedded": [],
+      "next_entry": 4339468
+    },
+    {
+      "va": 4339468,
+      "size": 27,
+      "method": "InvalidPoint",
+      "unit": "Classes",
+      "symbol": "Classes.InvalidPoint",
+      "source_directory": "pascal-fast-classes-115",
+      "args": "const At: TSmallPoint",
+      "result": "Boolean",
+      "observation": 1487,
+      "native_chunks": [],
+      "dependencies": [],
+      "callers": [
+        [
+          3293,
+          4561453,
+          4561364
+        ]
+      ],
+      "embedded": [
+        [
+          4339395,
+          4339468
+        ]
+      ],
+      "next_entry": 4339496
+    }
+  ]
+}

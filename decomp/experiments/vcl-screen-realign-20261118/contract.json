@@ -1,0 +1,31 @@
+{
+  "module": "vcl-screen-realign",
+  "claim": "Editable default screen realignment entry.",
+  "methods": [
+    {
+      "va": 4696616,
+      "size": 8,
+      "method": "TScreen.Realign",
+      "unit": "Forms",
+      "symbol": "Forms.TScreen.Realign",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "named",
+      "native_bound": 4696624,
+      "next_symbol": "Forms.InsertBefore",
+      "next_observation": 4247,
+      "observation": 4246,
+      "native_chunks": [],
+      "padding": "",
+      "native_sha256": "94d438f144c3e1af13975c2dce340d3cb3cedc346651061cdcfefcf42900fd2b",
+      "dependencies": [
+        [
+          4697708,
+          "installed",
+          "Forms.TScreen.AlignForm",
+          133,
+          "5cd3bd02048ee5bd722e5a7a58511b22d17fb204c35179afb6fc7c2d1092c719"
+        ]
+      ]
+    }
+  ]
+}

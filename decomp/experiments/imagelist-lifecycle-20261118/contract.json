@@ -1,0 +1,352 @@
+{
+  "module": "imagelist-lifecycle",
+  "claim": "Editable Delphi image-list destruction, bitmap validation, update handling and drag image lifecycle.",
+  "methods": [
+    {
+      "symbol": "ImgList.TCustomImageList.Destroy",
+      "method": "TCustomImageList.Destroy",
+      "va": 4710780,
+      "size": 106,
+      "cls": "TCustomImageList",
+      "unit": "ImgList",
+      "width": 104,
+      "vmt": 4710416,
+      "native_chunks": [
+        {
+          "start": 4710780,
+          "end": 4710886
+        }
+      ],
+      "native_sha256": "7aaab0f2ded12dd218f04e6f3512d95835828d630c2ccce20dd7bf5b99dcd7b6",
+      "dependencies": [
+        [
+          4212084,
+          "installed",
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ],
+        [
+          4213052,
+          "historical",
+          "System.@ClassDestroy",
+          "decomp/experiments/3ds-payload-48/build.py"
+        ],
+        [
+          4213076,
+          "installed",
+          "System.@BeforeDestruction",
+          15,
+          "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+        ],
+        [
+          4345400,
+          "installed",
+          "Classes.TList.Last",
+          10,
+          "c5d4ba626d716bc51b4aa0fb43d1526ce783d7dcdc26511447f75b147ea9f4e1"
+        ],
+        [
+          4383756,
+          "installed",
+          "Classes.TComponent.Destroy",
+          120,
+          "9185c728272c508bf30fc73543bcfcc42167393f3ce9ca97944861a1613d14a4"
+        ],
+        [
+          4711640,
+          "installed",
+          "ImgList.TCustomImageList.FreeHandle",
+          53,
+          "08742e77f3af951c82739ac5b3a5f3283db973eb7a2ad076f5d74edcd360b856"
+        ],
+        [
+          4714824,
+          "installed",
+          "ImgList.TCustomImageList.UnRegisterChanges",
+          66,
+          "f582d39a5d0ec5a8406b127b961e2af170a2f92073e4c4a9068085f4baaf4c01"
+        ]
+      ],
+      "dispatch": "vmt",
+      "offset": -4,
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4351
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.GetImageHandle",
+      "method": "TCustomImageList.GetImageHandle",
+      "va": 4711556,
+      "size": 81,
+      "cls": "TCustomImageList",
+      "unit": "ImgList",
+      "width": 104,
+      "vmt": 4710416,
+      "native_chunks": [
+        {
+          "start": 4711556,
+          "end": 4711637
+        }
+      ],
+      "native_sha256": "9b68344b16867e6021f6b913bb7d57d45f40ffc20d93a1df83e2eea3283df38f",
+      "dependencies": [
+        [
+          4421228,
+          "installed",
+          "Graphics.TBitmap.GetHandleType",
+          41,
+          "4acb8206d8242a86c36eb94ce3b08eee49cd262016f46d11c0acee7179166114"
+        ],
+        [
+          4714584,
+          "batch",
+          "ImgList.TCustomImageList.CheckImage"
+        ]
+      ],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4362
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.GetBkColor",
+      "method": "TCustomImageList.GetBkColor",
+      "va": 4713140,
+      "size": 39,
+      "cls": "TCustomImageList",
+      "unit": "ImgList",
+      "width": 104,
+      "vmt": 4710416,
+      "native_chunks": [
+        {
+          "start": 4713140,
+          "end": 4713179
+        }
+      ],
+      "native_sha256": "bf92e4993d4c84c63e156032b42b7116322a34c2331e84b84ae50ba54e2e5ce4",
+      "dependencies": [
+        [
+          4434572,
+          "import_thunk",
+          "CommCtrl.ImageList_GetBkColor",
+          "comctl32.dll",
+          "ImageList_GetBkColor"
+        ],
+        [
+          4710588,
+          "installed",
+          "ImgList.GetColor",
+          30,
+          "7fd40232774b500d60ca10881fe908fd1c46be03ee97ddc611c3cbf24bbf9eb8"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4711540,
+          "installed",
+          "ImgList.TCustomImageList.GetHandle",
+          15,
+          "5f47b025dacc30f0c6a3ccfe23c03821e219a9c46cb17c2613294fb51b45c6a5"
+        ]
+      ],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4372
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.CheckImage",
+      "method": "TCustomImageList.CheckImage",
+      "va": 4714584,
+      "size": 120,
+      "cls": "TCustomImageList",
+      "unit": "ImgList",
+      "width": 104,
+      "vmt": 4710416,
+      "native_chunks": [
+        {
+          "start": 4714584,
+          "end": 4714704
+        }
+      ],
+      "native_sha256": "40b98629e1306ee34d609ba203eebdd9ae3601519d158933d3517ec833526ba9",
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4214100,
+          "catalog",
+          "System.@RaiseExcept"
+        ],
+        [
+          4215808,
+          "installed",
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ],
+        [
+          4225760,
+          "helper",
+          "System.LoadResString"
+        ],
+        [
+          4263380,
+          "installed",
+          "SysUtils.Exception.Create",
+          58,
+          "843fb4f7e35f48d15313da3f9ec6b1a201cf5f6c38a5f797856d4146a4a07be7"
+        ],
+        [
+          4334324,
+          "class_cell",
+          "EInvalidOperation",
+          12
+        ],
+        [
+          9420576,
+          "resource",
+          "SInvalidImageSize",
+          "Invalid image size"
+        ]
+      ],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4380
+    },
+    {
+      "symbol": "ImgList.TCustomImageList.BeginUpdate",
+      "method": "TCustomImageList.BeginUpdate",
+      "va": 4716980,
+      "size": 4,
+      "cls": "TCustomImageList",
+      "unit": "ImgList",
+      "width": 104,
+      "vmt": 4710416,
+      "native_chunks": [
+        {
+          "start": 4716980,
+          "end": 4716984
+        }
+      ],
+      "native_sha256": "ba8a9f23d070d99fbc63d4eeb66b77c8e4c12f5bdb0676a49caf8284cdba3d59",
+      "dependencies": [],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4394
+    },
+    {
+      "symbol": "Controls.TDragImageList.DragLock",
+      "method": "TDragImageList.DragLock",
+      "va": 4800168,
+      "size": 97,
+      "cls": "TDragImageList",
+      "unit": "Controls",
+      "width": 124,
+      "vmt": 4751544,
+      "native_chunks": [
+        {
+          "start": 4800168,
+          "end": 4800265
+        }
+      ],
+      "native_sha256": "5744c12a1b32ba06ee3e91b85d244fc7b56b670eeffa44bd2605d0e2db976ce4",
+      "dependencies": [
+        [
+          4434644,
+          "import_thunk",
+          "CommCtrl.ImageList_DragEnter",
+          "comctl32.dll",
+          "ImageList_DragEnter"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4799640,
+          "installed",
+          "Controls.ClientToWindow",
+          64,
+          "ea5f8a52a131f97f9aa759110b8859cf206add21d37d65a024e091efa735156b"
+        ],
+        [
+          4800268,
+          "installed",
+          "Controls.TDragImageList.DragUnlock",
+          36,
+          "5e91e4d8cfe77e742455f919e09f945135dff3e21094636e68a949422d3b847f"
+        ]
+      ],
+      "dispatch": "named",
+      "observation": 5107
+    },
+    {
+      "symbol": "Controls.TDragImageList.EndDrag",
+      "method": "TDragImageList.EndDrag",
+      "va": 4800420,
+      "size": 69,
+      "cls": "TDragImageList",
+      "unit": "Controls",
+      "width": 124,
+      "vmt": 4751544,
+      "native_chunks": [
+        {
+          "start": 4800420,
+          "end": 4800489
+        }
+      ],
+      "native_sha256": "de091d18a808412c15d00c67ab4fe3a3d2ac5f7393d1a627eadf4aa9905b686a",
+      "dependencies": [
+        [
+          4230724,
+          "import_thunk",
+          "Windows.ShowCursor",
+          "user32.dll",
+          "ShowCursor"
+        ],
+        [
+          4434636,
+          "import_thunk",
+          "CommCtrl.ImageList_EndDrag",
+          "comctl32.dll",
+          "ImageList_EndDrag"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4800004,
+          "installed",
+          "Controls.TDragImageList.SetDragCursor",
+          22,
+          "5cd9d9908f584a9a529d07a2d53ccbd30cf22aa5be99d4b016d0f7df18a46661"
+        ],
+        [
+          4800268,
+          "installed",
+          "Controls.TDragImageList.DragUnlock",
+          36,
+          "5e91e4d8cfe77e742455f919e09f945135dff3e21094636e68a949422d3b847f"
+        ]
+      ],
+      "dispatch": "named",
+      "observation": 5112
+    }
+  ]
+}

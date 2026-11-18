@@ -1,0 +1,301 @@
+{
+  "claim": "Editable Delphi Classes geometry helpers and the two InvalidPoint overloads.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ClassesGeometryProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "17478d3ec8d741cd6a786f6a546e79c42676299c464a8c5c2182d79712aeed5c",
+      "file_offset": 141976,
+      "indexed_bytes": 0,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "17478d3ec8d741cd6a786f6a546e79c42676299c464a8c5c2182d79712aeed5c",
+        "compiled_va": 4256616,
+        "instruction_sizes": [
+          1,
+          4,
+          5,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "17478d3ec8d741cd6a786f6a546e79c42676299c464a8c5c2182d79712aeed5c",
+        "native_va": 4339352,
+        "patches": [],
+        "schema": 1,
+        "size": 15
+      },
+      "map_symbol": "Classes.SmallPoint",
+      "name": "SmallPoint",
+      "size": 15,
+      "unit": "Classes",
+      "va": 4339352
+    },
+    {
+      "baseline_sha256": "4ba7bddcae0312b9347bf9d3a9e4021615ad7cd857ddd35f86c3121dbc9f6691",
+      "file_offset": 141992,
+      "indexed_bytes": 38,
+      "instructions": 21,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "fc66290a5d6d304115e19e9fefe5e71ba0fb99425944fdb28b1763868d847d5b",
+        "compiled_va": 4256632,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          1,
+          3,
+          1,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "4ba7bddcae0312b9347bf9d3a9e4021615ad7cd857ddd35f86c3121dbc9f6691",
+        "native_va": 4339368,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4216408,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7947feff",
+            "native_target": 4226624,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "map_symbol": "Classes.Rect",
+      "name": "Rect",
+      "size": 38,
+      "unit": "Classes",
+      "va": 4339368
+    },
+    {
+      "baseline_sha256": "362e36420750d1ca069a957c7c5702c555fa1d159e26251a2b9f6112cc42e281",
+      "file_offset": 142032,
+      "indexed_bytes": 38,
+      "instructions": 21,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "1f77c5995c56f50d88418f0e60b6b3fa693ce952bf86264fec8a849fedd9e133",
+        "compiled_va": 4256672,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          1,
+          3,
+          1,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "362e36420750d1ca069a957c7c5702c555fa1d159e26251a2b9f6112cc42e281",
+        "native_va": 4339408,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4216436,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7548feff",
+            "native_target": 4226916,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "map_symbol": "Classes.Bounds",
+      "name": "Bounds",
+      "size": 38,
+      "unit": "Classes",
+      "va": 4339408
+    },
+    {
+      "baseline_sha256": "4404fb545bd8e5daa79d2fcab15e00ab16eaae7f8692b46a524d8e9351897a04",
+      "file_offset": 142072,
+      "indexed_bytes": 0,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "4404fb545bd8e5daa79d2fcab15e00ab16eaae7f8692b46a524d8e9351897a04",
+        "compiled_va": 4256712,
+        "instruction_sizes": [
+          3,
+          2,
+          4,
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "native_sha256": "4404fb545bd8e5daa79d2fcab15e00ab16eaae7f8692b46a524d8e9351897a04",
+        "native_va": 4339448,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4256723,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 4339459,
+            "offset": 4,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4256726,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 4339462,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 17
+      },
+      "map_symbol": "Classes.InvalidPoint",
+      "name": "InvalidPoint",
+      "size": 17,
+      "unit": "Classes",
+      "va": 4339448
+    },
+    {
+      "baseline_sha256": "b0df0caef41d61b374f91214ecfd60079dfc2a98fbf1ef90e27035a259006d32",
+      "file_offset": 142092,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b0df0caef41d61b374f91214ecfd60079dfc2a98fbf1ef90e27035a259006d32",
+        "compiled_va": 4256732,
+        "instruction_sizes": [
+          1,
+          3,
+          5,
+          2,
+          6,
+          2,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "b0df0caef41d61b374f91214ecfd60079dfc2a98fbf1ef90e27035a259006d32",
+        "native_va": 4339468,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4256751,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4339487,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4256755,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4339491,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "Classes.InvalidPoint",
+      "name": "InvalidPoint",
+      "size": 27,
+      "unit": "Classes",
+      "va": 4339468
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "classes-geometry",
+  "origin": "recovered_pascal",
+  "output_image": "ClassesGeometryProbe.dll",
+  "source_directory": "pascal-classes-geometry",
+  "sources": [
+    {
+      "path": "pascal-classes-geometry/ClassesGeometryProbe.dpr",
+      "sha256": "fe46f82f0c5acb5d8c43f344bc06b2bfe2f069dbd77ce1d0ef4c4d3df643db7f"
+    },
+    {
+      "path": "pascal-fast-classes-115/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    }
+  ],
+  "unit_directories": [
+    "pascal-classes-geometry",
+    "pascal-fast-classes-115"
+  ]
+}

@@ -1,0 +1,1147 @@
+{
+  "module": "vcl-property-and-named-methods",
+  "claim": "Delphi published property accessors and indexed window and collection methods",
+  "methods": [
+    {
+      "method": "TPicture.GetBitmap",
+      "cls": "TPicture",
+      "vmt": 4392476,
+      "width": 44,
+      "slot": "TPicture.GetBitmap",
+      "va": 4410976,
+      "size": 21,
+      "native_chunks": [
+        {
+          "start": 4410976,
+          "end": 4410997
+        }
+      ],
+      "unit": "Graphics",
+      "dispatch": "named"
+    },
+    {
+      "method": "TOpenDialog.CanClose",
+      "cls": "TOpenDialog",
+      "vmt": 4448940,
+      "width": 180,
+      "slot": "TOpenDialog.CanClose",
+      "va": 4451876,
+      "size": 39,
+      "native_chunks": [
+        {
+          "start": 4451876,
+          "end": 4451915
+        }
+      ],
+      "unit": "Dialogs",
+      "dispatch": "named"
+    },
+    {
+      "method": "TOpenDialog.GetFilterIndex",
+      "cls": "TOpenDialog",
+      "vmt": 4448940,
+      "width": 180,
+      "slot": [
+        "FilterIndex",
+        "get"
+      ],
+      "va": 4453904,
+      "size": 14,
+      "native_chunks": [],
+      "property": "FilterIndex",
+      "accessor": "get",
+      "property_type": [
+        1,
+        "Integer"
+      ],
+      "unit": "Dialogs",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TOpenDialog.SetInitialDir",
+      "cls": "TOpenDialog",
+      "vmt": 4448940,
+      "width": 180,
+      "slot": [
+        "InitialDir",
+        "set"
+      ],
+      "va": 4453920,
+      "size": 76,
+      "native_chunks": [
+        {
+          "start": 4453920,
+          "end": 4453996
+        }
+      ],
+      "property": "InitialDir",
+      "accessor": "set",
+      "property_type": [
+        10,
+        "String"
+      ],
+      "unit": "Dialogs",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TFindDialog.SetFindText",
+      "cls": "TFindDialog",
+      "vmt": 4450152,
+      "width": 684,
+      "slot": [
+        "FindText",
+        "set"
+      ],
+      "va": 4455880,
+      "size": 34,
+      "native_chunks": [],
+      "property": "FindText",
+      "accessor": "set",
+      "property_type": [
+        10,
+        "String"
+      ],
+      "unit": "Dialogs",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TImage.SetTransparent",
+      "cls": "TImage",
+      "vmt": 4460860,
+      "width": 384,
+      "slot": [
+        "Transparent",
+        "set"
+      ],
+      "va": 4472576,
+      "size": 22,
+      "native_chunks": [],
+      "property": "Transparent",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "Boolean"
+      ],
+      "unit": "ExtCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TBevel.SetStyle",
+      "cls": "TBevel",
+      "vmt": 4462440,
+      "width": 364,
+      "slot": [
+        "Style",
+        "set"
+      ],
+      "va": 4473132,
+      "size": 26,
+      "native_chunks": [],
+      "property": "Style",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "TBevelStyle"
+      ],
+      "unit": "ExtCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TBevel.SetShape",
+      "cls": "TBevel",
+      "vmt": 4462440,
+      "width": 364,
+      "slot": [
+        "Shape",
+        "set"
+      ],
+      "va": 4473160,
+      "size": 26,
+      "native_chunks": [],
+      "property": "Shape",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "TBevelShape"
+      ],
+      "unit": "ExtCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TPageControl.InsertTab",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": "TPageControl.InsertTab",
+      "va": 4533464,
+      "size": 107,
+      "native_chunks": [
+        {
+          "start": 4533464,
+          "end": 4533571
+        }
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "named"
+    },
+    {
+      "method": "TPageControl.SetActivePage",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": [
+        "ActivePage",
+        "set"
+      ],
+      "va": 4533760,
+      "size": 145,
+      "native_chunks": [
+        {
+          "start": 4533760,
+          "end": 4533894
+        },
+        {
+          "start": 4533901,
+          "end": 4533905
+        }
+      ],
+      "property": "ActivePage",
+      "accessor": "set",
+      "property_type": [
+        7,
+        "TTabSheet"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TPageControl.UpdateTab",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": "TPageControl.UpdateTab",
+      "va": 4533972,
+      "size": 94,
+      "native_chunks": [
+        {
+          "start": 4533972,
+          "end": 4534066
+        }
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "named"
+    },
+    {
+      "method": "TTrackBar.SetTickStyle",
+      "cls": "TTrackBar",
+      "vmt": 4511744,
+      "width": 576,
+      "slot": [
+        "TickStyle",
+        "set"
+      ],
+      "va": 4536736,
+      "size": 20,
+      "native_chunks": [],
+      "property": "TickStyle",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "TTickStyle"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TTrackBar.SetTickMarks",
+      "cls": "TTrackBar",
+      "vmt": 4511744,
+      "width": 576,
+      "slot": [
+        "TickMarks",
+        "set"
+      ],
+      "va": 4536756,
+      "size": 20,
+      "native_chunks": [],
+      "property": "TickMarks",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "TTickMark"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TTrackBar.SetSliderVisible",
+      "cls": "TTrackBar",
+      "vmt": 4511744,
+      "width": 576,
+      "slot": [
+        "SliderVisible",
+        "set"
+      ],
+      "va": 4536952,
+      "size": 20,
+      "native_chunks": [],
+      "property": "SliderVisible",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "Boolean"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TTrackBar.SetSelStart",
+      "cls": "TTrackBar",
+      "vmt": 4511744,
+      "width": 576,
+      "slot": [
+        "SelStart",
+        "set"
+      ],
+      "va": 4537072,
+      "size": 20,
+      "native_chunks": [],
+      "property": "SelStart",
+      "accessor": "set",
+      "property_type": [
+        1,
+        "Integer"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TTrackBar.SetSelEnd",
+      "cls": "TTrackBar",
+      "vmt": 4511744,
+      "width": 576,
+      "slot": [
+        "SelEnd",
+        "set"
+      ],
+      "va": 4537092,
+      "size": 20,
+      "native_chunks": [],
+      "property": "SelEnd",
+      "accessor": "set",
+      "property_type": [
+        1,
+        "Integer"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TProgressBar.SetOrientation",
+      "cls": "TProgressBar",
+      "vmt": 4513676,
+      "width": 544,
+      "slot": [
+        "Orientation",
+        "set"
+      ],
+      "va": 4538896,
+      "size": 20,
+      "native_chunks": [],
+      "property": "Orientation",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "TProgressBarOrientation"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TProgressBar.SetSmooth",
+      "cls": "TProgressBar",
+      "vmt": 4513676,
+      "width": 544,
+      "slot": [
+        "Smooth",
+        "set"
+      ],
+      "va": 4538916,
+      "size": 20,
+      "native_chunks": [],
+      "property": "Smooth",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "Boolean"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TToolButton.SetDropdownMenu",
+      "cls": "TToolButton",
+      "vmt": 4518096,
+      "width": 392,
+      "slot": [
+        "DropdownMenu",
+        "set"
+      ],
+      "va": 4564552,
+      "size": 25,
+      "native_chunks": [],
+      "property": "DropdownMenu",
+      "accessor": "set",
+      "property_type": [
+        7,
+        "TPopupMenu"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TToolButton.IsWidthStored",
+      "cls": "TToolButton",
+      "vmt": 4518096,
+      "width": 392,
+      "slot": [
+        "Width",
+        "stored"
+      ],
+      "va": 4565240,
+      "size": 14,
+      "native_chunks": [],
+      "property": "Width",
+      "accessor": "stored",
+      "property_type": [
+        1,
+        "Integer"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TToolBar.SetList",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": [
+        "List",
+        "set"
+      ],
+      "va": 4570168,
+      "size": 20,
+      "native_chunks": [],
+      "property": "List",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "Boolean"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TToolBar.SetFlat",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": [
+        "Flat",
+        "set"
+      ],
+      "va": 4570188,
+      "size": 20,
+      "native_chunks": [],
+      "property": "Flat",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "Boolean"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TToolBar.SetWrapable",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": [
+        "Wrapable",
+        "set"
+      ],
+      "va": 4570244,
+      "size": 36,
+      "native_chunks": [],
+      "property": "Wrapable",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "Boolean"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TToolBar.SetIndent",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": [
+        "Indent",
+        "set"
+      ],
+      "va": 4571496,
+      "size": 20,
+      "native_chunks": [],
+      "property": "Indent",
+      "accessor": "set",
+      "property_type": [
+        1,
+        "Integer"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TToolBar.SetCustomizable",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": [
+        "Customizable",
+        "set"
+      ],
+      "va": 4583244,
+      "size": 20,
+      "native_chunks": [],
+      "property": "Customizable",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "Boolean"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TToolBar.SetHideClippedButtons",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": [
+        "HideClippedButtons",
+        "set"
+      ],
+      "va": 4583868,
+      "size": 20,
+      "native_chunks": [],
+      "property": "HideClippedButtons",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "Boolean"
+      ],
+      "unit": "ComCtrls",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TCustomCheckBox.Click",
+      "cls": "TCustomCheckBox",
+      "vmt": 4610108,
+      "width": 532,
+      "slot": "TCustomCheckBox.Click",
+      "va": 4636344,
+      "size": 19,
+      "native_chunks": [
+        {
+          "start": 4636344,
+          "end": 4636363
+        }
+      ],
+      "unit": "StdCtrls",
+      "dispatch": "named"
+    },
+    {
+      "method": "TControlScrollBar.IsRangeStored",
+      "cls": "TControlScrollBar",
+      "vmt": 4656084,
+      "width": 72,
+      "slot": [
+        "Range",
+        "stored"
+      ],
+      "va": 4670116,
+      "size": 12,
+      "native_chunks": [],
+      "property": "Range",
+      "accessor": "stored",
+      "property_type": [
+        1,
+        "Integer"
+      ],
+      "unit": "Forms",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TScrollBox.SetBorderStyle",
+      "cls": "TScrollBox",
+      "vmt": 4657368,
+      "width": 548,
+      "slot": [
+        "BorderStyle",
+        "set"
+      ],
+      "va": 4672956,
+      "size": 20,
+      "native_chunks": [],
+      "property": "BorderStyle",
+      "accessor": "set",
+      "property_type": [
+        3,
+        "TBorderStyle"
+      ],
+      "unit": "Forms",
+      "dispatch": "rtti"
+    },
+    {
+      "method": "TApplication.SettingChange",
+      "cls": "TApplication",
+      "vmt": 4666112,
+      "width": 320,
+      "slot": "TApplication.SettingChange",
+      "va": 4700556,
+      "size": 105,
+      "native_chunks": [
+        {
+          "start": 4700556,
+          "end": 4700661
+        }
+      ],
+      "unit": "Forms",
+      "dispatch": "named"
+    },
+    {
+      "method": "TApplication.GetIconHandle",
+      "cls": "TApplication",
+      "vmt": 4666112,
+      "width": 320,
+      "slot": "TApplication.GetIconHandle",
+      "va": 4702592,
+      "size": 28,
+      "native_chunks": [
+        {
+          "start": 4702592,
+          "end": 4702620
+        }
+      ],
+      "unit": "Forms",
+      "dispatch": "named"
+    },
+    {
+      "method": "TWinControl.SetUseDockManager",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": "TWinControl.SetUseDockManager",
+      "va": 4793784,
+      "size": 112,
+      "native_chunks": [
+        {
+          "start": 4793784,
+          "end": 4793896
+        }
+      ],
+      "unit": "Controls",
+      "dispatch": "named"
+    },
+    {
+      "method": "TDragImageList.DragUnlock",
+      "cls": "TDragImageList",
+      "vmt": 4751544,
+      "width": 124,
+      "slot": "TDragImageList.DragUnlock",
+      "va": 4800268,
+      "size": 36,
+      "native_chunks": [
+        {
+          "start": 4800268,
+          "end": 4800304
+        }
+      ],
+      "unit": "Controls",
+      "dispatch": "named"
+    },
+    {
+      "method": "TDragImageList.DragMove",
+      "cls": "TDragImageList",
+      "vmt": 4751544,
+      "width": 124,
+      "slot": "TDragImageList.DragMove",
+      "va": 4800304,
+      "size": 67,
+      "native_chunks": [
+        {
+          "start": 4800304,
+          "end": 4800371
+        }
+      ],
+      "unit": "Controls",
+      "dispatch": "named"
+    },
+    {
+      "method": "TDragImageList.ShowDragImage",
+      "cls": "TDragImageList",
+      "vmt": 4751544,
+      "width": 124,
+      "slot": "TDragImageList.ShowDragImage",
+      "va": 4800372,
+      "size": 23,
+      "native_chunks": [
+        {
+          "start": 4800372,
+          "end": 4800395
+        }
+      ],
+      "unit": "Controls",
+      "dispatch": "named"
+    },
+    {
+      "method": "TDragImageList.HideDragImage",
+      "cls": "TDragImageList",
+      "vmt": 4751544,
+      "width": 124,
+      "slot": "TDragImageList.HideDragImage",
+      "va": 4800396,
+      "size": 23,
+      "native_chunks": [
+        {
+          "start": 4800396,
+          "end": 4800419
+        }
+      ],
+      "unit": "Controls",
+      "dispatch": "named"
+    },
+    {
+      "method": "TStringSparseList.ReadData",
+      "cls": "TStringSparseList",
+      "vmt": 6223180,
+      "width": 32,
+      "slot": "TStringSparseList.ReadData",
+      "va": 6225004,
+      "size": 121,
+      "native_chunks": [
+        {
+          "start": 6225004,
+          "end": 6225125
+        }
+      ],
+      "unit": "Grids",
+      "dispatch": "named"
+    }
+  ],
+  "group_bindings": {
+    "ComCtrls:named": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4530912,
+        "kind": "installed",
+        "args": [
+          "ComCtrls.TTabSheet.GetTabIndex",
+          77,
+          "b5041a7c046d55d57a1b9a450f763da4c476c90c6ecfaf8d68c3dd18b733b314"
+        ]
+      },
+      {
+        "va": 4766516,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.GetText",
+          47,
+          "744f83111d91df07c77eb856a0f84879e18a4c3ef4b0d267e33b31a2c24fa67e"
+        ]
+      }
+    ],
+    "ComCtrls:rtti": [
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4383888,
+        "kind": "installed",
+        "args": [
+          "Classes.TComponent.FreeNotification",
+          81,
+          "1826070a27d2247ddc9e25019a39c6774bacc69757c8a745995a553d8254fe3a"
+        ]
+      },
+      {
+        "va": 4530912,
+        "kind": "installed",
+        "args": [
+          "ComCtrls.TTabSheet.GetTabIndex",
+          77,
+          "b5041a7c046d55d57a1b9a450f763da4c476c90c6ecfaf8d68c3dd18b733b314"
+        ]
+      },
+      {
+        "va": 4532404,
+        "kind": "installed",
+        "args": [
+          "ComCtrls.TPageControl.ChangeActivePage",
+          262,
+          "68f668630e83f78064830d5bcb3d73a46a36dddf9a1da298c90b3f415ca4a44b"
+        ]
+      },
+      {
+        "va": 4536972,
+        "kind": "installed",
+        "args": [
+          "ComCtrls.TTrackBar.UpdateSelection",
+          98,
+          "d8420459492c627bc7422f4391b01df95fc7e0f405fbac685d9681e3d4682f86"
+        ]
+      },
+      {
+        "va": 4782276,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.RecreateWnd",
+          24,
+          "0072de4a847e45c3ca013b8e05049a0494ebbc7aa619f714a7cdf6b6c0d99784"
+        ]
+      }
+    ],
+    "Controls:named": [
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4224540,
+        "kind": "installed",
+        "args": [
+          "System.@IntfClear",
+          21,
+          "99f30432fbf1a3fad034a00fc31608465ef0638a76f9fe049f1c03ded1a31578"
+        ]
+      },
+      {
+        "va": 4224564,
+        "kind": "installed",
+        "args": [
+          "System.@IntfCopy",
+          44,
+          "d08f63c987ec3530120740879a59da11c6785fa03f4f7c535503269c8341a0a0"
+        ]
+      },
+      {
+        "va": 4434652,
+        "kind": "import_thunk",
+        "args": [
+          "CommCtrl.ImageList_DragLeave",
+          "comctl32.dll",
+          "ImageList_DragLeave"
+        ]
+      },
+      {
+        "va": 4434660,
+        "kind": "import_thunk",
+        "args": [
+          "CommCtrl.ImageList_DragMove",
+          "comctl32.dll",
+          "ImageList_DragMove"
+        ]
+      },
+      {
+        "va": 4434676,
+        "kind": "import_thunk",
+        "args": [
+          "CommCtrl.ImageList_DragShowNolock",
+          "comctl32.dll",
+          "ImageList_DragShowNolock"
+        ]
+      },
+      {
+        "va": 4711072,
+        "kind": "installed",
+        "args": [
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ]
+      },
+      {
+        "va": 4799640,
+        "kind": "installed",
+        "args": [
+          "Controls.ClientToWindow",
+          64,
+          "ea5f8a52a131f97f9aa759110b8859cf206add21d37d65a024e091efa735156b"
+        ]
+      }
+    ],
+    "Dialogs:named": [
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4453548,
+        "kind": "installed",
+        "args": [
+          "Dialogs.TOpenDialog.GetFileNames",
+          183,
+          "9d0e3d5b5afadeb5747682ef8c1a53bd109bdb0a0c85ae8bb34a4dd848b56f8b"
+        ]
+      }
+    ],
+    "Dialogs:rtti": [
+      {
+        "va": 4216512,
+        "kind": "installed",
+        "args": [
+          "System.@LStrLen",
+          8,
+          "99d7e25e4a5e9ebfb91e85f92ec577ca925299bb3358b56c22ed6b662ed0c303"
+        ]
+      },
+      {
+        "va": 4217024,
+        "kind": "historical",
+        "args": [
+          "System.@LStrToPChar",
+          "decomp/experiments/regex-62/build.py"
+        ]
+      },
+      {
+        "va": 4217120,
+        "kind": "installed",
+        "args": [
+          "System.@LStrCopy",
+          63,
+          "b1cbe5d0b6488321aa9d6581470e9d447909c80021bfb6f949475288582d6501"
+        ]
+      },
+      {
+        "va": 4249332,
+        "kind": "installed",
+        "args": [
+          "SysUtils.StrLCopy",
+          49,
+          "de2fdc44780d6d8fd825a6bf88f7527c0489ac857b0f8609cd1f74e934303661"
+        ]
+      },
+      {
+        "va": 4266656,
+        "kind": "installed",
+        "args": [
+          "SysUtils.IsPathDelimiter",
+          51,
+          "f7d89662aa6e1195d24ddd538475632db20984f6369dd0c493492e2317bb05a8"
+        ]
+      },
+      {
+        "va": 4266708,
+        "kind": "installed",
+        "args": [
+          "SysUtils.IsDelimiter",
+          68,
+          "590375eb286dae88927978d1924ac26470cefcfa6099cda8bed0f2e62ef5eb33"
+        ]
+      }
+    ],
+    "ExtCtrls:rtti": [
+      {
+        "va": 4472624,
+        "kind": "installed",
+        "args": [
+          "ExtCtrls.TImage.PictureChanged",
+          291,
+          "968405c913bcc12c5988c618c367d4b89f08c38259df91c7c51d67c53b12ab83"
+        ]
+      }
+    ],
+    "Forms:named": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4216312,
+        "kind": "historical",
+        "args": [
+          "System.@LStrFromPChar",
+          "decomp/experiments/regex-62/build.py"
+        ]
+      },
+      {
+        "va": 4230188,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.LoadIcon",
+          "user32.dll",
+          "LoadIconA"
+        ]
+      },
+      {
+        "va": 4427296,
+        "kind": "installed",
+        "args": [
+          "Graphics.TIcon.GetHandle",
+          18,
+          "a3f092ab09f9c83761e239910b9c4e64cc076fe3e5931b03739777e0559ee005"
+        ]
+      }
+    ],
+    "Forms:rtti": [
+      {
+        "va": 4782276,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.RecreateWnd",
+          24,
+          "0072de4a847e45c3ca013b8e05049a0494ebbc7aa619f714a7cdf6b6c0d99784"
+        ]
+      }
+    ],
+    "Graphics:named": [
+      {
+        "va": 4393084,
+        "kind": "class_cell",
+        "args": [
+          "TBitmap",
+          60
+        ]
+      },
+      {
+        "va": 4410876,
+        "kind": "installed",
+        "args": [
+          "Graphics.TPicture.ForceType",
+          98,
+          "ade599ccb95ea5eb9850f6e0e668abccb483958df55c5f6af0c722a85e6efa91"
+        ]
+      }
+    ],
+    "Grids:named": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4366368,
+        "kind": "installed",
+        "args": [
+          "Classes.TReader.ReadInteger",
+          107,
+          "6d4c2db0f0f230006563fabc47bbbfde93af391eb6b6aceb12a30acf8b3fb543"
+        ]
+      },
+      {
+        "va": 4369776,
+        "kind": "installed",
+        "args": [
+          "Classes.TReader.ReadString",
+          186,
+          "7203f298ab2d5107e0bf132b8f075bb21eb85aaa5c0bfb44c408843d040a8eb9"
+        ]
+      }
+    ],
+    "StdCtrls:named": [
+      {
+        "va": 4765504,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.Changed",
+          14,
+          "1d23b4536690339f0937985147e26afe4aab366d8d6b2dcd703ecdef74c38d59"
+        ]
+      },
+      {
+        "va": 4771960,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.Click",
+          108,
+          "4179e85430b165407e9883596ad0a3b9b48a022729b7fa3049a7920aa297c588"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "methods": [
+    {
+      "va": 4226660,
+      "size": 94,
+      "symbol": "Types.IntersectRect",
+      "unit": "Types",
+      "method": "IntersectRect",
+      "source_directory": "pascal-win32-value-helpers",
+      "native_sha256": "0fc1ad143c29af96038b3adcad6ef000e1bcb5fc8d7f27baa5ba86fdf20566b9",
+      "native_chunks": [
+        {
+          "start": 4226660,
+          "end": 4226754
+        }
+      ],
+      "observation": 395,
+      "terminals": [
+        "Types.IsRectEmpty",
+        "System.@FillChar"
+      ]
+    },
+    {
+      "va": 4226756,
+      "size": 111,
+      "symbol": "Types.UnionRect",
+      "unit": "Types",
+      "method": "UnionRect",
+      "source_directory": "pascal-win32-value-helpers",
+      "native_sha256": "525d5271b1de5635ec5ec727cefd8392f34a682e9af2c000708ede1451cbd375",
+      "native_chunks": [
+        {
+          "start": 4226756,
+          "end": 4226867
+        }
+      ],
+      "observation": 396,
+      "terminals": [
+        "Types.IsRectEmpty",
+        "System.@FillChar"
+      ]
+    },
+    {
+      "va": 4226944,
+      "size": 41,
+      "symbol": "Types.CenterPoint",
+      "unit": "Types",
+      "method": "CenterPoint",
+      "source_directory": "pascal-win32-value-helpers",
+      "native_sha256": "ff45540594e00e52cc9faa30496dc979062f233f3f93cb5ff175e1fbd40692ec",
+      "native_chunks": [],
+      "observation": 400,
+      "terminals": [],
+      "entry_ownership": {
+        "next_entry": 401,
+        "caller": [
+          3293,
+          4561453,
+          4561410
+        ],
+        "embedded": [
+          401,
+          4227034,
+          4227007
+        ]
+      }
+    },
+    {
+      "va": 4231052,
+      "size": 13,
+      "symbol": "Windows.Failed",
+      "unit": "Windows",
+      "method": "Failed",
+      "source_directory": "pascal-win32-value-helpers",
+      "native_sha256": "fa9c250c3e71a7514dfeab44cbc179a0b33d0ac384cd3d5ea1935493f5a2d12b",
+      "native_chunks": [
+        {
+          "start": 4231052,
+          "end": 4231065
+        }
+      ],
+      "observation": 866,
+      "terminals": []
+    },
+    {
+      "va": 4231196,
+      "size": 87,
+      "symbol": "Windows.CreateWindowEx",
+      "unit": "Windows",
+      "method": "CreateWindowEx",
+      "source_directory": "pascal-win32-value-helpers",
+      "native_sha256": "78d901ef26f8ad1cbe8e2c50149bb8bfa1e30dad9bf4b7260154684f7dccef43",
+      "native_chunks": [
+        {
+          "start": 4231196,
+          "end": 4231283
+        }
+      ],
+      "observation": 878,
+      "terminals": [
+        "System.Get8087CW",
+        "System.Set8087CW",
+        "Windows._CreateWindowEx"
+      ]
+    },
+    {
+      "va": 4231460,
+      "size": 154,
+      "symbol": "Windows.HwndMSWheel",
+      "unit": "Windows",
+      "method": "HwndMSWheel",
+      "source_directory": "pascal-win32-value-helpers",
+      "native_sha256": "b00bc4a3c7a02c227bbf2bcf4ad4a6c5d7dd5210c112d234a96895e5fab0f5c5",
+      "native_chunks": [
+        {
+          "start": 4231460,
+          "end": 4231614
+        }
+      ],
+      "observation": 881,
+      "terminals": [
+        "Windows.FindWindow",
+        "Windows.RegisterWindowMessage",
+        "Windows.SendMessage"
+      ]
+    },
+    {
+      "va": 4434964,
+      "size": 57,
+      "symbol": "CommCtrl.ListView_GetItemRect",
+      "unit": "CommCtrl",
+      "method": "ListView_GetItemRect",
+      "source_directory": "pascal-commctrl-listview",
+      "native_sha256": "d7495155e9ff9f59eeac4536842a5a208102842bbe79fc42331edd3a063b2b54",
+      "native_chunks": [],
+      "observation": 2459,
+      "terminals": [
+        "Windows.SendMessage"
+      ],
+      "entry_ownership": {
+        "next_entry": 2460,
+        "caller": [
+          3166,
+          4543516,
+          4543507
+        ]
+      }
+    },
+    {
+      "va": 4435332,
+      "size": 23,
+      "symbol": "CommCtrl.ListView_GetViewRect",
+      "unit": "ListViewQueryCompatibility",
+      "method": "ListView_GetViewRect",
+      "source_directory": "pascal-win32-geometry-and-query",
+      "native_sha256": "14ef05c6b33e26fc8294800ae7f57f7611d5fb99f2953b99babd3f3584668bc7",
+      "native_chunks": [],
+      "observation": 2473,
+      "terminals": [
+        "Windows.SendMessage"
+      ],
+      "entry_ownership": {
+        "next_entry": 2474,
+        "caller": [
+          3260,
+          4557087,
+          4557079
+        ],
+        "embedded": [
+          2474,
+          4435388,
+          4435372
+        ]
+      },
+      "compiled_symbol": "ListViewQueryCompatibility.ListView_GetViewRect"
+    },
+    {
+      "va": 4435636,
+      "size": 16,
+      "symbol": "CommCtrl.ListView_GetHoverTime",
+      "unit": "ListViewQueryCompatibility",
+      "method": "ListView_GetHoverTime",
+      "source_directory": "pascal-win32-geometry-and-query",
+      "native_sha256": "aac09a7d9638910d583e8dce9de02ef5d9623f56cb0ab07c0e484e33937497e2",
+      "native_chunks": [
+        {
+          "start": 4435636,
+          "end": 4435652
+        }
+      ],
+      "observation": 2483,
+      "terminals": [
+        "Windows.SendMessage"
+      ],
+      "compiled_symbol": "ListViewQueryCompatibility.ListView_GetHoverTime",
+      "protocol_caller": [
+        3238,
+        4552049,
+        4552042
+      ]
+    }
+  ],
+  "claim": "Complete Delphi geometry and Win32 queries, including three independently corroborated off-index owners."
+}

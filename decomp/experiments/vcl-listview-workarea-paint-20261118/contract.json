@@ -1,0 +1,121 @@
+{
+  "module": "vcl-listview-workarea-paint",
+  "claim": "Editable Delphi ListView work-area drawing and TCanvas rectangle overload.",
+  "methods": [
+    {
+      "va": 4401244,
+      "size": 65,
+      "symbol": "Graphics.TCanvas.Rectangle",
+      "unit": "Graphics",
+      "cls": "TCanvas",
+      "method": "TCanvas.Rectangle",
+      "vmt": 4391532,
+      "width": 88,
+      "dispatch": "named",
+      "native_chunks": [
+        {
+          "start": 4401244,
+          "end": 4401309
+        }
+      ],
+      "observation": 2112,
+      "dependencies": [
+        [
+          4228804,
+          "Windows.Rectangle"
+        ],
+        [
+          4402472,
+          "Graphics.TCanvas.RequiredState"
+        ]
+      ]
+    },
+    {
+      "va": 4560480,
+      "size": 357,
+      "symbol": "ComCtrls.TCustomListView.DrawWorkAreas",
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.DrawWorkAreas",
+      "vmt": 4516916,
+      "width": 888,
+      "dispatch": "named",
+      "native_chunks": [],
+      "observation": 3287,
+      "dependencies": [
+        [
+          4214044,
+          "System.@HandleFinally"
+        ],
+        [
+          4215844,
+          "System.@LStrArrayClr"
+        ],
+        [
+          4226892,
+          "Types.OffsetRect"
+        ],
+        [
+          4349404,
+          "Classes.TCollection.GetCount"
+        ],
+        [
+          4397132,
+          "Graphics.TFont.SetColor"
+        ],
+        [
+          4398392,
+          "Graphics.TPen.SetColor"
+        ],
+        [
+          4398644,
+          "Graphics.TPen.SetStyle"
+        ],
+        [
+          4399444,
+          "Graphics.TBrush.SetStyle"
+        ],
+        [
+          4401244,
+          "Graphics.TCanvas.Rectangle"
+        ],
+        [
+          4401440,
+          "Graphics.TCanvas.TextOut"
+        ],
+        [
+          4541124,
+          "ComCtrls.TWorkAreas.GetItem"
+        ],
+        [
+          4557064,
+          "ComCtrls.TCustomListView.GetViewOrigin"
+        ]
+      ]
+    },
+    {
+      "va": 4560840,
+      "size": 38,
+      "symbol": "ComCtrls.TCustomListView.WMPaint",
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.WMPaint",
+      "vmt": 4516916,
+      "width": 888,
+      "dispatch": "dmt",
+      "native_chunks": [],
+      "observation": 3288,
+      "dependencies": [
+        [
+          4560480,
+          "ComCtrls.TCustomListView.DrawWorkAreas"
+        ],
+        [
+          4785332,
+          "Controls.TWinControl.WMPaint"
+        ]
+      ],
+      "selector": 15
+    }
+  ]
+}

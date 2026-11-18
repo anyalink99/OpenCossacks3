@@ -1,0 +1,359 @@
+{
+  "module": "commctrl-listview-methods",
+  "source_directory": "pascal-commctrl-listview",
+  "unit": "CommCtrl",
+  "methods": [
+    {
+      "method": "ListView_SetBkColor",
+      "symbol": "CommCtrl.ListView_SetBkColor",
+      "va": 4434724,
+      "size": 23,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4434724,
+          "end": 4434747
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetImageList",
+      "symbol": "CommCtrl.ListView_SetImageList",
+      "va": 4434748,
+      "size": 26,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4434748,
+          "end": 4434774
+        }
+      ]
+    },
+    {
+      "method": "ListView_GetItemCount",
+      "symbol": "CommCtrl.ListView_GetItemCount",
+      "va": 4434776,
+      "size": 16,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4434776,
+          "end": 4434792
+        }
+      ]
+    },
+    {
+      "method": "ListView_GetItem",
+      "symbol": "CommCtrl.ListView_GetItem",
+      "va": 4434796,
+      "size": 23,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4434796,
+          "end": 4434819
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetItem",
+      "symbol": "CommCtrl.ListView_SetItem",
+      "va": 4434820,
+      "size": 23,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4434820,
+          "end": 4434843
+        }
+      ]
+    },
+    {
+      "method": "ListView_DeleteAllItems",
+      "symbol": "CommCtrl.ListView_DeleteAllItems",
+      "va": 4434892,
+      "size": 20,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4434892,
+          "end": 4434912
+        }
+      ]
+    },
+    {
+      "method": "ListView_FindItem",
+      "symbol": "CommCtrl.ListView_FindItem",
+      "va": 4434948,
+      "size": 14,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4434948,
+          "end": 4434962
+        }
+      ]
+    },
+    {
+      "method": "ListView_HitTest",
+      "symbol": "CommCtrl.ListView_HitTest",
+      "va": 4435024,
+      "size": 15,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435024,
+          "end": 4435039
+        }
+      ]
+    },
+    {
+      "method": "ListView_RedrawItems",
+      "symbol": "CommCtrl.ListView_RedrawItems",
+      "va": 4435040,
+      "size": 26,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435040,
+          "end": 4435066
+        }
+      ]
+    },
+    {
+      "method": "ListView_Arrange",
+      "symbol": "CommCtrl.ListView_Arrange",
+      "va": 4435068,
+      "size": 23,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435068,
+          "end": 4435091
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetColumn",
+      "symbol": "CommCtrl.ListView_SetColumn",
+      "va": 4435112,
+      "size": 26,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435112,
+          "end": 4435138
+        }
+      ]
+    },
+    {
+      "method": "ListView_InsertColumn",
+      "symbol": "CommCtrl.ListView_InsertColumn",
+      "va": 4435140,
+      "size": 14,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435140,
+          "end": 4435154
+        }
+      ]
+    },
+    {
+      "method": "ListView_GetColumnWidth",
+      "symbol": "CommCtrl.ListView_GetColumnWidth",
+      "va": 4435180,
+      "size": 23,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435180,
+          "end": 4435203
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetColumnWidth",
+      "symbol": "CommCtrl.ListView_SetColumnWidth",
+      "va": 4435204,
+      "size": 35,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435204,
+          "end": 4435239
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetTextColor",
+      "symbol": "CommCtrl.ListView_SetTextColor",
+      "va": 4435268,
+      "size": 23,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435268,
+          "end": 4435291
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetTextBkColor",
+      "symbol": "CommCtrl.ListView_SetTextBkColor",
+      "va": 4435292,
+      "size": 23,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435292,
+          "end": 4435315
+        }
+      ]
+    },
+    {
+      "method": "ListView_GetTopIndex",
+      "symbol": "CommCtrl.ListView_GetTopIndex",
+      "va": 4435316,
+      "size": 16,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435316,
+          "end": 4435332
+        }
+      ]
+    },
+    {
+      "method": "ListView_Update",
+      "symbol": "CommCtrl.ListView_Update",
+      "va": 4435356,
+      "size": 32,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435356,
+          "end": 4435388
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetItemState",
+      "symbol": "CommCtrl.ListView_SetItemState",
+      "va": 4435388,
+      "size": 45,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435388,
+          "end": 4435433
+        }
+      ]
+    },
+    {
+      "method": "ListView_GetCheckState",
+      "symbol": "CommCtrl.ListView_GetCheckState",
+      "va": 4435452,
+      "size": 30,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435452,
+          "end": 4435482
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetCheckState",
+      "symbol": "CommCtrl.ListView_SetCheckState",
+      "va": 4435484,
+      "size": 41,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435484,
+          "end": 4435525
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetItemText",
+      "symbol": "CommCtrl.ListView_SetItemText",
+      "va": 4435528,
+      "size": 45,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435528,
+          "end": 4435573
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetItemCount",
+      "symbol": "CommCtrl.ListView_SetItemCount",
+      "va": 4435576,
+      "size": 15,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435576,
+          "end": 4435591
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetItemCountEx",
+      "symbol": "CommCtrl.ListView_SetItemCountEx",
+      "va": 4435592,
+      "size": 14,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435592,
+          "end": 4435606
+        }
+      ]
+    },
+    {
+      "method": "ListView_SortItems",
+      "symbol": "CommCtrl.ListView_SortItems",
+      "va": 4435608,
+      "size": 26,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435608,
+          "end": 4435634
+        }
+      ]
+    },
+    {
+      "method": "ListView_SetExtendedListViewStyle",
+      "symbol": "CommCtrl.ListView_SetExtendedListViewStyle",
+      "va": 4435652,
+      "size": 23,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435652,
+          "end": 4435675
+        }
+      ]
+    },
+    {
+      "method": "ListView_GetColumnOrderArray",
+      "symbol": "CommCtrl.ListView_GetColumnOrderArray",
+      "va": 4435704,
+      "size": 26,
+      "unit": "CommCtrl",
+      "native_chunks": [
+        {
+          "start": 4435704,
+          "end": 4435730
+        }
+      ]
+    }
+  ],
+  "claim": "Original Delphi ListView message wrappers for item, column and display state"
+}

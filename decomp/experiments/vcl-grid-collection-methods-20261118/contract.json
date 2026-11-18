@@ -1,0 +1,316 @@
+{
+  "module": "vcl-grid-collection-methods",
+  "unit": "Grids",
+  "claim": "VCL grid editing, cell callbacks and sparse string collection",
+  "methods": [
+    {
+      "method": "TInplaceEdit.UpdateContents",
+      "cls": "TInplaceEdit",
+      "vmt": 6191112,
+      "width": 584,
+      "slot": 256,
+      "va": 6200164,
+      "size": 186,
+      "native_chunks": [
+        {
+          "start": 6200164,
+          "end": 6200350
+        }
+      ]
+    },
+    {
+      "method": "TCustomGrid.DeleteRow",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": 228,
+      "va": 6222008,
+      "size": 33,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomDrawGrid.SelectCell",
+      "cls": "TCustomDrawGrid",
+      "vmt": 6193096,
+      "width": 728,
+      "slot": 220,
+      "va": 6222544,
+      "size": 46,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringSparseList.Destroy",
+      "cls": "TStringSparseList",
+      "vmt": 6223180,
+      "width": 32,
+      "slot": -4,
+      "va": 6224956,
+      "size": 48,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringSparseList.Get",
+      "cls": "TStringSparseList",
+      "vmt": 6223180,
+      "width": 32,
+      "slot": 12,
+      "va": 6225292,
+      "size": 48,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringSparseList.GetObject",
+      "cls": "TStringSparseList",
+      "vmt": 6223180,
+      "width": 32,
+      "slot": 24,
+      "va": 6225348,
+      "size": 30,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringSparseList.Exchange",
+      "cls": "TStringSparseList",
+      "vmt": 6223180,
+      "width": 32,
+      "slot": 76,
+      "va": 6225616,
+      "size": 9,
+      "native_chunks": [
+        {
+          "start": 6225616,
+          "end": 6225625
+        }
+      ]
+    },
+    {
+      "method": "TStringGridStrings.Get",
+      "cls": "TStringGridStrings",
+      "vmt": 6196124,
+      "width": 24,
+      "slot": 12,
+      "va": 6226504,
+      "size": 62,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringGridStrings.GetCount",
+      "cls": "TStringGridStrings",
+      "vmt": 6196124,
+      "width": 24,
+      "slot": 20,
+      "va": 6226568,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringGridStrings.GetObject",
+      "cls": "TStringGridStrings",
+      "vmt": 6196124,
+      "width": 24,
+      "slot": 24,
+      "va": 6226604,
+      "size": 51,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringGridStrings.Put",
+      "cls": "TStringGridStrings",
+      "vmt": 6196124,
+      "width": 24,
+      "slot": 32,
+      "va": 6226732,
+      "size": 47,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringGrid.DrawCell",
+      "cls": "TStringGrid",
+      "vmt": 6196392,
+      "width": 748,
+      "slot": 216,
+      "va": 6227456,
+      "size": 156,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4213052,
+      "kind": "historical",
+      "args": [
+        "System.@ClassDestroy",
+        "decomp/experiments/3ds-payload-48/build.py"
+      ]
+    },
+    {
+      "va": 4213076,
+      "kind": "installed",
+      "args": [
+        "System.@BeforeDestruction",
+        15,
+        "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+      ]
+    },
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215808,
+      "kind": "installed",
+      "args": [
+        "System.@LStrClr",
+        35,
+        "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+      ]
+    },
+    {
+      "va": 4215844,
+      "kind": "installed",
+      "args": [
+        "System.@LStrArrayClr",
+        47,
+        "6f79ea2a4747eb11b899942ea243e3fde22892adda2894c4cc41e0d437260c18"
+      ]
+    },
+    {
+      "va": 4215892,
+      "kind": "installed",
+      "args": [
+        "System.@LStrAsg",
+        67,
+        "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+      ]
+    },
+    {
+      "va": 4401580,
+      "kind": "installed",
+      "args": [
+        "Graphics.TCanvas.TextRect",
+        153,
+        "0cc14a1a72d49cfe906c748ca0c7b33dca89e4711ba52da6a7ccc06797d1cbfd"
+      ]
+    },
+    {
+      "va": 6184012,
+      "kind": "installed",
+      "args": [
+        "Mask.TCustomMaskEdit.SetText",
+        259,
+        "4e99890acdd13fb81d960ac4183e9e1dead18381b87dc0b0eb05eb1763b432c7"
+      ]
+    },
+    {
+      "va": 6184768,
+      "kind": "installed",
+      "args": [
+        "Mask.TCustomMaskEdit.SetEditMask",
+        201,
+        "13885ecd75e88b400fcf578df48e86c713b9c47a54299606d0c5f0ba0cbbb079"
+      ]
+    },
+    {
+      "va": 6184980,
+      "kind": "installed",
+      "args": [
+        "Mask.TCustomMaskEdit.SetMaxLength",
+        45,
+        "54decf52b4bb27e0c08a554720cb4fd3531d99babdfe96467fbda6d70b2b370c"
+      ]
+    },
+    {
+      "va": 6202656,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.MoveRow",
+        129,
+        "6637dd61a2053d7c14b96a1dc8526b2f1eaf5b05991cb216b8bd24808563d8a8"
+      ]
+    },
+    {
+      "va": 6219600,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.SetRowCount",
+        60,
+        "7c75d8d326496d1d249a1179eb25d496b1913e1e86d181f879a4e43d2ccc3b28"
+      ]
+    },
+    {
+      "va": 6222636,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomDrawGrid.DrawCell",
+        158,
+        "3e66a1b363d12e6027899efbbdfec17170c230adf4006fbf968e232dc0284179"
+      ]
+    },
+    {
+      "va": 6224324,
+      "kind": "installed",
+      "args": [
+        "Grids.TSparseList.Exchange",
+        57,
+        "a8e92f6d4dfce6f71ab4a00a839b816c024efd860c9bc3a0ce0fdff64af0e712"
+      ]
+    },
+    {
+      "va": 6224396,
+      "kind": "installed",
+      "args": [
+        "Grids.TSparseList.Get",
+        105,
+        "fc2cda72399bff54b0c079f1df6556d03290914245756ed7c3dee80253c596de"
+      ]
+    },
+    {
+      "va": 6226040,
+      "kind": "installed",
+      "args": [
+        "Grids.TStringGridStrings.CalcXY",
+        64,
+        "1d6afbcf1657964314423dfb60bda098ba0b7096a623891edac1eaa514d903af"
+      ]
+    },
+    {
+      "va": 6228060,
+      "kind": "installed",
+      "args": [
+        "Grids.TStringGrid.GetCells",
+        65,
+        "8a4f2215a5bf88220038875194cb46d5fa5f41ae20e1cf408efc44df6b0a2310"
+      ]
+    },
+    {
+      "va": 6228128,
+      "kind": "installed",
+      "args": [
+        "Grids.TStringGrid.GetObjects",
+        41,
+        "e9688b9c87658ab471a829a5ce98b6dc4b6d108e98f6e74f415b6b180190c8d4"
+      ]
+    },
+    {
+      "va": 6228180,
+      "kind": "installed",
+      "args": [
+        "Grids.TStringGrid.SetCells",
+        77,
+        "15694b0138efec1af6497e45e35dae5d25ad016db0c713d61b4c612f1bc6e245"
+      ]
+    }
+  ]
+}

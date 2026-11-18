@@ -1,0 +1,466 @@
+{
+  "module": "vcl-common-controls-methods",
+  "unit": "ComCtrls",
+  "claim": "Common control action consumers, collection operations and member lifecycles",
+  "methods": [
+    {
+      "method": "TTabSheet.Destroy",
+      "cls": "TTabSheet",
+      "vmt": 4507500,
+      "width": 552,
+      "slot": -4,
+      "va": 4530744,
+      "size": 76,
+      "native_chunks": []
+    },
+    {
+      "method": "TTabSheet.CreateParams",
+      "cls": "TTabSheet",
+      "vmt": 4507500,
+      "width": 552,
+      "slot": 152,
+      "va": 4530992,
+      "size": 27,
+      "native_chunks": []
+    },
+    {
+      "method": "TTabSheet.ReadState",
+      "cls": "TTabSheet",
+      "vmt": 4507500,
+      "width": 552,
+      "slot": 20,
+      "va": 4531020,
+      "size": 49,
+      "native_chunks": [
+        {
+          "start": 4531020,
+          "end": 4531069
+        }
+      ]
+    },
+    {
+      "method": "TPageControl.Destroy",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": -4,
+      "va": 4532124,
+      "size": 94,
+      "native_chunks": []
+    },
+    {
+      "method": "TListColumn.GetDisplayName",
+      "cls": "TListColumn",
+      "vmt": 4515336,
+      "width": 48,
+      "slot": 12,
+      "va": 4540352,
+      "size": 33,
+      "native_chunks": []
+    },
+    {
+      "method": "TSubItems.Add",
+      "cls": "TSubItems",
+      "vmt": 4541220,
+      "width": 56,
+      "slot": 56,
+      "va": 4541544,
+      "size": 39,
+      "native_chunks": []
+    },
+    {
+      "method": "TSubItems.Delete",
+      "cls": "TSubItems",
+      "vmt": 4541220,
+      "width": 56,
+      "slot": 72,
+      "va": 4541644,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TListItems.Assign",
+      "cls": "TListItems",
+      "vmt": 4516120,
+      "width": 16,
+      "slot": 8,
+      "va": 4544604,
+      "size": 94,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolButton.SetAutoSize",
+      "cls": "TToolButton",
+      "vmt": 4518096,
+      "width": 392,
+      "slot": 92,
+      "va": 4564024,
+      "size": 86,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolButton.AssignTo",
+      "cls": "TToolButton",
+      "vmt": 4518096,
+      "width": 392,
+      "slot": 0,
+      "va": 4565568,
+      "size": 65,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.Destroy",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": -4,
+      "va": 4566168,
+      "size": 177,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.IsCustomDrawn",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 220,
+      "va": 4579872,
+      "size": 145,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.CustomDraw",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 204,
+      "va": 4580020,
+      "size": 85,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.CustomDrawButton",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 208,
+      "va": 4580108,
+      "size": 116,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.DoQueryDelete",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 216,
+      "va": 4583700,
+      "size": 41,
+      "native_chunks": []
+    },
+    {
+      "method": "TToolBar.DoQueryInsert",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 212,
+      "va": 4583744,
+      "size": 41,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212084,
+      "kind": "installed",
+      "args": [
+        "System.TObject.Free",
+        12,
+        "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+      ]
+    },
+    {
+      "va": 4212492,
+      "kind": "installed",
+      "args": [
+        "System.@IsClass",
+        33,
+        "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+      ]
+    },
+    {
+      "va": 4213052,
+      "kind": "historical",
+      "args": [
+        "System.@ClassDestroy",
+        "decomp/experiments/3ds-payload-48/build.py"
+      ]
+    },
+    {
+      "va": 4213076,
+      "kind": "installed",
+      "args": [
+        "System.@BeforeDestruction",
+        15,
+        "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+      ]
+    },
+    {
+      "va": 4215892,
+      "kind": "installed",
+      "args": [
+        "System.@LStrAsg",
+        67,
+        "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+      ]
+    },
+    {
+      "va": 4344740,
+      "kind": "installed",
+      "args": [
+        "Classes.TList.Add",
+        51,
+        "e984e076321ab4ca47f0989ea3f9bfefc0266e2a7ddafd07dbbaf092c2b1ae3e"
+      ]
+    },
+    {
+      "va": 4344816,
+      "kind": "installed",
+      "args": [
+        "Classes.TList.Delete",
+        96,
+        "da3d9596bff6f88ac945dd09d93e17a2dd1439784e07a278809be7495389d2da"
+      ]
+    },
+    {
+      "va": 4345168,
+      "kind": "installed",
+      "args": [
+        "Classes.TList.Get",
+        39,
+        "2675b84a878b44b8c33ac45c20c22a22f11563b7376513ddd2a31a41b1d21ed1"
+      ]
+    },
+    {
+      "va": 4347544,
+      "kind": "installed",
+      "args": [
+        "Classes.TPersistent.Assign",
+        18,
+        "bac78d022ac77a1468e045d4a455591f94136cb218ab077eda07bfc742c33a67"
+      ]
+    },
+    {
+      "va": 4348564,
+      "kind": "installed",
+      "args": [
+        "Classes.TCollectionItem.GetDisplayName",
+        39,
+        "aef8e1c0442dbb600404b62407cae0b0ec7f250080e265ee374c4d6d03d1943a"
+      ]
+    },
+    {
+      "va": 4355668,
+      "kind": "installed",
+      "args": [
+        "Classes.TStringList.Add",
+        10,
+        "eab65818ba1172d2e562a87d44ea56ff0362041b56252216fcc88b4cf7a51c18"
+      ]
+    },
+    {
+      "va": 4355900,
+      "kind": "vmt_slot",
+      "args": [
+        "TStringList",
+        72,
+        48
+      ]
+    },
+    {
+      "va": 4508920,
+      "kind": "class_cell",
+      "args": [
+        "TPageControl",
+        636
+      ]
+    },
+    {
+      "va": 4516044,
+      "kind": "class_cell",
+      "args": [
+        "TListItems",
+        16
+      ]
+    },
+    {
+      "va": 4518020,
+      "kind": "class_cell",
+      "args": [
+        "TToolButton",
+        392
+      ]
+    },
+    {
+      "va": 4527332,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TCustomTabControl.Destroy",
+        81,
+        "dd364f0fa3763fd4f57f521a5205b4cc6cc286775830831cfafc99bc5681adc9"
+      ]
+    },
+    {
+      "va": 4531112,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TTabSheet.SetPageControl",
+        52,
+        "f791a3a9e2a4ca0ee37606b2c95147fadd8d318fe9c0204d681f8d33b8f3479d"
+      ]
+    },
+    {
+      "va": 4533604,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TPageControl.RemovePage",
+        79,
+        "7ea0b70fcba852ef47be54cc12832aaf95e11ea6e09dfe4979fa9d9f7bebaf54"
+      ]
+    },
+    {
+      "va": 4541852,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TSubItems.RefreshItem",
+        44,
+        "6915694079570f6b8ea68715d69850479beecea9c69223921f5e805b15372985"
+      ]
+    },
+    {
+      "va": 4542336,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItem.Update",
+        26,
+        "697f077b1865046046822614686a9198ed50e04a4cc053ee2a10d3a0b56c490b"
+      ]
+    },
+    {
+      "va": 4543740,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.Add",
+        11,
+        "05f798b21856059f2270e518b246212f856b3ea5bc063997f81fcc9f05c51ff4"
+      ]
+    },
+    {
+      "va": 4543832,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.GetCount",
+        33,
+        "74b19cd1b26dce934dbb1647cb5dcd0f425eb543f8db5e46a7dfc845b750e1db"
+      ]
+    },
+    {
+      "va": 4543880,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.GetItem",
+        127,
+        "9a748d25c77089df9cc1d4cdeef3af6aad6fd2e6d1cc1992688c9ace039a4617"
+      ]
+    },
+    {
+      "va": 4544076,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.Clear",
+        29,
+        "770ec452c0722c2e99505aa57a06a9bd43ba0ac9eb9806e929b82f1a367f6446"
+      ]
+    },
+    {
+      "va": 4571892,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TToolBar.RecreateButtons",
+        65,
+        "af6bcb94f24a5117fcc16963b04a5841c365d31dc4870e3e442309dd9d0ff985"
+      ]
+    },
+    {
+      "va": 4590492,
+      "kind": "installed",
+      "args": [
+        "Themes.ThemeServices",
+        30,
+        "a141bc21440cccbd416babf2e6c3dbd431e2aa7d025cc039f05f1e2c8dd47435"
+      ]
+    },
+    {
+      "va": 4650532,
+      "kind": "class_cell",
+      "args": [
+        "TCustomAction",
+        160
+      ]
+    },
+    {
+      "va": 4654096,
+      "kind": "installed",
+      "args": [
+        "ActnList.TCustomAction.SetChecked",
+        261,
+        "3b5ee082ebce6820ea787902c1fae277a7eb2b468ed135b0c18943cc58c3691c"
+      ]
+    },
+    {
+      "va": 4654944,
+      "kind": "installed",
+      "args": [
+        "ActnList.TCustomAction.SetImageIndex",
+        91,
+        "9f1fd6ada23f202f2f794af5848a96a729874347a53b0b3a4d3bdafce00e11d0"
+      ]
+    },
+    {
+      "va": 4774960,
+      "kind": "vmt_slot",
+      "args": [
+        "TImage",
+        0,
+        384
+      ]
+    },
+    {
+      "va": 4776308,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.Destroy",
+        205,
+        "94c6e3cc9d6eb9bfb75f1655811997e0a29f696f9f4bf42ccba418cb02919d21"
+      ]
+    },
+    {
+      "va": 4776728,
+      "kind": "vmt_slot",
+      "args": [
+        "TRedirectorWindow",
+        20,
+        528
+      ]
+    },
+    {
+      "va": 4780464,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CreateParams",
+        300,
+        "2b3ba9faa976b6f63c31114650019a9b39814a10dc9a59bd24bf4a68f7b48bd1"
+      ]
+    }
+  ]
+}

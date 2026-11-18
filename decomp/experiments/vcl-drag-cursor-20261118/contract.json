@@ -1,0 +1,88 @@
+{
+  "module": "vcl-drag-cursor",
+  "claim": "Editable drag cursor composition with two validated typed pointer cells.",
+  "methods": [
+    {
+      "va": 4799728,
+      "size": 204,
+      "method": "TDragImageList.CombineDragCursor",
+      "unit": "Controls",
+      "symbol": "Controls.TDragImageList.CombineDragCursor",
+      "source_directory": "pascal-vcl-142",
+      "native_bound": 4799932,
+      "native_chunks": [
+        {
+          "start": 4799728,
+          "end": 4799920
+        },
+        {
+          "start": 4799927,
+          "end": 4799932
+        }
+      ],
+      "observation": 5102,
+      "next_observation": 5103,
+      "next_symbol": "Controls.TDragImageList.SetDragImage",
+      "padding": "",
+      "dispatch": "named",
+      "native_sha256": "37f65104b2b6efba9be29338d4357d62d04c4156e9754029d0ef86e3d8206a7b",
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4434524,
+          "import_thunk",
+          "CommCtrl.ImageList_Create",
+          "comctl32.dll",
+          "ImageList_Create"
+        ],
+        [
+          4434532,
+          "import_thunk",
+          "CommCtrl.ImageList_Destroy",
+          "comctl32.dll",
+          "ImageList_Destroy"
+        ],
+        [
+          4434580,
+          "installed",
+          "CommCtrl.ImageList_AddIcon",
+          10,
+          "f4f6b25ce398e152e0417567082901506465125e8b10475e91e0eae334ee1f77"
+        ],
+        [
+          4434668,
+          "import_thunk",
+          "CommCtrl.ImageList_SetDragCursorImage",
+          "comctl32.dll",
+          "ImageList_SetDragCursorImage"
+        ],
+        [
+          4434684,
+          "import_thunk",
+          "CommCtrl.ImageList_GetDragImage",
+          "comctl32.dll",
+          "ImageList_GetDragImage"
+        ],
+        [
+          4695960,
+          "retained_cursor_lookup",
+          "Forms.TScreen.GetCursors"
+        ],
+        [
+          9420864,
+          "multimon_metrics_cell"
+        ],
+        [
+          9424220,
+          "screen_cell"
+        ]
+      ]
+    }
+  ]
+}

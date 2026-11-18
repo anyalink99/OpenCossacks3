@@ -1,0 +1,1268 @@
+{
+  "module": "synedit-source-methods",
+  "source_directory": "pascal-synedit78/upstream",
+  "claim": "SynEdit command processing, text storage, search, highlighting and control notifications",
+  "methods": [
+    {
+      "method": "TSynHighlighterList.Destroy",
+      "cls": "TSynHighlighterList",
+      "vmt": 9049744,
+      "width": 20,
+      "slot": -4,
+      "va": 9049848,
+      "size": 45,
+      "native_chunks": [],
+      "unit": "SynEditHighlighter",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynHighlighterAttributes.Changed",
+      "cls": "TSynHighlighterAttributes",
+      "vmt": 9049032,
+      "width": 40,
+      "slot": 12,
+      "va": 9050068,
+      "size": 20,
+      "native_chunks": [],
+      "unit": "SynEditHighlighter",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynCustomHighlighter.Destroy",
+      "cls": "TSynCustomHighlighter",
+      "vmt": 9049340,
+      "width": 104,
+      "slot": -4,
+      "va": 9053704,
+      "size": 60,
+      "native_chunks": [],
+      "unit": "SynEditHighlighter",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynCustomHighlighter.GetAttribute",
+      "cls": "TSynCustomHighlighter",
+      "vmt": 9049340,
+      "width": 104,
+      "slot": 52,
+      "va": 9054688,
+      "size": 43,
+      "native_chunks": [],
+      "unit": "SynEditHighlighter",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynCustomHighlighter.SetWordBreakChars",
+      "cls": "TSynCustomHighlighter",
+      "vmt": 9049340,
+      "width": 104,
+      "slot": 84,
+      "va": 9054816,
+      "size": 35,
+      "native_chunks": [],
+      "unit": "SynEditHighlighter",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynCustomHighlighter.SetDefaultFilter",
+      "cls": "TSynCustomHighlighter",
+      "vmt": 9049340,
+      "width": 104,
+      "slot": 76,
+      "va": 9055044,
+      "size": 76,
+      "native_chunks": [],
+      "unit": "SynEditHighlighter",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynSelectedColor.Assign",
+      "cls": "TSynSelectedColor",
+      "vmt": 9057928,
+      "width": 24,
+      "slot": 8,
+      "va": 9060564,
+      "size": 71,
+      "native_chunks": [],
+      "unit": "SynEditMiscClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynGutter.Assign",
+      "cls": "TSynGutter",
+      "vmt": 9058288,
+      "width": 84,
+      "slot": 8,
+      "va": 9060992,
+      "size": 190,
+      "native_chunks": [],
+      "unit": "SynEditMiscClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynBookMarkOpt.Assign",
+      "cls": "TSynBookMarkOpt",
+      "vmt": 9059216,
+      "width": 32,
+      "slot": 8,
+      "va": 9062220,
+      "size": 95,
+      "native_chunks": [],
+      "unit": "SynEditMiscClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynGlyph.Assign",
+      "cls": "TSynGlyph",
+      "vmt": 9059644,
+      "width": 32,
+      "slot": 8,
+      "va": 9062696,
+      "size": 89,
+      "native_chunks": [],
+      "unit": "SynEditMiscClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditFileWriter.Flush",
+      "cls": "TSynEditFileWriter",
+      "vmt": 9066336,
+      "width": 24,
+      "slot": 0,
+      "va": 9066464,
+      "size": 30,
+      "native_chunks": [],
+      "unit": "SynEditTextBuffer",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditStringList.Add",
+      "cls": "TSynEditStringList",
+      "vmt": 9065344,
+      "width": 96,
+      "slot": 56,
+      "va": 9067004,
+      "size": 60,
+      "native_chunks": [],
+      "unit": "SynEditTextBuffer",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditStringList.Get",
+      "cls": "TSynEditStringList",
+      "vmt": 9065344,
+      "width": 96,
+      "slot": 12,
+      "va": 9068204,
+      "size": 47,
+      "native_chunks": [],
+      "unit": "SynEditTextBuffer",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditStringList.GetObject",
+      "cls": "TSynEditStringList",
+      "vmt": 9065344,
+      "width": 96,
+      "slot": 24,
+      "va": 9068632,
+      "size": 23,
+      "native_chunks": [],
+      "unit": "SynEditTextBuffer",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditStringList.GetTextStr",
+      "cls": "TSynEditStringList",
+      "vmt": 9065344,
+      "width": 96,
+      "slot": 28,
+      "va": 9068680,
+      "size": 43,
+      "native_chunks": [],
+      "unit": "SynEditTextBuffer",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditStringList.Insert",
+      "cls": "TSynEditStringList",
+      "vmt": 9065344,
+      "width": 96,
+      "slot": 96,
+      "va": 9068768,
+      "size": 73,
+      "native_chunks": [],
+      "unit": "SynEditTextBuffer",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditStringList.Put",
+      "cls": "TSynEditStringList",
+      "vmt": 9065344,
+      "width": 96,
+      "slot": 32,
+      "va": 9070080,
+      "size": 127,
+      "native_chunks": [],
+      "unit": "SynEditTextBuffer",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditStringList.SetUpdateState",
+      "cls": "TSynEditStringList",
+      "vmt": 9065344,
+      "width": 96,
+      "slot": 48,
+      "va": 9070716,
+      "size": 43,
+      "native_chunks": [],
+      "unit": "SynEditTextBuffer",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditKeyStrokes.Assign",
+      "cls": "TSynEditKeyStrokes",
+      "vmt": 9072520,
+      "width": 28,
+      "slot": 8,
+      "va": 9075860,
+      "size": 103,
+      "native_chunks": [],
+      "unit": "SynEditKeyCmds",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.LinesChanged",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 216,
+      "va": 9097360,
+      "size": 175,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.SetName",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 24,
+      "va": 9113232,
+      "size": 153,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.WMGetDlgCode",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 135,
+      "va": 9119168,
+      "size": 58,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomSynEdit.WMSetFocus",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 7,
+      "va": 9119964,
+      "size": 59,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomSynEdit.WndProc",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 116,
+      "va": 9128768,
+      "size": 31,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.CommandProcessor",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 296,
+      "va": 9131992,
+      "size": 149,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.DoOnCommandProcessed",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 256,
+      "va": 9141904,
+      "size": 55,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.WMSetCursor",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 32,
+      "va": 9144652,
+      "size": 56,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomSynEdit.CreateWnd",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 160,
+      "va": 9153728,
+      "size": 49,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.DestroyWnd",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 176,
+      "va": 9153780,
+      "size": 42,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.DoOnSpecialLineColors",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 288,
+      "va": 9156284,
+      "size": 55,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.SetReadOnly",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 244,
+      "va": 9156564,
+      "size": 27,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.FindMatchingBracket",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 300,
+      "va": 9156596,
+      "size": 34,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.GetMatchingBracket",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 304,
+      "va": 9156632,
+      "size": 37,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.NotifyHookedCommandHandlers",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 220,
+      "va": 9157848,
+      "size": 120,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.DoOnClearBookmark",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 252,
+      "va": 9157968,
+      "size": 31,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.DoOnPlaceMark",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 276,
+      "va": 9158316,
+      "size": 31,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.NextWordPos",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 316,
+      "va": 9159792,
+      "size": 37,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.WordStart",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 324,
+      "va": 9159832,
+      "size": 37,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.WordEnd",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 332,
+      "va": 9159872,
+      "size": 37,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomSynEdit.PrevWordPos",
+      "cls": "TCustomSynEdit",
+      "vmt": 9085860,
+      "width": 1080,
+      "slot": 340,
+      "va": 9159912,
+      "size": 37,
+      "native_chunks": [],
+      "unit": "SynEdit",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynPasSyn.SetLine",
+      "cls": "TSynPasSyn",
+      "vmt": 9163468,
+      "width": 3780,
+      "slot": 128,
+      "va": 9172252,
+      "size": 98,
+      "native_chunks": [],
+      "unit": "SynHighlighterPas",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynPasSyn.Next",
+      "cls": "TSynPasSyn",
+      "vmt": 9163468,
+      "width": 3780,
+      "slot": 124,
+      "va": 9173712,
+      "size": 80,
+      "native_chunks": [],
+      "unit": "SynHighlighterPas",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditSearch.GetResult",
+      "cls": "TSynEditSearch",
+      "vmt": 9176472,
+      "width": 1636,
+      "slot": 60,
+      "va": 9176820,
+      "size": 39,
+      "native_chunks": [],
+      "unit": "SynEditSearch",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditSearch.Destroy",
+      "cls": "TSynEditSearch",
+      "vmt": 9176472,
+      "width": 1636,
+      "slot": -4,
+      "va": 9177440,
+      "size": 48,
+      "native_chunks": [],
+      "unit": "SynEditSearch",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditSearch.SetPattern",
+      "cls": "TSynEditSearch",
+      "vmt": 9176472,
+      "width": 1636,
+      "slot": 52,
+      "va": 9177488,
+      "size": 52,
+      "native_chunks": [],
+      "unit": "SynEditSearch",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TSynEditSearch.FindAll",
+      "cls": "TSynEditSearch",
+      "vmt": 9176472,
+      "width": 1636,
+      "slot": 72,
+      "va": 9177576,
+      "size": 68,
+      "native_chunks": [],
+      "unit": "SynEditSearch",
+      "dispatch": "vmt"
+    }
+  ],
+  "group_bindings": {
+    "SynEdit:dmt": [
+      {
+        "va": 4786520,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.WMSetCursor",
+          255,
+          "a8abf7e7f8da6faab97c3b3aa1cd88d61a0fa5e673b58ac5ccbac147d4c5eee8"
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      },
+      {
+        "va": 9093648,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.GetSelAvail",
+          43,
+          "b7a25f54fdf45e5d1f37a55b0a4e5c6e5e53c1430e8c84731cc9f0e4ae586915"
+        ]
+      },
+      {
+        "va": 9096708,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.InvalidateSelection",
+          48,
+          "c842618365cef99355332c7ed09d9d0c74498287f33b5b5132ef25121a986b4d"
+        ]
+      },
+      {
+        "va": 9130968,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.InitializeCaret",
+          311,
+          "d468cb947cb80b7f075c18a37e1879612ca1abc9971a48e9aa34deb885ac9ac3"
+        ]
+      }
+    ],
+    "SynEdit:vmt": [
+      {
+        "va": 4209132,
+        "kind": "installed",
+        "args": [
+          "System.@FillChar",
+          31,
+          "bb31e6f862afaf432c02b27caef298770fcec26708b28242e120f1767bdd5277"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215844,
+        "kind": "installed",
+        "args": [
+          "System.@LStrArrayClr",
+          47,
+          "6f79ea2a4747eb11b899942ea243e3fde22892adda2894c4cc41e0d437260c18"
+        ]
+      },
+      {
+        "va": 4216844,
+        "kind": "installed",
+        "args": [
+          "System.@LStrCmp",
+          162,
+          "fec07dae772378f8b49d8d255608b962ef8d0518e9f941cc17ce0b1337fdaf17"
+        ]
+      },
+      {
+        "va": 4243980,
+        "kind": "installed",
+        "args": [
+          "SysUtils.TrimRight",
+          49,
+          "c03cc4a08bfc44cbffc4844e46e2f639c13b822ed89d69d2a26bd80951aebb22"
+        ]
+      },
+      {
+        "va": 4345168,
+        "kind": "installed",
+        "args": [
+          "Classes.TList.Get",
+          39,
+          "2675b84a878b44b8c33ac45c20c22a22f11563b7376513ddd2a31a41b1d21ed1"
+        ]
+      },
+      {
+        "va": 4447252,
+        "kind": "import_thunk",
+        "args": [
+          "ShellAPI.DragAcceptFiles",
+          "shell32.dll",
+          "DragAcceptFiles"
+        ]
+      },
+      {
+        "va": 4765980,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.SetName",
+          164,
+          "b9e005a60320ddac1bd381320e2e29faa3b6f1a5ddead5dc960bf098967a5cfd"
+        ]
+      },
+      {
+        "va": 4780764,
+        "kind": "vmt_slot",
+        "args": [
+          "TWinControl",
+          160,
+          516
+        ]
+      },
+      {
+        "va": 4781760,
+        "kind": "vmt_slot",
+        "args": [
+          "TScrollingWinControl",
+          176,
+          540
+        ]
+      },
+      {
+        "va": 4783416,
+        "kind": "vmt_slot",
+        "args": [
+          "TScrollingWinControl",
+          116,
+          540
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      },
+      {
+        "va": 4793896,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.HandleAllocated",
+          11,
+          "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc"
+        ]
+      },
+      {
+        "va": 9061184,
+        "kind": "installed",
+        "args": [
+          "SynEditMiscClasses.TSynGutter.AutoSizeDigitCount",
+          154,
+          "ad15b25a26e5a869c46acf97399291677d897eac1c0d86dabce2d31173e470a5"
+        ]
+      },
+      {
+        "va": 9095320,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.SynGetText",
+          22,
+          "563ddb3e9d13e9900bf681ff2223303a0447072db4454c0640157505c08585ec"
+        ]
+      },
+      {
+        "va": 9110032,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.SetBlockBegin",
+          493,
+          "94b4f7d8a2070b33e101bf2945355d8eed37fccbda9e17f02427aa1d0921592f"
+        ]
+      },
+      {
+        "va": 9111252,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.GetCaretXY",
+          18,
+          "7938c010ab450bfb21aae2b59e97e8963054f5dc058bedd6c36c18e70e98acbc"
+        ]
+      },
+      {
+        "va": 9117200,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.SynSetText",
+          12,
+          "ed99600009d5548bec627069c77078d6a1ea5d449643372e207a78e70b7257cd"
+        ]
+      },
+      {
+        "va": 9117212,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.SetTopLine",
+          177,
+          "a3a3de6a8656ad6fb3601171ca32cb969e1105a919722cca5ee2f8c127ff4de8"
+        ]
+      },
+      {
+        "va": 9117732,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.UpdateScrollBars",
+          966,
+          "4a71dfeb68d1390f179523b7c3fa3988e1dc10197e6c4b86be59ec65ca7d9990"
+        ]
+      },
+      {
+        "va": 9146896,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.GetOptions",
+          9,
+          "79ac89203373a414caf1023d88a2f08d74415e223bcff6a36be879b391b3a453"
+        ]
+      },
+      {
+        "va": 9149352,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.StatusChanged",
+          55,
+          "5af0c46e51d3aa77b26920ef05c7e2b739ee55c869e8090f6eec946f28a03192"
+        ]
+      },
+      {
+        "va": 9157828,
+        "kind": "installed",
+        "args": [
+          "SynEdit.TCustomSynEdit.GetHookedCommandHandlersCount",
+          17,
+          "91eed52f62f2cceb20cb328c31d880bf5cade72f1ee3b7a8e24041e1730f278e"
+        ]
+      }
+    ],
+    "SynEditHighlighter:vmt": [
+      {
+        "va": 4212084,
+        "kind": "installed",
+        "args": [
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ]
+      },
+      {
+        "va": 4213052,
+        "kind": "historical",
+        "args": [
+          "System.@ClassDestroy",
+          "decomp/experiments/3ds-payload-48/build.py"
+        ]
+      },
+      {
+        "va": 4213076,
+        "kind": "installed",
+        "args": [
+          "System.@BeforeDestruction",
+          15,
+          "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4215892,
+        "kind": "installed",
+        "args": [
+          "System.@LStrAsg",
+          67,
+          "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+        ]
+      },
+      {
+        "va": 4217008,
+        "kind": "historical",
+        "args": [
+          "System.@LStrAddRef",
+          "decomp/experiments/3ds-support-47/build.py"
+        ]
+      },
+      {
+        "va": 4344708,
+        "kind": "installed",
+        "args": [
+          "Classes.TList.Destroy",
+          32,
+          "ae9612f4f185cd3bd1cce6eea82c8ac2cc4769694f2a2ed84eeaa261cc75487f"
+        ]
+      },
+      {
+        "va": 4383756,
+        "kind": "installed",
+        "args": [
+          "Classes.TComponent.Destroy",
+          120,
+          "9185c728272c508bf30fc73543bcfcc42167393f3ce9ca97944861a1613d14a4"
+        ]
+      },
+      {
+        "va": 9053764,
+        "kind": "installed",
+        "args": [
+          "SynEditHighlighter.TSynCustomHighlighter.FreeHighlighterAttributes",
+          58,
+          "39ef81ae105bc67c5618d2d39b6e19ac16b41d2ad77e493c8150c3f3c0f027d8"
+        ]
+      }
+    ],
+    "SynEditKeyCmds:vmt": [
+      {
+        "va": 4212492,
+        "kind": "installed",
+        "args": [
+          "System.@IsClass",
+          33,
+          "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+        ]
+      },
+      {
+        "va": 4349068,
+        "kind": "vmt_slot",
+        "args": [
+          "TCollection",
+          8,
+          24
+        ]
+      },
+      {
+        "va": 4349240,
+        "kind": "installed",
+        "args": [
+          "Classes.TCollection.Clear",
+          101,
+          "9104730411ca0f6f57fd8c81334947671b932b5fbd955b57911d1cfd209bb598"
+        ]
+      },
+      {
+        "va": 4349404,
+        "kind": "installed",
+        "args": [
+          "Classes.TCollection.GetCount",
+          7,
+          "1d21c53a091ed55de7f212e5a6aacf3bbd2a1e15f36aed4909442af3c738e165"
+        ]
+      },
+      {
+        "va": 9072444,
+        "kind": "class_cell",
+        "args": [
+          "TSynEditKeyStrokes",
+          28
+        ]
+      },
+      {
+        "va": 9075740,
+        "kind": "installed",
+        "args": [
+          "SynEditKeyCmds.TSynEditKeyStrokes.Add",
+          12,
+          "9405cb97bd2545b390b650fbdc020a7bc30b8dd7befa0ad990000857250c90c7"
+        ]
+      },
+      {
+        "va": 9076376,
+        "kind": "installed",
+        "args": [
+          "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          18,
+          "fbe63b2fbca702c0d2f5f8bf87a28cbda43dc3f4be733823c6da4913bf75c083"
+        ]
+      }
+    ],
+    "SynEditMiscClasses:vmt": [
+      {
+        "va": 4212492,
+        "kind": "installed",
+        "args": [
+          "System.@IsClass",
+          33,
+          "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+        ]
+      },
+      {
+        "va": 4347544,
+        "kind": "installed",
+        "args": [
+          "Classes.TPersistent.Assign",
+          18,
+          "bac78d022ac77a1468e045d4a455591f94136cb218ab077eda07bfc742c33a67"
+        ]
+      },
+      {
+        "va": 9057852,
+        "kind": "class_cell",
+        "args": [
+          "TSynSelectedColor",
+          24
+        ]
+      },
+      {
+        "va": 9058212,
+        "kind": "class_cell",
+        "args": [
+          "TSynGutter",
+          84
+        ]
+      },
+      {
+        "va": 9059140,
+        "kind": "class_cell",
+        "args": [
+          "TSynBookMarkOpt",
+          32
+        ]
+      },
+      {
+        "va": 9059568,
+        "kind": "class_cell",
+        "args": [
+          "TSynGlyph",
+          32
+        ]
+      }
+    ],
+    "SynEditSearch:vmt": [
+      {
+        "va": 4212084,
+        "kind": "installed",
+        "args": [
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ]
+      },
+      {
+        "va": 4213052,
+        "kind": "historical",
+        "args": [
+          "System.@ClassDestroy",
+          "decomp/experiments/3ds-payload-48/build.py"
+        ]
+      },
+      {
+        "va": 4213076,
+        "kind": "installed",
+        "args": [
+          "System.@BeforeDestruction",
+          15,
+          "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+        ]
+      },
+      {
+        "va": 4215892,
+        "kind": "installed",
+        "args": [
+          "System.@LStrAsg",
+          67,
+          "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+        ]
+      },
+      {
+        "va": 4216844,
+        "kind": "installed",
+        "args": [
+          "System.@LStrCmp",
+          162,
+          "fec07dae772378f8b49d8d255608b962ef8d0518e9f941cc17ce0b1337fdaf17"
+        ]
+      },
+      {
+        "va": 4344740,
+        "kind": "installed",
+        "args": [
+          "Classes.TList.Add",
+          51,
+          "e984e076321ab4ca47f0989ea3f9bfefc0266e2a7ddafd07dbbaf092c2b1ae3e"
+        ]
+      },
+      {
+        "va": 4345168,
+        "kind": "installed",
+        "args": [
+          "Classes.TList.Get",
+          39,
+          "2675b84a878b44b8c33ac45c20c22a22f11563b7376513ddd2a31a41b1d21ed1"
+        ]
+      },
+      {
+        "va": 4345716,
+        "kind": "installed",
+        "args": [
+          "Classes.TList.SetCount",
+          112,
+          "b5efbd6f335b6b65293282b5bd3e708f7d153732fbc36a89bf61b3d8807b1b13"
+        ]
+      },
+      {
+        "va": 4383756,
+        "kind": "installed",
+        "args": [
+          "Classes.TComponent.Destroy",
+          120,
+          "9185c728272c508bf30fc73543bcfcc42167393f3ce9ca97944861a1613d14a4"
+        ]
+      },
+      {
+        "va": 9177188,
+        "kind": "installed",
+        "args": [
+          "SynEditSearch.TSynEditSearch.Next",
+          249,
+          "ba1e3ad865176b1551cdaa69ef73a2ecf030f525ae6a37285cf8ac0a1d9ff957"
+        ]
+      },
+      {
+        "va": 9177668,
+        "kind": "installed",
+        "args": [
+          "SynEditSearch.TSynEditSearch.FindFirst",
+          105,
+          "0783fc4be3137d979ab38c12917cb5a04108da069d34dac7f7d1086400ad7a0f"
+        ]
+      }
+    ],
+    "SynEditTextBuffer:vmt": [
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4215892,
+        "kind": "installed",
+        "args": [
+          "System.@LStrAsg",
+          67,
+          "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+        ]
+      },
+      {
+        "va": 4216512,
+        "kind": "installed",
+        "args": [
+          "System.@LStrLen",
+          8,
+          "99d7e25e4a5e9ebfb91e85f92ec577ca925299bb3358b56c22ed6b662ed0c303"
+        ]
+      },
+      {
+        "va": 4217184,
+        "kind": "historical",
+        "args": [
+          "System.@LStrDelete",
+          "decomp/experiments/script-map-81/targets.json"
+        ]
+      },
+      {
+        "va": 4350804,
+        "kind": "installed",
+        "args": [
+          "Classes.TStrings.BeginUpdate",
+          23,
+          "4a9c634134c3945db1397c7494c7528adf7bd81978b841ce9a00adb10fed3e52"
+        ]
+      },
+      {
+        "va": 4350992,
+        "kind": "installed",
+        "args": [
+          "Classes.TStrings.EndUpdate",
+          17,
+          "4c4f609e71c88150e9c4905f0a8694961e4e6bb5cbba18ff2b3f5f58c161c328"
+        ]
+      },
+      {
+        "va": 4352508,
+        "kind": "installed",
+        "args": [
+          "Classes.TStrings.GetTextStr",
+          281,
+          "3c4d35966aa1802af3bcfcea74f236f0e906c7464bee22c9d4e9dc933d5d4091"
+        ]
+      },
+      {
+        "va": 4357832,
+        "kind": "installed",
+        "args": [
+          "Classes.TStream.WriteBuffer",
+          55,
+          "cc6c46f9f3078d4d67f631756ae6c1ebdfbeb12ae2b3ede82444b94fc40b806b"
+        ]
+      },
+      {
+        "va": 9066728,
+        "kind": "installed",
+        "args": [
+          "SynEditTextBuffer.ListIndexOutOfBounds",
+          108,
+          "f1695e403ff3e8d8c32fcc5d374b6e10024c65ffbb22d4039780f7c7e8bb54ea"
+        ]
+      },
+      {
+        "va": 9068844,
+        "kind": "installed",
+        "args": [
+          "SynEditTextBuffer.TSynEditStringList.InsertItem",
+          145,
+          "5827ef70ace7354d4b389041d6eff42c039ee928ab8ce16ce710ab4cee958861"
+        ]
+      }
+    ],
+    "SynHighlighterPas:vmt": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4217008,
+        "kind": "historical",
+        "args": [
+          "System.@LStrAddRef",
+          "decomp/experiments/3ds-support-47/build.py"
+        ]
+      },
+      {
+        "va": 4217024,
+        "kind": "historical",
+        "args": [
+          "System.@LStrToPChar",
+          "decomp/experiments/regex-62/build.py"
+        ]
+      },
+      {
+        "va": 9172452,
+        "kind": "installed",
+        "args": [
+          "SynHighlighterPas.TSynPasSyn.BorProc",
+          153,
+          "67ad2d581d09610c394a1f222ba74f331bad7abaaa9f76eca7c516d6d3bf6658"
+        ]
+      },
+      {
+        "va": 9173148,
+        "kind": "installed",
+        "args": [
+          "SynHighlighterPas.TSynPasSyn.AnsiProc",
+          137,
+          "e0e2e68cf3ac2f039c7188e3804de601402d2110601174f12f659e49c7ab9d04"
+        ]
+      }
+    ]
+  }
+}

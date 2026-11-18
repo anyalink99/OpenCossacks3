@@ -1,0 +1,877 @@
+{
+  "module": "vcl-winapi-dispatch",
+  "claim": "VCL control, text, layout and painting with typed Windows imports",
+  "methods": [
+    {
+      "method": "TIcon.Draw",
+      "cls": "TIcon",
+      "vmt": 4393484,
+      "width": 52,
+      "slot": 20,
+      "va": 4427208,
+      "size": 60,
+      "native_chunks": [],
+      "unit": "Graphics",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TIcon.GetHeight",
+      "cls": "TIcon",
+      "vmt": 4393484,
+      "width": 52,
+      "slot": 32,
+      "va": 4427316,
+      "size": 18,
+      "native_chunks": [],
+      "unit": "Graphics",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TIcon.GetWidth",
+      "cls": "TIcon",
+      "vmt": 4393484,
+      "width": 52,
+      "slot": 44,
+      "va": 4427336,
+      "size": 18,
+      "native_chunks": [],
+      "unit": "Graphics",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomPanel.WMWindowPosChanged",
+      "cls": "TCustomPanel",
+      "vmt": 4463256,
+      "width": 548,
+      "slot": 71,
+      "va": 4474980,
+      "size": 254,
+      "native_chunks": [],
+      "unit": "ExtCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomPanel.AdjustClientRect",
+      "cls": "TCustomPanel",
+      "vmt": 4463256,
+      "width": 548,
+      "slot": 140,
+      "va": 4475824,
+      "size": 88,
+      "native_chunks": [],
+      "unit": "ExtCtrls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomTabControl.WMNotifyFormat",
+      "cls": "TCustomTabControl",
+      "vmt": 4507072,
+      "width": 616,
+      "slot": 85,
+      "va": 4530004,
+      "size": 36,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TPageControl.DockOver",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": -60,
+      "va": 4532784,
+      "size": 82,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TToolBar.WMNotifyFormat",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 85,
+      "va": 4573464,
+      "size": 36,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TToolBar.WMWindowPosChanging",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 70,
+      "va": 4573820,
+      "size": 95,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomComboBoxEx.Focused",
+      "cls": "TCustomComboBoxEx",
+      "vmt": 4524596,
+      "width": 672,
+      "slot": -75,
+      "va": 4587608,
+      "size": 57,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomGroupBox.AdjustClientRect",
+      "cls": "TCustomGroupBox",
+      "vmt": 4593680,
+      "width": 528,
+      "slot": 140,
+      "va": 4619060,
+      "size": 80,
+      "native_chunks": [],
+      "unit": "StdCtrls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomCombo.Focused",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": -75,
+      "va": 4630140,
+      "size": 49,
+      "native_chunks": [],
+      "unit": "StdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomCombo.AdjustDropDown",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 240,
+      "va": 4630324,
+      "size": 188,
+      "native_chunks": [
+        {
+          "start": 4630324,
+          "end": 4630474
+        }
+      ],
+      "unit": "StdCtrls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomComboBox.WMEraseBkgnd",
+      "cls": "TCustomComboBox",
+      "vmt": 4604716,
+      "width": 660,
+      "slot": 20,
+      "va": 4631780,
+      "size": 82,
+      "native_chunks": [],
+      "unit": "StdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TButtonControl.WndProc",
+      "cls": "TButtonControl",
+      "vmt": 4607916,
+      "width": 524,
+      "slot": 116,
+      "va": 4635004,
+      "size": 117,
+      "native_chunks": [],
+      "unit": "StdCtrls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TButtonControl.CNCtlColorStatic",
+      "cls": "TButtonControl",
+      "vmt": 4607916,
+      "width": 524,
+      "slot": -17096,
+      "va": 4635124,
+      "size": 75,
+      "native_chunks": [],
+      "unit": "StdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TButton.CNCtlColorBtn",
+      "cls": "TButton",
+      "vmt": 4608288,
+      "width": 536,
+      "slot": -17099,
+      "va": 4636052,
+      "size": 75,
+      "native_chunks": [],
+      "unit": "StdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomForm.GetClientRect",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": 68,
+      "va": 4676124,
+      "size": 134,
+      "native_chunks": [],
+      "unit": "Forms",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomForm.AlignControls",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": 144,
+      "va": 4678688,
+      "size": 107,
+      "native_chunks": [],
+      "unit": "Forms",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomForm.WMEraseBkgnd",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": 20,
+      "va": 4685492,
+      "size": 53,
+      "native_chunks": [],
+      "unit": "Forms",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TWinControl.DestroyWindowHandle",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 172,
+      "va": 4781848,
+      "size": 98,
+      "native_chunks": [
+        {
+          "start": 4781848,
+          "end": 4781925
+        }
+      ],
+      "unit": "Controls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TDragImageList.GetHotSpot",
+      "cls": "TDragImageList",
+      "vmt": 4751544,
+      "width": 124,
+      "slot": 64,
+      "va": 4800028,
+      "size": 43,
+      "native_chunks": [],
+      "unit": "Controls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TInplaceEdit.WndProc",
+      "cls": "TInplaceEdit",
+      "vmt": 6191112,
+      "width": 584,
+      "slot": 116,
+      "va": 6199496,
+      "size": 119,
+      "native_chunks": [],
+      "unit": "Grids",
+      "dispatch": "vmt"
+    }
+  ],
+  "group_bindings": {
+    "ComCtrls:dmt": [
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4229260,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.DefWindowProc",
+          "user32.dll",
+          "DefWindowProcA"
+        ]
+      },
+      {
+        "va": 4229652,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetFocus",
+          "user32.dll",
+          "GetFocus"
+        ]
+      },
+      {
+        "va": 4229948,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetWindowRect",
+          "user32.dll",
+          "GetWindowRect"
+        ]
+      },
+      {
+        "va": 4230036,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.InvalidateRect",
+          "user32.dll",
+          "InvalidateRect"
+        ]
+      },
+      {
+        "va": 4764884,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.GetBoundsRect",
+          30,
+          "96e1fcac3f8f44b14befcbe7a2e9d4e2099077935c1d8b4c16c0eb23600af7a9"
+        ]
+      },
+      {
+        "va": 4786368,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.WMWindowPosChanging",
+          72,
+          "371c7e98a7f7f051c9377da09f5e82af7867d0f171b91a2ff463ad447e962cc1"
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      },
+      {
+        "va": 4793896,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.HandleAllocated",
+          11,
+          "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc"
+        ]
+      }
+    ],
+    "Controls:vmt": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4229316,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.DestroyWindow",
+          "user32.dll",
+          "DestroyWindow"
+        ]
+      },
+      {
+        "va": 4269376,
+        "kind": "installed",
+        "args": [
+          "SysUtils.RaiseLastOSError",
+          156,
+          "22cfd5ed5d5728a15bf19b243bd4092545e1285f4c329cf947a91f6e7d3d27ef"
+        ]
+      },
+      {
+        "va": 4434684,
+        "kind": "import_thunk",
+        "args": [
+          "CommCtrl.ImageList_GetDragImage",
+          "comctl32.dll",
+          "ImageList_GetDragImage"
+        ]
+      },
+      {
+        "va": 4711072,
+        "kind": "installed",
+        "args": [
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ]
+      },
+      {
+        "va": 4714728,
+        "kind": "installed",
+        "args": [
+          "ImgList.TCustomImageList.GetHotSpot",
+          16,
+          "308aca4b5796aea5c7648abfc73e7f243a8891b22f824dbd44c6f7c028218c98"
+        ]
+      }
+    ],
+    "ExtCtrls:dmt": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4230036,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.InvalidateRect",
+          "user32.dll",
+          "InvalidateRect"
+        ]
+      },
+      {
+        "va": 4766516,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.GetText",
+          47,
+          "744f83111d91df07c77eb856a0f84879e18a4c3ef4b0d267e33b31a2c24fa67e"
+        ]
+      },
+      {
+        "va": 4786176,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.WMWindowPosChanged",
+          189,
+          "ff0a2afe5766ff5d60cf8d90d12cf736b829645ae843d2ca170a2b3ebd7f6f43"
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      }
+    ],
+    "ExtCtrls:vmt": [
+      {
+        "va": 4230004,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.InflateRect",
+          "user32.dll",
+          "InflateRect"
+        ]
+      },
+      {
+        "va": 4776848,
+        "kind": "vmt_slot",
+        "args": [
+          "TRedirectorWindow",
+          140,
+          528
+        ]
+      }
+    ],
+    "Forms:dmt": [
+      {
+        "va": 4230100,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.IsIconic",
+          "user32.dll",
+          "IsIconic"
+        ]
+      },
+      {
+        "va": 4786040,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.WMEraseBkgnd",
+          135,
+          "34287917de1ffcb151b75cffa1da3b00fc3f1c41fac210e696a74e38ef441aaa"
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      }
+    ],
+    "Forms:vmt": [
+      {
+        "va": 4229028,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.AdjustWindowRectEx",
+          "user32.dll",
+          "AdjustWindowRectEx"
+        ]
+      },
+      {
+        "va": 4229580,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetClientRect",
+          "user32.dll",
+          "GetClientRect"
+        ]
+      },
+      {
+        "va": 4229924,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetWindowLong",
+          "user32.dll",
+          "GetWindowLongA"
+        ]
+      },
+      {
+        "va": 4230036,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.InvalidateRect",
+          "user32.dll",
+          "InvalidateRect"
+        ]
+      },
+      {
+        "va": 4230100,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.IsIconic",
+          "user32.dll",
+          "IsIconic"
+        ]
+      },
+      {
+        "va": 4230588,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.SetRect",
+          "user32.dll",
+          "SetRect"
+        ]
+      },
+      {
+        "va": 4230660,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.SetWindowPos",
+          "user32.dll",
+          "SetWindowPos"
+        ]
+      },
+      {
+        "va": 4670944,
+        "kind": "installed",
+        "args": [
+          "Forms.TScrollingWinControl.AlignControls",
+          31,
+          "f9026cfd6ec83cad6c081bb62659c4fe5980a5ebf6c70609813e0d849f0dc250"
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      },
+      {
+        "va": 4793324,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetClientRect",
+          23,
+          "ef7b03a1b7b463115335b733f6e1ac50b8edeab692b88dec559b175cd27949a9"
+        ]
+      }
+    ],
+    "Graphics:vmt": [
+      {
+        "va": 4229372,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.DrawIconEx",
+          "user32.dll",
+          "DrawIconEx"
+        ]
+      },
+      {
+        "va": 4229892,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetSystemMetrics",
+          "user32.dll",
+          "GetSystemMetrics"
+        ]
+      },
+      {
+        "va": 4402472,
+        "kind": "installed",
+        "args": [
+          "Graphics.TCanvas.RequiredState",
+          112,
+          "e3141d80f9ac0e554be84e1a606840d368a6e525ece847ab363354d28715da21"
+        ]
+      },
+      {
+        "va": 4427296,
+        "kind": "installed",
+        "args": [
+          "Graphics.TIcon.GetHandle",
+          18,
+          "a3f092ab09f9c83761e239910b9c4e64cc076fe3e5931b03739777e0559ee005"
+        ]
+      }
+    ],
+    "Grids:vmt": [
+      {
+        "va": 4229644,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetDoubleClickTime",
+          "user32.dll",
+          "GetDoubleClickTime"
+        ]
+      },
+      {
+        "va": 4229804,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetMessageTime",
+          "user32.dll",
+          "GetMessageTime"
+        ]
+      },
+      {
+        "va": 4667560,
+        "kind": "installed",
+        "args": [
+          "Forms.GetParentForm",
+          39,
+          "e15cb44c069e5dbbee1016f6bc3a4471f8ce5380cccdaaad16d0eddf4cd56d81"
+        ]
+      },
+      {
+        "va": 4783416,
+        "kind": "vmt_slot",
+        "args": [
+          "TCustomPanel",
+          116,
+          548
+        ]
+      }
+    ],
+    "StdCtrls:dmt": [
+      {
+        "va": 4228660,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetStockObject",
+          "gdi32.dll",
+          "GetStockObject"
+        ]
+      },
+      {
+        "va": 4229492,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.FillRect",
+          "user32.dll",
+          "FillRect"
+        ]
+      },
+      {
+        "va": 4229652,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetFocus",
+          "user32.dll",
+          "GetFocus"
+        ]
+      },
+      {
+        "va": 4399212,
+        "kind": "installed",
+        "args": [
+          "Graphics.TBrush.GetHandle",
+          222,
+          "1f87fa8904076d3607fac401b8042ec40d7d66c1d23bb08d661cf8a8e7fbb4f0"
+        ]
+      },
+      {
+        "va": 4590492,
+        "kind": "installed",
+        "args": [
+          "Themes.ThemeServices",
+          30,
+          "a141bc21440cccbd416babf2e6c3dbd431e2aa7d025cc039f05f1e2c8dd47435"
+        ]
+      },
+      {
+        "va": 4590716,
+        "kind": "installed",
+        "args": [
+          "Themes.TThemeServices.GetThemesEnabled",
+          24,
+          "35ec5c29d4c883a898c374b1c01083f41d4aae426576754a3066d593285ad819"
+        ]
+      },
+      {
+        "va": 4591124,
+        "kind": "installed",
+        "args": [
+          "Themes.TThemeServices.DrawParentBackground",
+          101,
+          "9d2bb939745e509cbbdf593ebf3621983faff690b81ce81f69ec868462cfce72"
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      },
+      {
+        "va": 4793896,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.HandleAllocated",
+          11,
+          "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc"
+        ]
+      }
+    ],
+    "StdCtrls:vmt": [
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4230004,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.InflateRect",
+          "user32.dll",
+          "InflateRect"
+        ]
+      },
+      {
+        "va": 4230524,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.SetFocus",
+          "user32.dll",
+          "SetFocus"
+        ]
+      },
+      {
+        "va": 4230660,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.SetWindowPos",
+          "user32.dll",
+          "SetWindowPos"
+        ]
+      },
+      {
+        "va": 4401836,
+        "kind": "installed",
+        "args": [
+          "Graphics.TCanvas.TextHeight",
+          29,
+          "e046de69d569ccfee6e0e1ccccffc99ed484de1a797d48ba44b3b24ce7f7f992"
+        ]
+      },
+      {
+        "va": 4402000,
+        "kind": "installed",
+        "args": [
+          "Graphics.TCanvas.SetFont",
+          13,
+          "792b3301abb7cc0d034f838bf8cde0b549ba3496e5be0256b59ae7748f92c689"
+        ]
+      },
+      {
+        "va": 4776848,
+        "kind": "vmt_slot",
+        "args": [
+          "TRedirectorWindow",
+          140,
+          528
+        ]
+      },
+      {
+        "va": 4783416,
+        "kind": "vmt_slot",
+        "args": [
+          "TCustomPanel",
+          116,
+          548
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      }
+    ]
+  }
+}

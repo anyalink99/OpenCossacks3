@@ -1,0 +1,292 @@
+{
+  "module": "tnt-action-link-selection",
+  "source_directory": "pascal-fast-tnt-112",
+  "claim": "Editable TNT Unicode action-link selector and control event adapters.",
+  "methods": [
+    {
+      "va": 9277116,
+      "size": 154,
+      "symbol": "TntActnList.TntControl_GetActionLinkClass",
+      "unit": "TntActnList",
+      "method": "TntControl_GetActionLinkClass",
+      "source_directory": "pascal-fast-tnt-112",
+      "dispatch": "named",
+      "native_chunks": [
+        {
+          "start": 9277116,
+          "end": 9277270
+        }
+      ],
+      "classes": [
+        [
+          7,
+          4516840,
+          "TCustomListView",
+          888
+        ],
+        [
+          21,
+          9273556,
+          "TTntListViewActionLink",
+          40
+        ],
+        [
+          45,
+          9273808,
+          "TTntComboBoxExActionLink",
+          40
+        ],
+        [
+          55,
+          4483696,
+          "TSpeedButton",
+          388
+        ],
+        [
+          69,
+          9274064,
+          "TTntSpeedButtonActionLink",
+          40
+        ],
+        [
+          79,
+          4518020,
+          "TToolButton",
+          392
+        ],
+        [
+          93,
+          9274292,
+          "TTntToolButtonActionLink",
+          40
+        ],
+        [
+          103,
+          4607840,
+          "TButtonControl",
+          524
+        ],
+        [
+          117,
+          9274520,
+          "TTntButtonActionLink",
+          48
+        ],
+        [
+          127,
+          4749464,
+          "TWinControl",
+          516
+        ],
+        [
+          141,
+          9274744,
+          "TTntWinControlActionLink",
+          40
+        ],
+        [
+          148,
+          9274972,
+          "TTntControlActionLink",
+          32
+        ]
+      ]
+    },
+    {
+      "va": 9293644,
+      "size": 21,
+      "method": "TTntCustomEdit.GetActionLinkClass",
+      "cls": "TTntCustomEdit",
+      "vmt": 9279584,
+      "width": 548,
+      "slot": -39,
+      "native_chunks": [
+        {
+          "start": 9293644,
+          "end": 9293665
+        }
+      ],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9299972,
+      "size": 21,
+      "method": "TTntCustomComboBox.GetActionLinkClass",
+      "cls": "TTntCustomComboBox",
+      "vmt": 9283100,
+      "width": 688,
+      "slot": -39,
+      "native_chunks": [
+        {
+          "start": 9299972,
+          "end": 9299993
+        }
+      ],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9303636,
+      "size": 21,
+      "method": "TTntCustomListBox.GetActionLinkClass",
+      "cls": "TTntCustomListBox",
+      "vmt": 9286676,
+      "width": 668,
+      "slot": -39,
+      "native_chunks": [
+        {
+          "start": 9303636,
+          "end": 9303657
+        }
+      ],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9304620,
+      "size": 21,
+      "method": "TTntCustomLabel.GetActionLinkClass",
+      "cls": "TTntCustomLabel",
+      "vmt": 9289768,
+      "width": 400,
+      "slot": -39,
+      "native_chunks": [
+        {
+          "start": 9304620,
+          "end": 9304641
+        }
+      ],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9331492,
+      "size": 149,
+      "method": "TTntSpeedButton.CMDialogChar",
+      "cls": "TTntSpeedButton",
+      "vmt": 9328744,
+      "width": 400,
+      "slot": -20474,
+      "native_chunks": [],
+      "unit": "TntButtons",
+      "dispatch": "dmt",
+      "source_directory": "pascal-fast-tnt-112"
+    },
+    {
+      "va": 9336776,
+      "size": 21,
+      "method": "TTntTabSheet.GetActionLinkClass",
+      "cls": "TTntTabSheet",
+      "vmt": 9335552,
+      "width": 556,
+      "slot": -39,
+      "native_chunks": [
+        {
+          "start": 9336776,
+          "end": 9336797
+        }
+      ],
+      "unit": "TntComCtrls",
+      "dispatch": "dmt",
+      "source_directory": "pascal-fast-tnt-112"
+    }
+  ],
+  "group_bindings": {
+    "TntStdCtrls:dmt": [
+      {
+        "va": 4774704,
+        "kind": "parent_factory",
+        "args": [
+          "Controls.TControl.GetActionLinkClass"
+        ]
+      },
+      {
+        "va": 4795956,
+        "kind": "parent_factory",
+        "args": [
+          "Controls.TWinControl.GetActionLinkClass"
+        ]
+      },
+      {
+        "va": 9277116,
+        "kind": "selector",
+        "args": [
+          "TntActnList.TntControl_GetActionLinkClass"
+        ]
+      }
+    ],
+    "TntComCtrls:dmt": [
+      {
+        "va": 4795956,
+        "kind": "parent_factory",
+        "args": [
+          "Controls.TWinControl.GetActionLinkClass"
+        ]
+      },
+      {
+        "va": 9277116,
+        "kind": "selector",
+        "args": [
+          "TntActnList.TntControl_GetActionLinkClass"
+        ]
+      }
+    ],
+    "TntButtons:dmt": [
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4217672,
+        "kind": "catalog",
+        "args": [
+          "System.@WStrClr"
+        ]
+      },
+      {
+        "va": 4492412,
+        "kind": "installed",
+        "args": [
+          "Buttons.TSpeedButton.CMDialogChar",
+          149,
+          "84cdcc34ab8969ca419b57fc97f26a69e5b98ae91b730242dc18d779009656b6"
+        ]
+      },
+      {
+        "va": 9306512,
+        "kind": "installed",
+        "args": [
+          "TntForms.IsWideCharAccel",
+          109,
+          "48f9f8052557ab92539f168b89c61dac68a0070575b157e964315593bc8c3b5c"
+        ]
+      },
+      {
+        "va": 9331400,
+        "kind": "installed",
+        "args": [
+          "TntButtons.TTntSpeedButton.GetCaption",
+          18,
+          "9011d8f4a03c5efe496c3a6a8c6a5dda27a750e058a3c973e4090c9cc4496638"
+        ]
+      }
+    ]
+  }
+}

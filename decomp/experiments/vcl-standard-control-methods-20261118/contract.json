@@ -1,0 +1,354 @@
+{
+  "module": "vcl-standard-control-methods",
+  "unit": "StdCtrls",
+  "claim": "Standard VCL selection, autosizing and widget notifications",
+  "methods": [
+    {
+      "method": "TCustomLabel.SetAutoSize",
+      "cls": "TCustomLabel",
+      "vmt": 4595960,
+      "width": 396,
+      "slot": 92,
+      "va": 4621376,
+      "size": 26,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomEdit.SetAutoSize",
+      "cls": "TCustomEdit",
+      "vmt": 4598044,
+      "width": 544,
+      "slot": 92,
+      "va": 4622128,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomMemo.Destroy",
+      "cls": "TCustomMemo",
+      "vmt": 4600864,
+      "width": 556,
+      "slot": -4,
+      "va": 4625540,
+      "size": 48,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.DestroyWindowHandle",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 172,
+      "va": 4627404,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.SetItemHeight",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 256,
+      "va": 4627968,
+      "size": 16,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.Loaded",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 12,
+      "va": 4630100,
+      "size": 37,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.SetItems",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 268,
+      "va": 4630512,
+      "size": 33,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.CopySelection",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 224,
+      "va": 4630560,
+      "size": 140,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.DeleteSelected",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 228,
+      "va": 4630700,
+      "size": 41,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCombo.AddItem",
+      "cls": "TCustomCombo",
+      "vmt": 4604116,
+      "width": 612,
+      "slot": 212,
+      "va": 4630764,
+      "size": 85,
+      "native_chunks": [
+        {
+          "start": 4630764,
+          "end": 4630849
+        }
+      ]
+    },
+    {
+      "method": "TCustomComboBox.GetItemHt",
+      "cls": "TCustomComboBox",
+      "vmt": 4604716,
+      "width": 660,
+      "slot": 252,
+      "va": 4631244,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomComboBox.MeasureItem",
+      "cls": "TCustomComboBox",
+      "vmt": 4604716,
+      "width": 660,
+      "slot": 276,
+      "va": 4633532,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCheckBox.Toggle",
+      "cls": "TCustomCheckBox",
+      "vmt": 4610108,
+      "width": 532,
+      "slot": 208,
+      "va": 4636280,
+      "size": 61,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomCheckBox.SetChecked",
+      "cls": "TCustomCheckBox",
+      "vmt": 4610108,
+      "width": 532,
+      "slot": 204,
+      "va": 4636396,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TListBoxStrings.PutObject",
+      "cls": "TListBoxStrings",
+      "vmt": 4618780,
+      "width": 20,
+      "slot": 36,
+      "va": 4637352,
+      "size": 37,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListBox.GetCount",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": 200,
+      "va": 4639788,
+      "size": 33,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListBox.SetMultiSelect",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": 244,
+      "va": 4640108,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListBox.MeasureItem",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": 252,
+      "va": 4642860,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomStaticText.Notification",
+      "cls": "TCustomStaticText",
+      "vmt": 4616008,
+      "width": 532,
+      "slot": 16,
+      "va": 4645024,
+      "size": 45,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomStaticText.SetAutoSize",
+      "cls": "TCustomStaticText",
+      "vmt": 4616008,
+      "width": 532,
+      "slot": 92,
+      "va": 4645092,
+      "size": 24,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212084,
+      "kind": "installed",
+      "args": [
+        "System.TObject.Free",
+        12,
+        "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+      ]
+    },
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4213052,
+      "kind": "historical",
+      "args": [
+        "System.@ClassDestroy",
+        "decomp/experiments/3ds-payload-48/build.py"
+      ]
+    },
+    {
+      "va": 4213076,
+      "kind": "installed",
+      "args": [
+        "System.@BeforeDestruction",
+        15,
+        "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+      ]
+    },
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215808,
+      "kind": "installed",
+      "args": [
+        "System.@LStrClr",
+        35,
+        "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+      ]
+    },
+    {
+      "va": 4217008,
+      "kind": "historical",
+      "args": [
+        "System.@LStrAddRef",
+        "decomp/experiments/3ds-support-47/build.py"
+      ]
+    },
+    {
+      "va": 4623704,
+      "kind": "installed",
+      "args": [
+        "StdCtrls.TCustomEdit.UpdateHeight",
+        56,
+        "316c613d2f00e6dc800cb424ebcb05e9cc3cc44f2f1cc3ffae001e744904abd2"
+      ]
+    },
+    {
+      "va": 4636416,
+      "kind": "installed",
+      "args": [
+        "StdCtrls.TCustomCheckBox.SetState",
+        81,
+        "4856647defaa06fd5dc3e49585dab684e3e8c082256ca4b9c0463d35f5c531e3"
+      ]
+    },
+    {
+      "va": 4644792,
+      "kind": "installed",
+      "args": [
+        "StdCtrls.TCustomStaticText.AdjustBounds",
+        230,
+        "002dd6cb46e9622b8caeeea88ae64f54f911957d16374baf498ada93a155ffd1"
+      ]
+    },
+    {
+      "va": 4763612,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Notification",
+        65,
+        "df8d5d4e3277c97a8e087e5dfacdd5b2234d1d25200635a0bc6d0b3f4c49c42a"
+      ]
+    },
+    {
+      "va": 4771056,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Perform",
+        49,
+        "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+      ]
+    },
+    {
+      "va": 4774904,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Loaded",
+        54,
+        "9b38286fdc68bd01724d4ab8e430f242b6745b68cba15c66d489588ac82af50a"
+      ]
+    },
+    {
+      "va": 4776308,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.Destroy",
+        205,
+        "94c6e3cc9d6eb9bfb75f1655811997e0a29f696f9f4bf42ccba418cb02919d21"
+      ]
+    },
+    {
+      "va": 4781848,
+      "kind": "vmt_slot",
+      "args": [
+        "TRedirectorWindow",
+        172,
+        528
+      ]
+    },
+    {
+      "va": 4782276,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.RecreateWnd",
+        24,
+        "0072de4a847e45c3ca013b8e05049a0494ebbc7aa619f714a7cdf6b6c0d99784"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "module": "vcl-form-messages",
+  "unit": "Forms",
+  "claim": "Forms activation, user input and window event dispatch",
+  "methods": [
+    {
+      "method": "TCustomForm.DoClose",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -80,
+      "va": 4676028,
+      "size": 31,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.DoHide",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -81,
+      "va": 4676060,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.DoShow",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -82,
+      "va": 4676092,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.GetChildren",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -3,
+      "va": 4676260,
+      "size": 107,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.CMCtl3DChanged",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -20464,
+      "va": 4680908,
+      "size": 72,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.Activate",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -77,
+      "va": 4684764,
+      "size": 47,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.Paint",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -84,
+      "va": 4684860,
+      "size": 29,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.CMAppSysCommand",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -20457,
+      "va": 4686552,
+      "size": 86,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.WMGetMinMaxInfo",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": 36,
+      "va": 4687616,
+      "size": 113,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.CMActivate",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -20480,
+      "va": 4687960,
+      "size": 34,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.CMDeactivate",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -20479,
+      "va": 4687996,
+      "size": 34,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.CMIsShortCut",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -20412,
+      "va": 4689824,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomForm.WMSettingChange",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": 26,
+      "va": 4691440,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomDockForm.WMNCHitTest",
+      "cls": "TCustomDockForm",
+      "vmt": 4664956,
+      "width": 760,
+      "slot": 132,
+      "va": 4693148,
+      "size": 37,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomDockForm.CMVisibleChanged",
+      "cls": "TCustomDockForm",
+      "vmt": 4664956,
+      "width": 760,
+      "slot": -20469,
+      "va": 4693664,
+      "size": 60,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4385208,
+      "kind": "installed",
+      "args": [
+        "Classes.TComponent.GetComponent",
+        43,
+        "5129a81ebf7cafdbf1279081a5d9fc7fabf13c64f9f13e20d195c2f829e0c2e2"
+      ]
+    },
+    {
+      "va": 4385252,
+      "kind": "installed",
+      "args": [
+        "Classes.TComponent.GetComponentCount",
+        14,
+        "0f5ba2c4e74d1603ab786076dc76c09c3a667359d30dcdf16d043056e0402dcb"
+      ]
+    },
+    {
+      "va": 4680884,
+      "kind": "installed",
+      "args": [
+        "Forms.TCustomForm.NormalColor",
+        22,
+        "ef1bf543ad3e63d099e9ea94c1f78e11de13acab53392c6b4665fab0634aea57"
+      ]
+    },
+    {
+      "va": 4684440,
+      "kind": "installed",
+      "args": [
+        "Forms.TCustomForm.SendCancelMode",
+        80,
+        "888784ae241685e73e9824e415f9136a64a55fc68ae8eb1cc51e6c87d2d43bdd"
+      ]
+    },
+    {
+      "va": 4684688,
+      "kind": "installed",
+      "args": [
+        "Forms.DoNestedActivation",
+        73,
+        "7247bef8d9ab6310fdd09160ecc0a69c6d1a5331360fb12754c697c5dce07191"
+      ]
+    },
+    {
+      "va": 4753908,
+      "kind": "installed",
+      "args": [
+        "Controls.SendAppMessage",
+        39,
+        "da51a81d2cb45b423d903b88ce4cea478d220b9c21573c31ca7153472f4d32fa"
+      ]
+    },
+    {
+      "va": 4766292,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetVisible",
+        59,
+        "bd8fd368ce149938de0bb5bc6b09bf87d1cc270a19f373b9d8eec7431a788e17"
+      ]
+    },
+    {
+      "va": 4766932,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetColor",
+        27,
+        "98ce525aec40f97ad663d3a1d5bee9cf0c4d48c5b3591bed7cd4e7beb05166ff"
+      ]
+    },
+    {
+      "va": 4785780,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.WMWinIniChange",
+        18,
+        "586419d8a298d9d12f67dd3b7c65231724d5b743826020d6f3dcb890784333de"
+      ]
+    },
+    {
+      "va": 4787648,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetDockClientCount",
+        17,
+        "9a72f06ded2481764f9c52b58897886c7b2fae9fbf5280ad359a1ac1a470cb39"
+      ]
+    },
+    {
+      "va": 4787668,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetDockClients",
+        34,
+        "794a32949b13d4743af12ff9a4363860df51fa21d958eb45a77c9394adf557b3"
+      ]
+    },
+    {
+      "va": 4789704,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.WMNCHitTest",
+        33,
+        "58689f3893b864327862eda36813ecde9116ebbb3de1f547242980f9cce56a0e"
+      ]
+    },
+    {
+      "va": 4790200,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CMVisibleChanged",
+        45,
+        "c0f1d224c078e9aff414910cad4ac4bc4c4c741b5bc01e4f2d8b7ef8170f426e"
+      ]
+    },
+    {
+      "va": 4790588,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CMCtl3DChanged",
+        62,
+        "269cb974176bc85f96b468b6ef400c8842f4b24133d9db96e9d1f4956d5b657c"
+      ]
+    },
+    {
+      "va": 4794568,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetChildren",
+        70,
+        "de3a14cf00902f36ad51c13cf7372cd63e9125ad309f2adc7f0180779a73c523"
+      ]
+    }
+  ]
+}

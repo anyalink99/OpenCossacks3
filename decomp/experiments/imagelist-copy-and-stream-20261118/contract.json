@@ -1,0 +1,364 @@
+{
+  "module": "imagelist-copy-and-stream",
+  "claim": "Editable Pascal image-list addition, copying and Delphi 2 stream input with complete finally frames.",
+  "methods": [
+    {
+      "va": 4711856,
+      "size": 203,
+      "method": "TCustomImageList.Add",
+      "unit": "ImgList",
+      "symbol": "ImgList.TCustomImageList.Add",
+      "source_directory": "pascal-fast-vcl-117",
+      "native_bound": 4712060,
+      "frames": 2,
+      "native_chunks": [
+        {
+          "start": 4711856,
+          "end": 4712002
+        }
+      ],
+      "dependencies": [
+        [
+          4212084,
+          "installed",
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ],
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4393084,
+          "class_cell",
+          "TBitmap",
+          60
+        ],
+        [
+          4419632,
+          "vmt_slot",
+          "TBitmap",
+          72,
+          60
+        ],
+        [
+          4434548,
+          "import_thunk",
+          "CommCtrl.ImageList_Add",
+          "comctl32.dll",
+          "ImageList_Add"
+        ],
+        [
+          4711080,
+          "installed",
+          "ImgList.TCustomImageList.HandleNeeded",
+          12,
+          "ea2d9bed81a92b267d7cbf734b53d17e5d6e30b69625625e73c5cae89ceb3413"
+        ],
+        [
+          4711556,
+          "installed",
+          "ImgList.TCustomImageList.GetImageHandle",
+          81,
+          "9b68344b16867e6021f6b913bb7d57d45f40ffc20d93a1df83e2eea3283df38f"
+        ]
+      ],
+      "observation": 4365,
+      "next_observation": 4366,
+      "next_symbol": "ImgList.TCustomImageList.AddMasked",
+      "padding": "90",
+      "native_sha256": "f409e78214911c60cfeb0e201f6db43b8a15945a3bc20a2883561ce87189b9d6",
+      "dispatch": "named"
+    },
+    {
+      "va": 4713760,
+      "size": 423,
+      "method": "TCustomImageList.CopyImages",
+      "unit": "ImgList",
+      "symbol": "ImgList.TCustomImageList.CopyImages",
+      "source_directory": "pascal-fast-vcl-117",
+      "native_bound": 4714184,
+      "frames": 3,
+      "native_chunks": [
+        {
+          "start": 4713760,
+          "end": 4714111
+        }
+      ],
+      "dependencies": [
+        [
+          4212084,
+          "installed",
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4339368,
+          "installed",
+          "Classes.Rect",
+          38,
+          "4ba7bddcae0312b9347bf9d3a9e4021615ad7cd857ddd35f86c3121dbc9f6691"
+        ],
+        [
+          4393084,
+          "class_cell",
+          "TBitmap",
+          60
+        ],
+        [
+          4400848,
+          "installed",
+          "Graphics.TCanvas.FillRect",
+          55,
+          "6ccfdbdea52701b1e8b841cddfe5c9c3f50fb39155dcc627f4f4fac02f95d903"
+        ],
+        [
+          4402260,
+          "installed",
+          "Graphics.TCanvas.GetHandle",
+          28,
+          "701929381a48abe3ffdcecfa99dae74f6512e273713d03bdda62b2a112bb0c44"
+        ],
+        [
+          4419632,
+          "vmt_slot",
+          "TBitmap",
+          72,
+          60
+        ],
+        [
+          4421120,
+          "installed",
+          "Graphics.TBitmap.GetCanvas",
+          69,
+          "9a76715c1bc87f68121c0158b5c576c94e09579ad505ec809dc9742cfc26c408"
+        ],
+        [
+          4425120,
+          "installed",
+          "Graphics.TBitmap.SetMonochrome",
+          125,
+          "183fa4cb2ba3fbf4106bd527e1e0711ea19eec1e6ffd564b0258596cafc4ac0f"
+        ],
+        [
+          4434540,
+          "import_thunk",
+          "CommCtrl.ImageList_GetImageCount",
+          "comctl32.dll",
+          "ImageList_GetImageCount"
+        ],
+        [
+          4434596,
+          "import_thunk",
+          "CommCtrl.ImageList_Draw",
+          "comctl32.dll",
+          "ImageList_Draw"
+        ],
+        [
+          4711856,
+          "batch",
+          "ImgList.TCustomImageList.Add"
+        ],
+        [
+          4716980,
+          "installed",
+          "ImgList.TCustomImageList.BeginUpdate",
+          4,
+          "ba8a9f23d070d99fbc63d4eeb66b77c8e4c12f5bdb0676a49caf8284cdba3d59"
+        ],
+        [
+          4716984,
+          "installed",
+          "ImgList.TCustomImageList.EndUpdate",
+          31,
+          "0170cf4096cc0cde1431328fe306240f55c1caeabc8e78f9a02deea99aa9873c"
+        ]
+      ],
+      "observation": 4376,
+      "next_observation": 4377,
+      "next_symbol": "ImgList.TCustomImageList.AddImages",
+      "padding": "90",
+      "native_sha256": "4e91811700f12bb3dbd73b3f7632452c49115170ad940024404465dc690b4310",
+      "dispatch": "named"
+    },
+    {
+      "va": 4714184,
+      "size": 32,
+      "method": "TCustomImageList.AddImages",
+      "unit": "ImgList",
+      "symbol": "ImgList.TCustomImageList.AddImages",
+      "source_directory": "pascal-fast-vcl-117",
+      "native_bound": 4714216,
+      "frames": 0,
+      "native_chunks": [
+        {
+          "start": 4714184,
+          "end": 4714216
+        }
+      ],
+      "dependencies": [
+        [
+          4711540,
+          "installed",
+          "ImgList.TCustomImageList.GetHandle",
+          15,
+          "5f47b025dacc30f0c6a3ccfe23c03821e219a9c46cb17c2613294fb51b45c6a5"
+        ],
+        [
+          4713760,
+          "batch",
+          "ImgList.TCustomImageList.CopyImages"
+        ]
+      ],
+      "observation": 4377,
+      "next_observation": 4378,
+      "next_symbol": "ImgList.TCustomImageList.Assign",
+      "padding": "",
+      "native_sha256": "ef132f46a585c934679b7949eb4a84f28d0a04256b922fbc09c4b341ab66bea3",
+      "dispatch": "named"
+    },
+    {
+      "va": 4715400,
+      "size": 658,
+      "method": "TCustomImageList.ReadD2Stream",
+      "unit": "ImgList",
+      "symbol": "ImgList.TCustomImageList.ReadD2Stream",
+      "source_directory": "pascal-fast-vcl-117",
+      "native_bound": 4716060,
+      "frames": 3,
+      "native_chunks": [
+        {
+          "start": 4715400,
+          "end": 4715986
+        }
+      ],
+      "dependencies": [
+        [
+          4212084,
+          "installed",
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4339368,
+          "installed",
+          "Classes.Rect",
+          38,
+          "4ba7bddcae0312b9347bf9d3a9e4021615ad7cd857ddd35f86c3121dbc9f6691"
+        ],
+        [
+          4339408,
+          "installed",
+          "Classes.Bounds",
+          38,
+          "362e36420750d1ca069a957c7c5702c555fa1d159e26251a2b9f6112cc42e281"
+        ],
+        [
+          4357220,
+          "installed",
+          "Classes.TStream.GetPosition",
+          31,
+          "fad3f6cd290733f4d68369f61bd329ef7ee63052b0ebf3cb92e83ce811a34473"
+        ],
+        [
+          4357252,
+          "installed",
+          "Classes.TStream.SetPosition",
+          20,
+          "aff4e9e86789a6f616fef1b007e4da2084e5cd58437221d1a268f5c8b390291d"
+        ],
+        [
+          4357776,
+          "installed",
+          "Classes.TStream.ReadBuffer",
+          55,
+          "4e10375c5f30303c68fa481bdeab93569d478313d421fc7588740ac930ba33b6"
+        ],
+        [
+          4393084,
+          "class_cell",
+          "TBitmap",
+          60
+        ],
+        [
+          4400488,
+          "installed",
+          "Graphics.TCanvas.CopyRect",
+          126,
+          "f402d5ac1228b79da124483e7edc5f125b97a684aa9af4f5c0ee266473ff0117"
+        ],
+        [
+          4419632,
+          "vmt_slot",
+          "TBitmap",
+          72,
+          60
+        ],
+        [
+          4421120,
+          "installed",
+          "Graphics.TBitmap.GetCanvas",
+          69,
+          "9a76715c1bc87f68121c0158b5c576c94e09579ad505ec809dc9742cfc26c408"
+        ],
+        [
+          4425120,
+          "installed",
+          "Graphics.TBitmap.SetMonochrome",
+          125,
+          "183fa4cb2ba3fbf4106bd527e1e0711ea19eec1e6ffd564b0258596cafc4ac0f"
+        ],
+        [
+          4711856,
+          "batch",
+          "ImgList.TCustomImageList.Add"
+        ],
+        [
+          4716980,
+          "installed",
+          "ImgList.TCustomImageList.BeginUpdate",
+          4,
+          "ba8a9f23d070d99fbc63d4eeb66b77c8e4c12f5bdb0676a49caf8284cdba3d59"
+        ],
+        [
+          4716984,
+          "installed",
+          "ImgList.TCustomImageList.EndUpdate",
+          31,
+          "0170cf4096cc0cde1431328fe306240f55c1caeabc8e78f9a02deea99aa9873c"
+        ]
+      ],
+      "observation": 4390,
+      "next_observation": 4391,
+      "next_symbol": "ImgList.TCustomImageList.ReadD3Stream",
+      "padding": "8bc0",
+      "native_sha256": "c9055fc9bbd5a3346f9ca5a4d23e7b93aed13da0fac5212344d2c1c986bfb6f6",
+      "dispatch": "named"
+    }
+  ]
+}

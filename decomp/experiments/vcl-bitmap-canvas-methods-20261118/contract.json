@@ -1,0 +1,179 @@
+{
+  "module": "vcl-bitmap-canvas-methods",
+  "unit": "Graphics",
+  "claim": "VCL graphics resources, bitmap streaming and canvas notifications",
+  "methods": [
+    {
+      "method": "TCanvas.Changing",
+      "cls": "TCanvas",
+      "vmt": 4391532,
+      "width": 88,
+      "slot": 16,
+      "va": 4402588,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TCanvas.Changed",
+      "cls": "TCanvas",
+      "vmt": 4391532,
+      "width": 88,
+      "slot": 12,
+      "va": 4402608,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TGraphic.SetTransparent",
+      "cls": "TGraphic",
+      "vmt": 4392136,
+      "width": 40,
+      "slot": 60,
+      "va": 4408564,
+      "size": 16,
+      "native_chunks": []
+    },
+    {
+      "method": "TBitmapCanvas.Destroy",
+      "cls": "TBitmapCanvas",
+      "vmt": 4416028,
+      "width": 100,
+      "slot": -4,
+      "va": 4416464,
+      "size": 44,
+      "native_chunks": []
+    },
+    {
+      "method": "TBitmap.GetEmpty",
+      "cls": "TBitmap",
+      "vmt": 4393160,
+      "width": 60,
+      "slot": 28,
+      "va": 4421092,
+      "size": 27,
+      "native_chunks": []
+    },
+    {
+      "method": "TBitmap.GetHandle",
+      "cls": "TBitmap",
+      "vmt": 4393160,
+      "width": 60,
+      "slot": 100,
+      "va": 4421192,
+      "size": 34,
+      "native_chunks": []
+    },
+    {
+      "method": "TBitmap.LoadFromStream",
+      "cls": "TBitmap",
+      "vmt": 4393160,
+      "width": 60,
+      "slot": 84,
+      "va": 4422600,
+      "size": 35,
+      "native_chunks": []
+    },
+    {
+      "method": "TBitmap.ReadData",
+      "cls": "TBitmap",
+      "vmt": 4393160,
+      "width": 60,
+      "slot": 48,
+      "va": 4422988,
+      "size": 39,
+      "native_chunks": []
+    },
+    {
+      "method": "TIcon.GetEmpty",
+      "cls": "TIcon",
+      "vmt": 4393484,
+      "width": 52,
+      "slot": 28,
+      "va": 4427272,
+      "size": 21,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4213052,
+      "kind": "historical",
+      "args": [
+        "System.@ClassDestroy",
+        "decomp/experiments/3ds-payload-48/build.py"
+      ]
+    },
+    {
+      "va": 4213076,
+      "kind": "installed",
+      "args": [
+        "System.@BeforeDestruction",
+        15,
+        "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+      ]
+    },
+    {
+      "va": 4357220,
+      "kind": "installed",
+      "args": [
+        "Classes.TStream.GetPosition",
+        31,
+        "fad3f6cd290733f4d68369f61bd329ef7ee63052b0ebf3cb92e83ce811a34473"
+      ]
+    },
+    {
+      "va": 4399692,
+      "kind": "installed",
+      "args": [
+        "Graphics.TCanvas.Destroy",
+        91,
+        "c0cb28fc3614d79641f7a1a4223518158760eb998e494711a794a6a2b7ff1472"
+      ]
+    },
+    {
+      "va": 4416508,
+      "kind": "installed",
+      "args": [
+        "Graphics.TBitmapCanvas.FreeContext",
+        159,
+        "70d51762ea2c7c18992869d2c77c01ff874e1902976497e928bc5f3cb4d4c42c"
+      ]
+    },
+    {
+      "va": 4420236,
+      "kind": "installed",
+      "args": [
+        "Graphics.TBitmap.Changing",
+        33,
+        "318183f0b73c66d58cb62de6817abef5f3051a9be6802dbb154c4ecf1688886f"
+      ]
+    },
+    {
+      "va": 4421788,
+      "kind": "installed",
+      "args": [
+        "Graphics.TBitmap.FreeContext",
+        15,
+        "faee937062695dafce54cf2aa34bfdebd43529e95e182fbca9e1b35713e053da"
+      ]
+    },
+    {
+      "va": 4421804,
+      "kind": "installed",
+      "args": [
+        "Graphics.TBitmap.HandleNeeded",
+        160,
+        "cb89790090d170060d017b9246f0044b0515614bdc3f305c359811228b8dc08f"
+      ]
+    },
+    {
+      "va": 4424416,
+      "kind": "installed",
+      "args": [
+        "Graphics.TBitmap.ReadStream",
+        110,
+        "233fe5e5e37475ae56360fb7aa1c01b39eb15dec841bd7e2235b80a4283cdc45"
+      ]
+    }
+  ]
+}

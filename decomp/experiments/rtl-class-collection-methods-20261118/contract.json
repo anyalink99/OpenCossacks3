@@ -1,0 +1,360 @@
+{
+  "module": "rtl-class-collection-methods",
+  "source_directory": "pascal-fast-rtl-123",
+  "claim": "Delphi Classes string list and collection operations, stream support and action update",
+  "methods": [
+    {
+      "method": "TPersistent.GetNamePath",
+      "cls": "TPersistent",
+      "vmt": 4334800,
+      "width": 4,
+      "slot": -2,
+      "va": 4347784,
+      "size": 163,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCollectionItem.SetCollection",
+      "cls": "TCollectionItem",
+      "vmt": 4335220,
+      "width": 12,
+      "slot": 16,
+      "va": 4348788,
+      "size": 40,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCollection.GetAttr",
+      "cls": "TCollection",
+      "vmt": 4335404,
+      "width": 24,
+      "slot": -4,
+      "va": 4349360,
+      "size": 12,
+      "native_chunks": [
+        {
+          "start": 4349360,
+          "end": 4349372
+        }
+      ],
+      "unit": "Classes",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TStrings.Add",
+      "cls": "TStrings",
+      "vmt": 4335860,
+      "width": 16,
+      "slot": 56,
+      "va": 4350396,
+      "size": 35,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStrings.SaveToStream",
+      "cls": "TStrings",
+      "vmt": 4335860,
+      "width": 16,
+      "slot": 120,
+      "va": 4354148,
+      "size": 89,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStrings.SetText",
+      "cls": "TStrings",
+      "vmt": 4335860,
+      "width": 16,
+      "slot": 124,
+      "va": 4354332,
+      "size": 79,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStringList.Changed",
+      "cls": "TStringList",
+      "vmt": 4336164,
+      "width": 48,
+      "slot": 128,
+      "va": 4355780,
+      "size": 26,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStringList.Changing",
+      "cls": "TStringList",
+      "vmt": 4336164,
+      "width": 48,
+      "slot": 132,
+      "va": 4355808,
+      "size": 26,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStringList.IndexOf",
+      "cls": "TStringList",
+      "vmt": 4336164,
+      "width": 48,
+      "slot": 84,
+      "va": 4356408,
+      "size": 59,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStringList.InsertItem",
+      "cls": "TStringList",
+      "vmt": 4336164,
+      "width": 48,
+      "slot": 136,
+      "va": 4356568,
+      "size": 120,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStringList.SetUpdateState",
+      "cls": "TStringList",
+      "vmt": 4336164,
+      "width": 48,
+      "slot": 48,
+      "va": 4357052,
+      "size": 22,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStringList.CustomSort",
+      "cls": "TStringList",
+      "vmt": 4336164,
+      "width": 48,
+      "slot": 148,
+      "va": 4357112,
+      "size": 55,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TStringList.CompareStrings",
+      "cls": "TStringList",
+      "vmt": 4336164,
+      "width": 48,
+      "slot": 52,
+      "va": 4357168,
+      "size": 26,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TComponent.UpdateAction",
+      "cls": "TComponent",
+      "vmt": 4338676,
+      "width": 48,
+      "slot": -16,
+      "va": 4385544,
+      "size": 37,
+      "native_chunks": [],
+      "unit": "Classes",
+      "dispatch": "dmt"
+    }
+  ],
+  "group_bindings": {
+    "Classes:dmt": [
+      {
+        "va": 4211908,
+        "kind": "installed",
+        "args": [
+          "System.TObject.ClassName",
+          17,
+          "f48289a66abce531027dec15960cc32f1dccb2eefd94d616481c1d4e7f671a67"
+        ]
+      },
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4216420,
+        "kind": "historical",
+        "args": [
+          "System.@LStrFromString",
+          "decomp/experiments/save-replay-05/build.py"
+        ]
+      },
+      {
+        "va": 4216704,
+        "kind": "catalog",
+        "args": [
+          "System.@LStrCatN"
+        ]
+      }
+    ],
+    "Classes:vmt": [
+      {
+        "va": 4206852,
+        "kind": "installed",
+        "args": [
+          "System.Move",
+          64,
+          "f65945675ddf72e29e89714746ef6d0076760dddbef94b45b87f02a5679631d6"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4215892,
+        "kind": "installed",
+        "args": [
+          "System.@LStrAsg",
+          67,
+          "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+        ]
+      },
+      {
+        "va": 4216312,
+        "kind": "historical",
+        "args": [
+          "System.@LStrFromPChar",
+          "decomp/experiments/regex-62/build.py"
+        ]
+      },
+      {
+        "va": 4216512,
+        "kind": "installed",
+        "args": [
+          "System.@LStrLen",
+          8,
+          "99d7e25e4a5e9ebfb91e85f92ec577ca925299bb3358b56c22ed6b662ed0c303"
+        ]
+      },
+      {
+        "va": 4243132,
+        "kind": "installed",
+        "args": [
+          "SysUtils.AnsiCompareStr",
+          56,
+          "050e632e400a7b68b59531abbd78d175515bd9ad05645c34dcb96a4280cc59fc"
+        ]
+      },
+      {
+        "va": 4243188,
+        "kind": "installed",
+        "args": [
+          "SysUtils.AnsiCompareText",
+          56,
+          "cebcb08b58b55911341fa0ddb87e9d09a84c47923bcb40f4c0d87a6ef348fe15"
+        ]
+      },
+      {
+        "va": 4349944,
+        "kind": "installed",
+        "args": [
+          "Classes.TCollection.InsertItem",
+          103,
+          "d5b5da43e6277c1aba7d631751296a5a4b4d9609fb2707f0224cd8c2ce3d3e75"
+        ]
+      },
+      {
+        "va": 4350048,
+        "kind": "installed",
+        "args": [
+          "Classes.TCollection.RemoveItem",
+          81,
+          "9cf4b4b27de9b71801626a88965ec12c289be4475e5489f56411a095b7df90a6"
+        ]
+      },
+      {
+        "va": 4352944,
+        "kind": "installed",
+        "args": [
+          "Classes.TStrings.IndexOf",
+          137,
+          "cb71e7a54bd54aad7ad6d8f436f49b28dbdb3d1895a13b99adc784d637e81def"
+        ]
+      },
+      {
+        "va": 4356356,
+        "kind": "installed",
+        "args": [
+          "Classes.TStringList.Grow",
+          51,
+          "98a7dd29433677c96cf5deec902e8dfa40725e565fef73d1118a0c94ab422d4c"
+        ]
+      },
+      {
+        "va": 4356844,
+        "kind": "installed",
+        "args": [
+          "Classes.TStringList.QuickSort",
+          148,
+          "128851408adfc873a2134e7a14376d972397d5429f339c648d39a08ea85952d2"
+        ]
+      },
+      {
+        "va": 4357832,
+        "kind": "installed",
+        "args": [
+          "Classes.TStream.WriteBuffer",
+          55,
+          "cc6c46f9f3078d4d67f631756ae6c1ebdfbeb12ae2b3ede82444b94fc40b806b"
+        ]
+      }
+    ]
+  }
+}

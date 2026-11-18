@@ -1,0 +1,66 @@
+{
+  "module": "vcl-mdi-palette",
+  "claim": "Editable MDI child and parent palette notification dispatch.",
+  "methods": [
+    {
+      "va": 4685108,
+      "size": 158,
+      "method": "TCustomForm.PaletteChanged",
+      "cls": "TCustomForm",
+      "vmt": 4660696,
+      "width": 760,
+      "slot": -47,
+      "native_chunks": [],
+      "unit": "Forms",
+      "source_directory": "pascal-vcl-142",
+      "dispatch": "dmt"
+    }
+  ],
+  "group_bindings": {
+    "Forms:dmt": [
+      {
+        "va": 4679336,
+        "kind": "installed",
+        "args": [
+          "Forms.TCustomForm.GetActiveMDIChild",
+          51,
+          "c0378c5b6193d2ba5c3cf681c0d0985ecde5596d6eaff916cb2cb57d9a40c55b"
+        ]
+      },
+      {
+        "va": 4212604,
+        "kind": "rtl_catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4679388,
+        "kind": "installed",
+        "args": [
+          "Forms.TCustomForm.GetMDIChildCount",
+          75,
+          "5dff4a9cce9442f11e350a6f1353c486c45f7d20dfb5b3037e1da14691083d06"
+        ]
+      },
+      {
+        "va": 4679464,
+        "kind": "installed",
+        "args": [
+          "Forms.TCustomForm.GetMDIChildren",
+          79,
+          "b6d6a8693819d418122a26280da0fb0914b621178c8385202c4dfe837b165afa"
+        ]
+      },
+      {
+        "va": 4789740,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.PaletteChanged",
+          85,
+          "a9042cbb911a70a6c7bc1730e033e8fefb021a8cbdbc800aa133fe6fd36f4efa"
+        ]
+      }
+    ]
+  }
+}

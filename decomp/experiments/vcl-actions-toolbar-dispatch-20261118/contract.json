@@ -1,0 +1,250 @@
+{
+  "module": "vcl-actions-toolbar-dispatch",
+  "claim": "Delphi action change, toolbar command and mouse-wheel message handlers.",
+  "methods": [
+    {
+      "method": "TTabSheet.CMTextChanged",
+      "cls": "TTabSheet",
+      "vmt": 4507500,
+      "width": 552,
+      "slot": -20462,
+      "va": 4531432,
+      "size": 23,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomListView.ActionChange",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -17,
+      "va": 4561968,
+      "size": 100,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TToolBar.WMKeyDown",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": 256,
+      "va": 4572012,
+      "size": 175,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TToolBar.ClickButton",
+      "cls": "TToolBar",
+      "vmt": 4520596,
+      "width": 756,
+      "slot": -79,
+      "va": 4582704,
+      "size": 91,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomComboBoxEx.ActionChange",
+      "cls": "TCustomComboBoxEx",
+      "vmt": 4524596,
+      "width": 672,
+      "slot": -17,
+      "va": 4587360,
+      "size": 100,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TControl.CMMouseWheel",
+      "cls": "TControl",
+      "vmt": 4747776,
+      "width": 348,
+      "slot": -20413,
+      "va": 4773736,
+      "size": 92,
+      "native_chunks": [],
+      "unit": "Controls",
+      "dispatch": "dmt"
+    }
+  ],
+  "group_bindings": {
+    "ComCtrls:dmt": [
+      {
+        "va": 4212492,
+        "kind": "installed",
+        "args": [
+          "System.@IsClass",
+          33,
+          "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+        ]
+      },
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4226652,
+        "kind": "installed",
+        "args": [
+          "Types.Point",
+          6,
+          "f2db7739c1c1f45a91fed210474cc33f32d65200ce2ddc5d8025e6c0e03ff7d1"
+        ]
+      },
+      {
+        "va": 4230308,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.PostMessage",
+          "user32.dll",
+          "PostMessageA"
+        ]
+      },
+      {
+        "va": 4231140,
+        "kind": "installed",
+        "args": [
+          "Windows.PointToSmallPoint",
+          22,
+          "b0202adcc3565b492e1851a5a87965b50c65f5a9409db362235f8cab4613f1c3"
+        ]
+      },
+      {
+        "va": 4345168,
+        "kind": "installed",
+        "args": [
+          "Classes.TList.Get",
+          39,
+          "2675b84a878b44b8c33ac45c20c22a22f11563b7376513ddd2a31a41b1d21ed1"
+        ]
+      },
+      {
+        "va": 4501676,
+        "kind": "class_cell",
+        "args": [
+          "TStaticListAction",
+          224
+        ]
+      },
+      {
+        "va": 4533972,
+        "kind": "installed",
+        "args": [
+          "ComCtrls.TPageControl.UpdateTab",
+          94,
+          "bee7092d342f460b999a4bb61269219df3cc326cd39e8d0250b39bab3dca15f6"
+        ]
+      },
+      {
+        "va": 4557256,
+        "kind": "installed",
+        "args": [
+          "ComCtrls.TCustomListView.SetSmallImages",
+          118,
+          "3dcb8cca04e65f1b2abade062a6ddd2d64a7aa8e6138740225bd02671902d7e9"
+        ]
+      },
+      {
+        "va": 4585820,
+        "kind": "installed",
+        "args": [
+          "ComCtrls.TCustomComboBoxEx.SetImages",
+          146,
+          "34a4c1463835ae378910bc2138de4870f0e18698f80ddc7d3feaeb83c1d8b2db"
+        ]
+      },
+      {
+        "va": 4765260,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.ClientToScreen",
+          44,
+          "91c639e9d00318d86d485e7908b0636ec17dfa008565c3ea9e58624e04a76bd3"
+        ]
+      },
+      {
+        "va": 4765304,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.ScreenToClient",
+          44,
+          "fc56ccfcd64279bdba4539cc75dbfdfedf1394ba595375f99ebc01af34250cdb"
+        ]
+      },
+      {
+        "va": 4771056,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.Perform",
+          49,
+          "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+        ]
+      },
+      {
+        "va": 4788704,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.WMKeyDown",
+          42,
+          "1dfed6a06611ba232dd484469d914d815577308d0725a88ad616e9091a6b6a48"
+        ]
+      },
+      {
+        "va": 4793124,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ]
+      },
+      {
+        "va": 4795892,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.ActionChange",
+          64,
+          "e14d11b5ad590369cefc0b9591a43a8cb29c41c8ba139d23a3e52c84aa8f3c1d"
+        ]
+      }
+    ],
+    "Controls:dmt": [
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4231120,
+        "kind": "installed",
+        "args": [
+          "Windows.SmallPointToPoint",
+          20,
+          "2a1a5473d100850e448b3c40efe290991afb4e43d0f0e93187e4a30b1209d80c"
+        ]
+      },
+      {
+        "va": 4771056,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.Perform",
+          49,
+          "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce"
+        ]
+      }
+    ]
+  }
+}

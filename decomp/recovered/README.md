@@ -8,7 +8,7 @@
 Сборка из корня репозитория:
 
 ```powershell
-python decomp/decomp.py mixed build --project recovered
+python decomp/experiments/fixed-map-bindings-127/mixed.py build --project decomp/recovered
 ```
 
 Нужен Python с `pefile` и `capstone`; компилятор Delphi, DCU и NASM включены
