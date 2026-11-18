@@ -1,0 +1,165 @@
+"""Canonical-cache95 with versioned inputs for native artifact production only."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import threading
+import time
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+TRANSPORT = ROOT / 'decomp/experiments/validation-catalog-122/compiler_paths.py'
+BASELINE = ROOT / 'decomp/experiments/validation-manifest-121/baseline.py'
+CATALOG = 'native_index_v2.json'
+CHAT_IDS = {'CODEX_SESSION_ID', 'CODEX_THREAD_ID'}
+SOURCE_SUFFIXES = {'.asm', '.inc', '.dpr', '.pas', '.rc'}
+SHA = lambda data: hashlib.sha256(data).hexdigest()
+
+
+def tool_environment(env):
+    return {k: v for k, v in env.items() if k.upper() not in CHAT_IDS}
+
+
+def task_identity(job, project, encode):
+    # Admission is portable; the actual authenticated key retains the absolute paths.
+    return SHA(encode(job).replace(encode(str(project))[1:-1], b'<canonical-project>'))
+
+
+def leaf_key(inputs, task, env, encode):
+    """Keep native/compiler/checker/runtime inputs. Preserve explicit catalog dependencies."""
+    context = inputs['context']
+    environment = context['environment']
+    full = {k: v for k, v in env.items() if k not in environment['excluded_transport_metadata']}
+    if SHA(encode(full)) != environment['environment']:
+        raise ValueError('Build environment changed during artifact lookup')
+    refs = dict(context['reference_inputs'])
+    del refs[CATALOG]
+    effective = {**environment, 'environment': SHA(encode(tool_environment(full)))}
+    return {'policy': 'canonical-offline-tools-126-v1', task: inputs[task],
+            'context': {**context, 'reference_inputs': refs, 'environment': effective}}
+
+
+def main():
+    if sys.flags.optimize:
+        raise ValueError('Enabled assertions required')
+    sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
+    import fixed_image_cached
+    backend = fixed_image_cached.backend
+    store_type = backend.Store
+    from _c3_validation54.store import ENC
+    original_run = subprocess.run
+    local = threading.local()
+    observations = []
+    mutex = threading.Lock()
+    policy_id = SHA(Path(__file__).read_bytes())
+    admission_file = HERE / 'admitted-tasks.json'
+    admission_bytes = admission_file.read_bytes()
+    admission = json.loads(admission_bytes)
+
+    class LeafStore(store_type):
+        def eligible(self, kind, job, implementation):
+            project = self.root / 'workspaces/edit/recovered'
+            if task_identity(job, project, ENC) not in admission[kind]:
+                return False
+            historical = {p: digest for p, digest in implementation.items() if p not in added_inputs}
+            if SHA(ENC(historical)) != admission['producer_inventory']:
+                return False
+            tools = project / 'tools'
+            if kind == 'compile':
+                if (job['project'] != str(project) or job['settings'].get('compiler_profile')
+                        not in (None, 'd7-save-closure-no-carrier-assert-literals-v1')):
+                    return False
+                compiler = (project / job['settings']['compiler']).resolve()
+                library = (project / job['settings']['library_directory']).resolve()
+                if not compiler.is_relative_to(tools) or not library.is_relative_to(tools):
+                    return False
+                files = [(project / p, digest) for p, digest in job['sources'].items()]
+            else:
+                if Path(job['nasm']) != tools / 'nasm.exe':
+                    return False
+                files = [(Path(p), digest) for p, digest in job['inputs'].items()]
+            for path, digest in files:
+                if not path.is_relative_to(project) or path.resolve() != path:
+                    return False
+                if path.suffix.lower() not in SOURCE_SUFFIXES:
+                    continue
+                # Reject explicit discovery/transport consumers. Original source_inventory
+                # independently resolves compiler includes/resources; unsupported jobs stay fresh.
+                raw = path.read_bytes()
+                if SHA(raw) != digest:
+                    raise ValueError('Native tool input changed: ' + str(path))
+                text = raw.lower().replace(b'\x00', b'')
+                if any(token in text for token in (b'native_index', b'codex_', b'%!',
+                                                   b'%pathsearch', b'%depend', b'%use ')):
+                    return False
+            return True
+
+        def get(self, kind, inputs, producer):
+            task = {'compile': 'compiler', 'assembly': 'assembly'}.get(kind)
+            if not task:
+                return super().get(kind, inputs, producer)
+            job = inputs[task]
+            name = Path(job['directory'] if kind == 'compile' else job['source']).name
+            started = time.perf_counter()
+            scoped = self.eligible(kind, job, inputs['context']['implementation'])
+            key = leaf_key(inputs, task, os.environ, ENC) if scoped else inputs
+
+            def produce():
+                local.offline = scoped
+                try:
+                    return producer()
+                finally:
+                    local.offline = False
+
+            hit = None
+            try:
+                result, files, hit = super().get(kind, key, produce)
+                return result, files, hit
+            finally:
+                with mutex:
+                    observations.append(dict(task=kind, name=name, scoped=scoped, hit=hit,
+                        key=self.key(kind, key), start_seconds=started-origin,
+                        passed=hit is not None, seconds=time.perf_counter()-started))
+
+    def launch(args, *positional, **kwargs):
+        if (getattr(local, 'offline', False) and isinstance(args, (tuple, list))
+                and Path(str(args[0])).name.lower() in ('dcc32.exe', 'nasm.exe')):
+            kwargs['env'] = tool_environment(kwargs.get('env', os.environ))
+        return original_run(args, *positional, **kwargs)
+
+    prior = backend.inputs.implementation
+    added_inputs = {'decomp/experiments/recovery-iteration-126/baseline.py': policy_id,
+                'decomp/experiments/recovery-iteration-126/admitted-tasks.json': SHA(admission_bytes),
+                'decomp/experiments/validation-manifest-121/baseline.py': SHA(BASELINE.read_bytes()),
+                'decomp/experiments/validation-baseline-95/baseline.py':
+                    SHA((ROOT/'decomp/experiments/validation-baseline-95/baseline.py').read_bytes())}
+    def implementation(root):
+        return {**prior(root), **added_inputs}
+
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument('--nonce', default='')
+    options, _ = parser.parse_known_args()
+    origin = time.perf_counter()
+    backend.Store = LeafStore
+    backend.inputs.implementation = implementation
+    subprocess.run = launch
+    sys.argv = [str(TRANSPORT), str(BASELINE), *sys.argv[1:]]
+    try:
+        runpy.run_path(str(TRANSPORT), run_name='__main__')
+    finally:
+        backend.Store = store_type
+        backend.inputs.implementation = prior
+        subprocess.run = original_run
+        folder = ROOT / '.local/baseline95'
+        folder.mkdir(parents=True, exist_ok=True)
+        report = dict(schema=1, nonce=options.nonce, wall_seconds=time.perf_counter()-origin,
+                      artifact_calls=len(observations), events=observations)
+        (folder / 'artifact-timings.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()

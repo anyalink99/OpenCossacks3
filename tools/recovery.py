@@ -111,7 +111,7 @@ def main(argv=None):
             return observe(options,root=root)
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Batch measurement must use its own checkout')
         import importlib.util
-        path=root/'decomp/experiments/recovery-measurement-20261117/recovery_measure.py'
+        path=root/'decomp/experiments/recovery-iteration-126/measure.py'
         spec=importlib.util.spec_from_file_location('recovery_batch_measure',path)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         return module.main(options)
