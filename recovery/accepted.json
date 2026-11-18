@@ -321,6 +321,7 @@
     "decomp/experiments/tx64-widths-20261117/proof.json": "decomp/experiments/tx64-widths-20261117/verify.py",
     "decomp/experiments/ui-synedit-20261116c/proof.json": "decomp/experiments/ui-synedit-20261116c/verify.py",
     "decomp/experiments/ui-unicode-20261116c/proof.json": "decomp/experiments/ui-unicode-20261116c/verify.py",
+    "decomp/experiments/unicode-action-links-20261118/proof.json": "decomp/experiments/unicode-action-links-20261118/verify.py",
     "decomp/experiments/unicode-ui-20261116/proof.json": "decomp/experiments/unicode-ui-20261116/verify.py",
     "decomp/experiments/unicode-ui-20261116b/proof.json": "decomp/experiments/unicode-ui-20261116b/verify.py",
     "decomp/experiments/validation-baseline-95/proof.json": "decomp/experiments/validation-baseline-95/verify.py",
@@ -661,6 +662,7 @@
     "decomp/experiments/tx64-widths-20261117/proof.json",
     "decomp/experiments/ui-synedit-20261116c/proof.json",
     "decomp/experiments/ui-unicode-20261116c/proof.json",
+    "decomp/experiments/unicode-action-links-20261118/proof.json",
     "decomp/experiments/unicode-ui-20261116/proof.json",
     "decomp/experiments/unicode-ui-20261116b/proof.json",
     "decomp/experiments/validation-baseline-95/proof.json",
@@ -207368,6 +207370,44 @@
     {
       "indexed_ranges": [
         [
+          9277800,
+          9277905
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9277800,
+          9277920
+        ]
+      ],
+      "va": 9277800
+    },
+    {
+      "indexed_ranges": [
+        [
+          9277920,
+          9278025
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9277920,
+          9278040
+        ]
+      ],
+      "va": 9277920
+    },
+    {
+      "indexed_ranges": [
+        [
           9278040,
           9278067
         ]
@@ -207442,6 +207482,72 @@
       "va": 9278124
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278152,
+          9278297
+        ]
+      ],
+      "va": 9278152
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278300,
+          9278443
+        ]
+      ],
+      "va": 9278300
+    },
+    {
+      "indexed_ranges": [
+        [
+          9278444,
+          9278583
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278444,
+          9278583
+        ]
+      ],
+      "va": 9278444
+    },
+    {
+      "indexed_ranges": [
+        [
+          9278584,
+          9278723
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278584,
+          9278723
+        ]
+      ],
+      "va": 9278584
+    },
+    {
       "indexed_ranges": [
         [
           9278724,
@@ -207478,6 +207584,44 @@
         ]
       ],
       "va": 9278748
+    },
+    {
+      "indexed_ranges": [
+        [
+          9278772,
+          9278800
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278772,
+          9278800
+        ]
+      ],
+      "va": 9278772
+    },
+    {
+      "indexed_ranges": [
+        [
+          9278800,
+          9278828
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278800,
+          9278828
+        ]
+      ],
+      "va": 9278800
     },
     {
       "indexed_ranges": [
@@ -207520,6 +207664,44 @@
     {
       "indexed_ranges": [
         [
+          9278876,
+          9278904
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278876,
+          9278904
+        ]
+      ],
+      "va": 9278876
+    },
+    {
+      "indexed_ranges": [
+        [
+          9278904,
+          9278932
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278904,
+          9278932
+        ]
+      ],
+      "va": 9278904
+    },
+    {
+      "indexed_ranges": [
+        [
           9278932,
           9278955
         ]
@@ -207554,6 +207736,44 @@
         ]
       ],
       "va": 9278956
+    },
+    {
+      "indexed_ranges": [
+        [
+          9278980,
+          9279008
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9278980,
+          9279008
+        ]
+      ],
+      "va": 9278980
+    },
+    {
+      "indexed_ranges": [
+        [
+          9279008,
+          9279036
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279008,
+          9279036
+        ]
+      ],
+      "va": 9279008
     },
     {
       "indexed_ranges": [
@@ -207596,6 +207816,44 @@
     {
       "indexed_ranges": [
         [
+          9279084,
+          9279112
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279084,
+          9279112
+        ]
+      ],
+      "va": 9279084
+    },
+    {
+      "indexed_ranges": [
+        [
+          9279112,
+          9279140
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279112,
+          9279140
+        ]
+      ],
+      "va": 9279112
+    },
+    {
+      "indexed_ranges": [
+        [
           9279140,
           9279163
         ]
@@ -207630,6 +207888,44 @@
         ]
       ],
       "va": 9279164
+    },
+    {
+      "indexed_ranges": [
+        [
+          9279188,
+          9279216
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279188,
+          9279216
+        ]
+      ],
+      "va": 9279188
+    },
+    {
+      "indexed_ranges": [
+        [
+          9279216,
+          9279244
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279216,
+          9279244
+        ]
+      ],
+      "va": 9279216
     },
     {
       "indexed_ranges": [
@@ -207672,6 +207968,44 @@
     {
       "indexed_ranges": [
         [
+          9279292,
+          9279320
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279292,
+          9279320
+        ]
+      ],
+      "va": 9279292
+    },
+    {
+      "indexed_ranges": [
+        [
+          9279320,
+          9279348
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279320,
+          9279348
+        ]
+      ],
+      "va": 9279320
+    },
+    {
+      "indexed_ranges": [
+        [
           9279348,
           9279371
         ]
@@ -207706,6 +208040,44 @@
         ]
       ],
       "va": 9279372
+    },
+    {
+      "indexed_ranges": [
+        [
+          9279396,
+          9279424
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279396,
+          9279424
+        ]
+      ],
+      "va": 9279396
+    },
+    {
+      "indexed_ranges": [
+        [
+          9279424,
+          9279452
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/unicode-action-links-20261118/proof.json",
+        "recovered/project.json:set327"
+      ],
+      "ranges": [
+        [
+          9279424,
+          9279452
+        ]
+      ],
+      "va": 9279424
     },
     {
       "indexed_ranges": [
@@ -211362,11 +211734,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.51118522329409,
-    "full_proved_bytes": 1148075,
-    "indexed_bytes": 1124307,
-    "outside_index_bytes": 23768,
-    "unique_bodies": 11153,
-    "unique_indexed_bodies": 11001
+    "byte_percentage": 37.54054539182146,
+    "full_proved_bytes": 1149273,
+    "indexed_bytes": 1125187,
+    "outside_index_bytes": 24086,
+    "unique_bodies": 11173,
+    "unique_indexed_bodies": 11019
   }
 }
