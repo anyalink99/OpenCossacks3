@@ -1,0 +1,345 @@
+{
+  "module": "vcl-grid-messages",
+  "unit": "Grids",
+  "claim": "Grids input messages and editor and grid event callbacks",
+  "methods": [
+    {
+      "method": "TInplaceEdit.WMGetDlgCode",
+      "cls": "TInplaceEdit",
+      "vmt": 6191112,
+      "width": 584,
+      "slot": 135,
+      "va": 6198020,
+      "size": 37,
+      "native_chunks": []
+    },
+    {
+      "method": "TInplaceEdit.WMClear",
+      "cls": "TInplaceEdit",
+      "vmt": 6191112,
+      "width": 584,
+      "slot": 771,
+      "va": 6198092,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TInplaceEdit.DoMouseWheel",
+      "cls": "TInplaceEdit",
+      "vmt": 6191112,
+      "width": 584,
+      "slot": -30,
+      "va": 6198176,
+      "size": 49,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.DoExit",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -63,
+      "va": 6201468,
+      "size": 28,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.TopLeftChanged",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -89,
+      "va": 6202888,
+      "size": 62,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.KeyPress",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -70,
+      "va": 6215972,
+      "size": 60,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.WMChar",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": 258,
+      "va": 6220412,
+      "size": 40,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.WMGetDlgCode",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": 135,
+      "va": 6220504,
+      "size": 46,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.WMCancelMode",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": 31,
+      "va": 6221220,
+      "size": 19,
+      "native_chunks": [
+        {
+          "start": 6221220,
+          "end": 6221239
+        }
+      ]
+    },
+    {
+      "method": "TCustomGrid.CMCancelMode",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -20476,
+      "va": 6221240,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.CMFontChanged",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -20466,
+      "va": 6221284,
+      "size": 36,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.CMWantSpecialKey",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -20450,
+      "va": 6221372,
+      "size": 40,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.TimedScroll",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -90,
+      "va": 6221412,
+      "size": 177,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomGrid.DoMouseWheelUp",
+      "cls": "TCustomGrid",
+      "vmt": 6192132,
+      "width": 660,
+      "slot": -32,
+      "va": 6222180,
+      "size": 70,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomDrawGrid.ColumnMoved",
+      "cls": "TCustomDrawGrid",
+      "vmt": 6193096,
+      "width": 728,
+      "slot": -86,
+      "va": 6222352,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomDrawGrid.RowMoved",
+      "cls": "TCustomDrawGrid",
+      "vmt": 6193096,
+      "width": 728,
+      "slot": -87,
+      "va": 6222512,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomDrawGrid.SetEditText",
+      "cls": "TCustomDrawGrid",
+      "vmt": 6193096,
+      "width": 728,
+      "slot": -82,
+      "va": 6222592,
+      "size": 42,
+      "native_chunks": []
+    },
+    {
+      "method": "TStringGrid.GetEditText",
+      "cls": "TStringGrid",
+      "vmt": 6196392,
+      "width": 748,
+      "slot": -81,
+      "va": 6227196,
+      "size": 65,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4766760,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetFont",
+        13,
+        "6c535e03abfd12bdcdff5ec25502264de56c6736e55d5996e38a59f9a7535db6"
+      ]
+    },
+    {
+      "va": 4769196,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.DoMouseWheelUp",
+        73,
+        "ef8122c39b49a69c571a13f8ae175a85d76b268a57d00d3e754e1d819c69f8b1"
+      ]
+    },
+    {
+      "va": 4773348,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.WMCancelMode",
+        61,
+        "60d6c38d843bb975cf5b9ba7357aeaa572282b8eae1f1a494e2d323ec1518791"
+      ]
+    },
+    {
+      "va": 4787296,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.DoExit",
+        29,
+        "8a5af0a182b6c7fe3dad5e1cbe4ba166b858997284737472c728847850ae778a"
+      ]
+    },
+    {
+      "va": 4789000,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.KeyPress",
+        31,
+        "026aeaf7b8ce8a4247a50ccec08f9fe9331c2b3c15f8e2c6e4cb54c31e9642b4"
+      ]
+    },
+    {
+      "va": 4789132,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.WMChar",
+        31,
+        "67ee57fd97ab4ee742c430dca45abad9ee1ae9c7f91ffea340aca4b3ae24447b"
+      ]
+    },
+    {
+      "va": 4790400,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.CMFontChanged",
+        58,
+        "54f3d41e03d65b74ed3046a45845a7ff84b23e165e07688f5705e01873c70a50"
+      ]
+    },
+    {
+      "va": 6200148,
+      "kind": "installed",
+      "args": [
+        "Grids.TInplaceEdit.UpdateLoc",
+        8,
+        "a877a9d4cc08e5ef1195e1840b395e9af2b103432adc1109abdc62b8332f5e36"
+      ]
+    },
+    {
+      "va": 6201496,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.CellRect",
+        36,
+        "4cabf9e25407957aeb3ff03b82de706e71a2255416705ef912de9dea2aab6773"
+      ]
+    },
+    {
+      "va": 6201768,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.HideEditor",
+        13,
+        "2d3ae501bd6c54761819a78f64908058c71b82189b90cda49aee071b5efafa48"
+      ]
+    },
+    {
+      "va": 6201784,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.ShowEditor",
+        13,
+        "4a4c554d0fa389f7cb6f1ca2b872b7efd983993aad5cc91efb69a4a17aee00a8"
+      ]
+    },
+    {
+      "va": 6201800,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.ShowEditorChar",
+        53,
+        "90b435a7efb06245878dd2a900d02f07a7c932960e04d645644dbf689bdd39f8"
+      ]
+    },
+    {
+      "va": 6211692,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.MoveAnchor",
+        125,
+        "6badfca18a956d96440add4cd2ed4de613809a626081cdab6db24952bbf3c898"
+      ]
+    },
+    {
+      "va": 6219576,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.SetRow",
+        24,
+        "491d640a3570df681f6524472aa552bd665891ee45f72156f756f10b93746d52"
+      ]
+    },
+    {
+      "va": 6221072,
+      "kind": "installed",
+      "args": [
+        "Grids.TCustomGrid.CancelMode",
+        148,
+        "80d2c1d983d1719f6e44bd9ad4ccd684b1ba1bdd5aa97285b027603a09b63bb5"
+      ]
+    },
+    {
+      "va": 6228060,
+      "kind": "installed",
+      "args": [
+        "Grids.TStringGrid.GetCells",
+        65,
+        "8a4f2215a5bf88220038875194cb46d5fa5f41ae20e1cf408efc44df6b0a2310"
+      ]
+    }
+  ]
+}

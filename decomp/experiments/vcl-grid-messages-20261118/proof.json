@@ -1,0 +1,5666 @@
+{
+  "abi": {
+    "bindings": [
+      {
+        "args": [
+          "System.@CallDynaInst"
+        ],
+        "compiled_va": 4207644,
+        "kind": "catalog",
+        "va": 4212604
+      },
+      {
+        "args": [
+          "Controls.TControl.SetFont",
+          13,
+          "6c535e03abfd12bdcdff5ec25502264de56c6736e55d5996e38a59f9a7535db6"
+        ],
+        "compiled_va": 4837716,
+        "kind": "installed",
+        "va": 4766760
+      },
+      {
+        "args": [
+          "Controls.TControl.DoMouseWheelUp",
+          73,
+          "ef8122c39b49a69c571a13f8ae175a85d76b268a57d00d3e754e1d819c69f8b1"
+        ],
+        "compiled_va": 4840220,
+        "kind": "installed",
+        "va": 4769196
+      },
+      {
+        "args": [
+          "Controls.TControl.WMCancelMode",
+          61,
+          "60d6c38d843bb975cf5b9ba7357aeaa572282b8eae1f1a494e2d323ec1518791"
+        ],
+        "compiled_va": 4844372,
+        "kind": "installed",
+        "va": 4773348
+      },
+      {
+        "args": [
+          "Controls.TWinControl.DoExit",
+          29,
+          "8a5af0a182b6c7fe3dad5e1cbe4ba166b858997284737472c728847850ae778a"
+        ],
+        "compiled_va": 4858728,
+        "kind": "installed",
+        "va": 4787296
+      },
+      {
+        "args": [
+          "Controls.TWinControl.KeyPress",
+          31,
+          "026aeaf7b8ce8a4247a50ccec08f9fe9331c2b3c15f8e2c6e4cb54c31e9642b4"
+        ],
+        "compiled_va": 4860432,
+        "kind": "installed",
+        "va": 4789000
+      },
+      {
+        "args": [
+          "Controls.TWinControl.WMChar",
+          31,
+          "67ee57fd97ab4ee742c430dca45abad9ee1ae9c7f91ffea340aca4b3ae24447b"
+        ],
+        "compiled_va": 4860564,
+        "kind": "installed",
+        "va": 4789132
+      },
+      {
+        "args": [
+          "Controls.TWinControl.CMFontChanged",
+          58,
+          "54f3d41e03d65b74ed3046a45845a7ff84b23e165e07688f5705e01873c70a50"
+        ],
+        "compiled_va": 4861832,
+        "kind": "installed",
+        "va": 4790400
+      },
+      {
+        "args": [
+          "Grids.TInplaceEdit.UpdateLoc",
+          8,
+          "a877a9d4cc08e5ef1195e1840b395e9af2b103432adc1109abdc62b8332f5e36"
+        ],
+        "compiled_va": 4946696,
+        "kind": "installed",
+        "va": 6200148
+      },
+      {
+        "args": [
+          "Grids.TCustomGrid.CellRect",
+          36,
+          "4cabf9e25407957aeb3ff03b82de706e71a2255416705ef912de9dea2aab6773"
+        ],
+        "compiled_va": 4948044,
+        "kind": "installed",
+        "va": 6201496
+      },
+      {
+        "args": [
+          "Grids.TCustomGrid.HideEditor",
+          13,
+          "2d3ae501bd6c54761819a78f64908058c71b82189b90cda49aee071b5efafa48"
+        ],
+        "compiled_va": 4948316,
+        "kind": "installed",
+        "va": 6201768
+      },
+      {
+        "args": [
+          "Grids.TCustomGrid.ShowEditor",
+          13,
+          "4a4c554d0fa389f7cb6f1ca2b872b7efd983993aad5cc91efb69a4a17aee00a8"
+        ],
+        "compiled_va": 4948332,
+        "kind": "installed",
+        "va": 6201784
+      },
+      {
+        "args": [
+          "Grids.TCustomGrid.ShowEditorChar",
+          53,
+          "90b435a7efb06245878dd2a900d02f07a7c932960e04d645644dbf689bdd39f8"
+        ],
+        "compiled_va": 4948348,
+        "kind": "installed",
+        "va": 6201800
+      },
+      {
+        "args": [
+          "Grids.TCustomGrid.MoveAnchor",
+          125,
+          "6badfca18a956d96440add4cd2ed4de613809a626081cdab6db24952bbf3c898"
+        ],
+        "compiled_va": 4958240,
+        "kind": "installed",
+        "va": 6211692
+      },
+      {
+        "args": [
+          "Grids.TCustomGrid.SetRow",
+          24,
+          "491d640a3570df681f6524472aa552bd665891ee45f72156f756f10b93746d52"
+        ],
+        "compiled_va": 4966124,
+        "kind": "installed",
+        "va": 6219576
+      },
+      {
+        "args": [
+          "Grids.TCustomGrid.CancelMode",
+          148,
+          "80d2c1d983d1719f6e44bd9ad4ccd684b1ba1bdd5aa97285b027603a09b63bb5"
+        ],
+        "compiled_va": 4967620,
+        "kind": "installed",
+        "va": 6221072
+      },
+      {
+        "args": [
+          "Grids.TStringGrid.GetCells",
+          65,
+          "8a4f2215a5bf88220038875194cb46d5fa5f41ae20e1cf408efc44df6b0a2310"
+        ],
+        "compiled_va": 4974608,
+        "kind": "installed",
+        "va": 6228060
+      }
+    ],
+    "classes": {
+      "TCustomDrawGrid": {
+        "compiled_vmt": 4939084,
+        "native_vmt": 6193096,
+        "size": 728
+      },
+      "TCustomGrid": {
+        "compiled_vmt": 4938120,
+        "native_vmt": 6192132,
+        "size": 660
+      },
+      "TInplaceEdit": {
+        "compiled_vmt": 4937100,
+        "native_vmt": 6191112,
+        "size": 584
+      },
+      "TStringGrid": {
+        "compiled_vmt": 4942380,
+        "native_vmt": 6196392,
+        "size": 748
+      }
+    },
+    "convention": "Delphi register and signed 16-bit DMT selectors"
+  },
+  "full_native_bytes": 909,
+  "functions": [
+    {
+      "cls": "TInplaceEdit",
+      "code": "53568bf28bd88bd68bc38b08ff51f08b8340020000f68049020000087404834e0c025e5bc3",
+      "compiled_dmt_cell": 4937386,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "3e562d50eb46f4b7f7bdc034a84a54c5ae01c7c1b5acb348f7222fbe9f33310d",
+      "compiled_va": 4944568,
+      "graph": {
+        "MAP_upper": 4944608,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4944602,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            21,
+            7
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            4
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 37
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        6,
+        7,
+        2,
+        4,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TInplaceEdit.WMGetDlgCode",
+      "method": "TInplaceEdit.WMGetDlgCode",
+      "name": "TInplaceEdit.WMGetDlgCode",
+      "native": "53568bf28bd88bd68bc38b08ff51f08b8340020000f68049020000087404834e0c025e5bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6191398,
+      "native_graph": {
+        "MAP_upper": 6198057,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 6198054,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            21,
+            7
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            4
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 37
+      },
+      "native_sha256": "3e562d50eb46f4b7f7bdc034a84a54c5ae01c7c1b5acb348f7222fbe9f33310d",
+      "outside_index_bytes": 37,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4944602,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 6198054,
+          "offset": 29,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 37,
+      "slot": 135,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TInplaceEdit.WMGetDlgCode",
+      "va": 6198020,
+      "vmt": 6191112,
+      "width": 584
+    },
+    {
+      "cls": "TInplaceEdit",
+      "code": "53568bf28bd88bc38b10ff92e800000084c074098bd68bc38b08ff51f05e5bc3",
+      "compiled_dmt_cell": 4937398,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "ee88658fbaf6692fbb6d054ef8e2906fa553d160cd2a2d7d90871496be503fba",
+      "compiled_va": 4944640,
+      "graph": {
+        "MAP_upper": 4944672,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 4944669,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TInplaceEdit.WMClear",
+      "method": "TInplaceEdit.WMClear",
+      "name": "TInplaceEdit.WMClear",
+      "native": "53568bf28bd88bc38b10ff92e800000084c074098bd68bc38b08ff51f05e5bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6191410,
+      "native_graph": {
+        "MAP_upper": 6198124,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 6198121,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "native_sha256": "ee88658fbaf6692fbb6d054ef8e2906fa553d160cd2a2d7d90871496be503fba",
+      "outside_index_bytes": 32,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4944669,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 6198121,
+          "offset": 19,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 32,
+      "slot": 771,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TInplaceEdit.WMClear",
+      "va": 6198092,
+      "vmt": 6191112,
+      "width": 584
+    },
+    {
+      "cls": "TInplaceEdit",
+      "code": "558bec83c4f456578b75088d7df7a5a58855ff8d55f7528a55ff8b804002000066bee2ffe89fc0f4ff5f5e8be55dc20400",
+      "compiled_dmt_cell": 4937406,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "c3eb39f48bd4889cb1cb99b250884344706d0c9a536d3edbdceb74941e4476f3",
+      "compiled_va": 4944724,
+      "graph": {
+        "MAP_upper": 4944776,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207644,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            32,
+            4
+          ],
+          [
+            36,
+            5
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            1
+          ],
+          [
+            46,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 49
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        3,
+        3,
+        1,
+        3,
+        6,
+        4,
+        5,
+        1,
+        1,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "Grids.TInplaceEdit.DoMouseWheel",
+      "method": "TInplaceEdit.DoMouseWheel",
+      "name": "TInplaceEdit.DoMouseWheel",
+      "native": "558bec83c4f456578b75088d7df7a5a58855ff8d55f7528a55ff8b804002000066bee2ffe8b3b3e1ff5f5e8be55dc20400",
+      "native_chunks": [],
+      "native_dmt_cell": 6191418,
+      "native_graph": {
+        "MAP_upper": 6198225,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212604,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            32,
+            4
+          ],
+          [
+            36,
+            5
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            1
+          ],
+          [
+            46,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 49
+      },
+      "native_sha256": "4d9d0d0ff97299ab1ba6acbd88c5a2fa5968d7a765d8c8becfb621be5f816dda",
+      "outside_index_bytes": 49,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207644,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b3b3e1ff",
+          "native_target": 4212604,
+          "offset": 37,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 49,
+      "slot": -30,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TInplaceEdit.DoMouseWheel",
+      "va": 6198176,
+      "vmt": 6191112,
+      "width": 584
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "538bd88bc3e82ea3fefff683490200002075078bc3e8120100005bc3",
+      "compiled_dmt_cell": 4938552,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0978fc4e680ca8391a2a0a5605a763b5e725b46e03137b7399bc84b940f8ba76",
+      "compiled_va": 4948016,
+      "graph": {
+        "MAP_upper": 4948044,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4858728,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4948042,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4948316,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 28
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        7,
+        2,
+        2,
+        5,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.DoExit",
+      "method": "TCustomGrid.DoExit",
+      "name": "TCustomGrid.DoExit",
+      "native": "538bd88bc3e8da6beafff683490200002075078bc3e8120100005bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192564,
+      "native_graph": {
+        "MAP_upper": 6201496,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4787296,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 6201494,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 6201768,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 28
+      },
+      "native_sha256": "2e9a4c0a9be9398584ad2ce7a8b1a04b641f319bb1d80523a2c56d22e949eec4",
+      "outside_index_bytes": 28,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4858728,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "da6beaff",
+          "native_target": 4787296,
+          "offset": 6,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4948042,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 6201494,
+          "offset": 18,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4948316,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12010000",
+          "native_target": 6201768,
+          "offset": 22,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 28,
+      "slot": -63,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.DoExit",
+      "va": 6201468,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "5383c4f08bd880bb8d02000000742a83bb7c020000007421548b8b2c0200008b93280200008bc3e864faffff8bd48b837c020000e813f5ffff83c4105bc3",
+      "compiled_dmt_cell": 4938608,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "bbf4863d3438a7e336ad022571585b6287b1073e3cfd0d1ebf9413cd49452647",
+      "compiled_va": 4949436,
+      "graph": {
+        "MAP_upper": 4949500,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4949493,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4949493,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4948044,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 4946696,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            31,
+            6
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            5
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            6
+          ],
+          [
+            52,
+            5
+          ],
+          [
+            57,
+            3
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 62
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        3,
+        2,
+        7,
+        2,
+        7,
+        2,
+        1,
+        6,
+        6,
+        2,
+        5,
+        2,
+        6,
+        5,
+        3,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.TopLeftChanged",
+      "method": "TCustomGrid.TopLeftChanged",
+      "name": "TCustomGrid.TopLeftChanged",
+      "native": "5383c4f08bd880bb8d02000000742a83bb7c020000007421548b8b2c0200008b93280200008bc3e864faffff8bd48b837c020000e813f5ffff83c4105bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192620,
+      "native_graph": {
+        "MAP_upper": 6202950,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 6202945,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 6202945,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 6201496,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 6200148,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            31,
+            6
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            5
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            6
+          ],
+          [
+            52,
+            5
+          ],
+          [
+            57,
+            3
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 62
+      },
+      "native_sha256": "bbf4863d3438a7e336ad022571585b6287b1073e3cfd0d1ebf9413cd49452647",
+      "outside_index_bytes": 62,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4949493,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2a",
+          "native_target": 6202945,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4949493,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "21",
+          "native_target": 6202945,
+          "offset": 23,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4948044,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "64faffff",
+          "native_target": 6201496,
+          "offset": 40,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4946696,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "13f5ffff",
+          "native_target": 6200148,
+          "offset": 53,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 62,
+      "slot": -89,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.TopLeftChanged",
+      "va": 6202888,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "53568bf28bd88bd68bc3e82971fefff68349020000207521803e0d751c80bb8d0200000074098bc3e857c8ffffeb078bc3e85ec8ffffc606005e5bc3",
+      "compiled_dmt_cell": 4938532,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "fef79618ba43e453019f26c75b1a14ab8dcc7716d72684f13a6945394bfcc33c",
+      "compiled_va": 4962520,
+      "graph": {
+        "MAP_upper": 4962580,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4860432,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4962577,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4962577,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4962567,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4948316,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 4962574,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 4948332,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            49,
+            5
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            1
+          ],
+          [
+            59,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 60
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        5,
+        7,
+        2,
+        3,
+        2,
+        7,
+        2,
+        2,
+        5,
+        2,
+        2,
+        5,
+        3,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.KeyPress",
+      "method": "TCustomGrid.KeyPress",
+      "name": "TCustomGrid.KeyPress",
+      "native": "53568bf28bd88bd68bc3e8d539eafff68349020000207521803e0d751c80bb8d0200000074098bc3e857c8ffffeb078bc3e85ec8ffffc606005e5bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192544,
+      "native_graph": {
+        "MAP_upper": 6216032,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4789000,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 6216029,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 6216029,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 6216019,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 6201768,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 6216026,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 6201784,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            49,
+            5
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            1
+          ],
+          [
+            59,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 60
+      },
+      "native_sha256": "4808efc05d5169693996f6685e01a9bef90e7135770e180643cc50be707a50df",
+      "outside_index_bytes": 60,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4860432,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d539eaff",
+          "native_target": 4789000,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4962577,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "21",
+          "native_target": 6216029,
+          "offset": 23,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4962577,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1c",
+          "native_target": 6216029,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4962567,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 6216019,
+          "offset": 37,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4948316,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "57c8ffff",
+          "native_target": 6201768,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4962574,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 6216026,
+          "offset": 46,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4948332,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5ec8ffff",
+          "native_target": 6201784,
+          "offset": 50,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 60,
+      "slot": -70,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.KeyPress",
+      "va": 6215972,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "f680490200000474198a4a0480e908740880c1e880e9e073098a5204e82bb7ffffc3e83d60feffc3",
+      "compiled_dmt_cell": 4938476,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9c02ff4b96ba438f30091f4f467271b8886aa5db10c356184b50a7ff7e8d29d1",
+      "compiled_va": 4966960,
+      "graph": {
+        "MAP_upper": 4967000,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4966994,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4966985,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4966994,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4948348,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 4860564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            5
+          ],
+          [
+            39,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        7,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        5,
+        1,
+        5,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.WMChar",
+      "method": "TCustomGrid.WMChar",
+      "name": "TCustomGrid.WMChar",
+      "native": "f680490200000474198a4a0480e908740880c1e880e9e073098a5204e82bb7ffffc3e8e928eaffc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192488,
+      "native_graph": {
+        "MAP_upper": 6220452,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 6220446,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 6220437,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 6220446,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 6201800,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 4789132,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            5
+          ],
+          [
+            39,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "native_sha256": "e7c1b66acab59c02805f372ab06df9d90effee66dfebaa510d1a4600c055a336",
+      "outside_index_bytes": 40,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4966994,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "19",
+          "native_target": 6220446,
+          "offset": 8,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4966985,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 6220437,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4966994,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 6220446,
+          "offset": 24,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4948348,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2bb7ffff",
+          "native_target": 6201800,
+          "offset": 29,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4860564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e928eaff",
+          "native_target": 4789132,
+          "offset": 35,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 40,
+      "slot": 258,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.WMChar",
+      "va": 6220412,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "c7420c01000000f6804902000010751df68049020000087404834a0c02f68049020000047407814a0c80000000c3",
+      "compiled_dmt_cell": 4938488,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "dbcbdcc4d0540f6349a21c86282a0b53fd028e4f34c9acecb5f704d24285c9c2",
+      "compiled_va": 4967052,
+      "graph": {
+        "MAP_upper": 4967100,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967097,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967081,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967097,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            7
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            4
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            7
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 46
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        7,
+        7,
+        2,
+        7,
+        2,
+        4,
+        7,
+        2,
+        7,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.WMGetDlgCode",
+      "method": "TCustomGrid.WMGetDlgCode",
+      "name": "TCustomGrid.WMGetDlgCode",
+      "native": "c7420c01000000f6804902000010751df68049020000087404834a0c02f68049020000047407814a0c80000000c3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192500,
+      "native_graph": {
+        "MAP_upper": 6220550,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 6220549,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 6220533,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 6220549,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            7
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            4
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            7
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 46
+      },
+      "native_sha256": "dbcbdcc4d0540f6349a21c86282a0b53fd028e4f34c9acecb5f704d24285c9c2",
+      "outside_index_bytes": 46,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4967097,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1d",
+          "native_target": 6220549,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4967081,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 6220533,
+          "offset": 24,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4967097,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 6220549,
+          "offset": 37,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 46,
+      "slot": 135,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.WMGetDlgCode",
+      "va": 6220504,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "538bd88bc3e8f21dfeff8bc3e85bffffff5bc3",
+      "compiled_dmt_cell": 4938480,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8ee2e4f0d29ca41b7e2f9983857ede9913f0327504045963005eaceec27f5faf",
+      "compiled_va": 4967768,
+      "graph": {
+        "MAP_upper": 4967788,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4844372,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967620,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 19
+      },
+      "indexed_bytes": 19,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        2,
+        5,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.WMCancelMode",
+      "method": "TCustomGrid.WMCancelMode",
+      "name": "TCustomGrid.WMCancelMode",
+      "native": "538bd88bc3e836e8e9ff8bc3e85bffffff5bc3",
+      "native_chunks": [
+        {
+          "end": 6221239,
+          "start": 6221220
+        }
+      ],
+      "native_dmt_cell": 6192492,
+      "native_graph": {
+        "MAP_upper": 6221239,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4773348,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221072,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 19
+      },
+      "native_sha256": "80ef773b03f0e6c8e34cc4a1dea45a1423dd920c0facfa217cdebf9e752bca91",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4844372,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "36e8e9ff",
+          "native_target": 4773348,
+          "offset": 6,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4967620,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5bffffff",
+          "native_target": 6221072,
+          "offset": 13,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 19,
+      "slot": 31,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.WMCancelMode",
+      "va": 6221220,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "53568bf28bd88b837c02000085c074078bd68b08ff51748bd68bc38b08ff51f08bc3e831ffffff5e5bc3",
+      "compiled_dmt_cell": 4938452,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "5398d60f07f6da8bebdfa11622ca42b626533270d0c3ac96e9fe02cd08c9425a",
+      "compiled_va": 4967788,
+      "graph": {
+        "MAP_upper": 4967832,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967811,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967620,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            3
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            5
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 42
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        6,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.CMCancelMode",
+      "method": "TCustomGrid.CMCancelMode",
+      "name": "TCustomGrid.CMCancelMode",
+      "native": "53568bf28bd88b837c02000085c074078bd68b08ff51748bd68bc38b08ff51f08bc3e831ffffff5e5bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192464,
+      "native_graph": {
+        "MAP_upper": 6221282,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221263,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221072,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            3
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            5
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 42
+      },
+      "native_sha256": "5398d60f07f6da8bebdfa11622ca42b626533270d0c3ac96e9fe02cd08c9425a",
+      "outside_index_bytes": 42,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4967811,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 6221263,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4967620,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "31ffffff",
+          "native_target": 6221072,
+          "offset": 35,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 42,
+      "slot": -20476,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.CMCancelMode",
+      "va": 6221240,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "53568bf28bd88b837c02000085c074088b5368e8a403feff8bd68bc3e8cf61feff5e5bc3",
+      "compiled_dmt_cell": 4938456,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "cf8bf3bdff8b55887136bb2f6d84ebe9af90e7dc326c4f543125e67a39b2ad1b",
+      "compiled_va": 4967832,
+      "graph": {
+        "MAP_upper": 4967868,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967856,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4837716,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4861832,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 36
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        6,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.CMFontChanged",
+      "method": "TCustomGrid.CMFontChanged",
+      "name": "TCustomGrid.CMFontChanged",
+      "native": "53568bf28bd88b837c02000085c074088b5368e82ccee9ff8bd68bc3e87b2aeaff5e5bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192468,
+      "native_graph": {
+        "MAP_upper": 6221320,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221308,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4766760,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4790400,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 36
+      },
+      "native_sha256": "3976d6b3a38a350903bb6a7856bbca1dd3afa3b69ac92147ecfaac9e2fbf18e3",
+      "outside_index_bytes": 36,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4967856,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 6221308,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4837716,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2ccee9ff",
+          "native_target": 4766760,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4861832,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7b2aeaff",
+          "native_target": 4790400,
+          "offset": 29,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 36,
+      "slot": -20466,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.CMFontChanged",
+      "va": 6221284,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "53568bf28bd88bd68bc38b08ff51f0f6834902000004740d807e040d7507c7460c010000005e5bc3",
+      "compiled_dmt_cell": 4938468,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "cca2c48abb2ee0f70448b43fdc81df7274e62312ce2791f665e45c9aca074bbd",
+      "compiled_va": 4967920,
+      "graph": {
+        "MAP_upper": 4967960,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967957,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4967957,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            4
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        7,
+        2,
+        4,
+        2,
+        7,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.CMWantSpecialKey",
+      "method": "TCustomGrid.CMWantSpecialKey",
+      "name": "TCustomGrid.CMWantSpecialKey",
+      "native": "53568bf28bd88bd68bc38b08ff51f0f6834902000004740d807e040d7507c7460c010000005e5bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192480,
+      "native_graph": {
+        "MAP_upper": 6221412,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221409,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221409,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            4
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 40
+      },
+      "native_sha256": "cca2c48abb2ee0f70448b43fdc81df7274e62312ce2791f665e45c9aca074bbd",
+      "outside_index_bytes": 40,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4967957,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 6221409,
+          "offset": 23,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4967957,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 6221409,
+          "offset": 29,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 40,
+      "slot": -20450,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.CMWantSpecialKey",
+      "va": 6221372,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "83c4ec8814248b90100200008954240c8b9014020000895424108b901c0200004a895424048b904c0200004a89542408f604240174128b90100200003b90380200007e04ff4c240cf604240274108b90100200003b5424047d04ff44240cf604240474128b90140200003b903c0200007e04ff4c2410f604240874108b90140200003b5424087d04ff4424108b90100200003b54240c750c8b90140200003b54241074098d54240ce85bd9ffff83c414c3",
+      "compiled_dmt_cell": 4938612,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "b3c28ed0d3a61c104ba18e3997bcecca7a0866c4e9bdbe4f849e73d2ffcc144c",
+      "compiled_va": 4967960,
+      "graph": {
+        "MAP_upper": 4968140,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968032,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 67,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968032,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 77,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968054,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 89,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968054,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 99,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968078,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 113,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968078,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 123,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968100,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 135,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968100,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 151,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968124,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 163,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968133,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 169,
+            "read_width": 0,
+            "relative": true,
+            "target": 4958240,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            6
+          ],
+          [
+            22,
+            4
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            4
+          ],
+          [
+            37,
+            6
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            4
+          ],
+          [
+            48,
+            4
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            6
+          ],
+          [
+            60,
+            6
+          ],
+          [
+            66,
+            2
+          ],
+          [
+            68,
+            4
+          ],
+          [
+            72,
+            4
+          ],
+          [
+            76,
+            2
+          ],
+          [
+            78,
+            6
+          ],
+          [
+            84,
+            4
+          ],
+          [
+            88,
+            2
+          ],
+          [
+            90,
+            4
+          ],
+          [
+            94,
+            4
+          ],
+          [
+            98,
+            2
+          ],
+          [
+            100,
+            6
+          ],
+          [
+            106,
+            6
+          ],
+          [
+            112,
+            2
+          ],
+          [
+            114,
+            4
+          ],
+          [
+            118,
+            4
+          ],
+          [
+            122,
+            2
+          ],
+          [
+            124,
+            6
+          ],
+          [
+            130,
+            4
+          ],
+          [
+            134,
+            2
+          ],
+          [
+            136,
+            4
+          ],
+          [
+            140,
+            6
+          ],
+          [
+            146,
+            4
+          ],
+          [
+            150,
+            2
+          ],
+          [
+            152,
+            6
+          ],
+          [
+            158,
+            4
+          ],
+          [
+            162,
+            2
+          ],
+          [
+            164,
+            4
+          ],
+          [
+            168,
+            5
+          ],
+          [
+            173,
+            3
+          ],
+          [
+            176,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 177
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        3,
+        3,
+        6,
+        4,
+        6,
+        4,
+        6,
+        1,
+        4,
+        6,
+        1,
+        4,
+        4,
+        2,
+        6,
+        6,
+        2,
+        4,
+        4,
+        2,
+        6,
+        4,
+        2,
+        4,
+        4,
+        2,
+        6,
+        6,
+        2,
+        4,
+        4,
+        2,
+        6,
+        4,
+        2,
+        4,
+        6,
+        4,
+        2,
+        6,
+        4,
+        2,
+        4,
+        5,
+        3,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.TimedScroll",
+      "method": "TCustomGrid.TimedScroll",
+      "name": "TCustomGrid.TimedScroll",
+      "native": "83c4ec8814248b90100200008954240c8b9014020000895424108b901c0200004a895424048b904c0200004a89542408f604240174128b90100200003b90380200007e04ff4c240cf604240274108b90100200003b5424047d04ff44240cf604240474128b90140200003b903c0200007e04ff4c2410f604240874108b90140200003b5424087d04ff4424108b90100200003b54240c750c8b90140200003b54241074098d54240ce85bd9ffff83c414c3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192624,
+      "native_graph": {
+        "MAP_upper": 6221589,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221484,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 67,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221484,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 77,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221506,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 89,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221506,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 99,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221530,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 113,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221530,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 123,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221552,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 135,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221552,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 151,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221576,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 163,
+            "read_width": 0,
+            "relative": true,
+            "target": 6221585,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 169,
+            "read_width": 0,
+            "relative": true,
+            "target": 6211692,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            16,
+            6
+          ],
+          [
+            22,
+            4
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            4
+          ],
+          [
+            37,
+            6
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            4
+          ],
+          [
+            48,
+            4
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            6
+          ],
+          [
+            60,
+            6
+          ],
+          [
+            66,
+            2
+          ],
+          [
+            68,
+            4
+          ],
+          [
+            72,
+            4
+          ],
+          [
+            76,
+            2
+          ],
+          [
+            78,
+            6
+          ],
+          [
+            84,
+            4
+          ],
+          [
+            88,
+            2
+          ],
+          [
+            90,
+            4
+          ],
+          [
+            94,
+            4
+          ],
+          [
+            98,
+            2
+          ],
+          [
+            100,
+            6
+          ],
+          [
+            106,
+            6
+          ],
+          [
+            112,
+            2
+          ],
+          [
+            114,
+            4
+          ],
+          [
+            118,
+            4
+          ],
+          [
+            122,
+            2
+          ],
+          [
+            124,
+            6
+          ],
+          [
+            130,
+            4
+          ],
+          [
+            134,
+            2
+          ],
+          [
+            136,
+            4
+          ],
+          [
+            140,
+            6
+          ],
+          [
+            146,
+            4
+          ],
+          [
+            150,
+            2
+          ],
+          [
+            152,
+            6
+          ],
+          [
+            158,
+            4
+          ],
+          [
+            162,
+            2
+          ],
+          [
+            164,
+            4
+          ],
+          [
+            168,
+            5
+          ],
+          [
+            173,
+            3
+          ],
+          [
+            176,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 177
+      },
+      "native_sha256": "b3c28ed0d3a61c104ba18e3997bcecca7a0866c4e9bdbe4f849e73d2ffcc144c",
+      "outside_index_bytes": 177,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4968032,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12",
+          "native_target": 6221484,
+          "offset": 53,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968032,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 6221484,
+          "offset": 67,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968054,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 6221506,
+          "offset": 77,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968054,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 6221506,
+          "offset": 89,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968078,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12",
+          "native_target": 6221530,
+          "offset": 99,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968078,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 6221530,
+          "offset": 113,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968100,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 6221552,
+          "offset": 123,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968100,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 6221552,
+          "offset": 135,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968124,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 6221576,
+          "offset": 151,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968133,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 6221585,
+          "offset": 163,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4958240,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5bd9ffff",
+          "native_target": 6211692,
+          "offset": 169,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 177,
+      "slot": -90,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.TimedScroll",
+      "va": 6221412,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomGrid",
+      "code": "53565783c4f48bf18d7c2401a5a58814248bd88d4c24018a14248bc3e8e309feff84c0751a8b832c0200003b833c0200007e0a8bd04a8bc3e897f5ffffb00183c40c5f5e5bc3",
+      "compiled_dmt_cell": 4938572,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9a8063510566ee335db9a9669c47e39dc12fd25cd0ac482c45dabaa0dc545427",
+      "compiled_va": 4968728,
+      "graph": {
+        "MAP_upper": 4968800,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4840220,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968791,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968789,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 57,
+            "read_width": 0,
+            "relative": true,
+            "target": 4966124,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            4
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            6
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            56,
+            5
+          ],
+          [
+            61,
+            2
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            66,
+            1
+          ],
+          [
+            67,
+            1
+          ],
+          [
+            68,
+            1
+          ],
+          [
+            69,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 70
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        3,
+        2,
+        4,
+        1,
+        1,
+        3,
+        2,
+        4,
+        3,
+        2,
+        5,
+        2,
+        2,
+        6,
+        6,
+        2,
+        2,
+        1,
+        2,
+        5,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomGrid.DoMouseWheelUp",
+      "method": "TCustomGrid.DoMouseWheelUp",
+      "name": "TCustomGrid.DoMouseWheelUp",
+      "native": "53565783c4f48bf18d7c2401a5a58814248bd88d4c24018a14248bc3e827d4e9ff84c0751a8b832c0200003b833c0200007e0a8bd04a8bc3e897f5ffffb00183c40c5f5e5bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6192584,
+      "native_graph": {
+        "MAP_upper": 6222250,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4769196,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 6222243,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 6222241,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 57,
+            "read_width": 0,
+            "relative": true,
+            "target": 6219576,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            4
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            6
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            56,
+            5
+          ],
+          [
+            61,
+            2
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            66,
+            1
+          ],
+          [
+            67,
+            1
+          ],
+          [
+            68,
+            1
+          ],
+          [
+            69,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 70
+      },
+      "native_sha256": "1afa84108f1b1ece5ddb79c6576ef86eb2ddd54e8dcba72007d623d5cc7e24df",
+      "outside_index_bytes": 70,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4840220,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "27d4e9ff",
+          "native_target": 4769196,
+          "offset": 29,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968791,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1a",
+          "native_target": 6222243,
+          "offset": 36,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4968789,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "native_target": 6222241,
+          "offset": 50,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4966124,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "97f5ffff",
+          "native_target": 6219576,
+          "offset": 57,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 70,
+      "slot": -32,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomGrid.DoMouseWheelUp",
+      "va": 6222180,
+      "vmt": 6192132,
+      "width": 660
+    },
+    {
+      "cls": "TCustomDrawGrid",
+      "code": "536683b89a020000007413518bd88bca8bd08b839c020000ff93980200005bc3",
+      "compiled_dmt_cell": 4939330,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "99f7d12f2b32d36ba5df57b2fde6444427ac47163b15df212683952a039431e6",
+      "compiled_va": 4968900,
+      "graph": {
+        "MAP_upper": 4968932,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4968930,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        8,
+        2,
+        1,
+        2,
+        2,
+        2,
+        6,
+        6,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomDrawGrid.ColumnMoved",
+      "method": "TCustomDrawGrid.ColumnMoved",
+      "name": "TCustomDrawGrid.ColumnMoved",
+      "native": "536683b89a020000007413518bd88bca8bd08b839c020000ff93980200005bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6193342,
+      "native_graph": {
+        "MAP_upper": 6222384,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 6222382,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "native_sha256": "99f7d12f2b32d36ba5df57b2fde6444427ac47163b15df212683952a039431e6",
+      "outside_index_bytes": 32,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4968930,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "13",
+          "native_target": 6222382,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 32,
+      "slot": -86,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomDrawGrid.ColumnMoved",
+      "va": 6222352,
+      "vmt": 6193096,
+      "width": 728
+    },
+    {
+      "cls": "TCustomDrawGrid",
+      "code": "536683b8ba020000007413518bd88bca8bd08b83bc020000ff93b80200005bc3",
+      "compiled_dmt_cell": 4939342,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "6f405297328a6864138cbb613c364c81cae602f7b0a423a567b2e7d3266a7582",
+      "compiled_va": 4969060,
+      "graph": {
+        "MAP_upper": 4969092,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4969090,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        8,
+        2,
+        1,
+        2,
+        2,
+        2,
+        6,
+        6,
+        1,
+        1
+      ],
+      "map_symbol": "Grids.TCustomDrawGrid.RowMoved",
+      "method": "TCustomDrawGrid.RowMoved",
+      "name": "TCustomDrawGrid.RowMoved",
+      "native": "536683b8ba020000007413518bd88bca8bd08b83bc020000ff93b80200005bc3",
+      "native_chunks": [],
+      "native_dmt_cell": 6193354,
+      "native_graph": {
+        "MAP_upper": 6222544,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 6222542,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 32
+      },
+      "native_sha256": "6f405297328a6864138cbb613c364c81cae602f7b0a423a567b2e7d3266a7582",
+      "outside_index_bytes": 32,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4969090,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "13",
+          "native_target": 6222542,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 32,
+      "slot": -87,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomDrawGrid.RowMoved",
+      "va": 6222512,
+      "vmt": 6193096,
+      "width": 728
+    },
+    {
+      "cls": "TCustomDrawGrid",
+      "code": "558bec536683b8ca020000007417518b4d08518bd88bca8bd08b83cc020000ff93c80200005b5dc20400",
+      "compiled_dmt_cell": 4939346,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "99312dcf35db2fd934cbc09d4beb2632e3d64c786ca6d5f14c973e498ccf542f",
+      "compiled_va": 4969140,
+      "graph": {
+        "MAP_upper": 4969184,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4969177,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            31,
+            6
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 42
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        8,
+        2,
+        1,
+        3,
+        1,
+        2,
+        2,
+        2,
+        6,
+        6,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "Grids.TCustomDrawGrid.SetEditText",
+      "method": "TCustomDrawGrid.SetEditText",
+      "name": "TCustomDrawGrid.SetEditText",
+      "native": "558bec536683b8ca020000007417518b4d08518bd88bca8bd08b83cc020000ff93c80200005b5dc20400",
+      "native_chunks": [],
+      "native_dmt_cell": 6193358,
+      "native_graph": {
+        "MAP_upper": 6222634,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 6222629,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            31,
+            6
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 42
+      },
+      "native_sha256": "99312dcf35db2fd934cbc09d4beb2632e3d64c786ca6d5f14c973e498ccf542f",
+      "outside_index_bytes": 42,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4969177,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "17",
+          "native_target": 6222629,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 42,
+      "slot": -82,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TCustomDrawGrid.SetEditText",
+      "va": 6222592,
+      "vmt": 6193096,
+      "width": 728
+    },
+    {
+      "cls": "TStringGrid",
+      "code": "558bec5356578bf98bf28bd88b4508508bcf8bd68bc3e8450300006683bbb2020000007415578b4508508bce8bd38b83b4020000ff93b00200005f5e5b5dc20400",
+      "compiled_dmt_cell": 4942626,
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "24d9f8273b0a563bccef85229bd7ab464fa0491f1396af1ee3a4c6050b410ea7",
+      "compiled_va": 4973744,
+      "graph": {
+        "MAP_upper": 4973812,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4974608,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 4973802,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            8
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            6
+          ],
+          [
+            52,
+            6
+          ],
+          [
+            58,
+            1
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 65
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        5,
+        8,
+        2,
+        1,
+        3,
+        1,
+        2,
+        2,
+        6,
+        6,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "Grids.TStringGrid.GetEditText",
+      "method": "TStringGrid.GetEditText",
+      "name": "TStringGrid.GetEditText",
+      "native": "558bec5356578bf98bf28bd88b4508508bcf8bd68bc3e8450300006683bbb2020000007415578b4508508bce8bd38b83b4020000ff93b00200005f5e5b5dc20400",
+      "native_chunks": [],
+      "native_dmt_cell": 6196638,
+      "native_graph": {
+        "MAP_upper": 6227261,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 6228060,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 6227254,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            8
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            38,
+            3
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            6
+          ],
+          [
+            52,
+            6
+          ],
+          [
+            58,
+            1
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 65
+      },
+      "native_sha256": "24d9f8273b0a563bccef85229bd7ab464fa0491f1396af1ee3a4c6050b410ea7",
+      "outside_index_bytes": 65,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4974608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "45030000",
+          "native_target": 6228060,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4973802,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15",
+          "native_target": 6227254,
+          "offset": 36,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 65,
+      "slot": -81,
+      "status": "full_pascal_exact",
+      "symbol": "Grids.TStringGrid.GetEditText",
+      "va": 6227196,
+      "vmt": 6196392,
+      "width": 748
+    }
+  ],
+  "indexed_bytes": 19,
+  "matched_count": 18,
+  "module": "vcl-grid-messages",
+  "outside_index_bytes": 890,
+  "runtime_tested": false,
+  "schema": 1,
+  "source_edit_completed": false
+}
