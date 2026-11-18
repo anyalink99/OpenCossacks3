@@ -1,0 +1,3538 @@
+{
+  "abi": {
+    "calling_conventions": [
+      "Delphi register",
+      "Win32 stdcall imports"
+    ],
+    "dword_bytes": 4,
+    "point_bytes": 8,
+    "rect_bytes": 16,
+    "terminals": [
+      {
+        "compiled_va": 4208132,
+        "evidence": [
+          {
+            "compiled_va": 4208132,
+            "identities": [
+              "complete6byte_import_thunk_identity"
+            ],
+            "native_va": 4434556,
+            "source_credit": 0,
+            "symbol": "CommCtrl.ImageList_ReplaceIcon"
+          }
+        ],
+        "kind": "import_thunk",
+        "native_va": 4434556,
+        "source_credit": 0,
+        "symbol": "CommCtrl.ImageList_ReplaceIcon"
+      },
+      {
+        "compiled_va": 4207848,
+        "evidence": [
+          {
+            "compiled_va": 4207848,
+            "identities": [
+              "complete6byte_import_thunk_identity"
+            ],
+            "native_va": 4230444,
+            "source_credit": 0,
+            "symbol": "Windows.SendMessage"
+          }
+        ],
+        "kind": "import_thunk",
+        "native_va": 4230444,
+        "source_credit": 0,
+        "symbol": "Windows.SendMessage"
+      },
+      {
+        "compiled_va": 4203908,
+        "evidence": {
+          "graph": {
+            "complete": true,
+            "external_references": []
+          },
+          "kind": "raw_and_complete_reference_free_cfg",
+          "native_graph": {
+            "complete": true,
+            "external_references": []
+          },
+          "sha256": "bb31e6f862afaf432c02b27caef298770fcec26708b28242e120f1767bdd5277",
+          "size": 31
+        },
+        "kind": "verified_body",
+        "native_va": 4209132,
+        "source_credit": 0,
+        "symbol": "System.@FillChar"
+      },
+      {
+        "compiled_va": 4203756,
+        "evidence": {
+          "graph": {
+            "complete": true,
+            "external_references": []
+          },
+          "kind": "raw_and_complete_reference_free_cfg",
+          "native_graph": {
+            "complete": true,
+            "external_references": []
+          },
+          "sha256": "f65945675ddf72e29e89714746ef6d0076760dddbef94b45b87f02a5679631d6",
+          "size": 64
+        },
+        "kind": "verified_body",
+        "native_va": 4206852,
+        "source_credit": 0,
+        "symbol": "System.Move"
+      },
+      {
+        "compiled_va": 4207876,
+        "evidence": {
+          "graph": {
+            "MAP_upper": 4207888,
+            "fields": [],
+            "frames": [],
+            "instructions": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                9,
+                2
+              ],
+              [
+                11,
+                1
+              ]
+            ],
+            "profile": "d7-regex-bitset-finally62-v1",
+            "size": 12
+          },
+          "kind": "previously_accepted_win32_value_helper",
+          "native_graph": {
+            "MAP_upper": 4230948,
+            "fields": [],
+            "frames": [],
+            "instructions": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                9,
+                2
+              ],
+              [
+                11,
+                1
+              ]
+            ],
+            "profile": "d7-regex-bitset-finally62-v1",
+            "size": 12
+          },
+          "sha256": "a6319fdeed58120e9eb572e14de2fb58cdced60ed2a5b9bd6ee7aeed76cd2e6f",
+          "size": 12
+        },
+        "kind": "verified_body",
+        "native_va": 4230936,
+        "source_credit": 0,
+        "symbol": "Windows.MakeLong"
+      }
+    ],
+    "word_bytes": 2
+  },
+  "full_native_bytes": 369,
+  "functions": [
+    {
+      "code": "8901895104c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f2db7739c1c1f45a91fed210474cc33f32d65200ce2ddc5d8025e6c0e03ff7d1",
+      "compiled_va": 4207736,
+      "graph": {
+        "MAP_upper": 4207744,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 6
+      },
+      "indexed_bytes": 6,
+      "instruction_sizes": [
+        2,
+        3,
+        1
+      ],
+      "map_symbol": "Types.Point",
+      "method": "Point",
+      "name": "Point",
+      "native": "8901895104c3",
+      "native_chunks": [
+        {
+          "end": 4226658,
+          "start": 4226652
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4226658,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 6
+      },
+      "native_sha256": "f2db7739c1c1f45a91fed210474cc33f32d65200ce2ddc5d8025e6c0e03ff7d1",
+      "observation_id": 394,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 6,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Types.Point",
+      "terminals": [],
+      "unit": "Types",
+      "va": 4226652
+    },
+    {
+      "code": "8b50083b107e0b8b500c3b50047e0333c0c3b001c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "df2975ef5c47f3dee04c62381093bc2856a8382eacbc3aadd3c72b4638bba7f4",
+      "compiled_va": 4207744,
+      "graph": {
+        "MAP_upper": 4207768,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207762,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207762,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "map_symbol": "Types.IsRectEmpty",
+      "method": "IsRectEmpty",
+      "name": "IsRectEmpty",
+      "native": "8b50083b107e0b8b500c3b50047e0333c0c3b001c3",
+      "native_chunks": [
+        {
+          "end": 4226889,
+          "start": 4226868
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4226889,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226886,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226886,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "native_sha256": "df2975ef5c47f3dee04c62381093bc2856a8382eacbc3aadd3c72b4638bba7f4",
+      "observation_id": 397,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207762,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "native_target": 4226886,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207762,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03",
+          "native_target": 4226886,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 21,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Types.IsRectEmpty",
+      "terminals": [],
+      "unit": "Types",
+      "va": 4226868
+    },
+    {
+      "code": "85c0740e011001500801480401480cb001c333c0c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "cab1957e1b69952131cd720f20d38cbcce8b009bf6bda6f96f8821dabc4ee09e",
+      "compiled_va": 4207768,
+      "graph": {
+        "MAP_upper": 4207792,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207786,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      "map_symbol": "Types.OffsetRect",
+      "method": "OffsetRect",
+      "name": "OffsetRect",
+      "native": "85c0740e011001500801480401480cb001c333c0c3",
+      "native_chunks": [
+        {
+          "end": 4226913,
+          "start": 4226892
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4226913,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4226910,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 21
+      },
+      "native_sha256": "cab1957e1b69952131cd720f20d38cbcce8b009bf6bda6f96f8821dabc4ee09e",
+      "observation_id": 398,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207786,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "native_target": 4226910,
+          "offset": 3,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 21,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Types.OffsetRect",
+      "terminals": [],
+      "unit": "Types",
+      "va": 4226892
+    },
+    {
+      "code": "25ff00000081e2ff000000c1e208660bc2c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "adbefc71153409ddb13e2e0c464d43020d0768eaeedd2b7fb122aa8c90f83d08",
+      "compiled_va": 4207856,
+      "graph": {
+        "MAP_upper": 4207876,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 18
+      },
+      "indexed_bytes": 18,
+      "instruction_sizes": [
+        5,
+        6,
+        3,
+        3,
+        1
+      ],
+      "map_symbol": "Windows.MakeWord",
+      "method": "MakeWord",
+      "name": "MakeWord",
+      "native": "25ff00000081e2ff000000c1e208660bc2c3",
+      "native_chunks": [
+        {
+          "end": 4230934,
+          "start": 4230916
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4230934,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 18
+      },
+      "native_sha256": "adbefc71153409ddb13e2e0c464d43020d0768eaeedd2b7fb122aa8c90f83d08",
+      "observation_id": 855,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 18,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Windows.MakeWord",
+      "terminals": [],
+      "unit": "Windows",
+      "va": 4230916
+    },
+    {
+      "code": "c1e810c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "3a1dc9489989e84b8b48fe265b0ac20a0dc26b6dba4ea3b864452973e5ee252d",
+      "compiled_va": 4207888,
+      "graph": {
+        "MAP_upper": 4207892,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 4
+      },
+      "indexed_bytes": 4,
+      "instruction_sizes": [
+        3,
+        1
+      ],
+      "map_symbol": "Windows.HiWord",
+      "method": "HiWord",
+      "name": "HiWord",
+      "native": "c1e810c3",
+      "native_chunks": [
+        {
+          "end": 4230952,
+          "start": 4230948
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4230952,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 4
+      },
+      "native_sha256": "3a1dc9489989e84b8b48fe265b0ac20a0dc26b6dba4ea3b864452973e5ee252d",
+      "observation_id": 857,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 4,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Windows.HiWord",
+      "terminals": [],
+      "unit": "Windows",
+      "va": 4230948
+    },
+    {
+      "code": "92e8d2efffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "968d50043a5e3ce96e07a70b5fc8b8ac7c8393d3c8a06e6929e8468f09f0671b",
+      "compiled_va": 4207892,
+      "graph": {
+        "MAP_upper": 4207900,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 0,
+            "relative": true,
+            "target": 4203756,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 7
+      },
+      "indexed_bytes": 7,
+      "instruction_sizes": [
+        1,
+        5,
+        1
+      ],
+      "map_symbol": "Windows.CopyMemory",
+      "method": "CopyMemory",
+      "name": "CopyMemory",
+      "native": "92e8c6a1ffffc3",
+      "native_chunks": [
+        {
+          "end": 4230975,
+          "start": 4230968
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4230975,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206852,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 7
+      },
+      "native_sha256": "869e5bd05d0032975dfeed1a932a8e0a8e0c954affa58b79ae7b0bc776d6cea0",
+      "observation_id": 860,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4203756,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c6a1ffff",
+          "native_target": 4206852,
+          "offset": 2,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 7,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Windows.CopyMemory",
+      "terminals": [
+        [
+          "verified_body",
+          "System.Move"
+        ]
+      ],
+      "unit": "Windows",
+      "va": 4230968
+    },
+    {
+      "code": "33c9e861f0ffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "ca8a3f26b4fc70ac586b2eb61a141000cf6ddead62284ab24d6cc3021491781b",
+      "compiled_va": 4207900,
+      "graph": {
+        "MAP_upper": 4207908,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4203908,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 8
+      },
+      "indexed_bytes": 8,
+      "instruction_sizes": [
+        2,
+        5,
+        1
+      ],
+      "map_symbol": "Windows.ZeroMemory",
+      "method": "ZeroMemory",
+      "name": "ZeroMemory",
+      "native": "33c9e8a5aaffffc3",
+      "native_chunks": [
+        {
+          "end": 4230984,
+          "start": 4230976
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4230984,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4209132,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 8
+      },
+      "native_sha256": "759d2bd3a95739d2a8a09719dcf725aef54ba36ec19013e832f686632ee35f54",
+      "observation_id": 861,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4203908,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a5aaffff",
+          "native_target": 4209132,
+          "offset": 3,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 8,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Windows.ZeroMemory",
+      "terminals": [
+        [
+          "verified_body",
+          "System.@FillChar"
+        ]
+      ],
+      "unit": "Windows",
+      "va": 4230976
+    },
+    {
+      "code": "c1e20881e2000000ff0bc2c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "6467449df85a33d3366e6e05b8b1bb10a7d7d08a63420b645bff03c7d59f5b7b",
+      "compiled_va": 4207908,
+      "graph": {
+        "MAP_upper": 4207920,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 12
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        3,
+        6,
+        2,
+        1
+      ],
+      "map_symbol": "Windows.MakeROP4",
+      "method": "MakeROP4",
+      "name": "MakeROP4",
+      "native": "c1e20881e2000000ff0bc2c3",
+      "native_chunks": [
+        {
+          "end": 4231080,
+          "start": 4231068
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4231080,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 12
+      },
+      "native_sha256": "6467449df85a33d3366e6e05b8b1bb10a7d7d08a63420b645bff03c7d59f5b7b",
+      "observation_id": 867,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 12,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Windows.MakeROP4",
+      "terminals": [],
+      "unit": "Windows",
+      "va": 4231068
+    },
+    {
+      "code": "25ff00000081e2ff000000c1e2080bc233d28ad1c1e2100bc2c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "61ccbf0e6b0f4d2232232af20789757d267ea8ef09f04afc384c916ae903422f",
+      "compiled_va": 4207920,
+      "graph": {
+        "MAP_upper": 4207948,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        5,
+        6,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1
+      ],
+      "map_symbol": "Windows.RGB",
+      "method": "RGB",
+      "name": "RGB",
+      "native": "25ff00000081e2ff000000c1e2080bc233d28ad1c1e2100bc2c3",
+      "native_chunks": [
+        {
+          "end": 4231106,
+          "start": 4231080
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4231106,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "61ccbf0e6b0f4d2232232af20789757d267ea8ef09f04afc384c916ae903422f",
+      "observation_id": 868,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 26,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Windows.RGB",
+      "terminals": [],
+      "unit": "Windows",
+      "va": 4231080
+    },
+    {
+      "code": "e8b3ffffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8166eceb090fb833304c13971dc0be63c44a155756d1b3b65115ea0851178453",
+      "compiled_va": 4207948,
+      "graph": {
+        "MAP_upper": 4207956,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207876,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 6
+      },
+      "indexed_bytes": 6,
+      "instruction_sizes": [
+        5,
+        1
+      ],
+      "map_symbol": "Windows.MakeWParam",
+      "method": "MakeWParam",
+      "name": "MakeWParam",
+      "native": "e817ffffffc3",
+      "native_chunks": [
+        {
+          "end": 4231170,
+          "start": 4231164
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4231170,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230936,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 6
+      },
+      "native_sha256": "9c425c92b43e714727422632954b2168dca117de45079204fb88bfa3a7cd6bd4",
+      "observation_id": 874,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "17ffffff",
+          "native_target": 4230936,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 6,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Windows.MakeWParam",
+      "terminals": [
+        [
+          "verified_body",
+          "Windows.MakeLong"
+        ]
+      ],
+      "unit": "Windows",
+      "va": 4231164
+    },
+    {
+      "code": "e8abffffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "74f9d98c94dede3729a5707c351a5bbfaa7c8b66c7b63df4d5ee765c82d243e1",
+      "compiled_va": 4207956,
+      "graph": {
+        "MAP_upper": 4207964,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207876,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 6
+      },
+      "indexed_bytes": 6,
+      "instruction_sizes": [
+        5,
+        1
+      ],
+      "map_symbol": "Windows.MakeLParam",
+      "method": "MakeLParam",
+      "name": "MakeLParam",
+      "native": "e80fffffffc3",
+      "native_chunks": [
+        {
+          "end": 4231178,
+          "start": 4231172
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4231178,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230936,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 6
+      },
+      "native_sha256": "17fb67f25d962cf330834face94111df7097d6815eb7b5d02a3fbc532a441951",
+      "observation_id": 875,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0fffffff",
+          "native_target": 4230936,
+          "offset": 1,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 6,
+      "source_directory": "pascal-win32-value-helpers",
+      "status": "full_pascal_exact",
+      "symbol": "Windows.MakeLParam",
+      "terminals": [
+        [
+          "verified_body",
+          "Windows.MakeLong"
+        ]
+      ],
+      "unit": "Windows",
+      "va": 4231172
+    },
+    {
+      "code": "526aff50e8efffffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "16c6239217cd2772a2bb269970c5121c9a5f3bad89cdb7c36fb276cd321937fe",
+      "compiled_va": 4208140,
+      "graph": {
+        "MAP_upper": 4208152,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208132,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 10
+      },
+      "indexed_bytes": 10,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        5,
+        1
+      ],
+      "map_symbol": "CommCtrl.ImageList_AddIcon",
+      "method": "ImageList_AddIcon",
+      "name": "ImageList_AddIcon",
+      "native": "526aff50e8dfffffffc3",
+      "native_chunks": [
+        {
+          "end": 4434590,
+          "start": 4434580
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4434590,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4434556,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 10
+      },
+      "native_sha256": "f4f6b25ce398e152e0417567082901506465125e8b10475e91e0eae334ee1f77",
+      "observation_id": 2430,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4208132,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dfffffff",
+          "native_target": 4434556,
+          "offset": 5,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 10,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ImageList_AddIcon",
+      "terminals": [
+        [
+          "import_thunk",
+          "CommCtrl.ImageList_ReplaceIcon"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4434580
+    },
+    {
+      "code": "c1e008c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0c01bd1d161a9254b01144b6e735d7ad57dc1ade37654285cc67727582575c92",
+      "compiled_va": 4208152,
+      "graph": {
+        "MAP_upper": 4208156,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 4
+      },
+      "indexed_bytes": 4,
+      "instruction_sizes": [
+        3,
+        1
+      ],
+      "map_symbol": "CommCtrl.IndexToOverlayMask",
+      "method": "IndexToOverlayMask",
+      "name": "IndexToOverlayMask",
+      "native": "c1e008c3",
+      "native_chunks": [
+        {
+          "end": 4434596,
+          "start": 4434592
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4434596,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 4
+      },
+      "native_sha256": "0c01bd1d161a9254b01144b6e735d7ad57dc1ade37654285cc67727582575c92",
+      "observation_id": 2431,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 4,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.IndexToOverlayMask",
+      "terminals": [],
+      "unit": "CommCtrl",
+      "va": 4434592
+    },
+    {
+      "code": "c1e00cc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "732c8536a708fc0dc188bcfe136d50dfe7a9b02366f50cf251e14931a1a4175b",
+      "compiled_va": 4208156,
+      "graph": {
+        "MAP_upper": 4208160,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 4
+      },
+      "indexed_bytes": 4,
+      "instruction_sizes": [
+        3,
+        1
+      ],
+      "map_symbol": "CommCtrl.IndexToStateImageMask",
+      "method": "IndexToStateImageMask",
+      "name": "IndexToStateImageMask",
+      "native": "c1e00cc3",
+      "native_chunks": [
+        {
+          "end": 4434796,
+          "start": 4434792
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4434796,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 4
+      },
+      "native_sha256": "732c8536a708fc0dc188bcfe136d50dfe7a9b02366f50cf251e14931a1a4175b",
+      "observation_id": 2451,
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 4,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.IndexToStateImageMask",
+      "terminals": [],
+      "unit": "CommCtrl",
+      "va": 4434792
+    },
+    {
+      "code": "53568bf28bd8566a00680710000053e8b4feffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "04db9d0ce4631458f16cb4f716670bf4cd50f2ea0050e0d85e9de75e1dfcc322",
+      "compiled_va": 4208160,
+      "graph": {
+        "MAP_upper": 4208184,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 23
+      },
+      "indexed_bytes": 23,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        5,
+        1,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_InsertItem",
+      "method": "ListView_InsertItem",
+      "name": "ListView_InsertItem",
+      "native": "53568bf28bd8566a00680710000053e87ce1fcff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4434867,
+          "start": 4434844
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4434867,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 23
+      },
+      "native_sha256": "4c4f2d8b2bbf89b4be1d532bd915111d3b512e1fe229ab15f2bfce9eb8662bb2",
+      "observation_id": 2454,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7ce1fcff",
+          "native_target": 4230444,
+          "offset": 16,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 23,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_InsertItem",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4434844
+    },
+    {
+      "code": "53568bf28bd86a0056680810000053e89cfeffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "c6b5b691a2f616cb0c3df9bc79e8cca351121b886f7205753444dda5d0f5e119",
+      "compiled_va": 4208184,
+      "graph": {
+        "MAP_upper": 4208208,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 23
+      },
+      "indexed_bytes": 23,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        5,
+        1,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_DeleteItem",
+      "method": "ListView_DeleteItem",
+      "name": "ListView_DeleteItem",
+      "native": "53568bf28bd86a0056680810000053e864e1fcff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4434891,
+          "start": 4434868
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4434891,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 23
+      },
+      "native_sha256": "b5968a6d224a1e22be04b1e5fc71bc0e5ff5ddffcca0c1c31e08a24bd6e20f1b",
+      "observation_id": 2455,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "64e1fcff",
+          "native_target": 4230444,
+          "offset": 16,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 23,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_DeleteItem",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4434868
+    },
+    {
+      "code": "5356578bf98bf28bd833d28bc7e8a2feffff5056680c10000053e879feffff5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0be00e47736c315a82f91648b7ff3adb6ecb091de0c09565237d8a0d3d812c36",
+      "compiled_va": 4208208,
+      "graph": {
+        "MAP_upper": 4208244,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207876,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_GetNextItem",
+      "method": "ListView_GetNextItem",
+      "name": "ListView_GetNextItem",
+      "native": "5356578bf98bf28bd833d28bc7e826e3fcff5056680c10000053e82de1fcff5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4434947,
+          "start": 4434912
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4434947,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230936,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "55f64cfc45d8bda8bbeadd144bccb6ff7c21f3d6c92644c24d0f6e576ffeaf4b",
+      "observation_id": 2457,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "26e3fcff",
+          "native_target": 4230936,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2de1fcff",
+          "native_target": 4230444,
+          "offset": 27,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 35,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_GetNextItem",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ],
+        [
+          "verified_body",
+          "Windows.MakeLong"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4434912
+    },
+    {
+      "code": "538bd86a006a00681810000053e862feffff5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "6efdcaef76dc265b77ccc8f7b37dbe8300583c3e72358e828dc88008af5ecab5",
+      "compiled_va": 4208244,
+      "graph": {
+        "MAP_upper": 4208264,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 20
+      },
+      "indexed_bytes": 20,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        2,
+        5,
+        1,
+        5,
+        1,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_GetEditControl",
+      "method": "ListView_GetEditControl",
+      "name": "ListView_GetEditControl",
+      "native": "538bd86a006a00681810000053e886e0fcff5bc3",
+      "native_chunks": [
+        {
+          "end": 4435112,
+          "start": 4435092
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4435112,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 20
+      },
+      "native_sha256": "ccfa29da20c6643a9e35acd460e9001db8060165704e9aaf29d4f4635cf994d7",
+      "observation_id": 2463,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "86e0fcff",
+          "native_target": 4230444,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 20,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_GetEditControl",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4435092
+    },
+    {
+      "code": "53568bf28bd86a0056681c10000053e84cfeffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "fb3bf76366e305b73eb0d406cb20c7abb2d90eca88ae4021a8932d57fa9bedd8",
+      "compiled_va": 4208264,
+      "graph": {
+        "MAP_upper": 4208288,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 23
+      },
+      "indexed_bytes": 23,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        5,
+        1,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_DeleteColumn",
+      "method": "ListView_DeleteColumn",
+      "name": "ListView_DeleteColumn",
+      "native": "53568bf28bd86a0056681c10000053e844e0fcff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4435179,
+          "start": 4435156
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4435179,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 23
+      },
+      "native_sha256": "ec9539634698ac7cb459dbf02b114ed59c029e68182e619a52dd3f0ba4164713",
+      "observation_id": 2466,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "44e0fcff",
+          "native_target": 4230444,
+          "offset": 16,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 23,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_DeleteColumn",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4435156
+    },
+    {
+      "code": "5356578bf98bf28bd85756682110000053e832feffff5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "da8f8c141570168d0a16048b711947edc94f0ae4e1452981470de925e995f288",
+      "compiled_va": 4208288,
+      "graph": {
+        "MAP_upper": 4208316,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_CreateDragImage",
+      "method": "ListView_CreateDragImage",
+      "name": "ListView_CreateDragImage",
+      "native": "5356578bf98bf28bd85756682110000053e8eedffcff5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4435266,
+          "start": 4435240
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4435266,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "ef898190e82e43702134565f460261ba87124bb2bb6cf26157b387b26ef78fb2",
+      "observation_id": 2469,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "eedffcff",
+          "native_target": 4230444,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_CreateDragImage",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4435240
+    },
+    {
+      "code": "5152682c10000050e81ffeffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "225264db078d57891459507f949ef382d7cf0b4f13ecf4439a5df95e89f119cb",
+      "compiled_va": 4208316,
+      "graph": {
+        "MAP_upper": 4208332,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 14
+      },
+      "indexed_bytes": 14,
+      "instruction_sizes": [
+        1,
+        1,
+        5,
+        1,
+        5,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_GetItemState",
+      "method": "ListView_GetItemState",
+      "name": "ListView_GetItemState",
+      "native": "5152682c10000050e833dffcffc3",
+      "native_chunks": [
+        {
+          "end": 4435450,
+          "start": 4435436
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4435450,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 14
+      },
+      "native_sha256": "d2ee7a48c625f591bdf7a56c35a849e2b4487e7628199fce17db1ff8556df502",
+      "observation_id": 2476,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "33dffcff",
+          "native_target": 4230444,
+          "offset": 9,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 14,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_GetItemState",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4435436
+    },
+    {
+      "code": "5356578bf98bf28bd85756683a10000053e806feffff5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "3fffe348998839ba5cdc04b95b4d6122f6a03662358cf668f3e71e2626650764",
+      "compiled_va": 4208332,
+      "graph": {
+        "MAP_upper": 4208360,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_SetColumnOrderArray",
+      "method": "ListView_SetColumnOrderArray",
+      "name": "ListView_SetColumnOrderArray",
+      "native": "5356578bf98bf28bd85756683a10000053e83adefcff5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4435702,
+          "start": 4435676
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4435702,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "116abb5af8325c5bb733a8bf57c0492286b248cbb14a4abed7b0d43b0bb7424f",
+      "observation_id": 2485,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3adefcff",
+          "native_target": 4230444,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_SetColumnOrderArray",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4435676
+    },
+    {
+      "code": "5356578bf98bf28bd85756684110000053e8eafdffff5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "66ba9bd01b95711579388a00a2a803fd70495a5caa06aabd55b45f9abe070650",
+      "compiled_va": 4208360,
+      "graph": {
+        "MAP_upper": 4208388,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "indexed_bytes": 26,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "CommCtrl.ListView_SetWorkAreas",
+      "method": "ListView_SetWorkAreas",
+      "name": "ListView_SetWorkAreas",
+      "native": "5356578bf98bf28bd85756684110000053e802defcff5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4435758,
+          "start": 4435732
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4435758,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 26
+      },
+      "native_sha256": "f257dd0b5a178a55c7c88095a6ccfe072ae20e04bfd941a22d1b8e7fc3dc4b94",
+      "observation_id": 2487,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02defcff",
+          "native_target": 4230444,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 26,
+      "source_directory": "pascal-commctrl-listview",
+      "status": "full_pascal_exact",
+      "symbol": "CommCtrl.ListView_SetWorkAreas",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ],
+      "unit": "CommCtrl",
+      "va": 4435732
+    }
+  ],
+  "indexed_bytes": 369,
+  "matched_count": 23,
+  "module": "win32-control-helpers",
+  "outside_index_bytes": 0,
+  "runtime_tested": false,
+  "schema": 1,
+  "source_edit_completed": false
+}

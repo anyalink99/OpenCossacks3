@@ -1,0 +1,470 @@
+{
+  "methods": [
+    {
+      "unit": "Types",
+      "symbol": "Types.Point",
+      "method": "Point",
+      "va": 4226652,
+      "size": 6,
+      "native_chunks": [
+        {
+          "start": 4226652,
+          "end": 4226658
+        }
+      ],
+      "native_sha256": "f2db7739c1c1f45a91fed210474cc33f32d65200ce2ddc5d8025e6c0e03ff7d1",
+      "observation_id": 394,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": []
+    },
+    {
+      "unit": "Types",
+      "symbol": "Types.IsRectEmpty",
+      "method": "IsRectEmpty",
+      "va": 4226868,
+      "size": 21,
+      "native_chunks": [
+        {
+          "start": 4226868,
+          "end": 4226889
+        }
+      ],
+      "native_sha256": "df2975ef5c47f3dee04c62381093bc2856a8382eacbc3aadd3c72b4638bba7f4",
+      "observation_id": 397,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": []
+    },
+    {
+      "unit": "Types",
+      "symbol": "Types.OffsetRect",
+      "method": "OffsetRect",
+      "va": 4226892,
+      "size": 21,
+      "native_chunks": [
+        {
+          "start": 4226892,
+          "end": 4226913
+        }
+      ],
+      "native_sha256": "cab1957e1b69952131cd720f20d38cbcce8b009bf6bda6f96f8821dabc4ee09e",
+      "observation_id": 398,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": []
+    },
+    {
+      "unit": "Windows",
+      "symbol": "Windows.MakeWord",
+      "method": "MakeWord",
+      "va": 4230916,
+      "size": 18,
+      "native_chunks": [
+        {
+          "start": 4230916,
+          "end": 4230934
+        }
+      ],
+      "native_sha256": "adbefc71153409ddb13e2e0c464d43020d0768eaeedd2b7fb122aa8c90f83d08",
+      "observation_id": 855,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": []
+    },
+    {
+      "unit": "Windows",
+      "symbol": "Windows.HiWord",
+      "method": "HiWord",
+      "va": 4230948,
+      "size": 4,
+      "native_chunks": [
+        {
+          "start": 4230948,
+          "end": 4230952
+        }
+      ],
+      "native_sha256": "3a1dc9489989e84b8b48fe265b0ac20a0dc26b6dba4ea3b864452973e5ee252d",
+      "observation_id": 857,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": []
+    },
+    {
+      "unit": "Windows",
+      "symbol": "Windows.CopyMemory",
+      "method": "CopyMemory",
+      "va": 4230968,
+      "size": 7,
+      "native_chunks": [
+        {
+          "start": 4230968,
+          "end": 4230975
+        }
+      ],
+      "native_sha256": "869e5bd05d0032975dfeed1a932a8e0a8e0c954affa58b79ae7b0bc776d6cea0",
+      "observation_id": 860,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": [
+        [
+          "verified_body",
+          "System.Move"
+        ]
+      ]
+    },
+    {
+      "unit": "Windows",
+      "symbol": "Windows.ZeroMemory",
+      "method": "ZeroMemory",
+      "va": 4230976,
+      "size": 8,
+      "native_chunks": [
+        {
+          "start": 4230976,
+          "end": 4230984
+        }
+      ],
+      "native_sha256": "759d2bd3a95739d2a8a09719dcf725aef54ba36ec19013e832f686632ee35f54",
+      "observation_id": 861,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": [
+        [
+          "verified_body",
+          "System.@FillChar"
+        ]
+      ]
+    },
+    {
+      "unit": "Windows",
+      "symbol": "Windows.MakeROP4",
+      "method": "MakeROP4",
+      "va": 4231068,
+      "size": 12,
+      "native_chunks": [
+        {
+          "start": 4231068,
+          "end": 4231080
+        }
+      ],
+      "native_sha256": "6467449df85a33d3366e6e05b8b1bb10a7d7d08a63420b645bff03c7d59f5b7b",
+      "observation_id": 867,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": []
+    },
+    {
+      "unit": "Windows",
+      "symbol": "Windows.RGB",
+      "method": "RGB",
+      "va": 4231080,
+      "size": 26,
+      "native_chunks": [
+        {
+          "start": 4231080,
+          "end": 4231106
+        }
+      ],
+      "native_sha256": "61ccbf0e6b0f4d2232232af20789757d267ea8ef09f04afc384c916ae903422f",
+      "observation_id": 868,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": []
+    },
+    {
+      "unit": "Windows",
+      "symbol": "Windows.MakeWParam",
+      "method": "MakeWParam",
+      "va": 4231164,
+      "size": 6,
+      "native_chunks": [
+        {
+          "start": 4231164,
+          "end": 4231170
+        }
+      ],
+      "native_sha256": "9c425c92b43e714727422632954b2168dca117de45079204fb88bfa3a7cd6bd4",
+      "observation_id": 874,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": [
+        [
+          "verified_body",
+          "Windows.MakeLong"
+        ]
+      ]
+    },
+    {
+      "unit": "Windows",
+      "symbol": "Windows.MakeLParam",
+      "method": "MakeLParam",
+      "va": 4231172,
+      "size": 6,
+      "native_chunks": [
+        {
+          "start": 4231172,
+          "end": 4231178
+        }
+      ],
+      "native_sha256": "17fb67f25d962cf330834face94111df7097d6815eb7b5d02a3fbc532a441951",
+      "observation_id": 875,
+      "source_directory": "pascal-win32-value-helpers",
+      "terminals": [
+        [
+          "verified_body",
+          "Windows.MakeLong"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ImageList_AddIcon",
+      "method": "ImageList_AddIcon",
+      "va": 4434580,
+      "size": 10,
+      "native_chunks": [
+        {
+          "start": 4434580,
+          "end": 4434590
+        }
+      ],
+      "native_sha256": "f4f6b25ce398e152e0417567082901506465125e8b10475e91e0eae334ee1f77",
+      "observation_id": 2430,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "CommCtrl.ImageList_ReplaceIcon"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.IndexToOverlayMask",
+      "method": "IndexToOverlayMask",
+      "va": 4434592,
+      "size": 4,
+      "native_chunks": [
+        {
+          "start": 4434592,
+          "end": 4434596
+        }
+      ],
+      "native_sha256": "0c01bd1d161a9254b01144b6e735d7ad57dc1ade37654285cc67727582575c92",
+      "observation_id": 2431,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": []
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.IndexToStateImageMask",
+      "method": "IndexToStateImageMask",
+      "va": 4434792,
+      "size": 4,
+      "native_chunks": [
+        {
+          "start": 4434792,
+          "end": 4434796
+        }
+      ],
+      "native_sha256": "732c8536a708fc0dc188bcfe136d50dfe7a9b02366f50cf251e14931a1a4175b",
+      "observation_id": 2451,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": []
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_InsertItem",
+      "method": "ListView_InsertItem",
+      "va": 4434844,
+      "size": 23,
+      "native_chunks": [
+        {
+          "start": 4434844,
+          "end": 4434867
+        }
+      ],
+      "native_sha256": "4c4f2d8b2bbf89b4be1d532bd915111d3b512e1fe229ab15f2bfce9eb8662bb2",
+      "observation_id": 2454,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_DeleteItem",
+      "method": "ListView_DeleteItem",
+      "va": 4434868,
+      "size": 23,
+      "native_chunks": [
+        {
+          "start": 4434868,
+          "end": 4434891
+        }
+      ],
+      "native_sha256": "b5968a6d224a1e22be04b1e5fc71bc0e5ff5ddffcca0c1c31e08a24bd6e20f1b",
+      "observation_id": 2455,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_GetNextItem",
+      "method": "ListView_GetNextItem",
+      "va": 4434912,
+      "size": 35,
+      "native_chunks": [
+        {
+          "start": 4434912,
+          "end": 4434947
+        }
+      ],
+      "native_sha256": "55f64cfc45d8bda8bbeadd144bccb6ff7c21f3d6c92644c24d0f6e576ffeaf4b",
+      "observation_id": 2457,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ],
+        [
+          "verified_body",
+          "Windows.MakeLong"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_GetEditControl",
+      "method": "ListView_GetEditControl",
+      "va": 4435092,
+      "size": 20,
+      "native_chunks": [
+        {
+          "start": 4435092,
+          "end": 4435112
+        }
+      ],
+      "native_sha256": "ccfa29da20c6643a9e35acd460e9001db8060165704e9aaf29d4f4635cf994d7",
+      "observation_id": 2463,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_DeleteColumn",
+      "method": "ListView_DeleteColumn",
+      "va": 4435156,
+      "size": 23,
+      "native_chunks": [
+        {
+          "start": 4435156,
+          "end": 4435179
+        }
+      ],
+      "native_sha256": "ec9539634698ac7cb459dbf02b114ed59c029e68182e619a52dd3f0ba4164713",
+      "observation_id": 2466,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_CreateDragImage",
+      "method": "ListView_CreateDragImage",
+      "va": 4435240,
+      "size": 26,
+      "native_chunks": [
+        {
+          "start": 4435240,
+          "end": 4435266
+        }
+      ],
+      "native_sha256": "ef898190e82e43702134565f460261ba87124bb2bb6cf26157b387b26ef78fb2",
+      "observation_id": 2469,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_GetItemState",
+      "method": "ListView_GetItemState",
+      "va": 4435436,
+      "size": 14,
+      "native_chunks": [
+        {
+          "start": 4435436,
+          "end": 4435450
+        }
+      ],
+      "native_sha256": "d2ee7a48c625f591bdf7a56c35a849e2b4487e7628199fce17db1ff8556df502",
+      "observation_id": 2476,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_SetColumnOrderArray",
+      "method": "ListView_SetColumnOrderArray",
+      "va": 4435676,
+      "size": 26,
+      "native_chunks": [
+        {
+          "start": 4435676,
+          "end": 4435702
+        }
+      ],
+      "native_sha256": "116abb5af8325c5bb733a8bf57c0492286b248cbb14a4abed7b0d43b0bb7424f",
+      "observation_id": 2485,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ]
+    },
+    {
+      "unit": "CommCtrl",
+      "symbol": "CommCtrl.ListView_SetWorkAreas",
+      "method": "ListView_SetWorkAreas",
+      "va": 4435732,
+      "size": 26,
+      "native_chunks": [
+        {
+          "start": 4435732,
+          "end": 4435758
+        }
+      ],
+      "native_sha256": "f257dd0b5a178a55c7c88095a6ccfe072ae20e04bfd941a22d1b8e7fc3dc4b94",
+      "observation_id": 2487,
+      "source_directory": "pascal-commctrl-listview",
+      "terminals": [
+        [
+          "import_thunk",
+          "Windows.SendMessage"
+        ]
+      ]
+    }
+  ],
+  "claim": "Delphi Win32 value operations and common-control wrappers with complete code, CFG and resolved imports."
+}
