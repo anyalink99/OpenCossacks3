@@ -23,6 +23,7 @@
     "decomp/experiments/action-properties-20261118/proof.json": "decomp/experiments/action-properties-20261118/verify.py",
     "decomp/experiments/action-routing-20261118/proof.json": "decomp/experiments/action-routing-20261118/verify.py",
     "decomp/experiments/action-shortcuts-20261118/proof.json": "decomp/experiments/action-shortcuts-20261118/verify.py",
+    "decomp/experiments/actnlist-unit-registration-20261118/proof.json": "decomp/experiments/actnlist-unit-registration-20261118/verify.py",
     "decomp/experiments/archive-loaders-70/edit-demo.json": "decomp/experiments/archive-loaders-70/edit_demo.py",
     "decomp/experiments/archive-loaders-70/proof.json": "decomp/experiments/archive-loaders-70/verify.py",
     "decomp/experiments/asset-libraries-83/edit-demo.json": "decomp/experiments/asset-libraries-83/edit_demo.py",
@@ -386,6 +387,7 @@
     "decomp/experiments/action-properties-20261118/proof.json",
     "decomp/experiments/action-routing-20261118/proof.json",
     "decomp/experiments/action-shortcuts-20261118/proof.json",
+    "decomp/experiments/actnlist-unit-registration-20261118/proof.json",
     "decomp/experiments/archive-loaders-70/edit-demo.json",
     "decomp/experiments/archive-loaders-70/proof.json",
     "decomp/experiments/asset-libraries-83/edit-demo.json",
@@ -28222,6 +28224,20 @@
         ]
       ],
       "va": 4655688
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/actnlist-unit-registration-20261118/proof.json",
+        "recovered/project.json:set350"
+      ],
+      "ranges": [
+        [
+          4655804,
+          4655846
+        ]
+      ],
+      "va": 4655804
     },
     {
       "indexed_ranges": [
@@ -216580,10 +216596,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.64243852214257,
-    "full_proved_bytes": 1171473,
+    "full_proved_bytes": 1171515,
     "indexed_bytes": 1128241,
-    "outside_index_bytes": 43232,
-    "unique_bodies": 11506,
+    "outside_index_bytes": 43274,
+    "unique_bodies": 11507,
     "unique_indexed_bodies": 11046
   }
 }

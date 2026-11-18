@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [инициализация ActnList](../decomp/experiments/actnlist-unit-registration-20261118/README.md).
+Установлено 1 тело и 42 байта. Восстановлена регистрация TCustomActionList и TContainedAction в заданном порядке при запуске.
+
 18 ноября 2026, локально: [коллекции, потоки и действия Delphi Classes](../decomp/experiments/rtl-class-collection-methods-20261118/README.md).
 Установлено 14 тел и 789 байтов. Восстановлены строковые коллекции, операции записи в поток, путь TPersistent и вызов UpdateAction.
 
