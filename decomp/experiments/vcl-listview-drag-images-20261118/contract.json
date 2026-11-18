@@ -1,0 +1,386 @@
+{
+  "module": "vcl-listview-drag-images",
+  "claim": "Editable Delphi image-list handle lifecycle and ListView drag-image path.",
+  "methods": [
+    {
+      "va": 4556260,
+      "size": 209,
+      "unit": "ComCtrls",
+      "cls": "TCustomListView",
+      "method": "TCustomListView.DoStartDrag",
+      "symbol": "ComCtrls.TCustomListView.DoStartDrag",
+      "vmt": 4516916,
+      "width": 888,
+      "native_chunks": [],
+      "dependencies": [
+        [
+          4229604,
+          "import_thunk",
+          "Windows.GetCursorPos",
+          "user32.dll",
+          "GetCursorPos"
+        ],
+        [
+          4435240,
+          "installed",
+          "CommCtrl.ListView_CreateDragImage",
+          26,
+          "ef898190e82e43702134565f460261ba87124bb2bb6cf26157b387b26ef78fb2"
+        ],
+        [
+          4543440,
+          "installed",
+          "ComCtrls.TListItem.GetIndex",
+          26,
+          "3dfa333eae192d39d90c26bca0ce86def06c403dc3ba4a1b7fabe252c52e714c"
+        ],
+        [
+          4543468,
+          "installed",
+          "ComCtrls.TListItem.DisplayRect",
+          48,
+          "cfcdba7f9133b0e8c0b78df49bfa4970c491dea9ac54da9d6455934522e4ed7e"
+        ],
+        [
+          4543880,
+          "installed",
+          "ComCtrls.TListItems.GetItem",
+          127,
+          "9a748d25c77089df9cc1d4cdeef3af6aad6fd2e6d1cc1992688c9ace039a4617"
+        ],
+        [
+          4558052,
+          "installed",
+          "ComCtrls.TCustomListView.GetItemAt",
+          98,
+          "69e056edef6af486950999681757cd4ecd0ed95755f9abac954157381e1e38bb"
+        ],
+        [
+          4711480,
+          "batch",
+          "ImgList.TCustomImageList.SetHandle"
+        ],
+        [
+          4765304,
+          "installed",
+          "Controls.TControl.ScreenToClient",
+          44,
+          "fc56ccfcd64279bdba4539cc75dbfdfedf1394ba595375f99ebc01af34250cdb"
+        ],
+        [
+          4768544,
+          "installed",
+          "Controls.TControl.DoStartDrag",
+          31,
+          "ef1efb10adbcb84dc2d41d811780a45fc8c12af62f5116de91dd098ea3865da6"
+        ],
+        [
+          4793124,
+          "installed",
+          "Controls.TWinControl.GetHandle",
+          18,
+          "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+        ],
+        [
+          4799932,
+          "batch",
+          "Controls.TDragImageList.SetDragImage"
+        ]
+      ],
+      "dispatch": "dmt",
+      "selector": -36,
+      "observation": 3254
+    },
+    {
+      "va": 4711092,
+      "size": 196,
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.InitBitmap",
+      "symbol": "ImgList.TCustomImageList.InitBitmap",
+      "vmt": 4710416,
+      "width": 104,
+      "native_chunks": [
+        {
+          "start": 4711092,
+          "end": 4711253
+        }
+      ],
+      "dependencies": [
+        [
+          4212084,
+          "installed",
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4228324,
+          "import_thunk",
+          "Windows.CreateCompatibleBitmap",
+          "gdi32.dll",
+          "CreateCompatibleBitmap"
+        ],
+        [
+          4229612,
+          "import_thunk",
+          "Windows.GetDC",
+          "user32.dll",
+          "GetDC"
+        ],
+        [
+          4230396,
+          "import_thunk",
+          "Windows.ReleaseDC",
+          "user32.dll",
+          "ReleaseDC"
+        ],
+        [
+          4339368,
+          "installed",
+          "Classes.Rect",
+          38,
+          "4ba7bddcae0312b9347bf9d3a9e4021615ad7cd857ddd35f86c3121dbc9f6691"
+        ],
+        [
+          4399160,
+          "retained_class_boundary",
+          "Graphics.TBrush.SetColor"
+        ],
+        [
+          4400848,
+          "installed",
+          "Graphics.TCanvas.FillRect",
+          55,
+          "6ccfdbdea52701b1e8b841cddfe5c9c3f50fb39155dcc627f4f4fac02f95d903"
+        ],
+        [
+          4421120,
+          "installed",
+          "Graphics.TBitmap.GetCanvas",
+          69,
+          "9a76715c1bc87f68121c0158b5c576c94e09579ad505ec809dc9742cfc26c408"
+        ],
+        [
+          4424528,
+          "retained_class_boundary",
+          "Graphics.TBitmap.SetHandle"
+        ]
+      ],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4355
+    },
+    {
+      "va": 4711288,
+      "size": 55,
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.SetNewDimensions",
+      "symbol": "ImgList.TCustomImageList.SetNewDimensions",
+      "vmt": 4710416,
+      "width": 104,
+      "native_chunks": [
+        {
+          "start": 4711288,
+          "end": 4711343
+        }
+      ],
+      "dependencies": [
+        [
+          4434708,
+          "import_thunk",
+          "CommCtrl.ImageList_GetIconSize",
+          "comctl32.dll",
+          "ImageList_GetIconSize"
+        ],
+        [
+          4711092,
+          "batch",
+          "ImgList.TCustomImageList.InitBitmap"
+        ]
+      ],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4356
+    },
+    {
+      "va": 4711480,
+      "size": 43,
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.SetHandle",
+      "symbol": "ImgList.TCustomImageList.SetHandle",
+      "vmt": 4710416,
+      "width": 104,
+      "native_chunks": [
+        {
+          "start": 4711480,
+          "end": 4711523
+        }
+      ],
+      "dependencies": [
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4711288,
+          "batch",
+          "ImgList.TCustomImageList.SetNewDimensions"
+        ],
+        [
+          4711640,
+          "batch",
+          "ImgList.TCustomImageList.FreeHandle"
+        ]
+      ],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4359
+    },
+    {
+      "va": 4711640,
+      "size": 53,
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.FreeHandle",
+      "symbol": "ImgList.TCustomImageList.FreeHandle",
+      "vmt": 4710416,
+      "width": 104,
+      "native_chunks": [
+        {
+          "start": 4711640,
+          "end": 4711693
+        }
+      ],
+      "dependencies": [
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4434532,
+          "import_thunk",
+          "CommCtrl.ImageList_Destroy",
+          "comctl32.dll",
+          "ImageList_Destroy"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4711540,
+          "installed",
+          "ImgList.TCustomImageList.GetHandle",
+          15,
+          "5f47b025dacc30f0c6a3ccfe23c03821e219a9c46cb17c2613294fb51b45c6a5"
+        ]
+      ],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4363
+    },
+    {
+      "va": 4713084,
+      "size": 53,
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.SetBkColor",
+      "symbol": "ImgList.TCustomImageList.SetBkColor",
+      "vmt": 4710416,
+      "width": 104,
+      "native_chunks": [
+        {
+          "start": 4713084,
+          "end": 4713137
+        }
+      ],
+      "dependencies": [
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4434564,
+          "import_thunk",
+          "CommCtrl.ImageList_SetBkColor",
+          "comctl32.dll",
+          "ImageList_SetBkColor"
+        ],
+        [
+          4710556,
+          "installed",
+          "ImgList.GetRGBColor",
+          30,
+          "157bac46aada66f4a57c012d8d9d99b4b695777d1c6b0a5da2378715109dd76f"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ]
+      ],
+      "dispatch": "named",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4371
+    },
+    {
+      "va": 4799932,
+      "size": 70,
+      "unit": "Controls",
+      "cls": "TDragImageList",
+      "method": "TDragImageList.SetDragImage",
+      "symbol": "Controls.TDragImageList.SetDragImage",
+      "vmt": 4751544,
+      "width": 124,
+      "native_chunks": [
+        {
+          "start": 4799932,
+          "end": 4800002
+        }
+      ],
+      "dependencies": [
+        [
+          4434628,
+          "import_thunk",
+          "CommCtrl.ImageList_BeginDrag",
+          "comctl32.dll",
+          "ImageList_BeginDrag"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4711540,
+          "installed",
+          "ImgList.TCustomImageList.GetHandle",
+          15,
+          "5f47b025dacc30f0c6a3ccfe23c03821e219a9c46cb17c2613294fb51b45c6a5"
+        ]
+      ],
+      "dispatch": "named",
+      "observation": 5103
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [дескрипторы ImgList и изображения при перетаскивании](../decomp/experiments/vcl-listview-drag-images-20261118/README.md).
+Установлено 7 тел и 679 байтов. Восстановлены жизненный цикл дескрипторов и bitmap, изменение размеров и путь перетаскивания ListView.
+
 18 ноября 2026, локально: [рисование рабочих областей ListView](../decomp/experiments/vcl-listview-workarea-paint-20261118/README.md).
 Установлено 3 тела и 460 байтов. Восстановлены WMPaint, DrawWorkAreas и четырёхаргументная перегрузка TCanvas.Rectangle.
 
