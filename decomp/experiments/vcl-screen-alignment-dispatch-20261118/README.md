@@ -9,8 +9,9 @@ through the constructor and teardown paths, and the
 `SystemParametersInfoA` work-area call. Screen update cleanup uses the same
 verified Delphi finally convention as the screen alignment core. The
 `Realign` wrapper is checked as an eight-byte typed boundary that passes
-`AForm=nil`. It carries zero new credit in this layer. All three installed
-bodies have complete CFGs and exact replay.
+`AForm=nil`. All three installed bodies in this layer have complete CFGs
+and exact replay. The wrapper is installed by the
+[default screen realignment proof](../vcl-screen-realign-20261118/README.md).
 
 Run `python decomp/experiments/vcl-screen-alignment-dispatch-20261118/verify.py`
 to recompile the carrier and verify the proof. The

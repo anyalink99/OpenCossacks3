@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [Повторное выравнивание форм экрана](../decomp/experiments/vcl-screen-realign-20261118/README.md).
+Установлено 1 тело и 8 байтов. Установлен TScreen.Realign, передающий AForm=nil
+
 18 ноября 2026, локально: [Маршрут выравнивания форм по рабочей области](../decomp/experiments/vcl-screen-alignment-dispatch-20261118/README.md).
 Установлено 3 тела и 190 байтов. Установлены EnableAlign, AlignForm и RequestAlign
 

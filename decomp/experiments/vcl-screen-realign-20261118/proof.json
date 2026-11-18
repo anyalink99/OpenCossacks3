@@ -1,0 +1,150 @@
+{
+  "abi": {
+    "boundaries": [
+      {
+        "arguments": [
+          "Forms.TScreen.AlignForm",
+          133,
+          "5cd3bd02048ee5bd722e5a7a58511b22d17fb204c35179afb6fc7c2d1092c719"
+        ],
+        "compiled_va": 4802756,
+        "evidence": {
+          "sha256": "5cd3bd02048ee5bd722e5a7a58511b22d17fb204c35179afb6fc7c2d1092c719",
+          "size": 133
+        },
+        "kind": "installed",
+        "native_va": 4697708
+      }
+    ]
+  },
+  "full_native_bytes": 8,
+  "functions": [
+    {
+      "boundary": {
+        "next_entry": 4696624
+      },
+      "code": "33d2e83d040000c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "94d438f144c3e1af13975c2dce340d3cb3cedc346651061cdcfefcf42900fd2b",
+      "compiled_va": 4801664,
+      "dependencies": [
+        [
+          4697708,
+          "installed",
+          "Forms.TScreen.AlignForm",
+          133,
+          "5cd3bd02048ee5bd722e5a7a58511b22d17fb204c35179afb6fc7c2d1092c719"
+        ]
+      ],
+      "dispatch": "named",
+      "graph": {
+        "MAP_upper": 4801672,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4802756,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 8
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        2,
+        5,
+        1
+      ],
+      "map_symbol": "Forms.TScreen.Realign",
+      "method": "TScreen.Realign",
+      "name": "TScreen.Realign",
+      "native": "33d2e83d040000c3",
+      "native_bound": 4696624,
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 4696624,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4697708,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 8
+      },
+      "native_sha256": "94d438f144c3e1af13975c2dce340d3cb3cedc346651061cdcfefcf42900fd2b",
+      "next_observation": 4247,
+      "next_symbol": "Forms.InsertBefore",
+      "observation": 4246,
+      "outside_index_bytes": 8,
+      "padding": "",
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4802756,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3d040000",
+          "native_target": 4697708,
+          "offset": 3,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 8,
+      "source_directory": "pascal-vcl-142",
+      "status": "full_pascal_exact",
+      "symbol": "Forms.TScreen.Realign",
+      "unit": "Forms",
+      "va": 4696616
+    }
+  ],
+  "indexed_bytes": 0,
+  "matched_count": 1,
+  "module": "vcl-screen-realign",
+  "outside_index_bytes": 8,
+  "runtime_tested": false,
+  "schema": 1,
+  "source_edit_completed": false
+}

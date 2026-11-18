@@ -382,6 +382,7 @@
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-core-20261118/verify.py",
     "decomp/experiments/vcl-screen-alignment-dispatch-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-dispatch-20261118/verify.py",
+    "decomp/experiments/vcl-screen-realign-20261118/proof.json": "decomp/experiments/vcl-screen-realign-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json": "decomp/experiments/vcl-standard-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json": "decomp/experiments/vcl-theme-detail-conversions-20261118/verify.py",
@@ -778,6 +779,7 @@
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
     "decomp/experiments/vcl-screen-alignment-dispatch-20261118/proof.json",
+    "decomp/experiments/vcl-screen-realign-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json",
@@ -33676,6 +33678,20 @@
         ]
       ],
       "va": 4696584
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-realign-20261118/proof.json",
+        "recovered/project.json:set383"
+      ],
+      "ranges": [
+        [
+          4696616,
+          4696624
+        ]
+      ],
+      "va": 4696616
     },
     {
       "indexed_ranges": [
@@ -221303,10 +221319,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.968803486386555,
-    "full_proved_bytes": 1191640,
+    "full_proved_bytes": 1191648,
     "indexed_bytes": 1138023,
-    "outside_index_bytes": 53617,
-    "unique_bodies": 11788,
+    "outside_index_bytes": 53625,
+    "unique_bodies": 11789,
     "unique_indexed_bodies": 11183
   }
 }
