@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "reports": [
+    "decomp/experiments/action-dispatch-20261117/proof.json",
+    "decomp/experiments/action-family-20261118/proof.json"
+  ],
+  "refusals": [
+    {
+      "path": "decomp/experiments/official-vcl-142/excluded.json",
+      "sha256": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679"
+    }
+  ],
+  "drafts": [
+    {
+      "report": "decomp/experiments/tx64-resolver-20261117/deferred.json",
+      "sha256": "17e582c2e536b523541c4a2cc59e8850e6ef5c636f6bee53ebc8d100068a3f1b",
+      "directory": "decomp/experiments/tx64-resolver-20261117/drafts",
+      "facts": ["tx64.resolver.pointer-counter-allocation"],
+      "producer": "decomp/experiments/tx64-resolver-20261117/build.py",
+      "producer_sha256": "bc398fd7c76c1cbadc500e9f0b590ee66c6565178f9b9754c0c8a5d8af2d6af9"
+    }
+  ],
+  "lessons": [
+    {
+      "reason": "unresolved_address_identity",
+      "observation": "The TBasicAction.Destroy Pascal body already matched once the direct FreeAndNil binding was established.",
+      "inspect": "Resolve the compiled and native targets independently, then check the saved callee proof before editing the caller.",
+      "evidence": "decomp/experiments/action-family-20261118/RESULTS.md"
+    },
+    {
+      "reason": "non_address_bytes_differ",
+      "difference": "memory operand or binding difference",
+      "observation": "TBasicAction.Execute and Update use the same callback sequence with different Code/Data field offsets.",
+      "inspect": "Compare both field displacements to the independently checked property layout and inspect the accepted sibling.",
+      "evidence": "decomp/experiments/action-dispatch-20261117/verify.py"
+    },
+    {
+      "reason": "non_address_bytes_differ",
+      "difference": "register usage difference",
+      "observation": "The TX64 setter ABI correction gave the right length (368), while the pointer/counter allocation still differed.",
+      "inspect": "Inspect the live pointer and counter at the first differing block. Resume the draft only with a new concrete fact.",
+      "evidence": "decomp/experiments/tx64-resolver-20261117/README.md"
+    }
+  ]
+}

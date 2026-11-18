@@ -22,6 +22,11 @@ Codex CLI работает с установленными локальными 
 
 ## Продуктивность восстановления
 
+Для отбора одной или нескольких функций используйте [банк наблюдений](decomp/experiments/recovery-knowledge/README.md).
+`tools/recovery_knowledge.py --candidate VA [VA ...]` дополняет обычные карточки
+каталога принятыми аналогами и отложенными попытками. Там же описаны поиск
+общей зависимости, проверка затронутых потребителей и сохранение черновика для другого клона.
+
 Для проверки layout перед assertions доступен [fresh carrier observer](decomp/experiments/batch-carrier-20261118/README.md):
 одна компиляция, наблюдение metadata и тот же carrier в неизменённом строгом proof.
 После интеграции или изменения policy используйте выборочно [finalization preflight](decomp/experiments/batch-finalization-20261118/README.md):
