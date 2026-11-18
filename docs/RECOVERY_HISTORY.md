@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [Составной курсор перетаскивания VCL](../decomp/experiments/vcl-drag-cursor-20261118/README.md).
+Установлено 1 тело и 204 байта. Установлен полный CombineDragCursor вместе с finally thunk
+
 18 ноября 2026, локально: [Выравнивание и привязки VCL](../decomp/experiments/vcl-control-alignment-20261118/README.md).
 Установлено 4 тела и 582 байта. Установлены SetAlign, AlignControls, AlignControl и Realign
 
