@@ -7,7 +7,7 @@ from dependencies import Evidence
 from snapshot import Snapshot, datasets, decision, selector
 
 
-def storage_sites(pe, candidate, dependencies):
+def storage_sites(pe, candidate, dependencies, *, instruction_text=False):
     """Scope the existing xref decoder to archived operand sites in this body."""
     va = candidate['va']
     try:
@@ -27,6 +27,10 @@ def storage_sites(pe, candidate, dependencies):
                 continue
             access = selector.x.old.describe_field(fields[field], field, target)
             if access:
+                if instruction_text:
+                    ins = fields[field]
+                    access.update(instruction_va=ins.address, instruction=ins.mnemonic+' '+ins.op_str,
+                                  machine_bytes=bytes(ins.bytes).hex())
                 result[dep['compiled_target'], target].append(dict(field_va=field, **access))
     return result
 

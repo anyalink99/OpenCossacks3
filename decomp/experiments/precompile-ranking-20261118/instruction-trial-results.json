@@ -1,0 +1,316 @@
+{
+  "rounds": 5,
+  "baseline": "cc0b7ad4",
+  "results": {
+    "setdown": {
+      "symbol": "ComCtrls.TToolButton.SetDown",
+      "head": "745ccedc725dfcd375564565d13880f35e34d917",
+      "inputs": {
+        "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+        "recovery/knowledge.json": "4483cb4e1e73a4c1942d80986fc495e9ba88569af97d2d864490dd4ea8d3a80e",
+        "recovery/accepted.json": "a472dc6477421ef832e115da01fffe432c1bc987040f36e3989cbaa6b72e7d35",
+        "decomp/reference/delphi7/manifest.json": "94fa8fa406e4575fdf6e763e321604ba7d211a8f79f2367290ed9e01d83592ea",
+        "decomp/recovered/pascal-vcl-142/upstream.json": "7a10e63be766b06e8b6a6b2b7ba0b96339819ed4cc5f22fb138bb59935f711c2",
+        "docs/RECOVERY_TOOLCHAIN_RESEARCH.md": "4a6c655f5d68a2472f04e0e5ba2999515c05c0ead6adcb74aba484daffed1a4a",
+        "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+        "decomp/reference/delphi7/Source/Vcl/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+        "decomp/reference/delphi7/license.txt": "5196b818f7f6be16c141fd9792ed70e4ab4ca28850a063166d222006b743b7d2",
+        "decomp/experiments/action-family-20261118/RESULTS.md": "5ab024e435b8994ac595146c05850e7d5b3eeef80d9fe83277a77aacd0622ebd",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+      },
+      "plan": {
+        "status": "candidate",
+        "compiled_target": 5000752,
+        "native_target": 9386480,
+        "before": [
+          "FDown",
+          "FToolBar",
+          "DownMessage"
+        ],
+        "remaining": [
+          "DownMessage"
+        ],
+        "excluded": [
+          {
+            "name": "FDown",
+            "line": 2800,
+            "reasons": [
+              "instance field cannot supply the relocated static address of this direct operand",
+              "one-byte Boolean versus decoded access width"
+            ]
+          },
+          {
+            "name": "FToolBar",
+            "line": 2830,
+            "reasons": [
+              "instance field cannot supply the relocated static address of this direct operand"
+            ]
+          }
+        ],
+        "instructions": [
+          {
+            "field_va": 4564524,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": "eax",
+            "segment": null,
+            "scale": 4,
+            "instruction_va": 4564521,
+            "instruction": "mov edx, dword ptr [eax*4 + 0x8f39f0]",
+            "machine_bytes": "8b1485f0398f00"
+          }
+        ],
+        "shape_support": {
+          "DownMessage": {
+            "element_bytes": 4,
+            "index_scale": 4,
+            "source_indexed": true
+          }
+        },
+        "call_hint": null,
+        "next_trial": "Check DownMessage in MAP, compare element values and establish the reachable index range.",
+        "source_credit": 0
+      },
+      "old_next_action": "test local array candidate(s) DownMessage against MAP, element values and all reachable index bounds",
+      "validation": {
+        "commit": "28bdfe39e74d46d02b426e9dd84ad8334f282b6d",
+        "report": "decomp/experiments/vcl-setdown-20261118/proof.json",
+        "correct_name": "DownMessage"
+      },
+      "runs": [
+        {
+          "lexical_seconds": 0.3510746999963885,
+          "separate_seconds": 1.316242599998077,
+          "joined_seconds": 1.014563700002327
+        },
+        {
+          "joined_seconds": 1.0538467000005767,
+          "lexical_seconds": 0.32497159999911673,
+          "separate_seconds": 1.1459036000014748
+        },
+        {
+          "lexical_seconds": 0.3894356000018888,
+          "separate_seconds": 1.277946599999268,
+          "joined_seconds": 0.9923079000000143
+        },
+        {
+          "joined_seconds": 0.9674678000010317,
+          "lexical_seconds": 0.32696890000079293,
+          "separate_seconds": 1.1309752999950433
+        },
+        {
+          "lexical_seconds": 0.3304076000058558,
+          "separate_seconds": 1.1685715000057826,
+          "joined_seconds": 1.0258575000043493
+        }
+      ],
+      "medians": {
+        "lexical_seconds": 0.3304076000058558,
+        "separate_seconds": 1.1685715000057826,
+        "joined_seconds": 1.014563700002327
+      }
+    },
+    "forms": {
+      "symbol": "Forms.HintGetMsgHook",
+      "head": "663ec3af4b7145793e633878f02ada69be80ca39",
+      "inputs": {
+        "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+        "recovery/knowledge.json": "4483cb4e1e73a4c1942d80986fc495e9ba88569af97d2d864490dd4ea8d3a80e",
+        "recovery/accepted.json": "8d2ca3850f0ecf2ba5137e77bccc2d668c85fd4a983d111b393a7d721d0495d5",
+        "decomp/reference/delphi7/manifest.json": "94fa8fa406e4575fdf6e763e321604ba7d211a8f79f2367290ed9e01d83592ea",
+        "decomp/recovered/pascal-vcl-142/upstream.json": "7a10e63be766b06e8b6a6b2b7ba0b96339819ed4cc5f22fb138bb59935f711c2",
+        "docs/RECOVERY_TOOLCHAIN_RESEARCH.md": "4a6c655f5d68a2472f04e0e5ba2999515c05c0ead6adcb74aba484daffed1a4a",
+        "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+        "decomp/reference/delphi7/Source/Vcl/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+        "decomp/reference/delphi7/license.txt": "5196b818f7f6be16c141fd9792ed70e4ab4ca28850a063166d222006b743b7d2",
+        "decomp/experiments/action-family-20261118/RESULTS.md": "5ab024e435b8994ac595146c05850e7d5b3eeef80d9fe83277a77aacd0622ebd",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+      },
+      "plan": {
+        "status": "candidate",
+        "compiled_target": 5008236,
+        "native_target": 9437260,
+        "before": [
+          "Application",
+          "HintHook"
+        ],
+        "remaining": [
+          "Application",
+          "HintHook"
+        ],
+        "excluded": [],
+        "instructions": [
+          {
+            "field_va": 4698139,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4698138,
+            "instruction": "mov eax, dword ptr [0x90004c]",
+            "machine_bytes": "a14c009000"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": {
+          "role": "last push before imported call",
+          "call_va": 4698144,
+          "thunk_va": 4229060,
+          "iat_va": 9468396,
+          "dll": "user32.dll",
+          "api": "CallNextHookEx",
+          "source_names": [
+            "HintHook"
+          ]
+        },
+        "next_trial": "Check HintHook against the last push before imported call CallNextHookEx at 0x47b020 and the compiled MAP cell.",
+        "source_credit": 0
+      },
+      "old_next_action": "inspect native reads and writers of the refused cell; compare with the candidate declarations and MAP",
+      "validation": {
+        "commit": "030e2a7622e27b743f502f704513da0b1f8e273e",
+        "report": "decomp/experiments/forms-hints-20261118/proof.json",
+        "correct_name": "HintHook"
+      },
+      "runs": [
+        {
+          "lexical_seconds": 0.2747596000044723,
+          "separate_seconds": 1.1528467000025557,
+          "joined_seconds": 0.9594082000039634
+        },
+        {
+          "joined_seconds": 1.0762965999965672,
+          "lexical_seconds": 0.29218330000003334,
+          "separate_seconds": 1.0762738000048557
+        },
+        {
+          "lexical_seconds": 0.28400629999669036,
+          "separate_seconds": 1.1880891999971936,
+          "joined_seconds": 0.921149100002367
+        },
+        {
+          "joined_seconds": 0.923361200002546,
+          "lexical_seconds": 0.28386930000124266,
+          "separate_seconds": 1.169203400000697
+        },
+        {
+          "lexical_seconds": 0.30209910000121454,
+          "separate_seconds": 1.1633135000010952,
+          "joined_seconds": 0.926822200002789
+        }
+      ],
+      "medians": {
+        "lexical_seconds": 0.28400629999669036,
+        "separate_seconds": 1.1633135000010952,
+        "joined_seconds": 0.926822200002789
+      }
+    },
+    "graphics": {
+      "symbol": "Graphics.InitScreenLogPixels",
+      "head": "030e2a7622e27b743f502f704513da0b1f8e273e",
+      "inputs": {
+        "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+        "recovery/knowledge.json": "4483cb4e1e73a4c1942d80986fc495e9ba88569af97d2d864490dd4ea8d3a80e",
+        "recovery/accepted.json": "6190120e5d6fc8aa2e30883528802f029b66e665ea288d32e3e04ca568a38145",
+        "decomp/reference/delphi7/manifest.json": "94fa8fa406e4575fdf6e763e321604ba7d211a8f79f2367290ed9e01d83592ea",
+        "decomp/recovered/pascal-vcl-142/upstream.json": "7a10e63be766b06e8b6a6b2b7ba0b96339819ed4cc5f22fb138bb59935f711c2",
+        "docs/RECOVERY_TOOLCHAIN_RESEARCH.md": "4a6c655f5d68a2472f04e0e5ba2999515c05c0ead6adcb74aba484daffed1a4a",
+        "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+        "decomp/reference/delphi7/Source/Vcl/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+        "decomp/reference/delphi7/license.txt": "5196b818f7f6be16c141fd9792ed70e4ab4ca28850a063166d222006b743b7d2",
+        "decomp/experiments/action-family-20261118/RESULTS.md": "5ab024e435b8994ac595146c05850e7d5b3eeef80d9fe83277a77aacd0622ebd",
+        "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+      },
+      "plan": {
+        "status": "candidate",
+        "compiled_target": 5007516,
+        "native_target": 9436504,
+        "before": [
+          "ScreenLogPixels",
+          "DC"
+        ],
+        "remaining": [
+          "ScreenLogPixels"
+        ],
+        "excluded": [
+          {
+            "name": "DC",
+            "line": 6722,
+            "reasons": [
+              "automatic local cannot supply the relocated static address of this direct operand"
+            ]
+          }
+        ],
+        "instructions": [
+          {
+            "field_va": 4428211,
+            "effect": "write",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4428210,
+            "instruction": "mov dword ptr [0x8ffd58], eax",
+            "machine_bytes": "a358fd8f00"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": {
+          "role": "EAX store immediately after imported call",
+          "call_va": 4428205,
+          "thunk_va": 4228556,
+          "iat_va": 9467376,
+          "dll": "gdi32.dll",
+          "api": "GetDeviceCaps",
+          "source_names": [
+            "ScreenLogPixels"
+          ]
+        },
+        "next_trial": "Check ScreenLogPixels against the EAX store immediately after imported call GetDeviceCaps at 0x4391ad and the compiled MAP cell.",
+        "source_credit": 0
+      },
+      "old_next_action": "inspect native reads and writers of the refused cell; compare with the candidate declarations and MAP",
+      "validation": {
+        "commit": "8a038cfa2fe529b7387ec16298a4264cfe31e5e9",
+        "report": "decomp/experiments/graphics-dpi-20261118/proof.json",
+        "correct_name": "ScreenLogPixels"
+      },
+      "runs": [
+        {
+          "lexical_seconds": 0.2771864000023925,
+          "separate_seconds": 1.0189947000035318,
+          "joined_seconds": 0.9900994000054197
+        },
+        {
+          "joined_seconds": 0.9950988999989931,
+          "lexical_seconds": 0.2889696999991429,
+          "separate_seconds": 1.0912179999941145
+        },
+        {
+          "lexical_seconds": 0.28167589999793563,
+          "separate_seconds": 1.0293241999970633,
+          "joined_seconds": 0.9035268999941763
+        },
+        {
+          "joined_seconds": 1.0077187999995658,
+          "lexical_seconds": 0.2871168999990914,
+          "separate_seconds": 1.0580750000008265
+        },
+        {
+          "lexical_seconds": 0.28737000000546686,
+          "separate_seconds": 1.0794313000005786,
+          "joined_seconds": 1.005189399998926
+        }
+      ],
+      "medians": {
+        "lexical_seconds": 0.2871168999990914,
+        "separate_seconds": 1.0580750000008265,
+        "joined_seconds": 0.9950988999989931
+      }
+    }
+  }
+}

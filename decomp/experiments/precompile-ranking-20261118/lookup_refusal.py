@@ -71,7 +71,7 @@ def declarations(raw, method):
     return found
 
 
-def lookup(label, symbol, separate=False, symptom=None):
+def lookup(label, symbol, separate=False, symptom=None, instructions=False):
     if label=='current':
         head = subprocess.check_output(['git','rev-parse','--verify','HEAD^{commit}'],cwd=ROOT,text=True).strip()
         archive = 'decomp/experiments/official-vcl-142/excluded.json'
@@ -148,7 +148,7 @@ def lookup(label, symbol, separate=False, symptom=None):
     body_proofs = owners.get(hits[0]['va'],[]) if len(hits)==1 else []
     if body_proofs:
         action = 'inspect the accepted proof already recorded for this native entry'
-    return dict(head=head,binary=ledger['binary_sha256'],symbol=symbol,reason=reason,rows=len(rows),
+    result = dict(head=head,binary=ledger['binary_sha256'],symbol=symbol,reason=reason,rows=len(rows),
                 candidates=[h['va'] for h in hits],error=rows[0]['error'] if len(rows)==1 else None,
                 native_entry_proofs=body_proofs,operand_evidence_recorded=len(hits)==1 and 'refs' in hits[0],
                 operands=operands,source=source,observed_lessons=hints,
@@ -157,6 +157,20 @@ def lookup(label, symbol, separate=False, symptom=None):
                                            evidence=RESEARCH)] if control else [],
                 next_action=action,source_credit=0,inputs={p:sha(b) for p,b in files.items()},
                 git_commands=int(label=='current')+(len(files) if separate else 1+int(bool(extra))))
+    if instructions:
+        match = re.fullmatch(r'unresolved_address_identity: ([0-9a-f]+) -> ([0-9a-f]+) \(image_memory\)',
+                             result['error'] or '',re.I)
+        if match and len(hits)==1 and not body_proofs and source['status']=='exact':
+            from instruction_trial import trial
+            pair = tuple(int(a,16) for a in match.groups())
+            plan = trial(rows[0],hits[0],pair,source,raw,method,result['binary'])
+            result['instruction_trial'] = plan
+            if plan.get('instructions'):
+                result['inputs']['decomp/game/cossacks.exe'] = result['binary']
+                result['next_action'] = plan['next_trial']
+        else:
+            result['instruction_trial'] = dict(status='unresolved',reason=action)
+    return result
 
 
 if __name__=='__main__':
@@ -164,5 +178,6 @@ if __name__=='__main__':
     p.add_argument('snapshot',choices=['current','click','setdown','forms','graphics'])
     p.add_argument('symbol')
     p.add_argument('--symptom',help='Observed first difference or a control topic: '+', '.join(CONTROLS))
+    p.add_argument('--instructions',action='store_true',help='Join the refused operand to decoded native access and Pascal storage')
     a = p.parse_args()
-    print(json.dumps(lookup(a.snapshot,a.symbol,symptom=a.symptom),indent=2))
+    print(json.dumps(lookup(a.snapshot,a.symbol,symptom=a.symptom,instructions=a.instructions),indent=2))
